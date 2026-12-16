@@ -140,7 +140,7 @@ class MARDM(nn.Module):
             with torch.no_grad():
                 cond_vector = self.encode_text(y)
         elif self.cond_mode == 'action':
-            cond_vector = self.enc_action(y).to(device).float()
+            cond_vector = self.encode_action(y).to(device=device, dtype=torch.float32)
         elif self.cond_mode == 'uncond':
             cond_vector = torch.zeros(b, self.latent_dim).float().to(device)
             force_mask = True
@@ -218,7 +218,7 @@ class MARDM(nn.Module):
             with torch.no_grad():
                 cond_vector = self.encode_text(conds)
         elif self.cond_mode == 'action':
-            cond_vector = self.enc_action(conds).to(device)
+            cond_vector = self.encode_action(conds).to(device=device, dtype=torch.float32)
         elif self.cond_mode == 'uncond':
             cond_vector = torch.zeros(b, self.latent_dim).float().to(device)
         else:
@@ -269,7 +269,7 @@ class MARDM(nn.Module):
             with torch.no_grad():
                 cond_vector = self.encode_text(conds)
         elif self.cond_mode == 'action':
-            cond_vector = self.enc_action(conds).to(device)
+            cond_vector = self.encode_action(conds).to(device=device, dtype=torch.float32)
         elif self.cond_mode == 'uncond':
             cond_vector = torch.zeros(1, self.latent_dim).float().to(device)
         else:
