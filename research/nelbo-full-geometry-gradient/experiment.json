@@ -1,0 +1,54 @@
+{
+  "branch": "research/nelbo-full-geometry-gradient",
+  "parent_branch": "research/nelbo-inspired-loss",
+  "parent_commit": "ef327fe97f160f5594ac112089f3b002f5280dd6",
+  "change": "Remove geometry.detach() in PhysMARD.contact_sticking_residual; retain all other objective and model behavior.",
+  "offline_audit": {
+    "source": "research/nelbo-inspired-loss/gradient_audit/audit_geometry_gradient_decomposition.py",
+    "configs": ["common P0/P3 initialization", "NELBO J3 raw step 1000"],
+    "arms": ["G0 indirect only", "G1 full", "G2 direct only"],
+    "seed": 2026121601,
+    "batch_size": 4,
+    "batches": 4,
+    "timesteps": [0, 4, 9, 19, 29, 39, 49],
+    "audit_devices": ["NVIDIA RTX A6000 GPU 0", "NVIDIA RTX A6000 GPU 2"]
+  },
+  "training": {
+    "arm": "J3",
+    "objective": "A+B-C+D",
+    "updates": 1000,
+    "batch_size": 4,
+    "seed": 2026121601,
+    "dataset": "/disk4/jaehoon/HumanML3D/train.txt",
+    "device": "NVIDIA RTX A6000, cuda:0",
+    "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+    "learning_rates": {
+      "generator": 0.0001,
+      "geometry_posterior": 0.00001,
+      "geometry_population": 0.00001,
+      "contact_prior": 0.00001,
+      "physical_tolerances": 0.000001
+    },
+    "warmup": "linear over 75 optimizer steps",
+    "ema_decay": 0.99,
+    "gradient_clipping": false,
+    "save_steps": [0, 100, 300, 1000],
+    "checkpoint_directory": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3"
+  },
+  "common_initialization": {
+    "base": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "p0": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+    "p3": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+    "p3_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+  },
+  "evaluation": {
+    "panel": "existing 8 motions x 5 contact plans x 2 seeds (80 outputs), MAR=18, CFG=4.5, temperature=1",
+    "baseline_run": "/disk4/jaehoon/physmard_nelbo_inspired_20261217/J3",
+    "checkpoint_directory": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3",
+    "generation_devices": ["NVIDIA RTX A6000 GPU 0", "NVIDIA RTX A6000 GPU 2"]
+  }
+}
