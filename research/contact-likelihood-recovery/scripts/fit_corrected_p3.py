@@ -181,7 +181,7 @@ def main(argv=None):
     parser.add_argument('--adapt-updates', type=int, default=64)
     args = parser.parse_args(argv)
     root, run = Path(args.dataset_root), Path(args.run_dir)
-    run.mkdir(parents=True, exist_ok=False)
+    run.mkdir(parents=True, exist_ok=True)
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device(args.device)
     if device.type == 'cuda':
