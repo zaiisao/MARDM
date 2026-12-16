@@ -1,0 +1,386 @@
+[
+  {
+    "update": 1,
+    "loss": -691.046142578125,
+    "negative_log_partition": -697.4249267578125,
+    "geometry_kl": 6.3788628578186035
+  },
+  {
+    "update": 2,
+    "loss": -376.5035705566406,
+    "negative_log_partition": -383.07598876953125,
+    "geometry_kl": 6.572380065917969
+  },
+  {
+    "update": 3,
+    "loss": -248.13870239257812,
+    "negative_log_partition": -254.56602478027344,
+    "geometry_kl": 6.427313327789307
+  },
+  {
+    "update": 4,
+    "loss": -220.27685546875,
+    "negative_log_partition": -226.82229614257812,
+    "geometry_kl": 6.54542350769043
+  },
+  {
+    "update": 5,
+    "loss": -94.02371215820312,
+    "negative_log_partition": -100.36476135253906,
+    "geometry_kl": 6.341065406799316
+  },
+  {
+    "update": 6,
+    "loss": -557.732421875,
+    "negative_log_partition": -563.206787109375,
+    "geometry_kl": 5.474342346191406
+  },
+  {
+    "update": 7,
+    "loss": 124.27450561523438,
+    "negative_log_partition": 116.80680847167969,
+    "geometry_kl": 7.467690467834473
+  },
+  {
+    "update": 8,
+    "loss": -573.4000244140625,
+    "negative_log_partition": -578.2417602539062,
+    "geometry_kl": 4.841757297515869
+  },
+  {
+    "update": 9,
+    "loss": 180.2779083251953,
+    "negative_log_partition": 171.62571716308594,
+    "geometry_kl": 8.65217399597168
+  },
+  {
+    "update": 10,
+    "loss": -100.08989715576172,
+    "negative_log_partition": -105.8059310913086,
+    "geometry_kl": 5.716029644012451
+  },
+  {
+    "update": 11,
+    "loss": -396.2281494140625,
+    "negative_log_partition": -400.9014892578125,
+    "geometry_kl": 4.673334121704102
+  },
+  {
+    "update": 12,
+    "loss": -285.3930969238281,
+    "negative_log_partition": -291.46124267578125,
+    "geometry_kl": 6.068172454833984
+  },
+  {
+    "update": 13,
+    "loss": -292.50836181640625,
+    "negative_log_partition": -298.56787109375,
+    "geometry_kl": 6.059500217437744
+  },
+  {
+    "update": 14,
+    "loss": -529.7481079101562,
+    "negative_log_partition": -534.2979736328125,
+    "geometry_kl": 4.549864768981934
+  },
+  {
+    "update": 15,
+    "loss": -370.7818908691406,
+    "negative_log_partition": -377.6483154296875,
+    "geometry_kl": 6.8664140701293945
+  },
+  {
+    "update": 16,
+    "loss": -503.40643310546875,
+    "negative_log_partition": -508.5876770019531,
+    "geometry_kl": 5.181233882904053
+  },
+  {
+    "update": 17,
+    "loss": 31.990524291992188,
+    "negative_log_partition": 23.059608459472656,
+    "geometry_kl": 8.930908203125
+  },
+  {
+    "update": 18,
+    "loss": 170.77731323242188,
+    "negative_log_partition": 163.443603515625,
+    "geometry_kl": 7.333681106567383
+  },
+  {
+    "update": 19,
+    "loss": -282.11297607421875,
+    "negative_log_partition": -289.58819580078125,
+    "geometry_kl": 7.475197792053223
+  },
+  {
+    "update": 20,
+    "loss": -746.4652099609375,
+    "negative_log_partition": -757.5671997070312,
+    "geometry_kl": 11.101941108703613
+  },
+  {
+    "update": 21,
+    "loss": -447.0417785644531,
+    "negative_log_partition": -452.0264587402344,
+    "geometry_kl": 4.984691619873047
+  },
+  {
+    "update": 22,
+    "loss": -674.1928100585938,
+    "negative_log_partition": -679.8135986328125,
+    "geometry_kl": 5.620818614959717
+  },
+  {
+    "update": 23,
+    "loss": -540.7177734375,
+    "negative_log_partition": -545.9812622070312,
+    "geometry_kl": 5.263489246368408
+  },
+  {
+    "update": 24,
+    "loss": -137.10452270507812,
+    "negative_log_partition": -142.83592224121094,
+    "geometry_kl": 5.731426239013672
+  },
+  {
+    "update": 25,
+    "loss": -460.39715576171875,
+    "negative_log_partition": -465.4710693359375,
+    "geometry_kl": 5.07387638092041
+  },
+  {
+    "update": 26,
+    "loss": 14.230987548828125,
+    "negative_log_partition": 6.55438232421875,
+    "geometry_kl": 7.676588535308838
+  },
+  {
+    "update": 27,
+    "loss": -141.52987670898438,
+    "negative_log_partition": -154.4518280029297,
+    "geometry_kl": 12.921934127807617
+  },
+  {
+    "update": 28,
+    "loss": -63.135528564453125,
+    "negative_log_partition": -73.88392639160156,
+    "geometry_kl": 10.748385429382324
+  },
+  {
+    "update": 29,
+    "loss": 12.594863891601562,
+    "negative_log_partition": 4.934844970703125,
+    "geometry_kl": 7.660016059875488
+  },
+  {
+    "update": 30,
+    "loss": -167.94720458984375,
+    "negative_log_partition": -174.4950714111328,
+    "geometry_kl": 6.547865867614746
+  },
+  {
+    "update": 31,
+    "loss": -525.7349243164062,
+    "negative_log_partition": -535.1971435546875,
+    "geometry_kl": 9.462173461914062
+  },
+  {
+    "update": 32,
+    "loss": 576.0297241210938,
+    "negative_log_partition": 564.925048828125,
+    "geometry_kl": 11.104706764221191
+  },
+  {
+    "update": 33,
+    "loss": -633.8103637695312,
+    "negative_log_partition": -638.2415771484375,
+    "geometry_kl": 4.431192874908447
+  },
+  {
+    "update": 34,
+    "loss": -625.1461181640625,
+    "negative_log_partition": -630.080810546875,
+    "geometry_kl": 4.93471097946167
+  },
+  {
+    "update": 35,
+    "loss": -311.66546630859375,
+    "negative_log_partition": -320.7117004394531,
+    "geometry_kl": 9.046233177185059
+  },
+  {
+    "update": 36,
+    "loss": -481.622314453125,
+    "negative_log_partition": -487.0469970703125,
+    "geometry_kl": 5.424680709838867
+  },
+  {
+    "update": 37,
+    "loss": -691.8502197265625,
+    "negative_log_partition": -696.665283203125,
+    "geometry_kl": 4.815080642700195
+  },
+  {
+    "update": 38,
+    "loss": 151.89910888671875,
+    "negative_log_partition": 141.50079345703125,
+    "geometry_kl": 10.398289680480957
+  },
+  {
+    "update": 39,
+    "loss": -425.22021484375,
+    "negative_log_partition": -435.43963623046875,
+    "geometry_kl": 10.219408988952637
+  },
+  {
+    "update": 40,
+    "loss": -111.35406494140625,
+    "negative_log_partition": -126.901611328125,
+    "geometry_kl": 15.54753303527832
+  },
+  {
+    "update": 41,
+    "loss": -239.85232543945312,
+    "negative_log_partition": -252.6951904296875,
+    "geometry_kl": 12.842903137207031
+  },
+  {
+    "update": 42,
+    "loss": -420.0857849121094,
+    "negative_log_partition": -439.550537109375,
+    "geometry_kl": 19.464740753173828
+  },
+  {
+    "update": 43,
+    "loss": -475.96337890625,
+    "negative_log_partition": -482.857177734375,
+    "geometry_kl": 6.893795967102051
+  },
+  {
+    "update": 44,
+    "loss": 275.7969665527344,
+    "negative_log_partition": 263.7765808105469,
+    "geometry_kl": 12.020340919494629
+  },
+  {
+    "update": 45,
+    "loss": -398.1141052246094,
+    "negative_log_partition": -417.97760009765625,
+    "geometry_kl": 19.86349105834961
+  },
+  {
+    "update": 46,
+    "loss": -180.29135131835938,
+    "negative_log_partition": -189.098876953125,
+    "geometry_kl": 8.807537078857422
+  },
+  {
+    "update": 47,
+    "loss": -459.35687255859375,
+    "negative_log_partition": -466.46044921875,
+    "geometry_kl": 7.1035308837890625
+  },
+  {
+    "update": 48,
+    "loss": 99.4752197265625,
+    "negative_log_partition": 87.20782470703125,
+    "geometry_kl": 12.2673921585083
+  },
+  {
+    "update": 49,
+    "loss": -746.293701171875,
+    "negative_log_partition": -754.598876953125,
+    "geometry_kl": 8.305163383483887
+  },
+  {
+    "update": 50,
+    "loss": -525.7952880859375,
+    "negative_log_partition": -538.218017578125,
+    "geometry_kl": 12.422730445861816
+  },
+  {
+    "update": 51,
+    "loss": -256.58026123046875,
+    "negative_log_partition": -264.14971923828125,
+    "geometry_kl": 7.569517612457275
+  },
+  {
+    "update": 52,
+    "loss": -506.7157287597656,
+    "negative_log_partition": -515.69677734375,
+    "geometry_kl": 8.981034278869629
+  },
+  {
+    "update": 53,
+    "loss": -46.553321838378906,
+    "negative_log_partition": -53.15301513671875,
+    "geometry_kl": 6.599689483642578
+  },
+  {
+    "update": 54,
+    "loss": -420.911865234375,
+    "negative_log_partition": -429.2376708984375,
+    "geometry_kl": 8.325806617736816
+  },
+  {
+    "update": 55,
+    "loss": -555.6644287109375,
+    "negative_log_partition": -564.2731323242188,
+    "geometry_kl": 8.608643531799316
+  },
+  {
+    "update": 56,
+    "loss": -345.8046875,
+    "negative_log_partition": -355.88568115234375,
+    "geometry_kl": 10.080988883972168
+  },
+  {
+    "update": 57,
+    "loss": -551.5376586914062,
+    "negative_log_partition": -558.5863037109375,
+    "geometry_kl": 7.048608303070068
+  },
+  {
+    "update": 58,
+    "loss": 34.258636474609375,
+    "negative_log_partition": 13.542823791503906,
+    "geometry_kl": 20.71575927734375
+  },
+  {
+    "update": 59,
+    "loss": -439.5550537109375,
+    "negative_log_partition": -453.2318115234375,
+    "geometry_kl": 13.676730155944824
+  },
+  {
+    "update": 60,
+    "loss": 707.5874633789062,
+    "negative_log_partition": 691.6553955078125,
+    "geometry_kl": 15.931974411010742
+  },
+  {
+    "update": 61,
+    "loss": -331.823486328125,
+    "negative_log_partition": -344.9106750488281,
+    "geometry_kl": 13.087163925170898
+  },
+  {
+    "update": 62,
+    "loss": -332.2338562011719,
+    "negative_log_partition": -342.7762145996094,
+    "geometry_kl": 10.542362213134766
+  },
+  {
+    "update": 63,
+    "loss": -54.90879821777344,
+    "negative_log_partition": -71.67726135253906,
+    "geometry_kl": 16.768489837646484
+  },
+  {
+    "update": 64,
+    "loss": -265.942138671875,
+    "negative_log_partition": -275.6472473144531,
+    "geometry_kl": 9.70515251159668
+  }
+]

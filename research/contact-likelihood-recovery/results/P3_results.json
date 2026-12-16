@@ -293,5 +293,15 @@
     "sha256": "3514d9caef143865da754faaced013c12becc0a803da130584c696851c6c052d",
     "shape": "geometry [256,12], contact states [256,2,196], lengths [256]",
     "source": "corrected P3 posterior inference on the recorded fixed-panel motions; used only for causal intervention tests"
+  },
+  "training_logs": {
+    "history.json": {
+      "path": "research/contact-likelihood-recovery/results/P3_history.json",
+      "sha256": "721b80ca73bf6b9344381a853cbc07f2ab61851f4fa3fb2b250160befdaac145"
+    },
+    "adaptation.json": {
+      "path": "research/contact-likelihood-recovery/results/P3_adaptation.json",
+      "sha256": "af524acab2b99440e08319394b031b9cb4d4ac2b2872b48ea331ca53cbf93320"
+    }
   }
 }
