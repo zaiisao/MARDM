@@ -1,0 +1,650 @@
+{
+  "sampling": {
+    "batch_size": 4,
+    "batches": 4,
+    "timesteps": [
+      0,
+      4,
+      9,
+      19,
+      29,
+      39,
+      49
+    ],
+    "seed": 2026121601,
+    "records_per_configuration": 28,
+    "matched_batches_verified": true
+  },
+  "configurations": {
+    "old_common_init": {
+      "generator": {
+        "mean_norms": {
+          "A": 0.009883840829557176,
+          "B": 0.0018012233558746956,
+          "-C": 0.0,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": -0.03657571232558009,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        },
+        "mean_B_over_A_per_record": 0.7401683064829806,
+        "ratio_of_mean_norms_B_over_A": 0.18223921114636116
+      },
+      "geometry_posterior": {
+        "mean_norms": {
+          "A": 3.3291748750900463e-07,
+          "B": 3.0079164216515776e-08,
+          "-C": 257.304342019233,
+          "D": 94.41446809207335
+        },
+        "mean_cosines": {
+          "A:B": -0.14351500918032764,
+          "A:-C": -0.11919199398396646,
+          "A:D": 0.18891401133963542,
+          "B:-C": -0.10252534913636424,
+          "B:D": 0.015299046455299763,
+          "-C:D": -0.5010788290943338
+        },
+        "mean_B_over_minusC": 1.270631745045185e-10
+      },
+      "geometry_population": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 0.0,
+          "D": 368.19049525006824
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "contact_prior": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 331.3694347163766,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "physical_tolerances": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 618.1053787754231,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      }
+    },
+    "nelbo_common_init": {
+      "generator": {
+        "mean_norms": {
+          "A": 74307.6959717767,
+          "B": 20506.296030769518,
+          "-C": 0.0,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": -0.03657691735590733,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        },
+        "mean_B_over_A_per_record": 1364.5509830103624,
+        "ratio_of_mean_norms_B_over_A": 0.2759646327691031
+      },
+      "geometry_posterior": {
+        "mean_norms": {
+          "A": 2.2258827342805474,
+          "B": 0.8486406236428092,
+          "-C": 514.608684038466,
+          "D": 188.8289361841467
+        },
+        "mean_cosines": {
+          "A:B": -0.14348766718950612,
+          "A:-C": -0.11919198954522885,
+          "A:D": 0.18891402177745636,
+          "B:-C": -0.10254053052919733,
+          "B:D": 0.015304483085854454,
+          "-C:D": -0.5010788290943338
+        },
+        "mean_B_over_minusC": 0.0018145263397426952
+      },
+      "geometry_population": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 0.0,
+          "D": 736.3809905001365
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "contact_prior": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 662.7388694327532,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "physical_tolerances": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 1236.2107575508462,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      }
+    },
+    "old_j3_raw_1000": {
+      "generator": {
+        "mean_norms": {
+          "A": 0.010750644493244851,
+          "B": 0.007149482937550524,
+          "-C": 0.0,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": 0.12060262081295986,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        },
+        "mean_B_over_A_per_record": 1.4806102130699055,
+        "ratio_of_mean_norms_B_over_A": 0.6650283098881085
+      },
+      "geometry_posterior": {
+        "mean_norms": {
+          "A": 6.270740486372853e-07,
+          "B": 5.3708416425896154e-08,
+          "-C": 343.6750359277298,
+          "D": 92.03218605744603
+        },
+        "mean_cosines": {
+          "A:B": -0.03329563486872442,
+          "A:-C": 0.054691879747204235,
+          "A:D": 0.02062835955742714,
+          "B:-C": 0.1392402667250698,
+          "B:D": -0.04539496125857249,
+          "-C:D": -0.4529884003878371
+        },
+        "mean_B_over_minusC": 1.5852758670345705e-10
+      },
+      "geometry_population": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 0.0,
+          "D": 437.03647197044677
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "contact_prior": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 279.73066532721253,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "physical_tolerances": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 614.4618798471721,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      }
+    },
+    "nelbo_j3_raw_1000": {
+      "generator": {
+        "mean_norms": {
+          "A": 142777.9567284003,
+          "B": 2368.631574001228,
+          "-C": 0.0,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": 0.017191872195838218,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        },
+        "mean_B_over_A_per_record": 40.32721896964257,
+        "ratio_of_mean_norms_B_over_A": 0.01658961669066999
+      },
+      "geometry_posterior": {
+        "mean_norms": {
+          "A": 2.1468121689476454,
+          "B": 0.12030827631131065,
+          "-C": 725.546489913125,
+          "D": 176.14273806397267
+        },
+        "mean_cosines": {
+          "A:B": -0.03835578958461109,
+          "A:-C": -0.06361254708367713,
+          "A:D": 0.14911668984320217,
+          "B:-C": 0.009323371188763576,
+          "B:D": -0.06799820628240058,
+          "-C:D": -0.46893797904056955
+        },
+        "mean_B_over_minusC": 0.0001756650539939978
+      },
+      "geometry_population": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 0.0,
+          "D": 931.1690973989537
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "contact_prior": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 561.2895934501944,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      },
+      "physical_tolerances": {
+        "mean_norms": {
+          "A": 0.0,
+          "B": 0.0,
+          "-C": 1229.7191478196883,
+          "D": 0.0
+        },
+        "mean_cosines": {
+          "A:B": null,
+          "A:-C": null,
+          "A:D": null,
+          "B:-C": null,
+          "B:D": null,
+          "-C:D": null
+        }
+      }
+    }
+  },
+  "by_timestep": {
+    "old_common_init": {
+      "0": {
+        "generator_A_norm": 0.0017929218451014364,
+        "generator_B_norm": 0.0072497527690697176,
+        "generator_B_over_A": 4.043540876517992,
+        "generator_AB_cosine": -0.03357566606512205,
+        "geometry_B_norm": 6.576177820643832e-08,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 2.555797453333405e-10,
+        "geometry_B_minusC_cosine": -0.10198961663092185
+      },
+      "4": {
+        "generator_A_norm": 0.0029411300511792294,
+        "generator_B_norm": 0.002145246312218685,
+        "generator_B_over_A": 0.7293952579072661,
+        "generator_AB_cosine": -0.040847047459836854,
+        "geometry_B_norm": 2.671895263910037e-08,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 1.0384182571277085e-10,
+        "geometry_B_minusC_cosine": -0.07270076992315821
+      },
+      "9": {
+        "generator_A_norm": 0.00431865713996734,
+        "generator_B_norm": 0.0010009604586374101,
+        "generator_B_over_A": 0.2317758567527729,
+        "generator_AB_cosine": -0.05680301001056361,
+        "geometry_B_norm": 2.477656254506697e-08,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 9.629282720466089e-11,
+        "geometry_B_minusC_cosine": -0.1419992886108416
+      },
+      "19": {
+        "generator_A_norm": 0.006954242831288151,
+        "generator_B_norm": 0.0006924348222283876,
+        "generator_B_over_A": 0.09957012417125018,
+        "generator_AB_cosine": -0.052188533107865205,
+        "geometry_B_norm": 2.7639973203685943e-08,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 1.0742132443928952e-10,
+        "geometry_B_minusC_cosine": -0.0626456201126912
+      },
+      "29": {
+        "generator_A_norm": 0.010767656264911362,
+        "generator_B_norm": 0.0007158189818704586,
+        "generator_B_over_A": 0.0664786248984473,
+        "generator_AB_cosine": -0.03389003694829852,
+        "geometry_B_norm": 3.014547514278294e-08,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 1.1715882797084561e-10,
+        "geometry_B_minusC_cosine": -0.11855241666081875
+      },
+      "39": {
+        "generator_A_norm": 0.01783156791364828,
+        "generator_B_norm": 0.0006579542184574034,
+        "generator_B_over_A": 0.036898281836102886,
+        "generator_AB_cosine": -0.014462656464732625,
+        "geometry_B_norm": 2.8761746560772417e-08,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 1.1178103849729258e-10,
+        "geometry_B_minusC_cosine": -0.09937422539386312
+      },
+      "49": {
+        "generator_A_norm": 0.024580709760804436,
+        "generator_B_norm": 0.00014639592864080736,
+        "generator_B_over_A": 0.005955724227062203,
+        "generator_AB_cosine": -0.024263036222641757,
+        "geometry_B_norm": 6.749661217763453e-09,
+        "geometry_minusC_norm": 257.304342019233,
+        "geometry_B_over_minusC": 2.6232208771894446e-11,
+        "geometry_B_minusC_cosine": -0.12041550662225495
+      }
+    },
+    "nelbo_common_init": {
+      "0": {
+        "generator_A_norm": 498439.2309609468,
+        "generator_B_norm": 3291.7290572067313,
+        "generator_B_over_A": 0.006604072979690159,
+        "generator_AB_cosine": -0.033588571236772155,
+        "geometry_B_norm": 0.02985859722021407,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 5.8021945890796894e-05,
+        "geometry_B_minusC_cosine": -0.10201259810209834
+      },
+      "4": {
+        "generator_A_norm": 17643.520359468348,
+        "generator_B_norm": 5203.632652292139,
+        "generator_B_over_A": 0.29493165458329995,
+        "generator_AB_cosine": -0.04084124068998517,
+        "geometry_B_norm": 0.06480320034090702,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 0.00012592714105085545,
+        "geometry_B_minusC_cosine": -0.07274491024817122
+      },
+      "9": {
+        "generator_A_norm": 3056.113601046717,
+        "generator_B_norm": 6190.976063756328,
+        "generator_B_over_A": 2.0257676487012533,
+        "generator_AB_cosine": -0.05679379931610869,
+        "geometry_B_norm": 0.15321634546902166,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 0.0002977336959544372,
+        "geometry_B_minusC_cosine": -0.1420622146904614
+      },
+      "19": {
+        "generator_A_norm": 601.4180254301315,
+        "generator_B_norm": 10569.010675361618,
+        "generator_B_over_A": 17.573485044454245,
+        "generator_AB_cosine": -0.052191952565972526,
+        "geometry_B_norm": 0.42186532356522516,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 0.0008197788662534337,
+        "geometry_B_minusC_cosine": -0.06263096503331851
+      },
+      "29": {
+        "generator_A_norm": 262.6198203361883,
+        "generator_B_norm": 21042.279393206423,
+        "generator_B_over_A": 80.12449085628612,
+        "generator_AB_cosine": -0.03389217205431798,
+        "geometry_B_norm": 0.8861193108359403,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 0.0017219284056421106,
+        "geometry_B_minusC_cosine": -0.11853461678257533
+      },
+      "39": {
+        "generator_A_norm": 142.74888879312414,
+        "generator_B_norm": 41361.839280138105,
+        "generator_B_over_A": 289.7524431176546,
+        "generator_AB_cosine": -0.014468351290623193,
+        "geometry_B_norm": 1.80803006427763,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 0.003513407605345586,
+        "geometry_B_minusC_cosine": -0.099413560798352
+      },
+      "49": {
+        "generator_A_norm": 8.220146415530795,
+        "generator_B_norm": 55884.60509342527,
+        "generator_B_over_A": 6798.4926628361845,
+        "generator_AB_cosine": -0.024262334337571596,
+        "geometry_B_norm": 2.576591523790727,
+        "geometry_minusC_norm": 514.608684038466,
+        "geometry_B_over_minusC": 0.005006894760443125,
+        "geometry_B_minusC_cosine": -0.1203848480494045
+      }
+    },
+    "old_j3_raw_1000": {
+      "0": {
+        "generator_A_norm": 0.004870430563324512,
+        "generator_B_norm": 0.035184556661322045,
+        "generator_B_over_A": 7.224116267311156,
+        "generator_AB_cosine": 0.41067127582219565,
+        "geometry_B_norm": 2.5079804582890443e-07,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 7.297534578032134e-10,
+        "geometry_B_minusC_cosine": 0.15825890166968637
+      },
+      "4": {
+        "generator_A_norm": 0.004485279700241981,
+        "generator_B_norm": 0.009052972114712206,
+        "generator_B_over_A": 2.018374041249601,
+        "generator_AB_cosine": 0.2661478466801178,
+        "geometry_B_norm": 7.174236302011421e-08,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 2.0875057982157497e-10,
+        "geometry_B_minusC_cosine": 0.10365775836456737
+      },
+      "9": {
+        "generator_A_norm": 0.005281558544757639,
+        "generator_B_norm": 0.0035853872939710456,
+        "generator_B_over_A": 0.6788502415692852,
+        "generator_AB_cosine": 0.13170177066796437,
+        "geometry_B_norm": 3.003214500712956e-08,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 8.738529677042039e-11,
+        "geometry_B_minusC_cosine": 0.15606929837251518
+      },
+      "19": {
+        "generator_A_norm": 0.007519400625378333,
+        "generator_B_norm": 0.001332015588415416,
+        "generator_B_over_A": 0.1771438515883567,
+        "generator_AB_cosine": 0.025951742006977505,
+        "geometry_B_norm": 1.2747365671267131e-08,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 3.709133436723559e-11,
+        "geometry_B_minusC_cosine": 0.14949907064396634
+      },
+      "29": {
+        "generator_A_norm": 0.010900726628192347,
+        "generator_B_norm": 0.0006203387987631173,
+        "generator_B_over_A": 0.05690802273297512,
+        "generator_AB_cosine": 0.00043583045349377916,
+        "geometry_B_norm": 6.79116639910447e-09,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 1.976042973494461e-11,
+        "geometry_B_minusC_cosine": 0.10345469474759886
+      },
+      "39": {
+        "generator_A_norm": 0.017116143861840825,
+        "generator_B_norm": 0.00023948710148409777,
+        "generator_B_over_A": 0.013991884119297252,
+        "generator_AB_cosine": 0.00017445315434302217,
+        "geometry_B_norm": 3.2405617895419646e-09,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 9.429145124824867e-12,
+        "geometry_B_minusC_cosine": 0.15828190653176394
+      },
+      "49": {
+        "generator_A_norm": 0.025080971528978327,
+        "generator_B_norm": 3.1623004185735036e-05,
+        "generator_B_over_A": 0.0012608364930839343,
+        "generator_AB_cosine": 0.009135426905626836,
+        "geometry_B_norm": 6.072672652112998e-10,
+        "geometry_minusC_norm": 343.6750359277298,
+        "geometry_B_over_minusC": 1.7669810190665109e-12,
+        "geometry_B_minusC_cosine": 0.14546023674539063
+      }
+    },
+    "nelbo_j3_raw_1000": {
+      "0": {
+        "generator_A_norm": 973359.2164743365,
+        "generator_B_norm": 3110.206153896919,
+        "generator_B_over_A": 0.0031953323102673088,
+        "generator_AB_cosine": 0.1115639007594147,
+        "geometry_B_norm": 0.12851060022530988,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 0.00017712248906434294,
+        "geometry_B_minusC_cosine": -0.23679417968400482
+      },
+      "4": {
+        "generator_A_norm": 21426.21510800287,
+        "generator_B_norm": 3920.1263157201233,
+        "generator_B_over_A": 0.18295934657427776,
+        "generator_AB_cosine": 0.05187496360239677,
+        "geometry_B_norm": 0.27379065138660424,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 0.00037735783329251196,
+        "geometry_B_minusC_cosine": -0.12154267218062402
+      },
+      "9": {
+        "generator_A_norm": 3472.198829160001,
+        "generator_B_norm": 2815.120541641786,
+        "generator_B_over_A": 0.8107601782478637,
+        "generator_AB_cosine": 0.00951838667259964,
+        "geometry_B_norm": 0.180085636962476,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 0.0002482068888294656,
+        "geometry_B_minusC_cosine": -0.017270449889205307
+      },
+      "19": {
+        "generator_A_norm": 712.0395848263004,
+        "generator_B_norm": 1773.9713040592735,
+        "generator_B_over_A": 2.4913942172077803,
+        "generator_AB_cosine": -0.03232136757005246,
+        "geometry_B_norm": 0.07481666350236835,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 0.00010311766998049525,
+        "geometry_B_minusC_cosine": 0.0403701531217419
+      },
+      "29": {
+        "generator_A_norm": 313.9142351201813,
+        "generator_B_norm": 1528.6937253632323,
+        "generator_B_over_A": 4.869781470018318,
+        "generator_AB_cosine": -0.01062912913156121,
+        "geometry_B_norm": 0.057977088157157054,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 7.990816434671067e-05,
+        "geometry_B_minusC_cosine": 0.11871396328364431
+      },
+      "39": {
+        "generator_A_norm": 153.99598395405582,
+        "generator_B_norm": 1602.3439465849167,
+        "generator_B_over_A": 10.405102168527788,
+        "generator_AB_cosine": -0.006213283016615557,
+        "geometry_B_norm": 0.061029720561159934,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 8.411552038308043e-05,
+        "geometry_B_minusC_cosine": 0.15592329703112257
+      },
+      "49": {
+        "generator_A_norm": 8.116883402397276,
+        "generator_B_norm": 1829.9590307423448,
+        "generator_B_over_A": 225.45094465714226,
+        "generator_AB_cosine": -0.0034503659453143723,
+        "geometry_B_norm": 0.06594757338409911,
+        "geometry_minusC_norm": 725.546489913125,
+        "geometry_B_over_minusC": 9.089365643819116e-05,
+        "geometry_B_minusC_cosine": 0.12586348663867042
+      }
+    }
+  }
+}
