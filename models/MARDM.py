@@ -149,10 +149,12 @@ class MARDM(nn.Module):
 
         rand_time = uniform((b,), device=device)
         rand_mask_probs = cosine_schedule(rand_time)
-        num_masked = (l * rand_mask_probs).round().clamp(min=1)
-        batch_randperm = torch.rand((b, l), device=device).argsort(dim=-1)
-        mask = batch_randperm < num_masked.unsqueeze(-1)
-        mask &= non_pad_mask
+        num_masked = (m_lens * rand_mask_probs).round().clamp(min=1)
+        num_masked = torch.minimum(num_masked, m_lens)
+        priorities = torch.rand((b, l), device=device)
+        priorities = priorities.masked_fill(~non_pad_mask, float('inf'))
+        ranks = priorities.argsort(dim=-1).argsort(dim=-1)
+        mask = ranks < num_masked.unsqueeze(-1)
         mask_rlatents = get_mask_subset_prob(mask, 0.1)
         rand_latents = torch.randn_like(input)
         input = torch.where(mask_rlatents.unsqueeze(-1), rand_latents, input)
