@@ -10,6 +10,11 @@ from .geometry import (
     support_point_positions,
 )
 from .likelihood import PhysicalObservationLikelihood, PhysicalObservationLikelihoodMixin
+from .geometry_distributions import (
+    GeometryEncoder,
+    TextGeometryPopulation,
+    full_covariance_kl,
+)
 
 __all__ = [
     "FPS",
@@ -23,4 +28,7 @@ __all__ = [
     "load_support_geometry",
     "PhysicalObservationLikelihood",
     "PhysicalObservationLikelihoodMixin",
+    "GeometryEncoder",
+    "TextGeometryPopulation",
+    "full_covariance_kl",
 ]
