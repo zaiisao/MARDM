@@ -1,0 +1,169 @@
+{
+  "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+  "checkpoint_sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+  "P3_initial_checkpoint_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "tolerance_values_by_checkpoint_step": {
+    "0": {
+      "air_height_mean": 0.1011781394481659,
+      "air_height_sd": 0.05969356745481491,
+      "contact_height_sd": 0.029524579644203186,
+      "flat_pitch_sd": 0.12564320862293243,
+      "other_pitch_mean": -0.31079715490341187,
+      "other_pitch_sd": 0.26590341329574585,
+      "stick_speed_sd": 0.048216287046670914,
+      "slide_speed_sd": 0.17668208479881287,
+      "free_speed_sd": 0.4932849705219269
+    },
+    "100": {
+      "air_height_mean": 0.10117979347705841,
+      "air_height_sd": 0.05969451740384102,
+      "contact_height_sd": 0.029522918164730072,
+      "flat_pitch_sd": 0.12563660740852356,
+      "other_pitch_mean": -0.31084969639778137,
+      "other_pitch_sd": 0.2659159302711487,
+      "stick_speed_sd": 0.04821400344371796,
+      "slide_speed_sd": 0.1766858696937561,
+      "free_speed_sd": 0.49330267310142517
+    },
+    "300": {
+      "air_height_mean": 0.101188063621521,
+      "air_height_sd": 0.05969861522316933,
+      "contact_height_sd": 0.02951759658753872,
+      "flat_pitch_sd": 0.12561506032943726,
+      "other_pitch_mean": -0.31099703907966614,
+      "other_pitch_sd": 0.2659497857093811,
+      "stick_speed_sd": 0.04820659011602402,
+      "slide_speed_sd": 0.1766967922449112,
+      "free_speed_sd": 0.49335500597953796
+    },
+    "1000": {
+      "air_height_mean": 0.1012159213423729,
+      "air_height_sd": 0.05971294641494751,
+      "contact_height_sd": 0.029498541727662086,
+      "flat_pitch_sd": 0.12553773820400238,
+      "other_pitch_mean": -0.31155407428741455,
+      "other_pitch_sd": 0.266072541475296,
+      "stick_speed_sd": 0.0481804721057415,
+      "slide_speed_sd": 0.17673759162425995,
+      "free_speed_sd": 0.49354663491249084
+    }
+  },
+  "tolerance_absolute_and_relative_percent_change_step0_to_1000": {
+    "air_height_mean": {
+      "absolute": 3.778189420700073e-05,
+      "relative_percent": 0.03734195391718643
+    },
+    "air_height_sd": {
+      "absolute": 1.9378960132598877e-05,
+      "relative_percent": 0.03246406766904624
+    },
+    "contact_height_sd": {
+      "absolute": -2.603791654109955e-05,
+      "relative_percent": -0.08819064269459226
+    },
+    "flat_pitch_sd": {
+      "absolute": -0.00010547041893005371,
+      "relative_percent": -0.08394438512516882
+    },
+    "other_pitch_mean": {
+      "absolute": -0.0007569193840026855,
+      "relative_percent": -0.24354128474500275
+    },
+    "other_pitch_sd": {
+      "absolute": 0.0001691281795501709,
+      "relative_percent": 0.06360511790875786
+    },
+    "stick_speed_sd": {
+      "absolute": -3.581494092941284e-05,
+      "relative_percent": -0.07427975715912302
+    },
+    "slide_speed_sd": {
+      "absolute": 5.550682544708252e-05,
+      "relative_percent": 0.0314162160302149
+    },
+    "free_speed_sd": {
+      "absolute": 0.00026166439056396484,
+      "relative_percent": 0.053045279341697206
+    }
+  },
+  "logged_tolerance_values_by_step": {
+    "100": {
+      "air_height_mean": 0.10117978602647781,
+      "air_height_sd": 0.05969451740384102,
+      "contact_height_sd": 0.02952292002737522,
+      "flat_pitch_sd": 0.12563660740852356,
+      "other_pitch_mean": -0.31084969639778137,
+      "other_pitch_sd": 0.26591596007347107,
+      "stick_speed_sd": 0.04821400344371796,
+      "slide_speed_sd": 0.1766858547925949,
+      "free_speed_sd": 0.49330267310142517
+    },
+    "300": {
+      "air_height_mean": 0.101188063621521,
+      "air_height_sd": 0.05969861522316933,
+      "contact_height_sd": 0.02951759845018387,
+      "flat_pitch_sd": 0.12561504542827606,
+      "other_pitch_mean": -0.31099703907966614,
+      "other_pitch_sd": 0.2659497857093811,
+      "stick_speed_sd": 0.04820659011602402,
+      "slide_speed_sd": 0.1766967922449112,
+      "free_speed_sd": 0.49335500597953796
+    },
+    "1000": {
+      "air_height_mean": 0.1012159213423729,
+      "air_height_sd": 0.05971294641494751,
+      "contact_height_sd": 0.029498541727662086,
+      "flat_pitch_sd": 0.12553773820400238,
+      "other_pitch_mean": -0.31155407428741455,
+      "other_pitch_sd": 0.266072541475296,
+      "stick_speed_sd": 0.0481804721057415,
+      "slide_speed_sd": 0.17673759162425995,
+      "free_speed_sd": 0.49354663491249084
+    }
+  },
+  "historical_scheme1": {
+    "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+    "learning_rates": {
+      "generator": 0.0001,
+      "geometry_posterior": 1e-05,
+      "geometry_population": 1e-05,
+      "contact_prior": 1e-05,
+      "physical_tolerances": 1e-06
+    },
+    "tolerances_requires_grad_before_first_update": "all posterior parameters requires_grad_(joint) before the loop; J3 joint=True",
+    "lr_warmup": "all optimizer groups linearly ramp as min(1, step/75) immediately before optimizer.step; no tolerance freeze",
+    "config": {
+      "arm": "J3",
+      "device": "cuda:0",
+      "output": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3",
+      "updates": 1000,
+      "batch_size": 4,
+      "seed": 2026121601,
+      "lr_generator": 0.0001,
+      "lr_posterior": 1e-05,
+      "lr_tolerance": 1e-06,
+      "save_steps": [
+        100,
+        300,
+        1000
+      ],
+      "resume": null
+    }
+  },
+  "new_train_physmard": {
+    "parameter_groups": {
+      "generator": 0.0001,
+      "geometry_posterior": 1e-05,
+      "geometry_population": 1e-05,
+      "contact_prior": 1e-05,
+      "physical_tolerances": 1e-06
+    },
+    "schedule": "parameters enabled before optimizer construction; no warmup/freeze scheduler in train_physmard.py"
+  },
+  "manuscript_source_note": {
+    "available_pdf": "repository PDF is identified by prior workspace audit as an earlier 27-page draft, not the later authoritative manuscript",
+    "available_draft": "Sec. 6.3 treats physical tolerances as calibrated constants; ordered procedure fits calibration before generator training; no Scheme 1 numeric tolerance warmup/freeze is specified in that PDF",
+    "other_workspace_recommendation": "later reconciliation notes recommend smaller posterior LR and tolerance warmup/freeze, but do not define an executable schedule"
+  },
+  "historical_vs_new_schedule_preserved": false
+}

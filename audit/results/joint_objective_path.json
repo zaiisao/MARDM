@@ -1,0 +1,102 @@
+{
+  "clip_id": "004822",
+  "frames": 196,
+  "device": "cpu",
+  "matched_randomness": {
+    "geometry_max_abs": 0.0,
+    "path_equal": true,
+    "negative_log_measurement_abs_diff": 0.0,
+    "kl_floor_abs_diff": 0.0
+  },
+  "shared_helper_values": {
+    "negative_log_measurement": 499.3434143066406,
+    "kl_floor_D": 5.420763969421387
+  },
+  "train_physmard_duplicate_values": {
+    "negative_log_measurement": 499.3434143066406,
+    "kl_floor_D": 5.420763969421387
+  },
+  "C_D_gradient_norms_helper": {
+    "-C": {
+      "geometry_posterior": 146.45838928222656,
+      "geometry_population": 0.0,
+      "contact_prior": 2337.559326171875,
+      "physical_tolerances": 790.7001953125
+    },
+    "D": {
+      "geometry_posterior": 129.01853942871094,
+      "geometry_population": 736.5130004882812,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    }
+  },
+  "C_D_gradient_norms_duplicate": {
+    "-C": {
+      "geometry_posterior": 146.45838928222656,
+      "geometry_population": 0.0,
+      "contact_prior": 2337.559326171875,
+      "physical_tolerances": 790.7001953125
+    },
+    "D": {
+      "geometry_posterior": 129.01853942871094,
+      "geometry_population": 736.5130004882812,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    }
+  },
+  "C_D_gradient_norm_absolute_differences": {
+    "-C": {
+      "geometry_posterior": 0.0,
+      "geometry_population": 0.0,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    },
+    "D": {
+      "geometry_posterior": 0.0,
+      "geometry_population": 0.0,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    }
+  },
+  "real_checkpoint_A_B_values": {
+    "A_native": 0.002990873297676444,
+    "B_physics": 0.00023498455993831158
+  },
+  "gradient_norms_by_term_and_parameter_group": {
+    "A": {
+      "generator": 0.010329493321478367,
+      "geometry_posterior": 2.0843700099248963e-07,
+      "geometry_population": 0.0,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    },
+    "B": {
+      "generator": 0.000982932047918439,
+      "geometry_posterior": 2.629696815859006e-08,
+      "geometry_population": 0.0,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    },
+    "-C": {
+      "generator": 0.0,
+      "geometry_posterior": 146.45838928222656,
+      "geometry_population": 0.0,
+      "contact_prior": 2337.559326171875,
+      "physical_tolerances": 790.7001953125
+    },
+    "D": {
+      "generator": 0.0,
+      "geometry_posterior": 129.01853942871094,
+      "geometry_population": 736.5130004882812,
+      "contact_prior": 0.0,
+      "physical_tolerances": 0.0
+    }
+  },
+  "checkpoint_paths": {
+    "P3": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+    "base": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "P0": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "AE": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar"
+  },
+  "optimizer_step_performed": false
+}

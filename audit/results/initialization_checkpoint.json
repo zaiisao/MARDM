@@ -1,0 +1,95 @@
+{
+  "standalone_contact_conditioning": {
+    "ordered_weight_norm": 0.0,
+    "ordered_bias_norm": 0.0
+  },
+  "after_complete_mardm_construction": {
+    "ordered_weight_norm": 7.250892639160156,
+    "ordered_bias_norm": 0.0,
+    "geometry_attention_output_norm": 0.0
+  },
+  "reference_base_ema": {
+    "ordered_weight_present": false,
+    "ordered_bias_present": false,
+    "ordered_weight_norm": null,
+    "ordered_bias_norm": null
+  },
+  "p0_raw_delta": {
+    "ordered_weight_present": true,
+    "ordered_bias_present": true,
+    "ordered_weight_norm": 7.882501125335693,
+    "ordered_bias_norm": 0.02408677153289318
+  },
+  "p0_ema_delta": {
+    "ordered_weight_present": true,
+    "ordered_bias_present": true,
+    "ordered_weight_norm": 7.862015247344971,
+    "ordered_bias_norm": 0.02172160893678665
+  },
+  "j3_raw_delta": {
+    "ordered_weight_present": true,
+    "ordered_bias_present": true,
+    "ordered_weight_norm": 7.928164482116699,
+    "ordered_bias_norm": 0.032766733318567276
+  },
+  "j3_ema_delta": {
+    "ordered_weight_present": true,
+    "ordered_bias_present": true,
+    "ordered_weight_norm": 7.891201019287109,
+    "ordered_bias_norm": 0.03152008727192879
+  },
+  "conditioning_coverage": {
+    "conditioning_key_count": 25,
+    "base_key_count": 23,
+    "p0_delta_key_count": 14,
+    "random_conditioning_keys_not_in_base_or_p0_delta": [],
+    "p0_delta_metadata_matches_raw_keys": true,
+    "p0_trainable_count": 18,
+    "p0_frozen_conditioning_keys": [
+      "MARTransformer.0.geometry_cross_attn.attention.in_proj_bias",
+      "MARTransformer.0.geometry_cross_attn.attention.in_proj_weight",
+      "MARTransformer.0.geometry_cross_attn.attention.out_proj.bias",
+      "MARTransformer.0.geometry_cross_attn.attention.out_proj.weight",
+      "MARTransformer.0.geometry_cross_attn.norm.bias",
+      "MARTransformer.0.geometry_cross_attn.norm.weight",
+      "MARTransformer.0.geometry_cross_attn.output.bias",
+      "MARTransformer.0.geometry_cross_attn.output.weight",
+      "contact_adapter.geometry_projection.bias",
+      "contact_adapter.geometry_projection.weight",
+      "contact_adapter.geometry_side.weight"
+    ]
+  },
+  "after_loading_reference_base_checkpoint": {
+    "ordered_weight_key_in_checkpoint": false,
+    "ordered_weight_norm_left_from_model_initialization": 7.233251094818115,
+    "ordered_bias_key_in_checkpoint": false,
+    "ordered_bias_norm_left_from_model_initialization": 0.0,
+    "ordered_projection_missing_keys": [
+      "contact_adapter.ordered_state_projection.weight",
+      "contact_adapter.ordered_state_projection.bias"
+    ],
+    "geometry_attention_output_norm_from_base": 0.41324788331985474
+  },
+  "reconstruction_output_difference_after_same_base_and_p0_ema": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "uncovered_condition_keys_model_a": [],
+    "uncovered_condition_keys_model_b": []
+  },
+  "reconstruction_output_difference_after_same_base_p0_raw": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0
+  },
+  "reconstruction_output_difference_after_same_base_j3_raw": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0
+  },
+  "reconstruction_output_difference_after_same_base_j3_ema": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0
+  },
+  "j3_delta_key_counts": {
+    "raw": 18,
+    "ema": 18
+  }
+}

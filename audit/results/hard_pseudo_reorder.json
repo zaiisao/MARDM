@@ -1,0 +1,51 @@
+{
+  "permutation_new_position_to_old_token": [
+    2,
+    0,
+    3,
+    1
+  ],
+  "unreordered_vs_reordered_then_restored_max_abs_output": 0.14993497729301453,
+  "unreordered_vs_reordered_then_restored_mean_abs_output": 0.05330486595630646,
+  "aligned_correspondence": [
+    {
+      "reordered_position": 0,
+      "query_original_token": 2,
+      "attended_contact_token_window": [
+        0,
+        1
+      ],
+      "original_token_in_window": false
+    },
+    {
+      "reordered_position": 1,
+      "query_original_token": 0,
+      "attended_contact_token_window": [
+        0,
+        1,
+        2
+      ],
+      "original_token_in_window": true
+    },
+    {
+      "reordered_position": 2,
+      "query_original_token": 3,
+      "attended_contact_token_window": [
+        1,
+        2,
+        3
+      ],
+      "original_token_in_window": true
+    },
+    {
+      "reordered_position": 3,
+      "query_original_token": 1,
+      "attended_contact_token_window": [
+        2,
+        3
+      ],
+      "original_token_in_window": false
+    }
+  ],
+  "interpretation": "attention locality is computed in current query-index coordinates; contact keys remain in original token order"
+}
