@@ -11,6 +11,7 @@ from models.foot_contact.geometry import (
 )
 from utils.motion_process import recover_from_ric
 from utils.train_utils import lengths_to_mask
+from models.foot_contact.semantics import STICK, SLIDE, classify_contact_transitions
 
 FOOT_JOINTS = {"left": (7, 10), "right": (8, 11)}
 
@@ -107,6 +108,9 @@ class PhysMARD(MARDM):
         """Reference Eq. (51): standardized support height, pitch and velocity residuals."""
         batch, frames = joints.shape[:2]
         device, dtype = joints.device, joints.dtype
+        # Stop the direct measurement-residual path; geometry-conditioned generation
+        # still carries its separate gradient to the geometry posterior.
+        geometry = geometry.detach()
         def fixed_scale(name):
             return torch.as_tensor(contact_calibration[name], device=device, dtype=dtype).detach()
 
@@ -168,15 +172,9 @@ class PhysMARD(MARDM):
                 3, destination[..., None, None].expand(-1, -1, -1, 1, 3)
             ).squeeze(3)
             velocity = (current_xyz[..., (0, 2)] - previous_xyz[..., (0, 2)]) / 0.05
-            same_region = (
-                (((previous >= 1) & (previous <= 2)) & ((current >= 1) & (current <= 2)))
-                | (((previous >= 3) & (previous <= 4)) & ((current >= 3) & (current <= 4)))
-                | ((previous >= 5) & (current >= 5))
-            )
-            sticking = (previous == current) & (
-                (current == 1) | (current == 3) | (current == 5)
-            )
-            sliding = same_region & ~sticking
+            transition_class = classify_contact_transitions(previous, current)
+            sticking = transition_class == STICK
+            sliding = transition_class == SLIDE
             scale = torch.where(
                 sticking, fixed_scale("stick_speed_sd"),
                 torch.where(sliding, fixed_scale("slide_speed_sd"), fixed_scale("free_speed_sd")),

@@ -5,6 +5,7 @@ from torch.nn import functional as F
 from torch.distributions import Normal
 
 from .geometry import FPS, foot_frame, flat_ankle_to_toe_angle, support_point_positions
+from .semantics import SLIDE, STICK, classify_contact_transitions
 
 
 class PhysicalObservationLikelihoodMixin:
@@ -64,14 +65,11 @@ class PhysicalObservationLikelihoodMixin:
         chosen_point = support_ids[None, None, :].expand(b, t - 1, -1)
         vi = torch.gather(v[:, :, None].expand(-1, -1, 7, -1, -1), 3,
                           chosen_point[..., None, None].expand(-1, -1, -1, 1, 2)).squeeze(3)
-        # transition class determined by state pair: sticking self-transition, sliding
-        # within same region pair, otherwise free. region state pairs are 1/2, 3/4, 5/6.
         prev = torch.arange(7, device=ankle.device)[:, None]
         cur = torch.arange(7, device=ankle.device)[None, :]
-        groups = torch.tensor([0, 1, 1, 2, 2, 3, 3], device=ankle.device)
-        same_group = groups[:, None] == groups[None, :]
-        stick = (prev == cur) & (cur != 0)
-        slide = same_group & ~stick & (cur != 0) & (prev != 0)
+        transition_class = classify_contact_transitions(prev, cur)
+        stick = transition_class == STICK
+        slide = transition_class == SLIDE
         sd = torch.where(stick, sc['stick_speed_sd'], torch.where(slide, sc['slide_speed_sd'], sc['free_speed_sd']))
         edge_ll = Normal(0., sd[None, None, :, :, None]).log_prob(vi[:, :, None]).sum(-1)
         # Zero first-frame velocity is represented by no edge term at t=1.
