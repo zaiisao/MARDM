@@ -125,6 +125,7 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
     episode_lengths = {state: [] for state in range(7)}
     transition_denominator = 0
     geometry_means, geometry_sds = [], []
+    population_means, population_sds = [], []
     count = 0
     with torch.no_grad():
         for start in range(0, len(rows), batch_size):
@@ -172,11 +173,16 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
             transition_denominator += int(valid_steps.sum())
             geometry_means.append(details['q_mu'].cpu())
             geometry_sds.append(torch.diagonal(details['q_chol'] @ details['q_chol'].transpose(-1, -2), dim1=-2, dim2=-1).sqrt().cpu())
+            population_means.append(details['p_mu'].cpu())
+            population_sds.append(torch.diagonal(details['p_chol'] @ details['p_chol'].transpose(-1, -2), dim1=-2, dim2=-1).sqrt().cpu())
             count += len(ix)
     result = {k: v / max(1, count) for k, v in metric_sums.items()}
     qmu = torch.cat(geometry_means); qsd = torch.cat(geometry_sds)
+    pmu = torch.cat(population_means); psd = torch.cat(population_sds)
     result['geometry_mean_mean'] = qmu.mean(0).tolist()
     result['geometry_sd_mean'] = qsd.mean(0).tolist()
+    result['population_geometry_mean_mean'] = pmu.mean(0).tolist()
+    result['population_geometry_sd_mean'] = psd.mean(0).tolist()
     result['state_occupancy'] = (state_counts / state_counts.sum().clamp_min(1)).tolist()
     result['transition_matrix'] = (edge_counts / edge_counts.sum(1, keepdim=True).clamp_min(1e-12)).tolist()
     result['transition_rate_per_frame'] = float((edge_counts.sum() - edge_counts.diag().sum()) / max(1, transition_denominator))
