@@ -30,8 +30,9 @@ def load_generator(model, base_checkpoint, p0_checkpoint, p0_variant='ema'):
     if invalid or incompatible.unexpected_keys:
         raise RuntimeError(f'incompatible MARDM initializer: missing={invalid}, '
                            f'unexpected={incompatible.unexpected_keys}')
-    load_contact_conditioning_checkpoint(model, p0_checkpoint, p0_variant)
-    return base
+    p0 = torch.load(p0_checkpoint, map_location='cpu', weights_only=False)
+    load_contact_conditioning_checkpoint(model, p0, p0_variant)
+    return p0
 
 
 def motion_feet(motion, lengths, mean, std):
