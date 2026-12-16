@@ -1,0 +1,22 @@
+{
+  "arm": "J3",
+  "objective": "NELBO-inspired A+B-C+D",
+  "base_commit": "0614f35a414992062a3ea3b43a12d2554de028e0",
+  "dataset": "HumanML3D train split",
+  "updates": 1000,
+  "batch_size": 4,
+  "seed": 2026121601,
+  "learning_rates": {
+    "generator": 0.0001,
+    "geometry_posterior": 0.00001,
+    "geometry_population": 0.00001,
+    "contact_prior": 0.00001,
+    "physical_tolerances": 0.000001
+  },
+  "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+  "warmup": "all parameter groups linearly warm up over 75 optimizer steps",
+  "ema_decay": 0.99,
+  "gradient_clipping": false,
+  "checkpoints": [0, 100, 300, 1000],
+  "reference_j3": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3"
+}

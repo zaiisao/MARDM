@@ -6,7 +6,7 @@ import clip
 import math
 from functools import partial
 from timm.models.vision_transformer import Mlp
-from models.DiffMLPs import DiffMLPs_models
+from models.DiffMLPs import DiffMLPs_DDPM, DiffMLPs_models
 from utils.eval_utils import eval_decorator
 from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, cosine_schedule
 from models.contact_conditioning import ContactConditioning, ContactCrossAttention
@@ -157,7 +157,8 @@ class MARDM(nn.Module):
         return x
 
     def forward_loss(self, latents, y, m_lens, *, geometry=None, contact_states=None,
-                     conditioning_demanding_probability=0.0):
+                     conditioning_demanding_probability=0.0,
+                     diffusion_objective='native', return_diagnostics=False):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -210,8 +211,19 @@ class MARDM(nn.Module):
         target = target.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
+        sequence_ids = torch.arange(b, device=device)[:, None].expand(b, l).reshape(-1)
+        sequence_ids = sequence_ids.repeat(self.diffmlps_batch_mul)[mask]
         target = target[mask]
         z = z[mask]
+        if diffusion_objective == 'nelbo':
+            if not isinstance(self.DiffMLPs, DiffMLPs_DDPM) or demanding is not None:
+                raise ValueError('the NELBO objective requires ordinary DDPM token masking')
+            result = self.DiffMLPs.nelbo_loss(
+                target, z, sequence_ids, b, self.diffmlps_batch_mul
+            )
+            return result if return_diagnostics else result[0]
+        if diffusion_objective != 'native':
+            raise ValueError(f'unknown diffusion objective {diffusion_objective!r}')
         if demanding is None:
             loss = self.DiffMLPs(z=z, target=target)
         else:

@@ -1,4 +1,5 @@
-"""Generated-motion physical likelihood for the validated Scheme 1 model."""
+"""Generated-motion physical likelihood for the NELBO-inspired Scheme 1 model."""
+import math
 import torch
 
 from models.MARDM import MARDM
@@ -17,27 +18,24 @@ FOOT_JOINTS = {"left": (7, 10), "right": (8, 11)}
 class PhysMARD(MARDM):
     """MARDM with the reference Eq. (51) generated-motion likelihood."""
 
-    def __init__(self, *args, c_pidm=2.6145e-9, physics_ddim_steps=0,
-                 physics_weighting="inverse_variance", **kwargs):
-        if physics_weighting != "inverse_variance":
-            raise ValueError("the validated Scheme 1 objective uses inverse-variance weighting")
+    def __init__(self, *args, physics_ddim_steps=0, **kwargs):
         super().__init__(*args, **kwargs)
         if not self.contact_conditioning or self.DiffMLPs.prediction != "xstart":
             raise ValueError("PhysMARD requires contact conditioning and direct xstart DDPM")
-        self.c_pidm = float(c_pidm)
         self.physics_ddim_steps = int(physics_ddim_steps)
-        self.physics_weighting = physics_weighting
 
     def forward_loss(self, latents, y, m_lens, *, decoder=None, mean=None, std=None,
                      geometry=None, contact_states=None, contact_calibration=None,
                      return_terms=False):
-        data_loss = super().forward_loss(
-            latents, y, m_lens, geometry=geometry, contact_states=contact_states
+        data_loss, reconstruction_mse = super().forward_loss(
+            latents, y, m_lens, geometry=geometry, contact_states=contact_states,
+            diffusion_objective="nelbo", return_diagnostics=True,
         )
         if decoder is None:
             if return_terms:
                 return data_loss, {}, data_loss, data_loss.new_zeros(())
-            return data_loss, {"data_loss": data_loss.detach()}
+            return data_loss, {"data_loss": data_loss.detach(),
+                               "native_reconstruction_mse": reconstruction_mse.detach()}
         if mean is None or std is None or geometry is None or contact_states is None:
             raise ValueError("physics likelihood requires mean, std, geometry and contact states")
         if contact_calibration is None:
@@ -65,7 +63,8 @@ class PhysMARD(MARDM):
             contact_calibration=contact_calibration,
         )
         total = data_loss + physics_nll
-        metrics.update(data_loss=data_loss.detach(), physics_nll=physics_nll.detach(),
+        metrics.update(data_loss=data_loss.detach(), native_reconstruction_mse=reconstruction_mse.detach(),
+                       physics_nll=physics_nll.detach(),
                        physics_timestep_mean=sequence_t.float().mean().detach())
         if return_terms:
             return total, metrics, data_loss, physics_nll
@@ -135,7 +134,10 @@ class PhysMARD(MARDM):
         air = states == 0
         height_mean = torch.where(air, fixed_scale("air_height_mean"), torch.zeros_like(height))
         height_sd = torch.where(air, fixed_scale("air_height_sd"), fixed_scale("contact_height_sd"))
-        height_term = (((height - height_mean) / height_sd).square() * valid.to(dtype)).sum((1, 2))
+        height_z2 = ((height - height_mean) / height_sd).square()
+        height_term = (height_z2 * valid.to(dtype)).sum((1, 2))
+        height_nll = ((0.5 * height_z2 + height_sd.log() + 0.5 * math.log(2.0 * math.pi))
+                      * valid.to(dtype)).sum((1, 2))
 
         _, _, _, pitch = foot_frame(
             ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3)
@@ -151,9 +153,13 @@ class PhysMARD(MARDM):
         pitch_sd = torch.where(
             flat, fixed_scale("flat_pitch_sd"), fixed_scale("other_pitch_sd")
         )
-        pitch_term = (((pitch - pitch_mean) / pitch_sd).square() * valid.to(dtype)).sum((1, 2))
+        pitch_z2 = ((pitch - pitch_mean) / pitch_sd).square()
+        pitch_term = (pitch_z2 * valid.to(dtype)).sum((1, 2))
+        pitch_nll = ((0.5 * pitch_z2 + pitch_sd.log() + 0.5 * math.log(2.0 * math.pi))
+                     * valid.to(dtype)).sum((1, 2))
 
         velocity_term = torch.zeros_like(height_term)
+        velocity_nll = torch.zeros_like(height_term)
         if frames > 1:
             previous, current = states[:, :, :-1], states[:, :, 1:]
             destination = torch.where(current >= 5, 2, 1)
@@ -178,11 +184,15 @@ class PhysMARD(MARDM):
                 torch.where(sliding, fixed_scale("slide_speed_sd"), fixed_scale("free_speed_sd")),
             )
             valid_step = (valid[:, :, 1:] & valid[:, :, :-1]).to(dtype)
-            velocity_term = (
-                (velocity / scale[..., None]).square().sum(-1) * valid_step
-            ).sum((1, 2))
+            velocity_z2 = (velocity / scale[..., None]).square()
+            velocity_term = (velocity_z2.sum(-1) * valid_step).sum((1, 2))
+            velocity_nll = ((0.5 * velocity_z2 + scale[..., None].log()
+                             + 0.5 * math.log(2.0 * math.pi)).sum(-1)
+                            * valid_step).sum((1, 2))
         if return_terms:
-            return {"height": height_term, "pitch": pitch_term, "velocity": velocity_term}
+            return {"height": height_term, "pitch": pitch_term, "velocity": velocity_term,
+                    "height_nll": height_nll, "pitch_nll": pitch_nll,
+                    "velocity_nll": velocity_nll}
         return height_term + pitch_term + velocity_term
 
     def physics_nll(self, predicted_motion, *, frame_lengths, mean, std,
@@ -203,14 +213,9 @@ class PhysMARD(MARDM):
             joints, geometry.reshape(batch, 2, -1), contact_states[..., :frames], lengths,
             contact_calibration=contact_calibration, return_terms=True,
         )
-        residual = sum(contact_terms.values()).double()
-        posterior_variance = torch.as_tensor(
-            self.DiffMLPs.train_diffusion.posterior_variance, device=device, dtype=torch.float64
-        )
-        sigma_t = posterior_variance[
-            sequence_t.to(device=device, dtype=torch.long).clamp_min(1)
-        ]
-        physics_nll = (self.c_pidm * (residual / (2.0 * sigma_t)).mean()).float()
+        physics_per_sequence = (contact_terms["height_nll"] + contact_terms["pitch_nll"]
+                                + contact_terms["velocity_nll"])
+        physics_nll = physics_per_sequence.mean().float()
         valid_frames = torch.arange(frames, device=device)[None] < lengths[:, None]
         foot_y = joints.detach()[..., [7, 10, 8, 11], 1]
         valid_heights = foot_y[valid_frames[..., None].expand_as(foot_y)]

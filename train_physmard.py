@@ -15,7 +15,8 @@ from models.AE import AE_models
 from models.PhysMARD import physmard_manuscript
 from models.contact_conditioning import load_contact_conditioning_checkpoint
 from models.foot_contact.p3_conditioner import P3PosteriorConditioner
-from models.joint_objective import compose_joint_objective, joint_parameter_groups, set_joint_trainability
+from models.joint_objective import (compose_joint_objective, joint_parameter_groups,
+                                    joint_posterior_terms, set_joint_trainability)
 from utils.datasets import Text2MotionDataset
 from utils.motion_process import recover_from_ric
 
@@ -90,13 +91,29 @@ def main():
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     trainable_names = tuple(names)
     groups = joint_parameter_groups(posterior)
-    params = [{'params': [v for n, v in model.named_parameters() if v.requires_grad], 'lr': 1e-4}]
+    params = [{'params': [v for n, v in model.named_parameters() if v.requires_grad],
+               'lr': 1e-4, 'initial_lr': 1e-4}]
     if args.arm in ('J2', 'J3'):
         for name, values in groups.items():
-            params.append({'params': values, 'lr': 1e-6 if name == 'physical_tolerances' else 1e-5})
+            lr = 1e-6 if name == 'physical_tolerances' else 1e-5
+            params.append({'params': values, 'lr': lr, 'initial_lr': lr})
     optimizer = AdamW(params, betas=(0.9, 0.99), weight_decay=1e-5)
     out = Path(args.output); out.mkdir(parents=True, exist_ok=False)
     step = 0
+    save_steps = {0, 100, 300, args.updates}
+    def save_checkpoint(at_step):
+        raw_delta = {name: value.detach().cpu() for name, value in model.state_dict().items()
+                     if name in trainable_names}
+        ema_delta = {name: value.detach().cpu() for name, value in ema.state_dict().items()
+                     if name in trainable_names}
+        torch.save({'arm': args.arm, 'step': at_step, 'model': model.state_dict(),
+                    'model_trainable': raw_delta, 'ema_trainable': ema_delta,
+                    'raw_contact': raw_delta, 'ema_contact': ema_delta,
+                    'posterior': posterior.state_dict(), 'optimizer': optimizer.state_dict(),
+                    'metadata': {'trainable_names': list(trainable_names)}},
+                   out / f'checkpoint_{at_step:06d}.pt')
+
+    save_checkpoint(0)
     while step < args.updates:
         for captions, motion, lengths in loader:
             motion = motion.to(device).float(); lengths = lengths.to(device).long()
@@ -104,55 +121,56 @@ def main():
                 latent = ae.encode(motion)
                 text = model.encode_text(captions)
             ankle, toe = motion_feet(motion, lengths, mean, std)
-            sides = torch.arange(2, device=device).repeat(len(lengths))
-            flat_lengths = lengths[:, None].expand(-1, 2).reshape(-1)
-            flat_text = text.repeat_interleave(2, 0)
-            q_mu, q_chol = posterior.geometry_encoder(ankle, toe, flat_lengths, sides)
-            eps = torch.randn_like(q_mu)
-            q_geometry = q_mu + (q_chol @ eps.unsqueeze(-1)).squeeze(-1)
-            p_mu, p_chol = posterior.geometry_population(flat_text, sides)
-            from models.foot_contact.geometry_distributions import full_covariance_kl
-            kl = full_covariance_kl(q_mu, q_chol, p_mu, p_chol)
-            frame, obs = posterior.compatibility(ankle, toe, q_geometry, flat_lengths)
-            init, trans = posterior.contact_prior(flat_text, q_geometry, sides, motion.shape[1])
-            from models.foot_contact.chain import chain_log_partition_forward, ffbs_sample
-            with torch.no_grad():
-                sampled = ffbs_sample(init.detach(), frame.detach(), (trans + obs).detach(), flat_lengths, 1)[0]
-            neglogz = -chain_log_partition_forward(init, frame, trans + obs, flat_lengths).mean()
-            kl_floor = torch.relu(kl - 0.1).mean()
-            geom = q_geometry.reshape(len(lengths), 12)
-            states = sampled.reshape(len(lengths), 2, motion.shape[1])
+            geom, states, neglogz, kl_floor, posterior_diagnostics = joint_posterior_terms(
+                posterior, ankle, toe, lengths, text
+            )
             b = torch.zeros((), device=device)
+            reconstruction_mse = torch.zeros((), device=device)
             if args.arm in ('J1', 'J3'):
-                _, _, a, b = model.forward_loss(latent, captions, lengths // 4,
+                _, metrics, a, b = model.forward_loss(latent, captions, lengths // 4,
                     decoder=ae.decode, mean=mean, std=std, geometry=geom,
                     contact_states=states, contact_calibration=posterior.scales(), return_terms=True)
+                reconstruction_mse = metrics['native_reconstruction_mse']
             else:
                 a = model.forward_loss(latent, captions, lengths // 4,
                                        geometry=geom, contact_states=states)[0]
             loss = compose_joint_objective(args.arm, a, b,
                 neglogz if args.arm in ('J2', 'J3') else a.new_zeros(()),
                 kl_floor if args.arm in ('J2', 'J3') else a.new_zeros(()))
-            optimizer.zero_grad(set_to_none=True); loss.backward(); optimizer.step()
+            optimizer.zero_grad(set_to_none=True); loss.backward()
+            grad_norm = torch.linalg.vector_norm(torch.stack([
+                parameter.grad.detach().float().norm()
+                for parameter in list(model.parameters()) + list(posterior.parameters())
+                if parameter.grad is not None
+            ]))
+            # The historical J3 protocol does not clip gradients.
+            next_step = step + 1
+            lr_scale = min(1.0, next_step / 75.0)
+            for group in optimizer.param_groups:
+                group['lr'] = group['initial_lr'] * lr_scale
+            optimizer.step()
             with torch.no_grad():
                 ema_params = dict(ema.named_parameters())
                 for name, parameter in model.named_parameters():
                     if name in trainable_names:
                         ema_params[name].mul_(0.99).add_(parameter, alpha=0.01)
             step += 1
+            record = {'step': step, 'arm': args.arm, 'A': float(a.detach()),
+                      'B': float(b.detach()), 'C': float(-neglogz.detach()),
+                      'D': float(kl_floor.detach()), 'total': float(loss.detach()),
+                      'native_reconstruction_mse': float(reconstruction_mse.detach()),
+                      'unclipped_gradient_norm': float(grad_norm.detach()),
+                      'gradient_clipping_applied': False,
+                      'measurement_log_partition': float(posterior_diagnostics['measurement_log_partition']),
+                      'geometry_kl_raw': float(posterior_diagnostics['geometry_kl_raw'])}
+            with (out / 'training.jsonl').open('a') as log_file:
+                log_file.write(json.dumps(record) + '\n')
             if step % 10 == 0:
-                print(json.dumps({'step': step, 'arm': args.arm, 'loss': float(loss.detach()),
-                                  'A': float(a.detach()), 'B': float(b.detach())}), flush=True)
+                print(json.dumps(record), flush=True)
+            if step in save_steps:
+                save_checkpoint(step)
             if step >= args.updates: break
-    raw_delta = {name: value.detach().cpu() for name, value in model.state_dict().items()
-                 if name in trainable_names}
-    ema_delta = {name: value.detach().cpu() for name, value in ema.state_dict().items()
-                 if name in trainable_names}
-    torch.save({'arm': args.arm, 'step': step, 'model': model.state_dict(),
-                'model_trainable': raw_delta, 'ema_trainable': ema_delta,
-                'raw_contact': raw_delta, 'ema_contact': ema_delta,
-                'posterior': posterior.state_dict(), 'optimizer': optimizer.state_dict(),
-                'metadata': {'trainable_names': list(trainable_names)}}, out / 'latest.pt')
+    save_checkpoint(step)
 
 
 if __name__ == '__main__':

@@ -47,6 +47,46 @@ class DiffMLPs_DDPM(nn.Module):
             loss = (loss * mask).sum() / mask.sum()
         return loss.mean()
 
+    def nelbo_loss(self, target, z, sequence_ids, num_sequences, batch_mul=1):
+        """Monte Carlo estimate of the continuous Gaussian diffusion NELBO terms.
+
+        Timestep sampling is uniform, so each sampled term is weighted by T.
+        Repeated token samples are averaged per token before valid tokens are
+        summed per sequence. The parameter-independent terminal prior is omitted.
+        """
+        diffusion = self.train_diffusion
+        count = target.shape[0]
+        timesteps = torch.randint(diffusion.num_timesteps, (count,), device=target.device)
+        noise = torch.randn_like(target)
+        noisy = diffusion.q_sample(target, timesteps, noise=noise)
+        model_kwargs = dict(c=z)
+        prediction = self.net(noisy, timesteps, **model_kwargs)
+        true_mean, _, true_log_variance = diffusion.q_posterior_mean_variance(
+            x_start=target, x_t=noisy, t=timesteps
+        )
+        predicted_mean, _, predicted_log_variance = diffusion.q_posterior_mean_variance(
+            x_start=prediction, x_t=noisy, t=timesteps
+        )
+        variance = predicted_log_variance.exp()
+        kl = 0.5 * (
+            predicted_log_variance - true_log_variance
+            + (true_log_variance.exp() + (true_mean - predicted_mean).square()) / variance
+            - 1.0
+        )
+        kl = kl.sum(dim=-1)
+        decoder_nll = 0.5 * (
+            math.log(2.0 * math.pi) + predicted_log_variance
+            + (target - predicted_mean).square() / variance
+        ).sum(dim=-1)
+        token_terms = torch.where(timesteps == 0, decoder_nll, kl)
+        token_terms = token_terms * diffusion.num_timesteps
+
+        per_sequence = target.new_zeros((num_sequences,))
+        per_sequence.scatter_add_(0, sequence_ids, token_terms)
+        per_sequence = per_sequence / float(batch_mul)
+        reconstruction_mse = (prediction - target).square().mean()
+        return per_sequence.mean(), reconstruction_mse
+
     def ddim_x0(self, x_t, t, z, reduced_steps=0):
         """Differentiable PIDM DDIM estimate of clean motion latents."""
         diffusion = self.train_diffusion

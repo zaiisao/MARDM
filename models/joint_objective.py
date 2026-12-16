@@ -45,8 +45,8 @@ def joint_posterior_terms(posterior, ankle, toe, lengths, text,
             generator=path_generator,
         )[0]
     log_partition = chain_log_partition_forward(initial, frame, edge, flat_lengths)
-    negative_log_measurement = -log_partition.mean()
-    kl_floor = F.relu(kl - float(kl_floor_nats)).mean()
+    negative_log_measurement = -log_partition.reshape(batch, 2).sum(dim=1).mean()
+    kl_floor = F.relu(kl - float(kl_floor_nats)).reshape(batch, 2).sum(dim=1).mean()
     paths = paths.reshape(batch, 2, frames)
     geometry = geometry.reshape(batch, 2, 6).reshape(batch, 12)
     diagnostics = {
