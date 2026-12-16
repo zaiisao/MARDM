@@ -59,7 +59,6 @@ def select_ids(data_root: Path, split: str, count: int, seed: int):
 
 
 def load_rows(data_root: Path, ids: list[str]):
-    from models.foot_contact.source.geometry import FOOT_JOINTS
     rows, captions = [], []
     for cid in ids:
         joints = np.load(data_root / 'new_joints' / f'{cid}.npy').astype(np.float32)
