@@ -56,6 +56,22 @@
       0.09637422114610672,
       0.06124565005302429
     ],
+    "population_geometry_mean_mean": [
+      -0.1342446208000183,
+      -0.46064552664756775,
+      0.8183634281158447,
+      -0.11398223042488098,
+      1.0822685956954956,
+      -0.1305404007434845
+    ],
+    "population_geometry_sd_mean": [
+      0.042558375746011734,
+      0.09202218055725098,
+      0.05245252698659897,
+      0.08538755774497986,
+      0.1898031234741211,
+      0.12352542579174042
+    ],
     "state_occupancy": [
       0.1493684152861253,
       0.6460467536847558,
@@ -271,5 +287,11 @@
   "limitations": [
     "Historical P3 used the incorrect transition likelihood. Its metrics are a historical reference, not a matched corrected-likelihood baseline.",
     "Weak-label agreement is diagnostic only; these heuristic labels are not ground truth."
-  ]
+  ],
+  "intervention_condition_archive": {
+    "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/p3_conditions_256.npz",
+    "sha256": "3514d9caef143865da754faaced013c12becc0a803da130584c696851c6c052d",
+    "shape": "geometry [256,12], contact states [256,2,196], lengths [256]",
+    "source": "corrected P3 posterior inference on the recorded fixed-panel motions; used only for causal intervention tests"
+  }
 }
