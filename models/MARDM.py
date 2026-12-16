@@ -174,23 +174,21 @@ class MARDM(nn.Module):
             reorder_mask = mask.clone()
         else:
             reorder_mask = None
-        if force_mask:
-            return self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
-
-        logits = self.forward(latents, cond_vector, padding_mask, mask=reorder_mask)
-        if cfg != 1:
+        logits = self.forward(latents, cond_vector, padding_mask, force_mask=force_mask, mask=reorder_mask)
+        if cfg != 1 and not force_mask:
             aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
             mixed_logits = torch.cat([logits, aux_logits], dim=0)
         else:
             mixed_logits = logits
         b, l, d = mixed_logits.size()
+        do_cfg = cfg != 1 and not force_mask
         if mask is not None:
-            mask2 = torch.cat([mask, mask], dim=0) if cfg != 1 else mask
+            mask2 = torch.cat([mask, mask], dim=0) if do_cfg else mask
             mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        output = self.DiffMLPs.sample(mixed_logits, 1, cfg)
-        if cfg != 1:
+        output = self.DiffMLPs.sample(mixed_logits, 1, cfg if do_cfg else 1)
+        if do_cfg:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
             scaled_logits = output
