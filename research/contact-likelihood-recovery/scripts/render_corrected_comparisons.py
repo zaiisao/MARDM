@@ -70,11 +70,11 @@ def main():
             body_points.append(ax.scatter([],[],s=9,c=colors[col],zorder=3))
             ax=axes[1,col];ax.set_xlim(flo[0],fhi[0]);ax.set_ylim(flo[1],fhi[1]);ax.set_aspect('equal');ax.grid(alpha=.18);ax.set_title('Feet / fixed ground plane');ax.set_xlabel('world x / depth');ax.set_ylabel('height / depth')
             for gx in np.linspace(xlo,xhi,7):
-                q=project(np.asarray([[gx,0,zlo],[gx,0,zhi]]));ax.plot(q[:,0],q[:,1],color='#aaa',lw=.7,zorder=0)
+                q=project(np.asarray([[gx,0,zlo],[gx,0,zhi]]));ax.plot(q[:,0],q[:,1],color='#aaaaaa',lw=.7,zorder=0)
             for gz in np.linspace(zlo,zhi,7):
-                q=project(np.asarray([[xlo,0,gz],[xhi,0,gz]]));ax.plot(q[:,0],q[:,1],color='#aaa',lw=.7,zorder=0)
+                q=project(np.asarray([[xlo,0,gz],[xhi,0,gz]]));ax.plot(q[:,0],q[:,1],color='#aaaaaa',lw=.7,zorder=0)
             foot_lines.append([ax.plot([],[],color=c,lw=4)[0] for c in ('#365f9d','#ba5a3a')])
-            foot_points.append(ax.scatter([],[],s=22,c='#222',zorder=3))
+            foot_points.append(ax.scatter([],[],s=22,color=(0.13,0.13,0.13),zorder=3))
         fig.suptitle(f"{item['category']} — synchronized at 20 fps",fontsize=13);fig.tight_layout(rect=(0,0,1,.95))
         path=out/f'ab_{i+1:02d}.mp4'; writer=FFMpegWriter(fps=20,codec='libx264',bitrate=2200,extra_args=['-pix_fmt','yuv420p'])
         with writer.saving(fig,str(path),dpi=100):

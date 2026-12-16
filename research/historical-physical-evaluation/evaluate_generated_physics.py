@@ -27,7 +27,7 @@ from utils.motion_process import recover_from_ric
 
 FPS = 20.0
 ARMS = ["AE_reconstruction", "Original_released", "xstart_48k_ema", "Current_J3_EMA",
-        "recorded_validation_reference"]
+        "recorded_validation_reference", "Corrected_P0_EMA", "Corrected_J3_EMA"]
 STATE_NAMES = [s.name.lower() for s in FootState]
 STICK_STATES = {int(FootState.FLAT_STICKING), int(FootState.FOREFOOT_STICKING), int(FootState.TOE_TIP_STICKING)}
 STATE_POINT = torch.tensor([int(SUPPORT_POINT_BY_STATE[s]) for s in FootState], dtype=torch.long)
