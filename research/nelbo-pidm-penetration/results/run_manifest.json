@@ -1,0 +1,68 @@
+{
+  "branch": "research/nelbo-pidm-penetration",
+  "parent": "research/nelbo-full-geometry-gradient@3a4847a",
+  "implementation_commits": [
+    "288bff6 feat: restore PIDM ground penetration likelihood",
+    "930eab4 fix: convert diffusion schedule for penetration likelihood"
+  ],
+  "training": {
+    "arm": "J3",
+    "seed": 2026121601,
+    "dataset": "/disk4/jaehoon/HumanML3D/train.txt",
+    "batch_size": 4,
+    "updates": 1000,
+    "optimizer": "AdamW betas (0.9, 0.99), weight decay 1e-5",
+    "learning_rates": {
+      "generator": 0.0001,
+      "geometry_posterior": 0.00001,
+      "geometry_population": 0.00001,
+      "contact_prior": 0.00001,
+      "physical_tolerances": 0.000001
+    },
+    "warmup_steps": 75,
+    "ema_decay": 0.99,
+    "gradient_clipping": false,
+    "device": "NVIDIA RTX A6000, cuda:0",
+    "output_directory": "/disk4/jaehoon/physmard_pidm_penetration_20261217/J3",
+    "checkpoint_sha256": {
+      "step_0": "588a54dd133cb85758ce99731ef4163651f592d2e1d496ac4f9de69b5ec26092",
+      "step_100": "63368fc4ec2b46fc3876a3926c47b7e33c2c04ef0c913707694264ef589df817",
+      "step_300": "67cb8e2a9b1937435ab03ba9fdb34c172c04262b84ef9b7eb789f39f5e7e2093",
+      "step_1000": "877c349bd02ce170bc009b794556a3afede4ecb4b6527e5ca0224559fdbb53f6"
+    },
+    "checkpoint_binaries_tracked": false
+  },
+  "evaluation": {
+    "panel": "research/historical-physical-evaluation/dev_panel_256.json",
+    "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "sampling": {
+      "MAR": 18,
+      "CFG": 4.5,
+      "temperature": 1.0,
+      "panel_seed_protocol": "fixed paired_generation_seed, batch size 8, reset seed per sorted batch"
+    },
+    "new_model": {
+      "name": "PIDM_J3_EMA",
+      "checkpoint": "/disk4/jaehoon/physmard_pidm_penetration_20261217/J3/checkpoint_001000.pt",
+      "checkpoint_sha256": "877c349bd02ce170bc009b794556a3afede4ecb4b6527e5ca0224559fdbb53f6",
+      "conditioning": "step-1000 learned text-conditioned geometry population and contact prior; no recorded-motion posterior or scripted contact conditions",
+      "array": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/PIDM_J3_EMA/generated_dev_panel_256.npz",
+      "array_sha256": "bad1bf6d09ca667f12bc13420bf99ce9633e769f10bafa649c5eb9f76ae483c6",
+      "device": "NVIDIA RTX A6000, cuda:0"
+    },
+    "comparison_arrays": "Original released, xstart 48k EMA, full-geometry J3 EMA, AE reconstruction and GT were reused from the fixed-panel evaluation asset directory and checked for exact captions/length alignment.",
+    "historical_metrics": "research/historical-physical-evaluation/evaluate_generated_physics.py",
+    "expanded_metrics": "research/historical-physical-evaluation/evaluate_panel.py",
+    "summary_sha256": "098463db7fbc05a3ad621ba1cf3bce1c22c2527de39f6e295fc894e6a2c50412",
+    "per_motion_sha256": "7e152bb0c3abf54b6df82d9af01088984f4ff0704a970534aaf41eeba0b2eee1",
+    "historical_metrics_sha256": "da75e875ec17b969a2cbdb45566a02800df77a27b5fe724ae622e7022a5dbe08"
+  },
+  "tracked_artifacts": {
+    "training_summary": "results/training_summary.json",
+    "training_log": "results/training.jsonl",
+    "penetration_gradient_log": "results/penetration_gradients.jsonl",
+    "evaluation_summary": "../../historical-physical-evaluation/results/evaluation_summary.json",
+    "per_motion_metrics": "../../historical-physical-evaluation/results/PIDM_J3_EMA_per_motion.json",
+    "historical_physical_metrics_all_arms": "results/historical_physical_metrics_256.json"
+  }
+}

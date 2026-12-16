@@ -1,5 +1,6 @@
 {
   "branch": "research/nelbo-pidm-penetration",
+  "implementation_commits": ["288bff6", "930eab4"],
   "parent_branch": "research/nelbo-full-geometry-gradient",
   "parent_commit": "3a4847a",
   "objective": "A_VLB + B_contact + B_penetration - C + D",
@@ -49,6 +50,12 @@
     "panel": "research/historical-physical-evaluation/dev_panel_256.json",
     "baseline_results": "research/historical-physical-evaluation/results/",
     "generation": "text-conditioned learned geometry/contact priors; MAR=18, CFG=4.5, temperature=1",
-    "checkpoint": "EMA step 1000"
+    "checkpoint": "EMA step 1000",
+    "generated_array": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/PIDM_J3_EMA/generated_dev_panel_256.npz",
+    "generated_array_sha256": "bad1bf6d09ca667f12bc13420bf99ce9633e769f10bafa649c5eb9f76ae483c6",
+    "checkpoint_sha256": "877c349bd02ce170bc009b794556a3afede4ecb4b6527e5ca0224559fdbb53f6",
+    "comparison_summary": "../historical-physical-evaluation/results/evaluation_summary.json",
+    "per_motion_results": "../historical-physical-evaluation/results/PIDM_J3_EMA_per_motion.json",
+    "historical_physics_results": "results/historical_physical_metrics_256.json"
   }
 }

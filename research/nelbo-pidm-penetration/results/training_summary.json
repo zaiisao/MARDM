@@ -1,0 +1,51 @@
+{
+  "updates": 1000,
+  "gradient_samples": 101,
+  "device": "NVIDIA RTX A6000 cuda:0",
+  "checkpoint_sha256": {
+    "0": "588a54dd133cb85758ce99731ef4163651f592d2e1d496ac4f9de69b5ec26092",
+    "100": "63368fc4ec2b46fc3876a3926c47b7e33c2c04ef0c913707694264ef589df817",
+    "300": "67cb8e2a9b1937435ab03ba9fdb34c172c04262b84ef9b7eb789f39f5e7e2093",
+    "1000": "877c349bd02ce170bc009b794556a3afede4ecb4b6527e5ca0224559fdbb53f6"
+  },
+  "means": {
+    "A": -18562.808180633547,
+    "B_contact": -1195.0345684814454,
+    "B_penetration": 13.667535982200512,
+    "B": -1181.3670327358245,
+    "C": 551.201128829956,
+    "D": 8.949083987951278,
+    "total": -20286.427221878053,
+    "native_reconstruction_mse": 0.005867372416891158,
+    "unclipped_gradient_norm": 45703.2764555664
+  },
+  "final": {
+    "A": -24714.513671875,
+    "B_contact": -1554.061767578125,
+    "B_penetration": 0.2808740735054016,
+    "B": -1553.7808837890625,
+    "C": 1226.8995361328125,
+    "D": 6.617186546325684,
+    "total": -27488.578125,
+    "native_reconstruction_mse": 0.002796000801026821,
+    "unclipped_gradient_norm": 39364.36328125
+  },
+  "penetration_gradient_norms": {
+    "initial": {
+      "step": 0,
+      "penetration_nll": 1.0858839750289917,
+      "generator_gradient_norm": 193.94541931152344,
+      "geometry_posterior_gradient_norm": 0.0012739850208163261
+    },
+    "final": {
+      "step": 1000,
+      "penetration_nll": 0.2808740735054016,
+      "generator_gradient_norm": 28.731748580932617,
+      "geometry_posterior_gradient_norm": 0.000498379988130182
+    },
+    "mean_generator": 220.6486473408099,
+    "mean_geometry_posterior": 0.0035410445781350235,
+    "max_generator": 2509.20068359375,
+    "max_geometry_posterior": 0.057475995272397995
+  }
+}

@@ -15,6 +15,7 @@ ORIGINAL = Path('/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/
 BASE = Path('/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar')
 P0 = Path('/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt')
 J3 = Path('/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_001000.pt')
+PIDM_J3 = Path('/disk4/jaehoon/physmard_pidm_penetration_20261217/J3/checkpoint_001000.pt')
 
 
 def seed_all(seed):
@@ -23,16 +24,18 @@ def seed_all(seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--arm', choices=('AE_reconstruction', 'Original_released', 'Current_J3_EMA'), required=True)
+    ap.add_argument('--arm', choices=('AE_reconstruction', 'Original_released', 'Current_J3_EMA', 'PIDM_J3_EMA'), required=True)
     ap.add_argument('--device', default='cuda:0')
     ap.add_argument('--batch-size', type=int, default=8)
+    ap.add_argument('--pidm-checkpoint', default=str(PIDM_J3))
+    ap.add_argument('--output-root', default=str(OUT))
     a = ap.parse_args()
     device = torch.device(a.device)
     if device.type != 'cuda' or not torch.cuda.is_available():
         raise RuntimeError(f'CUDA unavailable in requested environment/device: {a.device}')
     torch.cuda.set_device(device)
     root = Path(__file__).resolve().parents[2]
-    if a.arm == 'Current_J3_EMA':
+    if a.arm in ('Current_J3_EMA', 'PIDM_J3_EMA'):
         os.chdir(root); sys.path.insert(0, str(root))
     else:
         os.chdir(SRC); sys.path.insert(0, str(SRC))
@@ -57,7 +60,7 @@ def main():
         if unexpected or any(not k.startswith('clip_model.') for k in missing):
             raise RuntimeError(f'original checkpoint mismatch: missing={missing}, unexpected={unexpected}')
         del blob
-    elif a.arm == 'Current_J3_EMA':
+    elif a.arm in ('Current_J3_EMA', 'PIDM_J3_EMA'):
         # Use the exact active PhysMARD implementation and its trained text-conditioned
         # geometry/contact prior. No motion encoder, recorded motion, or scripted plan is used.
         sys.path.insert(0, str(root))
@@ -69,7 +72,8 @@ def main():
         model = physmard_manuscript(ae_dim=512, cond_mode='text', prediction='xstart',
             use_kl=False, contact_conditioning=True, contact_attention_mode='aligned_local').to(device)
         load_generator(model, BASE, P0)
-        state = torch.load(J3, map_location='cpu', weights_only=False)
+        checkpoint = J3 if a.arm == 'Current_J3_EMA' else Path(a.pidm_checkpoint)
+        state = torch.load(checkpoint, map_location='cpu', weights_only=False)
         model.load_state_dict(state['ema_contact'], strict=False)
         ps = state['posterior']
         anatomy = load_support_geometry()
@@ -119,7 +123,7 @@ def main():
         arr = eval_norm.detach().cpu().numpy()
         for row_i, panel_i in enumerate(ix): output[panel_i,:arr.shape[1]] = arr[row_i,:196,:67]
         print(f'{a.arm}: {start+len(batch)}/{len(rows)}', flush=True)
-    outdir=OUT/a.arm; outdir.mkdir(parents=True,exist_ok=True)
+    outdir=Path(a.output_root)/a.arm; outdir.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(outdir/'generated_dev_panel_256.npz', normalized_motions=output,
         lengths=np.asarray([r['frames'] for r in rows],np.int32),
         captions=np.asarray([r['caption'] for r in rows]), motion_ids=np.asarray([r['motion_id'] for r in rows]),

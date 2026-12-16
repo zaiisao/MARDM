@@ -13,9 +13,13 @@ FATCAT=Path('/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/da
 TEACHER=Path('/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance')
 UI_PATH=Path('/home/sogang/jaehoon/MARDM/private/physmard_source_review/unrestricted_support_height_inference.py')
 B6_PATH=Path('/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt')
-ARMS=['recorded_validation_reference','AE_reconstruction','Original_released','xstart_48k_ema','Current_J3_EMA']
+ARMS=['recorded_validation_reference','AE_reconstruction','Original_released','xstart_48k_ema','Current_J3_EMA','PIDM_J3_EMA']
 
 def main():
+    import argparse
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--arms',nargs='*',default=ARMS)
+    args=ap.parse_args()
     if not torch.cuda.is_available(): raise RuntimeError('CUDA unavailable; do not substitute CPU for B6 inference')
     torch.cuda.set_device(0); torch.set_num_threads(4); device=torch.device('cuda:0')
     sys.path.insert(0,str(ENDPOINT)); sys.path.extend((str(FATCAT),str(TEACHER)))
@@ -35,12 +39,19 @@ def main():
     eval_std=np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_std.npy').astype(np.float32)
     real=ref['normalized_motions'].astype(np.float32)
     ref_emb=mar.embeddings(real,rows,ev,glove)[1]
+    summary_path=HERE/'results'/'evaluation_summary.json'
+    prior=json.loads(summary_path.read_text()) if summary_path.is_file() else {}
     report={'panel_sha256':__import__('hashlib').sha256((HERE/'dev_panel_256.json').read_bytes()).hexdigest(),
       'panel_n':len(rows),'device':torch.cuda.get_device_name(device),'models':{},
       'metric_sources':{'B6_contact_and_episode_metrics':'historical run_mar_cfg_ablation.per_motion_physics using frozen B6 posterior','geometry_independent_metrics':'historical cancellation_and_geometry with geometric near-floor tests','semantic':'HumanML3D text-motion evaluator R-precision, matching, FID, diversity, CLIP alignment'},
       'b6_metrics_separate_from_geometry':True}
+    report['models'].update(prior.get('models',{}))
     per_motion_by_arm={}
     for arm in ARMS:
+        result_path=HERE/'results'/f'{arm}_per_motion.json'
+        if result_path.is_file():
+            per_motion_by_arm[arm]=json.loads(result_path.read_text())['per_motion']
+    for arm in args.arms:
         path=(ARRAYS/'validation_reference_panel_256.npz' if arm=='recorded_validation_reference'
               else ARRAYS/arm/'generated_dev_panel_256.npz')
         z=np.load(path,allow_pickle=False)
@@ -64,15 +75,17 @@ def main():
         numeric=_numeric_mean(physical_rows)
         report['models'][arm]={'source_array':str(path),
           'per_motion_results_file':f'{arm}_per_motion.json',
-          'b6_contact_and_episode_summary':{k:v for k,v in numeric.items() if k.startswith(('phase8d.','b6.','grounded_geometry.','contact_episode','contact_fragmentation','contact_low_frequency','contact_high_frequency','long_contact_'))},
+          'b6_contact_and_episode_summary':{k:v for k,v in numeric.items() if k.startswith(('phase8d.','b6.','b6_','grounded_geometry.','contact_episode','contact_fragmentation','contact_low_frequency','contact_high_frequency','long_contact_'))},
           'motion_dynamics_summary':{k:v for k,v in numeric.items() if k.startswith(('root_speed_','swing_foot_','joint_speed_','joint_acceleration_','bone_length_','airborne_','all_grounded_'))},
-          'geometric_summary':{k:v for k,v in numeric.items() if k.startswith(('geometry_near_ground_speed_mps','root_net_displacement_m','motion_amplitude_m','root_foot_cancellation','near_ground_penetration_fraction','near_plane.'))},
+          'geometric_summary':{k:v for k,v in numeric.items() if k.startswith(('geometry_near_ground_speed_mps','root_net_displacement_m','motion_amplitude_m','root_foot_cancellation','near_ground_penetration_fraction','near_plane.','near_plane_'))},
           'caption_strata':bycat,'text_motion_quality':sem}
         out=HERE/'results'/f'{arm}_per_motion.json'
         out.write_text(json.dumps({'model':arm,'per_motion':physical_rows},indent=2,allow_nan=False)+'\n')
         print('evaluated',arm,flush=True)
     report['paired_differences']={}
-    pairs=[('Current_J3_EMA','Original_released'),('Current_J3_EMA','xstart_48k_ema'),
+    pairs=[('PIDM_J3_EMA','Original_released'),('PIDM_J3_EMA','xstart_48k_ema'),
+           ('PIDM_J3_EMA','Current_J3_EMA'),
+           ('Current_J3_EMA','Original_released'),('Current_J3_EMA','xstart_48k_ema'),
            ('Original_released','recorded_validation_reference'),('AE_reconstruction','recorded_validation_reference')]
     for left,right in pairs:
         lrows=per_motion_by_arm[left];rrows=per_motion_by_arm[right]
