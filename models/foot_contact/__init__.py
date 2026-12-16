@@ -27,6 +27,16 @@ from .chain import (
 )
 from .prior import ContactMarkovPrior
 from .posterior import ManuscriptContactPosterior, weak_contact_states
+from .inference import (
+    load_posterior,
+    recover_world_joints,
+    feet_from_world_joints,
+    sample_posterior_geometry_and_states,
+    posterior_contact_probabilities,
+    sample_text_geometry_and_states,
+    posterior_contact_marginals,
+)
+from .p3_conditioner import P3PosteriorConditioner
 
 __all__ = [
     "FPS",
@@ -54,4 +64,12 @@ __all__ = [
     "ContactMarkovPrior",
     "ManuscriptContactPosterior",
     "weak_contact_states",
+    "load_posterior",
+    "recover_world_joints",
+    "feet_from_world_joints",
+    "sample_posterior_geometry_and_states",
+    "posterior_contact_probabilities",
+    "sample_text_geometry_and_states",
+    "posterior_contact_marginals",
+    "P3PosteriorConditioner",
 ]
