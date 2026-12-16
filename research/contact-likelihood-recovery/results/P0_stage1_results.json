@@ -1,0 +1,53 @@
+{
+  "status": "P0 stage 1 complete",
+  "arm": "L: correct corrected-P3 contact paths",
+  "updates": 3000,
+  "seed": 2026121601,
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 16,
+  "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+  "learning_rate": 0.0001,
+  "warmup": 75,
+  "ema_decay": 0.99,
+  "objective": "native direct-xstart reconstruction only",
+  "P3_checkpoint_sha256": "e7d098313a608faf622d05f18e5ff18906de0429f5ac85b81c7497d980e65e9f",
+  "base_initializer_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "AE_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "configuration_sha256": "cc0fc620299212a66676cf584b1ed49fd4b6107e8ec2261743d8dd8f956c7fcf",
+  "checkpoints": {
+    "100": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_L_3000/checkpoint_000100.pt",
+      "sha256": "21501213de26ccf99972e71e8958e4863dad9d04b1118090fb65b212cbf0b070"
+    },
+    "300": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_L_3000/checkpoint_000300.pt",
+      "sha256": "0435896ad8f72c30ee163ce2b95782e32e3bda0c068c4edb5d829ed7a61bfaf1"
+    },
+    "1000": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_L_3000/checkpoint_001000.pt",
+      "sha256": "4a35d38bd5bcc45716b616c219b66b7931f88140c96e0ddb2392f4b92e69f489"
+    },
+    "2000": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_L_3000/checkpoint_002000.pt",
+      "sha256": "c7767af28e536969aacd094fe30e95aa2719628ee67262e3ea8cf080ae8f4e29"
+    },
+    "3000": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_L_3000/checkpoint_003000.pt",
+      "sha256": "d47402babdf4c76e496e331b6ea2e2a0b6de24b4414cebd5374309f16ecea975"
+    }
+  },
+  "loss_summary": {
+    "mean": 0.01689697092670637,
+    "final": 0.012558665126562119,
+    "min": 0.0030575052369385958,
+    "max": 0.05370022729039192
+  },
+  "unclipped_grad_norm_summary": {
+    "mean": 0.006952531209011795,
+    "max": 0.07503672689199448,
+    "final": 0.0038863394875079393
+  },
+  "batch_stream_first_sha256": "a2550809e49cece862337d4e158c9c125f355802f53c8d8a4d11fbcbe250ec4d",
+  "batch_stream_final_sha256": "18e6a3987b65f0f993f6ff74c68b3d60938f940d7f339fabf18f1d80e6d60387",
+  "full_training_log_in_checkpoint": true
+}
