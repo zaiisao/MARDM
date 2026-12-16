@@ -185,8 +185,8 @@ class MARDM(nn.Module):
             mixed_logits = logits
         b, l, d = mixed_logits.size()
         if mask is not None:
-            mask2 = torch.cat([mask, mask], dim=0).reshape(b * l)
-            mixed_logits = (mixed_logits.reshape(b * l, d))[mask2]
+            mask2 = torch.cat([mask, mask], dim=0) if cfg != 1 else mask
+            mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
         output = self.DiffMLPs.sample(mixed_logits, 1, cfg)
@@ -195,9 +195,9 @@ class MARDM(nn.Module):
         else:
             scaled_logits = output
         if mask is not None:
-            latents = latents.reshape(b//2 * l, self.ae_dim)
-            latents[mask.reshape(b//2 * l)] = scaled_logits
-            scaled_logits = latents.reshape(b//2, l, self.ae_dim)
+            latents = latents.reshape(-1, self.ae_dim).clone()
+            latents[mask.reshape(-1)] = scaled_logits
+            scaled_logits = latents.reshape(latents.shape[0] // l, l, self.ae_dim)
 
         return scaled_logits
 
