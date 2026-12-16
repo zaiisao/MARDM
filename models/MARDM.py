@@ -374,7 +374,7 @@ class PositionalEncoding(nn.Module):
 class Attention(nn.Module):
     def __init__(self, embed_dim=512, n_head=8, drop_out_rate=0.2):
         super().__init__()
-        assert embed_dim % 8 == 0
+        assert embed_dim % n_head == 0
         self.key = nn.Linear(embed_dim, embed_dim)
         self.query = nn.Linear(embed_dim, embed_dim)
         self.value = nn.Linear(embed_dim, embed_dim)
