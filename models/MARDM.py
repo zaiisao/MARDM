@@ -298,12 +298,15 @@ class MARDM(nn.Module):
 
         for timestep, steps_until_x0 in zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps))):
             rand_mask_prob = 0.16 if mask_free else cosine_schedule(timestep)
-            num_masked = torch.round(rand_mask_prob * edit_len).clamp(min=1)
+            num_masked = torch.round(rand_mask_prob * edit_len).clamp(min=0)
+            num_masked = torch.minimum(num_masked, edit_len)
             sorted_indices = masked_rand_schedule.argsort(
                 dim=1)
             ranks = sorted_indices.argsort(dim=1)
             is_mask = (ranks < num_masked.unsqueeze(-1))
 
+            if not is_mask.any():
+                continue
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(latents.shape[0], latents.shape[1], 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
