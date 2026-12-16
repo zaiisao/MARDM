@@ -138,6 +138,18 @@ def main():
             loss = compose_joint_objective(args.arm, a, b,
                 neglogz if args.arm in ('J2', 'J3') else a.new_zeros(()),
                 kl_floor if args.arm in ('J2', 'J3') else a.new_zeros(()))
+            next_step = step + 1
+            component_gradient_norms = {}
+            if args.arm == 'J3' and next_step % 100 == 0:
+                generator_parameters = [p for p in model.parameters() if p.requires_grad]
+                for key, label in (("contact_height_nll_graph", "B_height"),
+                                   ("contact_pitch_nll_graph", "B_pitch"),
+                                   ("contact_velocity_nll_graph", "B_velocity")):
+                    gradients = torch.autograd.grad(metrics[key], generator_parameters,
+                                                    retain_graph=True, allow_unused=True)
+                    component_gradient_norms[label + "_generator_grad_norm"] = float(
+                        torch.sqrt(sum(g.detach().float().square().sum() for g in gradients
+                                       if g is not None)).cpu())
             optimizer.zero_grad(set_to_none=True); loss.backward()
             grad_norm = torch.linalg.vector_norm(torch.stack([
                 parameter.grad.detach().float().norm()
@@ -145,7 +157,6 @@ def main():
                 if parameter.grad is not None
             ]))
             # The historical J3 protocol does not clip gradients.
-            next_step = step + 1
             lr_scale = min(1.0, next_step / 75.0)
             for group in optimizer.param_groups:
                 group['lr'] = group['initial_lr'] * lr_scale
@@ -164,6 +175,12 @@ def main():
                       'gradient_clipping_applied': False,
                       'measurement_log_partition': float(posterior_diagnostics['measurement_log_partition']),
                       'geometry_kl_raw': float(posterior_diagnostics['geometry_kl_raw'])}
+            if args.arm == 'J3':
+                for key, label in (("contact_height_nll_graph", "B_height"),
+                                   ("contact_pitch_nll_graph", "B_pitch"),
+                                   ("contact_velocity_nll_graph", "B_velocity")):
+                    record[label] = float(metrics[key].detach())
+                record.update(component_gradient_norms)
             q_mean = posterior_diagnostics['geometry_mean'].detach().float()
             q_chol = posterior_diagnostics['geometry_cholesky'].detach().float()
             record['geometry_posterior_mean'] = q_mean.mean(dim=0).cpu().tolist()

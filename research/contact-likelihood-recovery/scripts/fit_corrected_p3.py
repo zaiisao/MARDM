@@ -209,6 +209,7 @@ def main(argv=None):
     parser.add_argument('--smoke-only', action='store_true')
     parser.add_argument('--reference-manifest', default='/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/manifest.json')
     parser.add_argument('--adapt-updates', type=int, default=64)
+    parser.add_argument('--evaluate-existing', action='store_true')
     args = parser.parse_args(argv)
     root, run = Path(args.dataset_root), Path(args.run_dir)
     run.mkdir(parents=True, exist_ok=True)
@@ -235,6 +236,15 @@ def main(argv=None):
     text_by_clip = {cid: caption_vectors[caption] for cid, caption in zip(train_ids + val_ids, train_captions + val_captions)}
     model = ManuscriptContactPosterior(feature_mean, feature_sd, anatomical_mean, anatomical_cov).to(device)
     weak_manifest = init_markov_from_weak(model, train_rows, root, anatomical_mean, device)
+    if args.evaluate_existing:
+        checkpoint_path = run / f'posterior_update_{args.adapt_updates}.pt'
+        saved = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        model.load_state_dict(saved['state_dict'], strict=True)
+        evaluation = evaluate(model, val_rows, text_by_clip, args.batch_feet, device,
+                              geometry_samples=4)
+        (run / 'corrected_final_validation.json').write_text(json.dumps(evaluation, indent=2) + '\n')
+        print(json.dumps({'checkpoint': str(checkpoint_path), 'validation': evaluation}), flush=True)
+        return
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-4, weight_decay=1e-4)
     manifest = {
         'method': 'authoritative Eq86 Scheme2 posterior fit; separate from recovered B6 teacher',

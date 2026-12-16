@@ -218,6 +218,9 @@ class PhysMARD(MARDM):
         penetration = torch.relu(-valid_heights)
         metrics = {
             "contact_nll": physics_nll.detach(),
+            "contact_height_nll_graph": contact_terms["height_nll"].mean(),
+            "contact_pitch_nll_graph": contact_terms["pitch_nll"].mean(),
+            "contact_velocity_nll_graph": contact_terms["velocity_nll"].mean(),
             "contact_height_residual": contact_terms["height"].mean().detach(),
             "contact_pitch_residual": contact_terms["pitch"].mean().detach(),
             "contact_velocity_residual": contact_terms["velocity"].mean().detach(),
