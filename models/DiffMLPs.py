@@ -2,8 +2,10 @@ import torch
 import torch.nn as nn
 from torch.utils.checkpoint import checkpoint
 import math
+import numpy as np
 from diffusions.diffusion import create_diffusion
 from diffusions.transport import create_transport, Sampler
+from models.pidm_ddim import ddim_sample_x0
 
 #################################################################################
 #                                     DiffMLPs                                  #
@@ -44,6 +46,31 @@ class DiffMLPs_DDPM(nn.Module):
         if mask is not None:
             loss = (loss * mask).sum() / mask.sum()
         return loss.mean()
+
+    def ddim_x0(self, x_t, t, z, reduced_steps=0):
+        """Differentiable PIDM DDIM estimate of clean motion latents."""
+        diffusion = self.train_diffusion
+        net = diffusion._wrap_model(self.net)
+        to_tensor = lambda values: torch.as_tensor(values, device=x_t.device).float()
+        alphas = 1.0 - diffusion.betas
+        diff_dict = {
+            'alphas': to_tensor(alphas),
+            'alphas_prod': to_tensor(diffusion.alphas_cumprod),
+            'sqrt_recip_alphas_cumprod': to_tensor(diffusion.sqrt_recip_alphas_cumprod),
+            'sqrt_recipm1_alphas_cumprod': to_tensor(diffusion.sqrt_recipm1_alphas_cumprod),
+            'posterior_mean_coef1': to_tensor(diffusion.posterior_mean_coef1),
+            'posterior_mean_coef2': to_tensor(diffusion.posterior_mean_coef2),
+            'sqrt_recip_alphas': to_tensor(np.sqrt(1.0 / alphas)),
+            'noise_mean_coeff': to_tensor(
+                np.sqrt(1.0 / alphas) * (1.0 - alphas)
+                / np.sqrt(1.0 - diffusion.alphas_cumprod)
+            ),
+        }
+        return ddim_sample_x0(
+            x_t, t, lambda x, step: net(x, step, c=z), x_t.shape,
+            reduced_steps, 0.0, diff_dict,
+            model_pred_mode='x0' if self.prediction == 'xstart' else 'eps',
+        )
 
     def sample(self, z, temperature=1.0, cfg=1.0):
         device = z.device
