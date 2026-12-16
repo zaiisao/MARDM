@@ -1,0 +1,275 @@
+{
+  "status": "P3 complete; schedule-matched corrected refit",
+  "device": "NVIDIA RTX A6000, cuda:0",
+  "stage1": {
+    "initialization": "anatomical geometry and weak-count contact prior; no historical fitted posterior weights loaded",
+    "clips_train": 512,
+    "clips_validation": 128,
+    "epochs": 20,
+    "batch_feet": 16,
+    "geometry_draws": 4,
+    "weak_path_weight": 10.0,
+    "optimizer": "AdamW(lr=2e-4, weight_decay=1e-4)",
+    "gradient_clip_norm": 5.0
+  },
+  "stage2": {
+    "updates": 64,
+    "fixed_seed_row_order": true,
+    "seed": 20261204,
+    "batch_feet": 16,
+    "geometry_population_trainable": false,
+    "weak_path_weight": 0.0,
+    "optimizer": "AdamW(lr=2e-4, weight_decay=1e-4)",
+    "gradient_clip_norm": 5.0,
+    "checkpoints": [
+      1,
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "identities": {
+    "reference_split_manifest_sha256": "0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622",
+    "checkpoint": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt",
+    "checkpoint_sha256": "e7d098313a608faf622d05f18e5ff18906de0429f5ac85b81c7497d980e65e9f",
+    "config": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/p3_corrected_config.json",
+    "config_sha256": "9bc98120742626f5518998f415caba968c9a445636ebe057b4387179e1fc567f"
+  },
+  "corrected_heldout_validation": {
+    "neg_logz": -391.43424892425537,
+    "geometry_kl": 17.19940048456192,
+    "weak_nll": 313.7607727050781,
+    "geometry_mean_mean": [
+      -0.14399217069149017,
+      -0.5238948464393616,
+      0.7874174118041992,
+      -0.2253185510635376,
+      1.2726045846939087,
+      -0.05309732258319855
+    ],
+    "geometry_sd_mean": [
+      0.024762917309999466,
+      0.019310440868139267,
+      0.035642385482788086,
+      0.02373620681464672,
+      0.09637422114610672,
+      0.06124565005302429
+    ],
+    "state_occupancy": [
+      0.1493684152861253,
+      0.6460467536847558,
+      0.02713708969896137,
+      0.026140971760829152,
+      0.02461219942276279,
+      0.10347267433356071,
+      0.023221895813004864
+    ],
+    "transition_matrix": [
+      [
+        0.8923018329971417,
+        0.03244832289307876,
+        0.00945176197978862,
+        0.0023735565180248016,
+        0.03552033928951887,
+        0.015450216998252114,
+        0.012453969324195086
+      ],
+      [
+        0.0007546291489256043,
+        0.976079023952442,
+        0.007348102907267835,
+        0.0003587416918998555,
+        0.0006515977286702128,
+        0.011560113694394811,
+        0.0032477908763997765
+      ],
+      [
+        0.011001199714097692,
+        0.33803048137002384,
+        0.007835470309529557,
+        0.0004390784998919851,
+        0.6342622521313652,
+        0.0005519428984649026,
+        0.007879575076626826
+      ],
+      [
+        0.0042942843091729665,
+        0.004447166863172023,
+        8.465198237857134e-05,
+        0.9524216702408087,
+        0.010911320870875827,
+        0.0019906188599448384,
+        0.02585028687364702
+      ],
+      [
+        0.011493072320850832,
+        0.031759458056252715,
+        0.8429619838734801,
+        0.01958894195245997,
+        0.002193380803703812,
+        0.0012598738956174163,
+        0.09074328909763514
+      ],
+      [
+        0.005000741607541341,
+        0.009417566464790122,
+        2.016849114527431e-06,
+        0.00042885325674085994,
+        0.00034039148543140444,
+        0.8660139683630669,
+        0.11879646197331489
+      ],
+      [
+        0.605190161744663,
+        0.0021474447043259327,
+        0.0010862370569892572,
+        0.00414424274564349,
+        0.05127539735810879,
+        0.1669733606507561,
+        0.16918315573951345
+      ]
+    ],
+    "transition_rate_per_frame": 0.11764254518055094,
+    "weak_label_agreement": {
+      "map_accuracy": 0.6855183089569766,
+      "posterior_probability_on_weak_state": 0.6769087388164984,
+      "interpretation": "diagnostic agreement with heuristic height/speed states, not ground truth"
+    },
+    "contact_episode_duration_frames_by_state": {
+      "1": {
+        "count": 763,
+        "mean": 31.900393184796854,
+        "median": 15.0
+      },
+      "2": {
+        "count": 925,
+        "mean": 1.0237837837837838,
+        "median": 1.0
+      },
+      "3": {
+        "count": 45,
+        "mean": 21.488888888888887,
+        "median": 10.0
+      },
+      "4": {
+        "count": 820,
+        "mean": 1.0463414634146342,
+        "median": 1.0
+      },
+      "5": {
+        "count": 519,
+        "mean": 7.354527938342967,
+        "median": 4.0
+      },
+      "6": {
+        "count": 670,
+        "mean": 1.2462686567164178,
+        "median": 1.0
+      }
+    },
+    "tolerance_scales": {
+      "air_height_mean": 0.11627032607793808,
+      "air_height_sd": 0.06904780864715576,
+      "contact_height_sd": 0.025327127426862717,
+      "flat_pitch_sd": 0.1021789163351059,
+      "other_pitch_mean": -0.42652711272239685,
+      "other_pitch_sd": 0.29854923486709595,
+      "stick_speed_sd": 0.06040006875991821,
+      "slide_speed_sd": 0.2212247997522354,
+      "free_speed_sd": 0.4994964897632599
+    },
+    "air_to_contact_separation": 4.590742728866214,
+    "finite": true
+  },
+  "historical_P3_update64_validation": {
+    "source": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/history.json",
+    "source_semantics": "historical likelihood classifies every nonzero same-state transition as sticking",
+    "metrics": {
+      "n_foot_sequences": 256,
+      "neg_logz": -298.645037651062,
+      "geometry_kl": 6.126005977392197,
+      "weak_path_nll": 3983.7986335754395,
+      "weighted_weak_path_nll": 0.0,
+      "combined_objective": -292.5190316736698,
+      "posterior_geometry_mean": [
+        -0.10072438418865204,
+        -0.5176084041595459,
+        0.8520153164863586,
+        -0.1880069375038147,
+        1.4169961214065552,
+        0.03431309387087822
+      ],
+      "population_geometry_mean": [
+        -0.08572264760732651,
+        -0.5259924530982971,
+        0.8664928674697876,
+        -0.18416160345077515,
+        1.4052884578704834,
+        0.029946399852633476
+      ],
+      "posterior_geometry_sd_mean": [
+        0.011413952335715294,
+        0.007691140752285719,
+        0.019545575603842735,
+        0.00883722584694624,
+        0.016123278066515923,
+        0.01101294532418251
+      ],
+      "population_geometry_sd_mean": [
+        0.012893320061266422,
+        0.008347093127667904,
+        0.020380081608891487,
+        0.009654850699007511,
+        0.016093794256448746,
+        0.01120232604444027
+      ],
+      "posterior_mean_order_valid_fraction": 1.0,
+      "population_mean_order_valid_fraction": 1.0,
+      "posterior_sample_order_valid_fraction": 1.0,
+      "population_sample_order_valid_fraction": 1.0,
+      "posterior_mean_rms_shift_from_anatomical_m": 0.04369917884469032,
+      "state_occupancy": [
+        0.14563289824704007,
+        0.6575459593123002,
+        0.03350533160270332,
+        0.03223509430399737,
+        0.030964621940152044,
+        0.07956160698278594,
+        0.02055448761102102
+      ],
+      "expected_state_segment_duration_frames": [
+        0.9998942460318886,
+        0.9995336966034669,
+        0.9998655846876177,
+        0.9998572634239931,
+        0.9998864669819312,
+        0.9998182703573777,
+        0.9999120083574299
+      ],
+      "transition_rate_per_frame": 0.1312940796529041,
+      "tolerance_scales": {
+        "air_height_mean": 0.1011781319975853,
+        "air_height_sd": 0.05969356745481491,
+        "contact_height_sd": 0.029524577781558037,
+        "flat_pitch_sd": 0.12564320862293243,
+        "other_pitch_mean": -0.31079715490341187,
+        "other_pitch_sd": 0.26590344309806824,
+        "stick_speed_sd": 0.04821629077196121,
+        "slide_speed_sd": 0.17668209969997406,
+        "free_speed_sd": 0.49328503012657166
+      },
+      "air_to_contact_separation": 3.4269120712298307,
+      "eq45_airborne_responsibility_mle_candidate": {
+        "weighted_mean_pad_height_m": 0.18248550506584968,
+        "weighted_sd_pad_height_m": 0.22353886638708398,
+        "airborne_responsibility_mass": 21826.294189453125
+      },
+      "finite": true
+    }
+  },
+  "limitations": [
+    "Historical P3 used the incorrect transition likelihood. Its metrics are a historical reference, not a matched corrected-likelihood baseline.",
+    "Weak-label agreement is diagnostic only; these heuristic labels are not ground truth."
+  ]
+}
