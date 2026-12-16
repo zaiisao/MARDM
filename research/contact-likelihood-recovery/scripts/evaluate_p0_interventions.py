@@ -29,8 +29,11 @@ def main():
     source.__path__ = []
     source_geometry = types.ModuleType('models.foot_contact.source.geometry')
     source_geometry.support_point_positions = geometry.support_point_positions
+    source_model = types.ModuleType('models.foot_contact.source.model')
+    source_model.support_point_positions = geometry.support_point_positions
     sys.modules['models.foot_contact.source'] = source
     sys.modules['models.foot_contact.source.geometry'] = source_geometry
+    sys.modules['models.foot_contact.source.model'] = source_model
     import models.foot_contact.p3_conditioner as p3_module
     p3_module.sha256_file = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
 

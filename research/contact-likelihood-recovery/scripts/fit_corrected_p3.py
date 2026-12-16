@@ -196,6 +196,7 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
                      'median': float(np.median(values)) if values else None}
         for state, values in episode_lengths.items() if state != 0
     }
+    result['contact_episode_duration_estimator'] = 'consecutive runs in framewise posterior-argmax states'
     result['tolerance_scales'] = {k: float(v.detach().cpu()) for k, v in model.scales().items()}
     result['air_to_contact_separation'] = result['tolerance_scales']['air_height_mean'] / result['tolerance_scales']['contact_height_sd']
     result['finite'] = all(np.isfinite(v) for v in result['tolerance_scales'].values()) and torch.isfinite(qmu).all().item()
