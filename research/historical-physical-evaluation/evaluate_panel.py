@@ -13,7 +13,8 @@ FATCAT=Path('/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/da
 TEACHER=Path('/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance')
 UI_PATH=Path('/home/sogang/jaehoon/MARDM/private/physmard_source_review/unrestricted_support_height_inference.py')
 B6_PATH=Path('/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt')
-ARMS=['recorded_validation_reference','AE_reconstruction','Original_released','xstart_48k_ema','Current_J3_EMA']
+ARMS=['recorded_validation_reference','AE_reconstruction','Original_released','xstart_48k_ema',
+      'Current_J3_EMA','Corrected_P0_EMA','Corrected_J3_EMA']
 
 def main():
     if not torch.cuda.is_available(): raise RuntimeError('CUDA unavailable; do not substitute CPU for B6 inference')
@@ -73,6 +74,10 @@ def main():
         print('evaluated',arm,flush=True)
     report['paired_differences']={}
     pairs=[('Current_J3_EMA','Original_released'),('Current_J3_EMA','xstart_48k_ema'),
+           ('Corrected_P0_EMA','Original_released'),
+           ('Corrected_J3_EMA','Corrected_P0_EMA'),
+           ('Corrected_J3_EMA','Current_J3_EMA'),
+           ('Corrected_J3_EMA','Original_released'),
            ('Original_released','recorded_validation_reference'),('AE_reconstruction','recorded_validation_reference')]
     for left,right in pairs:
         lrows=per_motion_by_arm[left];rrows=per_motion_by_arm[right]
