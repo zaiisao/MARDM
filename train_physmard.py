@@ -25,7 +25,7 @@ def load_generator(model, base_checkpoint, p0_checkpoint, p0_variant='ema'):
     state = dict(base['ema_mardm'])
     incompatible = model.load_state_dict(state, strict=False)
     invalid = [key for key in incompatible.missing_keys
-               if not key.startswith('contact_adapter.ordered_state_projection.')]
+               if not key.startswith(('clip_model.', 'contact_adapter.ordered_state_projection.'))]
     if invalid or incompatible.unexpected_keys:
         raise RuntimeError(f'incompatible MARDM initializer: missing={invalid}, '
                            f'unexpected={incompatible.unexpected_keys}')

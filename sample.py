@@ -60,7 +60,8 @@ def main(args):
         p0 = torch.load(args.p0_checkpoint, map_location='cpu', weights_only=False)
         full.update(p0['ema_contact'])
         incompatible = ema_mardm.load_state_dict(full, strict=False)
-        invalid = [k for k in incompatible.missing_keys if not k.startswith(('clip_model.', 'contact_adapter.', 'MARTransformer.0.'))]
+        invalid = [k for k in incompatible.missing_keys
+                   if not k.startswith(('clip_model.', 'contact_adapter.ordered_state_projection.'))]
         if invalid or incompatible.unexpected_keys:
             raise RuntimeError(f'incompatible base checkpoint: missing={invalid}, unexpected={incompatible.unexpected_keys}')
         load_contact_conditioning_checkpoint(ema_mardm, args.p0_checkpoint, 'ema')
