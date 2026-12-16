@@ -210,6 +210,7 @@ def main(argv=None):
     parser.add_argument('--reference-manifest', default='/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/manifest.json')
     parser.add_argument('--adapt-updates', type=int, default=64)
     parser.add_argument('--evaluate-existing', action='store_true')
+    parser.add_argument('--adapt-existing', action='store_true')
     args = parser.parse_args(argv)
     root, run = Path(args.dataset_root), Path(args.run_dir)
     run.mkdir(parents=True, exist_ok=True)
@@ -236,6 +237,9 @@ def main(argv=None):
     text_by_clip = {cid: caption_vectors[caption] for cid, caption in zip(train_ids + val_ids, train_captions + val_captions)}
     model = ManuscriptContactPosterior(feature_mean, feature_sd, anatomical_mean, anatomical_cov).to(device)
     weak_manifest = init_markov_from_weak(model, train_rows, root, anatomical_mean, device)
+    if args.adapt_existing:
+        stage1 = torch.load(run / 'posterior_latest.pt', map_location=device, weights_only=False)
+        model.load_state_dict(stage1['state_dict'], strict=True)
     if args.evaluate_existing:
         checkpoint_path = run / f'posterior_update_{args.adapt_updates}.pt'
         saved = torch.load(checkpoint_path, map_location=device, weights_only=False)
@@ -278,7 +282,7 @@ def main(argv=None):
     val_before = evaluate(model, val_rows, text_by_clip, args.batch_feet, device)
     history = [{'epoch': 0, 'validation': val_before}]
     step = 0
-    epochs = min(args.epochs, 1) if args.smoke_only else args.epochs
+    epochs = 0 if args.adapt_existing else (min(args.epochs, 1) if args.smoke_only else args.epochs)
     row_rng = np.random.default_rng(args.seed)
     for epoch in range(epochs):
         order = row_rng.permutation(len(train_rows)).tolist()
@@ -309,11 +313,14 @@ def main(argv=None):
             parameter.requires_grad_(False)
         adapt_parameters = [p for p in model.parameters() if p.requires_grad]
         adapt_optimizer = torch.optim.AdamW(adapt_parameters, lr=2e-4, weight_decay=1e-4)
-        adapt_rng = np.random.default_rng(args.seed + 86)
+        adapt_order = np.random.default_rng(args.seed).permutation(len(train_rows)).tolist()
+        torch.manual_seed(args.seed)
+        torch.cuda.manual_seed_all(args.seed)
         model.train()
         adaptation = []
         for update in range(1, args.adapt_updates + 1):
-            ix = adapt_rng.choice(len(train_rows), size=args.batch_feet, replace=False).tolist()
+            start = (update - 1) * args.batch_feet
+            ix = adapt_order[start:start + args.batch_feet]
             batch = batch_rows(train_rows, ix, text_by_clip, device)
             weak_path = weak_contact_states(batch['ankle'], batch['toe'], batch['lengths'],
                                             model.geometry_population.anatomical_mean[batch['sides']])
@@ -333,6 +340,7 @@ def main(argv=None):
                 torch.save({'state_dict': model.state_dict(), 'update': update,
                             'stage1_epoch': epochs,
                             'manifest_sha256': hash_file(run/'manifest.json')}, checkpoint)
+                print(json.dumps({'adaptation_update': update, **adaptation[-1]}), flush=True)
         (run/'adaptation.json').write_text(json.dumps(adaptation, indent=2)+'\n')
         final_checkpoint = run / f'posterior_update_{args.adapt_updates}.pt'
         scales = {k: float(v.detach().cpu()) for k, v in model.scales().items()}
