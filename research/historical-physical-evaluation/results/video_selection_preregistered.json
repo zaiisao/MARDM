@@ -1,0 +1,104 @@
+{
+  "selection_rule": "Before generated outcome inspection: fixed seed 2026121701 samples 12 panel entries with strata walking=3, running=2, dancing=3, jumping=2, stationary=2, ensuring distinct source motion IDs after prefix normalization. Uses caption/category metadata only.",
+  "selection_seed": 2026121701,
+  "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+  "video_count": 12,
+  "items": [
+    {
+      "panel_index": 16,
+      "motion_id": "M009207",
+      "category": "running",
+      "caption": "a person runs forwards quickly.",
+      "frames": 52,
+      "paired_generation_seed": 730002
+    },
+    {
+      "panel_index": 31,
+      "motion_id": "M006109",
+      "category": "walking",
+      "caption": "person walking on uneven terrain by stepping up turning right thestepping down",
+      "frames": 196,
+      "paired_generation_seed": 730003
+    },
+    {
+      "panel_index": 39,
+      "motion_id": "001212",
+      "category": "stationary",
+      "caption": "a person stands with left foot in front of right, leans the upper body to the right awkwardly, then straightens the upper body.",
+      "frames": 96,
+      "paired_generation_seed": 730004
+    },
+    {
+      "panel_index": 54,
+      "motion_id": "M010275",
+      "category": "walking",
+      "caption": "the person walked straight in front of them and then turned to the right",
+      "frames": 100,
+      "paired_generation_seed": 730006
+    },
+    {
+      "panel_index": 70,
+      "motion_id": "014280",
+      "category": "jumping",
+      "caption": "jumping up and down in place.",
+      "frames": 68,
+      "paired_generation_seed": 730008
+    },
+    {
+      "panel_index": 74,
+      "motion_id": "M012478",
+      "category": "dancing",
+      "caption": "a person is dancing in a circle.",
+      "frames": 196,
+      "paired_generation_seed": 730009
+    },
+    {
+      "panel_index": 76,
+      "motion_id": "007353",
+      "category": "jumping",
+      "caption": "a person hopping around and using both of his/her hand to hit the drum like object in a festive way.",
+      "frames": 196,
+      "paired_generation_seed": 730009
+    },
+    {
+      "panel_index": 141,
+      "motion_id": "M007535",
+      "category": "running",
+      "caption": "stick figure stands still before taking a few jogging steps forward",
+      "frames": 60,
+      "paired_generation_seed": 730017
+    },
+    {
+      "panel_index": 167,
+      "motion_id": "M010213",
+      "category": "stationary",
+      "caption": "a standing person gently sways back and forth from right foot to left foot.",
+      "frames": 196,
+      "paired_generation_seed": 730020
+    },
+    {
+      "panel_index": 179,
+      "motion_id": "M013022",
+      "category": "dancing",
+      "caption": "a man is executing salsa dance steps.",
+      "frames": 140,
+      "paired_generation_seed": 730022
+    },
+    {
+      "panel_index": 198,
+      "motion_id": "012187",
+      "category": "dancing",
+      "caption": "a man holds his hands together in front of his chest, before dancing forward and moving his hands in small circles in front of his body.",
+      "frames": 88,
+      "paired_generation_seed": 730024
+    },
+    {
+      "panel_index": 254,
+      "motion_id": "M002891",
+      "category": "walking",
+      "caption": "the person is walking forward and kicking around.",
+      "frames": 188,
+      "paired_generation_seed": 730031
+    }
+  ]
+}
