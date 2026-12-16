@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "arm": "P0 corrected-P3 contact conditioning continuation",
+  "source_update": 4000,
+  "target_update": 5000,
+  "seed": 2026121601,
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 16,
+  "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+  "contact_learning_rate": 0.0001,
+  "head_learning_rate": 0.00001,
+  "contact_ema_decay": 0.99,
+  "head_ema_decay": 0.999,
+  "resume_checkpoint_sha256": "84aea9de88f20f056c75c1ff449a0ada15a20e0319cfd438c3511fea632342d0",
+  "corrected_p3_checkpoint_sha256": "e7d098313a608faf622d05f18e5ff18906de0429f5ac85b81c7497d980e65e9f",
+  "initializer_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "autoencoder_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "configuration_sha256": "44629c72d5e503d3d0081125a51e32ef3f02c7e8594f4e93bb4c818a8f8c3207",
+  "checkpoints": {
+    "4100": {"path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_004100.pt", "sha256": "f42145be2988ad1e8f7c37ebfd8e303383df45aa5f387837937e7da519d51f28"},
+    "4300": {"path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_004300.pt", "sha256": "3cf9b9b263b01c58123fc89e1be682fc61282ec6329f6618c8894a9cd8b0fbc3"},
+    "4500": {"path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_004500.pt", "sha256": "74a3306e2c9a9e608ec453c69483711a926a372df0364eccec9dc11276ebd74a"},
+    "4800": {"path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_004800.pt", "sha256": "c2495245166e98f971d833cde7b75490bf4920bd074846b5e636b8667425ce3f"},
+    "5000": {"path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt", "sha256": "ce82a5640218015639f524bad4da739a49935ea8087adb4c62bde0ee46e4cc6a"}
+  },
+  "logged_updates": 5000,
+  "final_logged_loss": 0.009101646021008492,
+  "final_logged_unclipped_gradient_norm": 0.01080580335110426,
+  "final_checkpoint_external_only": true,
+  "full_history_path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt"
+}
