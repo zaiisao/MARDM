@@ -15,7 +15,7 @@ OBJECTIVE_TERMS = {
 }
 EXPECTED_GRADIENT_GROUPS = {
     "A": ("generator", "geometry_posterior"),
-    "B": ("generator",),
+    "B": ("generator", "geometry_posterior"),
     "-C": ("geometry_posterior", "contact_prior", "physical_tolerances"),
     "D": ("geometry_posterior", "geometry_population"),
 }

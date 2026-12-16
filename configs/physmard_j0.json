@@ -1,0 +1,1 @@
+{"identity":"PhysMARD_J0","objective":"A","physics_weight":0.0,"posterior_objective":false,"paths":{"dataset_root":"./datasets","output":"./runs/J0","base_checkpoint":"","p0_checkpoint":"","p3_checkpoint":"","ae_checkpoint":""}}

@@ -1,0 +1,16 @@
+{
+  "identity": "PhysMARD_text_to_motion",
+  "dataset": "HumanML3D",
+  "contact_conditioning": true,
+  "contact_plan_source": "deployment_prior_or_explicit_json",
+  "cfg": 4.5,
+  "temperature": 1.0,
+  "paths": {
+    "mardm_checkpoint": "./checkpoints/t2m/PhysMARD/model/latest.pt",
+    "base_checkpoint": "",
+    "p0_checkpoint": "",
+    "p3_checkpoint": "",
+    "deployment_prior": "",
+    "explicit_contact_plan": ""
+  }
+}

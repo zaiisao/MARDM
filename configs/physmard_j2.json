@@ -1,0 +1,1 @@
+{"identity":"PhysMARD_J2","objective":"A-C+D","physics_weight":0.0,"posterior_objective":true,"kl_floor_nats_per_foot":0.1,"paths":{"dataset_root":"./datasets","output":"./runs/J2","base_checkpoint":"","p0_checkpoint":"","p3_checkpoint":"","ae_checkpoint":""}}

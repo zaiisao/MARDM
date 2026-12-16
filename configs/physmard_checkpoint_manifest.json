@@ -1,0 +1,15 @@
+{
+  "source_commit": "81f79751c82727d753ac532c9cec7a2c4c0ce9f9",
+  "j3": {
+    "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+    "sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+    "step": 1000,
+    "artifact_contents": ["raw P0 trainable deltas", "EMA P0 trainable deltas", "P3 posterior state", "optimizer and RNG state"],
+    "requires": [
+      {"role": "P0 initializer", "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt", "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"},
+      {"role": "MARDM base", "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar", "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57"},
+      {"role": "P3 posterior", "path": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt", "sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7"},
+      {"role": "autoencoder", "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar", "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"}
+    ]
+  }
+}

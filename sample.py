@@ -10,6 +10,7 @@ from models.MARDM import MARDM_models
 from models.LengthEstimator import LengthEstimator
 from utils.motion_process import recover_from_ric, plot_3d_motion, kit_kinematic_chain, t2m_kinematic_chain
 import argparse
+import json
 
 def main(args):
     #################################################################################
@@ -43,12 +44,38 @@ def main(args):
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
 
-    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
-    model_dir = pjoin(model_dir, 'latest.tar')
-    checkpoint = torch.load(model_dir, map_location='cpu')
-    missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
-    assert len(unexpected_keys2) == 0
-    assert all([k.startswith('clip_model.') for k in missing_keys2])
+    model_kwargs = {}
+    if args.contact_conditioning:
+        model_kwargs.update(contact_conditioning=True, contact_attention_mode='aligned_local', prediction='xstart')
+    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text', **model_kwargs)
+    checkpoint_path = args.joint_checkpoint or pjoin(model_dir, 'latest.tar')
+    checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+    model_state = checkpoint.get('ema_mardm', checkpoint.get('ema_trainable', checkpoint.get('model_trainable')))
+    if args.contact_conditioning and args.p0_checkpoint and args.base_checkpoint:
+        from models.contact_conditioning import load_contact_conditioning_checkpoint
+        # The joint checkpoint stores only trained deltas. Start from the P0
+        # initialized full state, then overlay raw or EMA joint deltas.
+        base = torch.load(args.base_checkpoint, map_location='cpu', weights_only=False)
+        full = dict(base['ema_mardm'])
+        p0 = torch.load(args.p0_checkpoint, map_location='cpu', weights_only=False)
+        full.update(p0['ema_contact'])
+        incompatible = ema_mardm.load_state_dict(full, strict=False)
+        invalid = [k for k in incompatible.missing_keys if not k.startswith(('clip_model.', 'contact_adapter.', 'MARTransformer.0.'))]
+        if invalid or incompatible.unexpected_keys:
+            raise RuntimeError(f'incompatible base checkpoint: missing={invalid}, unexpected={incompatible.unexpected_keys}')
+        load_contact_conditioning_checkpoint(ema_mardm, args.p0_checkpoint, 'ema')
+        delta = checkpoint.get('ema_contact' if args.contact_variant == 'ema' else 'raw_contact',
+                               checkpoint.get('ema_trainable' if args.contact_variant == 'ema' else 'model_trainable'))
+        if delta is not None:
+            missing, unexpected = ema_mardm.load_state_dict(delta, strict=False)
+            if unexpected:
+                raise RuntimeError(f'incompatible joint checkpoint: unexpected={unexpected}')
+    elif model_state is not None:
+        missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(model_state, strict=False)
+        if unexpected_keys2 or any(not k.startswith('clip_model.') for k in missing_keys2):
+            raise RuntimeError(f'incompatible MARDM checkpoint: missing={missing_keys2}, unexpected={unexpected_keys2}')
+    else:
+        raise ValueError('checkpoint does not contain a recognized MARDM state')
 
     length_estimator = LengthEstimator(512, 50)
     ckpt = torch.load(pjoin(args.checkpoints_dir, args.dataset_name, 'length_estimator', 'model', 'finest.tar'),
@@ -109,8 +136,28 @@ def main(args):
     for r in range(args.repeat_times):
         print("-->Repeat %d" % r)
         with torch.no_grad():
+            geometry = states = contact_sampler = None
+            if args.contact_conditioning:
+                ema_mardm.contact_conditioning = True
+                if args.contact_plan:
+                    plan = json.loads(open(args.contact_plan).read())
+                    geometry = torch.tensor(plan['geometry'], device=device, dtype=torch.float32)
+                    states = torch.tensor(plan['contact_states'], device=device, dtype=torch.long)
+                elif args.p3_checkpoint and (args.deployment_prior or 'posterior' in checkpoint):
+                    from models.foot_contact import load_posterior, load_deployment_prior, TextContactPlanSampler
+                    posterior, _, _ = load_posterior(args.p3_checkpoint, device)
+                    if 'posterior' in checkpoint:
+                        posterior.load_state_dict(checkpoint['posterior'], strict=True)
+                    if 'posterior' in checkpoint:
+                        prior = posterior.contact_prior
+                    else:
+                        prior, _, _ = load_deployment_prior(args.deployment_prior, device)
+                    contact_sampler = TextContactPlanSampler(posterior, prior)
+                else:
+                    raise ValueError('contact mode requires --contact-plan, or P3 plus a deployment prior (unless the joint checkpoint contains its posterior)')
             pred_latents = ema_mardm.generate(captions, token_lens, args.time_steps, args.cfg,
-                                              temperature=args.temperature, hard_pseudo_reorder=args.hard_pseudo_reorder)
+                                              temperature=args.temperature, hard_pseudo_reorder=args.hard_pseudo_reorder,
+                                              geometry=geometry, contact_states=states, contact_sampler=contact_sampler)
             pred_motions = ae.decode(pred_latents)
             pred_motions = pred_motions.detach().cpu().numpy()
             data = pred_motions * std + mean
@@ -146,5 +193,13 @@ if __name__ == "__main__":
     parser.add_argument("--motion_length", default=0, type=int)
     parser.add_argument("--repeat_times", default=1, type=int)
     parser.add_argument('--hard_pseudo_reorder', action="store_true")
+    parser.add_argument('--contact-conditioning', action='store_true')
+    parser.add_argument('--contact-plan', type=str, default=None, help='JSON with geometry [B,12] and contact_states [B,2,4L]')
+    parser.add_argument('--p3-checkpoint', type=str, default=None)
+    parser.add_argument('--deployment-prior', type=str, default=None)
+    parser.add_argument('--p0-checkpoint', type=str, default=None)
+    parser.add_argument('--base-checkpoint', type=str, default=None)
+    parser.add_argument('--contact-variant', choices=('raw','ema'), default='ema')
+    parser.add_argument('--joint-checkpoint', type=str, default=None)
     arg = parser.parse_args()
     main(arg)

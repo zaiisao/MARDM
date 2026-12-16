@@ -1,0 +1,7 @@
+{
+  "identity": "original_mardm",
+  "dataset": "HumanML3D",
+  "model": {"name": "MARDM-SiT-XL", "contact_conditioning": false},
+  "paths": {"dataset_root": "./datasets", "checkpoint_root": "./checkpoints", "ae_name": "AE"},
+  "objective": {"native_diffusion": true}
+}

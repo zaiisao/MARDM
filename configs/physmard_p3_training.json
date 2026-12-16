@@ -1,0 +1,8 @@
+{
+  "identity": "P3_label_free_anatomically_anchored_adaptation",
+  "reference_checkpoint_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "dataset": "HumanML3D",
+  "weak_path_likelihood_weight": 0.0,
+  "training": {"epochs": 20, "batch_feet": 16, "geometry_draws": 4, "learning_rate": 0.0002},
+  "paths": {"dataset_root": "./datasets/HumanML3D", "run_dir": "./runs/p3"}
+}
