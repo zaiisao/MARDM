@@ -107,8 +107,6 @@ class PhysMARD(MARDM):
         """Reference Eq. (51): standardized support height, pitch and velocity residuals."""
         batch, frames = joints.shape[:2]
         device, dtype = joints.device, joints.dtype
-        geometry = geometry.detach()
-
         def fixed_scale(name):
             return torch.as_tensor(contact_calibration[name], device=device, dtype=dtype).detach()
 

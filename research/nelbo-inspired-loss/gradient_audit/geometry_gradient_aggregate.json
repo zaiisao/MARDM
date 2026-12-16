@@ -1,0 +1,2358 @@
+{
+  "protocol": {
+    "batch_size": 4,
+    "batches": 4,
+    "seed": 2026121601,
+    "timesteps": [
+      0,
+      4,
+      9,
+      19,
+      29,
+      39,
+      49
+    ],
+    "records_per_checkpoint": 28,
+    "matched_batch_caption_length_timestep_geometry_and_contact_paths": true,
+    "forward_relative_tolerance": 1e-06,
+    "decomposition_relative_tolerance": 1e-05
+  },
+  "configurations": {
+    "common_init": {
+      "G0_indirect": {
+        "groups": {
+          "generator": {
+            "mean_norms": {
+              "A": 74307.6959717767,
+              "B": 20506.296030769518,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": -0.03657691735590733,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "mean_norms": {
+              "A": 2.2258827342805474,
+              "B": 0.8486406236428092,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "mean_cosines": {
+              "A:B": -0.14348766718950612,
+              "A:-C": -0.11919198954522885,
+              "A:D": 0.18891402177745636,
+              "B:-C": -0.10254053052919733,
+              "B:D": 0.015304483085854454,
+              "-C:D": -0.5010788290943338
+            }
+          },
+          "geometry_population": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 736.3809905001365
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "contact_prior": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 662.7388694327532,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "physical_tolerances": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 1236.2107575508462,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          }
+        },
+        "geometry_parameter_B_mean_norms": {
+          "posterior.geometry_encoder.side_embedding.weight": 0.006228997326461491,
+          "posterior.geometry_encoder.input_projection.weight": 0.021320811780497505,
+          "posterior.geometry_encoder.input_projection.bias": 0.011982960230907062,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_weight": 0.04758565519825843,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_bias": 0.005021069314329932,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.weight": 0.038194715413098344,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.bias": 0.006518396816671993,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.weight": 0.01742182543282919,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.bias": 0.0018375478655300573,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.weight": 0.026402470730256214,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.bias": 0.004284548366124047,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.weight": 0.002775077978407008,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.bias": 0.005011822625340685,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.weight": 0.0012714196904225067,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.bias": 0.002235953513277064,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_weight": 0.01706952232759377,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_bias": 0.001922515515285695,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.weight": 0.01551092645763629,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.bias": 0.002313254227418662,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.weight": 0.008152291809270856,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.bias": 0.000766448741163001,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.weight": 0.012932391761666615,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.bias": 0.0017251104805154854,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.weight": 0.0010124771445986095,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.bias": 0.001953135391149189,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.weight": 0.0005794688195798154,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.bias": 0.0008705280249938981,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_weight": 0.010393365126959852,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_bias": 0.0009649127767400106,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.weight": 0.010895354711387492,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.bias": 0.0011264489534355195,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.weight": 0.005451667490806232,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.bias": 0.00044204797165192666,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.weight": 0.008158338015888918,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.bias": 0.0009600060468790028,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.weight": 0.0006431494020379896,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.bias": 0.0009872792057006418,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.weight": 0.0004076414319837938,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.bias": 0.0004774980972376325,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_weight": 0.007824280532019444,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_bias": 0.0006509329059973566,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.weight": 0.008233280020889312,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.bias": 0.0007696643191067009,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.weight": 0.004080099001019755,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.bias": 0.0003112497787469832,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.weight": 0.006099421106613732,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.bias": 0.0007118564173184935,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.weight": 0.0005159628917854862,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.bias": 0.0006618151623413277,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.weight": 0.00030026800221702937,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.bias": 0.0003204746110730797,
+          "posterior.geometry_encoder.mean_head.weight": 0.5933332037740375,
+          "posterior.geometry_encoder.mean_head.bias": 0.017168001905875085,
+          "posterior.geometry_encoder.chol_head.weight": 0.5891736685669708,
+          "posterior.geometry_encoder.chol_head.bias": 0.014547880751757425
+        }
+      },
+      "G1_full": {
+        "groups": {
+          "generator": {
+            "mean_norms": {
+              "A": 74307.6959717767,
+              "B": 20506.296030769518,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": -0.03657691735590733,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "mean_norms": {
+              "A": 2.2258827342805474,
+              "B": 537.5958497085431,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "mean_cosines": {
+              "A:B": 0.031160164044050122,
+              "A:-C": -0.11919198954522885,
+              "A:D": 0.18891402177745636,
+              "B:-C": 0.3978489506267955,
+              "B:D": -0.18708865690989723,
+              "-C:D": -0.5010788290943338
+            }
+          },
+          "geometry_population": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 736.3809905001365
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "contact_prior": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 662.7388694327532,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "physical_tolerances": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 1236.2107575508462,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          }
+        },
+        "geometry_parameter_B_mean_norms": {
+          "posterior.geometry_encoder.side_embedding.weight": 7.485633806563877,
+          "posterior.geometry_encoder.input_projection.weight": 22.855767115695627,
+          "posterior.geometry_encoder.input_projection.bias": 9.56929943885769,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_weight": 44.43115035565258,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_bias": 3.7754291043230475,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.weight": 37.02164995621605,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.bias": 5.0598403393326015,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.weight": 16.3270323939418,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.bias": 1.4085458136569793,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.weight": 22.485215033861188,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.bias": 3.2089800253482013,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.weight": 2.6179897024063905,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.bias": 3.785002423963588,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.weight": 1.255260337711593,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.bias": 1.7221550950610245,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_weight": 14.090001008679545,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_bias": 1.3190587086368692,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.weight": 12.835353196848157,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.bias": 1.6305415126314518,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.weight": 6.524854411254604,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.bias": 0.517608052371265,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.weight": 10.117097303424439,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.bias": 1.1809895960100063,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.weight": 0.8455615688836287,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.bias": 1.311354715510222,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.weight": 0.4789342346152081,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.bias": 0.546169031871407,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_weight": 7.9022588917809715,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_bias": 0.6265827916056604,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.weight": 8.323338444387408,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.bias": 0.7337646000387457,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.weight": 3.8938337500646303,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.bias": 0.2780937649086376,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.weight": 6.158133520412729,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.bias": 0.6214243349377064,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.weight": 0.5006669989537589,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.bias": 0.6296614476875041,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.weight": 0.29026132439621666,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.bias": 0.27655519096040276,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_weight": 5.805727394367524,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_bias": 0.4223688410823827,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.weight": 5.994327803934316,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.bias": 0.49492863137756193,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.weight": 2.9079168908090423,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.bias": 0.20184395636811384,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.weight": 4.676427564279178,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.bias": 0.4628927560297876,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.weight": 0.38405677820774436,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.bias": 0.42412892013912873,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.weight": 0.2128710039821085,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.bias": 0.19183085236627703,
+          "posterior.geometry_encoder.mean_head.weight": 363.9728384914269,
+          "posterior.geometry_encoder.mean_head.bias": 9.524162581966994,
+          "posterior.geometry_encoder.chol_head.weight": 377.25466854579037,
+          "posterior.geometry_encoder.chol_head.bias": 8.776329390518812
+        }
+      },
+      "G2_direct": {
+        "groups": {
+          "generator": {
+            "mean_norms": {
+              "A": 74307.6959717767,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "mean_norms": {
+              "A": 2.2258827342805474,
+              "B": 537.4815463842356,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "mean_cosines": {
+              "A:B": 0.030716895450012074,
+              "A:-C": -0.11919198954522885,
+              "A:D": 0.18891402177745636,
+              "B:-C": 0.39820023630296913,
+              "B:D": -0.1873353301931225,
+              "-C:D": -0.5010788290943338
+            }
+          },
+          "geometry_population": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 736.3809905001365
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "contact_prior": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 662.7388694327532,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "physical_tolerances": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 1236.2107575508462,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          }
+        },
+        "geometry_parameter_B_mean_norms": {
+          "posterior.geometry_encoder.side_embedding.weight": 7.4875955049796525,
+          "posterior.geometry_encoder.input_projection.weight": 22.85790950365956,
+          "posterior.geometry_encoder.input_projection.bias": 9.571070581182827,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_weight": 44.43904089032708,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_bias": 3.775852791808444,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.weight": 37.02852004668896,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.bias": 5.0605041132837725,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.weight": 16.32891889046851,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.bias": 1.40864300375831,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.weight": 22.48706448373659,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.bias": 3.209282788786762,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.weight": 2.618435984350138,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.bias": 3.785542042796324,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.weight": 1.255391935686109,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.bias": 1.7223662107772142,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_weight": 14.090846000098026,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_bias": 1.3190925829515434,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.weight": 12.836161703824681,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.bias": 1.6306566889253715,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.weight": 6.524823500575511,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.bias": 0.5175830116339847,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.weight": 10.11727934826698,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.bias": 1.181097840120306,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.weight": 0.8455456445430228,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.bias": 1.3113600399001015,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.weight": 0.47887890393907,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.bias": 0.5461249455223337,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_weight": 7.9024512904173285,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_bias": 0.6266460798483307,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.weight": 8.323330939668052,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.bias": 0.7338431508627001,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.weight": 3.893500538837622,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.bias": 0.27806287583102135,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.weight": 6.158124638001387,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.bias": 0.6215007811944048,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.weight": 0.5006210045041309,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.bias": 0.6297004152804978,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.weight": 0.2902094620621204,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.bias": 0.27650439871194016,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_weight": 5.805560391516124,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_bias": 0.4224301035851235,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.weight": 5.993922831983962,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.bias": 0.49500202738901794,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.weight": 2.9075385367499647,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.bias": 0.20181638950495534,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.weight": 4.676466104415525,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.bias": 0.46295871101141683,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.weight": 0.3840043056929556,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.bias": 0.42417339463508874,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.weight": 0.21281841527663614,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.bias": 0.19179071135428113,
+          "posterior.geometry_encoder.mean_head.weight": 363.9377249676665,
+          "posterior.geometry_encoder.mean_head.bias": 9.52450298782522,
+          "posterior.geometry_encoder.chol_head.weight": 377.1283524438955,
+          "posterior.geometry_encoder.chol_head.bias": 8.77234883812726
+        }
+      },
+      "decomposition": {
+        "indirect_norm": 0.8486406236428092,
+        "direct_norm": 537.4815463842356,
+        "full_norm": 537.5958497085431,
+        "direct_indirect_cosine": -0.2654096444370585,
+        "relative_sum_error": 1.0083637354307149e-07,
+        "max_relative_sum_error": 1.4769373316864374e-07,
+        "max_forward_relative_delta": 4.1044786840056264e-07,
+        "all_forward_terms_match": true,
+        "all_sums_verified": true,
+        "all_sampled_geometry_and_paths_match": true
+      }
+    },
+    "nelbo_j3_raw_1000": {
+      "G0_indirect": {
+        "groups": {
+          "generator": {
+            "mean_norms": {
+              "A": 142777.9567284003,
+              "B": 2368.631574001228,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": 0.017191872195838218,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "mean_norms": {
+              "A": 2.1468121689476454,
+              "B": 0.12030827631131065,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "mean_cosines": {
+              "A:B": -0.03835578958461109,
+              "A:-C": -0.06361254708367713,
+              "A:D": 0.14911668984320217,
+              "B:-C": 0.009323371188763576,
+              "B:D": -0.06799820628240058,
+              "-C:D": -0.46893797904056955
+            }
+          },
+          "geometry_population": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 931.1690973989537
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "contact_prior": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 561.2895934501944,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "physical_tolerances": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 1229.7191478196883,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          }
+        },
+        "geometry_parameter_B_mean_norms": {
+          "posterior.geometry_encoder.side_embedding.weight": 0.0021386454078553205,
+          "posterior.geometry_encoder.input_projection.weight": 0.004070055629249838,
+          "posterior.geometry_encoder.input_projection.bias": 0.002848265547415391,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_weight": 0.011282357101504959,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_bias": 0.0011341211859669427,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.weight": 0.009027839548352899,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.bias": 0.0014516238993483167,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.weight": 0.003990950049159348,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.bias": 0.00040054092655549136,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.weight": 0.005442359905311473,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.bias": 0.0008031446442720762,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.weight": 0.000648793915403866,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.bias": 0.0011657351812479721,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.weight": 0.00031031725113927225,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.bias": 0.0005480880136687504,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_weight": 0.0036079280456804263,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_bias": 0.0003487653136430937,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.weight": 0.003609914584627996,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.bias": 0.00037608026338360414,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.weight": 0.0017962848489304494,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.bias": 0.00014164911431821268,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.weight": 0.0025620267200039486,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.bias": 0.0002556255479188925,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.weight": 0.0002160270603894454,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.bias": 0.00037827835885552045,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.weight": 0.00013731938673848762,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.bias": 0.00017941219121256436,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_weight": 0.002161990506368325,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_bias": 0.0001605300482404805,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.weight": 0.0022647185974537785,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.bias": 0.00015413905128052908,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.weight": 0.0012091944732067481,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.bias": 8.487108129602275e-05,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.weight": 0.0015568238424995618,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.bias": 0.00012158827838240671,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.weight": 0.0001501587110661528,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.bias": 0.0001958553436743165,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.weight": 0.00011120745536684496,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.bias": 0.00011651652344995578,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_weight": 0.001487220898936238,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_bias": 0.0001038099445322825,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.weight": 0.001455758816684049,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.bias": 9.437329868709799e-05,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.weight": 0.0009564888300780983,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.bias": 6.520339271764025e-05,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.weight": 0.0010966478907020484,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.bias": 8.287547496245609e-05,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.weight": 0.00012269306738557203,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.bias": 0.00013526772972482443,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.weight": 9.719550576822393e-05,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.bias": 9.473248272675892e-05,
+          "posterior.geometry_encoder.mean_head.weight": 0.08796787048802285,
+          "posterior.geometry_encoder.mean_head.bias": 0.0013244374212507289,
+          "posterior.geometry_encoder.chol_head.weight": 0.07763808519727133,
+          "posterior.geometry_encoder.chol_head.bias": 0.001041650619224757
+        }
+      },
+      "G1_full": {
+        "groups": {
+          "generator": {
+            "mean_norms": {
+              "A": 142777.9567284003,
+              "B": 2368.631574001228,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": 0.017191872195838218,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "mean_norms": {
+              "A": 2.1468121689476454,
+              "B": 594.3881906630146,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "mean_cosines": {
+              "A:B": 0.07584319267328646,
+              "A:-C": -0.06361254708367713,
+              "A:D": 0.14911668984320217,
+              "B:-C": -0.19066484976311404,
+              "B:D": 0.38632671706096244,
+              "-C:D": -0.46893797904056955
+            }
+          },
+          "geometry_population": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 931.1690973989537
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "contact_prior": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 561.2895934501944,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "physical_tolerances": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 1229.7191478196883,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          }
+        },
+        "geometry_parameter_B_mean_norms": {
+          "posterior.geometry_encoder.side_embedding.weight": 19.081857063254482,
+          "posterior.geometry_encoder.input_projection.weight": 41.5282367565623,
+          "posterior.geometry_encoder.input_projection.bias": 26.959465737777204,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_weight": 109.14071825573214,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_bias": 10.709103556080777,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.weight": 88.17044843995772,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.bias": 13.797479370461462,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.weight": 38.54372430285019,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.bias": 3.8117039216939608,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.weight": 52.70447804540307,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.bias": 7.6495137800554724,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.weight": 6.2533404020612595,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.bias": 10.892173803614103,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.weight": 2.989445174497289,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.bias": 5.174255515179438,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_weight": 34.41348352305282,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_bias": 3.260036530353522,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.weight": 34.24909314102742,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.bias": 3.4694592486930267,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.weight": 16.80271196225927,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.bias": 1.2942430193595877,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.weight": 23.123153306589185,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.bias": 2.2234910063662374,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.weight": 2.0842475774098843,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.bias": 3.6082282407574366,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.weight": 1.28443410166888,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.bias": 1.6893437376075469,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_weight": 19.431571297200872,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_bias": 1.3672849052170093,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.weight": 19.820881386426645,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.bias": 1.2643886253801406,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.weight": 9.61074403802583,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.bias": 0.6564907451404357,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.weight": 12.468198527325873,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.bias": 0.9347130476996627,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.weight": 1.3535298807997251,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.bias": 1.6919951256399548,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.weight": 0.8040574452940957,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.bias": 0.9349436692855203,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_weight": 12.51591955984872,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_bias": 0.7908680413209656,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.weight": 11.542066133093591,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.bias": 0.6682804454878246,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.weight": 6.9314023749288465,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.bias": 0.46232848363832424,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.weight": 7.827019496631888,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.bias": 0.5487779953769155,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.weight": 0.9796415144722467,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.bias": 1.0610343524509203,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.weight": 0.6191994790128992,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.bias": 0.6852193650320794,
+          "posterior.geometry_encoder.mean_head.weight": 373.9291483524348,
+          "posterior.geometry_encoder.mean_head.bias": 4.894925492182205,
+          "posterior.geometry_encoder.chol_head.weight": 415.259886179995,
+          "posterior.geometry_encoder.chol_head.bias": 5.145425772873062
+        }
+      },
+      "G2_direct": {
+        "groups": {
+          "generator": {
+            "mean_norms": {
+              "A": 142777.9567284003,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "mean_norms": {
+              "A": 2.1468121689476454,
+              "B": 594.4073081385152,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "mean_cosines": {
+              "A:B": 0.07583754981579933,
+              "A:-C": -0.06361254708367713,
+              "A:D": 0.14911668984320217,
+              "B:-C": -0.19062184422294026,
+              "B:D": 0.3863027307055216,
+              "-C:D": -0.46893797904056955
+            }
+          },
+          "geometry_population": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 931.1690973989537
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "contact_prior": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 561.2895934501944,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "physical_tolerances": {
+            "mean_norms": {
+              "A": 0.0,
+              "B": 0.0,
+              "-C": 1229.7191478196883,
+              "D": 0.0
+            },
+            "mean_cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          }
+        },
+        "geometry_parameter_B_mean_norms": {
+          "posterior.geometry_encoder.side_embedding.weight": 19.08299185044224,
+          "posterior.geometry_encoder.input_projection.weight": 41.53014950312085,
+          "posterior.geometry_encoder.input_projection.bias": 26.960762866620403,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_weight": 109.14625210172177,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.in_proj_bias": 10.709580854131364,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.weight": 88.17505068261306,
+          "posterior.geometry_encoder.encoder.layers.0.self_attn.out_proj.bias": 13.798116747514939,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.weight": 38.545635153500484,
+          "posterior.geometry_encoder.encoder.layers.0.linear1.bias": 3.8118747061955913,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.weight": 52.706968888606816,
+          "posterior.geometry_encoder.encoder.layers.0.linear2.bias": 7.649863400185271,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.weight": 6.253634074578862,
+          "posterior.geometry_encoder.encoder.layers.0.norm1.bias": 10.89265376183644,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.weight": 2.989585296238511,
+          "posterior.geometry_encoder.encoder.layers.0.norm2.bias": 5.174478699274848,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_weight": 34.41513419588454,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.in_proj_bias": 3.2601763185304287,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.weight": 34.250843829556615,
+          "posterior.geometry_encoder.encoder.layers.1.self_attn.out_proj.bias": 3.469615596725817,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.weight": 16.803567816928695,
+          "posterior.geometry_encoder.encoder.layers.1.linear1.bias": 1.2943049231042778,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.weight": 23.124319849681086,
+          "posterior.geometry_encoder.encoder.layers.1.linear2.bias": 2.2236027915617522,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.weight": 2.084343036198359,
+          "posterior.geometry_encoder.encoder.layers.1.norm1.bias": 3.608380661181596,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.weight": 1.2844997017148971,
+          "posterior.geometry_encoder.encoder.layers.1.norm2.bias": 1.6894186328127505,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_weight": 19.432569363299347,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.in_proj_bias": 1.3673583833400635,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.weight": 19.821897808910812,
+          "posterior.geometry_encoder.encoder.layers.2.self_attn.out_proj.bias": 1.2644574747206223,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.weight": 9.611252785743366,
+          "posterior.geometry_encoder.encoder.layers.2.linear1.bias": 0.6565266697822909,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.weight": 12.468833974490096,
+          "posterior.geometry_encoder.encoder.layers.2.linear2.bias": 0.934769443960047,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.weight": 1.3536030630984583,
+          "posterior.geometry_encoder.encoder.layers.2.norm1.bias": 1.6920885973908502,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.weight": 0.8041086877987756,
+          "posterior.geometry_encoder.encoder.layers.2.norm2.bias": 0.9349943703015277,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_weight": 12.516575214573116,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.in_proj_bias": 0.7909186926213326,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.weight": 11.542633930905465,
+          "posterior.geometry_encoder.encoder.layers.3.self_attn.out_proj.bias": 0.668322382901921,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.weight": 6.931706048386384,
+          "posterior.geometry_encoder.encoder.layers.3.linear1.bias": 0.4623493735777069,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.weight": 7.827395344787363,
+          "posterior.geometry_encoder.encoder.layers.3.linear2.bias": 0.5488129895163525,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.weight": 0.9796925159658079,
+          "posterior.geometry_encoder.encoder.layers.3.norm1.bias": 1.0611040885692702,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.weight": 0.6192270925507435,
+          "posterior.geometry_encoder.encoder.layers.3.norm2.bias": 0.6852530093006445,
+          "posterior.geometry_encoder.mean_head.weight": 373.9479858012127,
+          "posterior.geometry_encoder.mean_head.bias": 4.895204079140639,
+          "posterior.geometry_encoder.chol_head.weight": 415.26347071809437,
+          "posterior.geometry_encoder.chol_head.bias": 5.145404487348316
+        }
+      },
+      "decomposition": {
+        "indirect_norm": 0.12030827631131065,
+        "direct_norm": 594.4073081385152,
+        "full_norm": 594.3881906630146,
+        "direct_indirect_cosine": -0.17895285091241747,
+        "relative_sum_error": 1.0445704727583484e-07,
+        "max_relative_sum_error": 1.236150854715512e-07,
+        "max_forward_relative_delta": 3.093743139624588e-07,
+        "all_forward_terms_match": true,
+        "all_sums_verified": true,
+        "all_sampled_geometry_and_paths_match": true
+      }
+    }
+  },
+  "per_timestep": {
+    "common_init": {
+      "0": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 498439.2309609468,
+              "B": 3291.7290572067313,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.033588571236772155,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 14.824774518330054,
+              "B": 0.02985859722021407,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.06632206496253125,
+              "A:-C": -0.1866416915259207,
+              "A:D": 0.2399950759283745,
+              "B:-C": -0.10201259810209834,
+              "B:D": 0.005874366904459543,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 498439.2309609468,
+              "B": 3291.7290572067313,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.033588571236772155,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 14.824774518330054,
+              "B": 463.37151038945865,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.1592902847338639,
+              "A:-C": -0.1866416915259207,
+              "A:D": 0.2399950759283745,
+              "B:-C": 0.9744993914580176,
+              "B:D": -0.5008759120274852,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 498439.2309609468,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 14.824774518330054,
+              "B": 463.371895507404,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.15928716383679312,
+              "A:-C": -0.1866416915259207,
+              "A:D": 0.2399950759283745,
+              "B:-C": 0.9745013119856669,
+              "B:D": -0.5008713238753086,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      },
+      "4": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 17643.520359468348,
+              "B": 5203.632652292139,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.04084124068998517,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.6191680006154293,
+              "B": 0.06480320034090702,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.5758620919974439,
+              "A:-C": -0.19841988964586607,
+              "A:D": 0.25982664117231935,
+              "B:-C": -0.07274491024817122,
+              "B:D": -0.04139888432078469,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 17643.520359468348,
+              "B": 5203.632652292139,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.04084124068998517,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.6191680006154293,
+              "B": 405.6088894598039,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.03063384814774331,
+              "A:-C": -0.19841988964586607,
+              "A:D": 0.25982664117231935,
+              "B:-C": 0.7915133285371415,
+              "B:D": -0.3909480859488366,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 17643.520359468348,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.6191680006154293,
+              "B": 405.6246200956299,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.030552299981331327,
+              "A:-C": -0.19841988964586607,
+              "A:D": 0.25982664117231935,
+              "B:-C": 0.7914916591174854,
+              "B:D": -0.3909247205925561,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      },
+      "9": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 3056.113601046717,
+              "B": 6190.976063756328,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.05679379931610869,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.10193497642017195,
+              "B": 0.15321634546902166,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.2297680698004042,
+              "A:-C": -0.15269215266092814,
+              "A:D": 0.18814687077600645,
+              "B:-C": -0.1420622146904614,
+              "B:D": 0.03224684374929295,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 3056.113601046717,
+              "B": 6190.976063756328,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.05679379931610869,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.10193497642017195,
+              "B": 475.5306485504085,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.03825742402626932,
+              "A:-C": -0.15269215266092814,
+              "A:D": 0.18814687077600645,
+              "B:-C": 0.556281692076116,
+              "B:D": -0.24538169093988946,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 3056.113601046717,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.10193497642017195,
+              "B": 475.623656922479,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.03831347315854148,
+              "A:-C": -0.15269215266092814,
+              "A:D": 0.18814687077600645,
+              "B:-C": 0.5562313426069256,
+              "B:D": -0.24534594034460827,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      },
+      "19": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 601.4180254301315,
+              "B": 10569.010675361618,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.052191952565972526,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.02133861860505915,
+              "B": 0.42186532356522516,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.07920659329108978,
+              "A:-C": -0.10342980518006456,
+              "A:D": 0.16198867229118263,
+              "B:-C": -0.06263096503331851,
+              "B:D": -0.035719557927746046,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 601.4180254301315,
+              "B": 10569.010675361618,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.052191952565972526,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.02133861860505915,
+              "B": 652.3877539995907,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.05435154649350846,
+              "A:-C": -0.10342980518006456,
+              "A:D": 0.16198867229118263,
+              "B:-C": 0.3467117640791346,
+              "B:D": -0.13341894702719417,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 601.4180254301315,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.02133861860505915,
+              "B": 652.6224923197869,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.054369600080417545,
+              "A:-C": -0.10342980518006456,
+              "A:D": 0.16198867229118263,
+              "B:-C": 0.3466755946022767,
+              "B:D": -0.13334941990151875,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      },
+      "29": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 262.6198203361883,
+              "B": 21042.279393206423,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.03389217205431798,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.008991313113622407,
+              "B": 0.8861193108359403,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.08951859816584189,
+              "A:-C": -0.06791698563407225,
+              "A:D": 0.17569800782989428,
+              "B:-C": -0.11853461678257533,
+              "B:D": -0.018373798196721147,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 262.6198203361883,
+              "B": 21042.279393206423,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.03389217205431798,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.008991313113622407,
+              "B": 807.6891376746306,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.07633963078554475,
+              "A:-C": -0.06791698563407225,
+              "A:D": 0.17569800782989428,
+              "B:-C": 0.20909303719762112,
+              "B:D": -0.07221096852371785,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 262.6198203361883,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.008991313113622407,
+              "B": 807.694035945241,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.07626284439543625,
+              "A:-C": -0.06791698563407225,
+              "A:D": 0.17569800782989428,
+              "B:-C": 0.20930690249834397,
+              "B:D": -0.07222426862651521,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      },
+      "39": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 142.74888879312414,
+              "B": 41361.839280138105,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.014468351290623193,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.004655847279261997,
+              "B": 1.80803006427763,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": -0.05948884029177485,
+              "A:-C": -0.01082359768861968,
+              "A:D": 0.1643953309945236,
+              "B:-C": -0.099413560798352,
+              "B:D": 0.03863141653033204,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 142.74888879312414,
+              "B": 41361.839280138105,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.014468351290623193,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.004655847279261997,
+              "B": 697.2244518685749,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.08242923115683894,
+              "A:-C": -0.01082359768861968,
+              "A:D": 0.1643953309945236,
+              "B:-C": 0.10099192303023055,
+              "B:D": -0.03235589838224885,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 142.74888879312414,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.004655847279261997,
+              "B": 696.6158784461777,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.08210488639397398,
+              "A:-C": -0.01082359768861968,
+              "A:D": 0.1643953309945236,
+              "B:-C": 0.10147461944847815,
+              "B:D": -0.03262757782183463,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      },
+      "49": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 8.220146415530795,
+              "B": 55884.60509342527,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.024262334337571596,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.00031586560023250663,
+              "B": 2.576591523790727,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.09575258818254309,
+              "A:-C": -0.1144198044811305,
+              "A:D": 0.13234755344989382,
+              "B:-C": -0.1203848480494045,
+              "B:D": 0.12587099486214853,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 8.220146415530795,
+              "B": 55884.60509342527,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.024262334337571596,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.00031586560023250663,
+              "B": 261.35855601733493,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.1566674487277966,
+              "A:-C": -0.1144198044811305,
+              "A:D": 0.13234755344989382,
+              "B:-C": -0.1941484819906928,
+              "B:D": 0.0655709044800914,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 8.220146415530795,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.00031586560023250663,
+              "B": 260.81824545293017,
+              "-C": 514.608684038466,
+              "D": 188.8289361841467
+            },
+            "cosines": {
+              "A:B": 0.15380692793983972,
+              "A:-C": -0.1144198044811305,
+              "A:D": 0.13234755344989382,
+              "B:-C": -0.19227977613839303,
+              "B:D": 0.0639959398104841,
+              "-C:D": -0.5010788290943338
+            }
+          }
+        }
+      }
+    },
+    "nelbo_j3_raw_1000": {
+      "0": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 973359.2164743365,
+              "B": 3110.206153896919,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": 0.1115639007594147,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 14.006126698065476,
+              "B": 0.12851060022530988,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": -0.13660359313452947,
+              "A:-C": -0.1208934220170901,
+              "A:D": 0.19437175457436198,
+              "B:-C": -0.23679417968400482,
+              "B:D": 0.0579999784375893,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 973359.2164743365,
+              "B": 3110.206153896919,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": 0.1115639007594147,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 14.006126698065476,
+              "B": 449.7953813919309,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.026423664361603025,
+              "A:-C": -0.1208934220170901,
+              "A:D": 0.19437175457436198,
+              "B:-C": 0.7581492097305828,
+              "B:D": -0.15395068357607244,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 973359.2164743365,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 14.006126698065476,
+              "B": 449.82230739618365,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.02649079536680548,
+              "A:-C": -0.1208934220170901,
+              "A:D": 0.19437175457436198,
+              "B:-C": 0.7581751684481346,
+              "B:D": -0.1539457024678635,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      },
+      "4": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 21426.21510800287,
+              "B": 3920.1263157201233,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": 0.05187496360239677,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.7730910322091016,
+              "B": 0.27379065138660424,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": -0.1940019703208124,
+              "A:-C": -0.05166480339181953,
+              "A:D": 0.23071407518102688,
+              "B:-C": -0.12154267218062402,
+              "B:D": 0.006493653042538711,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 21426.21510800287,
+              "B": 3920.1263157201233,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": 0.05187496360239677,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.7730910322091016,
+              "B": 521.9337093532489,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.1334002956615285,
+              "A:-C": -0.05166480339181953,
+              "A:D": 0.23071407518102688,
+              "B:-C": 0.007277029578919569,
+              "B:D": 0.33482026751804717,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 21426.21510800287,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.7730910322091016,
+              "B": 521.9665351767152,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.13339001405986148,
+              "A:-C": -0.05166480339181953,
+              "A:D": 0.23071407518102688,
+              "B:-C": 0.0074296897281341395,
+              "B:D": 0.3347147668949796,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      },
+      "9": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 3472.198829160001,
+              "B": 2815.120541641786,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": 0.00951838667259964,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.17529023636158758,
+              "B": 0.180085636962476,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.04861651442156556,
+              "A:-C": -0.03730673103981634,
+              "A:D": 0.21405698095934958,
+              "B:-C": -0.017270449889205307,
+              "B:D": -0.004588994409540109,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 3472.198829160001,
+              "B": 2815.120541641786,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": 0.00951838667259964,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.17529023636158758,
+              "B": 590.9837832856456,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.09118224019868523,
+              "A:-C": -0.03730673103981634,
+              "A:D": 0.21405698095934958,
+              "B:-C": -0.2924587085024313,
+              "B:D": 0.47368219725054694,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 3472.198829160001,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.17529023636158758,
+              "B": 590.9927657985595,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.09111366971761742,
+              "A:-C": -0.03730673103981634,
+              "A:D": 0.21405698095934958,
+              "B:-C": -0.2924069217547581,
+              "B:D": 0.4736427264003953,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      },
+      "19": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 712.0395848263004,
+              "B": 1773.9713040592735,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.03232136757005246,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.04299164437308801,
+              "B": 0.07481666350236835,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": -0.017270799538480517,
+              "A:-C": -0.06657888698422118,
+              "A:D": 0.18989631898692866,
+              "B:-C": 0.0403701531217419,
+              "B:D": -0.10646533626921299,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 712.0395848263004,
+              "B": 1773.9713040592735,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.03232136757005246,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.04299164437308801,
+              "B": 634.1243189103596,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.12051368600091236,
+              "A:-C": -0.06657888698422118,
+              "A:D": 0.18989631898692866,
+              "B:-C": -0.4170604029044516,
+              "B:D": 0.5042085085776438,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 712.0395848263004,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.04299164437308801,
+              "B": 634.1380463339577,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.12050453004602987,
+              "A:-C": -0.06657888698422118,
+              "A:D": 0.18989631898692866,
+              "B:-C": -0.41703474715524175,
+              "B:D": 0.5041980277953879,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      },
+      "29": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 313.9142351201813,
+              "B": 1528.6937253632323,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.01062912913156121,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.020013580638920583,
+              "B": 0.057977088157157054,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.01942396660058124,
+              "A:-C": -0.1023899752581736,
+              "A:D": 0.16990464365238228,
+              "B:-C": 0.11871396328364431,
+              "B:D": -0.15104575113194982,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 313.9142351201813,
+              "B": 1528.6937253632323,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.01062912913156121,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.020013580638920583,
+              "B": 639.9182100258652,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.12300025305953693,
+              "A:-C": -0.1023899752581736,
+              "A:D": 0.16990464365238228,
+              "B:-C": -0.4495836393693594,
+              "B:D": 0.5128590302173702,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 313.9142351201813,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.020013580638920583,
+              "B": 639.9349194466944,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.12299089587665063,
+              "A:-C": -0.1023899752581736,
+              "A:D": 0.16990464365238228,
+              "B:-C": -0.4495674988494102,
+              "B:D": 0.5128545924759338,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      },
+      "39": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 153.99598395405582,
+              "B": 1602.3439465849167,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.006213283016615557,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.009626584333148233,
+              "B": 0.061029720561159934,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.10111255987514131,
+              "A:-C": -0.06144295870280906,
+              "A:D": 0.09631315813370092,
+              "B:-C": 0.15592329703112257,
+              "B:D": -0.13894728363304662,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 153.99598395405582,
+              "B": 1602.3439465849167,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.006213283016615557,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.009626584333148233,
+              "B": 644.4338051566622,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.04582848145737684,
+              "A:-C": -0.06144295870280906,
+              "A:D": 0.09631315813370092,
+              "B:-C": -0.4620600195602007,
+              "B:D": 0.5170039820659456,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 153.99598395405582,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.009626584333148233,
+              "B": 644.4499434069135,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": 0.04581283623023567,
+              "A:-C": -0.06144295870280906,
+              "A:D": 0.09631315813370092,
+              "B:-C": -0.46204752434051455,
+              "B:D": 0.5169970103980922,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      },
+      "49": {
+        "G0_indirect": {
+          "generator": {
+            "norms": {
+              "A": 8.116883402397276,
+              "B": 1829.9590307423448,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.0034503659453143723,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.000545406652196293,
+              "B": 0.06594757338409911,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": -0.08976720499574337,
+              "A:-C": -0.005011052191810049,
+              "A:D": -0.05144010258533503,
+              "B:-C": 0.12586348663867042,
+              "B:D": -0.13943371001318255,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G1_full": {
+          "generator": {
+            "norms": {
+              "A": 8.116883402397276,
+              "B": 1829.9590307423448,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": -0.0034503659453143723,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.000545406652196293,
+              "B": 679.5281265173901,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": -0.009446272026637703,
+              "A:-C": -0.005011052191810049,
+              "A:D": -0.05144010258533503,
+              "B:-C": -0.47891741731485765,
+              "B:D": 0.5156637173732558,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        },
+        "G2_direct": {
+          "generator": {
+            "norms": {
+              "A": 8.116883402397276,
+              "B": 0.0,
+              "-C": 0.0,
+              "D": 0.0
+            },
+            "cosines": {
+              "A:B": null,
+              "A:-C": null,
+              "A:D": null,
+              "B:-C": null,
+              "B:D": null,
+              "-C:D": null
+            }
+          },
+          "geometry_posterior": {
+            "norms": {
+              "A": 0.000545406652196293,
+              "B": 679.5466394105821,
+              "-C": 725.546489913125,
+              "D": 176.14273806397267
+            },
+            "cosines": {
+              "A:B": -0.009439892586605183,
+              "A:-C": -0.005011052191810049,
+              "A:D": -0.05144010258533503,
+              "B:-C": -0.47890107563692585,
+              "B:D": 0.515657693441726,
+              "-C:D": -0.46893797904056955
+            }
+          }
+        }
+      }
+    }
+  }
+}
