@@ -26,6 +26,7 @@ from .chain import (
     path_log_prob,
 )
 from .prior import ContactMarkovPrior
+from .posterior import ManuscriptContactPosterior, weak_contact_states
 
 __all__ = [
     "FPS",
@@ -51,4 +52,6 @@ __all__ = [
     "ffbs_sample",
     "path_log_prob",
     "ContactMarkovPrior",
+    "ManuscriptContactPosterior",
+    "weak_contact_states",
 ]
