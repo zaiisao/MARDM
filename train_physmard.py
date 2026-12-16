@@ -128,16 +128,39 @@ def main():
             b = torch.zeros((), device=device)
             reconstruction_mse = torch.zeros((), device=device)
             if args.arm in ('J1', 'J3'):
-                _, metrics, a, b = model.forward_loss(latent, captions, lengths // 4,
+                _, metrics, a, b, b_penetration = model.forward_loss(latent, captions, lengths // 4,
                     decoder=ae.decode, mean=mean, std=std, geometry=geom,
-                    contact_states=states, contact_calibration=posterior.scales(), return_terms=True)
+                    contact_states=states, contact_calibration=posterior.scales(), return_terms=True,
+                    return_penetration_terms=True)
                 reconstruction_mse = metrics['native_reconstruction_mse']
             else:
                 a = model.forward_loss(latent, captions, lengths // 4,
                                        geometry=geom, contact_states=states)[0]
+                b_penetration = a.new_zeros(())
+            if args.arm != 'J3':
+                b_penetration = a.new_zeros(())
             loss = compose_joint_objective(args.arm, a, b,
                 neglogz if args.arm in ('J2', 'J3') else a.new_zeros(()),
-                kl_floor if args.arm in ('J2', 'J3') else a.new_zeros(()))
+                kl_floor if args.arm in ('J2', 'J3') else a.new_zeros(())) + b_penetration
+            measure_penetration_grad = args.arm == 'J3' and (step == 0 or (step + 1) % 10 == 0)
+            penetration_gradient_record = None
+            if measure_penetration_grad:
+                generator_parameters = [v for v in model.parameters() if v.requires_grad]
+                geometry_parameters = [v for v in posterior.geometry_encoder.parameters() if v.requires_grad]
+                gradients = torch.autograd.grad(
+                    b_penetration, generator_parameters + geometry_parameters,
+                    retain_graph=True, allow_unused=True,
+                )
+                def group_norm(items):
+                    values = [g.detach().float().square().sum() for g in items if g is not None]
+                    return float(torch.stack(values).sum().sqrt()) if values else 0.0
+                split = len(generator_parameters)
+                penetration_gradient_record = {
+                    'step': 0 if step == 0 else step + 1,
+                    'penetration_nll': float(b_penetration.detach()),
+                    'generator_gradient_norm': group_norm(gradients[:split]),
+                    'geometry_posterior_gradient_norm': group_norm(gradients[split:]),
+                }
             optimizer.zero_grad(set_to_none=True); loss.backward()
             grad_norm = torch.linalg.vector_norm(torch.stack([
                 parameter.grad.detach().float().norm()
@@ -157,13 +180,22 @@ def main():
                         ema_params[name].mul_(0.99).add_(parameter, alpha=0.01)
             step += 1
             record = {'step': step, 'arm': args.arm, 'A': float(a.detach()),
-                      'B': float(b.detach()), 'C': float(-neglogz.detach()),
+                      'B_contact': float(b.detach()), 'B_penetration': float(b_penetration.detach()),
+                      'B': float((b + b_penetration).detach()), 'C': float(-neglogz.detach()),
                       'D': float(kl_floor.detach()), 'total': float(loss.detach()),
                       'native_reconstruction_mse': float(reconstruction_mse.detach()),
                       'unclipped_gradient_norm': float(grad_norm.detach()),
                       'gradient_clipping_applied': False,
                       'measurement_log_partition': float(posterior_diagnostics['measurement_log_partition']),
                       'geometry_kl_raw': float(posterior_diagnostics['geometry_kl_raw'])}
+            if penetration_gradient_record is not None:
+                record['penetration_generator_gradient_norm'] = penetration_gradient_record['generator_gradient_norm']
+                record['penetration_geometry_posterior_gradient_norm'] = penetration_gradient_record['geometry_posterior_gradient_norm']
+                record['penetration_gradient_sampled'] = True
+                with (out / 'penetration_gradients.jsonl').open('a') as grad_file:
+                    grad_file.write(json.dumps(penetration_gradient_record) + '\n')
+            else:
+                record['penetration_gradient_sampled'] = False
             q_mean = posterior_diagnostics['geometry_mean'].detach().float()
             q_chol = posterior_diagnostics['geometry_cholesky'].detach().float()
             record['geometry_posterior_mean'] = q_mean.mean(dim=0).cpu().tolist()

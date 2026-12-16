@@ -1,0 +1,54 @@
+{
+  "branch": "research/nelbo-pidm-penetration",
+  "parent_branch": "research/nelbo-full-geometry-gradient",
+  "parent_commit": "3a4847a",
+  "objective": "A_VLB + B_contact + B_penetration - C + D",
+  "implementation": {
+    "historical_source": "/home/sogang/jaehoon/MARDM/models/PhysMARD.py::ground_penetration_nll",
+    "likelihood": "-log Phi((foot_joint_y - bias) / (sigma / sqrt(alpha_bar_t)))",
+    "bias_m": -0.001482228,
+    "sigma_m": 0.0017036806,
+    "foot_joint_indices": [7, 10, 8, 11],
+    "floor_y_m": 0.0,
+    "valid_reduction": "sum over valid frames and four ankle/toe joint-center proxies per sequence; mean over sequences",
+    "contact_state_conditioning": false,
+    "tolerance_detachment": "penetration calibration is fixed; existing contact tolerances remain detached"
+  },
+  "training": {
+    "arm": "J3",
+    "seed": 2026121601,
+    "dataset": "/disk4/jaehoon/HumanML3D/train.txt",
+    "updates": 1000,
+    "batch_size": 4,
+    "device": "NVIDIA RTX A6000, cuda:0",
+    "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+    "learning_rates": {
+      "generator": 0.0001,
+      "geometry_posterior": 0.00001,
+      "geometry_population": 0.00001,
+      "contact_prior": 0.00001,
+      "physical_tolerances": 0.000001
+    },
+    "warmup": "linear over 75 optimizer steps",
+    "ema_decay": 0.99,
+    "gradient_clipping": false,
+    "save_steps": [0, 100, 300, 1000],
+    "output": "/disk4/jaehoon/physmard_pidm_penetration_20261217/J3"
+  },
+  "initialization": {
+    "base": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "p0": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+    "p3": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+    "p3_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+  },
+  "evaluation": {
+    "panel": "research/historical-physical-evaluation/dev_panel_256.json",
+    "baseline_results": "research/historical-physical-evaluation/results/",
+    "generation": "text-conditioned learned geometry/contact priors; MAR=18, CFG=4.5, temperature=1",
+    "checkpoint": "EMA step 1000"
+  }
+}

@@ -13,6 +13,8 @@ from utils.motion_process import recover_from_ric
 from utils.train_utils import lengths_to_mask
 
 FOOT_JOINTS = {"left": (7, 10), "right": (8, 11)}
+PENETRATION_HEIGHT_BIAS_M = -0.001482228
+PENETRATION_HEIGHT_SIGMA_M = 0.0017036806
 
 
 class PhysMARD(MARDM):
@@ -26,14 +28,15 @@ class PhysMARD(MARDM):
 
     def forward_loss(self, latents, y, m_lens, *, decoder=None, mean=None, std=None,
                      geometry=None, contact_states=None, contact_calibration=None,
-                     return_terms=False):
+                     return_terms=False, return_penetration_terms=False):
         data_loss, reconstruction_mse = super().forward_loss(
             latents, y, m_lens, geometry=geometry, contact_states=contact_states,
             diffusion_objective="nelbo", return_diagnostics=True,
         )
         if decoder is None:
             if return_terms:
-                return data_loss, {}, data_loss, data_loss.new_zeros(())
+                zero = data_loss.new_zeros(())
+                return data_loss, {}, data_loss, zero
             return data_loss, {"data_loss": data_loss.detach(),
                                "native_reconstruction_mse": reconstruction_mse.detach()}
         if mean is None or std is None or geometry is None or contact_states is None:
@@ -57,17 +60,19 @@ class PhysMARD(MARDM):
         ).reshape(batch, tokens, channels)
         predicted_latents = predicted_sequence.permute(0, 2, 1)
         predicted_motion = self.decoder_time_major(decoder(predicted_latents))
-        physics_nll, metrics = self.physics_nll(
+        contact_nll, penetration_nll, metrics = self.physics_nll(
             predicted_motion, frame_lengths=m_lens * 4, mean=mean, std=std,
             sequence_t=sequence_t, geometry=geometry, contact_states=contact_states,
             contact_calibration=contact_calibration,
         )
-        total = data_loss + physics_nll
+        total = data_loss + contact_nll + penetration_nll
         metrics.update(data_loss=data_loss.detach(), native_reconstruction_mse=reconstruction_mse.detach(),
-                       physics_nll=physics_nll.detach(),
+                       physics_nll=(contact_nll + penetration_nll).detach(),
                        physics_timestep_mean=sequence_t.float().mean().detach())
+        if return_terms and return_penetration_terms:
+            return total, metrics, data_loss, contact_nll, penetration_nll
         if return_terms:
-            return total, metrics, data_loss, physics_nll
+            return total, metrics, data_loss, contact_nll + penetration_nll
         return total, metrics
 
     @staticmethod
@@ -193,6 +198,26 @@ class PhysMARD(MARDM):
                     "velocity_nll": velocity_nll}
         return height_term + pitch_term + velocity_term
 
+    def ground_penetration_nll(self, joints, lengths, sequence_t, *, return_per_sequence=False):
+        """Historical PIDM probit virtual-observation likelihood for ground clearance."""
+        batch, frames = joints.shape[:2]
+        device = joints.device
+        lengths = torch.as_tensor(lengths, device=device, dtype=torch.long)
+        sequence_t = torch.as_tensor(sequence_t, device=device, dtype=torch.long)
+        valid = torch.arange(frames, device=device)[None] < lengths[:, None]
+        # Four ankle/toe joint-center proxies; this term is independent of inferred contact state.
+        foot_y = joints[..., [7, 10, 8, 11], 1]
+        bias = torch.as_tensor(PENETRATION_HEIGHT_BIAS_M, device=device, dtype=foot_y.dtype)
+        sigma = torch.as_tensor(PENETRATION_HEIGHT_SIGMA_M, device=device, dtype=foot_y.dtype)
+        alpha_bar = self.DiffMLPs.train_diffusion.alphas_cumprod.to(device=device, dtype=foot_y.dtype)
+        sigma_t = sigma / alpha_bar[sequence_t].sqrt()
+        safe_y = torch.where(valid[..., None], foot_y, bias)
+        point_nll = -torch.special.log_ndtr((safe_y - bias) / sigma_t[:, None, None])
+        point_nll = point_nll * valid[..., None].to(point_nll.dtype)
+        per_sequence = point_nll.sum(dim=(1, 2))
+        result = per_sequence.mean()
+        return (result, per_sequence) if return_per_sequence else result
+
     def physics_nll(self, predicted_motion, *, frame_lengths, mean, std,
                     sequence_t, geometry, contact_states, contact_calibration):
         if predicted_motion.ndim != 3 or predicted_motion.shape[-1] != 67:
@@ -213,13 +238,19 @@ class PhysMARD(MARDM):
         )
         physics_per_sequence = (contact_terms["height_nll"] + contact_terms["pitch_nll"]
                                 + contact_terms["velocity_nll"])
-        physics_nll = physics_per_sequence.mean().float()
+        contact_nll = physics_per_sequence.mean().float()
+        penetration_nll, penetration_per_sequence = self.ground_penetration_nll(
+            joints, lengths, sequence_t, return_per_sequence=True
+        )
+        penetration_nll = penetration_nll.float()
         valid_frames = torch.arange(frames, device=device)[None] < lengths[:, None]
         foot_y = joints.detach()[..., [7, 10, 8, 11], 1]
         valid_heights = foot_y[valid_frames[..., None].expand_as(foot_y)]
         penetration = torch.relu(-valid_heights)
         metrics = {
-            "contact_nll": physics_nll.detach(),
+            "contact_nll": contact_nll.detach(),
+            "penetration_nll": penetration_nll.detach(),
+            "penetration_nll_per_sequence": penetration_per_sequence.detach(),
             "contact_height_residual": contact_terms["height"].mean().detach(),
             "contact_pitch_residual": contact_terms["pitch"].mean().detach(),
             "contact_velocity_residual": contact_terms["velocity"].mean().detach(),
@@ -227,7 +258,7 @@ class PhysMARD(MARDM):
             "foot_pen_max": penetration.max(),
             "foot_pen_rate": (valid_heights < -0.001).float().mean(),
         }
-        return physics_nll, metrics
+        return contact_nll, penetration_nll, metrics
 
 
 def physmard_ddpm_xl(**kwargs):
