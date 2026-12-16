@@ -209,7 +209,9 @@ class PhysMARD(MARDM):
         foot_y = joints[..., [7, 10, 8, 11], 1]
         bias = torch.as_tensor(PENETRATION_HEIGHT_BIAS_M, device=device, dtype=foot_y.dtype)
         sigma = torch.as_tensor(PENETRATION_HEIGHT_SIGMA_M, device=device, dtype=foot_y.dtype)
-        alpha_bar = self.DiffMLPs.train_diffusion.alphas_cumprod.to(device=device, dtype=foot_y.dtype)
+        alpha_bar = torch.as_tensor(
+            self.DiffMLPs.train_diffusion.alphas_cumprod, device=device, dtype=foot_y.dtype
+        )
         sigma_t = sigma / alpha_bar[sequence_t].sqrt()
         safe_y = torch.where(valid[..., None], foot_y, bias)
         point_nll = -torch.special.log_ndtr((safe_y - bias) / sigma_t[:, None, None])
