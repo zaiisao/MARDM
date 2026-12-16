@@ -169,7 +169,7 @@ class MARDM(nn.Module):
 
         return loss
 
-    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False):
+    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -187,7 +187,7 @@ class MARDM(nn.Module):
             mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        output = self.DiffMLPs.sample(mixed_logits, 1, cfg if do_cfg else 1)
+        output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
         if do_cfg:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
@@ -239,7 +239,7 @@ class MARDM(nn.Module):
 
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
-                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder)
+                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
@@ -306,7 +306,7 @@ class MARDM(nn.Module):
 
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(latents.shape[0], latents.shape[1], 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
-                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder)
+                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
