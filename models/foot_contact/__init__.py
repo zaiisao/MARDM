@@ -15,6 +15,17 @@ from .geometry_distributions import (
     TextGeometryPopulation,
     full_covariance_kl,
 )
+from .chain import (
+    log_matmul,
+    log_prefix_scan,
+    chain_log_partition,
+    chain_log_partition_forward,
+    chain_marginals,
+    exact_edge_marginals,
+    ffbs_sample,
+    path_log_prob,
+)
+from .prior import ContactMarkovPrior
 
 __all__ = [
     "FPS",
@@ -31,4 +42,13 @@ __all__ = [
     "GeometryEncoder",
     "TextGeometryPopulation",
     "full_covariance_kl",
+    "log_matmul",
+    "log_prefix_scan",
+    "chain_log_partition",
+    "chain_log_partition_forward",
+    "chain_marginals",
+    "exact_edge_marginals",
+    "ffbs_sample",
+    "path_log_prob",
+    "ContactMarkovPrior",
 ]
