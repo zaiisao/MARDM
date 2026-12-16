@@ -9,8 +9,12 @@ from diffusions.transport import create_transport, Sampler
 #                                     DiffMLPs                                  #
 #################################################################################
 class DiffMLPs_DDPM(nn.Module):
-    def __init__(self, target_channels, z_channels, depth, width, num_sampling_steps, learn_sigma=False):
+    def __init__(self, target_channels, z_channels, depth, width, num_sampling_steps,
+                 learn_sigma=False, use_kl=False, prediction='epsilon'):
         super(DiffMLPs_DDPM, self).__init__()
+        if prediction not in ('epsilon', 'xstart'):
+            raise ValueError("prediction must be 'epsilon' or 'xstart'")
+        self.prediction = prediction
         self.in_channels = target_channels
         self.net = SimpleMLPAdaLN(
             in_channels=target_channels,
@@ -20,11 +24,20 @@ class DiffMLPs_DDPM(nn.Module):
             num_res_blocks=depth,
         )
 
-        self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine")
-        self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine")
+        predict_xstart = prediction == 'xstart'
+        self.train_diffusion = create_diffusion(
+            timestep_respacing="", noise_schedule="cosine", use_kl=use_kl,
+            predict_xstart=predict_xstart,
+        )
+        self.gen_diffusion = create_diffusion(
+            timestep_respacing=num_sampling_steps, noise_schedule="cosine",
+            use_kl=use_kl, predict_xstart=predict_xstart,
+        )
 
-    def forward(self, target, z, mask=None):
-        t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
+    def forward(self, target, z, mask=None, t=None):
+        if t is None:
+            t = torch.randint(0, self.train_diffusion.num_timesteps,
+                              (target.shape[0],), device=target.device)
         model_kwargs = dict(c=z)
         loss_dict = self.train_diffusion.training_losses(self.net, target, t, model_kwargs)
         loss = loss_dict["loss"]

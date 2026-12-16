@@ -1,0 +1,41 @@
+{
+  "identity": "P0_validated_contact_conditioning",
+  "reference_commit": "d73fa6f8a5e02d381a1ba758a462132763aace31",
+  "checkpoint_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "base_checkpoint_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "model": {
+    "latent_dim": 1024,
+    "ff_size": 4096,
+    "num_layers": 1,
+    "num_heads": 16,
+    "dropout": 0.2,
+    "clip_dim": 512,
+    "diffmlps_model": "DDPM-XL",
+    "diffmlps_batch_mul": 4,
+    "cond_drop_prob": 0.1,
+    "prediction": "xstart",
+    "use_kl": false,
+    "contact_conditioning": true,
+    "contact_attention_heads": 8,
+    "contact_attention_mode": "aligned_local"
+  },
+  "conditioning": {
+    "state_order": "mean-pooled four-frame state embeddings plus zero-initialized centered ordered-phase projection",
+    "motion_frames_per_contact_token": 4,
+    "contact_keys_per_motion_token": 2,
+    "trainable_parameter_policy": "P0 recorded contact-attention, contact-state projection and DDPM conditioning-head parameters",
+    "geometry_cross_attention": "present and zero-initialized; frozen in P0"
+  },
+  "training": {
+    "objective": "native direct-xstart reconstruction",
+    "physics_weight": 0.0,
+    "optimizer": "AdamW",
+    "betas": [0.9, 0.99],
+    "weight_decay": 0.00001,
+    "learning_rate": 0.0001,
+    "head_learning_rate": 0.00001,
+    "warmup_updates": 75,
+    "ema_decay": 0.99,
+    "conditioning_demanding_probability": 0.25
+  }
+}

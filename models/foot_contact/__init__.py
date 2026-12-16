@@ -35,6 +35,7 @@ from .inference import (
     sample_posterior_geometry_and_states,
     posterior_contact_probabilities,
     sample_text_geometry_and_states,
+    TextContactPlanSampler,
     posterior_contact_marginals,
 )
 from .p3_conditioner import P3PosteriorConditioner
@@ -72,6 +73,7 @@ __all__ = [
     "sample_posterior_geometry_and_states",
     "posterior_contact_probabilities",
     "sample_text_geometry_and_states",
+    "TextContactPlanSampler",
     "posterior_contact_marginals",
     "P3PosteriorConditioner",
 ]

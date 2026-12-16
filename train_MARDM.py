@@ -18,7 +18,36 @@ from utils.eval_utils import evaluation_mardm
 import argparse
 
 
+def validate_mardm_initializer(missing, unexpected, checkpoint_state, contact_conditioning):
+    contact_keys_present = any(
+        key.startswith('contact_adapter.') or '.geometry_cross_attn.' in key
+        or '.contact_cross_attn.' in key for key in checkpoint_state
+    )
+    allowed = ('clip_model.',)
+    if contact_conditioning and not contact_keys_present:
+        allowed += ('contact_adapter.', '.geometry_cross_attn.', '.contact_cross_attn.')
+    elif contact_conditioning:
+        allowed += ('contact_adapter.ordered_state_projection.',)
+    invalid_missing = [key for key in missing if not key.startswith(allowed)]
+    if invalid_missing or unexpected:
+        raise RuntimeError(f'Invalid MARDM initializer: missing={invalid_missing}, '
+                           f'unexpected={unexpected}')
+
+
 def main(args):
+    if args.contact_conditioning:
+        if args.dataset_name != 't2m':
+            raise ValueError('P0 contact conditioning requires the HumanML3D t2m dataset')
+        if args.model != 'MARDM-DDPM-XL' or args.prediction != 'xstart':
+            raise ValueError('P0 requires MARDM-DDPM-XL with direct xstart prediction')
+        if args.contact_attention_mode != 'aligned_local':
+            raise ValueError('P0 uses aligned_local contact attention')
+        if args.p3_checkpoint is None:
+            raise ValueError('--p3-checkpoint is required for contact-conditioned training')
+    if args.p0_checkpoint and (not args.contact_conditioning or not args.init_checkpoint):
+        raise ValueError('--p0-checkpoint requires contact conditioning and --init-checkpoint')
+    if args.is_continue and args.init_checkpoint:
+        raise ValueError('--init-checkpoint and --is_continue cannot be used together')
     #################################################################################
     #                                      Seed                                     #
     #################################################################################
@@ -79,7 +108,35 @@ def main(args):
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
 
-    mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
+    mardm = MARDM_models[args.model](
+        ae_dim=ae.output_emb_width, cond_mode='text',
+        contact_conditioning=args.contact_conditioning,
+        contact_attention_mode=args.contact_attention_mode,
+        prediction=args.prediction,
+    )
+    if args.init_checkpoint:
+        initial = torch.load(args.init_checkpoint, map_location='cpu', weights_only=False)
+        state = initial.get('ema_mardm', initial.get('mardm', initial.get('state_dict', initial)))
+        incompatible = mardm.load_state_dict(state, strict=False)
+        validate_mardm_initializer(incompatible.missing_keys, incompatible.unexpected_keys,
+                                   state, args.contact_conditioning)
+    if args.p0_checkpoint:
+        from models.contact_conditioning import load_contact_conditioning_checkpoint
+        load_contact_conditioning_checkpoint(mardm, args.p0_checkpoint, args.p0_variant)
+    if args.contact_conditioning:
+        for name, parameter in mardm.named_parameters():
+            parameter.requires_grad_(
+                name.startswith('MARTransformer.0.contact_cross_attn.')
+                or name.startswith(('contact_adapter.state_embedding.',
+                                    'contact_adapter.state_position_side.',
+                                    'contact_adapter.state_projection.',
+                                    'contact_adapter.ordered_state_projection.'))
+                or name in {
+                    'DiffMLPs.net.cond_embed.weight', 'DiffMLPs.net.cond_embed.bias',
+                    'DiffMLPs.net.final_layer.adaLN_modulation.1.weight',
+                    'DiffMLPs.net.final_layer.adaLN_modulation.1.bias',
+                }
+            )
     ema_mardm = copy.deepcopy(mardm)
     ema_mardm.eval()
     for param in ema_mardm.parameters():
@@ -102,8 +159,29 @@ def main(args):
     ae.to(device)
     mardm.to(device)
     ema_mardm.to(device)
+    if args.contact_conditioning:
+        from models.foot_contact.p3_conditioner import P3PosteriorConditioner
+        p3_conditioner = P3PosteriorConditioner(args.p3_checkpoint, args.p3_config, device)
+    else:
+        p3_conditioner = None
 
-    optimizer = optim.AdamW(mardm.parameters(), betas=(0.9, 0.99), lr=args.lr, weight_decay=1e-5)
+    if args.contact_conditioning:
+        head_names = {
+            'DiffMLPs.net.cond_embed.weight', 'DiffMLPs.net.cond_embed.bias',
+            'DiffMLPs.net.final_layer.adaLN_modulation.1.weight',
+            'DiffMLPs.net.final_layer.adaLN_modulation.1.bias',
+        }
+        contact_parameters = [p for name, p in mardm.named_parameters()
+                              if p.requires_grad and name not in head_names]
+        head_parameters = [p for name, p in mardm.named_parameters()
+                           if p.requires_grad and name in head_names]
+        optimizer = optim.AdamW([
+            {'params': contact_parameters, 'lr': args.contact_lr, 'lr_scale': 1.0},
+            {'params': head_parameters, 'lr': args.conditioning_head_lr,
+             'lr_scale': args.conditioning_head_lr / args.contact_lr},
+        ], betas=(0.9, 0.99), lr=args.contact_lr, weight_decay=1e-5)
+    else:
+        optimizer = optim.AdamW(mardm.parameters(), betas=(0.9, 0.99), lr=args.lr, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=args.milestones, gamma=args.lr_decay)
 
     epoch = 0
@@ -113,10 +191,10 @@ def main(args):
         checkpoint = torch.load(model_dir, map_location=device)
         missing_keys, unexpected_keys = mardm.load_state_dict(checkpoint['mardm'], strict=False)
         missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
-        assert len(unexpected_keys) == 0
-        assert len(unexpected_keys2) == 0
-        assert all([k.startswith('clip_model.') for k in missing_keys])
-        assert all([k.startswith('clip_model.') for k in missing_keys2])
+        validate_mardm_initializer(missing_keys, unexpected_keys,
+                                   checkpoint['mardm'], args.contact_conditioning)
+        validate_mardm_initializer(missing_keys2, unexpected_keys2,
+                                   checkpoint['ema_mardm'], args.contact_conditioning)
         optimizer.load_state_dict(checkpoint['opt_mardm'])
         scheduler.load_state_dict(checkpoint['scheduler'])
         epoch, it = checkpoint['ep'], checkpoint['total_it']
@@ -139,18 +217,33 @@ def main(args):
         for i, batch_data in enumerate(train_loader):
             it += 1
             if it < args.warm_up_iter:
-                update_lr_warm_up(it, args.warm_up_iter, optimizer, args.lr)
+                if args.contact_conditioning:
+                    warmup = args.contact_lr * (it + 1) / (args.warm_up_iter + 1)
+                    for group in optimizer.param_groups:
+                        group['lr'] = warmup * group.get('lr_scale', 1.0)
+                else:
+                    update_lr_warm_up(it, args.warm_up_iter, optimizer, args.lr)
 
             conds, motion, m_lens = batch_data
             motion = motion.detach().float().to(device)
             m_lens = m_lens.detach().long().to(device)
 
             latent = ae.encode(motion)
-            m_lens = m_lens // 4
-
             conds = conds.to(device).float() if torch.is_tensor(conds) else conds
-
-            loss = mardm.forward_loss(latent, conds, m_lens)
+            if p3_conditioner is not None:
+                with torch.no_grad():
+                    text_embedding = mardm.encode_text(conds)
+                    geometry, contact_states = p3_conditioner.sample(
+                        motion, m_lens, text_embedding, mean, std
+                    )
+            else:
+                geometry = contact_states = None
+            loss = mardm.forward_loss(latent, conds, m_lens // 4,
+                                      geometry=geometry, contact_states=contact_states,
+                                      conditioning_demanding_probability=(
+                                          args.conditioning_demanding_probability
+                                          if p3_conditioner is not None else 0.0
+                                      ))
 
             optimizer.zero_grad()
             loss.backward()
@@ -159,7 +252,8 @@ def main(args):
 
             logs['loss'] += loss.item()
             logs['lr'] += optimizer.param_groups[0]['lr']
-            update_ema(mardm, ema_mardm, 0.9999)
+            update_ema(mardm, ema_mardm,
+                       args.contact_ema_decay if args.contact_conditioning else 0.9999)
 
             if it % args.log_every == 0:
                 mean_loss = OrderedDict()
@@ -186,11 +280,20 @@ def main(args):
                 m_lens = m_lens.detach().long().to(device)
 
                 latent = ae.encode(motion)
-                m_lens = m_lens // 4
-
                 conds = conds.to(device).float() if torch.is_tensor(conds) else conds
-
-                loss = mardm.forward_loss(latent, conds, m_lens)
+                if p3_conditioner is not None:
+                    text_embedding = mardm.encode_text(conds)
+                    geometry, contact_states = p3_conditioner.sample(
+                        motion, m_lens, text_embedding, mean, std
+                    )
+                else:
+                    geometry = contact_states = None
+                loss = mardm.forward_loss(latent, conds, m_lens // 4,
+                                          geometry=geometry, contact_states=contact_states,
+                                          conditioning_demanding_probability=(
+                                              args.conditioning_demanding_probability
+                                              if p3_conditioner is not None else 0.0
+                                          ))
                 val_loss.append(loss.item())
 
         print(f"Validation loss:{np.mean(val_loss):.3f}")
@@ -214,6 +317,18 @@ if __name__ == "__main__":
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')
     parser.add_argument('--model', type=str, default='MARDM-SiT-XL')
+    parser.add_argument('--contact-conditioning', action='store_true')
+    parser.add_argument('--contact-attention-mode', choices=('global', 'aligned_local'), default='global')
+    parser.add_argument('--contact-lr', type=float, default=1e-4)
+    parser.add_argument('--conditioning-head-lr', type=float, default=1e-5)
+    parser.add_argument('--contact-ema-decay', type=float, default=0.99)
+    parser.add_argument('--conditioning-demanding-probability', type=float, default=0.25)
+    parser.add_argument('--prediction', choices=('epsilon', 'xstart'), default='epsilon')
+    parser.add_argument('--p3-checkpoint', type=str, default=None)
+    parser.add_argument('--p3-config', type=str, default='configs/physmard_p3_scheme2_adaptation.json')
+    parser.add_argument('--init-checkpoint', type=str, default=None)
+    parser.add_argument('--p0-checkpoint', type=str, default=None)
+    parser.add_argument('--p0-variant', choices=('raw', 'ema'), default='ema')
     parser.add_argument('--dataset_name', type=str, default='t2m')
     parser.add_argument('--dataset_dir', type=str, default='./datasets')
     parser.add_argument("--max_motion_length", type=int, default=196)

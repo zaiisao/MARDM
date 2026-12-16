@@ -9,6 +9,7 @@ from timm.models.vision_transformer import Mlp
 from models.DiffMLPs import DiffMLPs_models
 from utils.eval_utils import eval_decorator
 from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, cosine_schedule
+from models.contact_conditioning import ContactConditioning, ContactCrossAttention
 
 #################################################################################
 #                                      MARDM                                    #
@@ -17,13 +18,19 @@ class MARDM(nn.Module):
     def __init__(self, ae_dim, cond_mode, latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, diffmlps_model='SiT-XL', cond_drop_prob=0.1,
-                 clip_version='ViT-B/32', **kargs):
+                 clip_version='ViT-B/32', contact_conditioning=False,
+                 contact_attention_heads=8, contact_attention_mode='global',
+                 use_kl=False, prediction='epsilon', **kargs):
         super(MARDM, self).__init__()
 
         self.ae_dim = ae_dim
         self.latent_dim = latent_dim
         self.clip_dim = clip_dim
         self.dropout = dropout
+        self.contact_conditioning = contact_conditioning
+        if contact_attention_mode not in ('global', 'aligned_local'):
+            raise ValueError("contact_attention_mode must be 'global' or 'aligned_local'")
+        self.contact_attention_mode = contact_attention_mode
 
         self.cond_mode = cond_mode
         self.cond_drop_prob = cond_drop_prob
@@ -39,7 +46,11 @@ class MARDM(nn.Module):
         self.position_enc = PositionalEncoding(self.latent_dim, self.dropout)
 
         self.MARTransformer = nn.ModuleList([
-            MARTransBlock(self.latent_dim, num_heads, mlp_size=ff_size, drop_out=self.dropout) for _ in range(num_layers)
+            MARTransBlock(self.latent_dim, num_heads, mlp_size=ff_size, drop_out=self.dropout,
+                          contact_conditioning=contact_conditioning,
+                          contact_attention_heads=contact_attention_heads,
+                          contact_attention_mode=contact_attention_mode)
+            for _ in range(num_layers)
         ])
 
         if self.cond_mode == 'text':
@@ -52,11 +63,16 @@ class MARDM(nn.Module):
             raise KeyError("Unsupported condition mode!!!")
 
         self.mask_latent = nn.Parameter(torch.zeros(1, 1, self.ae_dim))
+        self.contact_adapter = ContactConditioning(self.latent_dim) if contact_conditioning else None
 
         self.apply(self.__init_weights)
         for block in self.MARTransformer:
             nn.init.constant_(block.adaLN_modulation[-1].weight, 0)
             nn.init.constant_(block.adaLN_modulation[-1].bias, 0)
+            if contact_conditioning:
+                for attention in (block.geometry_cross_attn, block.contact_cross_attn):
+                    nn.init.zeros_(attention.output.weight)
+                    nn.init.zeros_(attention.output.bias)
 
         if self.cond_mode == 'text':
             print('Loading CLIP...')
@@ -66,7 +82,12 @@ class MARDM(nn.Module):
         # --------------------------------------------------------------------------
         # DiffMLPs
         print('Loading DiffMLPs...')
-        self.DiffMLPs = DiffMLPs_models[diffmlps_model](target_channels=self.ae_dim, z_channels=self.latent_dim)
+        diffmlps_kwargs = dict(target_channels=self.ae_dim, z_channels=self.latent_dim)
+        if diffmlps_model == 'DDPM-XL':
+            diffmlps_kwargs.update(use_kl=use_kl, prediction=prediction)
+        elif use_kl or prediction != 'epsilon':
+            raise ValueError('use_kl and xstart prediction are supported only for DDPM.')
+        self.DiffMLPs = DiffMLPs_models[diffmlps_model](**diffmlps_kwargs)
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
     def __init_weights(self, module):
@@ -106,11 +127,21 @@ class MARDM(nn.Module):
         else:
             return cond
 
-    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None):
+    def contact_tokens(self, geometry, contact_states, padding_mask):
+        if geometry is None and contact_states is None:
+            return None
+        if geometry is None or contact_states is None or self.contact_adapter is None:
+            raise ValueError('geometry and contact_states require contact_conditioning=True, together')
+        return self.contact_adapter(geometry, contact_states, padding_mask.shape[1], ~padding_mask)
+
+    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None, contact=None):
         cond = self.mask_cond(cond, force_mask=force_mask)
         x = self.input_process(latents)
         cond = self.cond_emb(cond)
         x = self.position_enc(x)
+        geometry_context = contact_context = contact_padding_mask = None
+        if contact is not None:
+            geometry_context, contact_context, contact_padding_mask = contact
         x = x.permute(1, 0, 2)
         if mask is not None: # hard pseudo reorder, in practice, after pe, for transformer encoder architecture should be near same without hard because of bidirectional attention.
             sort_indices = torch.argsort(mask.to(torch.float), dim=1)
@@ -119,12 +150,14 @@ class MARDM(nn.Module):
             padding_mask = torch.gather(padding_mask, dim=1, index=sort_indices)
 
         for block in self.MARTransformer:
-            x = block(x, cond, padding_mask)
+            x = block(x, cond, padding_mask, geometry_context,
+                      contact_context, contact_padding_mask)
         if mask is not None:
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
 
-    def forward_loss(self, latents, y, m_lens):
+    def forward_loss(self, latents, y, m_lens, *, geometry=None, contact_states=None,
+                     conditioning_demanding_probability=0.0):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -155,30 +188,52 @@ class MARDM(nn.Module):
         priorities = priorities.masked_fill(~non_pad_mask, float('inf'))
         ranks = priorities.argsort(dim=-1).argsort(dim=-1)
         mask = ranks < num_masked.unsqueeze(-1)
+        demanding = None
+        if conditioning_demanding_probability:
+            if not 0.0 <= conditioning_demanding_probability <= 1.0:
+                raise ValueError('conditioning_demanding_probability must be in [0, 1]')
+            demanding = torch.rand((b,), device=device) < conditioning_demanding_probability
+            mask = torch.where(demanding[:, None], non_pad_mask, mask)
         mask_rlatents = get_mask_subset_prob(mask, 0.1)
+        if demanding is not None:
+            mask_rlatents &= ~demanding[:, None]
         rand_latents = torch.randn_like(input)
         input = torch.where(mask_rlatents.unsqueeze(-1), rand_latents, input)
         mask_mlatents = get_mask_subset_prob(mask & ~mask_rlatents, 0.88)
+        if demanding is not None:
+            mask_mlatents |= demanding[:, None] & non_pad_mask
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
-        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
+        contact = self.contact_tokens(geometry, contact_states, ~non_pad_mask)
+        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask, contact=contact)
+        sequence_mask = mask
         target = target.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
         target = target[mask]
         z = z[mask]
-        loss = self.DiffMLPs(z=z, target=target)
+        if demanding is None:
+            loss = self.DiffMLPs(z=z, target=target)
+        else:
+            if not hasattr(self.DiffMLPs, 'train_diffusion'):
+                raise ValueError('conditioning-demanding contexts require DDPM')
+            n_steps = self.DiffMLPs.train_diffusion.num_timesteps
+            ordinary_t = torch.randint(n_steps, (b, l), device=device)
+            demanding_t = torch.randint(n_steps // 2, n_steps, (b, l), device=device)
+            token_t = torch.where(demanding[:, None], demanding_t, ordinary_t)[sequence_mask]
+            token_t = token_t.repeat(self.diffmlps_batch_mul)
+            loss = self.DiffMLPs(z=z, target=target, t=token_t)
 
         return loss
 
-    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
+    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1, contact=None):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
             reorder_mask = None
-        logits = self.forward(latents, cond_vector, padding_mask, force_mask=force_mask, mask=reorder_mask)
+        logits = self.forward(latents, cond_vector, padding_mask, force_mask=force_mask, mask=reorder_mask, contact=contact)
         if cfg != 1 and not force_mask:
-            aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
+            aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask, contact=contact)
             mixed_logits = torch.cat([logits, aux_logits], dim=0)
         else:
             mixed_logits = logits
@@ -210,7 +265,10 @@ class MARDM(nn.Module):
                  cond_scale: int,
                  temperature=1,
                  force_mask=False,
-                 hard_pseudo_reorder=False
+                 hard_pseudo_reorder=False,
+                 geometry=None,
+                 contact_states=None,
+                 contact_sampler=None,
                  ):
         device = next(self.parameters()).device
         l = max(m_lens)
@@ -227,6 +285,11 @@ class MARDM(nn.Module):
             raise NotImplementedError("Unsupported condition mode!!!")
 
         padding_mask = ~lengths_to_mask(m_lens, l)
+        if geometry is None and contact_states is None and contact_sampler is not None:
+            geometry, contact_states = contact_sampler(
+                cond_vector, m_lens, 4 * l
+            )
+        contact = self.contact_tokens(geometry, contact_states, padding_mask)
 
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(b, l, self.ae_dim).to(device),
                           self.mask_latent.repeat(b, l, 1))
@@ -241,7 +304,9 @@ class MARDM(nn.Module):
 
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
-                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
+                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask,
+                                                  hard_pseudo_reorder=hard_pseudo_reorder,
+                                                  temperature=temperature, contact=contact)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
@@ -262,6 +327,9 @@ class MARDM(nn.Module):
              edit_mask=None,
              padding_mask=None,
              hard_pseudo_reorder=False,
+             geometry=None,
+             contact_states=None,
+             contact_sampler=None,
              ):
 
         device = next(self.parameters()).device
@@ -279,6 +347,11 @@ class MARDM(nn.Module):
 
         if padding_mask == None:
             padding_mask = ~lengths_to_mask(m_lens, l)
+        if geometry is None and contact_states is None and contact_sampler is not None:
+            geometry, contact_states = contact_sampler(
+                cond_vector, m_lens, 4 * l
+            )
+        contact = self.contact_tokens(geometry, contact_states, padding_mask)
 
         if edit_mask == None:
             mask_free = True
@@ -311,7 +384,9 @@ class MARDM(nn.Module):
                 continue
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(latents.shape[0], latents.shape[1], 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
-                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
+                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask,
+                                                  hard_pseudo_reorder=hard_pseudo_reorder,
+                                                  temperature=temperature, contact=contact)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
@@ -408,10 +483,19 @@ class Attention(nn.Module):
 
 
 class MARTransBlock(nn.Module):
-    def __init__(self, hidden_size, num_heads, mlp_size=1024, drop_out=0.2):
+    def __init__(self, hidden_size, num_heads, mlp_size=1024, drop_out=0.2,
+                 contact_conditioning=False, contact_attention_heads=8,
+                 contact_attention_mode='global'):
         super().__init__()
         self.norm1 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
         self.attn = Attention(hidden_size, num_heads, drop_out_rate=drop_out)
+        self.geometry_cross_attn = self.contact_cross_attn = None
+        if contact_conditioning:
+            self.geometry_cross_attn = ContactCrossAttention(hidden_size, contact_attention_heads)
+            self.contact_cross_attn = ContactCrossAttention(
+                hidden_size, contact_attention_heads,
+                aligned_local=(contact_attention_mode == 'aligned_local'),
+            )
         self.norm2 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
         mlp_hidden_dim = mlp_size
         approx_gelu = lambda: nn.GELU(approximate="tanh")
@@ -421,8 +505,13 @@ class MARTransBlock(nn.Module):
             nn.Linear(hidden_size, 6 * hidden_size, bias=True)
         )
 
-    def forward(self, x, c, padding_mask=None):
+    def forward(self, x, c, padding_mask=None, geometry_context=None,
+                contact_context=None, contact_padding_mask=None):
         shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp = self.adaLN_modulation(c).chunk(6, dim=1)
         x = x + gate_msa.unsqueeze(1) * self.attn(modulate_here(self.norm1(x), shift_msa, scale_msa), mask=padding_mask)
         x = x + gate_mlp.unsqueeze(1) * self.mlp(modulate_here(self.norm2(x), shift_mlp, scale_mlp))
+        if geometry_context is not None and self.geometry_cross_attn is not None:
+            x = self.geometry_cross_attn(x, geometry_context)
+        if contact_context is not None and self.contact_cross_attn is not None:
+            x = self.contact_cross_attn(x, contact_context, contact_padding_mask)
         return x

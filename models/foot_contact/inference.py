@@ -145,6 +145,25 @@ def sample_text_geometry_and_states(model, deployment_prior, text, lengths, fram
     return geometry, paths
 
 
+class TextContactPlanSampler:
+    """Adapt the text-only P3 population/prior sampler to ``MARDM.generate``."""
+
+    def __init__(self, posterior, deployment_prior, generator=None):
+        self.posterior = posterior
+        self.deployment_prior = deployment_prior
+        self.generator = generator
+
+    @torch.no_grad()
+    def __call__(self, text_embedding, latent_lengths, padded_frames):
+        frame_lengths = torch.as_tensor(
+            latent_lengths, device=text_embedding.device, dtype=torch.long
+        ) * 4
+        return sample_text_geometry_and_states(
+            self.posterior, self.deployment_prior, text_embedding,
+            frame_lengths, padded_frames, generator=self.generator,
+        )
+
+
 @torch.no_grad()
 def posterior_contact_marginals(model, ankle, toe, geometry, lengths, text, sides):
     """Compute exact state and transition marginals for fixed geometry."""
