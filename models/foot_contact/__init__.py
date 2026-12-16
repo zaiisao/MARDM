@@ -9,6 +9,7 @@ from .geometry import (
     load_support_geometry,
     support_point_positions,
 )
+from .likelihood import PhysicalObservationLikelihood, PhysicalObservationLikelihoodMixin
 
 __all__ = [
     "FPS",
@@ -20,4 +21,6 @@ __all__ = [
     "support_point_positions",
     "flat_ankle_to_toe_angle",
     "load_support_geometry",
+    "PhysicalObservationLikelihood",
+    "PhysicalObservationLikelihoodMixin",
 ]
