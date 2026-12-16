@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate fixed-panel text-only arrays from corrected P0 or corrected J3."""
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -29,6 +30,14 @@ BASE = Path('/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/r
 
 def seed_all(seed):
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
 
 
 def main():
@@ -114,6 +123,24 @@ def main():
         categories=np.asarray([r['category'] for r in rows]),
         panel_indices=np.arange(len(rows)),
         paired_generation_seeds=np.asarray([r['paired_generation_seed'] for r in rows], np.int64))
+    manifest = {
+        'arm': args.arm, 'panel': str(PANEL), 'panel_sha256': sha256(PANEL),
+        'generated_array': str(path), 'generated_array_sha256': sha256(path),
+        'generator_checkpoint': str(args.p0_checkpoint),
+        'generator_checkpoint_sha256': sha256(args.p0_checkpoint),
+        'initializer': str(BASE), 'initializer_sha256': sha256(BASE),
+        'autoencoder': str(AE_PATH), 'autoencoder_sha256': sha256(AE_PATH),
+        'corrected_p3_checkpoint': str(args.p3_checkpoint),
+        'corrected_p3_checkpoint_sha256': sha256(args.p3_checkpoint),
+        'corrected_p3_config': str(args.p3_config),
+        'corrected_p3_config_sha256': sha256(args.p3_config),
+        'j3_checkpoint': args.j3_checkpoint,
+        'j3_checkpoint_sha256': sha256(args.j3_checkpoint) if args.j3_checkpoint else None,
+        'conditions': 'ordinary text-conditioned geometry and contact prior sampling',
+        'MAR': 18, 'CFG': 4.5, 'temperature': 1.0,
+        'device': torch.cuda.get_device_name(device), 'seed_source': 'paired_generation_seed from fixed panel',
+    }
+    path.with_name('generation_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(f'SAVED {path} on {torch.cuda.get_device_name(device)}', flush=True)
 
 
