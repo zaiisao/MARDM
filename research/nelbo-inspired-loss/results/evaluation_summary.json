@@ -1,0 +1,85 @@
+{
+  "evaluation_protocol": "existing J3 teacher-conditioned panel: 8 motions \u00d7 5 plans \u00d7 2 seeds; MAR=18, CFG=4.5, temperature=1. FID uses 80 panel generations against 256 real dev motions.",
+  "variants": {
+    "raw": {
+      "motion_encoder_fid": 9.929187158510175,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.6121057483367622,
+        "sliding_support_speed_mps": 0.7990375405177474,
+        "absolute_contact_support_height_m": 0.03631685656728223,
+        "air_support_height_m": 0.0374098336445968,
+        "foot_penetration_mean_m": 0.000240117385878591,
+        "foot_penetration_max_m": 0.013121345965191721,
+        "foot_penetration_rate_gt_1mm": 0.03813897607654172,
+        "root_path_m": 2.297757460363209,
+        "pose_jitter_rms_m_per_s2": 4.212665532529354,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6584764389321208,
+        "matching_distance": 3.3817619726061823
+      },
+      "per_case_metrics": "raw_step1000_metrics.csv"
+    },
+    "reference_raw": {
+      "motion_encoder_fid": 20.821786429842547,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.8284936521202326,
+        "sliding_support_speed_mps": 0.9276359487324953,
+        "absolute_contact_support_height_m": 0.06226192518370226,
+        "air_support_height_m": 0.07038257565145614,
+        "foot_penetration_mean_m": 0.0006106819051005629,
+        "foot_penetration_max_m": 0.03711907588876784,
+        "foot_penetration_rate_gt_1mm": 0.030898909911186694,
+        "root_path_m": 2.75143877863884,
+        "pose_jitter_rms_m_per_s2": 8.015250515937804,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6640021849423647,
+        "matching_distance": 3.312530167400837
+      },
+      "per_case_metrics": "reference_raw_step1000_metrics.csv"
+    },
+    "ema": {
+      "motion_encoder_fid": 9.353508529491066,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.6187695500440895,
+        "sliding_support_speed_mps": 0.8008269163779914,
+        "absolute_contact_support_height_m": 0.03682223702780903,
+        "air_support_height_m": 0.031736456535873,
+        "foot_penetration_mean_m": 0.00015636038654349705,
+        "foot_penetration_max_m": 0.012084216438233852,
+        "foot_penetration_rate_gt_1mm": 0.020315497726868526,
+        "root_path_m": 2.284754449687898,
+        "pose_jitter_rms_m_per_s2": 4.252980558574199,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6566090300213545,
+        "matching_distance": 3.3124735087156294
+      },
+      "per_case_metrics": "ema_step1000_metrics.csv"
+    },
+    "reference_ema": {
+      "motion_encoder_fid": 18.952267790918384,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.8966964110732079,
+        "sliding_support_speed_mps": 1.0616749756969512,
+        "absolute_contact_support_height_m": 0.0641344127128832,
+        "air_support_height_m": 0.07533705863170326,
+        "foot_penetration_mean_m": 0.00045622445422761616,
+        "foot_penetration_max_m": 0.028320698346942664,
+        "foot_penetration_rate_gt_1mm": 0.02681657037815126,
+        "root_path_m": 2.8978451639413834,
+        "pose_jitter_rms_m_per_s2": 8.341452173888683,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6368319399654865,
+        "matching_distance": 3.439518244564533
+      },
+      "per_case_metrics": "reference_ema_step1000_metrics.csv"
+    }
+  }
+}

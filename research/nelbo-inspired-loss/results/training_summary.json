@@ -1,0 +1,49 @@
+{
+  "updates": 1000,
+  "finite_all_steps": true,
+  "objective_identity_max_abs_error": 0.004616737365722656,
+  "gradient_clipping_frequency": 0.0,
+  "unclipped_gradient_norm_mean": 45696.6853125,
+  "unclipped_gradient_norm_max": 313302.3125,
+  "metrics": {
+    "A": {
+      "first_10_mean": -19007.98515625,
+      "last_100_mean": -19039.667254638673,
+      "final": -24720.890625
+    },
+    "B": {
+      "first_10_mean": 2858.2122314453127,
+      "last_100_mean": -1387.4868809509278,
+      "final": -1556.310791015625
+    },
+    "C": {
+      "first_10_mean": -1087.7988784790039,
+      "last_100_mean": 532.7590200805664,
+      "final": 1231.4923095703125
+    },
+    "D": {
+      "first_10_mean": 13.274191522598267,
+      "last_100_mean": 11.1713782787323,
+      "final": 9.991843223571777
+    },
+    "total": {
+      "first_10_mean": -15048.700061035157,
+      "last_100_mean": -20948.74170410156,
+      "final": -27498.701171875
+    },
+    "native_reconstruction_mse": {
+      "first_10_mean": 0.004015391785651445,
+      "last_100_mean": 0.00646693438407965,
+      "final": 0.0028028180822730064
+    }
+  },
+  "checkpoint_sha256": {
+    "P3": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "S2B_base": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "P0": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+    "AE": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "J3_baseline": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+    "J3_nelbo": "d255fb4bf91f14fa7d6472d16d14444e0e3a301dde8e2b59a61c5153fca69763"
+  },
+  "checkpoint_storage": "/disk4/jaehoon/physmard_nelbo_inspired_20261217/J3 (outside Git)"
+}
