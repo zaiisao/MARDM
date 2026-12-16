@@ -7,6 +7,7 @@ import torch
 from .chain import chain_marginals, exact_edge_marginals, ffbs_sample
 from .geometry import load_support_geometry
 from .posterior import ManuscriptContactPosterior
+from .prior import ContactMarkovPrior
 
 
 FOOT_JOINTS = {"left": (7, 10), "right": (8, 11)}
@@ -41,6 +42,20 @@ def load_posterior(checkpoint, device="cpu", expected_sha256=None):
     model.load_state_dict(state, strict=True)
     model.to(torch.device(device)).eval().requires_grad_(False)
     return model, saved, actual_sha
+
+
+def load_deployment_prior(checkpoint, device="cpu", expected_sha256=None):
+    """Load an Eq. (129) deployment prior, separately from the posterior's internal prior."""
+    checkpoint = Path(checkpoint)
+    actual_sha = sha256_file(checkpoint)
+    if expected_sha256 is not None and actual_sha != expected_sha256:
+        raise ValueError(f"deployment-prior SHA-256 mismatch: {actual_sha}")
+    saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    state = saved.get("prior", saved.get("state_dict", saved))
+    prior = ContactMarkovPrior()
+    prior.load_state_dict(state, strict=True)
+    prior.to(torch.device(device)).eval().requires_grad_(False)
+    return prior, saved, actual_sha
 
 
 def recover_world_joints(normalized_motion, lengths, mean, std):
@@ -103,14 +118,30 @@ def posterior_contact_probabilities(model, ankle, toe, lengths, sides, text,
 
 
 @torch.no_grad()
-def sample_text_geometry_and_states(model, text, sides, lengths, frames, generator=None):
-    """Sample geometry from the text population and contact paths from its Markov prior."""
-    mean, chol = model.geometry_population(text, sides)
+def sample_text_geometry_and_states(model, deployment_prior, text, lengths, frames, generator=None):
+    """Sample anatomical-population geometry and plans from a separately distilled prior.
+
+    ``deployment_prior`` is a separately loaded ``ContactMarkovPrior`` checkpoint. The
+    posterior's own text/geometry prior remains reserved for posterior inference.
+    """
+    batch = len(text)
+    sides = torch.arange(2, device=text.device).repeat(batch)
+    foot_text = text.repeat_interleave(2, dim=0)
+    mean, chol = model.geometry_population(foot_text, sides)
     noise = torch.randn(mean.shape, device=mean.device, dtype=mean.dtype, generator=generator)
     geometry = mean + torch.matmul(chol, noise.unsqueeze(-1)).squeeze(-1)
-    init, edge = model.contact_prior(text, geometry, sides, frames)
-    frame = text.new_zeros((len(text), frames, 7))
-    paths = ffbs_sample(init, frame, edge, lengths, 1, generator=generator)[0]
+    geometry = geometry.reshape(batch, 12)
+    lengths = torch.as_tensor(lengths, device=text.device, dtype=torch.long)
+    flat_geometry = geometry.reshape(batch * 2, 6)
+    flat_lengths = lengths[:, None].expand(-1, 2).reshape(-1)
+    flat_text = text.repeat_interleave(2, dim=0)
+    sides = torch.arange(2, device=text.device).repeat(batch)
+    init, edge = deployment_prior(flat_text, flat_geometry, sides, frames)
+    frame = text.new_zeros((batch * 2, frames, 7))
+    paths = ffbs_sample(init, frame, edge, flat_lengths, 1, generator=generator)[0]
+    paths = paths.reshape(batch, 2, frames)
+    if paths.shape[-1] < frames:
+        paths = torch.cat((paths, paths[..., -1:].expand(-1, -1, frames - paths.shape[-1])), dim=-1)
     return geometry, paths
 
 

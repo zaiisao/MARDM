@@ -29,6 +29,7 @@ from .prior import ContactMarkovPrior
 from .posterior import ManuscriptContactPosterior, weak_contact_states
 from .inference import (
     load_posterior,
+    load_deployment_prior,
     recover_world_joints,
     feet_from_world_joints,
     sample_posterior_geometry_and_states,
@@ -65,6 +66,7 @@ __all__ = [
     "ManuscriptContactPosterior",
     "weak_contact_states",
     "load_posterior",
+    "load_deployment_prior",
     "recover_world_joints",
     "feet_from_world_joints",
     "sample_posterior_geometry_and_states",
