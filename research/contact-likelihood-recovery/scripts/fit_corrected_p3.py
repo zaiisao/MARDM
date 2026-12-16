@@ -119,6 +119,10 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
     metric_sums = {'neg_logz': 0., 'geometry_kl': 0., 'weak_nll': 0.}
     state_counts = torch.zeros(7, dtype=torch.float64)
     edge_counts = torch.zeros(7, 7, dtype=torch.float64)
+    weak_match = 0.0
+    weak_probability = 0.0
+    weak_frames = 0
+    episode_lengths = {state: [] for state in range(7)}
     transition_denominator = 0
     geometry_means, geometry_sds = [], []
     count = 0
@@ -147,6 +151,22 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
                 xi_total += xi / geometry_samples
             valid = torch.arange(gamma_total.shape[1], device=device)[None] < batch['lengths'][:, None]
             state_counts += (gamma_total * valid[..., None]).sum((0,1)).cpu().double()
+            hard = gamma_total.argmax(-1)
+            weak_match += float(((hard == weak_path) & valid).sum())
+            batch_indices = torch.arange(len(ix), device=device)
+            time_indices = torch.arange(gamma_total.shape[1], device=device)[None].expand(len(ix), -1)
+            weak_probability += float((gamma_total[batch_indices[:, None], time_indices, weak_path] * valid).sum())
+            weak_frames += int(valid.sum())
+            for bi, length in enumerate(batch['lengths'].tolist()):
+                seq = hard[bi, :length].tolist()
+                current, run = seq[0], 1
+                for nxt in seq[1:]:
+                    if nxt == current:
+                        run += 1
+                    else:
+                        episode_lengths[current].append(run)
+                        current, run = nxt, 1
+                episode_lengths[current].append(run)
             valid_steps = torch.arange(xi_total.shape[1], device=device)[None] + 1 < batch['lengths'][:, None]
             edge_counts += (xi_total * valid_steps[..., None, None]).sum((0,1)).cpu().double()
             transition_denominator += int(valid_steps.sum())
@@ -160,6 +180,16 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
     result['state_occupancy'] = (state_counts / state_counts.sum().clamp_min(1)).tolist()
     result['transition_matrix'] = (edge_counts / edge_counts.sum(1, keepdim=True).clamp_min(1e-12)).tolist()
     result['transition_rate_per_frame'] = float((edge_counts.sum() - edge_counts.diag().sum()) / max(1, transition_denominator))
+    result['weak_label_agreement'] = {
+        'map_accuracy': weak_match / max(1, weak_frames),
+        'posterior_probability_on_weak_state': weak_probability / max(1, weak_frames),
+        'interpretation': 'diagnostic agreement with heuristic height/speed states, not ground truth',
+    }
+    result['contact_episode_duration_frames_by_state'] = {
+        str(state): {'count': len(values), 'mean': float(np.mean(values)) if values else None,
+                     'median': float(np.median(values)) if values else None}
+        for state, values in episode_lengths.items() if state != 0
+    }
     result['tolerance_scales'] = {k: float(v.detach().cpu()) for k, v in model.scales().items()}
     result['air_to_contact_separation'] = result['tolerance_scales']['air_height_mean'] / result['tolerance_scales']['contact_height_sd']
     result['finite'] = all(np.isfinite(v) for v in result['tolerance_scales'].values()) and torch.isfinite(qmu).all().item()
