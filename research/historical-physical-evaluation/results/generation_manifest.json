@@ -1,0 +1,74 @@
+{
+  "branch": "research/historical-physical-evaluation",
+  "panel_path": "research/historical-physical-evaluation/dev_panel_256.json",
+  "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+  "split": "HumanML3D validation panel; 256 fixed entries; 247 source motions",
+  "panel_seed_protocol": "paired_generation_seed from panel, batch size 8, seed reset per batch",
+  "sampling": {
+    "mar_iterations": 18,
+    "cfg": 4.5,
+    "temperature": 1.0,
+    "multimodality": "disabled",
+    "latent_prediction": "model-native"
+  },
+  "models": {
+    "recorded_validation_reference": {
+      "array": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+      "role": "ground truth",
+      "sha256": "57f2f3bff82eed3e9f1784dc6c6a2d1df36fe74e0f3f2e51838a5ef09ed518f2",
+      "bytes": 9226522
+    },
+    "AE_reconstruction": {
+      "checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "array": "external/dev_generated/AE_reconstruction/generated_dev_panel_256.npz",
+      "generated_array_sha256": "93b8e6383b2b5462f48e72d18580592004f6841ede416728939f232f727719ca",
+      "generated_array_bytes": 12580252,
+      "device": "NVIDIA RTX A6000 cuda:0"
+    },
+    "Original_released": {
+      "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+      "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+      "parameterization": "epsilon; native DDPM sampler",
+      "array": "external/dev_generated/Original_released/generated_dev_panel_256.npz",
+      "generated_array_sha256": "cc9a2f73120ad9c0366c0435b6918f9d3d4fde0fee3b7e907d6e8505e06f72fc",
+      "generated_array_bytes": 12514302,
+      "device": "NVIDIA RTX A6000 cuda:0"
+    },
+    "xstart_48k_ema": {
+      "checkpoint": "/disk4/jaehoon/MARDM/analysis/xstart_pilot/runs/xstart_ext2/init_z0_48k_ema.tar",
+      "sha256": "494895cc8e146bb72bc1c4d4090c089f954c20c8b81728dcae060f8aa5a9f44f",
+      "array": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/xstart_48k_ema/generated_dev_panel_256.npz",
+      "reuse_reason": "Historical exact-panel generation array; prompt/length alignment verified by evaluator.",
+      "generated_array_sha256": "230a01258994081acf640706918013f4e8592e61603b638aee609fb0a22f6e6f",
+      "generated_array_bytes": 12514670,
+      "device": "NVIDIA RTX A6000; reused captured array"
+    },
+    "Current_J3_EMA": {
+      "checkpoint": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_001000.pt",
+      "sha256": "d5d43f7f32764ac6fba04a4987a7ba2933c05292f45dff2f41a2c5b99b084065",
+      "generator_weights": "ema_contact",
+      "text_conditioning": "sample geometry from trained checkpoint posterior.geometry_population and contact states from its trained posterior.contact_prior; no recorded-motion posterior or scripted teacher condition",
+      "array": "external/dev_generated/Current_J3_EMA/generated_dev_panel_256.npz",
+      "generated_array_sha256": "cb4f3cadde88149d2f43571624c266056c36c86008ac3e72b7b2570c918cfa93",
+      "generated_array_bytes": 12510021,
+      "device": "NVIDIA RTX A6000 cuda:2",
+      "generator_base_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "generator_base_checkpoint_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+      "P0_contact_checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+      "P0_contact_checkpoint_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+      "text_prior_state": "posterior state in step-1000 checkpoint; checkpoint stores no EMA posterior member"
+    }
+  },
+  "physical_evaluator": "restored evaluate_generated_physics.py plus evaluate_cfg_causal_interventions.py metric helpers; B6 posterior/probabilistic proxies and geometry-only metrics reported separately",
+  "training_performed": false,
+  "videos": {
+    "selection_manifest": "results/video_selection_preregistered.json",
+    "count": 12,
+    "fps": 20,
+    "assignment_seed": 2026121702,
+    "package": "results/blinded_video_package.zip",
+    "answer_key": "results/videos/ANSWER_KEY.json"
+  },
+  "transfer_archive": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/historical_physical_comparison_transfer_20261217.zip"
+}

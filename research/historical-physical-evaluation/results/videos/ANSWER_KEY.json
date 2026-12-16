@@ -1,0 +1,88 @@
+{
+  "model_mapping": [
+    {
+      "file": "ab_01.mp4",
+      "A": "Current_J3_EMA",
+      "B": "Original_released",
+      "panel_index": 16,
+      "motion_id": "M009207"
+    },
+    {
+      "file": "ab_02.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 31,
+      "motion_id": "M006109"
+    },
+    {
+      "file": "ab_03.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 39,
+      "motion_id": "001212"
+    },
+    {
+      "file": "ab_04.mp4",
+      "A": "Current_J3_EMA",
+      "B": "Original_released",
+      "panel_index": 54,
+      "motion_id": "M010275"
+    },
+    {
+      "file": "ab_05.mp4",
+      "A": "Current_J3_EMA",
+      "B": "Original_released",
+      "panel_index": 70,
+      "motion_id": "014280"
+    },
+    {
+      "file": "ab_06.mp4",
+      "A": "Current_J3_EMA",
+      "B": "Original_released",
+      "panel_index": 74,
+      "motion_id": "M012478"
+    },
+    {
+      "file": "ab_07.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 76,
+      "motion_id": "007353"
+    },
+    {
+      "file": "ab_08.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 141,
+      "motion_id": "M007535"
+    },
+    {
+      "file": "ab_09.mp4",
+      "A": "Current_J3_EMA",
+      "B": "Original_released",
+      "panel_index": 167,
+      "motion_id": "M010213"
+    },
+    {
+      "file": "ab_10.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 179,
+      "motion_id": "M013022"
+    },
+    {
+      "file": "ab_11.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 198,
+      "motion_id": "012187"
+    },
+    {
+      "file": "ab_12.mp4",
+      "A": "Original_released",
+      "B": "Current_J3_EMA",
+      "panel_index": 254,
+      "motion_id": "M002891"
+    }
+  ]
+}
