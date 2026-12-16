@@ -1,0 +1,57 @@
+{
+  "status": "P0 stage 2 complete",
+  "arm": "L continuation: contact modules and conditioning-facing head trainable",
+  "source_update": 3000,
+  "target_update": 4000,
+  "seed": 2026121601,
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 16,
+  "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+  "contact_learning_rate": 0.0001,
+  "head_learning_rate": 1e-05,
+  "contact_ema_decay": 0.99,
+  "head_ema_decay": 0.999,
+  "unfrozen_head_parameters": [
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "P3_checkpoint_sha256": "e7d098313a608faf622d05f18e5ff18906de0429f5ac85b81c7497d980e65e9f",
+  "resume_checkpoint_sha256": "d47402babdf4c76e496e331b6ea2e2a0b6de24b4414cebd5374309f16ecea975",
+  "configuration_sha256": "9664d6d3a2ef3dbc8a6f2a94183b4b7d91327301c960062e3c62011f3b82c129",
+  "checkpoints": {
+    "3100": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_head_4000/checkpoint_003100.pt",
+      "sha256": "9de6d17ffca59da6d0592fb2e1692b09b92bd085f80f2b2d8ca0da88d5242804"
+    },
+    "3300": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_head_4000/checkpoint_003300.pt",
+      "sha256": "50835f7b45bc6ab77edab3859c2faca9fe1ef922d5be33ebd897f912be3e250d"
+    },
+    "3600": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_head_4000/checkpoint_003600.pt",
+      "sha256": "1872b7ddc6aa1f9bc27f6682a29f7cc68fd07b3829dbf97f112b5c65b091b22e"
+    },
+    "3800": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_head_4000/checkpoint_003800.pt",
+      "sha256": "7d5faad4d70d34b086b8d5442864388c1378739cdd8309e5ce6a7743feb461ec"
+    },
+    "4000": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_head_4000/checkpoint_004000.pt",
+      "sha256": "84aea9de88f20f056c75c1ff449a0ada15a20e0319cfd438c3511fea632342d0"
+    }
+  },
+  "loss_summary": {
+    "mean": 0.016354138067690656,
+    "final": 0.01580500230193138,
+    "min": 0.0032366446685045958,
+    "max": 0.06498516350984573
+  },
+  "unclipped_grad_norm_summary": {
+    "mean": 0.019104123103432357,
+    "max": 0.16710302233695984,
+    "final": 0.029566025361418724
+  },
+  "full_training_history_in_checkpoint": true
+}
