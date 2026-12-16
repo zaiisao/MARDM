@@ -4,10 +4,13 @@ import argparse
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
 import torch
+
+sys.path.insert(0, str(Path.cwd()))
 
 from models.AE import AE_models
 from models.PhysMARD import physmard_manuscript

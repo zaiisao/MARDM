@@ -1,0 +1,138 @@
+{
+  "evaluation_protocol": "existing J3 teacher-conditioned panel: 8 motions \u00d7 5 plans \u00d7 2 seeds; MAR=18, CFG=4.5, temperature=1. FID uses 80 panel generations against 256 real dev motions.",
+  "baseline": "detached-geometry NELBO J3 raw/EMA step 1000",
+  "variants": {
+    "raw": {
+      "motion_encoder_fid": 10.587503232561886,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.6254059411585331,
+        "sliding_support_speed_mps": 0.7977752747945488,
+        "absolute_contact_support_height_m": 0.03700012992485426,
+        "air_support_height_m": 0.037763969448860735,
+        "foot_penetration_mean_m": 0.000255466150279382,
+        "foot_penetration_max_m": 0.013807143969461321,
+        "foot_penetration_rate_gt_1mm": 0.040370766362100394,
+        "root_path_m": 2.3483684595674275,
+        "pose_jitter_rms_m_per_s2": 4.282382683455944,
+        "local_joint_path_m_per_joint": 2.497141892462969,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6685052413493395,
+        "matching_distance": 3.258840997517109
+      },
+      "per_case_metrics": "raw_step1000_metrics.csv",
+      "paired_sticking_speed_delta": {
+        "all": {
+          "count": 80,
+          "mean_mps": 0.013300192821770907,
+          "median_mps": 0.002799093723297119
+        },
+        "root_movement_decreased": {
+          "count": 30,
+          "mean_mps": -0.004562170803546905,
+          "median_mps": -0.004777878522872925
+        },
+        "root_movement_within_10_percent": {
+          "count": 67,
+          "mean_mps": 0.0019359713170065808,
+          "median_mps": 0.0021660923957824707
+        }
+      },
+      "paired_changes_csv": "raw_paired_motion_changes.csv",
+      "movement_magnitudes": {
+        "generated_root_path_mean_m": 2.3483684595674275,
+        "ground_truth_root_path_mean_m": 2.1071587428450584,
+        "generated_local_joint_path_mean_m_per_joint": 2.497141892462969,
+        "ground_truth_local_joint_path_mean_m_per_joint": 1.968000277876854
+      }
+    },
+    "reference_raw": {
+      "motion_encoder_fid": 9.929187158510175,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.6121057483367622,
+        "sliding_support_speed_mps": 0.7990375405177474,
+        "absolute_contact_support_height_m": 0.03631685656728223,
+        "air_support_height_m": 0.0374098336445968,
+        "foot_penetration_mean_m": 0.000240117385878591,
+        "foot_penetration_max_m": 0.013121345965191721,
+        "foot_penetration_rate_gt_1mm": 0.03813897607654172,
+        "root_path_m": 2.297757460363209,
+        "pose_jitter_rms_m_per_s2": 4.212665532529354,
+        "local_joint_path_m_per_joint": 2.4611924812197685,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6584764389321208,
+        "matching_distance": 3.3817619726061823
+      },
+      "per_case_metrics": "reference_raw_step1000_metrics.csv"
+    },
+    "ema": {
+      "motion_encoder_fid": 9.647814937242487,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.618008996732533,
+        "sliding_support_speed_mps": 0.7957748745568096,
+        "absolute_contact_support_height_m": 0.03695207319688052,
+        "air_support_height_m": 0.0327467405837524,
+        "foot_penetration_mean_m": 0.00015184148302651578,
+        "foot_penetration_max_m": 0.012291166232898831,
+        "foot_penetration_rate_gt_1mm": 0.019507815278889333,
+        "root_path_m": 2.2564795879647135,
+        "pose_jitter_rms_m_per_s2": 4.2672350883483885,
+        "local_joint_path_m_per_joint": 2.426104079186916,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6562036979943514,
+        "matching_distance": 3.259088660776615
+      },
+      "per_case_metrics": "ema_step1000_metrics.csv",
+      "paired_sticking_speed_delta": {
+        "all": {
+          "count": 80,
+          "mean_mps": -0.0007605533115565777,
+          "median_mps": -0.0019949674606323242
+        },
+        "root_movement_decreased": {
+          "count": 45,
+          "mean_mps": -0.007298520372973548,
+          "median_mps": -0.006193608045578003
+        },
+        "root_movement_within_10_percent": {
+          "count": 76,
+          "mean_mps": -0.0009295404153434854,
+          "median_mps": -0.0026541948318481445
+        }
+      },
+      "paired_changes_csv": "ema_paired_motion_changes.csv",
+      "movement_magnitudes": {
+        "generated_root_path_mean_m": 2.2564795879647135,
+        "ground_truth_root_path_mean_m": 2.1071587428450584,
+        "generated_local_joint_path_mean_m_per_joint": 2.426104079186916,
+        "ground_truth_local_joint_path_mean_m_per_joint": 1.968000277876854
+      }
+    },
+    "reference_ema": {
+      "motion_encoder_fid": 9.353508529491066,
+      "fid_generated_samples": 80,
+      "fid_real_samples": 256,
+      "metrics_mean": {
+        "sticking_support_speed_mps": 0.6187695500440895,
+        "sliding_support_speed_mps": 0.8008269163779914,
+        "absolute_contact_support_height_m": 0.03682223702780903,
+        "air_support_height_m": 0.031736456535873,
+        "foot_penetration_mean_m": 0.00015636038654349705,
+        "foot_penetration_max_m": 0.012084216438233852,
+        "foot_penetration_rate_gt_1mm": 0.020315497726868526,
+        "root_path_m": 2.284754449687898,
+        "pose_jitter_rms_m_per_s2": 4.252980558574199,
+        "local_joint_path_m_per_joint": 2.430426696687937,
+        "airborne_fraction": 0.1505320114156774,
+        "clip_alignment": 0.6566090300213545,
+        "matching_distance": 3.3124735087156294
+      },
+      "per_case_metrics": "reference_ema_step1000_metrics.csv"
+    }
+  }
+}

@@ -167,7 +167,10 @@ def main():
             q_mean = posterior_diagnostics['geometry_mean'].detach().float()
             q_chol = posterior_diagnostics['geometry_cholesky'].detach().float()
             record['geometry_posterior_mean'] = q_mean.mean(dim=0).cpu().tolist()
-            record['geometry_posterior_variance'] = q_chol.diagonal(dim1=-2, dim2=-1).square().mean(dim=0).cpu().tolist()
+            record['geometry_posterior_cholesky_diagonal_variance'] = q_chol.diagonal(
+                dim1=-2, dim2=-1).square().mean(dim=0).cpu().tolist()
+            record['geometry_posterior_marginal_variance'] = q_chol.square().sum(
+                dim=-1).mean(dim=0).cpu().tolist()
             with (out / 'training.jsonl').open('a') as log_file:
                 log_file.write(json.dumps(record) + '\n')
             if step % 10 == 0:

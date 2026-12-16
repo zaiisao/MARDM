@@ -1,0 +1,17 @@
+{
+  "branch": "research/nelbo-full-geometry-gradient",
+  "implementation_commit": "b7b5825",
+  "evaluator_commit": "0dc8e49",
+  "training_checkpoint": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_001000.pt",
+  "training_checkpoint_sha256": "d5d43f7f32764ac6fba04a4987a7ba2933c05292f45dff2f41a2c5b99b084065",
+  "detached_geometry_baseline_checkpoint": "/disk4/jaehoon/physmard_nelbo_inspired_20261217/J3/checkpoint_001000.pt",
+  "detached_geometry_baseline_checkpoint_sha256": "d255fb4bf91f14fa7d6472d16d14444e0e3a301dde8e2b59a61c5153fca69763",
+  "base_checkpoint_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "p0_checkpoint_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "p3_checkpoint_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "ae_checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "training_log": "training.jsonl",
+  "evaluation_summary": "evaluation_summary.json",
+  "raw_and_ema_generated_arrays": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/{raw,ema}_step1000_generated.npz (external to Git)",
+  "checkpoint_binaries": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3 (external to Git)"
+}

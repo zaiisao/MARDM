@@ -5,13 +5,31 @@
   "change": "Remove geometry.detach() in PhysMARD.contact_sticking_residual; retain all other objective and model behavior.",
   "offline_audit": {
     "source": "research/nelbo-inspired-loss/gradient_audit/audit_geometry_gradient_decomposition.py",
-    "configs": ["common P0/P3 initialization", "NELBO J3 raw step 1000"],
-    "arms": ["G0 indirect only", "G1 full", "G2 direct only"],
+    "configs": [
+      "common P0/P3 initialization",
+      "NELBO J3 raw step 1000"
+    ],
+    "arms": [
+      "G0 indirect only",
+      "G1 full",
+      "G2 direct only"
+    ],
     "seed": 2026121601,
     "batch_size": 4,
     "batches": 4,
-    "timesteps": [0, 4, 9, 19, 29, 39, 49],
-    "audit_devices": ["NVIDIA RTX A6000 GPU 0", "NVIDIA RTX A6000 GPU 2"]
+    "timesteps": [
+      0,
+      4,
+      9,
+      19,
+      29,
+      39,
+      49
+    ],
+    "audit_devices": [
+      "NVIDIA RTX A6000 GPU 0",
+      "NVIDIA RTX A6000 GPU 2"
+    ]
   },
   "training": {
     "arm": "J3",
@@ -24,16 +42,29 @@
     "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
     "learning_rates": {
       "generator": 0.0001,
-      "geometry_posterior": 0.00001,
-      "geometry_population": 0.00001,
-      "contact_prior": 0.00001,
-      "physical_tolerances": 0.000001
+      "geometry_posterior": 1e-05,
+      "geometry_population": 1e-05,
+      "contact_prior": 1e-05,
+      "physical_tolerances": 1e-06
     },
     "warmup": "linear over 75 optimizer steps",
     "ema_decay": 0.99,
     "gradient_clipping": false,
-    "save_steps": [0, 100, 300, 1000],
-    "checkpoint_directory": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3"
+    "save_steps": [
+      0,
+      100,
+      300,
+      1000
+    ],
+    "checkpoint_directory": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3",
+    "step_1000_checkpoint_sha256": "d5d43f7f32764ac6fba04a4987a7ba2933c05292f45dff2f41a2c5b99b084065",
+    "checkpoint_files": {
+      "0": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_000000.pt",
+      "100": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_000100.pt",
+      "300": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_000300.pt",
+      "1000": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3/checkpoint_001000.pt"
+    },
+    "geometry_variance_note": "The completed run training.jsonl stores squared Cholesky diagonal entries per update. Full marginal variances diag(L L^T) were measured on a fixed seeded four-motion batch at checkpoints 0, 100, 300 and 1000 in results/geometry_checkpoint_stats.json. The training logger source now records both quantities accurately; this logging-only clarification did not alter the completed run."
   },
   "common_initialization": {
     "base": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
@@ -49,6 +80,16 @@
     "panel": "existing 8 motions x 5 contact plans x 2 seeds (80 outputs), MAR=18, CFG=4.5, temperature=1",
     "baseline_run": "/disk4/jaehoon/physmard_nelbo_inspired_20261217/J3",
     "checkpoint_directory": "/disk4/jaehoon/physmard_full_geometry_gradient_20261217/J3",
-    "generation_devices": ["NVIDIA RTX A6000 GPU 0", "NVIDIA RTX A6000 GPU 2"]
-  }
+    "generation_devices": [
+      "NVIDIA RTX A6000 GPU 0",
+      "NVIDIA RTX A6000 GPU 2"
+    ],
+    "baseline_raw_checkpoint_sha256": "d255fb4bf91f14fa7d6472d16d14444e0e3a301dde8e2b59a61c5153fca69763",
+    "output_arrays_outside_git": [
+      "raw_step1000_generated.npz",
+      "ema_step1000_generated.npz"
+    ]
+  },
+  "implementation_commit": "b7b5825",
+  "evaluator_commit": "0dc8e49"
 }
