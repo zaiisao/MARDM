@@ -1,0 +1,15 @@
+{
+  "phase": 2,
+  "branch": "research/verified-physmard",
+  "pinned_base": "ef4ac2fe9cb4b3046dfc8e5401824048fed2954a",
+  "v1_preserved": true,
+  "v1_suite_archive_sha256": "7d26b602392006af30f7aeb5037672668b64cb784ba483a391130e2eb74e30b0",
+  "v2_manifest_sha256": "caa04af948c651af3580dc9e785de7d257c2b32cbbf83d844b79289a6941da46",
+  "v2_archive_sha256": "4ff9d85d8cbfb2fd9d84497ad051e7c96b4b783ae4e95fc9af8a260bf86bbe86",
+  "v2_tests": 23,
+  "oracle_self_tests": "4 passed",
+  "production_execution": "not started at freeze",
+  "fresh_author_subagent": "received sanitized bundle only; unable to read/write, authored no tests",
+  "independent_authorship": false,
+  "formal_infrastructure_isolation": "waived"
+}
