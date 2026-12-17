@@ -12,7 +12,7 @@ The primary baseline is the previous corrected contact-likelihood recovery run a
 |---|---|
 | Base MARDM | `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar`; SHA-256 `20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57` |
 | Frozen AE | `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar`; SHA-256 `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79` |
-| P3 | Reference split manifest SHA-256 `0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622`; 512 train / 128 held-out motions; seed `20261204`; 20 weak-supervision epochs, 4 geometry draws, batch-feet 16; then 64 label-free updates with geometry population frozen. |
+| P3 | Reference split manifest SHA-256 `0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622`; 512 train / 128 held-out motions; seed `20261204`; 20 weak-supervision epochs, 4 geometry draws, batch-feet 16; then 64 label-free updates with geometry population frozen; AdamW LR `2e-4`, weight decay `1e-4`, 4 geometry draws, weak path weight 10 during supervised epochs. |
 | P0 | Seed `2026121601`; batch 16; AdamW, contact LR `1e-4`, warmup 75, EMA `.99`; stage 1 3,000 updates, stage 2 resumes to 4,000 with conditioning-head LR `1e-5`, stage 3 resumes to 5,000. |
 | J3 | Seed `2026121601`; batch 4; 1,000 updates; AdamW; generator/posterior/tolerance LR `1e-4` / `1e-5` / `1e-6`; warmup 75; EMA `.99`; no gradient clipping; saves at 0, 100, 300, and 1,000. Objective remains `A + B_height + B_pitch + B_velocity - C + D`. |
 
