@@ -37,7 +37,7 @@ def main():
     import models.foot_contact.p3_conditioner as p3_module
     p3_module.sha256_file = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
-    sys.argv = [str(SIBLING/'experiments/contact_conditioning_recovery/evaluate_trained_generation.py'),
+    sys.argv = [str(ROOT/'research/verified-physmard/evaluate_p0_interventions_valid.py'),
         '--arm', 'P0', '--checkpoint', args.checkpoint, '--device', args.device,
         '--output', args.output, '--variant', 'ema', '--n-motions', str(args.n_motions),
         '--mar', '18', '--cfg', '4.5', '--condition-archive', args.condition_archive]
