@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="17" skipped="0" tests="23" time="2.186" timestamp="2026-12-17T18:49:43.824806+09:00" hostname="S3"><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_transition_oracle_covers_all_49_pairs" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_enumerated_chain_anchor_and_normalized_transition" time="0.025" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_dense_correlated_gaussian_kl_oracle" time="0.002" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_normalized_gaussian_nll_anchors" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_all_contact_transition_pairs_and_scalar_vectorized_agreement" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_conditioner_semantic_side_time_alignment_and_padding" time="0.000"><failure message="AssertionError: required production-backed ABI function condition_tokens is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_conditioner_semantic_side_time_alignment_and_padding():
+&gt;       fn = api("condition_tokens")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'condition_tokens'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function condition_tokens is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_attention_head_reshape_and_zero_output_identity" time="0.000"><failure message="AssertionError: required production-backed ABI function cross_attention is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_attention_head_reshape_and_zero_output_identity():
+&gt;       fn = api("cross_attention")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'cross_attention'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function cross_attention is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_hard_reordering_keeps_aligned_local_contact_keys_with_queries" time="0.000"><failure message="AssertionError: required production-backed ABI function make_tiny_stack is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_hard_reordering_keeps_aligned_local_contact_keys_with_queries():
+&gt;       stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 16, "tokens": 4, "diffusion_steps": 4,
+                                        "contact_mode": "aligned_local"}, seed=23)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'make_tiny_stack'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function make_tiny_stack is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_training_mask_valid_lengths_and_replacement_disjointness" time="0.000"><failure message="AssertionError: required production-backed ABI function training_mask is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_training_mask_valid_lengths_and_replacement_disjointness():
+&gt;       fn = api("training_mask")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'training_mask'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function training_mask is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_cfg_one_multi_and_unconditional_use_sampler_temperature" time="0.000"><failure message="AssertionError: required production-backed ABI function cfg_predict is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_cfg_one_multi_and_unconditional_use_sampler_temperature():
+&gt;       fn = api("cfg_predict")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'cfg_predict'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function cfg_predict is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_mixed_empty_edit_regions_and_all_empty_sampler_guard" time="0.000"><failure message="AssertionError: required production-backed ABI function mar_edit is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_mixed_empty_edit_regions_and_all_empty_sampler_guard():
+&gt;       fn = api("mar_edit")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'mar_edit'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function mar_edit is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_joint_objective_signs_and_gradients" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_deployment_sampling_uses_text_prior_and_valid_state_domain" time="0.000"><failure message="AssertionError: required production-backed ABI function sample_deployment_conditions is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_deployment_sampling_uses_text_prior_and_valid_state_domain():
+&gt;       fn = api("sample_deployment_conditions")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sample_deployment_conditions'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function sample_deployment_conditions is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_generated_motion_proxy_has_frozen_decoder_input_gradient" time="0.000"><failure message="AssertionError: required production-backed ABI function make_tiny_stack is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_generated_motion_proxy_has_frozen_decoder_input_gradient():
+&gt;       stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=11)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'make_tiny_stack'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function make_tiny_stack is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_ema_updates_named_parameters_only" time="0.000"><failure message="AssertionError: required production-backed ABI function ema_update is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_ema_updates_named_parameters_only():
+        old = {"a": torch.tensor([2.]), "frozen": torch.tensor([7.])}
+        new = {"a": torch.tensor([6.]), "frozen": torch.tensor([99.])}
+&gt;       result = api("ema_update")(old, new, ["a"], .75)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'ema_update'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function ema_update is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence" time="0.000"><failure message="AssertionError: required production-backed ABI function make_tiny_stack is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence():
+&gt;       stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=19)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'make_tiny_stack'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function make_tiny_stack is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_posterior_fit_integrates_geometry_draws_and_returns_finite_terms" time="0.000"><failure message="AssertionError: required production-backed ABI function make_tiny_stack is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_posterior_fit_integrates_geometry_draws_and_returns_finite_terms():
+&gt;       stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=3)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'make_tiny_stack'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function make_tiny_stack is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_joint_c_and_d_have_distinct_documented_gradient_owners" time="0.000"><failure message="AssertionError: required production-backed ABI function make_tiny_stack is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_joint_c_and_d_have_distinct_documented_gradient_owners():
+&gt;       stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=5)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'make_tiny_stack'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function make_tiny_stack is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_checkpoint_loader_accepts_matching_state_and_rejects_shape_mismatch" time="0.000"><failure message="AssertionError: required production-backed ABI function checkpoint_load is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_checkpoint_loader_accepts_matching_state_and_rejects_shape_mismatch():
+        model = torch.nn.Linear(3, 2)
+        state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+&gt;       loader = api("checkpoint_load")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'checkpoint_load'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function checkpoint_load is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_collation_keeps_clip_text_length_and_side_identity" time="0.000"><failure message="AssertionError: required production-backed ABI function collate_clips is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_collation_keeps_clip_text_length_and_side_identity():
+        rows = [
+            {"id": "a", "motion": torch.ones(8, 67), "length": 8, "side_order": ["L", "R"]},
+            {"id": "b", "motion": torch.full((4, 67), 2.), "length": 4, "side_order": ["L", "R"]},
+        ]
+&gt;       out = api("collate_clips")(rows, ["b", "a"],
+                                     {"a": torch.tensor([10.]), "b": torch.tensor([20.])}, stride=4)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'collate_clips'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function collate_clips is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_train_statistics_exclude_padded_rows" time="0.000"><failure message="AssertionError: required production-backed ABI function feature_statistics is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_train_statistics_exclude_padded_rows():
+        rows = [torch.tensor([[1., 2.], [3., 4.], [999., 999.]]),
+                torch.tensor([[5., 6.], [-888., -888.]]),
+                torch.tensor([[500., 600.], [700., 800.]])]
+&gt;       stats = api("feature_statistics")(rows, torch.tensor([2, 1, 2]), train_ids=[0, 1])
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'feature_statistics'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function feature_statistics is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_paired_metrics_stable_identity_and_duplicate_rejection" time="0.000"><failure message="AssertionError: required production-backed ABI function paired_metrics is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_paired_metrics_stable_identity_and_duplicate_rejection():
+&gt;       fn = api("paired_metrics")
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'paired_metrics'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function paired_metrics is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_evaluator_analytic_speed_penetration_and_separate_b6_coverage" time="0.000"><failure message="AssertionError: required production-backed ABI function evaluator_basic is unavailable&#10;assert False&#10; +  where False = callable(None)">def test_evaluator_analytic_speed_penetration_and_separate_b6_coverage():
+        joints = torch.zeros(1, 3, 22, 3, dtype=torch.float64)
+        joints[0, :, 0, 0] = torch.tensor([0., .05, .15], dtype=torch.float64)
+        for index, y in zip((7, 10, 8, 11), (-.002, -.006, .011, .025)):
+            joints[0, :, index, 1] = y
+        states = torch.tensor([[[1, 2, 0], [3, 0, 4]]])
+&gt;       result = api("evaluator_basic")(joints, torch.tensor([3]), fps=20, floor_y=0,
+                                         fixed_states=states)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:311: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'evaluator_basic'
+
+    def api(name):
+        value = getattr(pc, name, None)
+&gt;       assert callable(value), f"required production-backed ABI function {name} is unavailable"
+E       AssertionError: required production-backed ABI function evaluator_basic is unavailable
+E       assert False
+E        +  where False = callable(None)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:10: AssertionError</failure></testcase></testsuite></testsuites>

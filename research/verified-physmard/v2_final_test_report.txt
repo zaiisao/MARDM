@@ -1,0 +1,292 @@
+......F..FF..F.F.......                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_attention_head_reshape_and_zero_output_identity _____________
+
+    def test_attention_head_reshape_and_zero_output_identity():
+        fn = api("cross_attention")
+        q = torch.tensor([[[1., 0., 0., 0.]]])
+        keys = torch.tensor([[[1., 0., 0., 0.], [0., 1., 0., 0.]]])
+        pad = torch.tensor([[False, True]])
+        weights = {"heads": 2, "q": torch.eye(4), "k": torch.eye(4), "v": torch.eye(4),
+                   "out": torch.zeros(4, 4), "out_bias": torch.zeros(4)}
+        result = fn(q, keys, pad, mode="global", weights=weights)
+>       assert torch.equal(result, torch.zeros_like(q))
+E       assert False
+E        +  where False = <built-in method equal of type object at 0x7fdf26f2a840>(tensor([[[1., 0., 0., 0.]]], grad_fn=<AddBackward0>), tensor([[[0., 0., 0., 0.]]]))
+E        +    where <built-in method equal of type object at 0x7fdf26f2a840> = torch.equal
+E        +    and   tensor([[[0., 0., 0., 0.]]]) = <built-in method zeros_like of type object at 0x7fdf26f2a840>(tensor([[[1., 0., 0., 0.]]]))
+E        +      where <built-in method zeros_like of type object at 0x7fdf26f2a840> = torch.zeros_like
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:53: AssertionError
+_________ test_cfg_one_multi_and_unconditional_use_sampler_temperature _________
+
+    def test_cfg_one_multi_and_unconditional_use_sampler_temperature():
+        fn = api("cfg_predict")
+        class Model:
+            def __init__(self): self.calls = []
+            def __call__(self, x, text, geometry, contact):
+                self.calls.append((x.shape[0], text.clone()))
+                return torch.ones_like(x) * (3. if text.abs().sum() else 1.)
+        class Sampler:
+            def __init__(self): self.calls = []
+            def sample(self, pred, mask, temperature):
+                self.calls.append((pred.clone(), mask.clone(), temperature))
+                return pred
+        latent = torch.zeros(2, 3, 4)
+        text = torch.ones(2, 5)
+        pad = torch.zeros(2, 3, dtype=torch.bool)
+        selected = torch.tensor([[True, False, True], [False, True, False]])
+        geom, contact = torch.zeros(2, 2, 4), torch.zeros(2, 6, 4)
+        for cfg, force, calls in [(1., False, 1), (4., False, 2), (4., True, 1)]:
+            model, sampler = Model(), Sampler()
+>           out = fn(model, sampler, latent, text, pad, selected, geom, contact,
+                     cfg, force_mask=force, temperature=.7)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+physmard_contract.py:336: in cfg_predict
+    output = MARDM.forward_with_CFG(
+models/MARDM.py:314: in forward_with_CFG
+    output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <physmard_contract.cfg_predict.<locals>.SamplerAdapter object at 0x7fdd27804df0>
+z = tensor([[3., 3., 3., 3.],
+        [3., 3., 3., 3.],
+        [3., 3., 3., 3.]])
+temperature = 0.7, cfg = 1
+
+    def sample(self, z, temperature=1., cfg=1.):
+        events.append({'prediction': z, 'mask': selected_mask, 'temperature': temperature,
+                       'cfg': cfg})
+>       return sampler.sample(z, selected_mask, temperature, cfg)
+E       TypeError: test_cfg_one_multi_and_unconditional_use_sampler_temperature.<locals>.Sampler.sample() takes 4 positional arguments but 5 were given
+
+physmard_contract.py:334: TypeError
+__________ test_mixed_empty_edit_regions_and_all_empty_sampler_guard ___________
+
+    def test_mixed_empty_edit_regions_and_all_empty_sampler_guard():
+        fn = api("mar_edit")
+        class Sampler:
+            def __init__(self): self.calls = 0
+            def sample(self, prediction, mask, temperature):
+                self.calls += 1
+                return torch.full_like(prediction, 9.)
+        initial = torch.arange(12.).reshape(2, 2, 3)
+        editable = torch.tensor([[False, False, False], [True, False, True]])
+        lengths = torch.tensor([3, 3])
+        sampler = Sampler()
+>       out = fn(None, sampler, None, initial, lengths, editable, ~torch.ones_like(editable),
+                 None, None, torch.zeros_like(editable, dtype=torch.float), None,
+                 outer_steps=1, cfg=1.)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+physmard_contract.py:442: in mar_edit
+    return model.edit(
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/utils/_contextlib.py:115: in decorate_context
+    return func(*args, **kwargs)
+utils/eval_utils.py:320: in inner
+    out = fn(model, *args, **kwargs)
+models/MARDM.py:473: in edit
+    logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+models/MARDM.py:314: in forward_with_CFG
+    output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_self = DiffMLPs_DDPM(
+  (net): SimpleMLPAdaLN(
+    (time_embed): TimestepEmbedder(
+      (mlp): Sequential(
+        (0): Line...n): Sequential(
+        (0): SiLU()
+        (1): Linear(in_features=16, out_features=32, bias=True)
+      )
+    )
+  )
+)
+z = tensor([[ 0.2795,  1.4243, -0.4794,  0.6921,  0.2568,  1.5872, -0.1455,  1.5291],
+        [ 1.1888,  0.0081, -0.2807,  0.6721,  0.2768,  1.5870, -0.1435,  1.5291]])
+temperature = 1, cfg = 1
+
+    def sample(_self, z, temperature=1., cfg=1.):
+        chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
+>       return sampler.sample(z, chosen, temperature, cfg)
+E       TypeError: test_mixed_empty_edit_regions_and_all_empty_sampler_guard.<locals>.Sampler.sample() takes 4 positional arguments but 5 were given
+
+physmard_contract.py:440: TypeError
+----------------------------- Captured stdout call -----------------------------
+learn noise = False
+learn noise = False
+________ test_generated_motion_proxy_has_frozen_decoder_input_gradient _________
+
+    def test_generated_motion_proxy_has_frozen_decoder_input_gradient():
+        stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=11)
+        fn = api("physics_proxy")
+        latent = torch.randn(2, 4, 2, requires_grad=True)
+        geometry = torch.zeros(2, 2, 6, requires_grad=True)
+>       out = fn(model=stack["generator"], latents=latent, text_condition=torch.zeros(2, 8),
+                 lengths=torch.tensor([8, 4]), geometry=geometry,
+                 states=torch.ones(2, 2, 8, dtype=torch.long), timesteps=torch.tensor([2, 3]),
+                 noise=torch.zeros_like(latent), decoder=stack["decoder"], mean=torch.zeros(67),
+                 std=torch.ones(67), calibration=stack.get("calibration"))
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+physmard_contract.py:523: in physics_proxy
+    motion, loss, metrics, used_t = model.differentiable_physics_proxy(
+models/PhysMARD.py:129: in differentiable_physics_proxy
+    physics_nll, metrics = self.physics_nll(
+models/PhysMARD.py:240: in physics_nll
+    contact_terms = self.contact_sticking_residual(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+joints = tensor([[[[0., 0., 0.],
+          [0., 0., 0.],
+          [0., 0., 0.],
+          ...,
+          [0., 0., 0.],
+       ... 0.],
+          ...,
+          [0., 0., 0.],
+          [0., 0., 0.],
+          [0., 0., 0.]]]], grad_fn=<CatBackward0>)
+geometry = tensor([[[0., 0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0., 0.]],
+
+        [[0., 0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0., 0.]]])
+states = tensor([[[1, 1, 1, 1, 1, 1, 1, 1],
+         [1, 1, 1, 1, 1, 1, 1, 1]],
+
+        [[1, 1, 1, 1, 1, 1, 1, 1],
+         [1, 1, 1, 1, 1, 1, 1, 1]]])
+lengths = tensor([8, 4])
+
+    @staticmethod
+    def contact_sticking_residual(joints, geometry, states, lengths, *,
+                                  contact_calibration, ground_height=0.0,
+                                  return_terms=False):
+        """Reference Eq. (51): standardized support height, pitch and velocity residuals."""
+        batch, frames = joints.shape[:2]
+        device, dtype = joints.device, joints.dtype
+        # Stop the direct measurement-residual path; geometry-conditioned generation
+        # still carries its separate gradient to the geometry posterior.
+        geometry = geometry.detach()
+        def fixed_scale(name):
+            return torch.as_tensor(contact_calibration[name], device=device, dtype=dtype).detach()
+    
+        valid = torch.arange(frames, device=device)[None, None] < lengths[:, None, None]
+        ankle_ids = (FOOT_JOINTS["left"][0], FOOT_JOINTS["right"][0])
+        toe_ids = (FOOT_JOINTS["left"][1], FOOT_JOINTS["right"][1])
+        ankle = torch.stack((joints[:, :, ankle_ids[0]], joints[:, :, ankle_ids[1]]), dim=1)
+        toe = torch.stack((joints[:, :, toe_ids[0]], joints[:, :, toe_ids[1]]), dim=1)
+        ankle = torch.where(valid[..., None], ankle, torch.zeros_like(ankle))
+        unit_x = torch.zeros_like(ankle)
+        unit_x[..., 0] = 1.0
+        toe = torch.where(valid[..., None], toe, ankle + unit_x)
+        points = support_point_positions(
+            ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3),
+            geometry.reshape(batch * 2, GEOMETRY_DIM),
+        ).reshape(batch, 2, frames, 3, 3)
+    
+        point_index = support_indices(states)
+        selected = points.gather(
+            3, point_index[..., None, None].expand(-1, -1, -1, 1, 3)
+        ).squeeze(3)
+        height = selected[..., 1] - float(ground_height)
+        air = states == 0
+        height_mean = torch.where(air, fixed_scale("air_height_mean"), torch.zeros_like(height))
+        height_sd = torch.where(air, fixed_scale("air_height_sd"), fixed_scale("contact_height_sd"))
+        height_z2 = ((height - height_mean) / height_sd).square()
+        height_term = (height_z2 * valid.to(dtype)).sum((1, 2))
+        height_nll = ((0.5 * height_z2 + height_sd.log() + 0.5 * math.log(2.0 * math.pi))
+                      * valid.to(dtype)).sum((1, 2))
+    
+        _, _, _, pitch = foot_frame(
+            ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3)
+        )
+        pitch = pitch.reshape(batch, 2, frames)
+        flat_angle = flat_ankle_to_toe_angle(geometry.reshape(batch * 2, GEOMETRY_DIM)).reshape(batch, 2)
+        if not torch.isfinite(flat_angle).all():
+>           raise ValueError("flat-pitch target is undefined for this geometry sample")
+E           ValueError: flat-pitch target is undefined for this geometry sample
+
+models/PhysMARD.py:182: ValueError
+----------------------------- Captured stdout call -----------------------------
+learn noise = False
+learn noise = False
+_ test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence _
+
+    def test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence():
+        stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=19)
+        assert {"generator", "sampler", "conditioner", "posterior", "population",
+                "contact_prior", "decoder", "groups", "trace"} <= set(stack)
+        assert stack["trace"]["module_types"]
+        # The adapter must return two independently runnable rows; modifying row 1 cannot
+        # change row 0's outputs or gradients for deterministic local test inputs.
+        fn = api("condition_tokens")
+        geom = torch.tensor([[[1., 0, 0, 0, 0, 0], [2., 0, 0, 0, 0, 0]],
+                             [[8., 0, 0, 0, 0, 0], [9., 0, 0, 0, 0, 0]]])
+        states = torch.zeros(2, 2, 8, dtype=torch.long)
+        valid = torch.ones(2, 2, dtype=torch.bool)
+        one = fn(geom, states, valid, 2)
+        changed = fn(torch.cat([geom[:1], geom[1:] + 100]), states, valid, 2)
+>       assert torch.equal(one[0][0], changed[0][0])
+E       assert False
+E        +  where False = <built-in method equal of type object at 0x7fdf26f2a840>(tensor([[ 0.1899,  0.8027,  0.0293, -0.1629,  0.0541, -0.0360,  0.2626, -0.5746,\n         -0.9912,  0.1354,  0.5714,  ...7,\n          0.8300, -0.0684, -0.1716,  0.1277,  0.9013,  0.1969,  0.4319,  0.3100]],\n       grad_fn=<SelectBackward0>), tensor([[ 1.2334,  0.1451, -0.4480, -0.0845, -0.1761, -0.8108,  0.0519,  1.0586,\n         -0.5348, -0.5312, -0.3855, -...4,\n         -0.3915, -0.4430, -0.5859, -0.0397, -0.2489, -0.2758,  0.4085,  1.4156]],\n       grad_fn=<SelectBackward0>))
+E        +    where <built-in method equal of type object at 0x7fdf26f2a840> = torch.equal
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:210: AssertionError
+----------------------------- Captured stdout call -----------------------------
+learn noise = False
+learn noise = False
+=============================== warnings summary ===============================
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:242
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:242: DeprecationWarning: BILINEAR is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.BILINEAR instead.
+    interpolation: int = Image.BILINEAR,
+
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:288
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:288: DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
+    interpolation: int = Image.NEAREST,
+
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:304
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:304: DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
+    interpolation: int = Image.NEAREST,
+
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:321
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:321: DeprecationWarning: BICUBIC is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.BICUBIC instead.
+    interpolation: int = Image.BICUBIC,
+
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/backend_bases.py:59
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/backend_bases.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(PILLOW_VERSION) >= "3.4":
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/sogang/.codex/worktrees/contact-likelihood-recovery/MARDM/research/verified-physmard/v2_final_junit.xml -
+=========================== short test summary info ============================
+FAILED research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py::test_attention_head_reshape_and_zero_output_identity
+FAILED research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py::test_cfg_one_multi_and_unconditional_use_sampler_temperature
+FAILED research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py::test_mixed_empty_edit_regions_and_all_empty_sampler_guard
+FAILED research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py::test_generated_motion_proxy_has_frozen_decoder_input_gradient
+FAILED research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py::test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence
+5 failed, 18 passed, 16 warnings in 2.46s

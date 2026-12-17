@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="23" time="2.991" timestamp="2026-12-17T19:10:49.919807+09:00" hostname="S3"><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_transition_oracle_covers_all_49_pairs" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_enumerated_chain_anchor_and_normalized_transition" time="0.023" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_dense_correlated_gaussian_kl_oracle" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_oracles_v2" name="test_normalized_gaussian_nll_anchors" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_all_contact_transition_pairs_and_scalar_vectorized_agreement" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_conditioner_semantic_side_time_alignment_and_padding" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_attention_head_reshape_and_zero_output_identity" time="0.002"><failure message="assert False&#10; +  where False = &lt;built-in method equal of type object at 0x7fd7938b6840&gt;(tensor([[[1., 0., 0., 0.]]], grad_fn=&lt;AddBackward0&gt;), tensor([[[0., 0., 0., 0.]]]))&#10; +    where &lt;built-in method equal of type object at 0x7fd7938b6840&gt; = torch.equal&#10; +    and   tensor([[[0., 0., 0., 0.]]]) = &lt;built-in method zeros_like of type object at 0x7fd7938b6840&gt;(tensor([[[1., 0., 0., 0.]]]))&#10; +      where &lt;built-in method zeros_like of type object at 0x7fd7938b6840&gt; = torch.zeros_like">def test_attention_head_reshape_and_zero_output_identity():
+        fn = api("cross_attention")
+        q = torch.tensor([[[1., 0., 0., 0.]]])
+        keys = torch.tensor([[[1., 0., 0., 0.], [0., 1., 0., 0.]]])
+        pad = torch.tensor([[False, True]])
+        weights = {"heads": 2, "q": torch.eye(4), "k": torch.eye(4), "v": torch.eye(4),
+                   "out": torch.zeros(4, 4), "out_bias": torch.zeros(4)}
+        result = fn(q, keys, pad, mode="global", weights=weights)
+&gt;       assert torch.equal(result, torch.zeros_like(q))
+E       assert False
+E        +  where False = &lt;built-in method equal of type object at 0x7fd7938b6840&gt;(tensor([[[1., 0., 0., 0.]]], grad_fn=&lt;AddBackward0&gt;), tensor([[[0., 0., 0., 0.]]]))
+E        +    where &lt;built-in method equal of type object at 0x7fd7938b6840&gt; = torch.equal
+E        +    and   tensor([[[0., 0., 0., 0.]]]) = &lt;built-in method zeros_like of type object at 0x7fd7938b6840&gt;(tensor([[[1., 0., 0., 0.]]]))
+E        +      where &lt;built-in method zeros_like of type object at 0x7fd7938b6840&gt; = torch.zeros_like
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:53: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_hard_reordering_keeps_aligned_local_contact_keys_with_queries" time="0.014"><failure message="assert False&#10; +  where False = &lt;built-in method equal of type object at 0x7fd7938b6840&gt;(tensor([[0, 1, 2, 3, 4, 5, 6, 7]]), tensor([[1, 1, 3, 3, 0, 0, 2, 2]]))&#10; +    where &lt;built-in method equal of type object at 0x7fd7938b6840&gt; = torch.equal">def test_hard_reordering_keeps_aligned_local_contact_keys_with_queries():
+        stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 16, "tokens": 4, "diffusion_steps": 4,
+                                        "contact_mode": "aligned_local"}, seed=23)
+        hidden = torch.arange(32.).reshape(1, 4, 8)
+        text = torch.zeros(1, 8)
+        padding = torch.tensor([[False, False, False, True]])
+        geom = torch.zeros(1, 2, 8)
+        contact = torch.arange(64.).reshape(1, 8, 8)
+        contact_pad = padding.repeat_interleave(2, dim=1)
+        out, trace = api("run_transformer_block")(
+            stack["generator"], hidden, text, padding, geom, contact, contact_pad,
+            hard_pseudo_reorder=True,
+        )
+        assert out.shape == hidden.shape
+        token_perm = trace["query_permutation"]
+        expected_key_perm = token_perm.repeat_interleave(2, dim=-1)
+&gt;       assert torch.equal(trace["contact_key_permutation"], expected_key_perm)
+E       assert False
+E        +  where False = &lt;built-in method equal of type object at 0x7fd7938b6840&gt;(tensor([[0, 1, 2, 3, 4, 5, 6, 7]]), tensor([[1, 1, 3, 3, 0, 0, 2, 2]]))
+E        +    where &lt;built-in method equal of type object at 0x7fd7938b6840&gt; = torch.equal
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:80: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_training_mask_valid_lengths_and_replacement_disjointness" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_cfg_one_multi_and_unconditional_use_sampler_temperature" time="0.576"><failure message="assert tensor(False)&#10; +  where tensor(False) = &lt;built-in method all of type object at 0x7fd7938b6840&gt;(tensor([[3., 3., 3., 3.],\n        [3., 3., 3., 3.],\n        [3., 3., 3., 3.],\n        [1., 1., 1., 1.],\n        [1., 1., 1., 1.],\n        [1., 1., 1., 1.]]) == 9.0)&#10; +    where &lt;built-in method all of type object at 0x7fd7938b6840&gt; = torch.all">def test_cfg_one_multi_and_unconditional_use_sampler_temperature():
+        fn = api("cfg_predict")
+        class Model:
+            def __init__(self): self.calls = []
+            def __call__(self, x, text, geometry, contact):
+                self.calls.append((x.shape[0], text.clone()))
+                return torch.ones_like(x) * (3. if text.abs().sum() else 1.)
+        class Sampler:
+            def __init__(self): self.calls = []
+            def sample(self, pred, mask, temperature):
+                self.calls.append((pred.clone(), mask.clone(), temperature))
+                return pred
+        latent = torch.zeros(2, 3, 4)
+        text = torch.ones(2, 5)
+        pad = torch.zeros(2, 3, dtype=torch.bool)
+        selected = torch.tensor([[True, False, True], [False, True, False]])
+        geom, contact = torch.zeros(2, 2, 4), torch.zeros(2, 6, 4)
+        for cfg, force, calls in [(1., False, 1), (4., False, 2), (4., True, 1)]:
+            model, sampler = Model(), Sampler()
+            out = fn(model, sampler, latent, text, pad, selected, geom, contact,
+                     cfg, force_mask=force, temperature=.7)
+            assert out.shape == latent.shape and len(model.calls) == calls
+            assert len(sampler.calls) == 1 and sampler.calls[0][2] == .7
+            assert sampler.calls[0][1].shape[0] == latent.shape[0]
+            expected = 1. if force else (3. if cfg == 1. else 1. + cfg * (3. - 1.))
+&gt;           assert torch.all(sampler.calls[0][0] == expected)
+E           assert tensor(False)
+E            +  where tensor(False) = &lt;built-in method all of type object at 0x7fd7938b6840&gt;(tensor([[3., 3., 3., 3.],\n        [3., 3., 3., 3.],\n        [3., 3., 3., 3.],\n        [1., 1., 1., 1.],\n        [1., 1., 1., 1.],\n        [1., 1., 1., 1.]]) == 9.0)
+E            +    where &lt;built-in method all of type object at 0x7fd7938b6840&gt; = torch.all
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:124: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_mixed_empty_edit_regions_and_all_empty_sampler_guard" time="0.013"><failure message="RuntimeError: shape mismatch: value tensor of shape [2, 8] cannot be broadcast to indexing result of shape [2, 2]">def test_mixed_empty_edit_regions_and_all_empty_sampler_guard():
+        fn = api("mar_edit")
+        class Sampler:
+            def __init__(self): self.calls = 0
+            def sample(self, prediction, mask, temperature):
+                self.calls += 1
+                return torch.full_like(prediction, 9.)
+        initial = torch.arange(12.).reshape(2, 2, 3)
+        editable = torch.tensor([[False, False, False], [True, False, True]])
+        lengths = torch.tensor([3, 3])
+        sampler = Sampler()
+&gt;       out = fn(None, sampler, None, initial, lengths, editable, ~torch.ones_like(editable),
+                 None, None, torch.zeros_like(editable, dtype=torch.float), None,
+                 outer_steps=1, cfg=1.)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+physmard_contract.py:442: in mar_edit
+    return model.edit(
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/utils/_contextlib.py:115: in decorate_context
+    return func(*args, **kwargs)
+utils/eval_utils.py:320: in inner
+    out = fn(model, *args, **kwargs)
+models/MARDM.py:467: in edit
+    logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PhysMARD(
+  (input_process): InputProcess(
+    (poseEmbedding): Linear(in_features=2, out_features=8, bias=True)
+  )
+ ...(
+          (0): SiLU()
+          (1): Linear(in_features=16, out_features=32, bias=True)
+        )
+      )
+    )
+  )
+)
+latents = tensor([[ 0.,  3.],
+        [ 1.,  4.],
+        [ 2.,  5.],
+        [ 0.,  0.],
+        [ 7., 10.],
+        [ 0.,  0.]])
+cond_vector = tensor([[0., 0., 0., 0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0., 0., 0., 0.]])
+padding_mask = tensor([[False, False, False],
+        [False, False, False]])
+cfg = 1.0, mask = tensor([[False, False, False],
+        [ True, False,  True]])
+force_mask = False, hard_pseudo_reorder = False, temperature = 1, contact = None
+
+    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1, contact=None):
+        if hard_pseudo_reorder:
+            reorder_mask = mask.clone()
+        else:
+            reorder_mask = None
+        logits = self.forward(latents, cond_vector, padding_mask, force_mask=force_mask, mask=reorder_mask, contact=contact)
+        if cfg != 1 and not force_mask:
+            aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask, contact=contact)
+            mixed_logits = torch.cat([logits, aux_logits], dim=0)
+        else:
+            mixed_logits = logits
+        b, l, d = mixed_logits.size()
+        do_cfg = cfg != 1 and not force_mask
+        if mask is not None:
+            mask2 = torch.cat([mask, mask], dim=0) if do_cfg else mask
+            mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
+        else:
+            mixed_logits = mixed_logits.reshape(b * l, d)
+        output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
+        if do_cfg:
+            scaled_logits, _ = output.chunk(2, dim=0)
+        else:
+            scaled_logits = output
+        if mask is not None:
+            latents = latents.reshape(-1, self.ae_dim).clone()
+&gt;           latents[mask.reshape(-1)] = scaled_logits
+E           RuntimeError: shape mismatch: value tensor of shape [2, 8] cannot be broadcast to indexing result of shape [2, 2]
+
+models/MARDM.py:315: RuntimeError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_joint_objective_signs_and_gradients" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_deployment_sampling_uses_text_prior_and_valid_state_domain" time="0.009" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_generated_motion_proxy_has_frozen_decoder_input_gradient" time="0.007"><failure message="ValueError: geometry must have shape [B, 12]">def test_generated_motion_proxy_has_frozen_decoder_input_gradient():
+        stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=11)
+        fn = api("physics_proxy")
+        latent = torch.randn(2, 4, 2, requires_grad=True)
+        geometry = torch.zeros(2, 2, 6, requires_grad=True)
+&gt;       out = fn(model=stack["generator"], latents=latent, text_condition=torch.zeros(2, 8),
+                 lengths=torch.tensor([8, 4]), geometry=geometry,
+                 states=torch.ones(2, 2, 8, dtype=torch.long), timesteps=torch.tensor([2, 3]),
+                 noise=torch.zeros_like(latent), decoder=stack["decoder"], mean=torch.zeros(67),
+                 std=torch.ones(67), calibration=stack.get("calibration"))
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+physmard_contract.py:518: in physics_proxy
+    motion, loss, metrics, used_t = model.differentiable_physics_proxy(
+models/PhysMARD.py:114: in differentiable_physics_proxy
+    indices, noisy, token_t, token_cond = self.full_mask_probe(
+models/PhysMARD.py:80: in full_mask_probe
+    contact = self.contact_tokens(geometry, contact_states, padding_mask)
+models/MARDM.py:180: in contact_tokens
+    return self.contact_adapter(geometry, contact_states, padding_mask.shape[1], ~padding_mask)
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/nn/modules/module.py:1511: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/nn/modules/module.py:1520: in _call_impl
+    return forward_call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ContactConditioning(
+  (geometry_side): Embedding(2, 16)
+  (geometry_projection): Linear(in_features=22, out_features=...atures=24, out_features=8, bias=True)
+  (ordered_state_projection): Linear(in_features=32, out_features=8, bias=True)
+)
+geometry = tensor([[[0., 0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0., 0.]],
+
+        [[0., 0., 0., 0., 0., 0.],
+         [0., 0., 0., 0., 0., 0.]]], requires_grad=True)
+states = tensor([[[1, 1, 1, 1, 1, 1, 1, 1],
+         [1, 1, 1, 1, 1, 1, 1, 1]],
+
+        [[1, 1, 1, 1, 1, 1, 1, 1],
+         [1, 1, 1, 1, 1, 1, 1, 1]]])
+token_count = 2
+valid_token_mask = tensor([[ True,  True],
+        [ True, False]])
+
+    def forward(self, geometry, states, token_count, valid_token_mask):
+        batch = states.shape[0]
+        frames = 4 * token_count
+        if states.dtype != torch.long or states.shape != (batch, 2, frames):
+            raise ValueError("contact states must be int64 [B, 2, 4 * token_count]")
+        if geometry.shape != (batch, 12):
+&gt;           raise ValueError("geometry must have shape [B, 12]")
+E           ValueError: geometry must have shape [B, 12]
+
+models/contact_conditioning.py:31: ValueError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_ema_updates_named_parameters_only" time="0.001"><failure message="RecursionError: maximum recursion depth exceeded while calling a Python object">def test_ema_updates_named_parameters_only():
+        old = {"a": torch.tensor([2.]), "frozen": torch.tensor([7.])}
+        new = {"a": torch.tensor([6.]), "frozen": torch.tensor([99.])}
+&gt;       result = api("ema_update")(old, new, ["a"], .75)
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+physmard_contract.py:541: in ema_update
+    update_ema_named(model, ema_model, names, decay)
+utils/train_utils.py:35: in update_ema_named
+    model_params = dict(model.named_parameters())
+physmard_contract.py:538: in named_parameters
+    for name, parameter in zip(self._original, super().parameters()):
+../../../../mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/nn/modules/module.py:2193: in parameters
+    for name, param in self.named_parameters(recurse=recurse):
+physmard_contract.py:538: in named_parameters
+    for name, parameter in zip(self._original, super().parameters()):
+E   RecursionError: maximum recursion depth exceeded while calling a Python object
+!!! Recursion detected (same locals &amp; position)</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence" time="0.010"><failure message="assert False&#10; +  where False = &lt;built-in method equal of type object at 0x7fd7938b6840&gt;(tensor([[ 0.1899,  0.8027,  0.0293, -0.1629,  0.0541, -0.0360,  0.2626, -0.5746,\n         -0.9912,  0.1354,  0.5714,  ...7,\n          0.8300, -0.0684, -0.1716,  0.1277,  0.9013,  0.1969,  0.4319,  0.3100]],\n       grad_fn=&lt;SelectBackward0&gt;), tensor([[ 1.2334,  0.1451, -0.4480, -0.0845, -0.1761, -0.8108,  0.0519,  1.0586,\n         -0.5348, -0.5312, -0.3855, -...4,\n         -0.3915, -0.4430, -0.5859, -0.0397, -0.2489, -0.2758,  0.4085,  1.4156]],\n       grad_fn=&lt;SelectBackward0&gt;))&#10; +    where &lt;built-in method equal of type object at 0x7fd7938b6840&gt; = torch.equal">def test_tiny_stack_instantiates_production_modules_and_preserves_batch_independence():
+        stack = api("make_tiny_stack")({"hidden": 8, "heads": 2, "latent": 4,
+                                        "frames": 8, "tokens": 2, "diffusion_steps": 4}, seed=19)
+        assert {"generator", "sampler", "conditioner", "posterior", "population",
+                "contact_prior", "decoder", "groups", "trace"} &lt;= set(stack)
+        assert stack["trace"]["module_types"]
+        # The adapter must return two independently runnable rows; modifying row 1 cannot
+        # change row 0's outputs or gradients for deterministic local test inputs.
+        fn = api("condition_tokens")
+        geom = torch.tensor([[[1., 0, 0, 0, 0, 0], [2., 0, 0, 0, 0, 0]],
+                             [[8., 0, 0, 0, 0, 0], [9., 0, 0, 0, 0, 0]]])
+        states = torch.zeros(2, 2, 8, dtype=torch.long)
+        valid = torch.ones(2, 2, dtype=torch.bool)
+        one = fn(geom, states, valid, 2)
+        changed = fn(torch.cat([geom[:1], geom[1:] + 100]), states, valid, 2)
+&gt;       assert torch.equal(one[0][0], changed[0][0])
+E       assert False
+E        +  where False = &lt;built-in method equal of type object at 0x7fd7938b6840&gt;(tensor([[ 0.1899,  0.8027,  0.0293, -0.1629,  0.0541, -0.0360,  0.2626, -0.5746,\n         -0.9912,  0.1354,  0.5714,  ...7,\n          0.8300, -0.0684, -0.1716,  0.1277,  0.9013,  0.1969,  0.4319,  0.3100]],\n       grad_fn=&lt;SelectBackward0&gt;), tensor([[ 1.2334,  0.1451, -0.4480, -0.0845, -0.1761, -0.8108,  0.0519,  1.0586,\n         -0.5348, -0.5312, -0.3855, -...4,\n         -0.3915, -0.4430, -0.5859, -0.0397, -0.2489, -0.2758,  0.4085,  1.4156]],\n       grad_fn=&lt;SelectBackward0&gt;))
+E        +    where &lt;built-in method equal of type object at 0x7fd7938b6840&gt; = torch.equal
+
+research/verified-physmard/frozen_suite_v2/tests_independent/test_production_contracts.py:210: AssertionError</failure></testcase><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_posterior_fit_integrates_geometry_draws_and_returns_finite_terms" time="0.012" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_joint_c_and_d_have_distinct_documented_gradient_owners" time="0.021" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_checkpoint_loader_accepts_matching_state_and_rejects_shape_mismatch" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_collation_keeps_clip_text_length_and_side_identity" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_train_statistics_exclude_padded_rows" time="0.001" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_paired_metrics_stable_identity_and_duplicate_rejection" time="0.000" /><testcase classname="research.verified-physmard.frozen_suite_v2.tests_independent.test_production_contracts" name="test_evaluator_analytic_speed_penetration_and_separate_b6_coverage" time="0.001" /></testsuite></testsuites>

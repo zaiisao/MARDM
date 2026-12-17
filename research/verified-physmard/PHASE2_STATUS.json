@@ -3,13 +3,28 @@
   "branch": "research/verified-physmard",
   "pinned_base": "ef4ac2fe9cb4b3046dfc8e5401824048fed2954a",
   "v1_preserved": true,
-  "v1_suite_archive_sha256": "7d26b602392006af30f7aeb5037672668b64cb784ba483a391130e2eb74e30b0",
+  "v1_manifest_sha256": "recorded in frozen_suite_v1/manifest.sha256",
+  "v1_archive_sha256": "7d26b602392006af30f7aeb5037672668b64cb784ba483a391130e2eb74e30b0",
+  "v1_final": {"passed": 26, "failed": 0},
   "v2_manifest_sha256": "caa04af948c651af3580dc9e785de7d257c2b32cbbf83d844b79289a6941da46",
   "v2_archive_sha256": "4ff9d85d8cbfb2fd9d84497ad051e7c96b4b783ae4e95fc9af8a260bf86bbe86",
-  "v2_tests": 23,
-  "oracle_self_tests": "4 passed",
-  "production_execution": "not started at freeze",
+  "v2_initial": {"passed": 6, "failed": 17},
+  "v2_after_seams": {"passed": 16, "failed": 7},
+  "v2_final": {"passed": 18, "failed": 5},
+  "v2_1_manifest_sha256": "b2c98429d37fd29121519ccea4d1cb2a54f476e62914af5041d8f6c77be81780",
+  "v2_1_archive_sha256": "31a95c8d53f15b61b42b848f554af06c39f47b05aadf7efb98572c0308d06e13",
+  "v2_1_tests": 25,
+  "v2_1_initial": {"passed": 25, "failed": 0},
+  "v2_1_final": {"passed": 25, "failed": 0},
+  "v2_1_mutation_probes": {"killed": 4, "survived": 0},
   "fresh_author_subagent": "received sanitized bundle only; unable to read/write, authored no tests",
   "independent_authorship": false,
-  "formal_infrastructure_isolation": "waived"
+  "formal_infrastructure_isolation": "waived",
+  "commits": {
+    "freeze_v2_1": "2a7bcfe",
+    "behavior_preserving_test_seams": "adb9a43",
+    "geometry_layout_bugfix": "9286c7a",
+    "aligned_local_contact_key_bugfix": "aea5b64"
+  },
+  "scope": "phase 2 partial synthetic verification; no training, checkpoint loading, GPU evaluation, or complete acceptance"
 }
