@@ -13,7 +13,7 @@ from matplotlib.animation import FFMpegWriter
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from utils.motion_process import recover_from_ric
 
