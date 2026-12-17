@@ -26,7 +26,7 @@ EDGES = [(0,1),(0,2),(0,3),(1,4),(2,5),(3,6),(4,7),(5,8),(6,9),(9,10),(9,11),(9,
 
 
 def load_joints(arm, indices):
-    path = (VERIFIED_ARRAYS / arm / 'generated_dev_panel_256.npz' if arm.startswith('Verified_') else ARRAYS / arm / 'generated_dev_panel_256.npz')
+    path = VERIFIED_ARRAYS / arm / 'generated_dev_panel_256.npz'
     z = np.load(path, allow_pickle=False)
     mean = np.load(EVAL_SOURCE/'eval_mean.npy').astype(np.float32)
     std = np.load(EVAL_SOURCE/'eval_std.npy').astype(np.float32)
