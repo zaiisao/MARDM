@@ -1,0 +1,24 @@
+{
+  "campaign": "PhysMARD comprehensive independent verification",
+  "status": "blocked_before_test_authoring",
+  "branch": "research/verified-physmard",
+  "pinned_base": "87cb072c21dae218b07043b26b4425017657c4e7",
+  "coordinator_archive_sha256": "d0bbe6d0bdc4bce2e60ca70e199f2b0e9da6cce2a918fa96545a89a21bf2b3a0",
+  "blind_author_archive_sha256": "38be75fdb1f1a9d1b5b1468a7bbc995d27a5c6d21fd64f082eb5d89868f7cc46",
+  "coordinator_manifest_validated": true,
+  "blind_archive_extracted_or_inspected": false,
+  "clean_room_author_session_available": false,
+  "reason": "Collaboration agents share the repository filesystem. Docker is available via host escalation, but this execution environment has no separate model session that can author inside a package-only offline container without shared workspace access, network, credentials, or connectors.",
+  "production_changes": false,
+  "test_authoring_started": false,
+  "baseline_tests_run": false,
+  "independent_results_claimed": false,
+  "gates": {
+    "G0": "BLOCKED",
+    "G1": "BLOCKED",
+    "G2": "NOT_STARTED",
+    "G3": "NOT_STARTED",
+    "G4": "NOT_STARTED",
+    "G5": "BLOCKED"
+  }
+}
