@@ -44,26 +44,9 @@ class PhysMARD(MARDM):
         if contact_calibration is None:
             raise ValueError("physics likelihood requires fixed physical calibration scales")
 
-        clean_sequence = latents.permute(0, 2, 1)
-        batch, tokens, channels = clean_sequence.shape
-        sequence_t = torch.randint(
-            self.DiffMLPs.train_diffusion.num_timesteps, (batch,), device=clean_sequence.device
-        )
-        indices, noisy, token_t, token_cond = self.full_mask_probe(
-            clean_sequence, y, m_lens, sequence_t, geometry, contact_states
-        )
-        estimated_tokens = self.DiffMLPs.ddim_x0(
-            noisy, token_t, token_cond, reduced_steps=self.physics_ddim_steps
-        )
-        predicted_sequence = clean_sequence.reshape(batch * tokens, channels).index_copy(
-            0, indices, estimated_tokens
-        ).reshape(batch, tokens, channels)
-        predicted_latents = predicted_sequence.permute(0, 2, 1)
-        predicted_motion = self.decoder_time_major(decoder(predicted_latents))
-        physics_nll, metrics = self.physics_nll(
-            predicted_motion, frame_lengths=m_lens * 4, mean=mean, std=std,
-            sequence_t=sequence_t, geometry=geometry, contact_states=contact_states,
-            contact_calibration=contact_calibration,
+        predicted_motion, physics_nll, metrics, _ = self.differentiable_physics_proxy(
+            latents, y, m_lens, decoder=decoder, mean=mean, std=std, geometry=geometry,
+            contact_states=contact_states, contact_calibration=contact_calibration,
         )
         total = data_loss + physics_nll
         metrics.update(data_loss=data_loss.detach(), native_reconstruction_mse=reconstruction_mse.detach(),
@@ -84,7 +67,7 @@ class PhysMARD(MARDM):
         raise ValueError(f"expected decoder output with 67 motion channels, got {tuple(decoded.shape)}")
 
     def full_mask_probe(self, clean_sequence, captions, token_lengths, sequence_t,
-                        geometry, contact_states):
+                        geometry, contact_states, noise=None):
         """Sample independent physics timesteps/noise with all valid latents masked."""
         batch, tokens, channels = clean_sequence.shape
         padding_mask = ~lengths_to_mask(token_lengths, tokens)
@@ -98,10 +81,53 @@ class PhysMARD(MARDM):
         hidden = self.forward(masked, cond_vector, padding_mask, contact=contact)
         indices = (~padding_mask).reshape(-1).nonzero(as_tuple=True)[0]
         token_t = sequence_t[:, None].expand(batch, tokens).reshape(-1)[indices]
+        token_noise = None if noise is None else noise.reshape(batch * tokens, channels)[indices]
         noisy = self.DiffMLPs.train_diffusion.q_sample(
-            clean_sequence.reshape(batch * tokens, channels)[indices], token_t
+            clean_sequence.reshape(batch * tokens, channels)[indices], token_t, noise=token_noise
         )
         return indices, noisy, token_t, hidden.reshape(batch * tokens, -1)[indices]
+
+    def differentiable_physics_proxy(self, latents, captions, token_lengths, *, decoder, mean, std,
+                                     geometry, contact_states, contact_calibration,
+                                     sequence_t=None, noise=None):
+        """Run the production full-mask, two-call DDIM and frozen-decoder estimator.
+
+        Explicit sequence timesteps and full latent noise are a deterministic test seam;
+        omitting either preserves the native stochastic path.
+        """
+        clean_sequence = latents.permute(0, 2, 1)
+        batch, tokens, channels = clean_sequence.shape
+        if sequence_t is None:
+            sequence_t = torch.randint(
+                self.DiffMLPs.train_diffusion.num_timesteps, (batch,), device=clean_sequence.device
+            )
+        else:
+            sequence_t = torch.as_tensor(sequence_t, device=clean_sequence.device, dtype=torch.long)
+            if sequence_t.shape != (batch,):
+                raise ValueError("sequence_t must have shape [B]")
+        if noise is not None:
+            noise = torch.as_tensor(noise, device=clean_sequence.device, dtype=clean_sequence.dtype)
+            if noise.shape == latents.shape:
+                noise = noise.permute(0, 2, 1)
+            if noise.shape != clean_sequence.shape:
+                raise ValueError("proxy noise must match latent shape [B, C, L] or [B, L, C]")
+        indices, noisy, token_t, token_cond = self.full_mask_probe(
+            clean_sequence, captions, token_lengths, sequence_t, geometry, contact_states, noise=noise
+        )
+        estimated_tokens = self.DiffMLPs.ddim_x0(
+            noisy, token_t, token_cond, reduced_steps=self.physics_ddim_steps
+        )
+        predicted_sequence = clean_sequence.reshape(batch * tokens, channels).index_copy(
+            0, indices, estimated_tokens
+        ).reshape(batch, tokens, channels)
+        predicted_latents = predicted_sequence.permute(0, 2, 1)
+        predicted_motion = self.decoder_time_major(decoder(predicted_latents))
+        physics_nll, metrics = self.physics_nll(
+            predicted_motion, frame_lengths=token_lengths * 4, mean=mean, std=std,
+            sequence_t=sequence_t, geometry=geometry, contact_states=contact_states,
+            contact_calibration=contact_calibration,
+        )
+        return predicted_motion, physics_nll, metrics, sequence_t
 
     @staticmethod
     def contact_sticking_residual(joints, geometry, states, lengths, *,

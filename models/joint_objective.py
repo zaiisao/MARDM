@@ -103,3 +103,21 @@ def set_joint_trainability(generator, posterior, arm, generator_parameter_names)
     for parameter in posterior.parameters():
         parameter.requires_grad_(joint)
     return joint
+
+
+def joint_optimizer_parameter_groups(generator, posterior, arm, generator_parameter_names,
+                                     generator_lr=1e-4, posterior_lr=1e-5,
+                                     tolerance_lr=1e-6):
+    """Build the original Scheme 1 optimizer groups after applying its trainability policy."""
+    joint = set_joint_trainability(generator, posterior, arm, generator_parameter_names)
+    posterior_groups = joint_parameter_groups(posterior)
+    optimizer_groups = [{
+        'params': [value for value in generator.parameters() if value.requires_grad],
+        'lr': generator_lr,
+        'initial_lr': generator_lr,
+    }]
+    if joint:
+        for name, values in posterior_groups.items():
+            lr = tolerance_lr if name == 'physical_tolerances' else posterior_lr
+            optimizer_groups.append({'params': values, 'lr': lr, 'initial_lr': lr})
+    return {'posterior': posterior_groups, 'optimizer': optimizer_groups}

@@ -16,11 +16,17 @@ from .chain import chain_log_partition_forward, path_log_prob as score_path
 
 class ManuscriptContactPosterior(nn.Module, PhysicalObservationLikelihoodMixin):
     """Fixed-floor normalized compatibility chain with Eq. (44)-(50) tolerances."""
-    def __init__(self, feature_mean, feature_sd, anatomical_mean, anatomical_covariance, text_dim=512):
+    def __init__(self, feature_mean, feature_sd, anatomical_mean, anatomical_covariance, text_dim=512,
+                 encoder_kwargs=None, population_kwargs=None, prior_kwargs=None):
         super().__init__()
-        self.geometry_encoder = GeometryEncoder(feature_mean, feature_sd, anatomical_mean, anatomical_covariance)
-        self.geometry_population = TextGeometryPopulation(anatomical_mean, anatomical_covariance, text_dim)
-        self.contact_prior = ContactMarkovPrior(text_dim)
+        self.geometry_encoder = GeometryEncoder(
+            feature_mean, feature_sd, anatomical_mean, anatomical_covariance,
+            **(encoder_kwargs or {})
+        )
+        self.geometry_population = TextGeometryPopulation(
+            anatomical_mean, anatomical_covariance, text_dim, **(population_kwargs or {})
+        )
+        self.contact_prior = ContactMarkovPrior(text_dim, **(prior_kwargs or {}))
         self._init_physical_observation_likelihood()
 
     def path_log_prob(self, init, edge, frame, edge_ll, path, lengths):

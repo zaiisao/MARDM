@@ -38,6 +38,24 @@ def sample_training_mask(m_lens, token_count, *, rand_time=None, priorities=None
     ranks = priorities.argsort(dim=-1).argsort(dim=-1)
     return non_pad_mask, ranks < num_masked.unsqueeze(-1)
 
+
+def reorder_transformer_inputs(hidden, padding_mask, contact_context, contact_padding_mask,
+                               mask, *, aligned_local=False):
+    """Apply the existing mask-derived permutation and expose its actual condition inputs."""
+    if mask is None:
+        return hidden, padding_mask, contact_context, contact_padding_mask, None, None, None
+    permutation = torch.argsort(mask.to(torch.float), dim=1)
+    inverse = torch.argsort(permutation, dim=1)
+    hidden = torch.gather(hidden, 1, permutation.unsqueeze(-1).expand(-1, -1, hidden.shape[-1]))
+    padding_mask = torch.gather(padding_mask, 1, permutation)
+    key_permutation = None
+    if contact_context is not None and aligned_local:
+        # Preserve the legacy aligned-local context order until the correction commit.
+        key_permutation = torch.arange(contact_context.shape[1], device=hidden.device)[None]
+        key_permutation = key_permutation.expand(hidden.shape[0], -1)
+    return (hidden, padding_mask, contact_context, contact_padding_mask,
+            permutation, inverse, key_permutation)
+
 #################################################################################
 #                                      MARDM                                    #
 #################################################################################
@@ -171,12 +189,11 @@ class MARDM(nn.Module):
         if contact is not None:
             geometry_context, contact_context, contact_padding_mask = contact
         x = x.permute(1, 0, 2)
-        sort_indices = inverse_indices = None
-        if mask is not None: # hard pseudo reorder, in practice, after pe, for transformer encoder architecture should be near same without hard because of bidirectional attention.
-            sort_indices = torch.argsort(mask.to(torch.float), dim=1)
-            x = torch.gather(x, dim=1, index=sort_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
-            inverse_indices = torch.argsort(sort_indices, dim=1)
-            padding_mask = torch.gather(padding_mask, dim=1, index=sort_indices)
+        (x, padding_mask, contact_context, contact_padding_mask,
+         sort_indices, inverse_indices, contact_key_permutation) = reorder_transformer_inputs(
+            x, padding_mask, contact_context, contact_padding_mask, mask,
+            aligned_local=self.contact_attention_mode == 'aligned_local',
+        )
 
         if trace_callback is not None:
             trace_callback({
@@ -185,7 +202,7 @@ class MARDM(nn.Module):
                 'geometry_context': geometry_context,
                 'contact_context': contact_context,
                 'contact_padding_mask': contact_padding_mask,
-                'contact_key_permutation': None,
+                'contact_key_permutation': contact_key_permutation,
             })
 
         for block in self.MARTransformer:
@@ -313,6 +330,7 @@ class MARDM(nn.Module):
                  geometry=None,
                  contact_states=None,
                  contact_sampler=None,
+                 initial_priorities=None,
                  ):
         device = next(self.parameters()).device
         l = max(m_lens)
@@ -337,7 +355,13 @@ class MARDM(nn.Module):
 
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(b, l, self.ae_dim).to(device),
                           self.mask_latent.repeat(b, l, 1))
-        masked_rand_schedule = torch.where(padding_mask, 1e5, torch.rand_like(padding_mask, dtype=torch.float))
+        if initial_priorities is None:
+            initial_priorities = torch.rand_like(padding_mask, dtype=torch.float)
+        elif initial_priorities.shape != padding_mask.shape:
+            raise ValueError("initial_priorities must have shape [B, L]")
+        masked_rand_schedule = torch.where(
+            padding_mask, 1e5, initial_priorities.to(device=device, dtype=torch.float)
+        )
 
         for timestep, steps_until_x0 in zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps))):
             rand_mask_prob = cosine_schedule(timestep)
@@ -374,6 +398,7 @@ class MARDM(nn.Module):
              geometry=None,
              contact_states=None,
              contact_sampler=None,
+             priorities=None,
              ):
 
         device = next(self.parameters()).device
@@ -404,7 +429,13 @@ class MARDM(nn.Module):
             edit_mask = torch.ones_like(padding_mask)
             edit_mask = edit_mask & ~padding_mask
             edit_len = edit_mask.sum(dim=-1)
-            masked_rand_schedule = torch.where(edit_mask, torch.rand_like(edit_mask, dtype=torch.float), 1e5)
+            if priorities is None:
+                priorities = torch.rand_like(edit_mask, dtype=torch.float)
+            elif priorities.shape != edit_mask.shape:
+                raise ValueError("priorities must have shape [B, L]")
+            masked_rand_schedule = torch.where(
+                edit_mask, priorities.to(device=device, dtype=torch.float), 1e5
+            )
         else:
             mask_free = False
             edit_mask = edit_mask & ~padding_mask
@@ -413,7 +444,13 @@ class MARDM(nn.Module):
                               latents.permute(0, 2, 1))
             latents = torch.where(edit_mask.unsqueeze(-1),
                               self.mask_latent.repeat(latents.shape[0], l, 1), latents)
-            masked_rand_schedule = torch.where(edit_mask, torch.rand_like(edit_mask, dtype=torch.float), 1e5)
+            if priorities is None:
+                priorities = torch.rand_like(edit_mask, dtype=torch.float)
+            elif priorities.shape != edit_mask.shape:
+                raise ValueError("priorities must have shape [B, L]")
+            masked_rand_schedule = torch.where(
+                edit_mask, priorities.to(device=device, dtype=torch.float), 1e5
+            )
 
         for timestep, steps_until_x0 in zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps))):
             rand_mask_prob = 0.16 if mask_free else cosine_schedule(timestep)

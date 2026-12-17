@@ -15,10 +15,11 @@ from models.AE import AE_models
 from models.PhysMARD import physmard_manuscript
 from models.contact_conditioning import load_contact_conditioning_checkpoint
 from models.foot_contact.p3_conditioner import P3PosteriorConditioner
-from models.joint_objective import (compose_joint_objective, joint_parameter_groups,
-                                    joint_posterior_terms, set_joint_trainability)
+from models.joint_objective import (compose_joint_objective, joint_optimizer_parameter_groups,
+                                    joint_posterior_terms)
 from utils.datasets import Text2MotionDataset
 from utils.motion_process import recover_from_ric
+from utils.train_utils import update_ema_named
 
 
 def load_generator(model, base_checkpoint, p0_checkpoint, p0_variant='ema'):
@@ -88,16 +89,11 @@ def main():
     names = p0.get('metadata', {}).get('trainable_names')
     if not names:
         raise RuntimeError('P0 checkpoint lacks its recorded trainable_names metadata')
-    set_joint_trainability(model, posterior, args.arm, names)
+    train_policy = joint_optimizer_parameter_groups(model, posterior, args.arm, names)
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     trainable_names = tuple(names)
-    groups = joint_parameter_groups(posterior)
-    params = [{'params': [v for n, v in model.named_parameters() if v.requires_grad],
-               'lr': 1e-4, 'initial_lr': 1e-4}]
-    if args.arm in ('J2', 'J3'):
-        for name, values in groups.items():
-            lr = 1e-6 if name == 'physical_tolerances' else 1e-5
-            params.append({'params': values, 'lr': lr, 'initial_lr': lr})
+    groups = train_policy['posterior']
+    params = train_policy['optimizer']
     optimizer = AdamW(params, betas=(0.9, 0.99), weight_decay=1e-5)
     out = Path(args.output); out.mkdir(parents=True, exist_ok=False)
     step = 0
@@ -161,11 +157,7 @@ def main():
             for group in optimizer.param_groups:
                 group['lr'] = group['initial_lr'] * lr_scale
             optimizer.step()
-            with torch.no_grad():
-                ema_params = dict(ema.named_parameters())
-                for name, parameter in model.named_parameters():
-                    if name in trainable_names:
-                        ema_params[name].mul_(0.99).add_(parameter, alpha=0.01)
+            update_ema_named(model, ema, trainable_names, 0.99)
             step += 1
             record = {'step': step, 'arm': args.arm, 'A': float(a.detach()),
                       'B': float(b.detach()), 'C': float(-neglogz.detach()),

@@ -3,6 +3,7 @@ from torch.utils import data
 import numpy as np
 from tqdm import tqdm
 from torch.utils.data._utils.collate import default_collate
+import torch
 import random
 import codecs as cs
 from utils.glove import GloVe
@@ -13,6 +14,49 @@ from utils.glove import GloVe
 def collate_fn(batch):
     batch.sort(key=lambda x: x[3], reverse=True)
     return default_collate(batch)
+
+
+def collate_motion_clip_rows(rows, requested_ids, text_embeddings, stride=4):
+    """Collate in-memory HumanML3D rows with explicit clip/text/side alignment."""
+    by_id = {row['id']: row for row in rows}
+    if len(by_id) != len(rows) or len(set(requested_ids)) != len(requested_ids):
+        raise ValueError("clip IDs must be unique")
+    if any(clip_id not in by_id or clip_id not in text_embeddings for clip_id in requested_ids):
+        raise ValueError("requested clip or paired text embedding is missing")
+    if stride <= 0:
+        raise ValueError("stride must be positive")
+    selected = [by_id[clip_id] for clip_id in requested_ids]
+    side_order = selected[0].get('side_order') if selected else None
+    if any(row.get('side_order') != side_order for row in selected):
+        raise ValueError("clip side order differs within batch")
+    motions, lengths, texts = [], [], []
+    for row, clip_id in zip(selected, requested_ids):
+        motion = torch.as_tensor(row['motion'])
+        length = int(row['length'])
+        if motion.ndim != 2 or motion.shape[-1] != 67 or not 0 < length <= motion.shape[0]:
+            raise ValueError("motion rows must have shape [F,67] and a valid positive length")
+        if length % stride:
+            raise ValueError("motion length must align to the declared temporal stride")
+        motions.append(motion[:length])
+        lengths.append(length)
+        texts.append(torch.as_tensor(text_embeddings[clip_id]))
+    max_frames = max(lengths, default=0)
+    if not lengths or any(x.shape != texts[0].shape for x in texts):
+        raise ValueError("empty batch or inconsistent text embedding shape")
+    padded = torch.stack([
+        torch.cat((motion, motion.new_zeros((max_frames - len(motion), 67))), dim=0)
+        for motion in motions
+    ])
+    length_tensor = torch.tensor(lengths, dtype=torch.long)
+    valid_token_mask = torch.arange(max_frames // stride)[None] < (length_tensor // stride)[:, None]
+    return {
+        'motion': padded,
+        'lengths': length_tensor,
+        'text': torch.stack(texts),
+        'clip_ids': list(requested_ids),
+        'side_order': side_order,
+        'valid_token_mask': valid_token_mask,
+    }
 
 #################################################################################
 #                                      Datasets                                 #

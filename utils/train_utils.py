@@ -29,6 +29,19 @@ def update_ema(model, ema_model, ema_decay):
         for ema_param, model_param in zip(ema_model.parameters(), model.parameters()):
             ema_param.data.mul_(ema_decay).add_(model_param.data, alpha=(1 - ema_decay))
 
+
+def update_ema_named(model, ema_model, names, ema_decay):
+    """Update only explicitly named trainable parameters using the native EMA formula."""
+    model_params = dict(model.named_parameters())
+    ema_params = dict(ema_model.named_parameters())
+    names = tuple(names)
+    missing = set(names) - model_params.keys() | (set(names) - ema_params.keys())
+    if missing:
+        raise KeyError(f"EMA parameter names are missing: {sorted(missing)}")
+    with torch.no_grad():
+        for name in names:
+            ema_params[name].mul_(ema_decay).add_(model_params[name], alpha=1 - ema_decay)
+
 #################################################################################
 #                                Logging Functions                              #
 #################################################################################
