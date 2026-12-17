@@ -1,0 +1,31 @@
+{
+  "suite": "physmard_independent_tests_v1",
+  "archive_sha256": "7d26b602392006af30f7aeb5037672668b64cb784ba483a391130e2eb74e30b0",
+  "manifest_entries_verified": 13,
+  "python": "/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python",
+  "device": "CPU",
+  "baseline": {"passed": 17, "failed": 7, "skipped": 0},
+  "final_mandatory_unit": {"passed": 24, "failed": 0, "skipped": 0},
+  "oracle_self_check": {"passed": 1, "failed": 0},
+  "q_report": {
+    "passed": 1,
+    "source": "independent oracle only",
+    "values": {
+      "planted_stick_velocity_nll": -4.153587480698636,
+      "planted_slide_velocity_nll": -1.3809987584588552,
+      "attenuated_stick_velocity_nll": 3.0664125193013767,
+      "attenuated_slide_velocity_nll": -0.9297487584588544,
+      "slipping_stick_velocity_nll": 3.846412519301378,
+      "slipping_slide_velocity_nll": -0.8809987584588543
+    }
+  },
+  "behavior_preserving_parity": {
+    "continuous_token_vlb_max_abs_delta": 0.0,
+    "sequence_reduction_max_abs_delta": 0.0,
+    "geometry_draw_max_abs_delta": 0.0,
+    "prior_initial_probability_max_abs_delta": 0.0,
+    "prior_transition_probability_max_abs_delta": 0.0
+  },
+  "mutation_probe": {"executed": 17, "killed": 17, "survived": 0},
+  "scope": "Phase 1 partial suite only; no training, checkpoint loading, GPU evaluation, or full integration acceptance"
+}
