@@ -128,21 +128,12 @@ def _flatten_scalars(obj,prefix=''):
 def _paired_cluster_bootstrap_ci(values, motion_ids, seed=8128, reps=2000):
     a=np.asarray(values,dtype=np.float64); ids=np.asarray(motion_ids)
     if not len(a): return [float('nan'),float('nan')]
-    clusters=np.unique(ids)
+    clusters=np.unique(ids); rows=[np.flatnonzero(ids==key) for key in clusters]
     rng=np.random.default_rng(seed)
-    if len(clusters)==len(ids):
-        # This panel has one row per source motion; vectorized draws are the
-        # same seeded sequence as the row-wise bootstrap below.
-        ordered=a[np.argsort(ids)]
-        chosen=rng.integers(0,len(clusters),size=(reps,len(clusters)))
-        means=ordered[chosen].mean(axis=1)
-    else:
-        rows=[np.flatnonzero(ids==key) for key in clusters]
-        means=np.empty(reps)
-        for i in range(reps):
-            chosen=rng.integers(0,len(rows),size=len(rows))
-            sample=np.concatenate([a[rows[j]] for j in chosen])
-            means[i]=sample.mean()
+    chosen=rng.integers(0,len(rows),size=(reps,len(rows)))
+    cluster_sums=np.asarray([a[row].sum() for row in rows],dtype=np.float64)
+    cluster_counts=np.asarray([len(row) for row in rows],dtype=np.float64)
+    means=cluster_sums[chosen].sum(axis=1)/cluster_counts[chosen].sum(axis=1)
     return [float(np.quantile(means,.025)),float(np.quantile(means,.975))]
 
 
