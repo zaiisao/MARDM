@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "panel_index": 39,
+      "motion_id": "001212",
+      "label": "ab_03",
+      "caption": "a person stands with left foot in front of right, leans the upper body to the right awkwardly, then straightens the upper body.",
+      "frames": 96,
+      "batch_seed": 730004,
+      "batch_panel_indices_sorted": [
+        34,
+        37,
+        39,
+        36,
+        32,
+        35,
+        33,
+        38
+      ]
+    },
+    {
+      "panel_index": 167,
+      "motion_id": "M010213",
+      "label": "ab_09",
+      "caption": "a standing person gently sways back and forth from right foot to left foot.",
+      "frames": 196,
+      "batch_seed": 730020,
+      "batch_panel_indices_sorted": [
+        165,
+        166,
+        164,
+        167,
+        160,
+        161,
+        163,
+        162
+      ]
+    }
+  ],
+  "generation_manifest": "/home/sogang/.codex/worktrees/contact-likelihood-recovery/MARDM/research/verified-physmard/results/evaluation/generation_manifests/Verified_J3_EMA.json",
+  "generation_manifest_sha256": "330562184fac0f012be3e6a08d7ea42c458c615e897700b92044b86a5de7114e",
+  "archived_array": "/disk4/jaehoon/physmard_verified_20261217/generated/Verified_J3_EMA/generated_dev_panel_256.npz",
+  "archived_array_sha256": "490ee3d602f4f3e1c6953e76ef26df2d6cde2af40d29d1b48c98dd305f3d84e8",
+  "generator_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P0_final_5000/checkpoint_005000.pt",
+  "generator_checkpoint_sha256": "91aed2d50ab36efe76cf190c00df812376716298eaa36d7ef3c8183b968c9b2c",
+  "j3_ema_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_001000.pt",
+  "j3_ema_checkpoint_sha256": "2e05618f688619f0a9a032540054170f98aa73bede477072144159f0c56fbbd4",
+  "p3_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt",
+  "p3_checkpoint_sha256": "7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "MAR": 18,
+  "reverse_diffusion": "DDPM50",
+  "CFG": 4.5,
+  "temperature": 1.0,
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 8,
+  "batch_seed_rule": "first panel seed after stable descending token-length sort",
+  "rng_capture": "Python, NumPy, Torch CPU, all CUDA RNG states captured immediately after contact sampling",
+  "reproduction": {
+    "ab_03": {
+      "panel_index": 39,
+      "motion_id": "001212",
+      "batch_seed": 730004,
+      "target_length_frames": 96,
+      "mean_abs_difference": 0.0,
+      "max_abs_difference": 0.0,
+      "within_1e-5": true
+    },
+    "ab_09": {
+      "panel_index": 167,
+      "motion_id": "M010213",
+      "batch_seed": 730020,
+      "target_length_frames": 196,
+      "mean_abs_difference": 0.0,
+      "max_abs_difference": 0.0,
+      "within_1e-5": true
+    }
+  },
+  "companion_invariance": {
+    "ab_03": {
+      "B_flat_sticking": {
+        "other_batch_samples": 7,
+        "max_abs_motion_difference": 0.0,
+        "allclose_1e-5": true
+      },
+      "C_flat_sliding": {
+        "other_batch_samples": 7,
+        "max_abs_motion_difference": 0.0,
+        "allclose_1e-5": true
+      }
+    },
+    "ab_09": {
+      "B_flat_sticking": {
+        "other_batch_samples": 7,
+        "max_abs_motion_difference": 0.0,
+        "allclose_1e-5": true
+      },
+      "C_flat_sliding": {
+        "other_batch_samples": 7,
+        "max_abs_motion_difference": 0.0,
+        "allclose_1e-5": true
+      }
+    }
+  },
+  "counterfactual_rule": "Only target valid-frame states changed; geometry and post-contact RNG restored.",
+  "posterior_geometry": "sampled text-population geometry for generated motions; encoder posterior mean for recorded references",
+  "b6_checkpoint": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+  "b6_checkpoint_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+  "files": {
+    "stationary_counterfactual_motions.npz": "ee35bd0d615260ca7dff812f6fe18c0ae616546721cd88adb3e664dc376008ea",
+    "frame_level_results.jsonl": "7798391bc4dca532c89d3ed32cbf463083fe75098d8efd050bb5fa91b804f5a7",
+    "sampling_and_motion_summary.json": "d5988351fe745841f48e3a4330e0d7c80e3c216c2d9f5515d54b428e034fdb59",
+    "rng_states_after_contact_sampling.pt": "f60fd572003bac9c629b06654cbc7a76c7205dfc6834e9d9b11a9b3d1bee67be",
+    "stationary_contact_videos.zip": "05d8ac6ba62710cc74781bb9c20374be27f0f21861e625605dcdad070c7809d3"
+  },
+  "artifact_sha256": {
+    "REPORT.md": "0434132e12ff494af47f3deda23c13467ed17d2cba4042a9ff63f5535314a808",
+    "run_stationary_contact_diagnostic.py": "7ad1470b6d4f272fe34c688dd03b0d13166914648c71d3fb6ef620b107630450",
+    "sampling_and_motion_summary.json": "d5988351fe745841f48e3a4330e0d7c80e3c216c2d9f5515d54b428e034fdb59",
+    "frame_level_results.jsonl": "7798391bc4dca532c89d3ed32cbf463083fe75098d8efd050bb5fa91b804f5a7",
+    "stationary_counterfactual_motions.npz": "ee35bd0d615260ca7dff812f6fe18c0ae616546721cd88adb3e664dc376008ea",
+    "rng_states_after_contact_sampling.pt": "f60fd572003bac9c629b06654cbc7a76c7205dfc6834e9d9b11a9b3d1bee67be",
+    "stationary_contact_videos.zip": "05d8ac6ba62710cc74781bb9c20374be27f0f21861e625605dcdad070c7809d3",
+    "videos/ab_03_A_B_C.mp4": "55bb71115df0bd209fe669471ad3942c3139f31a456fbc185c940d008e79bded",
+    "videos/ab_09_A_B_C.mp4": "15d3218b674d1551119f2a6ffdf73888f93de2c5c6bf0b320612679ea82b9d5f"
+  }
+}
