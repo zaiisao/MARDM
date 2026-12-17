@@ -49,8 +49,10 @@ def main():
               else (VERIFIED_ARRAYS/arm/'generated_dev_panel_256.npz' if arm.startswith('Verified_') else ARRAYS/arm/'generated_dev_panel_256.npz'))
         z=np.load(path,allow_pickle=False)
         norm=z['normalized_motions'].astype(np.float32)
-        if not (np.array_equal(z['lengths'],ref['lengths']) and np.array_equal(z['captions'],ref['captions'])):
-            raise ValueError(f'panel alignment mismatch: {arm}')
+        panel_fields=('lengths','captions','motion_ids','categories','panel_indices','paired_generation_seeds')
+        mismatched=[key for key in panel_fields if key not in z or key not in ref or not np.array_equal(z[key],ref[key])]
+        if mismatched:
+            raise ValueError(f'panel alignment mismatch for {arm}: {mismatched}')
         physical=norm*eval_std[None,None]+eval_mean[None,None]
         physical_rows=mar.per_motion_physics(physical,rows,b6,ui,ui_cfg)
         per_motion_by_arm[arm]=physical_rows
