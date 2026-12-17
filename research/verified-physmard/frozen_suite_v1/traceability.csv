@@ -1,0 +1,20 @@
+contract_family,numbered_range,class,test_nodes,oracle,dtype_tolerance,risk,positive_negative_inputs,status
+KIN,01..09,N,test_kin,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,KIN contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+GEO,01..08,N,test_geo,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,GEO contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+SEM,01..04,N,test_sem,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,SEM contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+OBS,01..12,N,test_obs;test_scales,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,OBS contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+B,01..10,N,test_physics,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,B contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+DIST,01..10,N,test_kl_draw;test_features,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,DIST contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+WEAK,01..05,N,test_weak_counts,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,WEAK contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+CHAIN,01..14,N,test_chain;test_ffbs,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,CHAIN contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+PRIOR,01..07,N,test_distill,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,PRIOR contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+COND,01..12,N,,,,COND contract,,not implemented
+MAR,01..09,N,,,,MAR contract,,not implemented
+DIFF,01..12,N,test_diff,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,DIFF contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+A,01..09,N,test_reduce;test_diff,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,A contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+PROXY,01..09,N,test_proxy,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,PROXY contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+OBJ,01..10,N,test_compose,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,OBJ contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+DATA,01..10,N,,,,DATA contract,,not implemented
+EVAL,01..06,N,,,,EVAL contract,,not implemented
+Q,01..10,Q,test_q_report,reference.py / hand formulas,float64 1e-9/1e-7; FFBS 5SE,Q contract,synthetic valid inputs; invalid cases outstanding,partial family coverage
+P,01..01,P,,,,P contract,,not implemented
