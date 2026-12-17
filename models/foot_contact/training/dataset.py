@@ -77,8 +77,10 @@ def feature_statistics(rows):
         ankle = torch.from_numpy(row["ankle"])
         toe = torch.from_numpy(row["toe"])
         d, n, _, pitch = foot_frame(ankle[None], toe[None])
-        velocity = torch.zeros_like(ankle[:, [0, 2]])
-        velocity[1:] = FPS * (ankle[1:, :][:, [0, 2]] - ankle[:-1, :][:, [0, 2]])
+        velocity = FPS * (ankle[1:, :][:, [0, 2]] - ankle[:-1, :][:, [0, 2]])
+        # Match geometry_features(): frame zero reuses the first valid interval.
+        # Every training row has at least four frames, as enforced by select_ids().
+        velocity = torch.cat((velocity[:1], velocity), dim=0)
         features = torch.cat((ankle, toe, d[0], n[0], pitch[0], velocity), -1)
         values.append(features)
     features = torch.cat(values)
