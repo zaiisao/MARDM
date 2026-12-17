@@ -105,7 +105,7 @@ def main():
             delta_rows.append({'panel_index':lr['panel_index'],'motion_id':lr['motion_id'],'category':lr['category'],'left_minus_right':diff})
         report['paired_differences'][f'{left}_minus_{right}']={'per_motion':delta_rows,
           'means':{k:{'n':len(v),'mean':float(np.mean(v)),'median':float(np.median(v)),
-                    'bootstrap_95_ci':_paired_bootstrap_ci(v, seed=8128)} for k,v in values.items()}}
+                    'bootstrap_95_ci':_paired_cluster_bootstrap_ci(v, [r['motion_id'] for r in lrows], seed=8128)} for k,v in values.items()}}
     (OUT/'evaluation_summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
 
 def _numeric_mean(rows):
@@ -127,9 +127,13 @@ def _flatten_scalars(obj,prefix=''):
 if __name__=='__main__':main()
 
 
-def _paired_bootstrap_ci(values, seed=8128, reps=2000):
-    a=np.asarray(values,dtype=np.float64)
+def _paired_cluster_bootstrap_ci(values, motion_ids, seed=8128, reps=2000):
+    a=np.asarray(values,dtype=np.float64); ids=np.asarray(motion_ids)
     if not len(a): return [float('nan'),float('nan')]
+    clusters=np.unique(ids); rows=[np.flatnonzero(ids==key) for key in clusters]
     rng=np.random.default_rng(seed); means=np.empty(reps)
-    for i in range(reps): means[i]=rng.choice(a,size=len(a),replace=True).mean()
+    for i in range(reps):
+        chosen=rng.integers(0,len(rows),size=len(rows))
+        sample=np.concatenate([a[rows[j]] for j in chosen])
+        means[i]=sample.mean()
     return [float(np.quantile(means,.025)),float(np.quantile(means,.975))]
