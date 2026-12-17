@@ -44,7 +44,7 @@ class PhysMARD(MARDM):
         if contact_calibration is None:
             raise ValueError("physics likelihood requires fixed physical calibration scales")
 
-        predicted_motion, physics_nll, metrics, _ = self.differentiable_physics_proxy(
+        predicted_motion, physics_nll, metrics, sequence_t = self.differentiable_physics_proxy(
             latents, y, m_lens, decoder=decoder, mean=mean, std=std, geometry=geometry,
             contact_states=contact_states, contact_calibration=contact_calibration,
         )
