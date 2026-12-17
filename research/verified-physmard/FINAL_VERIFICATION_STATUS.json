@@ -5,11 +5,11 @@
   "status": "BLOCKED",
   "acceptance_complete": false,
   "reason": "The frozen tests pass in their covered scope and confirmed inconsistencies are corrected, but individual numbered mandatory contracts remain blocked where the original range-level traceability lacks item-specific mapping/oracles; additional mandatory tests are incomplete and several metrics/contracts remain underspecified. See FINAL_TRACEABILITY.csv and FINAL_VERIFICATION_REPORT.md.",
-  "final_traceability_rows": 199,
+  "final_traceability_rows": 201,
   "coverage_status_counts": {
     "BLOCKED \u2014 family-level evidence only; item-specific acceptance needs adjudication or a dedicated oracle test": 157,
     "DIAGNOSTIC ONLY / NON-BLOCKING": 10,
-    "PASS \u2014 bounded test case": 31,
+    "PASS \u2014 bounded test case": 33,
     "PASS \u2014 bounded statistical sampling test": 1
   },
   "suite_results": {
@@ -59,6 +59,16 @@
       "draws_per_row": 20000,
       "rows": 2,
       "covariance": "full correlated 6D; analytic 5-SE bounds"
+    },
+    "targeted_closeout": {
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "tests": [
+        "test_contact_chain_exact_ffbs.py",
+        "test_diffusion_vlb_reductions.py"
+      ],
+      "notes": "First chain/VLB fixture attempts failed due to test-oracle shape and float64 expected-variance construction; corrected only the independent fixtures, preserved those initial diagnostic failures here, and reran both successfully."
     }
   },
   "real_integration": {
@@ -87,14 +97,14 @@
   },
   "mandatory_blockers": [
     "Original KIN/GEO/SEM/OBS/B/DIST/WEAK/CHAIN/PRIOR/COND/MAR/DIFF/A/PROXY/OBJ/DATA/EVAL/P ranges assign multiple clauses per family without a per-ID clause map; individual closure needs an approved mapping and/or specific executable oracle.",
-    "Full FFBS path-frequency confidence suite with prespecified rare-bin pooling incomplete.",
     "Full diffusion/A/proxy edge-case matrices incomplete.",
     "Full HumanML3D preprocessing/split/caption audit incomplete.",
     "All historical checkpoint schemas unavailable.",
     "EMA warmup/resume boundaries incomplete.",
     "Several evaluation filter/cancellation/caption aggregation contracts are underspecified and need human adjudication.",
     "Physical evaluation covers two real motions; this is integration evidence, not broad corpus evidence.",
-    "The statistical draw test covers two explicit Gaussians, not every learned posterior/population parameterization or real-data covariance calibration."
+    "The statistical draw test covers two explicit Gaussians, not every learned posterior/population parameterization or real-data covariance calibration.",
+    "Full FFBS rare-bin pooling remains incomplete; targeted 2-state exact enumeration and path-frequency coverage is now present."
   ],
   "docs": {
     "report": "FINAL_VERIFICATION_REPORT.md",

@@ -38,3 +38,10 @@ The AE checkpoint is `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e879
 - Drift/jitter filter definitions and root-foot cancellation scalarization remain reportable evaluator contracts from the prior verification report. The experiment will reuse the prior corrected evaluator and explicitly separate those metrics from direct contact likelihood terms; no new objective or physical threshold will be inferred from them.
 
 These deferred items limit the scope of scientific claims, but do not invalidate running the schedule-matched corrected experiment.
+
+
+## Additional closeout tests (2026-12-17)
+
+The focused training-critical suite was extended after the original final-phase report. `test_contact_chain_exact_ffbs.py` independently enumerates small production chains at mixed lengths, compares both log-partition implementations and node marginals, checks padded-potential invariance and batch independence, and compares 30,000 FFBS draws with exact path probabilities. `test_diffusion_vlb_reductions.py` independently checks continuous Gaussian endpoint NLL/reverse KL, timestep correction, repeated-sample averaging, valid-token sequence sums, padding exclusion and gradients. Both pass. The first attempted fixtures exposed an oracle table shape error and a float32 scalar promotion in the expected variance; these were corrected in the test fixtures only. No production behavior or expected mathematical result changed.
+
+Remaining blockers still include the complete seven-state rare-bin FFBS statistical matrix, broader diffusion/proxy edge cases, comprehensive corpus preprocessing and EMA-resume boundaries. These are not needed to diagnose the current staged experiment’s core training path because the frozen integration suite, these independent numerical anchors, and the actual checkpoint objective smoke test cover the corresponding production paths at bounded scope. They remain explicitly unverified.
