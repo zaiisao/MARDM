@@ -1,0 +1,168 @@
+{
+  "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+  "n": 256,
+  "unit": "absolute difference in evaluation-normalized HumanML3D feature channels",
+  "arms": [
+    {
+      "arm": "AE_reconstruction",
+      "comparison": "archived AE reconstruction versus valid-length encode/decode",
+      "old_decode_protocol": "shared batch decode before crop",
+      "verified_decode_protocol": "per-motion valid latent prefix, then pad",
+      "old_array_sha256": "93b8e6383b2b5462f48e72d18580592004f6841ede416728939f232f727719ca",
+      "verified_array_sha256": "47abac864650a796b466d06523d4591b339920d1edaccba1ca2ae580e5944874",
+      "valid_frames": 36696,
+      "all_valid": {
+        "mean_abs": 0.0010192360496148467,
+        "p99_abs": 0.020850408077239924,
+        "max_abs": 1.8269901275634766
+      },
+      "first_four_frames": {
+        "mean_abs": 0.00015372945927083492,
+        "p99_abs": 0.0009664727747440262,
+        "max_abs": 0.005367625504732132
+      },
+      "interior_before_last_four": {
+        "mean_abs": 0.000615277502220124,
+        "p99_abs": 0.011745952963829048,
+        "max_abs": 0.48107433319091797
+      },
+      "last_four_valid_frames": {
+        "mean_abs": 0.015091508626937866,
+        "p99_abs": 0.14218619257211643,
+        "max_abs": 1.8269901275634766
+      },
+      "note": "AE reconstruction also re-encodes each valid motion prefix; other arms reuse identical checkpoint/sampler/seeds and change the decoder extent.",
+      "decoder_only_comparison": false,
+      "interpretation": "The verified arm encodes each valid motion prefix and decodes at that valid latent length; this isolates the valid-length reconstruction convention, including its encoder boundary context."
+    },
+    {
+      "arm": "Original_released",
+      "comparison": "archived batch-extent AE decode vs valid-length AE decode",
+      "old_decode_protocol": "shared batch decode before crop",
+      "verified_decode_protocol": "per-motion valid latent prefix, then pad",
+      "old_array_sha256": "cc9a2f73120ad9c0366c0435b6918f9d3d4fde0fee3b7e907d6e8505e06f72fc",
+      "verified_array_sha256": "78070221a501f74bfa63660ae252903b466952e50c956c6b1f1e7d6fee62940e",
+      "valid_frames": 36696,
+      "all_valid": {
+        "mean_abs": 0.0013479999033734202,
+        "p99_abs": 0.017563441265374367,
+        "max_abs": 4.387711524963379
+      },
+      "first_four_frames": {
+        "mean_abs": 8.596926636528224e-05,
+        "p99_abs": 0.0004863028228282917,
+        "max_abs": 0.005047619342803955
+      },
+      "interior_before_last_four": {
+        "mean_abs": 0.00019781403534580022,
+        "p99_abs": 0.0023204135894775435,
+        "max_abs": 0.2585495114326477
+      },
+      "last_four_valid_frames": {
+        "mean_abs": 0.04141581058502197,
+        "p99_abs": 0.5116153800487517,
+        "max_abs": 4.387711524963379
+      },
+      "note": "AE reconstruction also re-encodes each valid motion prefix; other arms reuse identical checkpoint/sampler/seeds and change the decoder extent.",
+      "decoder_only_comparison": true,
+      "interpretation": "Same fixed panel, pinned model/P0/P3/J3 checkpoints, batch ordering, panel seed protocol and native sampler; only decoded latent extent is changed."
+    },
+    {
+      "arm": "xstart_48k_ema",
+      "comparison": "historical archived panel array versus regenerated 48k EMA array; exact paired randomness is not established",
+      "old_decode_protocol": "shared batch decode before crop",
+      "verified_decode_protocol": "per-motion valid latent prefix, then pad",
+      "old_array_sha256": "230a01258994081acf640706918013f4e8592e61603b638aee609fb0a22f6e6f",
+      "verified_array_sha256": "81ad8105bd4e8ef1fc5352e354a5501055376cc95a2586587c97f0ff6b113570",
+      "valid_frames": 36696,
+      "all_valid": {
+        "mean_abs": 0.7127289175987244,
+        "p99_abs": 4.846771059036252,
+        "max_abs": 78.08470916748047
+      },
+      "first_four_frames": {
+        "mean_abs": 0.5589014291763306,
+        "p99_abs": 4.658931503295874,
+        "max_abs": 36.46935272216797
+      },
+      "interior_before_last_four": {
+        "mean_abs": 0.716799795627594,
+        "p99_abs": 4.852262172698977,
+        "max_abs": 78.08470916748047
+      },
+      "last_four_valid_frames": {
+        "mean_abs": 0.5709048509597778,
+        "p99_abs": 4.576767134666419,
+        "max_abs": 17.76595115661621
+      },
+      "note": "AE reconstruction also re-encodes each valid motion prefix; other arms reuse identical checkpoint/sampler/seeds and change the decoder extent.",
+      "decoder_only_comparison": false,
+      "interpretation": "The large valid-frame discrepancy cannot be attributed to the decoder alone. The historical NPZ lacks per-array paired_generation_seeds; it is retained as a historical artifact but excluded from the main matched comparison. The main arm is regenerated from the pinned 48k EMA checkpoint with the fixed panel seeds and native xstart sampler."
+    },
+    {
+      "arm": "Corrected_P0_EMA",
+      "comparison": "archived batch-extent AE decode vs valid-length AE decode",
+      "old_decode_protocol": "shared batch decode before crop",
+      "verified_decode_protocol": "per-motion valid latent prefix, then pad",
+      "old_array_sha256": "ac57e7add6b4eb6738605a4764f486342e4fa895cefaa3d4b8471e1534f337f2",
+      "verified_array_sha256": "5fa2cebf67a187cfbfda4547ef89d4fd92b195c693571ea1457691728ac8d86a",
+      "valid_frames": 36696,
+      "all_valid": {
+        "mean_abs": 0.0011411304585635662,
+        "p99_abs": 0.016336848139762855,
+        "max_abs": 4.32014274597168
+      },
+      "first_four_frames": {
+        "mean_abs": 7.660358096472919e-05,
+        "p99_abs": 0.0004305797815322872,
+        "max_abs": 0.0035905838012695312
+      },
+      "interior_before_last_four": {
+        "mean_abs": 0.00017793074948713183,
+        "p99_abs": 0.0020130598545074485,
+        "max_abs": 0.2525109648704529
+      },
+      "last_four_valid_frames": {
+        "mean_abs": 0.034695107489824295,
+        "p99_abs": 0.42689794540404746,
+        "max_abs": 4.32014274597168
+      },
+      "note": "AE reconstruction also re-encodes each valid motion prefix; other arms reuse identical checkpoint/sampler/seeds and change the decoder extent.",
+      "decoder_only_comparison": true,
+      "interpretation": "Same fixed panel, pinned model/P0/P3/J3 checkpoints, batch ordering, panel seed protocol and native sampler; only decoded latent extent is changed."
+    },
+    {
+      "arm": "Corrected_J3_EMA",
+      "comparison": "archived batch-extent AE decode vs valid-length AE decode",
+      "old_decode_protocol": "shared batch decode before crop",
+      "verified_decode_protocol": "per-motion valid latent prefix, then pad",
+      "old_array_sha256": "610e0ac825dd3a800b386d54ae1518ddc64b942c22fc900c33907df4ecaa6224",
+      "verified_array_sha256": "01e93ee66e245fd1668fa81eda12d953fbcfcd03bf5734c23d5a6fb628c13018",
+      "valid_frames": 36696,
+      "all_valid": {
+        "mean_abs": 0.0011444645933806896,
+        "p99_abs": 0.015600032061338386,
+        "max_abs": 4.468929767608643
+      },
+      "first_four_frames": {
+        "mean_abs": 7.546265987912193e-05,
+        "p99_abs": 0.00041448946110904204,
+        "max_abs": 0.0021529197692871094
+      },
+      "interior_before_last_four": {
+        "mean_abs": 0.00017657026182860136,
+        "p99_abs": 0.0019953250885009766,
+        "max_abs": 0.22778618335723877
+      },
+      "last_four_valid_frames": {
+        "mean_abs": 0.034861959517002106,
+        "p99_abs": 0.4312632206082332,
+        "max_abs": 4.468929767608643
+      },
+      "note": "AE reconstruction also re-encodes each valid motion prefix; other arms reuse identical checkpoint/sampler/seeds and change the decoder extent.",
+      "decoder_only_comparison": true,
+      "interpretation": "Same fixed panel, pinned model/P0/P3/J3 checkpoints, batch ordering, panel seed protocol and native sampler; only decoded latent extent is changed."
+    }
+  ],
+  "historical_xstart_array_policy": "Retain the archive and its hash for provenance; do not use it in the primary paired comparison because its per-array seed provenance is missing and regenerated samples do not align numerically."
+}
