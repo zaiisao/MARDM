@@ -31,7 +31,7 @@ Final held-out statistics after adaptation:
 - Mean transition rate: `0.1183` per frame.
 - Weak-label MAP agreement: `0.7543`; posterior probability on weak state: `0.7333`.
 - Mean posterior geometry: `[-0.1488, -0.4421, 0.7896, -0.0949, 1.0933, -0.0982]`; mean marginal SD: `[0.0194, 0.0133, 0.0276, 0.0151, 0.0324, 0.0239]`.
-- Physical scales: air height mean `0.1157 m`, air-height SD `0.0685 m`, contact-height SD `0.0256 m`, flat-pitch SD `0.1033 rad`, other-pitch mean/SD `-0.4165 / 0.2961 rad`, stick/slide/free speed SD `0.0611 / 0.2201 / 0.4955 m/s`.
+- Physical scales: air height mean `0.11640 m`, air-height SD `0.06904 m`, contact-height SD `0.02534 m`, flat-pitch SD `0.10217 rad`, other-pitch mean/SD `-0.42623 / 0.29864 rad`, stick/slide/free speed SD `0.06040 / 0.22122 / 0.49954 m/s` (checkpoint calibration; held-out estimated means are in the P3 history).
 - Final posterior checkpoint: `/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt`; SHA-256 `7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6`.
 
 The previous corrected P3 held-out record is preserved under the prior experiment path. Its scores are not treated as a retrained matched control: the current fit uses the newly corrected feature-statistics path and the full documented P3 schedule. The single validation summary is not evidence of broad generalization.
