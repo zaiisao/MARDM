@@ -67,7 +67,8 @@ class DiffMLPs_DDPM(nn.Module):
             loss = (loss * mask).sum() / mask.sum()
         return loss.mean()
 
-    def nelbo_loss(self, target, z, sequence_ids, num_sequences, batch_mul=1):
+    def nelbo_loss(self, target, z, sequence_ids, num_sequences, batch_mul=1,
+                   timesteps=None, noise=None):
         """Monte Carlo estimate of the continuous Gaussian diffusion NELBO terms.
 
         Timestep sampling is uniform, so each sampled term is weighted by T.
@@ -76,8 +77,16 @@ class DiffMLPs_DDPM(nn.Module):
         """
         diffusion = self.train_diffusion
         count = target.shape[0]
-        timesteps = torch.randint(diffusion.num_timesteps, (count,), device=target.device)
-        noise = torch.randn_like(target)
+        if timesteps is None:
+            timesteps = torch.randint(diffusion.num_timesteps, (count,), device=target.device)
+        else:
+            timesteps = torch.as_tensor(timesteps, device=target.device, dtype=torch.long)
+            if timesteps.shape != (count,):
+                raise ValueError("timesteps must have shape [number of token samples]")
+        if noise is None:
+            noise = torch.randn_like(target)
+        elif noise.shape != target.shape:
+            raise ValueError("noise must match target shape")
         noisy = diffusion.q_sample(target, timesteps, noise=noise)
         model_kwargs = dict(c=z)
         prediction = self.net(noisy, timesteps, **model_kwargs)

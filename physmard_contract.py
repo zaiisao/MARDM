@@ -331,7 +331,7 @@ def cfg_predict(model, sampler, latents, text, padding_mask, selected_mask,
         def sample(self, z, temperature=1., cfg=1.):
             events.append({'prediction': z, 'mask': selected_mask, 'temperature': temperature,
                            'cfg': cfg})
-            return sampler.sample(z, selected_mask, temperature)
+            return sampler.sample(z, selected_mask, temperature, cfg)
     runner.DiffMLPs = SamplerAdapter()
     output = MARDM.forward_with_CFG(
         runner, latents, text, padding_mask, cfg=cfg, mask=selected_mask,
@@ -437,7 +437,7 @@ def mar_edit(model, sampler, text, initial_latents, lengths, editable_mask, padd
     if sampler is not None:
         def sample(_self, z, temperature=1., cfg=1.):
             chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
-            return sampler.sample(z, chosen, temperature)
+            return sampler.sample(z, chosen, temperature, cfg)
         model.DiffMLPs.sample = types.MethodType(sample, model.DiffMLPs)
     return model.edit(
         text, initial_latents, lengths, outer_steps, cfg, temperature=temperature,
@@ -454,6 +454,11 @@ def mar_generate(model, sampler, text, lengths, geometry, states, initial_priori
                                  'tokens': tokens, 'diffusion_steps': 2})['generator']
     model.encode_text = types.MethodType(lambda self, value: torch.as_tensor(text,
                                   device=next(self.parameters()).device), model)
+    if sampler is not None:
+        def sample(_self, z, temperature=1., cfg=1.):
+            chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
+            return sampler.sample(z, chosen, temperature, cfg)
+        model.DiffMLPs.sample = types.MethodType(sample, model.DiffMLPs)
     return model.generate(text, lengths, outer_steps, cfg, temperature=temperature,
                           geometry=geometry, contact_states=states,
                           initial_priorities=initial_priorities)
@@ -521,6 +526,15 @@ def physics_proxy(model, latents, text_condition, lengths, geometry, states, tim
         contact_calibration=calibration, sequence_t=timesteps, noise=noise,
     )
     return {'motion': motion, 'B': loss, 'components': metrics, 'timesteps': used_t}
+
+
+def diffusion_vlb(diffusion_model, target, condition, sequence_ids, num_sequences,
+                  *, timesteps, noise, batch_mul=1):
+    """Call the production continuous Gaussian VLB with explicit timestep/noise draws."""
+    return diffusion_model.nelbo_loss(
+        target, condition, sequence_ids, num_sequences, batch_mul,
+        timesteps=timesteps, noise=noise,
+    )
 
 
 def parameter_groups(generator, posterior, arm, selected_generator_names):
