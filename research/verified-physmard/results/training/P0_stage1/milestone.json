@@ -7,5 +7,14 @@
   "updates": 3000,
   "history_rows": 3000,
   "training_configuration": "configuration.json",
-  "checkpoint_binary_not_in_git": true
+  "checkpoint_binary_not_in_git": true,
+  "loss_summary": {
+    "mean": 0.01689328139903955,
+    "median": 0.01590595580637455
+  },
+  "unclipped_gradient_norm_summary": {
+    "mean": 0.00700313665511203,
+    "max": 0.07765622437000275
+  },
+  "all_loss_and_gradient_norm_values_finite": true
 }
