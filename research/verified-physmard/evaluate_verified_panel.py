@@ -33,7 +33,10 @@ def main():
     ui=importlib.util.module_from_spec(spec);sys.modules[spec.name]=ui;spec.loader.exec_module(ui)
     b6=load_b6(str(device),checkpoint=str(B6_PATH)).eval();b6.requires_grad_(False)
     ui_cfg=ui.Config(name='historical_physical_evaluation',arm='unrestricted')
-    rows=sorted(json.loads((HIST/'dev_panel_256.json').read_text())['items'],key=lambda x:int(x['panel_index']))
+    panel_doc=json.loads((HIST/'dev_panel_256.json').read_text())
+    rows=sorted(panel_doc['items'],key=lambda x:int(x['panel_index']))
+    expected_seeds=np.asarray([r['paired_generation_seed'] for r in rows],dtype=np.int64)
+    generation_protocol=json.loads((HIST/'results'/'generation_manifest.json').read_text())['panel_seed_protocol']
     ref=np.load(ARRAYS/'validation_reference_panel_256.npz',allow_pickle=False)
     eval_mean=np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_mean.npy').astype(np.float32)
     eval_std=np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_std.npy').astype(np.float32)
@@ -49,10 +52,14 @@ def main():
               else (VERIFIED_ARRAYS/arm/'generated_dev_panel_256.npz' if arm.startswith('Verified_') else ARRAYS/arm/'generated_dev_panel_256.npz'))
         z=np.load(path,allow_pickle=False)
         norm=z['normalized_motions'].astype(np.float32)
-        panel_fields=('lengths','captions','motion_ids','categories','panel_indices','paired_generation_seeds')
+        panel_fields=('lengths','captions','motion_ids','categories','panel_indices')
         mismatched=[key for key in panel_fields if key not in z or key not in ref or not np.array_equal(z[key],ref[key])]
+        if 'paired_generation_seeds' in z and not np.array_equal(z['paired_generation_seeds'], expected_seeds):
+            mismatched.append('paired_generation_seeds')
         if mismatched:
             raise ValueError(f'panel alignment mismatch for {arm}: {mismatched}')
+        if 'paired_generation_seeds' not in z and arm != 'recorded_validation_reference' and 'paired_generation_seed' not in generation_protocol:
+            raise ValueError(f'no paired-seed field or manifest provenance for {arm}')
         physical=norm*eval_std[None,None]+eval_mean[None,None]
         physical_rows=mar.per_motion_physics(physical,rows,b6,ui,ui_cfg)
         per_motion_by_arm[arm]=physical_rows
@@ -69,6 +76,7 @@ def main():
             bycat[cat]={'n':len(entries),'means':_numeric_mean(entries)}
         numeric=_numeric_mean(physical_rows)
         report['models'][arm]={'source_array':str(path),
+          'paired_seed_provenance':('archive field verified against fixed panel' if 'paired_generation_seeds' in z else ('not applicable to recorded reference' if arm == 'recorded_validation_reference' else generation_protocol)),
           'per_motion_results_file':f'{arm}_per_motion.json',
           'b6_contact_and_episode_summary':{k:v for k,v in numeric.items() if k.startswith(('phase8d.','b6.','grounded_geometry.','contact_episode','contact_fragmentation','contact_low_frequency','contact_high_frequency','long_contact_'))},
           'motion_dynamics_summary':{k:v for k,v in numeric.items() if k.startswith(('root_speed_','swing_foot_','joint_speed_','joint_acceleration_','bone_length_','airborne_','all_grounded_'))},
