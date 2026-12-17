@@ -34,13 +34,16 @@
     },
     "final_focused": {
       "status": "PASS",
-      "passed": 9,
+      "passed": 12,
       "failed": 0,
       "tests": [
         "test_first_velocity_statistics.py",
         "test_ae_valid_length_decode.py",
         "test_geometry_validation_padding.py",
-        "test_geometry_sampling_statistics.py"
+        "test_geometry_sampling_statistics.py",
+        "test_contact_chain_exact_ffbs.py",
+        "test_diffusion_vlb_reductions.py",
+        "test_j3_diagnostic_helpers.py"
       ]
     },
     "mutation_v1": {
@@ -62,13 +65,13 @@
     },
     "targeted_closeout": {
       "status": "PASS",
-      "passed": 2,
+      "passed": 37,
       "failed": 0,
       "tests": [
-        "test_contact_chain_exact_ffbs.py",
-        "test_diffusion_vlb_reductions.py"
+        "final_suite: 12 tests",
+        "frozen_suite_v2_1: 25 tests"
       ],
-      "notes": "First chain/VLB fixture attempts failed due to test-oracle shape and float64 expected-variance construction; corrected only the independent fixtures, preserved those initial diagnostic failures here, and reran both successfully."
+      "notes": "Initial new-test failures were confined to the independent test fixtures: wrong node-array length in the chain oracle and float32 scalar promotion in expected Gaussian variances. Both fixtures were corrected; no implementation changes or expected mathematical values were altered."
     }
   },
   "real_integration": {
