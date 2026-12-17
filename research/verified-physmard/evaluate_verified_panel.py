@@ -97,15 +97,16 @@ def main():
            ('Original_released','recorded_validation_reference'),('AE_reconstruction','recorded_validation_reference')]
     for left,right in pairs:
         lrows=per_motion_by_arm[left];rrows=per_motion_by_arm[right]
-        delta_rows=[]; values={}
+        delta_rows=[]; values={}; value_ids={}
         for lr,rr in zip(lrows,rrows):
             lf=_flatten_scalars(lr);rf=_flatten_scalars(rr)
             common=sorted(set(lf)&set(rf));diff={k:lf[k]-rf[k] for k in common}
-            for k,v in diff.items():values.setdefault(k,[]).append(v)
+            for k,v in diff.items():
+                values.setdefault(k,[]).append(v);value_ids.setdefault(k,[]).append(lr['motion_id'])
             delta_rows.append({'panel_index':lr['panel_index'],'motion_id':lr['motion_id'],'category':lr['category'],'left_minus_right':diff})
         report['paired_differences'][f'{left}_minus_{right}']={'per_motion':delta_rows,
           'means':{k:{'n':len(v),'mean':float(np.mean(v)),'median':float(np.median(v)),
-                    'bootstrap_95_ci':_paired_cluster_bootstrap_ci(v, [r['motion_id'] for r in lrows], seed=8128)} for k,v in values.items()}}
+                    'bootstrap_95_ci':_paired_cluster_bootstrap_ci(v, value_ids[k], seed=8128)} for k,v in values.items()}}
     (OUT/'evaluation_summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
 
 def _numeric_mean(rows):
