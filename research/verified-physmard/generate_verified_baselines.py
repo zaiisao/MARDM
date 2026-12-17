@@ -75,9 +75,11 @@ def main():
     elif args.arm == 'xstart_48k_ema_verified_decode':
         checkpoint = XSTART48
         blob = torch.load(checkpoint, map_location='cpu', weights_only=False)
-        state = blob.get('ema_mardm', blob.get('ema', blob.get('model')))
+        state = blob.get('ema_mardm', blob.get('ema', blob.get('model', blob.get('mardm'))))
         if state is None:
             raise KeyError(f'no recognized EMA state in {checkpoint}; fields={list(blob)}')
+        if blob.get('prediction', 'xstart') != 'xstart':
+            raise ValueError(f'48k baseline must be direct-x0, got {blob.get("prediction")}')
         model = MARDM_models['MARDM-DDPM-XL'](ae_dim=512, cond_mode='text', prediction='xstart').to(device).eval()
         missing, unexpected = model.load_state_dict(state, strict=False)
         if unexpected or any(not key.startswith('clip_model.') for key in missing):
