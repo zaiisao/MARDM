@@ -111,8 +111,12 @@ class PhysMARD(MARDM):
                 noise = noise.permute(0, 2, 1)
             if noise.shape != clean_sequence.shape:
                 raise ValueError("proxy noise must match latent shape [B, C, L] or [B, L, C]")
+        condition_geometry = geometry
+        if geometry.ndim == 3 and geometry.shape[1:] == (2, 6):
+            condition_geometry = geometry.reshape(batch, 12)
         indices, noisy, token_t, token_cond = self.full_mask_probe(
-            clean_sequence, captions, token_lengths, sequence_t, geometry, contact_states, noise=noise
+            clean_sequence, captions, token_lengths, sequence_t, condition_geometry,
+            contact_states, noise=noise
         )
         estimated_tokens = self.DiffMLPs.ddim_x0(
             noisy, token_t, token_cond, reduced_steps=self.physics_ddim_steps
