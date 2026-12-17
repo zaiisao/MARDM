@@ -159,7 +159,7 @@ def main(args):
             pred_latents = ema_mardm.generate(captions, token_lens, args.time_steps, args.cfg,
                                               temperature=args.temperature, hard_pseudo_reorder=args.hard_pseudo_reorder,
                                               geometry=geometry, contact_states=states, contact_sampler=contact_sampler)
-            pred_motions = ae.decode(pred_latents)
+            pred_motions = ae.decode_for_valid_lengths(pred_latents, token_lens)
             pred_motions = pred_motions.detach().cpu().numpy()
             data = pred_motions * std + mean
 

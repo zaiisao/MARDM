@@ -1,0 +1,99 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "mardm_training_frames": 196,
+  "mardm_training_tokens": 49,
+  "ae_pretraining_window_frames": 64,
+  "synthetic_boundary_cases": [
+    {
+      "tokens": 10,
+      "frames": 40,
+      "old_variable_vs_fixed_context_max_abs": 1.144307255744934,
+      "old_variable_vs_fixed_context_rms": 0.08044981956481934,
+      "corrected_vs_historical_single_max_abs": 0.0
+    },
+    {
+      "tokens": 17,
+      "frames": 68,
+      "old_variable_vs_fixed_context_max_abs": 1.2159557342529297,
+      "old_variable_vs_fixed_context_rms": 0.04310789331793785,
+      "corrected_vs_historical_single_max_abs": 0.0
+    },
+    {
+      "tokens": 25,
+      "frames": 100,
+      "old_variable_vs_fixed_context_max_abs": 1.1329083442687988,
+      "old_variable_vs_fixed_context_rms": 0.039258189499378204,
+      "corrected_vs_historical_single_max_abs": 0.0
+    },
+    {
+      "tokens": 35,
+      "frames": 140,
+      "old_variable_vs_fixed_context_max_abs": 0.7724999785423279,
+      "old_variable_vs_fixed_context_rms": 0.04020719602704048,
+      "corrected_vs_historical_single_max_abs": 0.0
+    },
+    {
+      "tokens": 49,
+      "frames": 196,
+      "old_variable_vs_fixed_context_max_abs": 0.0,
+      "old_variable_vs_fixed_context_rms": 0.0,
+      "corrected_vs_historical_single_max_abs": 0.0
+    }
+  ],
+  "synthetic_mixed_batch": [
+    {
+      "tokens": 10,
+      "max_abs_batch_vs_single_valid": 0.0,
+      "rms": 0.0
+    },
+    {
+      "tokens": 17,
+      "max_abs_batch_vs_single_valid": 0.0,
+      "rms": 0.0
+    },
+    {
+      "tokens": 25,
+      "max_abs_batch_vs_single_valid": 0.0,
+      "rms": 0.0
+    },
+    {
+      "tokens": 35,
+      "max_abs_batch_vs_single_valid": 0.0,
+      "rms": 0.0
+    }
+  ],
+  "real_motion_boundary_cases": [
+    {
+      "clip_id": "005095",
+      "tokens": 17,
+      "frames": 68,
+      "corrected_vs_historical_single_max_abs": 0.0,
+      "old_variable_vs_fixed_context_max_abs": 0.8214192390441895,
+      "old_variable_vs_fixed_context_rms": 0.03161939978599548
+    },
+    {
+      "clip_id": "013022",
+      "tokens": 35,
+      "frames": 140,
+      "corrected_vs_historical_single_max_abs": 0.0,
+      "old_variable_vs_fixed_context_max_abs": 0.31829679012298584,
+      "old_variable_vs_fixed_context_rms": 0.01134466752409935
+    }
+  ],
+  "real_motion_mixed_batch": [
+    {
+      "clip_id": "005095",
+      "max_abs_batch_vs_single_valid": 0.0,
+      "rms": 0.0
+    },
+    {
+      "clip_id": "013022",
+      "max_abs_batch_vs_single_valid": 0.0,
+      "rms": 0.0
+    }
+  ],
+  "latent_gradient_finite_nonzero": true,
+  "all_ae_parameters_frozen": true,
+  "state_dict_keys_unchanged": true
+}

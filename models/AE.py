@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 #################################################################################
 #                                         AE                                    #
@@ -9,6 +10,7 @@ class AE(nn.Module):
                  dilation_growth_rate=3, activation='relu', norm=None):
         super().__init__()
         self.output_emb_width = output_emb_width
+        self.temporal_stride = stride_t ** down_t
         self.encoder = Encoder(input_width, output_emb_width, down_t, stride_t, width, depth,
                                dilation_growth_rate, activation=activation, norm=norm)
         self.decoder = Decoder(input_width, output_emb_width, down_t, stride_t, width, depth,
@@ -32,6 +34,33 @@ class AE(nn.Module):
     def decode(self, x):
         x_out = self.decoder(x)
         return x_out
+
+    def decode_for_valid_lengths(self, latents, token_lengths):
+        """Decode each sample at its own valid length, then pad the batch output.
+
+        The temporal convolutional decoder is length-sensitive at sequence
+        boundaries. Generation has historically decoded each row at the batch
+        maximum latent length; this let longer rows change shorter rows' valid
+        boundary outputs. Per-row decoding preserves the existing single-sample
+        decode behavior and removes that batch-length dependence without changing
+        any pretrained weights or ``decode`` behavior.
+        """
+        if latents.ndim != 3:
+            raise ValueError("latents must have shape [B, C, N]")
+        token_lengths = torch.as_tensor(token_lengths, device=latents.device, dtype=torch.long)
+        if token_lengths.shape != (latents.shape[0],):
+            raise ValueError("token_lengths must have shape [B]")
+        if torch.any(token_lengths <= 0) or torch.any(token_lengths > latents.shape[-1]):
+            raise ValueError("token_lengths must be positive and no greater than latent extent")
+        max_frames = int(token_lengths.max().item()) * self.temporal_stride
+        decoded_rows = []
+        for row, length in enumerate(token_lengths.tolist()):
+            decoded = self.decode(latents[row:row + 1, :, :length])
+            valid_frames = length * self.temporal_stride
+            if decoded.shape[1] != valid_frames:
+                raise RuntimeError("AE decoder output length does not match the latent stride")
+            decoded_rows.append(F.pad(decoded, (0, 0, 0, max_frames - valid_frames)))
+        return torch.cat(decoded_rows, dim=0)
 
 #################################################################################
 #                                      AE Zoos                                  #

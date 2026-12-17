@@ -125,7 +125,8 @@ def main():
             reconstruction_mse = torch.zeros((), device=device)
             if args.arm in ('J1', 'J3'):
                 _, metrics, a, b = model.forward_loss(latent, captions, lengths // 4,
-                    decoder=ae.decode, mean=mean, std=std, geometry=geom,
+                    decoder=lambda z: ae.decode_for_valid_lengths(z, lengths // 4),
+                    mean=mean, std=std, geometry=geom,
                     contact_states=states, contact_calibration=posterior.scales(), return_terms=True)
                 reconstruction_mse = metrics['native_reconstruction_mse']
             else:

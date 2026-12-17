@@ -89,7 +89,12 @@ def main(args):
 
     motion = torch.from_numpy(motion)[None].to(device)
     with torch.no_grad():
-        latents = ae.encode(motion)
+        valid_frames = int(token_lens[0].item()) * 4
+        if valid_frames <= 0 or valid_frames > 196 or valid_frames > motion.shape[1]:
+            raise ValueError("editing source length must be 4..196 frames and fit the source motion")
+        motion = motion[:, :valid_frames]
+        motion = torch.nn.functional.pad(motion, (0, 0, 0, 196 - valid_frames))
+        latents = ae.encode(motion)[:, :, :valid_frames // 4]
     edit_mask = torch.zeros_like(latents)[:, 0, :]
     seq_len = latents.shape[-1]
     for _start, _end in edit_slice:
@@ -120,7 +125,7 @@ def main(args):
                 captions, latents.clone(), m_length // 4, timesteps=args.time_steps, cond_scale=args.cfg,
                 temperature=args.temperature, force_mask=False, edit_mask=edit_mask.clone(),
                 hard_pseudo_reorder=args.hard_pseudo_reorder)
-            pred_motions = ae.decode(pred_latents)
+            pred_motions = ae.decode_for_valid_lengths(pred_latents, token_lens)
             pred_motions = pred_motions.detach().cpu().numpy()
             data = pred_motions * std + mean
 

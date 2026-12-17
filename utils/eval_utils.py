@@ -171,7 +171,7 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
             for _ in tqdm(range(30)):
                 pred_latents = ema_mardm.generate(clip_text, m_length//4 , time_steps, cond_scale,
                                                   temperature=temperature, hard_pseudo_reorder=hard_pseudo_reorder)
-                pred_motions = ae.decode(pred_latents)
+                pred_motions = ae.decode_for_valid_lengths(pred_latents, m_length // 4)
                 pred_motions = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
                 pred_motions = val_loader.dataset.transform(pred_motions)
                 (et_pred, em_pred), (et_pred_clip, em_pred_clip) = eval_wrapper.get_co_embeddings(word_embeddings, pos_one_hots, sent_len,
@@ -192,7 +192,7 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
             pred_latents = ema_mardm.generate(clip_text, m_length//4 , time_steps, cond_scale,
                                               temperature=temperature, hard_pseudo_reorder=hard_pseudo_reorder)
 
-            pred_motions = ae.decode(pred_latents)
+            pred_motions = ae.decode_for_valid_lengths(pred_latents, m_length // 4)
             pred_motions = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
             pred_motions = val_loader.dataset.transform(pred_motions)
             (et_pred, em_pred), (et_pred_clip, em_pred_clip) = eval_wrapper.get_co_embeddings(word_embeddings,
