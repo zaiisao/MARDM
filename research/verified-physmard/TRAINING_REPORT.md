@@ -2,7 +2,7 @@
 
 **Branch:** `research/verified-physmard`  
 **External run root:** `/disk4/jaehoon/physmard_verified_20261217`  
-**Status:** P3 and P0 stage 1 complete; P0 stage 2 running; P0 stage 3 and J3 pending.
+**Status:** P3 and P0 stages 1–2 complete; P0 stage 3 running; J3 pending.
 
 ## Matched baseline protocol
 
@@ -41,6 +41,10 @@ The previous corrected P3 held-out record is preserved under the prior experimen
 
 The first 3,000 contact-conditioning updates completed with no nonfinite losses or gradients. Across 3,000 updates, loss mean/median were `0.01689 / 0.01591`; unclipped gradient norm mean/max were `0.00700 / 0.07766`. The update-3,000 checkpoint SHA-256 is recorded in `results/training/P0_stage1/milestone.json`; its binary remains external. Stage 2 resumes the same optimizer state and data-order/RNG state, unfreezes the conditioning head, and continues to update 4,000.
 
-## P0 stage 2–3 and J3
+## P0 — stage 2 complete; stage 3 running
+
+The head-unfreeze resume completed updates 3,001–4,000 with finite losses and gradient norms. Stage loss mean was `0.01635`; unclipped gradient norm mean/max were `0.01901 / 0.16212`. Checkpoint SHA-256 and full stage history are in `results/training/P0_stage2/`. The final 1,000 updates are running from this exact state.
+
+## P0 final stage and J3
 
 Training updates, objective-term diagnostics, per-group gradients, parameter evolution, anomaly checks, checkpoint locations and hashes will be appended here as the remaining stages complete. P0 contact-plan interventions will use newly sampled conditions from this P3 posterior. J3 diagnostics are computed every 100 updates; the instrumentation is committed separately and does not change objective or optimizer behavior.
