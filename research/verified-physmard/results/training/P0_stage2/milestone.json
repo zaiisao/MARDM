@@ -1,0 +1,14 @@
+{
+  "stage": "P0_conditioning_head_unfreeze_updates_3001_4000",
+  "status": "complete",
+  "external_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P0_head_4000/checkpoint_004000.pt",
+  "checkpoint_sha256": "bf99b237cbc875a0b6d688b4b8dd0c9fbdbd7ab009b54f64c28644e430b7e363",
+  "updates_in_stage": 1000,
+  "cumulative_updates": 4000,
+  "loss_mean": 0.016354073205031454,
+  "gradient_norm_mean": 0.01901480382774025,
+  "gradient_norm_max": 0.16211791336536407,
+  "all_finite": true,
+  "resume_checkpoint_sha256": "478371164d9a59d6aef7999ea9faee2eba94101c32105f13bc4c38ad10c5c210",
+  "configuration": "configuration.json"
+}
