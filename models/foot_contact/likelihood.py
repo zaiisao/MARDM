@@ -41,15 +41,15 @@ class PhysicalObservationLikelihoodMixin:
             'stick_speed_sd': stick, 'slide_speed_sd': slide, 'free_speed_sd': free,
         }
 
-    def compatibility(self, ankle, toe, geometry, lengths):
+    def compatibility(self, ankle, toe, geometry, lengths, scales=None, ground_height=0.0):
         """Return normalized frame and edge observation log densities for a geometry draw."""
         b, t = ankle.shape[:2]
         points = support_point_positions(ankle, toe, geometry)
         _, _, _, pitch = foot_frame(ankle, toe)
         # states 0..4 use ball/pad; states 5..6 use toe tip
         support_ids = torch.tensor([1, 1, 1, 1, 1, 2, 2], device=ankle.device)
-        heights = points[..., 1][:, :, support_ids]
-        sc = self.scales()
+        heights = points[..., 1][:, :, support_ids] - float(ground_height)
+        sc = self.scales() if scales is None else scales
         state = torch.arange(7, device=ankle.device)
         airborne = state == 0
         flat = (state == 1) | (state == 2)

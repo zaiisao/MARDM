@@ -10,6 +10,7 @@ import torch
 
 from ..geometry import load_support_geometry
 from ..posterior import ManuscriptContactPosterior, weak_contact_states
+from ..prior import weak_path_counts
 from .dataset import (
     collate,
     encode_captions,
@@ -30,8 +31,7 @@ def sha256_file(path):
 
 def initialize_contact_prior(model, rows, anatomical_mean, device):
     """Initialize Markov logits with add-one counts from reference weak states."""
-    initial = torch.ones(7, dtype=torch.float64)
-    transitions = torch.ones(7, 7, dtype=torch.float64)
+    paths, lengths = [], []
     for row in rows:
         ankle = torch.as_tensor(row["ankle"], dtype=torch.float32, device=device)[None]
         toe = torch.as_tensor(row["toe"], dtype=torch.float32, device=device)[None]
@@ -39,15 +39,17 @@ def initialize_contact_prior(model, rows, anatomical_mean, device):
         side = row["side_id"]
         geometry = anatomical_mean[side:side + 1].to(device)
         path = weak_contact_states(ankle, toe, lengths, geometry)[0].cpu()
-        initial[path[0]] += 1
-        for previous, current in zip(path[:-1], path[1:]):
-            transitions[previous, current] += 1
+        paths.append(path)
+        lengths.append(len(path))
+    initial_counts, transition_counts = weak_path_counts(paths, lengths, 7)
+    initial_log_probs = initial_counts.log().log_softmax(dim=0)
+    transition_log_probs = transition_counts.log().log_softmax(dim=1)
     model.contact_prior.init_head.weight.data.zero_()
     model.contact_prior.edge_head.weight.data.zero_()
-    model.contact_prior.init_head.bias.data.copy_(initial.log().float())
-    model.contact_prior.edge_head.bias.data.copy_(transitions.log().float().reshape(-1))
-    return {"initial_counts_plus_one": initial.tolist(),
-            "transition_counts_plus_one": transitions.tolist()}
+    model.contact_prior.init_head.bias.data.copy_(initial_log_probs.float())
+    model.contact_prior.edge_head.bias.data.copy_(transition_log_probs.float().reshape(-1))
+    return {"initial_counts_plus_one": initial_counts.tolist(),
+            "transition_counts_plus_one": transition_counts.tolist()}
 
 
 def _batch(rows, embeddings, indices, device):

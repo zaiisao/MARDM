@@ -3,7 +3,7 @@ import torch
 import torch.nn.functional as F
 
 from .foot_contact.chain import chain_log_partition_forward, ffbs_sample
-from .foot_contact.geometry_distributions import full_covariance_kl
+from .foot_contact.geometry_distributions import full_covariance_kl, geometry_draw
 
 
 KL_FLOOR_NATS = 0.1
@@ -32,7 +32,7 @@ def joint_posterior_terms(posterior, ankle, toe, lengths, text,
     q_mean, q_chol = posterior.geometry_encoder(ankle, toe, flat_lengths, sides)
     noise = torch.randn(q_mean.shape, device=q_mean.device, dtype=q_mean.dtype,
                         generator=geometry_generator)
-    geometry = q_mean + torch.matmul(q_chol, noise.unsqueeze(-1)).squeeze(-1)
+    geometry = geometry_draw(q_mean, q_chol, noise)
     p_mean, p_chol = posterior.geometry_population(flat_text, sides)
     kl = full_covariance_kl(q_mean, q_chol, p_mean, p_chol)
 

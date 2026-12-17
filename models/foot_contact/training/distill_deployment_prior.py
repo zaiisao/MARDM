@@ -8,8 +8,9 @@ import numpy as np
 import torch
 
 from ..inference import load_deployment_prior
-from ..prior import ContactMarkovPrior
+from ..prior import ContactMarkovPrior, marginal_distillation_loss
 from ..p3_conditioner import P3PosteriorConditioner
+from ..chain import exact_edge_marginals
 from .dataset import collate, encode_captions, load_rows
 from .train import sha256_file
 
@@ -59,19 +60,17 @@ def distillation_loss(posterior, deployment_prior, batch, geometry_draws, genera
     text = batch["text"]
     sides = batch["sides"]
     lengths = batch["lengths"]
-    valid_edges = torch.arange(max(0, frames - 1), device=lengths.device)[None] < (lengths[:, None] - 1)
     for geometry in geometries:
         with torch.no_grad():
             frame, edge_ll = posterior.compatibility(
                 batch["ankle"], batch["toe"], geometry, lengths
             )
             teacher_init, teacher_edge = posterior.contact_prior(text, geometry, sides, frames)
-            from ..chain import exact_edge_marginals
-            gamma, xi = exact_edge_marginals(teacher_init, frame, teacher_edge + edge_ll, lengths)
+            gamma, xi = exact_edge_marginals(
+                teacher_init, frame, teacher_edge + edge_ll, lengths
+            )
         prior_init, prior_edge = deployment_prior(text, geometry, sides, frames)
-        initial_nll = -(gamma[:, 0] * prior_init).sum(-1)
-        transition_nll = -(xi * prior_edge).sum((-1, -2))
-        total = total + (initial_nll + (transition_nll * valid_edges).sum(-1)).mean()
+        total = total + marginal_distillation_loss(gamma, xi, prior_init, prior_edge, lengths)
     return total / geometry_draws
 
 

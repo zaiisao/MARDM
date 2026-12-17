@@ -7,6 +7,7 @@ from .geometry_distributions import (
     GeometryEncoder,
     TextGeometryPopulation,
     full_covariance_kl,
+    geometry_draw,
 )
 from .likelihood import PhysicalObservationLikelihoodMixin
 from .prior import ContactMarkovPrior
@@ -31,7 +32,7 @@ class ManuscriptContactPosterior(nn.Module, PhysicalObservationLikelihoodMixin):
         p_mu, p_chol = self.geometry_population(text, sides)
         noise = torch.randn(geometry_draws, len(lengths), 6, device=ankle.device, dtype=ankle.dtype,
                             generator=generator)
-        geometry = q_mu[None] + torch.einsum('bij,nbj->nbi', q_chol, noise)
+        geometry = geometry_draw(q_mu[None], q_chol[None], noise)
         kl = full_covariance_kl(q_mu, q_chol, p_mu, p_chol)
         logz, weak_logq = [], []
         for n in range(geometry_draws):

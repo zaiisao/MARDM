@@ -11,7 +11,9 @@ from models.foot_contact.geometry import (
 )
 from utils.motion_process import recover_from_ric
 from utils.train_utils import lengths_to_mask
-from models.foot_contact.semantics import STICK, SLIDE, classify_contact_transitions
+from models.foot_contact.semantics import (
+    STICK, SLIDE, classify_contact_transitions, support_indices,
+)
 
 FOOT_JOINTS = {"left": (7, 10), "right": (8, 11)}
 
@@ -128,7 +130,7 @@ class PhysMARD(MARDM):
             geometry.reshape(batch * 2, GEOMETRY_DIM),
         ).reshape(batch, 2, frames, 3, 3)
 
-        point_index = torch.where(states >= 5, 2, 1)
+        point_index = support_indices(states)
         selected = points.gather(
             3, point_index[..., None, None].expand(-1, -1, -1, 1, 3)
         ).squeeze(3)
@@ -164,7 +166,7 @@ class PhysMARD(MARDM):
         velocity_nll = torch.zeros_like(height_term)
         if frames > 1:
             previous, current = states[:, :, :-1], states[:, :, 1:]
-            destination = torch.where(current >= 5, 2, 1)
+            destination = support_indices(current)
             current_xyz = points[:, :, 1:].gather(
                 3, destination[..., None, None].expand(-1, -1, -1, 1, 3)
             ).squeeze(3)

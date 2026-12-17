@@ -30,6 +30,22 @@ def full_covariance_kl(q_mu, q_chol, p_mu, p_chol):
     return 0.5 * (trace + delta.square().sum(-1) - d + logdet_p - logdet_q)
 
 
+def geometry_draw(mu, chol, epsilon):
+    """Reparameterized full-covariance geometry draw used by posterior training."""
+    return mu + torch.matmul(chol, epsilon.unsqueeze(-1)).squeeze(-1)
+
+
+def geometry_features(ankle, toe, lengths, feature_mean, feature_sd):
+    """Build standardized 15D encoder features and the valid-frame mask."""
+    d, n, _, pitch = foot_frame(ankle, toe)
+    velocity = (ankle[:, 1:, :][..., [0, 2]] - ankle[:, :-1, :][..., [0, 2]]) * FPS
+    velocity = torch.cat((velocity[:, :1], velocity), dim=1)
+    features = torch.cat((ankle, toe, d, n, pitch, velocity), dim=-1)
+    features = (features - feature_mean) / feature_sd
+    valid = torch.arange(ankle.shape[1], device=ankle.device)[None] < lengths[:, None]
+    return features, valid
+
+
 class GeometryEncoder(nn.Module):
     """Shared four-layer full-covariance geometry posterior from Eq. (82), Sec. 8.3."""
     def __init__(self, feature_mean, feature_sd, anatomical_mean, anatomical_covariance,
@@ -59,15 +75,13 @@ class GeometryEncoder(nn.Module):
         self.chol_head.bias.data[triangular_diagonal] = math.log(math.expm1(1.0 - 1e-4))
 
     def forward(self, ankle, toe, lengths, sides):
-        d, n, _, pitch = foot_frame(ankle, toe)
-        velocity = (ankle[:, 1:, :][..., [0, 2]] - ankle[:, :-1, :][..., [0, 2]]) * FPS
-        velocity = torch.cat((velocity[:, :1], velocity), dim=1)
-        features = torch.cat((ankle, toe, d, n, pitch, velocity), dim=-1)
-        features = (features - self.feature_mean) / self.feature_sd
+        features, padding_valid = geometry_features(
+            ankle, toe, lengths, self.feature_mean, self.feature_sd
+        )
         side = self.side_embedding(sides)[:, None].expand(-1, features.shape[1], -1)
         h = self.input_projection(torch.cat((features, side), dim=-1))
         h = h + _sinusoidal_positions(h.shape[1], h.shape[2], h.device, h.dtype)[None]
-        padding = torch.arange(h.shape[1], device=h.device)[None] >= lengths[:, None]
+        padding = ~padding_valid
         h = self.encoder(h, src_key_padding_mask=padding)
         pooled = (h * (~padding)[..., None]).sum(1) / lengths[:, None].clamp_min(1)
         mu = self.mean_head(pooled)

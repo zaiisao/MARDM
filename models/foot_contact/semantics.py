@@ -6,6 +6,13 @@ SLIDE = 1
 FREE = 2
 
 
+def support_indices(states):
+    """Return ball/pad (1) or toe-tip (2) support indices for contact states."""
+    if torch.is_tensor(states):
+        return torch.where(states >= 5, 2, 1)
+    return 2 if int(states) >= 5 else 1
+
+
 def classify_contact_transitions(previous, current):
     """Classify state-pair transitions as sticking, sliding, or free.
 

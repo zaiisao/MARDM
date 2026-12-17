@@ -6,6 +6,26 @@ import numpy as np
 from diffusions.diffusion import create_diffusion
 from diffusions.transport import create_transport, Sampler
 from models.pidm_ddim import ddim_sample_x0
+from models.nelbo import continuous_token_vlb, reduce_sequence_vlb
+
+
+def pidm_diffusion_parameters(diffusion, device, dtype=torch.float32):
+    """Prepare the arrays consumed by the repository's differentiable PIDM DDIM."""
+    to_tensor = lambda values: torch.as_tensor(values, device=device, dtype=dtype)
+    alphas = 1.0 - diffusion.betas
+    return {
+        'alphas': to_tensor(alphas),
+        'alphas_prod': to_tensor(diffusion.alphas_cumprod),
+        'sqrt_recip_alphas_cumprod': to_tensor(diffusion.sqrt_recip_alphas_cumprod),
+        'sqrt_recipm1_alphas_cumprod': to_tensor(diffusion.sqrt_recipm1_alphas_cumprod),
+        'posterior_mean_coef1': to_tensor(diffusion.posterior_mean_coef1),
+        'posterior_mean_coef2': to_tensor(diffusion.posterior_mean_coef2),
+        'sqrt_recip_alphas': to_tensor(np.sqrt(1.0 / alphas)),
+        'noise_mean_coeff': to_tensor(
+            np.sqrt(1.0 / alphas) * (1.0 - alphas)
+            / np.sqrt(1.0 - diffusion.alphas_cumprod)
+        ),
+    }
 
 #################################################################################
 #                                     DiffMLPs                                  #
@@ -61,51 +81,19 @@ class DiffMLPs_DDPM(nn.Module):
         noisy = diffusion.q_sample(target, timesteps, noise=noise)
         model_kwargs = dict(c=z)
         prediction = self.net(noisy, timesteps, **model_kwargs)
-        true_mean, _, true_log_variance = diffusion.q_posterior_mean_variance(
-            x_start=target, x_t=noisy, t=timesteps
+        token_terms = continuous_token_vlb(target, noisy, prediction, timesteps, diffusion)
+        loss, per_sequence = reduce_sequence_vlb(
+            token_terms, sequence_ids, num_sequences, batch_mul,
+            diffusion.num_timesteps,
         )
-        predicted_mean, _, predicted_log_variance = diffusion.q_posterior_mean_variance(
-            x_start=prediction, x_t=noisy, t=timesteps
-        )
-        variance = predicted_log_variance.exp()
-        kl = 0.5 * (
-            predicted_log_variance - true_log_variance
-            + (true_log_variance.exp() + (true_mean - predicted_mean).square()) / variance
-            - 1.0
-        )
-        kl = kl.sum(dim=-1)
-        decoder_nll = 0.5 * (
-            math.log(2.0 * math.pi) + predicted_log_variance
-            + (target - predicted_mean).square() / variance
-        ).sum(dim=-1)
-        token_terms = torch.where(timesteps == 0, decoder_nll, kl)
-        token_terms = token_terms * diffusion.num_timesteps
-
-        per_sequence = target.new_zeros((num_sequences,))
-        per_sequence.scatter_add_(0, sequence_ids, token_terms)
-        per_sequence = per_sequence / float(batch_mul)
         reconstruction_mse = (prediction - target).square().mean()
-        return per_sequence.mean(), reconstruction_mse
+        return loss, reconstruction_mse
 
     def ddim_x0(self, x_t, t, z, reduced_steps=0):
         """Differentiable PIDM DDIM estimate of clean motion latents."""
         diffusion = self.train_diffusion
         net = diffusion._wrap_model(self.net)
-        to_tensor = lambda values: torch.as_tensor(values, device=x_t.device).float()
-        alphas = 1.0 - diffusion.betas
-        diff_dict = {
-            'alphas': to_tensor(alphas),
-            'alphas_prod': to_tensor(diffusion.alphas_cumprod),
-            'sqrt_recip_alphas_cumprod': to_tensor(diffusion.sqrt_recip_alphas_cumprod),
-            'sqrt_recipm1_alphas_cumprod': to_tensor(diffusion.sqrt_recipm1_alphas_cumprod),
-            'posterior_mean_coef1': to_tensor(diffusion.posterior_mean_coef1),
-            'posterior_mean_coef2': to_tensor(diffusion.posterior_mean_coef2),
-            'sqrt_recip_alphas': to_tensor(np.sqrt(1.0 / alphas)),
-            'noise_mean_coeff': to_tensor(
-                np.sqrt(1.0 / alphas) * (1.0 - alphas)
-                / np.sqrt(1.0 - diffusion.alphas_cumprod)
-            ),
-        }
+        diff_dict = pidm_diffusion_parameters(diffusion, x_t.device)
         return ddim_sample_x0(
             x_t, t, lambda x, step: net(x, step, c=z), x_t.shape,
             reduced_steps, 0.0, diff_dict,
