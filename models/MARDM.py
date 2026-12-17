@@ -11,6 +11,33 @@ from utils.eval_utils import eval_decorator
 from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, cosine_schedule
 from models.contact_conditioning import ContactConditioning, ContactCrossAttention
 
+
+def sample_training_mask(m_lens, token_count, *, rand_time=None, priorities=None,
+                        non_pad_mask=None):
+    """Select MAR targets from each sample's valid motion tokens.
+
+    Optional random tensors expose the existing selection arithmetic for deterministic
+    regression tests. With neither supplied, draw order and operations match training.
+    """
+    b = m_lens.shape[0]
+    device = m_lens.device
+    if non_pad_mask is None:
+        non_pad_mask = lengths_to_mask(m_lens, token_count)
+    if rand_time is None:
+        rand_time = uniform((b,), device=device)
+    if rand_time.shape != (b,):
+        raise ValueError("rand_time must have shape [B]")
+    rand_mask_probs = cosine_schedule(rand_time)
+    num_masked = (m_lens * rand_mask_probs).round().clamp(min=1)
+    num_masked = torch.minimum(num_masked, m_lens)
+    if priorities is None:
+        priorities = torch.rand((b, token_count), device=device)
+    if priorities.shape != (b, token_count):
+        raise ValueError("priorities must have shape [B, L]")
+    priorities = priorities.masked_fill(~non_pad_mask, float('inf'))
+    ranks = priorities.argsort(dim=-1).argsort(dim=-1)
+    return non_pad_mask, ranks < num_masked.unsqueeze(-1)
+
 #################################################################################
 #                                      MARDM                                    #
 #################################################################################
@@ -134,7 +161,8 @@ class MARDM(nn.Module):
             raise ValueError('geometry and contact_states require contact_conditioning=True, together')
         return self.contact_adapter(geometry, contact_states, padding_mask.shape[1], ~padding_mask)
 
-    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None, contact=None):
+    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None, contact=None,
+                trace_callback=None):
         cond = self.mask_cond(cond, force_mask=force_mask)
         x = self.input_process(latents)
         cond = self.cond_emb(cond)
@@ -143,11 +171,22 @@ class MARDM(nn.Module):
         if contact is not None:
             geometry_context, contact_context, contact_padding_mask = contact
         x = x.permute(1, 0, 2)
+        sort_indices = inverse_indices = None
         if mask is not None: # hard pseudo reorder, in practice, after pe, for transformer encoder architecture should be near same without hard because of bidirectional attention.
             sort_indices = torch.argsort(mask.to(torch.float), dim=1)
             x = torch.gather(x, dim=1, index=sort_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
             inverse_indices = torch.argsort(sort_indices, dim=1)
             padding_mask = torch.gather(padding_mask, dim=1, index=sort_indices)
+
+        if trace_callback is not None:
+            trace_callback({
+                'query_permutation': sort_indices,
+                'query_inverse_permutation': inverse_indices,
+                'geometry_context': geometry_context,
+                'contact_context': contact_context,
+                'contact_padding_mask': contact_padding_mask,
+                'contact_key_permutation': None,
+            })
 
         for block in self.MARTransformer:
             x = block(x, cond, padding_mask, geometry_context,
@@ -181,14 +220,7 @@ class MARDM(nn.Module):
         else:
             raise NotImplementedError("Unsupported condition mode!!!")
 
-        rand_time = uniform((b,), device=device)
-        rand_mask_probs = cosine_schedule(rand_time)
-        num_masked = (m_lens * rand_mask_probs).round().clamp(min=1)
-        num_masked = torch.minimum(num_masked, m_lens)
-        priorities = torch.rand((b, l), device=device)
-        priorities = priorities.masked_fill(~non_pad_mask, float('inf'))
-        ranks = priorities.argsort(dim=-1).argsort(dim=-1)
-        mask = ranks < num_masked.unsqueeze(-1)
+        _, mask = sample_training_mask(m_lens, l, non_pad_mask=non_pad_mask)
         demanding = None
         if conditioning_demanding_probability:
             if not 0.0 <= conditioning_demanding_probability <= 1.0:

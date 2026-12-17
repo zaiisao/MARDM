@@ -27,11 +27,19 @@ class ManuscriptContactPosterior(nn.Module, PhysicalObservationLikelihoodMixin):
         return score_path(init, edge, frame, edge_ll, path, lengths)
 
     def posterior_terms(self, ankle, toe, lengths, sides, text, weak_path, geometry_draws=4,
-                        omega_weak=10.0, generator=None):
+                        omega_weak=10.0, generator=None, geometry_noise=None):
         q_mu, q_chol = self.geometry_encoder(ankle, toe, lengths, sides)
         p_mu, p_chol = self.geometry_population(text, sides)
-        noise = torch.randn(geometry_draws, len(lengths), 6, device=ankle.device, dtype=ankle.dtype,
-                            generator=generator)
+        if geometry_noise is None:
+            noise = torch.randn(geometry_draws, len(lengths), 6, device=ankle.device,
+                                dtype=ankle.dtype, generator=generator)
+        else:
+            noise = torch.as_tensor(geometry_noise, device=ankle.device, dtype=ankle.dtype)
+            if noise.shape == (len(lengths), 6):
+                noise = noise.unsqueeze(0)
+            if noise.ndim != 3 or noise.shape[1:] != (len(lengths), 6):
+                raise ValueError("geometry_noise must have shape [draws, H, 6] or [H, 6]")
+            geometry_draws = noise.shape[0]
         geometry = geometry_draw(q_mu[None], q_chol[None], noise)
         kl = full_covariance_kl(q_mu, q_chol, p_mu, p_chol)
         logz, weak_logq = [], []

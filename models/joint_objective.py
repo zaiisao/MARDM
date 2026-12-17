@@ -23,15 +23,20 @@ EXPECTED_GRADIENT_GROUPS = {
 
 def joint_posterior_terms(posterior, ankle, toe, lengths, text,
                           geometry_generator=None, path_generator=None,
-                          kl_floor_nats=KL_FLOOR_NATS):
+                          kl_floor_nats=KL_FLOOR_NATS, geometry_noise=None):
     """Sample reparameterized geometry and FFBS paths; return negative log Z and KL floor."""
     batch, frames = lengths.shape[0], ankle.shape[1]
     sides = torch.arange(2, device=ankle.device).repeat(batch)
     flat_lengths = lengths[:, None].expand(-1, 2).reshape(-1)
     flat_text = text.repeat_interleave(2, dim=0)
     q_mean, q_chol = posterior.geometry_encoder(ankle, toe, flat_lengths, sides)
-    noise = torch.randn(q_mean.shape, device=q_mean.device, dtype=q_mean.dtype,
-                        generator=geometry_generator)
+    if geometry_noise is None:
+        noise = torch.randn(q_mean.shape, device=q_mean.device, dtype=q_mean.dtype,
+                            generator=geometry_generator)
+    else:
+        noise = torch.as_tensor(geometry_noise, device=q_mean.device, dtype=q_mean.dtype)
+        if noise.shape != q_mean.shape:
+            raise ValueError(f"geometry_noise must have shape {tuple(q_mean.shape)}")
     geometry = geometry_draw(q_mean, q_chol, noise)
     p_mean, p_chol = posterior.geometry_population(flat_text, sides)
     kl = full_covariance_kl(q_mean, q_chol, p_mean, p_chol)

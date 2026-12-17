@@ -9,14 +9,15 @@ import torch.nn as nn
 class ContactConditioning(nn.Module):
     """Encode two six-value foot geometries and ordered four-frame contact groups."""
 
-    def __init__(self, hidden_dim, state_dim=32, num_states=7, max_motion_tokens=196):
+    def __init__(self, hidden_dim, state_dim=32, num_states=7, max_motion_tokens=196,
+                 geometry_side_dim=16, position_dim=16):
         super().__init__()
         self.num_states = num_states
-        self.geometry_side = nn.Embedding(2, 16)
-        self.geometry_projection = nn.Linear(6 + 16, hidden_dim)
+        self.geometry_side = nn.Embedding(2, geometry_side_dim)
+        self.geometry_projection = nn.Linear(6 + geometry_side_dim, hidden_dim)
         self.state_embedding = nn.Embedding(num_states, state_dim)
-        self.state_position_side = nn.Embedding(2 * max_motion_tokens, 16)
-        self.state_projection = nn.Linear(state_dim + 16, hidden_dim)
+        self.state_position_side = nn.Embedding(2 * max_motion_tokens, position_dim)
+        self.state_projection = nn.Linear(state_dim + position_dim, hidden_dim)
         self.ordered_state_projection = nn.Linear(4 * state_dim, hidden_dim)
         nn.init.zeros_(self.ordered_state_projection.weight)
         nn.init.zeros_(self.ordered_state_projection.bias)
