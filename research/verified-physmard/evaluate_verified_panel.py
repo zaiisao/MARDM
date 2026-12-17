@@ -89,9 +89,9 @@ def main():
     report['paired_differences']={}
     pairs=[('Corrected_P0_EMA','Original_released'),('Corrected_J3_EMA','xstart_48k_ema'),
            ('Corrected_J3_EMA','Corrected_P0_EMA'),
-           ('Corrected_J3_EMA','Current_J3_EMA'),
            ('Corrected_J3_EMA','Original_released'),
-           ('Verified_P0_EMA','Corrected_P0_EMA'),('Verified_J3_EMA','Corrected_J3_EMA'),
+           ('Verified_P0_EMA','Corrected_P0_EMA'),('Verified_P0_EMA','Original_released'),
+           ('Verified_P0_EMA','xstart_48k_ema'),('Verified_J3_EMA','Corrected_J3_EMA'),
            ('Verified_J3_EMA','Verified_P0_EMA'),('Verified_J3_EMA','Original_released'),
            ('Verified_J3_EMA','xstart_48k_ema'),
            ('Original_released','recorded_validation_reference'),('AE_reconstruction','recorded_validation_reference')]
