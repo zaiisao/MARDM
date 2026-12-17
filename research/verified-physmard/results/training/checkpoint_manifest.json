@@ -1,0 +1,45 @@
+{
+  "external_run_root": "/disk4/jaehoon/physmard_verified_20261217",
+  "checkpoints": {
+    "P3": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt",
+      "sha256": "7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6",
+      "size_bytes": 26543424
+    },
+    "P0": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/P0_final_5000/checkpoint_005000.pt",
+      "sha256": "91aed2d50ab36efe76cf190c00df812376716298eaa36d7ef3c8183b968c9b2c",
+      "size_bytes": 220103468
+    },
+    "J3_step_0": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_000000.pt",
+      "sha256": "735da0ab0b1567adb6560264284e9c230d5f20ab5e4dc381493ececb44b20d99",
+      "size_bytes": 1716401098
+    },
+    "J3_step_100": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_000100.pt",
+      "sha256": "ac7c4d81df106804b44cef38544520be7f1032fcb14aa22d01a35ed7fe87f5e3",
+      "size_bytes": 1879121029
+    },
+    "J3_step_300": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_000300.pt",
+      "sha256": "b04f49ceffa9d73d52ce98986968b772505f49a85b9b9ea6b3b7cc169130071b",
+      "size_bytes": 1879121029
+    },
+    "J3_step_1000": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_001000.pt",
+      "sha256": "2e05618f688619f0a9a032540054170f98aa73bede477072144159f0c56fbbd4",
+      "size_bytes": 1879121029
+    },
+    "base_initializer": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+      "size_bytes": 4863641846
+    },
+    "autoencoder": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "size_bytes": 226090326
+    }
+  }
+}

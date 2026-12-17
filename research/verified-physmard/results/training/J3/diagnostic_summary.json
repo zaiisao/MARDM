@@ -1,0 +1,3475 @@
+{
+  "status": "complete",
+  "updates": 1000,
+  "diagnostic_rows": 10,
+  "all_recorded_forwards_and_backwards_finite": true,
+  "clipping_events": 0,
+  "unclipped_gradient_norm": {
+    "mean": 46064.458427734375,
+    "median": 42096.306640625,
+    "p95": 86912.5859375,
+    "max": 138105.0
+  },
+  "mean_terms": {
+    "A": -19578.752790527345,
+    "B": -1131.1263203430176,
+    "B_height": -443.2745231628418,
+    "B_pitch": -219.70692863464356,
+    "B_velocity": -468.1448784637451,
+    "C": 715.4034588623047,
+    "D": 25.402087082862852,
+    "total": -21399.880390625,
+    "native_reconstruction_mse": 0.005613871637033299
+  },
+  "first_recorded": {
+    "step": 10,
+    "A": -7970.16064453125,
+    "B": 7993.5078125,
+    "B_height": 7442.90625,
+    "B_pitch": 89.56645965576172,
+    "B_velocity": 461.0345458984375,
+    "C": -8067.568359375,
+    "D": 95.56156921386719,
+    "total": 8186.47705078125,
+    "native_reconstruction_mse": 0.0018267190316691995,
+    "unclipped_gradient_norm": 44294.421875
+  },
+  "last_recorded": {
+    "step": 1000,
+    "A": -24534.615234375,
+    "B": -1520.3570556640625,
+    "B_height": -610.2131958007812,
+    "B_pitch": -202.1910400390625,
+    "B_velocity": -707.9529418945312,
+    "C": 1255.06982421875,
+    "D": 12.922626495361328,
+    "total": -27297.12109375,
+    "native_reconstruction_mse": 0.0028764575254172087,
+    "unclipped_gradient_norm": 44118.25
+  },
+  "periodic_diagnostics": [
+    {
+      "step": 100,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 43381.00390625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1.081295371055603,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 6555.54736328125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.4333263635635376,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 608.8960571289062,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.022927766665816307,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 888.0578002929688,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.3828343451023102,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 6444.73876953125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.30061274766921997,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1996.571044921875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 266.4383850097656,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 774.2354125976562,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 289.8881530761719,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1069.8365478515625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 44025.8515625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1849.2908935546875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1069.8365478515625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 266.4383850097656,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 774.2354125976562,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.023539762943983078,
+        "A_vs_B_height": -0.1851561814546585,
+        "A_vs_B_pitch": -0.014858951792120934,
+        "A_vs_B_velocity": 0.043561458587646484
+      },
+      "physical_gradients_by_timestep": {
+        "20": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -912.2555541992188,
+            "generator_grad_norm": 900.7908935546875,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -339.3186340332031,
+            "generator_grad_norm": 1264.548095703125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": 200.22634887695312,
+            "generator_grad_norm": 16718.736328125,
+            "finite": true
+          }
+        },
+        "27": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -304.3046875,
+            "generator_grad_norm": 197.27169799804688,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -115.63488006591797,
+            "generator_grad_norm": 446.81854248046875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -174.9224853515625,
+            "generator_grad_norm": 3097.5087890625,
+            "finite": true
+          }
+        },
+        "35": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1056.6270751953125,
+            "generator_grad_norm": 1163.2823486328125,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -328.90411376953125,
+            "generator_grad_norm": 8440.1240234375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1006.6805419921875,
+            "generator_grad_norm": 4544.56494140625,
+            "finite": true
+          }
+        },
+        "45": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1075.4373779296875,
+            "generator_grad_norm": 566.0509643554688,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -421.6905517578125,
+            "generator_grad_norm": 6332.80419921875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1361.8197021484375,
+            "generator_grad_norm": 7395.04150390625,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11639747768640518,
+        "air_height_sd": 0.06903756409883499,
+        "contact_height_sd": 0.025335293263196945,
+        "flat_pitch_sd": 0.10216180235147476,
+        "other_pitch_mean": -0.42627671360969543,
+        "other_pitch_sd": 0.29864734411239624,
+        "stick_speed_sd": 0.06040024757385254,
+        "slide_speed_sd": 0.22122164070606232,
+        "free_speed_sd": 0.4995519816875458
+      },
+      "geometry_posterior_mean": [
+        -0.1737416684627533,
+        -0.4858133792877197,
+        0.7584078311920166,
+        -0.1830669641494751,
+        1.242828130722046,
+        -0.06268646568059921
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0006886640912853181,
+        0.00040684937266632915,
+        0.0016122423112392426,
+        0.0004995177732780576,
+        0.00908070057630539,
+        0.0033033720683306456
+      ],
+      "geometry_population_mean": [
+        -0.15284879505634308,
+        -0.4440973997116089,
+        0.7963845729827881,
+        -0.12753620743751526,
+        1.1133928298950195,
+        -0.09083455055952072
+      ],
+      "geometry_population_marginal_variance": [
+        0.0020361682400107384,
+        0.008694273419678211,
+        0.0034422576427459717,
+        0.0069461786188185215,
+        0.035681866109371185,
+        0.01607711985707283
+      ]
+    },
+    {
+      "step": 200,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 34720.109375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.8469423055648804,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 5880.18994140625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.17476117610931396,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 835.0543823242188,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.023141659796237946,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 1966.243896484375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.13303959369659424,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 5272.9189453125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.15832491219043732,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1008.5258178710938,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 236.2051544189453,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 460.96319580078125,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 225.0707550048828,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1502.2032470703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 35581.359375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1015.4324951171875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1502.2032470703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 236.2051544189453,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 460.96319580078125,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.06360280513763428,
+        "A_vs_B_height": 0.015086984261870384,
+        "A_vs_B_pitch": -0.017332719638943672,
+        "A_vs_B_velocity": 0.07498697936534882
+      },
+      "physical_gradients_by_timestep": {
+        "7": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -473.3647766113281,
+            "generator_grad_norm": 134.4834442138672,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -169.5872802734375,
+            "generator_grad_norm": 1850.4964599609375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -206.36497497558594,
+            "generator_grad_norm": 4377.029296875,
+            "finite": true
+          }
+        },
+        "13": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -349.06561279296875,
+            "generator_grad_norm": 386.3577575683594,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -166.85308837890625,
+            "generator_grad_norm": 692.5593872070312,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -400.6080322265625,
+            "generator_grad_norm": 3455.4638671875,
+            "finite": true
+          }
+        },
+        "19": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -494.778076171875,
+            "generator_grad_norm": 1263.2354736328125,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -200.2054443359375,
+            "generator_grad_norm": 636.7725830078125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -283.3663330078125,
+            "generator_grad_norm": 5257.7529296875,
+            "finite": true
+          }
+        },
+        "32": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1018.6583862304688,
+            "generator_grad_norm": 1893.70849609375,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -314.1770324707031,
+            "generator_grad_norm": 7976.0400390625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1266.791748046875,
+            "generator_grad_norm": 10058.20703125,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11640096455812454,
+        "air_height_sd": 0.06903878599405289,
+        "contact_height_sd": 0.025333115831017494,
+        "flat_pitch_sd": 0.10215307772159576,
+        "other_pitch_mean": -0.4263502061367035,
+        "other_pitch_sd": 0.29866570234298706,
+        "stick_speed_sd": 0.060395315289497375,
+        "slide_speed_sd": 0.22122709453105927,
+        "free_speed_sd": 0.49957433342933655
+      },
+      "geometry_posterior_mean": [
+        -0.17236441373825073,
+        -0.4891683757305145,
+        0.7605878114700317,
+        -0.18841934204101562,
+        1.2447741031646729,
+        -0.05757340043783188
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0008712539565749466,
+        0.0004869847616646439,
+        0.0019327737390995026,
+        0.0005535558448173106,
+        0.010234291665256023,
+        0.003568814368918538
+      ],
+      "geometry_population_mean": [
+        -0.17103052139282227,
+        -0.43477657437324524,
+        0.7627428770065308,
+        -0.12549668550491333,
+        1.107865810394287,
+        -0.08475565910339355
+      ],
+      "geometry_population_marginal_variance": [
+        0.002141002332791686,
+        0.008745739236474037,
+        0.0034421959426254034,
+        0.007028210908174515,
+        0.036153487861156464,
+        0.016263488680124283
+      ]
+    },
+    {
+      "step": 300,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 51870.38671875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.6685260534286499,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 3020.125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.0995168387889862,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 206.30686950683594,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.010511583648622036,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 535.0188598632812,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.03950444608926773,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 2994.572265625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.10918788611888885,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 449.9620666503906,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 246.06515502929688,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 1102.7073974609375,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 156.86865234375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 783.4682006835938,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 51984.73046875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 438.8684997558594,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 783.4682006835938,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 246.06515502929688,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 1102.7073974609375,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.008788879960775375,
+        "A_vs_B_height": 0.030234090983867645,
+        "A_vs_B_pitch": -0.06265772134065628,
+        "A_vs_B_velocity": 0.018026715144515038
+      },
+      "physical_gradients_by_timestep": {
+        "1": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -246.0625457763672,
+            "generator_grad_norm": 766.1221923828125,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -45.32425308227539,
+            "generator_grad_norm": 1053.346435546875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": 2102.850830078125,
+            "generator_grad_norm": 10951.3046875,
+            "finite": true
+          }
+        },
+        "17": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -791.983154296875,
+            "generator_grad_norm": 288.2713928222656,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -377.40252685546875,
+            "generator_grad_norm": 1463.82568359375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -983.0599365234375,
+            "generator_grad_norm": 1607.9443359375,
+            "finite": true
+          }
+        },
+        "30": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -425.6024169921875,
+            "generator_grad_norm": 732.6349487304688,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -138.45339965820312,
+            "generator_grad_norm": 1009.6161499023438,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -456.5113525390625,
+            "generator_grad_norm": 2742.453369140625,
+            "finite": true
+          }
+        },
+        "46": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -742.9838256835938,
+            "generator_grad_norm": 493.6670837402344,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -273.2900085449219,
+            "generator_grad_norm": 2027.97900390625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -629.6504516601562,
+            "generator_grad_norm": 1364.571533203125,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11640386283397675,
+        "air_height_sd": 0.0690402016043663,
+        "contact_height_sd": 0.025330863893032074,
+        "flat_pitch_sd": 0.10214495658874512,
+        "other_pitch_mean": -0.42643046379089355,
+        "other_pitch_sd": 0.2986849248409271,
+        "stick_speed_sd": 0.06039072200655937,
+        "slide_speed_sd": 0.22123393416404724,
+        "free_speed_sd": 0.4995998442173004
+      },
+      "geometry_posterior_mean": [
+        -0.17081019282341003,
+        -0.4808778166770935,
+        0.7596713304519653,
+        -0.1725122183561325,
+        1.2813355922698975,
+        -0.05535733699798584
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0008358042105101049,
+        0.00043910567183047533,
+        0.0016729120397940278,
+        0.00045099796261638403,
+        0.008654514327645302,
+        0.00326355779543519
+      ],
+      "geometry_population_mean": [
+        -0.15057390928268433,
+        -0.5046204924583435,
+        0.7693740725517273,
+        -0.1849345564842224,
+        1.1553477048873901,
+        -0.11860036849975586
+      ],
+      "geometry_population_marginal_variance": [
+        0.002237157430499792,
+        0.008426597341895103,
+        0.003580550430342555,
+        0.006953795440495014,
+        0.0346488319337368,
+        0.015587294474244118
+      ]
+    },
+    {
+      "step": 400,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 36728.3671875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1.0614038705825806,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 8318.0244140625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.3262535333633423,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 1652.391357421875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.05739594250917435,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 5843.81396484375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.4404856860637665,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 6109.7353515625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.11053867638111115,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 682.8758544921875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 198.9500274658203,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 579.255859375,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 249.2185516357422,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1708.955322265625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 38663.76171875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 699.9381713867188,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1708.955322265625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 198.9500274658203,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 579.255859375,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.12556830048561096,
+        "A_vs_B_height": 0.09840467572212219,
+        "A_vs_B_pitch": -0.014665953814983368,
+        "A_vs_B_velocity": 0.15840330719947815
+      },
+      "physical_gradients_by_timestep": {
+        "15": {
+          "sequences": 2,
+          "height": {
+            "mean_nll": -925.9046630859375,
+            "generator_grad_norm": 3154.92724609375,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": 23.83245849609375,
+            "generator_grad_norm": 9464.705078125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -722.5148315429688,
+            "generator_grad_norm": 10861.4794921875,
+            "finite": true
+          }
+        },
+        "37": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -795.7088623046875,
+            "generator_grad_norm": 277.712158203125,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -258.5054016113281,
+            "generator_grad_norm": 5448.0625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -768.4304809570312,
+            "generator_grad_norm": 2994.951416015625,
+            "finite": true
+          }
+        },
+        "43": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -328.14837646484375,
+            "generator_grad_norm": 269.6873779296875,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -153.05621337890625,
+            "generator_grad_norm": 1011.8809814453125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -416.8743896484375,
+            "generator_grad_norm": 572.2109985351562,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11640799790620804,
+        "air_height_sd": 0.06904254853725433,
+        "contact_height_sd": 0.025328556075692177,
+        "flat_pitch_sd": 0.10213584452867508,
+        "other_pitch_mean": -0.4265042543411255,
+        "other_pitch_sd": 0.29870226979255676,
+        "stick_speed_sd": 0.06038564443588257,
+        "slide_speed_sd": 0.2212405949831009,
+        "free_speed_sd": 0.49962565302848816
+      },
+      "geometry_posterior_mean": [
+        -0.2089577615261078,
+        -0.45236390829086304,
+        0.7152442336082458,
+        -0.18810361623764038,
+        1.2639122009277344,
+        -0.03153238445520401
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0007983920513652265,
+        0.0004494082531891763,
+        0.0017144100274890661,
+        0.0005332883447408676,
+        0.00972012523561716,
+        0.003369429614394903
+      ],
+      "geometry_population_mean": [
+        -0.1626613736152649,
+        -0.4884931445121765,
+        0.7605913281440735,
+        -0.1860998123884201,
+        1.1820456981658936,
+        -0.09112769365310669
+      ],
+      "geometry_population_marginal_variance": [
+        0.002566117327660322,
+        0.009419376030564308,
+        0.004066865425556898,
+        0.007844001054763794,
+        0.039314836263656616,
+        0.017476964741945267
+      ]
+    },
+    {
+      "step": 500,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 20559.849609375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.33799850940704346,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 2594.16845703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.12648166716098785,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 112.39771270751953,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.0037716953083872795,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 1914.6597900390625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.14579129219055176,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 1729.6387939453125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.04102135822176933,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 732.82470703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 122.50891876220703,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 520.3583984375,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 235.71200561523438,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1527.1455078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 20756.333984375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 716.1592407226562,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1527.1455078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 122.50891876220703,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 520.3583984375,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.013014687225222588,
+        "A_vs_B_height": -0.030044350773096085,
+        "A_vs_B_pitch": 0.03346363827586174,
+        "A_vs_B_velocity": -0.015586070716381073
+      },
+      "physical_gradients_by_timestep": {
+        "17": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1079.452392578125,
+            "generator_grad_norm": 258.9895324707031,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -420.0582275390625,
+            "generator_grad_norm": 6634.64599609375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1322.196044921875,
+            "generator_grad_norm": 4123.2919921875,
+            "finite": true
+          }
+        },
+        "31": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -309.1064147949219,
+            "generator_grad_norm": 183.98487854003906,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -122.54615783691406,
+            "generator_grad_norm": 920.06494140625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -296.7908020019531,
+            "generator_grad_norm": 991.724853515625,
+            "finite": true
+          }
+        },
+        "35": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -410.3262023925781,
+            "generator_grad_norm": 131.33096313476562,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -162.96633911132812,
+            "generator_grad_norm": 1173.9493408203125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -378.62921142578125,
+            "generator_grad_norm": 1703.886474609375,
+            "finite": true
+          }
+        },
+        "38": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -406.7795104980469,
+            "generator_grad_norm": 609.6793823242188,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -170.1053466796875,
+            "generator_grad_norm": 830.0018310546875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -375.96173095703125,
+            "generator_grad_norm": 526.9810791015625,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11641177535057068,
+        "air_height_sd": 0.06904526054859161,
+        "contact_height_sd": 0.025326300412416458,
+        "flat_pitch_sd": 0.10212675482034683,
+        "other_pitch_mean": -0.42656445503234863,
+        "other_pitch_sd": 0.29871824383735657,
+        "stick_speed_sd": 0.06038091704249382,
+        "slide_speed_sd": 0.22124764323234558,
+        "free_speed_sd": 0.4996519386768341
+      },
+      "geometry_posterior_mean": [
+        -0.2105066180229187,
+        -0.45196110010147095,
+        0.7091765403747559,
+        -0.18641892075538635,
+        1.3067634105682373,
+        -0.02611496113240719
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0009481145534664392,
+        0.0004961843369528651,
+        0.00212045363150537,
+        0.000530193152371794,
+        0.010038111358880997,
+        0.0037150573916733265
+      ],
+      "geometry_population_mean": [
+        -0.15478569269180298,
+        -0.49589282274246216,
+        0.7720544934272766,
+        -0.2033960223197937,
+        1.217844009399414,
+        -0.05061068385839462
+      ],
+      "geometry_population_marginal_variance": [
+        0.0026087171863764524,
+        0.009175597690045834,
+        0.004181406460702419,
+        0.007756693288683891,
+        0.03857814893126488,
+        0.016969282180070877
+      ]
+    },
+    {
+      "step": 600,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 19674.623046875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.2989093065261841,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 4501.0283203125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.15001803636550903,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 402.9972839355469,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.005844844039529562,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 705.47119140625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.06270249933004379,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 4421.8681640625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.1424429714679718,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 674.540771484375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 109.05644989013672,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 632.6471557617188,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 124.58247375488281,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1118.1484375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 20142.8125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 636.1087036132812,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1118.1484375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 109.05644989013672,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 632.6471557617188,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": -0.009130898863077164,
+        "A_vs_B_height": 0.14058274030685425,
+        "A_vs_B_pitch": 0.0021680460777133703,
+        "A_vs_B_velocity": -0.022449305281043053
+      },
+      "physical_gradients_by_timestep": {
+        "7": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -533.79931640625,
+            "generator_grad_norm": 166.2785186767578,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -216.38836669921875,
+            "generator_grad_norm": 2105.653564453125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -316.1522216796875,
+            "generator_grad_norm": 6041.2958984375,
+            "finite": true
+          }
+        },
+        "39": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -824.405517578125,
+            "generator_grad_norm": 1932.759765625,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -161.8273162841797,
+            "generator_grad_norm": 3396.628662109375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -716.47705078125,
+            "generator_grad_norm": 9158.6845703125,
+            "finite": true
+          }
+        },
+        "40": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -219.77061462402344,
+            "generator_grad_norm": 99.51094055175781,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -107.75164794921875,
+            "generator_grad_norm": 69.6856460571289,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -257.9737548828125,
+            "generator_grad_norm": 1489.2259521484375,
+            "finite": true
+          }
+        },
+        "49": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -534.6982421875,
+            "generator_grad_norm": 726.5857543945312,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -210.23191833496094,
+            "generator_grad_norm": 472.6722717285156,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -479.36962890625,
+            "generator_grad_norm": 3273.665283203125,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11641518026590347,
+        "air_height_sd": 0.06904741376638412,
+        "contact_height_sd": 0.025324257090687752,
+        "flat_pitch_sd": 0.10211866348981857,
+        "other_pitch_mean": -0.4266244173049927,
+        "other_pitch_sd": 0.2987322211265564,
+        "stick_speed_sd": 0.06037653610110283,
+        "slide_speed_sd": 0.22125516831874847,
+        "free_speed_sd": 0.49967893958091736
+      },
+      "geometry_posterior_mean": [
+        -0.16553077101707458,
+        -0.4859236478805542,
+        0.7578343152999878,
+        -0.16383957862854004,
+        1.2745634317398071,
+        -0.06750553846359253
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0009438124252483249,
+        0.0005573570961132646,
+        0.0019275754457339644,
+        0.0005453521152958274,
+        0.009567425586283207,
+        0.0036782582756131887
+      ],
+      "geometry_population_mean": [
+        -0.1638452559709549,
+        -0.5060911178588867,
+        0.7470520734786987,
+        -0.21510939300060272,
+        1.210111141204834,
+        -0.07223592698574066
+      ],
+      "geometry_population_marginal_variance": [
+        0.003136218758299947,
+        0.010857520624995232,
+        0.004920679144561291,
+        0.009318964555859566,
+        0.04598945751786232,
+        0.02022651955485344
+      ]
+    },
+    {
+      "step": 700,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 23169.04296875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.9309766888618469,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 2125.407470703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.2739863395690918,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 209.2272491455078,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.006147169042378664,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 938.909423828125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.28140178322792053,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 1846.1802978515625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.032151151448488235,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 628.105712890625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 253.97715759277344,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 674.8152465820312,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 140.71456909179688,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 355.55450439453125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 23370.123046875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 614.41845703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 355.55450439453125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 253.97715759277344,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 674.8152465820312,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.04915081337094307,
+        "A_vs_B_height": 0.23915083706378937,
+        "A_vs_B_pitch": 0.004331219010055065,
+        "A_vs_B_velocity": 0.02728561870753765
+      },
+      "physical_gradients_by_timestep": {
+        "0": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -378.6714172363281,
+            "generator_grad_norm": 595.1392822265625,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -106.29737091064453,
+            "generator_grad_norm": 1034.3392333984375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": 506.4527893066406,
+            "generator_grad_norm": 2521.889404296875,
+            "finite": true
+          }
+        },
+        "2": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -470.5759582519531,
+            "generator_grad_norm": 543.5387573242188,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -143.60789489746094,
+            "generator_grad_norm": 1222.072265625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": 115.20480346679688,
+            "generator_grad_norm": 6880.1455078125,
+            "finite": true
+          }
+        },
+        "37": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -685.9959716796875,
+            "generator_grad_norm": 342.3070068359375,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -256.80889892578125,
+            "generator_grad_norm": 2688.622314453125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -724.8175659179688,
+            "generator_grad_norm": 1131.2275390625,
+            "finite": true
+          }
+        },
+        "48": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1057.4395751953125,
+            "generator_grad_norm": 321.04718017578125,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -412.64691162109375,
+            "generator_grad_norm": 6918.9873046875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1395.9598388671875,
+            "generator_grad_norm": 2023.5682373046875,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11641831696033478,
+        "air_height_sd": 0.06904866546392441,
+        "contact_height_sd": 0.025322284549474716,
+        "flat_pitch_sd": 0.10211034119129181,
+        "other_pitch_mean": -0.4267057776451111,
+        "other_pitch_sd": 0.298748642206192,
+        "stick_speed_sd": 0.060372285544872284,
+        "slide_speed_sd": 0.22126294672489166,
+        "free_speed_sd": 0.4997064173221588
+      },
+      "geometry_posterior_mean": [
+        -0.18808072805404663,
+        -0.4778084456920624,
+        0.7288758754730225,
+        -0.18822424113750458,
+        1.300649881362915,
+        -0.040653519332408905
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0009191121207550168,
+        0.0004959026700817049,
+        0.0020226147025823593,
+        0.0005114283412694931,
+        0.009433025494217873,
+        0.003427993506193161
+      ],
+      "geometry_population_mean": [
+        -0.17729544639587402,
+        -0.4778546094894409,
+        0.7438211441040039,
+        -0.19013461470603943,
+        1.2319231033325195,
+        -0.04833664745092392
+      ],
+      "geometry_population_marginal_variance": [
+        0.0031186086125671864,
+        0.010476147755980492,
+        0.0048318724147975445,
+        0.008961868472397327,
+        0.04455481469631195,
+        0.019515836611390114
+      ]
+    },
+    {
+      "step": 800,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 47264.2421875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.877670168876648,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 2962.214599609375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.2173188030719757,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 475.66448974609375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.026370465755462646,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 1958.0718994140625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.21395494043827057,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 2138.114501953125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.035778969526290894,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 513.223388671875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 387.1339416503906,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 655.8139038085938,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 226.0938720703125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1565.9117431640625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 47711.69921875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 561.66455078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1565.9117431640625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 387.1339416503906,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 655.8139038085938,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.12043344974517822,
+        "A_vs_B_height": 0.19581229984760284,
+        "A_vs_B_pitch": 0.11248227953910828,
+        "A_vs_B_velocity": 0.02020427957177162
+      },
+      "physical_gradients_by_timestep": {
+        "29": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1051.1767578125,
+            "generator_grad_norm": 943.1593627929688,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -389.608154296875,
+            "generator_grad_norm": 7526.29296875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1402.09423828125,
+            "generator_grad_norm": 2617.9375,
+            "finite": true
+          }
+        },
+        "32": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -609.1690673828125,
+            "generator_grad_norm": 1832.6676025390625,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -181.49537658691406,
+            "generator_grad_norm": 272.5673828125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -394.7763671875,
+            "generator_grad_norm": 2344.99853515625,
+            "finite": true
+          }
+        },
+        "43": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1056.200927734375,
+            "generator_grad_norm": 426.6443176269531,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -518.1359252929688,
+            "generator_grad_norm": 1073.4674072265625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1412.7884521484375,
+            "generator_grad_norm": 3182.613037109375,
+            "finite": true
+          }
+        },
+        "46": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -776.3524169921875,
+            "generator_grad_norm": 1417.55810546875,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -163.8836669921875,
+            "generator_grad_norm": 952.3045043945312,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -454.81329345703125,
+            "generator_grad_norm": 1732.1868896484375,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11642088741064072,
+        "air_height_sd": 0.06905034929513931,
+        "contact_height_sd": 0.025320226326584816,
+        "flat_pitch_sd": 0.10210183262825012,
+        "other_pitch_mean": -0.42677852511405945,
+        "other_pitch_sd": 0.29876476526260376,
+        "stick_speed_sd": 0.06036766991019249,
+        "slide_speed_sd": 0.22126877307891846,
+        "free_speed_sd": 0.49972933530807495
+      },
+      "geometry_posterior_mean": [
+        -0.1462404876947403,
+        -0.5289953947067261,
+        0.7517393231391907,
+        -0.1780240833759308,
+        1.1526260375976562,
+        -0.16391779482364655
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.001011378364637494,
+        0.0005958210094831884,
+        0.0020306408405303955,
+        0.0005932433414272964,
+        0.013025384396314621,
+        0.00479027908295393
+      ],
+      "geometry_population_mean": [
+        -0.17756180465221405,
+        -0.5118900537490845,
+        0.7218241691589355,
+        -0.20802041888237,
+        1.2178289890289307,
+        -0.0973295271396637
+      ],
+      "geometry_population_marginal_variance": [
+        0.003129052696749568,
+        0.009952283464372158,
+        0.004881134256720543,
+        0.008608976379036903,
+        0.041791047900915146,
+        0.018590576946735382
+      ]
+    },
+    {
+      "step": 900,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 26884.01953125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.27720174193382263,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 2574.448486328125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.0807778388261795,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 284.7244873046875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.00914375763386488,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 1131.2364501953125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.04324004799127579,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 2269.680908203125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.06276088207960129,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 274.4279479980469,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 152.075927734375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 298.51470947265625,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 156.8030242919922,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1017.5460205078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 27320.98828125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 305.5662536621094,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 1017.5460205078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 152.075927734375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 298.51470947265625,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.12323121726512909,
+        "A_vs_B_height": -0.001524568535387516,
+        "A_vs_B_pitch": 0.07488139718770981,
+        "A_vs_B_velocity": 0.10264387726783752
+      },
+      "physical_gradients_by_timestep": {
+        "11": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -395.4781494140625,
+            "generator_grad_norm": 203.17372131347656,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -181.85028076171875,
+            "generator_grad_norm": 1275.4801025390625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -444.4144592285156,
+            "generator_grad_norm": 5584.2568359375,
+            "finite": true
+          }
+        },
+        "26": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -373.0174560546875,
+            "generator_grad_norm": 224.43707275390625,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -159.1524200439453,
+            "generator_grad_norm": 1519.009033203125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -446.337890625,
+            "generator_grad_norm": 1439.869873046875,
+            "finite": true
+          }
+        },
+        "48": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -306.7920227050781,
+            "generator_grad_norm": 220.10594177246094,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -130.69325256347656,
+            "generator_grad_norm": 1879.1082763671875,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -394.8224182128906,
+            "generator_grad_norm": 1507.517578125,
+            "finite": true
+          }
+        },
+        "49": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -787.6832275390625,
+            "generator_grad_norm": 1061.6741943359375,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -346.1978759765625,
+            "generator_grad_norm": 1180.7261962890625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -664.0440063476562,
+            "generator_grad_norm": 1960.0821533203125,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.1164250373840332,
+        "air_height_sd": 0.06905263662338257,
+        "contact_height_sd": 0.02531820721924305,
+        "flat_pitch_sd": 0.10209336876869202,
+        "other_pitch_mean": -0.4268510937690735,
+        "other_pitch_sd": 0.2987792193889618,
+        "stick_speed_sd": 0.06036302447319031,
+        "slide_speed_sd": 0.22127579152584076,
+        "free_speed_sd": 0.4997554123401642
+      },
+      "geometry_posterior_mean": [
+        -0.17571896314620972,
+        -0.5073447227478027,
+        0.7163131833076477,
+        -0.18032145500183105,
+        1.0954376459121704,
+        -0.16912567615509033
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0012925320770591497,
+        0.0006619890918955207,
+        0.0025247312150895596,
+        0.0007205450674518943,
+        0.016693035140633583,
+        0.006013254635035992
+      ],
+      "geometry_population_mean": [
+        -0.1795152872800827,
+        -0.5347495079040527,
+        0.7070541977882385,
+        -0.23284341394901276,
+        1.194916009902954,
+        -0.1193491518497467
+      ],
+      "geometry_population_marginal_variance": [
+        0.003940741531550884,
+        0.012388529255986214,
+        0.006204552948474884,
+        0.010887224227190018,
+        0.05215732380747795,
+        0.023254547268152237
+      ]
+    },
+    {
+      "step": 1000,
+      "term_group_gradients": {
+        "A": {
+          "generator": {
+            "norm": 43903.15625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 1.9745217561721802,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B": {
+          "generator": {
+            "norm": 3109.476318359375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.24961307644844055,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_height": {
+          "generator": {
+            "norm": 248.74993896484375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.006129133049398661,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_pitch": {
+          "generator": {
+            "norm": 2861.714111328125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.2349545657634735,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "B_velocity": {
+          "generator": {
+            "norm": 1129.9228515625,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 0.03186904639005661,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "-C": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 369.2038269042969,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 0.0,
+            "none_parameters": 4,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 194.00616455078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 386.1061706542969,
+            "none_parameters": 0,
+            "finite": true
+          }
+        },
+        "D": {
+          "generator": {
+            "norm": 0.0,
+            "none_parameters": 18,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 310.4523010253906,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 2348.708984375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 0.0,
+            "none_parameters": 57,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 0.0,
+            "none_parameters": 9,
+            "finite": true
+          }
+        },
+        "total": {
+          "generator": {
+            "norm": 44050.54296875,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_posterior": {
+            "norm": 516.4672241210938,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "geometry_population": {
+            "norm": 2348.708984375,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "contact_prior": {
+            "norm": 194.00616455078125,
+            "none_parameters": 0,
+            "finite": true
+          },
+          "physical_tolerances": {
+            "norm": 386.1061706542969,
+            "none_parameters": 0,
+            "finite": true
+          }
+        }
+      },
+      "generator_gradient_cosines": {
+        "A_vs_B": 0.012067252770066261,
+        "A_vs_B_height": 0.05876414477825165,
+        "A_vs_B_pitch": -0.00626537948846817,
+        "A_vs_B_velocity": 0.03612125664949417
+      },
+      "physical_gradients_by_timestep": {
+        "15": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -1078.8203125,
+            "generator_grad_norm": 315.05731201171875,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -395.890625,
+            "generator_grad_norm": 8279.21484375,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -1398.468994140625,
+            "generator_grad_norm": 1845.56201171875,
+            "finite": true
+          }
+        },
+        "29": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -561.3615112304688,
+            "generator_grad_norm": 797.1566772460938,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -214.97265625,
+            "generator_grad_norm": 1175.8570556640625,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -520.9088134765625,
+            "generator_grad_norm": 1385.7464599609375,
+            "finite": true
+          }
+        },
+        "32": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -405.7008056640625,
+            "generator_grad_norm": 492.7723693847656,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -85.15248107910156,
+            "generator_grad_norm": 529.7852783203125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -442.0205993652344,
+            "generator_grad_norm": 1570.3021240234375,
+            "finite": true
+          }
+        },
+        "44": {
+          "sequences": 1,
+          "height": {
+            "mean_nll": -394.9700927734375,
+            "generator_grad_norm": 286.6563415527344,
+            "finite": true
+          },
+          "pitch": {
+            "mean_nll": -112.74838256835938,
+            "generator_grad_norm": 4152.82080078125,
+            "finite": true
+          },
+          "velocity": {
+            "mean_nll": -470.41326904296875,
+            "generator_grad_norm": 1342.91943359375,
+            "finite": true
+          }
+        }
+      },
+      "physical_tolerances": {
+        "air_height_mean": 0.11642934381961823,
+        "air_height_sd": 0.06905481219291687,
+        "contact_height_sd": 0.025316277518868446,
+        "flat_pitch_sd": 0.10208472609519958,
+        "other_pitch_mean": -0.42692485451698303,
+        "other_pitch_sd": 0.2987957000732422,
+        "stick_speed_sd": 0.06035815551877022,
+        "slide_speed_sd": 0.22128216922283173,
+        "free_speed_sd": 0.4997800886631012
+      },
+      "geometry_posterior_mean": [
+        -0.15223392844200134,
+        -0.5353304147720337,
+        0.7407362461090088,
+        -0.19300921261310577,
+        1.1401101350784302,
+        -0.1660238653421402
+      ],
+      "geometry_posterior_marginal_variance": [
+        0.0011355853639543056,
+        0.0006300734239630401,
+        0.002371116541326046,
+        0.0006500480812974274,
+        0.014654263854026794,
+        0.005506266839802265
+      ],
+      "geometry_population_mean": [
+        -0.17167863249778748,
+        -0.49681082367897034,
+        0.7451518774032593,
+        -0.21349391341209412,
+        1.2654104232788086,
+        -0.04478403925895691
+      ],
+      "geometry_population_marginal_variance": [
+        0.0031500482000410557,
+        0.009145505726337433,
+        0.0049913180992007256,
+        0.00807073712348938,
+        0.038583822548389435,
+        0.017083195969462395
+      ]
+    }
+  ],
+  "log": "/disk4/jaehoon/physmard_verified_20261217/logs/J3.log"
+}
