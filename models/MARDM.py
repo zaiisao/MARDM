@@ -50,9 +50,15 @@ def reorder_transformer_inputs(hidden, padding_mask, contact_context, contact_pa
     padding_mask = torch.gather(padding_mask, 1, permutation)
     key_permutation = None
     if contact_context is not None and aligned_local:
-        # Preserve the legacy aligned-local context order until the correction commit.
-        key_permutation = torch.arange(contact_context.shape[1], device=hidden.device)[None]
-        key_permutation = key_permutation.expand(hidden.shape[0], -1)
+        if contact_context.shape[1] != 2 * hidden.shape[1]:
+            raise ValueError("aligned contact context must contain two keys per motion token")
+        key_permutation = permutation.repeat_interleave(2, dim=1)
+        contact_context = torch.gather(
+            contact_context, 1,
+            key_permutation.unsqueeze(-1).expand(-1, -1, contact_context.shape[-1]),
+        )
+        if contact_padding_mask is not None:
+            contact_padding_mask = torch.gather(contact_padding_mask, 1, key_permutation)
     return (hidden, padding_mask, contact_context, contact_padding_mask,
             permutation, inverse, key_permutation)
 
