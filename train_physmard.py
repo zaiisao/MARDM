@@ -1,7 +1,7 @@
 """Train one of the four reference Scheme 1 PhysMARD objectives."""
 import argparse
 import copy
-import copy
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -20,6 +20,91 @@ from models.joint_objective import (compose_joint_objective, joint_optimizer_par
 from utils.datasets import Text2MotionDataset
 from utils.motion_process import recover_from_ric
 from utils.train_utils import update_ema_named
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        for block in iter(lambda: handle.read(1 << 20), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _gradient_vector(loss, parameters):
+    if not loss.requires_grad:
+        return tuple(None for _ in parameters)
+    return torch.autograd.grad(loss, parameters, retain_graph=True, allow_unused=True)
+
+
+def _gradient_norm(grads):
+    values = [g.detach().float().square().sum() for g in grads if g is not None]
+    if not values:
+        return 0.0
+    return float(torch.sqrt(torch.stack(values).sum()).detach().cpu())
+
+
+def _gradient_cosine(left, right):
+    dot, left_sq, right_sq = [], [], []
+    for a, b in zip(left, right):
+        if a is not None and b is not None:
+            a, b = a.detach().float(), b.detach().float()
+            dot.append((a * b).sum())
+            left_sq.append(a.square().sum())
+            right_sq.append(b.square().sum())
+    if not dot:
+        return None
+    left_norm = torch.sqrt(torch.stack(left_sq).sum())
+    right_norm = torch.sqrt(torch.stack(right_sq).sum())
+    if left_norm.item() == 0 or right_norm.item() == 0:
+        return None
+    return float((torch.stack(dot).sum() / (left_norm * right_norm)).cpu())
+
+
+def _periodic_gradient_diagnostics(terms, generator_parameters, posterior_groups,
+                                   sequence_t, metrics):
+    groups = {'generator': generator_parameters, **posterior_groups}
+    result, generator_grads = {}, {}
+    for term_name, loss in terms.items():
+        term_result = {}
+        for group_name, parameters in groups.items():
+            grads = _gradient_vector(loss, parameters)
+            norm = _gradient_norm(grads)
+            finite = all(g is None or torch.isfinite(g).all().item() for g in grads)
+            term_result[group_name] = {
+                'norm': norm,
+                'none_parameters': sum(g is None for g in grads),
+                'finite': finite,
+            }
+            if group_name == 'generator':
+                generator_grads[term_name] = grads
+        result[term_name] = term_result
+
+    cosines = {}
+    if 'A' in generator_grads:
+        for name in ('B', 'B_height', 'B_pitch', 'B_velocity'):
+            if name in generator_grads:
+                cosines['A_vs_' + name] = _gradient_cosine(generator_grads['A'], generator_grads[name])
+
+    timestep_gradients = {}
+    components = {
+        'height': metrics['contact_height_nll_per_sequence_graph'],
+        'pitch': metrics['contact_pitch_nll_per_sequence_graph'],
+        'velocity': metrics['contact_velocity_nll_per_sequence_graph'],
+    }
+    for timestep in sequence_t.unique(sorted=True):
+        selected = sequence_t == timestep
+        key = str(int(timestep))
+        timestep_gradients[key] = {'sequences': int(selected.sum())}
+        for component, per_sequence in components.items():
+            stratified_loss = per_sequence[selected].mean()
+            grads = _gradient_vector(stratified_loss, generator_parameters)
+            timestep_gradients[key][component] = {
+                'mean_nll': float(stratified_loss.detach().cpu()),
+                'generator_grad_norm': _gradient_norm(grads),
+                'finite': all(g is None or torch.isfinite(g).all().item() for g in grads),
+            }
+    return {'term_group_gradients': result, 'generator_gradient_cosines': cosines,
+            'physical_gradients_by_timestep': timestep_gradients}
 
 
 def load_generator(model, base_checkpoint, p0_checkpoint, p0_variant='ema'):
@@ -63,6 +148,7 @@ def main():
     p.add_argument('--device', default='cuda:0')
     p.add_argument('--seed', type=int, default=2026121601)
     p.add_argument('--num-workers', type=int, default=4)
+    p.add_argument('--diagnostics-every', type=int, default=100)
     args = p.parse_args()
     device = torch.device(args.device)
     if device.type == 'cuda' and not torch.cuda.is_available():
@@ -96,6 +182,35 @@ def main():
     params = train_policy['optimizer']
     optimizer = AdamW(params, betas=(0.9, 0.99), weight_decay=1e-5)
     out = Path(args.output); out.mkdir(parents=True, exist_ok=False)
+    training_config = {
+        'arm': args.arm, 'dataset_dir': args.dataset_dir,
+        'base_checkpoint': args.base_checkpoint,
+        'base_checkpoint_sha256': sha256_file(args.base_checkpoint),
+        'p0_checkpoint': args.p0_checkpoint,
+        'p0_checkpoint_sha256': sha256_file(args.p0_checkpoint),
+        'p3_checkpoint': args.p3_checkpoint,
+        'p3_checkpoint_sha256': sha256_file(args.p3_checkpoint),
+        'p3_config': args.p3_config,
+        'p3_config_sha256': sha256_file(args.p3_config),
+        'ae_checkpoint': args.ae_checkpoint,
+        'ae_checkpoint_sha256': sha256_file(args.ae_checkpoint),
+        'train_split_sha256': sha256_file(data / 'train.txt'),
+        'normalization_mean_sha256': sha256_file(data / 'Mean.npy'),
+        'normalization_std_sha256': sha256_file(data / 'Std.npy'),
+        'device': torch.cuda.get_device_name(device) if device.type == 'cuda' else str(device),
+        'seed': args.seed, 'updates': args.updates, 'batch_size': args.batch_size,
+        'num_workers': args.num_workers, 'diagnostics_every': args.diagnostics_every,
+        'generator_lr': 1e-4, 'posterior_lr': 1e-5, 'tolerance_lr': 1e-6,
+        'warmup_updates': 75, 'ema_decay': 0.99,
+        'optimizer': 'AdamW betas=(0.9,0.99), weight_decay=1e-5',
+        'gradient_clipping': False,
+        'checkpoint_steps': sorted({0, 100, 300, args.updates}),
+        'objective': 'A_VLB + B_height + B_pitch + B_velocity - C + D',
+        'decoder': 'AE.decode_for_valid_lengths',
+        'trainable_generator_names': list(trainable_names),
+    }
+    (out / 'training_config.json').write_text(json.dumps(training_config, indent=2) + '\n')
+    anomaly_path = out / 'anomalies.jsonl'
     step = 0
     save_steps = {0, 100, 300, args.updates}
     def save_checkpoint(at_step):
@@ -137,17 +252,41 @@ def main():
                 kl_floor if args.arm in ('J2', 'J3') else a.new_zeros(()))
             next_step = step + 1
             component_gradient_norms = {}
-            if args.arm == 'J3' and next_step % 100 == 0:
+            diagnostic_data = {}
+            checked_terms = {'A': a, 'B': b}
+            if args.arm == 'J3':
+                checked_terms.update({
+                    'B_height': metrics['contact_height_nll_graph'],
+                    'B_pitch': metrics['contact_pitch_nll_graph'],
+                    'B_velocity': metrics['contact_velocity_nll_graph'],
+                    '-C': -neglogz, 'D': kl_floor,
+                })
+            checked_terms['total'] = loss
+            nonfinite_terms = [name for name, value in checked_terms.items()
+                               if not torch.isfinite(value).all()]
+            if nonfinite_terms:
+                with anomaly_path.open('a') as anomaly_file:
+                    anomaly_file.write(json.dumps({'step': next_step,
+                        'nonfinite_terms': nonfinite_terms}) + '\n')
+                raise FloatingPointError(f'nonfinite objective terms at step {next_step}: {nonfinite_terms}')
+            if args.arm == 'J3' and args.diagnostics_every > 0 and next_step % args.diagnostics_every == 0:
                 generator_parameters = [p for p in model.parameters() if p.requires_grad]
-                for key, label in (("contact_height_nll_graph", "B_height"),
-                                   ("contact_pitch_nll_graph", "B_pitch"),
-                                   ("contact_velocity_nll_graph", "B_velocity")):
-                    gradients = torch.autograd.grad(metrics[key], generator_parameters,
-                                                    retain_graph=True, allow_unused=True)
-                    component_gradient_norms[label + "_generator_grad_norm"] = float(
-                        torch.sqrt(sum(g.detach().float().square().sum() for g in gradients
-                                       if g is not None)).cpu())
+                diagnostic_data = _periodic_gradient_diagnostics(
+                    checked_terms, generator_parameters, groups, metrics['physics_timesteps'], metrics)
+                component_gradient_norms = {
+                    name + '_generator_grad_norm': diagnostic_data['term_group_gradients'][name]['generator']['norm']
+                    for name in ('B_height', 'B_pitch', 'B_velocity')
+                }
             optimizer.zero_grad(set_to_none=True); loss.backward()
+            nonfinite_gradients = [name for name, parameter in
+                                   list(model.named_parameters()) +
+                                   [('posterior.' + n, p) for n, p in posterior.named_parameters()]
+                                   if parameter.grad is not None and not torch.isfinite(parameter.grad).all()]
+            if nonfinite_gradients:
+                with anomaly_path.open('a') as anomaly_file:
+                    anomaly_file.write(json.dumps({'step': next_step,
+                        'nonfinite_gradient_parameters': nonfinite_gradients}) + '\n')
+                raise FloatingPointError(f'nonfinite gradients at step {next_step}: {nonfinite_gradients[:8]}')
             grad_norm = torch.linalg.vector_norm(torch.stack([
                 parameter.grad.detach().float().norm()
                 for parameter in list(model.parameters()) + list(posterior.parameters())
@@ -166,6 +305,7 @@ def main():
                       'native_reconstruction_mse': float(reconstruction_mse.detach()),
                       'unclipped_gradient_norm': float(grad_norm.detach()),
                       'gradient_clipping_applied': False,
+                      'finite_forward_backward': True,
                       'measurement_log_partition': float(posterior_diagnostics['measurement_log_partition']),
                       'geometry_kl_raw': float(posterior_diagnostics['geometry_kl_raw'])}
             if args.arm == 'J3':
@@ -181,6 +321,16 @@ def main():
                 dim1=-2, dim2=-1).square().mean(dim=0).cpu().tolist()
             record['geometry_posterior_marginal_variance'] = q_chol.square().sum(
                 dim=-1).mean(dim=0).cpu().tolist()
+            p_mean = posterior_diagnostics['population_mean'].detach().float()
+            p_chol = posterior_diagnostics['population_cholesky'].detach().float()
+            record['geometry_population_mean'] = p_mean.mean(dim=0).cpu().tolist()
+            record['geometry_population_marginal_variance'] = p_chol.square().sum(
+                dim=-1).mean(dim=0).cpu().tolist()
+            record['physical_tolerances'] = {
+                key: float(value.detach().cpu()) for key, value in posterior.scales().items()
+            }
+            if diagnostic_data:
+                record['gradient_diagnostics'] = diagnostic_data
             with (out / 'training.jsonl').open('a') as log_file:
                 log_file.write(json.dumps(record) + '\n')
             if step % 10 == 0:

@@ -51,7 +51,8 @@ class PhysMARD(MARDM):
         total = data_loss + physics_nll
         metrics.update(data_loss=data_loss.detach(), native_reconstruction_mse=reconstruction_mse.detach(),
                        physics_nll=physics_nll.detach(),
-                       physics_timestep_mean=sequence_t.float().mean().detach())
+                       physics_timestep_mean=sequence_t.float().mean().detach(),
+                       physics_timesteps=sequence_t.detach())
         if return_terms:
             return total, metrics, data_loss, physics_nll
         return total, metrics
@@ -253,6 +254,9 @@ class PhysMARD(MARDM):
             "contact_height_nll_graph": contact_terms["height_nll"].mean(),
             "contact_pitch_nll_graph": contact_terms["pitch_nll"].mean(),
             "contact_velocity_nll_graph": contact_terms["velocity_nll"].mean(),
+            "contact_height_nll_per_sequence_graph": contact_terms["height_nll"],
+            "contact_pitch_nll_per_sequence_graph": contact_terms["pitch_nll"],
+            "contact_velocity_nll_per_sequence_graph": contact_terms["velocity_nll"],
             "contact_height_residual": contact_terms["height"].mean().detach(),
             "contact_pitch_residual": contact_terms["pitch"].mean().detach(),
             "contact_velocity_residual": contact_terms["velocity"].mean().detach(),
