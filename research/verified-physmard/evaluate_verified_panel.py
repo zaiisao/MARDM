@@ -125,9 +125,6 @@ def _flatten_scalars(obj,prefix=''):
     elif isinstance(obj,(int,float,np.number)) and np.isfinite(obj): out[prefix]=float(obj)
     return out
 
-if __name__=='__main__':main()
-
-
 def _paired_cluster_bootstrap_ci(values, motion_ids, seed=8128, reps=2000):
     a=np.asarray(values,dtype=np.float64); ids=np.asarray(motion_ids)
     if not len(a): return [float('nan'),float('nan')]
@@ -138,3 +135,7 @@ def _paired_cluster_bootstrap_ci(values, motion_ids, seed=8128, reps=2000):
         sample=np.concatenate([a[rows[j]] for j in chosen])
         means[i]=sample.mean()
     return [float(np.quantile(means,.025)),float(np.quantile(means,.975))]
+
+
+if __name__=='__main__':
+    main()
