@@ -1,0 +1,41 @@
+# Corrected PhysMARD training report
+
+**Branch:** `research/verified-physmard`  
+**External run root:** `/disk4/jaehoon/physmard_verified_20261217`  
+**Status:** P3 complete; P0 stage 1 running; P0 stages 2–3 and J3 pending.
+
+## Matched baseline protocol
+
+The primary baseline is the previous corrected contact-likelihood recovery run at `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217`. Source manifests and prior configuration files were inspected. The new run keeps the same base generator initializer, HumanML3D split, seeds, P0 stage schedule, J3 optimizer, learning rates, batch sizes, EMA, checkpoint schedule, and fixed 256-entry generation panel. The intentional protocol changes are the accumulated verified implementation corrections and a newly refit P3, including feature statistics computed with the historical repeat-first velocity convention. Existing trained posterior normalization buffers were not rewritten; the new P3 fit starts from its documented anatomical initialization and computes its own consistent feature statistics.
+
+| Component | Reused settings |
+|---|---|
+| Base MARDM | `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar`; SHA-256 `20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57` |
+| Frozen AE | `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar`; SHA-256 `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79` |
+| P3 | Reference split manifest SHA-256 `0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622`; 512 train / 128 held-out motions; seed `20261204`; 20 weak-supervision epochs, 4 geometry draws, batch-feet 16; then 64 label-free updates with geometry population frozen. |
+| P0 | Seed `2026121601`; batch 16; AdamW, contact LR `1e-4`, warmup 75, EMA `.99`; stage 1 3,000 updates, stage 2 resumes to 4,000 with conditioning-head LR `1e-5`, stage 3 resumes to 5,000. |
+| J3 | Seed `2026121601`; batch 4; 1,000 updates; AdamW; generator/posterior/tolerance LR `1e-4` / `1e-5` / `1e-6`; warmup 75; EMA `.99`; no gradient clipping; saves at 0, 100, 300, and 1,000. Objective remains `A + B_height + B_pitch + B_velocity - C + D`. |
+
+All training is run on GPU 0, NVIDIA RTX A6000, in `/home/sogang/mnt/db_2/anaconda3/envs/MARDM`. Checkpoint binaries and raw full logs remain outside Git; compact machine-readable histories, run manifests and checkpoint hashes are versioned under `results/training/` as stages finish.
+
+## P3 — complete
+
+The refit completed 1,280 weak-supervised optimizer updates and 64 label-free adaptation updates. All reported validation values were finite. The split and initialization are recorded in the external run manifest and copied P3 histories/config in `results/training/P3/`.
+
+Final held-out statistics after adaptation:
+
+- Negative contact log partition: `-217.3755`.
+- Geometry KL: `7.7708` nats.
+- Weak-path NLL: `188.7870` (weak labels are diagnostic heuristics, not ground truth).
+- Frame occupancy for states 0–6: `[0.1793, 0.5293, 0.0362, 0.1755, 0.0183, 0.0274, 0.0340]`.
+- Mean transition rate: `0.1183` per frame.
+- Weak-label MAP agreement: `0.7543`; posterior probability on weak state: `0.7333`.
+- Mean posterior geometry: `[-0.1488, -0.4421, 0.7896, -0.0949, 1.0933, -0.0982]`; mean marginal SD: `[0.0194, 0.0133, 0.0276, 0.0151, 0.0324, 0.0239]`.
+- Physical scales: air height mean `0.1157 m`, air-height SD `0.0685 m`, contact-height SD `0.0256 m`, flat-pitch SD `0.1033 rad`, other-pitch mean/SD `-0.4165 / 0.2961 rad`, stick/slide/free speed SD `0.0611 / 0.2201 / 0.4955 m/s`.
+- Final posterior checkpoint: `/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt`; SHA-256 `7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6`.
+
+The previous corrected P3 held-out record is preserved under the prior experiment path. Its scores are not treated as a retrained matched control: the current fit uses the newly corrected feature-statistics path and the full documented P3 schedule. The single validation summary is not evidence of broad generalization.
+
+## P0 and J3
+
+Training updates, objective-term diagnostics, per-group gradients, parameter evolution, anomaly checks, checkpoint locations and hashes will be appended here as the remaining stages complete. P0 contact-plan interventions will use newly sampled conditions from this P3 posterior. J3 diagnostics are computed every 100 updates; the instrumentation is committed separately and does not change objective or optimizer behavior.
