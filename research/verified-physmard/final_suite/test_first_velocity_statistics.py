@@ -34,3 +34,14 @@ def test_encoder_and_training_statistics_share_first_interval_convention():
     assert torch.allclose(features[0, :, 13], expected, atol=1e-6)
     mean, _ = feature_statistics([row])
     assert torch.allclose(mean[13], expected.mean(), atol=1e-6)
+
+
+def test_geometry_encoder_features_reject_one_frame_without_an_interval():
+    ankle = torch.tensor([[[0.0, 0.1, 0.0]]])
+    toe = ankle + torch.tensor([0.2, 0.0, 0.0])
+    try:
+        geometry_features(ankle, toe, torch.tensor([1]), torch.zeros(15), torch.ones(15))
+    except ValueError as exc:
+        assert "[2, F]" in str(exc)
+    else:
+        raise AssertionError("one-frame geometry feature input has no finite-difference interval")

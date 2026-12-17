@@ -1,0 +1,30 @@
+learn noise = False
+learn noise = False
+learn noise = False
+learn noise = False
+[
+  {
+    "mutation": "all transitions collapsed to free",
+    "result": "KILLED",
+    "failure": "AssertionError",
+    "message": ""
+  },
+  {
+    "mutation": "aligned-local keys left in original order",
+    "result": "KILLED",
+    "failure": "TypeError",
+    "message": "equal(): argument 'input' (position 1) must be Tensor, not NoneType"
+  },
+  {
+    "mutation": "generation temperature forced to one",
+    "result": "KILLED",
+    "failure": "AssertionError",
+    "message": ""
+  },
+  {
+    "mutation": "bilateral geometry flatten omitted at conditioning boundary",
+    "result": "KILLED",
+    "failure": "ValueError",
+    "message": "geometry must have shape [B, 12]"
+  }
+]

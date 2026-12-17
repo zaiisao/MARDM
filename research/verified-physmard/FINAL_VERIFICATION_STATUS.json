@@ -1,0 +1,96 @@
+{
+  "campaign": "PhysMARD comprehensive verification final phase",
+  "branch": "research/verified-physmard",
+  "starting_branch": "research/contact-likelihood-recovery",
+  "status": "BLOCKED",
+  "acceptance_complete": false,
+  "reason": "The frozen tests pass in their covered scope and confirmed inconsistencies are corrected, but individual numbered mandatory contracts remain blocked where the original range-level traceability lacks item-specific mapping/oracles; additional mandatory tests are incomplete and several metrics/contracts remain underspecified. See FINAL_TRACEABILITY.csv and FINAL_VERIFICATION_REPORT.md.",
+  "final_traceability_rows": 198,
+  "coverage_status_counts": {
+    "BLOCKED \u2014 family-level evidence only; item-specific acceptance needs adjudication or a dedicated oracle test": 157,
+    "DIAGNOSTIC ONLY / NON-BLOCKING": 10,
+    "PASS \u2014 bounded test case": 31
+  },
+  "suite_results": {
+    "frozen_v1": {
+      "status": "PASS",
+      "passed": 26,
+      "failed": 0,
+      "manifest": "verified"
+    },
+    "frozen_v2_0": {
+      "status": "PRESERVED_FAILURES",
+      "passed": 18,
+      "failed": 5,
+      "manifest": "verified",
+      "note": "Five original fixture failures preserved."
+    },
+    "frozen_v2_1": {
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "manifest": "verified"
+    },
+    "final_focused": {
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "tests": [
+        "test_first_velocity_statistics.py",
+        "test_ae_valid_length_decode.py",
+        "test_geometry_validation_padding.py"
+      ]
+    },
+    "mutation_v1": {
+      "status": "PASS",
+      "killed": 17,
+      "survived": 0
+    },
+    "mutation_v2_1": {
+      "status": "PASS_WITH_FIXTURE_LIMITATION",
+      "killed": 4,
+      "survived": 0,
+      "note": "Aligned-local mutation test terminates by TypeError from fixture None output; not a strong semantic kill."
+    }
+  },
+  "real_integration": {
+    "status": "PASS_BOUNDED",
+    "device": "NVIDIA RTX A6000",
+    "real_motions": [
+      "005095",
+      "013022"
+    ],
+    "actual_objective_checkpoint": "J3 step 1000, raw checkpoint",
+    "actual_optimizer_update": "one disposable deepcopy only",
+    "pinned_checkpoint_files_modified": false,
+    "result_file": "final_suite/final_actual_checkpoint_real_motion_results.json"
+  },
+  "resolved_inconsistencies": {
+    "first_frame_velocity_statistics": "Corrected to repeat the historical first forward interval; stored checkpoint statistics are retained.",
+    "autoencoder_padding": "Valid-length decoding is per sample across generation, editing, evaluation, and physical proxy; pretrained weights and state-dict keys unchanged.",
+    "singular_geometry_and_nonfinite_padding": "Singular valid geometry raises explicitly; padded nonfinite frames are excluded in geometry features and physical likelihood."
+  },
+  "independent_authoring": {
+    "status": "SANITIZED_PLAN_ONLY",
+    "fresh_subagent_context": "No inherited conversation; received only sanitized spec/ABI and unresolved clarifications.",
+    "runnable_frozen_independent_suite_delivered": false,
+    "production_execution_by_author": false,
+    "evidence": "final_author_suite/"
+  },
+  "mandatory_blockers": [
+    "Original KIN/GEO/SEM/OBS/B/DIST/WEAK/CHAIN/PRIOR/COND/MAR/DIFF/A/PROXY/OBJ/DATA/EVAL/P ranges assign multiple clauses per family without a per-ID clause map; individual closure needs an approved mapping and/or specific executable oracle.",
+    "20k geometry posterior sample mean/covariance statistical acceptance incomplete.",
+    "Full FFBS path-frequency confidence suite with prespecified rare-bin pooling incomplete.",
+    "Full diffusion/A/proxy edge-case matrices incomplete.",
+    "Full HumanML3D preprocessing/split/caption audit incomplete.",
+    "All historical checkpoint schemas unavailable.",
+    "EMA warmup/resume boundaries incomplete.",
+    "Several evaluation filter/cancellation/caption aggregation contracts are underspecified and need human adjudication.",
+    "Physical evaluation covers two real motions; this is integration evidence, not broad corpus evidence."
+  ],
+  "docs": {
+    "report": "FINAL_VERIFICATION_REPORT.md",
+    "matrix": "FINAL_TRACEABILITY.csv",
+    "status": "FINAL_VERIFICATION_STATUS.json"
+  }
+}
