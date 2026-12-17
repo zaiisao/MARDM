@@ -1,0 +1,15 @@
+{
+  "phase": 3,
+  "branch": "research/verified-physmard",
+  "report": "PHASE3_REPORT.md",
+  "actual_verifier": "phase3_verify_actual.py",
+  "actual_result": "phase3_results/actual_checkpoint_real_motion_results.json",
+  "regressions": {
+    "v1": {"tests": 26, "passed": 26, "failed": 0},
+    "v2_0": {"tests": 23, "passed": 18, "failed": 5, "preserved_fixture_failures": true},
+    "v2_1": {"tests": 25, "passed": 25, "failed": 0}
+  },
+  "training_or_optimizer_update": false,
+  "comprehensive_acceptance": false,
+  "phase3_diagnostic_fix_commit": "252c99fb7fc8567f4e083fffc43370871759ff66"
+}
