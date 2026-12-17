@@ -1,0 +1,465 @@
+{
+  "file": "/disk4/jaehoon/physmard_verified_20261217/P0_interventions/P0_ema_step5000_per_case.csv",
+  "n_rows": 320,
+  "paired_keys": [
+    "panel_index",
+    "seed"
+  ],
+  "plans": {
+    "air": {
+      "n": 64,
+      "means": {
+        "fixed_stick_speed_mps": 0.5826726188569833,
+        "fixed_contact_height_abs_m": 0.04043347954027053,
+        "fixed_air_height_m": NaN,
+        "fixed_air_speed_mps": NaN,
+        "interval_left_ball_speed_mps": 0.9294699602300058,
+        "interval_left_ball_height_m": 0.07480887947313021,
+        "interval_left_ball_abs_height_m": 0.0865416089514231,
+        "interval_left_ball_displacement_m": 0.4685338721574226,
+        "interval_left_clearance_m": 0.09503052797857285,
+        "outside_left_ball_speed_mps": 0.5818537729833606,
+        "root_path_m": 2.869217986415606,
+        "root_vertical_range_m": 0.23634521011263132,
+        "pose_rms_m": 0.312401051991459,
+        "pose_temporal_rms_m": 0.08596269729227649,
+        "near_floor_speed_mps": NaN,
+        "near_floor_fraction": 0.28909325899935406,
+        "joint_penetration_gt1mm": 0.01953014035686301,
+        "joint_penetration_max_m": 0.010727858811151236,
+        "airborne_fraction": 0.28865622503981825,
+        "n_fixed_stick": 178.4375
+      }
+    },
+    "natural": {
+      "n": 64,
+      "means": {
+        "fixed_stick_speed_mps": 0.5734335087569327,
+        "fixed_contact_height_abs_m": 0.0383878383959889,
+        "fixed_air_height_m": NaN,
+        "fixed_air_speed_mps": NaN,
+        "interval_left_ball_speed_mps": 0.8433063796636099,
+        "interval_left_ball_height_m": 0.06849937219812999,
+        "interval_left_ball_abs_height_m": 0.08227057790936666,
+        "interval_left_ball_displacement_m": 0.4115748003459885,
+        "interval_left_clearance_m": 0.08894472335559836,
+        "outside_left_ball_speed_mps": 0.592598299953743,
+        "root_path_m": 2.802935404877644,
+        "root_vertical_range_m": 0.23667491506785154,
+        "pose_rms_m": 0.31201918222137187,
+        "pose_temporal_rms_m": 0.08496281402962613,
+        "near_floor_speed_mps": NaN,
+        "near_floor_fraction": 0.2955315550792622,
+        "joint_penetration_gt1mm": 0.023735766562838368,
+        "joint_penetration_max_m": 0.011865534004755318,
+        "airborne_fraction": 0.27235822028117623,
+        "n_fixed_stick": 178.4375
+      }
+    },
+    "shifted": {
+      "n": 64,
+      "means": {
+        "fixed_stick_speed_mps": 0.6456010841541685,
+        "fixed_contact_height_abs_m": 0.06465757945400671,
+        "fixed_air_height_m": NaN,
+        "fixed_air_speed_mps": NaN,
+        "interval_left_ball_speed_mps": 0.7757102602713682,
+        "interval_left_ball_height_m": 0.06344385855409199,
+        "interval_left_ball_abs_height_m": 0.07866162550611382,
+        "interval_left_ball_displacement_m": 0.34439239811035804,
+        "interval_left_clearance_m": 0.08591725792975921,
+        "outside_left_ball_speed_mps": 0.6202461433292323,
+        "root_path_m": 2.73536705825245,
+        "root_vertical_range_m": 0.23206986393779516,
+        "pose_rms_m": 0.3124475322824581,
+        "pose_temporal_rms_m": 0.08667136642265635,
+        "near_floor_speed_mps": NaN,
+        "near_floor_fraction": 0.28012308205775144,
+        "joint_penetration_gt1mm": 0.021875115882328,
+        "joint_penetration_max_m": 0.01261859672376886,
+        "airborne_fraction": 0.29215884138302495,
+        "n_fixed_stick": 178.4375
+      }
+    },
+    "slide": {
+      "n": 64,
+      "means": {
+        "fixed_stick_speed_mps": 0.5794941091450219,
+        "fixed_contact_height_abs_m": 0.03949004462454816,
+        "fixed_air_height_m": NaN,
+        "fixed_air_speed_mps": NaN,
+        "interval_left_ball_speed_mps": 0.8826694593765847,
+        "interval_left_ball_height_m": 0.061802283195235466,
+        "interval_left_ball_abs_height_m": 0.07614566097472562,
+        "interval_left_ball_displacement_m": 0.4305622191131988,
+        "interval_left_clearance_m": 0.0837840573790648,
+        "outside_left_ball_speed_mps": 0.5826792071043853,
+        "root_path_m": 2.8296600959729403,
+        "root_vertical_range_m": 0.23275252990424633,
+        "pose_rms_m": 0.3122085150055083,
+        "pose_temporal_rms_m": 0.08536640086532699,
+        "near_floor_speed_mps": NaN,
+        "near_floor_fraction": 0.2908169211555537,
+        "joint_penetration_gt1mm": 0.022566914648462732,
+        "joint_penetration_max_m": 0.011316186806652695,
+        "airborne_fraction": 0.2815376510889804,
+        "n_fixed_stick": 178.4375
+      }
+    },
+    "stick": {
+      "n": 64,
+      "means": {
+        "fixed_stick_speed_mps": 0.5387971219559248,
+        "fixed_contact_height_abs_m": 0.03806003920280871,
+        "fixed_air_height_m": NaN,
+        "fixed_air_speed_mps": NaN,
+        "interval_left_ball_speed_mps": 0.7607567404646833,
+        "interval_left_ball_height_m": 0.04524974271674486,
+        "interval_left_ball_abs_height_m": 0.06109123163623736,
+        "interval_left_ball_displacement_m": 0.3788676520198351,
+        "interval_left_clearance_m": 0.06808946685123374,
+        "outside_left_ball_speed_mps": 0.5638442680950823,
+        "root_path_m": 2.7169223438831978,
+        "root_vertical_range_m": 0.22676524985581636,
+        "pose_rms_m": 0.31273604776625663,
+        "pose_temporal_rms_m": 0.0845854932728233,
+        "near_floor_speed_mps": NaN,
+        "near_floor_fraction": 0.30349175441324383,
+        "joint_penetration_gt1mm": 0.02420649292276921,
+        "joint_penetration_max_m": 0.011559682025108486,
+        "airborne_fraction": 0.26349471239733424,
+        "n_fixed_stick": 178.4375
+      }
+    }
+  },
+  "paired_vs_natural": {
+    "air": {
+      "fixed_stick_speed_mps": {
+        "n": 64,
+        "mean_delta": 0.00923911010005068
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 64,
+        "mean_delta": 0.0020456411442816326
+      },
+      "fixed_air_height_m": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "fixed_air_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "interval_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": 0.08616358056639598
+      },
+      "interval_left_ball_height_m": {
+        "n": 64,
+        "mean_delta": 0.006309507275000215
+      },
+      "interval_left_ball_abs_height_m": {
+        "n": 64,
+        "mean_delta": 0.0042710310420564675
+      },
+      "interval_left_ball_displacement_m": {
+        "n": 64,
+        "mean_delta": 0.056959071811434114
+      },
+      "interval_left_clearance_m": {
+        "n": 64,
+        "mean_delta": 0.006085804622974438
+      },
+      "outside_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": -0.01074452697038234
+      },
+      "root_path_m": {
+        "n": 64,
+        "mean_delta": 0.06628258153796196
+      },
+      "root_vertical_range_m": {
+        "n": 64,
+        "mean_delta": -0.0003297049552202225
+      },
+      "pose_rms_m": {
+        "n": 64,
+        "mean_delta": 0.0003818697700871147
+      },
+      "pose_temporal_rms_m": {
+        "n": 64,
+        "mean_delta": 0.0009998832626503477
+      },
+      "near_floor_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "near_floor_fraction": {
+        "n": 64,
+        "mean_delta": -0.006438296079908223
+      },
+      "joint_penetration_gt1mm": {
+        "n": 64,
+        "mean_delta": -0.004205626205975362
+      },
+      "joint_penetration_max_m": {
+        "n": 64,
+        "mean_delta": -0.0011376751936040819
+      },
+      "airborne_fraction": {
+        "n": 64,
+        "mean_delta": 0.016298004758642005
+      },
+      "n_fixed_stick": {
+        "n": 64,
+        "mean_delta": 0.0
+      }
+    },
+    "shifted": {
+      "fixed_stick_speed_mps": {
+        "n": 64,
+        "mean_delta": 0.07216757539723588
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 64,
+        "mean_delta": 0.0262697410580178
+      },
+      "fixed_air_height_m": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "fixed_air_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "interval_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": -0.06759611939224158
+      },
+      "interval_left_ball_height_m": {
+        "n": 64,
+        "mean_delta": -0.005055513644037998
+      },
+      "interval_left_ball_abs_height_m": {
+        "n": 64,
+        "mean_delta": -0.0036089524032528668
+      },
+      "interval_left_ball_displacement_m": {
+        "n": 64,
+        "mean_delta": -0.06718240223563043
+      },
+      "interval_left_clearance_m": {
+        "n": 64,
+        "mean_delta": -0.003027465425839181
+      },
+      "outside_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": 0.02764784337548914
+      },
+      "root_path_m": {
+        "n": 64,
+        "mean_delta": -0.06756834662519395
+      },
+      "root_vertical_range_m": {
+        "n": 64,
+        "mean_delta": -0.004605051130056381
+      },
+      "pose_rms_m": {
+        "n": 64,
+        "mean_delta": 0.0004283500610860677
+      },
+      "pose_temporal_rms_m": {
+        "n": 64,
+        "mean_delta": 0.0017085523930302055
+      },
+      "near_floor_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "near_floor_fraction": {
+        "n": 64,
+        "mean_delta": -0.015408473021510875
+      },
+      "joint_penetration_gt1mm": {
+        "n": 64,
+        "mean_delta": -0.0018606506805103732
+      },
+      "joint_penetration_max_m": {
+        "n": 64,
+        "mean_delta": 0.0007530627190135419
+      },
+      "airborne_fraction": {
+        "n": 64,
+        "mean_delta": 0.01980062110184854
+      },
+      "n_fixed_stick": {
+        "n": 64,
+        "mean_delta": 0.0
+      }
+    },
+    "slide": {
+      "fixed_stick_speed_mps": {
+        "n": 64,
+        "mean_delta": 0.006060600388089104
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 64,
+        "mean_delta": 0.0011022062285592606
+      },
+      "fixed_air_height_m": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "fixed_air_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "interval_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": 0.03936307971297463
+      },
+      "interval_left_ball_height_m": {
+        "n": 64,
+        "mean_delta": -0.006697089002894545
+      },
+      "interval_left_ball_abs_height_m": {
+        "n": 64,
+        "mean_delta": -0.006124916934641073
+      },
+      "interval_left_ball_displacement_m": {
+        "n": 64,
+        "mean_delta": 0.01898741876721033
+      },
+      "interval_left_clearance_m": {
+        "n": 64,
+        "mean_delta": -0.005160665976533589
+      },
+      "outside_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": -0.00991909284935797
+      },
+      "root_path_m": {
+        "n": 64,
+        "mean_delta": 0.026724691095296293
+      },
+      "root_vertical_range_m": {
+        "n": 64,
+        "mean_delta": -0.003922385163605213
+      },
+      "pose_rms_m": {
+        "n": 64,
+        "mean_delta": 0.00018933278413626412
+      },
+      "pose_temporal_rms_m": {
+        "n": 64,
+        "mean_delta": 0.00040358683570085134
+      },
+      "near_floor_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "near_floor_fraction": {
+        "n": 64,
+        "mean_delta": -0.004714633923708611
+      },
+      "joint_penetration_gt1mm": {
+        "n": 64,
+        "mean_delta": -0.0011688519143756352
+      },
+      "joint_penetration_max_m": {
+        "n": 64,
+        "mean_delta": -0.0005493471981026232
+      },
+      "airborne_fraction": {
+        "n": 64,
+        "mean_delta": 0.009179430807804069
+      },
+      "n_fixed_stick": {
+        "n": 64,
+        "mean_delta": 0.0
+      }
+    },
+    "stick": {
+      "fixed_stick_speed_mps": {
+        "n": 64,
+        "mean_delta": -0.034636386801007876
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 64,
+        "mean_delta": -0.0003277991931801797
+      },
+      "fixed_air_height_m": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "fixed_air_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "interval_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": -0.08254963919892663
+      },
+      "interval_left_ball_height_m": {
+        "n": 64,
+        "mean_delta": -0.02324962948138515
+      },
+      "interval_left_ball_abs_height_m": {
+        "n": 64,
+        "mean_delta": -0.021179346273129337
+      },
+      "interval_left_ball_displacement_m": {
+        "n": 64,
+        "mean_delta": -0.0327071483261534
+      },
+      "interval_left_clearance_m": {
+        "n": 64,
+        "mean_delta": -0.020855256504364667
+      },
+      "outside_left_ball_speed_mps": {
+        "n": 64,
+        "mean_delta": -0.028754031858660985
+      },
+      "root_path_m": {
+        "n": 64,
+        "mean_delta": -0.08601306099444628
+      },
+      "root_vertical_range_m": {
+        "n": 64,
+        "mean_delta": -0.00990966521203518
+      },
+      "pose_rms_m": {
+        "n": 64,
+        "mean_delta": 0.0007168655448846302
+      },
+      "pose_temporal_rms_m": {
+        "n": 64,
+        "mean_delta": -0.0003773207568028472
+      },
+      "near_floor_speed_mps": {
+        "n": 64,
+        "mean_delta": NaN
+      },
+      "near_floor_fraction": {
+        "n": 64,
+        "mean_delta": 0.007960199333981536
+      },
+      "joint_penetration_gt1mm": {
+        "n": 64,
+        "mean_delta": 0.00047072635993084997
+      },
+      "joint_penetration_max_m": {
+        "n": 64,
+        "mean_delta": -0.00030585197964683175
+      },
+      "airborne_fraction": {
+        "n": 64,
+        "mean_delta": -0.008863507883841982
+      },
+      "n_fixed_stick": {
+        "n": 64,
+        "mean_delta": 0.0
+      }
+    }
+  }
+}
