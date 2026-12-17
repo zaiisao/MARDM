@@ -11,7 +11,7 @@
 - v1: **26 passed**.
 - v2.0: **18 passed, 5 preserved failures**. The five failures remain the documented v2.0 fixture defects (zero-output attention expectation, mocked sampler signature/CFG convention, mocked edit output, proxy fixture and tiny-batch fixture). No assertions were changed.
 - v2.1: **25 passed**.
-- New focused final suite: **8 passed** (first-velocity statistics, valid-length AE decode, singular geometry/nonfinite padding).
+- New focused final suite: **9 passed** (first-velocity statistics, valid-length AE decode, singular geometry/nonfinite padding, plus a 20,000-draw correlated Gaussian mean/covariance test).
 - Mutation probes: v1 **17/17 killed**; v2.1 **4/4 killed**. “Killed” means each frozen assertion rejected the injected mutation; the aligned-local mutation is rejected by a `TypeError` because its required test fixture returns no tensor in that path, so it is not counted as a strong semantic assertion kill.
 - Actual checkpoint integration ran on an NVIDIA RTX A6000 with the existing MARDM Python environment. Strict restore passed for base model, P0 raw/EMA delta, P3 posterior, AE, and J3 raw/EMA delta. Pinned checkpoint files were not updated.
 - Actual real motion subset: HumanML3D clip `005095` (68 frames, 17 tokens) and `013022` (140 frames, 35 tokens). The J3 objective produced A `-18051.7813`, B `-962.7103`, C log-evidence `-202.6573`, D `2.671634`, total `-18809.1621`; independent values for each term matched within floating-point tolerance. This is one minibatch smoke fixture, not a broad objective distribution.
@@ -46,7 +46,7 @@ A fresh subagent was started with no inherited conversation context and received
 The following original mandatory coverage remains partial or untested and blocks acceptance:
 
 1. Full analytic kinematics and foot-geometry fixture matrix, including exhaustive gradients, transformed/padded counterparts and broad shape/permutation checks.
-2. Full distribution sampling acceptance (predeclared 20k mean/covariance confidence checks), all broadcasting and parameter/input gradient cases.
+2. The added 20k correlated Gaussian sampling check passes; full coverage of every learned posterior/population parameterization, all broadcasting and parameter/input gradient cases remains incomplete.
 3. Full weak-label threshold/precedence matrix and corpus-level count validation.
 4. Extensive exact-chain/FFBS coverage across invalid/impossible chains, batch gradients, and prespecified rare-path statistical pooling; current results do not establish all these clauses.
 5. Complete diffusion/A timestep, repeated-sample, mask/reduction, replacement-rate and variable-length matrix.

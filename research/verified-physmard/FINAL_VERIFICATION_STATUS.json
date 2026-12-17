@@ -5,11 +5,12 @@
   "status": "BLOCKED",
   "acceptance_complete": false,
   "reason": "The frozen tests pass in their covered scope and confirmed inconsistencies are corrected, but individual numbered mandatory contracts remain blocked where the original range-level traceability lacks item-specific mapping/oracles; additional mandatory tests are incomplete and several metrics/contracts remain underspecified. See FINAL_TRACEABILITY.csv and FINAL_VERIFICATION_REPORT.md.",
-  "final_traceability_rows": 198,
+  "final_traceability_rows": 199,
   "coverage_status_counts": {
     "BLOCKED \u2014 family-level evidence only; item-specific acceptance needs adjudication or a dedicated oracle test": 157,
     "DIAGNOSTIC ONLY / NON-BLOCKING": 10,
-    "PASS \u2014 bounded test case": 31
+    "PASS \u2014 bounded test case": 31,
+    "PASS \u2014 bounded statistical sampling test": 1
   },
   "suite_results": {
     "frozen_v1": {
@@ -33,12 +34,13 @@
     },
     "final_focused": {
       "status": "PASS",
-      "passed": 8,
+      "passed": 9,
       "failed": 0,
       "tests": [
         "test_first_velocity_statistics.py",
         "test_ae_valid_length_decode.py",
-        "test_geometry_validation_padding.py"
+        "test_geometry_validation_padding.py",
+        "test_geometry_sampling_statistics.py"
       ]
     },
     "mutation_v1": {
@@ -51,6 +53,12 @@
       "killed": 4,
       "survived": 0,
       "note": "Aligned-local mutation test terminates by TypeError from fixture None output; not a strong semantic kill."
+    },
+    "geometry_sampling_statistical": {
+      "status": "PASS",
+      "draws_per_row": 20000,
+      "rows": 2,
+      "covariance": "full correlated 6D; analytic 5-SE bounds"
     }
   },
   "real_integration": {
@@ -79,14 +87,14 @@
   },
   "mandatory_blockers": [
     "Original KIN/GEO/SEM/OBS/B/DIST/WEAK/CHAIN/PRIOR/COND/MAR/DIFF/A/PROXY/OBJ/DATA/EVAL/P ranges assign multiple clauses per family without a per-ID clause map; individual closure needs an approved mapping and/or specific executable oracle.",
-    "20k geometry posterior sample mean/covariance statistical acceptance incomplete.",
     "Full FFBS path-frequency confidence suite with prespecified rare-bin pooling incomplete.",
     "Full diffusion/A/proxy edge-case matrices incomplete.",
     "Full HumanML3D preprocessing/split/caption audit incomplete.",
     "All historical checkpoint schemas unavailable.",
     "EMA warmup/resume boundaries incomplete.",
     "Several evaluation filter/cancellation/caption aggregation contracts are underspecified and need human adjudication.",
-    "Physical evaluation covers two real motions; this is integration evidence, not broad corpus evidence."
+    "Physical evaluation covers two real motions; this is integration evidence, not broad corpus evidence.",
+    "The statistical draw test covers two explicit Gaussians, not every learned posterior/population parameterization or real-data covariance calibration."
   ],
   "docs": {
     "report": "FINAL_VERIFICATION_REPORT.md",
