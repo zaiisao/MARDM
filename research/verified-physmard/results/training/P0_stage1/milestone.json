@@ -1,0 +1,11 @@
+{
+  "stage": "P0_contact_conditioning_updates_1_3000",
+  "status": "complete",
+  "external_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P0_stage1/checkpoint_003000.pt",
+  "checkpoint_sha256": "478371164d9a59d6aef7999ea9faee2eba94101c32105f13bc4c38ad10c5c210",
+  "resume_output_directory": "/disk4/jaehoon/physmard_verified_20261217/P0_stage1",
+  "updates": 3000,
+  "history_rows": 3000,
+  "training_configuration": "configuration.json",
+  "checkpoint_binary_not_in_git": true
+}
