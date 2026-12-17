@@ -33,6 +33,8 @@ def chain_log_partition_forward(init, frame, edge, lengths):
 def chain_log_partition(init, frame, edge, lengths):
     """Compute the exact state-marginalized log score with a parallel prefix scan."""
     t, k = frame.shape[1:]
+    if t == 1:
+        return torch.logsumexp(init + frame[:, 0], dim=-1)
     eye = torch.full((k, k), -1e9, dtype=frame.dtype, device=frame.device)
     eye.fill_diagonal_(0.0)
     step_valid = (torch.arange(1, t, device=frame.device)[None] < lengths[:, None])[..., None, None]
