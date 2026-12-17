@@ -42,14 +42,14 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--arm', choices=('Verified_P0_EMA', 'Verified_J3_EMA'), required=True)
+    parser.add_argument('--arm', choices=('Corrected_P0_EMA','Corrected_J3_EMA','Verified_P0_EMA', 'Verified_J3_EMA'), required=True)
     parser.add_argument('--p0-checkpoint', required=True)
     parser.add_argument('--p3-checkpoint', required=True)
     parser.add_argument('--p3-config', required=True)
     parser.add_argument('--j3-checkpoint')
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--batch-size', type=int, default=8)
-    parser.add_argument('--output-dir', default=str(PANEL_ARRAYS))
+    parser.add_argument('--output-dir', default='/disk4/jaehoon/physmard_verified_20261217/generated')
     args = parser.parse_args()
     device = torch.device(args.device)
     if device.type != 'cuda' or not torch.cuda.is_available():
@@ -69,11 +69,11 @@ def main():
     model = physmard_manuscript(ae_dim=512, cond_mode='text', prediction='xstart',
         use_kl=False, contact_conditioning=True, contact_attention_mode='aligned_local').to(device)
     load_generator(model, BASE, Path(args.p0_checkpoint))
-    if args.arm == 'Verified_P0_EMA':
+    if args.arm.endswith('P0_EMA'):
         posterior = P3PosteriorConditioner(args.p3_checkpoint, args.p3_config, device).posterior
     else:
         if not args.j3_checkpoint:
-            raise ValueError('--j3-checkpoint is required for Corrected_J3_EMA')
+            raise ValueError('--j3-checkpoint is required for J3 generation')
         saved = torch.load(args.j3_checkpoint, map_location='cpu', weights_only=False)
         model.load_state_dict(saved['ema_contact'], strict=False)
         ps = saved['posterior']

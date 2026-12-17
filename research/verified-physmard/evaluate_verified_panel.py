@@ -49,7 +49,7 @@ def main():
     per_motion_by_arm={}
     for arm in ARMS:
         path=(ARRAYS/'validation_reference_panel_256.npz' if arm=='recorded_validation_reference'
-              else (VERIFIED_ARRAYS/arm/'generated_dev_panel_256.npz' if arm.startswith('Verified_') else ARRAYS/arm/'generated_dev_panel_256.npz'))
+              else VERIFIED_ARRAYS/arm/'generated_dev_panel_256.npz')
         z=np.load(path,allow_pickle=False)
         norm=z['normalized_motions'].astype(np.float32)
         panel_fields=('lengths','captions','motion_ids','categories','panel_indices')
