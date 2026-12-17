@@ -2,49 +2,46 @@
 
 **Branch:** `research/verified-physmard`  
 **External run root:** `/disk4/jaehoon/physmard_verified_20261217`  
-**Status:** P3 and P0 stages 1–2 complete; P0 stage 3 running; J3 pending.
+**Status:** P3, P0 (5,000 updates), and J3 (1,000 updates) complete.
 
-## Matched baseline protocol
+## Protocol and provenance
 
-The primary baseline is the previous corrected contact-likelihood recovery run at `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217`. Source manifests and prior configuration files were inspected. The new run keeps the same base generator initializer, HumanML3D split, seeds, P0 stage schedule, J3 optimizer, learning rates, batch sizes, EMA, checkpoint schedule, and fixed 256-entry generation panel. The intentional protocol changes are the accumulated verified implementation corrections and a newly refit P3, including feature statistics computed with the historical repeat-first velocity convention. Existing trained posterior normalization buffers were not rewritten; the new P3 fit starts from its documented anatomical initialization and computes its own consistent feature statistics.
+The primary comparison is the previous corrected contact-likelihood recovery run at `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217`. Its fitted P3 was adaptation-only (0 weak-supervised epochs, 64 label-free updates); the new P3 used the historical 20-epoch weak-supervision schedule plus 64 label-free updates. It is therefore a protocol-matched P0/J3 comparison with a deliberately refit posterior, not a controlled P3-score comparison. All stages used the pinned HumanML3D split and established seeds, optimizers, learning rates, batch sizes, EMA, and update budgets. No checkpoints were added to Git.
 
-| Component | Reused settings |
-|---|---|
-| Base MARDM | `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar`; SHA-256 `20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57` |
-| Frozen AE | `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar`; SHA-256 `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79` |
-| P3 | Reference split manifest SHA-256 `0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622`; 512 train / 128 held-out motions; seed `20261204`; 20 weak-supervision epochs, 4 geometry draws, batch-feet 16; then 64 label-free updates with geometry population frozen; AdamW LR `2e-4`, weight decay `1e-4`, 4 geometry draws, weak path weight 10 during supervised epochs. |
-| P0 | Seed `2026121601`; batch 16; AdamW, contact LR `1e-4`, warmup 75, EMA `.99`; stage 1 3,000 updates, stage 2 resumes to 4,000 with conditioning-head LR `1e-5`, stage 3 resumes to 5,000. |
-| J3 | Seed `2026121601`; batch 4; 1,000 updates; AdamW; generator/posterior/tolerance LR `1e-4` / `1e-5` / `1e-6`; warmup 75; EMA `.99`; no gradient clipping; saves at 0, 100, 300, and 1,000. Objective remains `A + B_height + B_pitch + B_velocity - C + D`. |
+- **Base MARDM initializer:** `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar`, SHA-256 `20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57`.
+- **Frozen AE:** `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar`, SHA-256 `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79`.
+- **Dataset split:** train/validation IDs manifest SHA-256 `0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622`; 512 train and 128 held-out clips.
+- **P0:** seed `2026121601`, batch 16, AdamW (`betas=(0.9,0.99)`, weight decay `1e-5`), contact LR `1e-4`, 75-step warmup, EMA `.99`; 3,000 + 1,000 + 1,000 updates. The first two checkpoint metadata files label the arm `L`; the last labels it `P0`. In the actual training loop these arms take the same unshifted P3 conditioning and native reconstruction path; only `S` applies shifted contact plans. The last stage resumes the exact 4,000-update state and names the final arm `P0`.
+- **J3:** seed `2026121601`, batch 4, 1,000 updates, AdamW, generator/posterior/tolerance LRs `1e-4 / 1e-5 / 1e-6`, 75-step warmup, EMA `.99`, no clipping, checkpoints at 0, 100, 300, 1,000. Objective remains `A_VLB + B_height + B_pitch + B_velocity - C + D`.
+- **Hardware:** NVIDIA RTX A6000s in the existing MARDM environment at `/home/sogang/mnt/db_2/anaconda3/envs/MARDM`. P0 used visible GPU 0; J3 used visible GPU 3 (four A6000 devices were available and CUDA was verified with device access). The saved P3 manifest names an A6000 and `cuda:0`; its physical device index was not preserved separately.
+- Full commands/configurations are recorded in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). Full logs and periodic diagnostics are under [`results/training/`](results/training/); checkpoint paths and hashes are in [`checkpoint_manifest.json`](results/training/checkpoint_manifest.json).
 
-All training is run on GPU 0, NVIDIA RTX A6000, in `/home/sogang/mnt/db_2/anaconda3/envs/MARDM`. Checkpoint binaries and raw full logs remain outside Git; compact machine-readable histories, run manifests and checkpoint hashes are versioned under `results/training/` as stages finish.
+## P3 — refit complete
 
-## P3 — complete
+P3 completed 1,280 weak-supervised updates (20 epochs) followed by 64 label-free adaptation updates with the geometry population frozen. Held-out negative contact log partition was `-217.3755`, geometry KL `7.7708` nats, and weak-path NLL `188.7870`. Weak-label MAP agreement was `0.7543`; these heuristic labels are diagnostics, not ground truth. State occupancy 0–6 was `[0.1793, 0.5293, 0.0362, 0.1755, 0.0183, 0.0274, 0.0340]`; mean transition rate was `0.1183/frame`. The fitted checkpoint uses repeat-first-frame velocity statistics, consistent with the historical geometry encoder. Existing trained normalization buffers were not rewritten.
 
-The refit completed 1,280 weak-supervised optimizer updates and 64 label-free adaptation updates. All reported validation values were finite. The split and initialization are recorded in the external run manifest and copied P3 histories/config in `results/training/P3/`.
+Fitted tolerances (air height mean/SD, contact height SD, flat pitch SD, other pitch mean/SD, sticking/sliding/free speed SD) were respectively `0.11640 m`, `0.06904 m`, `0.02534 m`, `0.10217 rad`, `-0.42623 / 0.29864 rad`, and `0.06040 / 0.22122 / 0.49954 m/s`. Final checkpoint: `/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt`, SHA-256 `7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6`.
 
-Final held-out statistics after adaptation:
+## P0 — 5,000 updates complete
 
-- Negative contact log partition: `-217.3755`.
-- Geometry KL: `7.7708` nats.
-- Weak-path NLL: `188.7870` (weak labels are diagnostic heuristics, not ground truth).
-- Frame occupancy for states 0–6: `[0.1793, 0.5293, 0.0362, 0.1755, 0.0183, 0.0274, 0.0340]`.
-- Mean transition rate: `0.1183` per frame.
-- Weak-label MAP agreement: `0.7543`; posterior probability on weak state: `0.7333`.
-- Mean posterior geometry: `[-0.1488, -0.4421, 0.7896, -0.0949, 1.0933, -0.0982]`; mean marginal SD: `[0.0194, 0.0133, 0.0276, 0.0151, 0.0324, 0.0239]`.
-- Physical scales: air height mean `0.11640 m`, air-height SD `0.06904 m`, contact-height SD `0.02534 m`, flat-pitch SD `0.10217 rad`, other-pitch mean/SD `-0.42623 / 0.29864 rad`, stick/slide/free speed SD `0.06040 / 0.22122 / 0.49954 m/s` (checkpoint calibration; held-out estimated means are in the P3 history).
-- Framewise-argmax contact episodes (count / mean / median frames): state 1 `819 / 24.86 / 11`, state 2 `656 / 1.71 / 1`, state 3 `589 / 10.92 / 3`, state 4 `380 / 1.31 / 1`, state 5 `172 / 5.31 / 2`, state 6 `563 / 2.11 / 1`.
-- Final posterior checkpoint: `/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt`; SHA-256 `7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6`.
+The final full-history loss mean/median were `0.01679 / 0.01585`; unclipped gradient norm mean/max were `0.01210 / 0.16735`. The 5,000-update loss and gradient histories were finite. Final checkpoint: `/disk4/jaehoon/physmard_verified_20261217/P0_final_5000/checkpoint_005000.pt`, SHA-256 `91aed2d50ab36efe76cf190c00df812376716298eaa36d7ef3c8183b968c9b2c`.
 
-The previous corrected P3 held-out record is preserved under the prior experiment path: negative log partition `-391.4342`, geometry KL `17.1994`, weak-path NLL `313.7608`, and weak-label MAP agreement `0.6855`. It was an adaptation-only fit (`0` weak-supervised epochs, 64 label-free updates), whereas this requested refit uses the historical 20-epoch weak-supervision schedule plus 64 label-free updates. Feature statistics also follow the corrected first-frame convention. These P3 scores are descriptive, not a controlled same-schedule comparison. The single validation summary is not evidence of broad generalization.
+The paired contact-plan panel contains 32 motions × two seeds × five plans (natural, shifted, sticking, sliding, airborne), totaling 320 cases. Mean generated fixed-support speeds were `0.573 m/s` natural, `0.539` sticking, `0.579` sliding, `0.646` shifted, and `0.583` airborne. Paired changes from natural were `-0.035 m/s` sticking, `+0.006` sliding, `+0.009` airborne, and `+0.072` shifted. This indicates a modest sticking response and shifted-plan response, with little separation between natural, sliding, and airborne cases. It is not evidence of robust physical control. Per-case values and the intervention manifest are in [`results/evaluation/P0_interventions/`](results/evaluation/P0_interventions/); generated motion arrays remain external.
 
-## P0 — stage 1 complete
+## J3 — 1,000 updates complete
 
-The first 3,000 contact-conditioning updates completed with no nonfinite losses or gradients. Across 3,000 updates, loss mean/median were `0.01689 / 0.01591`; unclipped gradient norm mean/max were `0.00700 / 0.07766`. The update-3,000 checkpoint SHA-256 is recorded in `results/training/P0_stage1/milestone.json`; its binary remains external. Stage 2 resumes the same optimizer state and data-order/RNG state, unfreezes the conditioning head, and continues to update 4,000.
+All 100 sampled training forward/backward records were finite. No clipping occurred. The unclipped total gradient norm had mean `46,064`, median `42,096`, p95 `86,913`, and maximum `138,105`; these large, highly variable norms are a material stability/conditioning concern even though the run completed without nonfinite values. Mean logged terms were `A=-19,578.75`, `B=-1,131.13` (`B_height=-443.27`, `B_pitch=-219.71`, `B_velocity=-468.14`), `C=715.40`, `D=25.40`, and total `-21,399.88`; mean native reconstruction MSE was `0.00561`. Continuous likelihood densities can be negative in nats, so the raw mean total alone is not a physical-quality score.
 
-## P0 — stage 2 complete; stage 3 running
+Term-specific periodic gradient diagnostics (step 100 → 1,000):
 
-The head-unfreeze resume completed updates 3,001–4,000 with finite losses and gradient norms. Stage loss mean was `0.01635`; unclipped gradient norm mean/max were `0.01901 / 0.16212`. Checkpoint SHA-256 and full stage history are in `results/training/P0_stage2/`. The final 1,000 updates are running from this exact state.
+- Generator gradient norms: `A` **43,381 → 43,903**; `B` **6,556 → 3,109**. Thus A and B both reach the generator, but A remains larger by about 6.6× at step 100 and 14.1× at step 1,000.
+- Geometry-posterior norms: `B` **0.433 → 0.250**, `-C` **1,996.6 → 369.2**, and `D` **289.9 → 310.5**. B now delivers a nonzero geometry gradient, vastly above the historical `2.63e-8`, but remains about 4,600× smaller than `-C` at step 100 and 1,480× smaller at step 1,000. The historical vanishing-gradient mechanism is reduced, not fully balanced.
+- At step 100 the `A`-versus-`B` generator cosine was `0.024` overall (`-0.185` vs height, `-0.015` vs pitch, `0.044` vs velocity). At step 1,000 it was `0.012` overall (`0.059`, `-0.006`, `0.036` by physical term). Across periodic samples, total A/B cosine stayed near zero to `0.126`; component cosines vary in sign, so persistent global opposition was not observed.
+- Physical-term gradients vary considerably across the diagnostic timestep draws. Among recorded samples, generator gradient norms ranged from roughly `100–3,155` for height, `70–9,464` for pitch, and `527–16,719` for velocity; the largest individual samples included velocity at timestep 20 and pitch at timestep 15. Each timestep had only one to three diagnostic observations, so this is an anomaly screen, not a reliable timestep profile.
+- Tolerance parameters changed only slightly over J3 (for example sticking speed SD `0.06040 → 0.06036 m/s`, contact-height SD `0.02534 → 0.02532 m`). Geometry posterior/population means did move; see the 10 periodic snapshots in [`diagnostic_summary.json`](results/training/J3/diagnostic_summary.json).
 
-## P0 final stage and J3
+Raw/EMA checkpoints are outside Git: step 0 `/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_000000.pt`, step 100 `.../checkpoint_000100.pt`, step 300 `.../checkpoint_000300.pt`, step 1,000 `.../checkpoint_001000.pt` (SHA-256 values are in the checkpoint manifest). The training log is [`training_history.jsonl`](results/training/J3/training_history.jsonl).
 
-Training updates, objective-term diagnostics, per-group gradients, parameter evolution, anomaly checks, checkpoint locations and hashes will be appended here as the remaining stages complete. P0 contact-plan interventions will use newly sampled conditions from this P3 posterior. J3 diagnostics are computed every 100 updates; the instrumentation is committed separately and does not change objective or optimizer behavior.
+## Limits
+
+The refit P3 has no controlled same-schedule predecessor; P0/J3 use the requested established budgets. One 1,000-update J3 run is not evidence of broad training stability. Large gradients, remaining B-to-`-C` geometry imbalance, noisy physical terms, the modest P0 intervention response, and the fixed 256-motion evaluation limit the scientific claim. No post hoc training, loss redesign, or hyperparameter search was performed.

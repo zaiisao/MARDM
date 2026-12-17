@@ -1,0 +1,18 @@
+{
+  "arm": "Original_released_verified_decode",
+  "panel_arm": "Original_released",
+  "panel": "/home/sogang/.codex/worktrees/contact-likelihood-recovery/MARDM/research/historical-physical-evaluation/dev_panel_256.json",
+  "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+  "array": "/disk4/jaehoon/physmard_verified_20261217/generated/Original_released/generated_dev_panel_256.npz",
+  "array_sha256": "78070221a501f74bfa63660ae252903b466952e50c956c6b1f1e7d6fee62940e",
+  "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+  "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "decode": "AE.decode_for_valid_lengths; per-motion valid latent prefix; zero-padded to panel extent",
+  "MAR": 18,
+  "CFG": 4.5,
+  "temperature": 1.0,
+  "device": "NVIDIA RTX A6000",
+  "seed_protocol": "fixed panel paired_generation_seed, reset at each sorted batch"
+}

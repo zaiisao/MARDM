@@ -1,0 +1,125 @@
+{
+  "selection": "preregistered fixed panel cases",
+  "clips": [
+    {
+      "file": "ab_01.mp4",
+      "panel_index": 16,
+      "category": "running",
+      "caption": "a person runs forwards quickly.",
+      "frames": 52,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_02.mp4",
+      "panel_index": 31,
+      "category": "walking",
+      "caption": "person walking on uneven terrain by stepping up turning right thestepping down",
+      "frames": 196,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_03.mp4",
+      "panel_index": 39,
+      "category": "stationary",
+      "caption": "a person stands with left foot in front of right, leans the upper body to the right awkwardly, then straightens the upper body.",
+      "frames": 96,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_04.mp4",
+      "panel_index": 54,
+      "category": "walking",
+      "caption": "the person walked straight in front of them and then turned to the right",
+      "frames": 100,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_05.mp4",
+      "panel_index": 70,
+      "category": "jumping",
+      "caption": "jumping up and down in place.",
+      "frames": 68,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_06.mp4",
+      "panel_index": 74,
+      "category": "dancing",
+      "caption": "a person is dancing in a circle.",
+      "frames": 196,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_07.mp4",
+      "panel_index": 76,
+      "category": "jumping",
+      "caption": "a person hopping around and using both of his/her hand to hit the drum like object in a festive way.",
+      "frames": 196,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_08.mp4",
+      "panel_index": 141,
+      "category": "running",
+      "caption": "stick figure stands still before taking a few jogging steps forward",
+      "frames": 60,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_09.mp4",
+      "panel_index": 167,
+      "category": "stationary",
+      "caption": "a standing person gently sways back and forth from right foot to left foot.",
+      "frames": 196,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_10.mp4",
+      "panel_index": 179,
+      "category": "dancing",
+      "caption": "a man is executing salsa dance steps.",
+      "frames": 140,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_11.mp4",
+      "panel_index": 198,
+      "category": "dancing",
+      "caption": "a man holds his hands together in front of his chest, before dancing forward and moving his hands in small circles in front of his body.",
+      "frames": 88,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    },
+    {
+      "file": "ab_12.mp4",
+      "panel_index": 254,
+      "category": "walking",
+      "caption": "the person is walking forward and kicking around.",
+      "frames": 188,
+      "fps": 20,
+      "camera": "shared fixed orthographic x-z view",
+      "ground_plane": "y=0"
+    }
+  ]
+}

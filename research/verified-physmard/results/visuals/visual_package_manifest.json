@@ -1,0 +1,11 @@
+{
+  "selection_file": "research/historical-physical-evaluation/results/video_selection_preregistered.json",
+  "clips": 12,
+  "archive": "research/verified-physmard/results/visuals/verified_visual_comparisons.zip",
+  "archive_sha256": "577b7557e604aaccabda7156e88b8da60236d97deda38fd4406f284e49f0513d",
+  "archive_size_bytes": 9666780,
+  "clip_manifest_sha256": "c79098fb9482c5f2f86b9b9b175b8748eb53b7deaee10e89f1c275e8bf978ff2",
+  "answer_key_separate": true,
+  "answer_key": "research/verified-physmard/results/visuals/ANSWER_KEY.json",
+  "answer_key_sha256": "12220ae84f4a81e8a750b895d3cd82a75bffb32878aab38104c0fdf398d17694"
+}
