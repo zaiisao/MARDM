@@ -61,8 +61,10 @@ blinded or independently verified.
    Provide that session only `physmard_blind_author.zip`; do not mount either
    repository, historical experiment files, coordinator materials, previous
    conversations, credentials, connectors or shared project directories. The
-   author must return a frozen test archive, input/access attestation, suite
-   hash and manifest before any target execution.
+   author must send the frozen suite directly to a verifier-only store, along
+   with an input/access attestation, suite hash and manifest. The coordinator
+   should receive only the attestation and hashes; role I must not receive or
+   access the suite.
 2. **Role S — specification review:** after isolation is arranged, review the
    coordinator's source-aware ambiguity ledger against the pinned source and
    manuscript. Freeze a versioned sanitized specification and ABI for T. Keep
@@ -71,10 +73,15 @@ blinded or independently verified.
    until S freezes the public ABI and T seals the independent suite. Work only
    on `research/verified-physmard`; commit behavior-preserving extractions
    separately from confirmed N-contract fixes.
-4. **Role V — verification:** after both freezes, run the unchanged suite
-   against the pinned baseline first, preserve all first-run artifacts, then
-   verify the frozen implementation and curated mutants. Classify normative
-   failures separately from physical-desirability/Q findings.
+4. **Role V — verification:** receive the suite in a workspace inaccessible to
+   role I. After both freezes, run the unchanged suite against the pinned
+   baseline first, preserve all first-run artifacts, then verify the frozen
+   implementation and curated mutants. Give role I only contract-ID failure
+   summaries, not hidden test source, oracles, fixtures or expected values.
+   Classify normative failures separately from physical-desirability/Q
+   findings.
 
-When the frozen Role T artifact and an isolation attestation are supplied, the
-campaign can resume from G0/G1 without modifying the recovery branch.
+When an isolated Role T session, verifier-only suite store and an isolation
+attestation are supplied, the campaign can resume from G0/G1 without modifying
+the recovery branch. Those controls must remain separate through the I/V
+handoff; this shared-workspace session cannot enforce them itself.
