@@ -1,0 +1,23 @@
+{
+  "posterior_identity": "P3_label_free_anatomically_anchored_adaptation",
+  "weak_path_likelihood_weight": 0.0,
+  "posterior_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt",
+  "posterior_checkpoint_sha256": "7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6",
+  "calibration_identity": "corrected-contact-transition P3; refit from anatomical initialization",
+  "physical_calibration": {
+    "air_height_mean": 0.11639633029699326,
+    "air_height_sd": 0.0690373033285141,
+    "contact_height_sd": 0.02533666044473648,
+    "flat_pitch_sd": 0.10216745734214783,
+    "other_pitch_mean": -0.4262312352657318,
+    "other_pitch_sd": 0.2986377477645874,
+    "stick_speed_sd": 0.06040322408080101,
+    "slide_speed_sd": 0.2212180495262146,
+    "free_speed_sd": 0.4995376169681549
+  },
+  "transition_semantics": "stick self transitions 1,3,5; slide remaining same-region non-air transitions; free otherwise",
+  "stage1_weak_supervision_weight": 10.0,
+  "stage1_epochs": 20,
+  "stage2_updates": 64,
+  "geometry_measurement_stop_gradient_in_B": true
+}
