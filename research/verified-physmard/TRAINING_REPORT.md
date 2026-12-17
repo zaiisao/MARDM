@@ -32,9 +32,10 @@ Final held-out statistics after adaptation:
 - Weak-label MAP agreement: `0.7543`; posterior probability on weak state: `0.7333`.
 - Mean posterior geometry: `[-0.1488, -0.4421, 0.7896, -0.0949, 1.0933, -0.0982]`; mean marginal SD: `[0.0194, 0.0133, 0.0276, 0.0151, 0.0324, 0.0239]`.
 - Physical scales: air height mean `0.11640 m`, air-height SD `0.06904 m`, contact-height SD `0.02534 m`, flat-pitch SD `0.10217 rad`, other-pitch mean/SD `-0.42623 / 0.29864 rad`, stick/slide/free speed SD `0.06040 / 0.22122 / 0.49954 m/s` (checkpoint calibration; held-out estimated means are in the P3 history).
+- Framewise-argmax contact episodes (count / mean / median frames): state 1 `819 / 24.86 / 11`, state 2 `656 / 1.71 / 1`, state 3 `589 / 10.92 / 3`, state 4 `380 / 1.31 / 1`, state 5 `172 / 5.31 / 2`, state 6 `563 / 2.11 / 1`.
 - Final posterior checkpoint: `/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt`; SHA-256 `7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6`.
 
-The previous corrected P3 held-out record is preserved under the prior experiment path. Its scores are not treated as a retrained matched control: the current fit uses the newly corrected feature-statistics path and the full documented P3 schedule. The single validation summary is not evidence of broad generalization.
+The previous corrected P3 held-out record is preserved under the prior experiment path: negative log partition `-391.4342`, geometry KL `17.1994`, weak-path NLL `313.7608`, and weak-label MAP agreement `0.6855`. It was an adaptation-only fit (`0` weak-supervised epochs, 64 label-free updates), whereas this requested refit uses the historical 20-epoch weak-supervision schedule plus 64 label-free updates. Feature statistics also follow the corrected first-frame convention. These P3 scores are descriptive, not a controlled same-schedule comparison. The single validation summary is not evidence of broad generalization.
 
 ## P0 and J3
 
