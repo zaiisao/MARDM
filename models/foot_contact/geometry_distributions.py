@@ -37,12 +37,21 @@ def geometry_draw(mu, chol, epsilon):
 
 def geometry_features(ankle, toe, lengths, feature_mean, feature_sd):
     """Build standardized 15D encoder features and the valid-frame mask."""
-    d, n, _, pitch = foot_frame(ankle, toe)
-    velocity = (ankle[:, 1:, :][..., [0, 2]] - ankle[:, :-1, :][..., [0, 2]]) * FPS
-    velocity = torch.cat((velocity[:, :1], velocity), dim=1)
-    features = torch.cat((ankle, toe, d, n, pitch, velocity), dim=-1)
-    features = (features - feature_mean) / feature_sd
+    if ankle.ndim != 3 or toe.shape != ankle.shape or ankle.shape[-1] != 3:
+        raise ValueError("ankle and toe must have matching [B, F, 3] shapes")
+    lengths = torch.as_tensor(lengths, device=ankle.device, dtype=torch.long)
+    if lengths.shape != (ankle.shape[0],) or (lengths < 2).any() or (lengths > ankle.shape[1]).any():
+        raise ValueError("geometry encoder lengths must be in [2, F]")
     valid = torch.arange(ankle.shape[1], device=ankle.device)[None] < lengths[:, None]
+    safe_ankle = torch.where(valid[..., None], ankle, torch.zeros_like(ankle))
+    unit_x = torch.zeros_like(safe_ankle)
+    unit_x[..., 0] = 1.0
+    safe_toe = torch.where(valid[..., None], toe, safe_ankle + unit_x)
+    d, n, _, pitch = foot_frame(safe_ankle, safe_toe)
+    velocity = (safe_ankle[:, 1:, :][..., [0, 2]] - safe_ankle[:, :-1, :][..., [0, 2]]) * FPS
+    velocity = torch.cat((velocity[:, :1], velocity), dim=1)
+    features = torch.cat((safe_ankle, safe_toe, d, n, pitch, velocity), dim=-1)
+    features = (features - feature_mean) / feature_sd
     return features, valid
 
 

@@ -43,9 +43,21 @@ class PhysicalObservationLikelihoodMixin:
 
     def compatibility(self, ankle, toe, geometry, lengths, scales=None, ground_height=0.0):
         """Return normalized frame and edge observation log densities for a geometry draw."""
+        if ankle.ndim != 3 or toe.shape != ankle.shape or ankle.shape[-1] != 3:
+            raise ValueError("ankle and toe must have matching [B, F, 3] shapes")
         b, t = ankle.shape[:2]
-        points = support_point_positions(ankle, toe, geometry)
-        _, _, _, pitch = foot_frame(ankle, toe)
+        lengths = torch.as_tensor(lengths, device=ankle.device, dtype=torch.long)
+        if lengths.shape != (b,) or (lengths < 1).any() or (lengths > t).any():
+            raise ValueError("likelihood lengths must be in [1, F]")
+        if geometry.shape != (b, 6):
+            raise ValueError("geometry must have shape [B, 6]")
+        valid = torch.arange(t, device=ankle.device)[None] < lengths[:, None]
+        safe_ankle = torch.where(valid[..., None], ankle, torch.zeros_like(ankle))
+        unit_x = torch.zeros_like(safe_ankle)
+        unit_x[..., 0] = 1.0
+        safe_toe = torch.where(valid[..., None], toe, safe_ankle + unit_x)
+        points = support_point_positions(safe_ankle, safe_toe, geometry)
+        _, _, _, pitch = foot_frame(safe_ankle, safe_toe)
         # states 0..4 use ball/pad; states 5..6 use toe tip
         support_ids = torch.tensor([1, 1, 1, 1, 1, 2, 2], device=ankle.device)
         heights = points[..., 1][:, :, support_ids] - float(ground_height)
@@ -73,7 +85,7 @@ class PhysicalObservationLikelihoodMixin:
         sd = torch.where(stick, sc['stick_speed_sd'], torch.where(slide, sc['slide_speed_sd'], sc['free_speed_sd']))
         edge_ll = Normal(0., sd[None, None, :, :, None]).log_prob(vi[:, :, None]).sum(-1)
         # Zero first-frame velocity is represented by no edge term at t=1.
-        frame = frame * (torch.arange(t, device=ankle.device)[None, :, None] < lengths[:, None, None])
+        frame = frame * valid[:, :, None]
         edge_ll = edge_ll * (torch.arange(t - 1, device=ankle.device)[None, :, None, None] + 1 < lengths[:, None, None, None])
         return frame, edge_ll
 

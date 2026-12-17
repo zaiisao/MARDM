@@ -31,8 +31,14 @@ NUM_STATES = len(FootState)
 
 def foot_frame(ankle, toe):
     """Return ankle-to-toe direction, perpendicular-up direction, length and angle per frame."""
+    if ankle.shape != toe.shape or ankle.ndim < 1 or ankle.shape[-1] != 3:
+        raise ValueError("ankle and toe must have matching [..., 3] shapes")
+    if not torch.isfinite(ankle).all() or not torch.isfinite(toe).all():
+        raise ValueError("valid ankle and toe coordinates must be finite")
     d = toe - ankle
     length = torch.linalg.vector_norm(d, dim=-1, keepdim=True)
+    if (length == 0).any():
+        raise ValueError("ankle-to-toe direction is undefined for zero-length feet")
     ankle_to_toe_direction = d / length
     world_up = torch.zeros_like(ankle_to_toe_direction)
     world_up[..., 1] = 1.0
@@ -45,6 +51,8 @@ def foot_frame(ankle, toe):
     upward_perpendicular_length = torch.linalg.vector_norm(
         world_up_perpendicular_to_foot, dim=-1, keepdim=True
     )
+    if (upward_perpendicular_length == 0).any():
+        raise ValueError("perpendicular-up direction is undefined for vertical feet")
     upward_perpendicular_direction = world_up_perpendicular_to_foot / upward_perpendicular_length
     ankle_to_toe_angle = torch.asin(ankle_to_toe_direction[..., 1:2])
     return ankle_to_toe_direction, upward_perpendicular_direction, length, ankle_to_toe_angle
@@ -55,6 +63,8 @@ def support_point_positions(ankle, toe, geom):
 
     Each geometry point has offsets (ankle-to-toe, upward-perpendicular), measured in foot lengths.
     """
+    if geom.shape[-1] != GEOMETRY_DIM or not torch.isfinite(geom).all():
+        raise ValueError("foot geometry must be finite with six coordinates per foot")
     ankle_to_toe_direction, upward_perpendicular_direction, length, _ = foot_frame(ankle, toe)
     coeff = geom.view(-1, 1, 3, 2)
     offset = (
@@ -70,6 +80,8 @@ def flat_ankle_to_toe_angle(geom):
     A point (a, b) sits at height L (a sin(angle) + b cos(angle)) above the ankle, so heel and pad are level when
     tan(angle) = -(b_heel - b_pad) / (a_heel - a_pad).
     """
+    if geom.shape[-1] != GEOMETRY_DIM or not torch.isfinite(geom).all():
+        raise ValueError("foot geometry must be finite with six coordinates per foot")
     g = geom.view(-1, 3, 2)
 
     heel_normal, pad_normal = g[:, SupportPoint.HEEL, 1], g[:, SupportPoint.PAD, 1]
@@ -77,6 +89,8 @@ def flat_ankle_to_toe_angle(geom):
 
     normal_difference = heel_normal - pad_normal
     along_difference = heel_along - pad_along
+    if (along_difference == 0).any():
+        raise ValueError("flat pitch is undefined when heel and pad coordinates coincide")
 
     return torch.atan(-normal_difference / along_difference)
 
