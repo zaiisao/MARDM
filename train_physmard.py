@@ -148,6 +148,7 @@ def main():
     p.add_argument('--device', default='cuda:0')
     p.add_argument('--seed', type=int, default=2026121601)
     p.add_argument('--num-workers', type=int, default=4)
+    p.add_argument('--c-pidm', type=float, default=None, help='Enable timestep-dependent B with this fixed coefficient; omit for constant variance')
     p.add_argument('--diagnostics-every', type=int, default=100)
     args = p.parse_args()
     device = torch.device(args.device)
@@ -183,7 +184,7 @@ def main():
     optimizer = AdamW(params, betas=(0.9, 0.99), weight_decay=1e-5)
     out = Path(args.output); out.mkdir(parents=True, exist_ok=False)
     training_config = {
-        'arm': args.arm, 'dataset_dir': args.dataset_dir,
+        'arm': args.arm, 'c_pidm': args.c_pidm, 'dataset_dir': args.dataset_dir,
         'base_checkpoint': args.base_checkpoint,
         'base_checkpoint_sha256': sha256_file(args.base_checkpoint),
         'p0_checkpoint': args.p0_checkpoint,
@@ -242,7 +243,7 @@ def main():
                 _, metrics, a, b = model.forward_loss(latent, captions, lengths // 4,
                     decoder=lambda z: ae.decode_for_valid_lengths(z, lengths // 4),
                     mean=mean, std=std, geometry=geom,
-                    contact_states=states, contact_calibration=posterior.scales(), return_terms=True)
+                    contact_states=states, contact_calibration=posterior.scales(), return_terms=True, c_pidm=args.c_pidm)
                 reconstruction_mse = metrics['native_reconstruction_mse']
             else:
                 a = model.forward_loss(latent, captions, lengths // 4,
@@ -308,6 +309,10 @@ def main():
                       'finite_forward_backward': True,
                       'measurement_log_partition': float(posterior_diagnostics['measurement_log_partition']),
                       'geometry_kl_raw': float(posterior_diagnostics['geometry_kl_raw'])}
+            if args.arm in ('J1', 'J3'):
+                record['unweighted_physical_nll'] = float(metrics['unweighted_physical_nll'])
+                record['physical_quadratic_energy'] = float(metrics['physical_quadratic_energy'])
+                record['physics_timesteps'] = metrics['physics_timesteps'].cpu().tolist()
             if args.arm == 'J3':
                 for key, label in (("contact_height_nll_graph", "B_height"),
                                    ("contact_pitch_nll_graph", "B_pitch"),
