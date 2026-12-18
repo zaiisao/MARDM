@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Paired stationary-motion contact-plan diagnostic for Verified J3 EMA."""
-import argparse, hashlib, importlib.util, json, random, sys, zipfile
+import argparse, hashlib, importlib.util, json, random, sys, textwrap, zipfile
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -27,9 +27,11 @@ DATA=Path('/disk4/jaehoon/HumanML3D')
 BASE=Path('/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar')
 TARGETS=((39,'001212','ab_03'),(167,'M010213','ab_09'))
 ARMS=('A_original_prior','B_flat_sticking','C_flat_sliding')
-ARM_LABELS=('A  Original sampled plan','B  Flat sticking (state 1)','C  Flat sliding (state 2)')
+ARM_LABELS=('A  Original sampled plan','B  Flat sticking (state 1)','C  Flat sliding (state 2)','Recorded reference')
 FPS=20.0
 EDGES=[(0,1),(0,2),(0,3),(1,4),(2,5),(3,6),(4,7),(5,8),(6,9),(9,10),(9,11),(9,12),(12,13),(12,14),(12,15),(13,16),(14,17),(16,18),(17,19),(18,20),(19,21)]
+STATE_NAMES=('Airborne','Flat stick','Flat slide','Forefoot stick','Forefoot slide','Toe-tip stick','Toe-tip slide')
+STATE_COLORS=('#7f8790','#20834a','#d1495b','#2878b5','#ef8a24','#8052a5','#d34ab7')
 
 def sha256(path):
     h=hashlib.sha256()
@@ -226,55 +228,125 @@ def frame_rows(case,arm,length,cond,prior,analysis,metrics):
 def project(points):return np.stack((points[...,0]-.35*points[...,2],points[...,1]+.35*points[...,2]),axis=-1)
 
 def render_case(case,out,analysis,metrics,length):
-    allj=np.concatenate([analysis[k]['joints'] for k in ARMS],axis=0);bp=project(allj)
+    keys=(*ARMS,'recorded_reference')
+    allj=np.concatenate([analysis[k]['joints'] for k in keys],axis=0);bp=project(allj)
     lo=bp.min(axis=(0,1))-np.array([.3,.25]);hi=bp.max(axis=(0,1))+np.array([.3,.25])
-    ap=np.concatenate([analysis[k]['points'].transpose(1,0,2,3) for k in ARMS],axis=0);fp=project(ap)
+    ap=np.concatenate([analysis[k]['points'].transpose(1,0,2,3) for k in keys],axis=0);fp=project(ap)
     flo=fp.min(axis=(0,1,2))-np.array([.18,.15]);fhi=fp.max(axis=(0,1,2))+np.array([.18,.15])
-    fig,axes=plt.subplots(3,2,figsize=(10.8,19.2),dpi=100);colors=('#3b78b4','#278658','#c14953')
-    feet_colors=('#2f69b0','#cf5a44');artists=[];caption=case['caption'][:82]
-    for ai,arm in enumerate(ARMS):
-        j=analysis[arm]['joints'];p=analysis[arm]['points'];ax=axes[ai,0]
+    fig,axes=plt.subplots(5,2,figsize=(12,29),dpi=100,gridspec_kw={'height_ratios':[1,1,1,1,.66]})
+    arm_colors=('#3b78b4','#278658','#c14953','#59636e');artists=[];caption=textwrap.fill(case['caption'],width=66)
+    def state_text(state):return '—' if state is None or int(state)<0 else f'{int(state)} {STATE_NAMES[int(state)]}'
+    def point_index(state):return 1 if state<5 else 2
+    for ai,key in enumerate(keys):
+        j=analysis[key]['joints'];p=analysis[key]['points'];post=analysis[key]['j3_probs'].reshape(2,length,7)
+        cond=case['states_by_arm'].get(key);ax=axes[ai,0]
         ax.set_xlim(lo[0],hi[0]);ax.set_ylim(lo[1],hi[1]);ax.set_aspect('equal');ax.grid(alpha=.14)
-        ax.set_title(ARM_LABELS[ai],fontsize=16,fontweight='bold',loc='left');ax.set_ylabel('Full body • projected height/depth')
-        lines=[ax.plot([],[],color=colors[ai],lw=2.4)[0] for _ in EDGES];body=ax.scatter([],[],s=15,c=colors[ai],zorder=4)
+        ax.set_title(ARM_LABELS[ai],fontsize=15,fontweight='bold',loc='left');ax.set_ylabel('Full body • projected height/depth')
+        lines=[ax.plot([],[],color=arm_colors[ai],lw=2.3)[0] for _ in EDGES];body=ax.scatter([],[],s=14,c=arm_colors[ai],zorder=4)
         f=axes[ai,1];f.set_xlim(flo[0],fhi[0]);f.set_ylim(flo[1],fhi[1]);f.set_aspect('equal');f.grid(alpha=.15)
-        f.set_title('Feet • support-point trajectories',fontsize=13);f.set_xlabel('Projected horizontal position');f.set_ylabel('Projected height/depth')
-        # Fixed ground plane y=0 grid, identical in all six views.
+        f.set_title('Anatomical support points • inferred state color',fontsize=12);f.set_xlabel('Projected horizontal position');f.set_ylabel('Projected height/depth')
         xlo,xhi=np.percentile(j[...,0],[1,99]);zlo,zhi=np.percentile(j[...,2],[1,99])
         for gx in np.linspace(xlo,xhi,6):
             q=project(np.asarray([[gx,0,zlo],[gx,0,zhi]]));ax.plot(q[:,0],q[:,1],color='#bdbdbd',lw=.6,zorder=0);f.plot(q[:,0],q[:,1],color='#bdbdbd',lw=.6,zorder=0)
         for gz in np.linspace(zlo,zhi,6):
             q=project(np.asarray([[xlo,0,gz],[xhi,0,gz]]));ax.plot(q[:,0],q[:,1],color='#bdbdbd',lw=.6,zorder=0);f.plot(q[:,0],q[:,1],color='#bdbdbd',lw=.6,zorder=0)
-        ax.text(.015,.02,'Ground plane y=0',transform=ax.transAxes,fontsize=10,color='#555555')
-        traces=[f.plot([],[],color=c,lw=2,alpha=.72)[0] for c in feet_colors];current=[f.scatter([],[],s=55,c=c,edgecolors='black',zorder=5) for c in feet_colors]
-        txt=ax.text(.015,.975,'',transform=ax.transAxes,va='top',fontsize=10,
-            bbox=dict(facecolor='white',alpha=.88,edgecolor='#cccccc',pad=4))
-        artists.append((lines,body,traces,current,txt))
-    title=fig.suptitle(f'{case["motion_id"]} • {caption}',fontsize=14,fontweight='bold',y=.996)
-    fig.tight_layout(rect=(0,.004,1,.975));path=out/f'{case["case_label"]}_A_B_C.mp4'
-    writer=FFMpegWriter(fps=20,codec='libx264',bitrate=2600,extra_args=['-pix_fmt','yuv420p'])
+        ax.text(.015,.02,'Ground plane y=0',transform=ax.transAxes,fontsize=9,color='#555555')
+        traces=[[f.plot([],[],color=STATE_COLORS[0],lw=2.2,alpha=.8)[0] for _ in range(3)] for _ in range(2)]
+        point_artists=[f.scatter([],[],s=48,c='#777777',edgecolors='white',linewidths=.7,zorder=5) for _ in range(6)]
+        active_rings=[f.scatter([],[],s=100,facecolors='none',edgecolors='black',linewidths=1.3,zorder=6) for _ in range(2)]
+        txt=ax.text(.015,.975,'',transform=ax.transAxes,va='top',fontsize=9.3,family='monospace',
+            bbox=dict(facecolor='white',alpha=.92,edgecolor='#cccccc',pad=4))
+        artists.append((lines,body,traces,point_artists,active_rings,txt))
+    # Two synchronized timelines. Filled circles are J3 MAP states and hollow squares are supplied conditions.
+    timeline_artists=[];time_axis=np.arange(length)/FPS
+    for foot,axis in enumerate(axes[4]):
+        axis.set_xlim(0,max(time_axis[-1],.1));axis.set_ylim(3.65,-.65);axis.set_yticks(range(4));axis.set_yticklabels(('A sampled','B sticking','C sliding','Reference'))
+        axis.set_xlabel('Time (s)');axis.set_title(('Left foot' if foot==0 else 'Right foot')+' • contact-state timeline',fontsize=12)
+        axis.grid(axis='x',alpha=.18);axis.set_xticks(np.arange(0,length/FPS+1e-4,1.0))
+        cursor=axis.axvline(0,color='black',lw=1.5,zorder=8)
+        for ai,key in enumerate(keys):
+            probs=analysis[key]['j3_probs'].reshape(2,length,7)[foot]
+            maps=probs.argmax(-1);ys=np.full(length,ai,dtype=float)
+            axis.scatter(time_axis,ys,c=[STATE_COLORS[int(s)] for s in maps],s=14,marker='o',linewidths=0,zorder=3)
+            cond=case['states_by_arm'].get(key)
+            if cond is not None:
+                cs=np.asarray(cond)[foot,:length]
+                axis.scatter(time_axis,ys+.19,facecolors='none',edgecolors=[STATE_COLORS[int(s)] for s in cs],s=22,marker='s',linewidths=.8,zorder=4)
+        axis.set_ylim(3.65,-.65);axis.set_yticks(range(4));axis.set_yticklabels(('A sampled','B sticking','C sliding','Reference'))
+        timeline_artists.append(cursor)
+    handles=[plt.Line2D([0],[0],marker='o',color='none',markerfacecolor=STATE_COLORS[s],markersize=7,label=f'{s} {STATE_NAMES[s]}') for s in range(7)]
+    handles += [plt.Line2D([0],[0],marker='o',color='none',markerfacecolor='#444444',markersize=6,label='J3 MAP'),
+        plt.Line2D([0],[0],marker='s',color='#444444',markerfacecolor='none',markersize=6,label='Conditioned state (offset)')]
+    fig.legend(handles=handles,ncol=5,loc='lower center',bbox_to_anchor=(.5,.001),frameon=False,fontsize=9)
+    title=fig.suptitle(f'{case["motion_id"]} • {caption}\nFrame 1/{length} • 20 fps',fontsize=13,fontweight='bold',y=.997)
+    fig.tight_layout(rect=(0,.045,1,.945));path=out/f'{case["case_label"]}_A_B_C_annotated.mp4'
+    writer=FFMpegWriter(fps=20,codec='libx264',bitrate=3200,extra_args=['-pix_fmt','yuv420p'])
     with writer.saving(fig,str(path),dpi=100):
         for t in range(length):
-            title.set_text(f'{case["motion_id"]} • {caption} • {t+1}/{length} at 20 fps')
-            for ai,arm in enumerate(ARMS):
-                j=analysis[arm]['joints'];p=analysis[arm]['points'];cond=case['states_by_arm'][arm]
-                post=analysis[arm]['j3_probs'].reshape(2,length,7);b6=analysis[arm]['b6_probs'];lines,body,traces,current,txt=artists[ai]
-                q=project(j[t]);
+            title.set_text(f'{case["motion_id"]} • {caption}\nFrame {t+1}/{length} • 20 fps')
+            for ai,key in enumerate(keys):
+                j=analysis[key]['joints'];p=analysis[key]['points'];post=analysis[key]['j3_probs'].reshape(2,length,7)
+                cond=case['states_by_arm'].get(key);lines,body,traces,point_artists,active_rings,txt=artists[ai]
+                q=project(j[t])
                 for k,(a,b) in enumerate(EDGES):lines[k].set_data(q[[a,b],0],q[[a,b],1])
                 body.set_offsets(q);overlay=[]
                 for foot,name in ((0,'L'),(1,'R')):
-                    cs='—' if cond is None else str(int(cond[foot,t]));jm=int(post[foot,t].argmax());bm=int(b6[foot,t].argmax())
-                    state=(int(cond[foot,t]) if cond is not None else jm);idx=2 if state>=5 else 1
-                    sp=float(np.linalg.norm(metrics[arm]['support_horizontal_velocity_m_s'][foot,t,idx])*100)
-                    overlay.append(f'{name} cond {cs} | J3 {jm} B6 {bm} | {sp:.1f} cm/s')
-                    start=max(0,t-int(FPS));trace=project(p[foot,start:t+1,idx]);traces[foot].set_data(trace[:,0],trace[:,1])
-                    current[foot].set_offsets(project(p[foot,t,idx][None]))
-                txt.set_text('\n'.join(overlay));writer.grab_frame()
+                    probs=post[foot,t];state=int(probs.argmax());confidence=float(probs[state]);grounded=float(1-probs[0])
+                    cstate=None if cond is None else int(cond[foot,t]);idx=point_index(state)
+                    velocity=metrics[key]['support_horizontal_velocity_m_s'][foot,t,idx]
+                    speed=float(np.linalg.norm(velocity)*100);height=float(p[foot,t,idx,1]*1000)
+                    if cstate is None:cond_support_speed=None;warn=False
+                    elif cstate in (1,3,5):
+                        cidx=point_index(cstate);cond_support_speed=float(np.linalg.norm(metrics[key]['support_horizontal_velocity_m_s'][foot,t,cidx])*100)
+                        warn=cond_support_speed>5.0
+                    else:cond_support_speed=None;warn=False
+                    prefix='⚠ ' if warn else '  '
+                    overlay.append(f'{prefix}{name} cond {state_text(cstate)}')
+                    overlay.append(f'   J3 {state_text(state)}  conf {confidence:.2f}  grounded {grounded:.2f}')
+                    extra=f'   support {speed:5.1f} cm/s  height {height:6.1f} mm'
+                    if warn:extra+=f'  STICK >5 ({cond_support_speed:.1f})'
+                    overlay.append(extra)
+                    start=max(0,t-int(FPS))
+                    for landmark in range(3):
+                        trace=project(p[foot,start:t+1,landmark]);traces[foot][landmark].set_color(STATE_COLORS[state]);traces[foot][landmark].set_data(trace[:,0],trace[:,1])
+                        point_artists[foot*3+landmark].set_offsets(project(p[foot,t,landmark][None]));point_artists[foot*3+landmark].set_color(STATE_COLORS[state])
+                    active_rings[foot].set_offsets(project(p[foot,t,idx][None]))
+                txt.set_text('\n'.join(overlay))
+            for cursor in timeline_artists:cursor.set_xdata([time_axis[t],time_axis[t]])
+            fig.texts[0].set_color('black')
+            writer.grab_frame()
     plt.close(fig);return path
+
+def render_saved_outputs(out):
+    saved=np.load(out/'stationary_counterfactual_motions.npz',allow_pickle=False)
+    summary=json.loads((out/'sampling_and_motion_summary.json').read_text())['cases']
+    vdir=out/'videos';vdir.mkdir(exist_ok=True);videos=[]
+    arm_keys=(*ARMS,'recorded_reference')
+    for ci,case in enumerate(summary):
+        length=int(saved['lengths'][ci]);analysis={};metrics={}
+        for ai,key in enumerate(arm_keys):
+            analysis[key]={'joints':saved['world_joints'][ci,ai,:length],
+                'points':saved['support_points'][ci,ai,:,:length],
+                'j3_probs':saved['fitted_j3_state_probabilities'][ci,ai,:,:length].reshape(2*length,7),
+                'b6_probs':saved['b6_state_probabilities'][ci,ai,:,:length].reshape(2*length,7)}
+            raw=saved['conditioning_states'][ci,ai,:,:length]
+            cond=None if key=='recorded_reference' else raw
+            metrics[key]=run_condition_metrics(cond,analysis[key]['points'],analysis[key]['joints'])
+        case['states_by_arm']={key:(None if key=='recorded_reference' else saved['conditioning_states'][ci,ai,:,:length])
+            for ai,key in enumerate(arm_keys)}
+        videos.append(render_case(case,vdir,analysis,metrics,length))
+        print(f'{case["case_label"]}: rendered {length} frames with J3 annotations and recorded reference',flush=True)
+    with zipfile.ZipFile(out/'stationary_contact_videos_annotated.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for path in videos:z.write(path,path.name)
+    return videos
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--device',default='cuda:0');ap.add_argument('--output',default=str(ROOT/'research/stationary-contact-diagnostic'))
-    args=ap.parse_args();device=torch.device(args.device)
+    ap.add_argument('--render-existing',action='store_true',help='Render saved arrays and diagnostic results without loading models or regenerating motion.')
+    args=ap.parse_args();out=Path(args.output)
+    if args.render_existing:
+        render_saved_outputs(out);return
+    device=torch.device(args.device)
     if device.type!='cuda' or not torch.cuda.is_available():raise RuntimeError(f'CUDA unavailable: {device}')
     torch.cuda.set_device(device);torch.set_num_threads(4)
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True);vdir=out/'videos';vdir.mkdir(exist_ok=True)
