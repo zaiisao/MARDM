@@ -39,10 +39,10 @@ Differences are P0 minus J3 under the same prescribed conditions and common J3 c
 
 | Conditions | CFG | Total physical NLL difference, nats/observation (95% CI) | Motions improved | Sticking speed difference, cm/s (95% CI) | Root speed difference, m/s (95% CI) | Local-joint velocity difference, m/s (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|
-| Teacher | 1 | 11.13 [5.81, 16.28] | 84.4% | 0.142 [0.095, 0.192] | 0.135 [0.094, 0.181] | 0.087 [0.070, 0.105] |
-| Teacher | 4.5 | 7.51 [-7.46, 27.54] | 45.3% | 0.018 [-0.048, 0.084] | 0.056 [0.010, 0.111] | -0.007 [-0.035, 0.020] |
-| Text prior | 1 | 14.98 [9.45, 21.53] | 82.8% | 0.159 [0.114, 0.205] | 0.147 [0.103, 0.193] | 0.090 [0.072, 0.108] |
-| Text prior | 4.5 | 14.28 [-0.82, 34.91] | 54.7% | 0.062 [-0.002, 0.133] | 0.065 [0.016, 0.127] | 0.010 [-0.018, 0.035] |
+| Teacher | 1 | 11.13 [5.81, 16.28] | 84.4% | 14.18 [9.53, 19.17] | 0.135 [0.094, 0.181] | 0.087 [0.070, 0.105] |
+| Teacher | 4.5 | 7.51 [-7.46, 27.54] | 45.3% | 1.82 [-4.78, 8.42] | 0.056 [0.010, 0.111] | -0.007 [-0.035, 0.020] |
+| Text prior | 1 | 14.98 [9.45, 21.53] | 82.8% | 15.86 [11.41, 20.48] | 0.147 [0.103, 0.193] | 0.090 [0.072, 0.108] |
+| Text prior | 4.5 | 14.28 [-0.82, 34.91] | 54.7% | 6.21 [-0.19, 13.27] | 0.065 [0.016, 0.127] | 0.010 [-0.018, 0.035] |
 
 The large CFG 4.5 confidence intervals and motion-improvement fractions near one half indicate substantial heterogeneity. The mean alone would overstate the consistency of transfer. At CFG 1, J3 has lower sticking speed on average, but it also has lower root and local-joint velocity. The supplied measures cannot attribute the full physical-NLL change to improved coordination. At CFG 4.5, sticking-speed and local-motion differences are not resolved by these intervals.
 
@@ -79,3 +79,8 @@ An audit while assembling this study found that row D in the earlier stationary-
 - `physical_likelihood_transfer_results.zip` — compact numerical package for offline review.
 
 Large input checkpoints and motion arrays remain external. Their paths and hashes are recorded in the manifest.
+
+
+### Speed-unit correction
+
+A final audit found that the per-motion `sticking_speed_cm_s` summary field had been calculated in m/s but labeled cm/s. The frame-level speed arrays and exceedance fractions already use cm/s. The saved summary values, aggregates, and paired speed differences have now been converted by 100, and this table has been corrected. This correction changes only the reported speed units and does not affect likelihoods, model outputs, threshold fractions, or selection.

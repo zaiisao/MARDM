@@ -1,0 +1,617 @@
+{
+  "selection_method": "From saved 64-motion text-prior CFG1 results. One per stationary required case. Each nonstationary category: maximum P0\u2212J3 mean NLL gain, and among remaining examples maximum J3 quadratic residual energy per valid observation. Seed slot 0 rendered.",
+  "examples": [
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "frames": 80,
+      "P0": {
+        "nll_per_valid_observation": 89.19371032714844,
+        "quadratic_energy_per_valid_observation": 369.2187936902046
+      },
+      "J3": {
+        "nll_per_valid_observation": 84.57522583007812,
+        "quadratic_energy_per_valid_observation": 350.6294533610344
+      },
+      "improvement_P0_minus_J3": 4.6184844970703125,
+      "selection_reason": "largest absolute J3 quadratic physical residual energy per valid observation at text-prior CFG 1 among remaining category motions",
+      "caption": "the man jogs forward 4 steps.",
+      "visual_seed": 730001,
+      "geometry": [
+        -0.16375628113746643,
+        -0.4715229570865631,
+        0.7383005619049072,
+        -0.22088956832885742,
+        1.586761474609375,
+        0.12008185684680939,
+        -0.050149232149124146,
+        -0.46947264671325684,
+        0.9075268507003784,
+        -0.21598505973815918,
+        1.1783250570297241,
+        -0.027936294674873352
+      ],
+      "contact_state_occupancy": {
+        "0": 0.28125,
+        "1": 0.48125,
+        "2": 0.0625,
+        "3": 0.0,
+        "4": 0.06875,
+        "5": 0.0625,
+        "6": 0.04375
+      },
+      "video": "panel_012_M004387_comparison.mp4"
+    },
+    {
+      "panel_index": 25,
+      "motion_id": "M000626",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "P0": {
+        "nll_per_valid_observation": 59.86750030517578,
+        "quadratic_energy_per_valid_observation": 251.3955955505371
+      },
+      "J3": {
+        "nll_per_valid_observation": 19.32286298274994,
+        "quadratic_energy_per_valid_observation": 89.13515868782997
+      },
+      "improvement_P0_minus_J3": 40.54463732242584,
+      "selection_reason": "largest paired-seed mean P0\u2212J3 physical NLL improvement at text-prior CFG 1 within category",
+      "caption": "a person does two left side kicks, then 2 right front kicks and finally two side right kicks",
+      "visual_seed": 730003,
+      "geometry": [
+        -0.20710115134716034,
+        -0.5859976410865784,
+        0.5814743041992188,
+        -0.32332417368888855,
+        1.1492140293121338,
+        -0.057363592088222504,
+        -0.16172610223293304,
+        -0.5300055742263794,
+        0.7986558675765991,
+        -0.3408300578594208,
+        1.8030118942260742,
+        0.15615272521972656
+      ],
+      "contact_state_occupancy": {
+        "0": 0.21683673469387754,
+        "1": 0.5969387755102041,
+        "2": 0.04336734693877551,
+        "3": 0.0,
+        "4": 0.03316326530612245,
+        "5": 0.08163265306122448,
+        "6": 0.02806122448979592
+      },
+      "video": "panel_025_M000626_comparison.mp4"
+    },
+    {
+      "panel_index": 39,
+      "motion_id": "001212",
+      "category": "stationary",
+      "frames": 96,
+      "P0": {
+        "nll_per_valid_observation": 11.391124725341797,
+        "quadratic_energy_per_valid_observation": 60.445536732673645
+      },
+      "J3": {
+        "nll_per_valid_observation": 4.019896537065506,
+        "quadratic_energy_per_valid_observation": 30.98104351758957
+      },
+      "improvement_P0_minus_J3": 7.371228188276291,
+      "selection_reason": "required stationary case",
+      "caption": "a person stands with left foot in front of right, leans the upper body to the right awkwardly, then straightens the upper body.",
+      "visual_seed": 730004,
+      "geometry": [
+        -0.1857120245695114,
+        -0.5978264212608337,
+        0.6994541883468628,
+        -0.34051579236984253,
+        1.1287012100219727,
+        -0.07304739952087402,
+        -0.1833726316690445,
+        -0.4981849491596222,
+        0.7861941456794739,
+        -0.241814523935318,
+        1.3810869455337524,
+        0.02447420358657837
+      ],
+      "contact_state_occupancy": {
+        "0": 0.078125,
+        "1": 0.9166666666666666,
+        "2": 0.005208333333333333,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      },
+      "video": "panel_039_001212_comparison.mp4"
+    },
+    {
+      "panel_index": 49,
+      "motion_id": "011641",
+      "category": "walking",
+      "frames": 196,
+      "P0": {
+        "nll_per_valid_observation": 58.06488037109375,
+        "quadratic_energy_per_valid_observation": 244.18098604679108
+      },
+      "J3": {
+        "nll_per_valid_observation": 23.86844313144684,
+        "quadratic_energy_per_valid_observation": 107.06254437565804
+      },
+      "improvement_P0_minus_J3": 34.19643723964691,
+      "selection_reason": "largest paired-seed mean P0\u2212J3 physical NLL improvement at text-prior CFG 1 within category",
+      "caption": "a man walks forward, turns and look towards his right, and then turns around and walks back.",
+      "visual_seed": 730006,
+      "geometry": [
+        -0.14375728368759155,
+        -0.49999138712882996,
+        0.7084980607032776,
+        -0.1809040755033493,
+        1.2045061588287354,
+        -0.05242326110601425,
+        -0.1691075712442398,
+        -0.5278796553611755,
+        0.7916246652603149,
+        -0.27310705184936523,
+        1.3519468307495117,
+        -0.06410570442676544
+      ],
+      "contact_state_occupancy": {
+        "0": 0.22193877551020408,
+        "1": 0.5306122448979592,
+        "2": 0.03826530612244898,
+        "3": 0.00510204081632653,
+        "4": 0.03316326530612245,
+        "5": 0.14030612244897958,
+        "6": 0.030612244897959183
+      },
+      "video": "panel_049_011641_comparison.mp4"
+    },
+    {
+      "panel_index": 69,
+      "motion_id": "011199",
+      "category": "running",
+      "frames": 84,
+      "P0": {
+        "nll_per_valid_observation": 194.79977416992188,
+        "quadratic_energy_per_valid_observation": 796.0926169753075
+      },
+      "J3": {
+        "nll_per_valid_observation": 84.92840194702148,
+        "quadratic_energy_per_valid_observation": 353.9775208234787
+      },
+      "improvement_P0_minus_J3": 109.87137222290039,
+      "selection_reason": "largest paired-seed mean P0\u2212J3 physical NLL improvement at text-prior CFG 1 within category",
+      "caption": "someone starts running across the street",
+      "visual_seed": 730008,
+      "geometry": [
+        -0.10453858971595764,
+        -0.6095226407051086,
+        0.781387209892273,
+        -0.2937220633029938,
+        1.141169786453247,
+        -0.05859846621751785,
+        -0.10834744572639465,
+        -0.5992292761802673,
+        0.8117419481277466,
+        -0.31711262464523315,
+        1.400515079498291,
+        -0.16908740997314453
+      ],
+      "contact_state_occupancy": {
+        "0": 0.11904761904761904,
+        "1": 0.5416666666666666,
+        "2": 0.03571428571428571,
+        "3": 0.0,
+        "4": 0.05357142857142857,
+        "5": 0.22023809523809523,
+        "6": 0.02976190476190476
+      },
+      "video": "panel_069_011199_comparison.mp4"
+    },
+    {
+      "panel_index": 72,
+      "motion_id": "010753",
+      "category": "deliberate_foot_lift",
+      "frames": 108,
+      "P0": {
+        "nll_per_valid_observation": 10.392570495605469,
+        "quadratic_energy_per_valid_observation": 51.92188322544098
+      },
+      "J3": {
+        "nll_per_valid_observation": 41.42441302537918,
+        "quadratic_energy_per_valid_observation": 176.54884415864944
+      },
+      "improvement_P0_minus_J3": -31.031842529773712,
+      "selection_reason": "largest absolute J3 quadratic physical residual energy per valid observation at text-prior CFG 1 among remaining category motions",
+      "caption": "a person turns to the right and does a low side kick with their left leg.",
+      "visual_seed": 730009,
+      "geometry": [
+        -0.2800756096839905,
+        -0.2729250490665436,
+        0.5099444389343262,
+        -0.049355775117874146,
+        1.5262916088104248,
+        0.1820438951253891,
+        -0.13107110559940338,
+        -0.6113588809967041,
+        0.7694329023361206,
+        -0.42774632573127747,
+        1.4065276384353638,
+        0.01228359341621399
+      ],
+      "contact_state_occupancy": {
+        "0": 0.3101851851851852,
+        "1": 0.5092592592592593,
+        "2": 0.041666666666666664,
+        "3": 0.0,
+        "4": 0.037037037037037035,
+        "5": 0.05555555555555555,
+        "6": 0.046296296296296294
+      },
+      "video": "panel_072_010753_comparison.mp4"
+    },
+    {
+      "panel_index": 80,
+      "motion_id": "M005095",
+      "category": "walking",
+      "frames": 68,
+      "P0": {
+        "nll_per_valid_observation": 76.2541275024414,
+        "quadratic_energy_per_valid_observation": 318.02271151542664
+      },
+      "J3": {
+        "nll_per_valid_observation": 51.6078314781189,
+        "quadratic_energy_per_valid_observation": 218.73907062411308
+      },
+      "improvement_P0_minus_J3": 24.64629602432251,
+      "selection_reason": "largest absolute J3 quadratic physical residual energy per valid observation at text-prior CFG 1 among remaining category motions",
+      "caption": "a person walks in a forward motion",
+      "visual_seed": 730010,
+      "geometry": [
+        -0.06913278251886368,
+        -0.6135358214378357,
+        0.7711006999015808,
+        -0.2784210741519928,
+        1.1846715211868286,
+        -0.06747475266456604,
+        -0.14244167506694794,
+        -0.5715775489807129,
+        0.7723929286003113,
+        -0.28701573610305786,
+        1.008054256439209,
+        -0.31605830788612366
+      ],
+      "contact_state_occupancy": {
+        "0": 0.27205882352941174,
+        "1": 0.5514705882352942,
+        "2": 0.058823529411764705,
+        "3": 0.0,
+        "4": 0.058823529411764705,
+        "5": 0.022058823529411766,
+        "6": 0.03676470588235294
+      },
+      "video": "panel_080_M005095_comparison.mp4"
+    },
+    {
+      "panel_index": 81,
+      "motion_id": "M005264",
+      "category": "dancing",
+      "frames": 172,
+      "P0": {
+        "nll_per_valid_observation": 24.038788855075836,
+        "quadratic_energy_per_valid_observation": 105.94279545545578
+      },
+      "J3": {
+        "nll_per_valid_observation": -1.5884602665901184,
+        "quadratic_energy_per_valid_observation": 3.1446529775857925
+      },
+      "improvement_P0_minus_J3": 25.627249121665955,
+      "selection_reason": "largest paired-seed mean P0\u2212J3 physical NLL improvement at text-prior CFG 1 within category",
+      "caption": "a person ballet dances a straight line and turns around.",
+      "visual_seed": 730010,
+      "geometry": [
+        -0.06024910509586334,
+        -0.6251525282859802,
+        0.7868816256523132,
+        -0.2937452793121338,
+        1.192596435546875,
+        -0.05314740166068077,
+        -0.1348980963230133,
+        -0.5786020755767822,
+        0.7768022418022156,
+        -0.3066411316394806,
+        1.015847086906433,
+        -0.29486745595932007
+      ],
+      "contact_state_occupancy": {
+        "0": 0.31976744186046513,
+        "1": 0.39825581395348836,
+        "2": 0.06395348837209303,
+        "3": 0.02616279069767442,
+        "4": 0.06395348837209303,
+        "5": 0.061046511627906974,
+        "6": 0.06686046511627906
+      },
+      "video": "panel_081_M005264_comparison.mp4"
+    },
+    {
+      "panel_index": 138,
+      "motion_id": "013074",
+      "category": "dancing",
+      "frames": 196,
+      "P0": {
+        "nll_per_valid_observation": 30.74501872062683,
+        "quadratic_energy_per_valid_observation": 135.38064807653427
+      },
+      "J3": {
+        "nll_per_valid_observation": 12.281142711639404,
+        "quadratic_energy_per_valid_observation": 61.35186803340912
+      },
+      "improvement_P0_minus_J3": 18.463876008987427,
+      "selection_reason": "largest absolute J3 quadratic physical residual energy per valid observation at text-prior CFG 1 among remaining category motions",
+      "caption": "the person is doing a very fast dance sequence.",
+      "visual_seed": 730017,
+      "geometry": [
+        -0.21917763352394104,
+        -0.2936059534549713,
+        0.616742730140686,
+        -0.09791804850101471,
+        1.1144685745239258,
+        0.019913122057914734,
+        -0.11106867343187332,
+        -0.6497114896774292,
+        0.7662298679351807,
+        -0.45372337102890015,
+        0.9409794211387634,
+        -0.3194960355758667
+      ],
+      "contact_state_occupancy": {
+        "0": 0.1683673469387755,
+        "1": 0.5892857142857143,
+        "2": 0.02806122448979592,
+        "3": 0.08418367346938775,
+        "4": 0.04336734693877551,
+        "5": 0.03571428571428571,
+        "6": 0.05102040816326531
+      },
+      "video": "panel_138_013074_comparison.mp4"
+    },
+    {
+      "panel_index": 147,
+      "motion_id": "011032",
+      "category": "jumping",
+      "frames": 108,
+      "P0": {
+        "nll_per_valid_observation": 34.14132499694824,
+        "quadratic_energy_per_valid_observation": 147.21240878105164
+      },
+      "J3": {
+        "nll_per_valid_observation": 1.2902556657791138,
+        "quadratic_energy_per_valid_observation": 15.257135018706322
+      },
+      "improvement_P0_minus_J3": 32.85106933116913,
+      "selection_reason": "largest paired-seed mean P0\u2212J3 physical NLL improvement at text-prior CFG 1 within category",
+      "caption": "a person jumps around in a circle clockwise then counter clockwise.",
+      "visual_seed": 730018,
+      "geometry": [
+        -0.20155549049377441,
+        -0.5389909148216248,
+        0.6422653198242188,
+        -0.28090792894363403,
+        1.2971973419189453,
+        0.08353711664676666,
+        -0.17845529317855835,
+        -0.44244813919067383,
+        0.7862314581871033,
+        -0.17637258768081665,
+        1.1387660503387451,
+        -0.03780008852481842
+      ],
+      "contact_state_occupancy": {
+        "0": 0.3148148148148148,
+        "1": 0.46296296296296297,
+        "2": 0.05555555555555555,
+        "3": 0.0,
+        "4": 0.046296296296296294,
+        "5": 0.08333333333333333,
+        "6": 0.037037037037037035
+      },
+      "video": "panel_147_011032_comparison.mp4"
+    },
+    {
+      "panel_index": 148,
+      "motion_id": "M006169",
+      "category": "jumping",
+      "frames": 80,
+      "P0": {
+        "nll_per_valid_observation": 164.80695724487305,
+        "quadratic_energy_per_valid_observation": 677.0730706453323
+      },
+      "J3": {
+        "nll_per_valid_observation": 135.16958045959473,
+        "quadratic_energy_per_valid_observation": 557.7820829153061
+      },
+      "improvement_P0_minus_J3": 29.63737678527832,
+      "selection_reason": "largest absolute J3 quadratic physical residual energy per valid observation at text-prior CFG 1 among remaining category motions",
+      "caption": "someone prepares to take a long jump",
+      "visual_seed": 730018,
+      "geometry": [
+        -0.16029374301433563,
+        -0.5581649541854858,
+        0.7124931812286377,
+        -0.267396479845047,
+        1.3399951457977295,
+        0.08041928708553314,
+        -0.1559721678495407,
+        -0.4638543725013733,
+        0.8051924705505371,
+        -0.19385060667991638,
+        1.2221356630325317,
+        -0.026647843420505524
+      ],
+      "contact_state_occupancy": {
+        "0": 0.10625,
+        "1": 0.8125,
+        "2": 0.0375,
+        "3": 0.0,
+        "4": 0.025,
+        "5": 0.0125,
+        "6": 0.00625
+      },
+      "video": "panel_148_M006169_comparison.mp4"
+    },
+    {
+      "panel_index": 167,
+      "motion_id": "M010213",
+      "category": "stationary",
+      "frames": 196,
+      "P0": {
+        "nll_per_valid_observation": 13.226033687591553,
+        "quadratic_energy_per_valid_observation": 65.78234586119652
+      },
+      "J3": {
+        "nll_per_valid_observation": -2.816632032394409,
+        "quadratic_energy_per_valid_observation": 1.4567812532186508
+      },
+      "improvement_P0_minus_J3": 16.042665719985962,
+      "selection_reason": "required stationary case",
+      "caption": "a standing person gently sways back and forth from right foot to left foot.",
+      "visual_seed": 730020,
+      "geometry": [
+        -0.17895519733428955,
+        -0.6230366230010986,
+        0.7301011085510254,
+        -0.2920673191547394,
+        1.517768144607544,
+        0.10168598592281342,
+        -0.21254149079322815,
+        -0.4616345167160034,
+        0.7369437217712402,
+        -0.176524817943573,
+        1.061212182044983,
+        -0.2518830895423889
+      ],
+      "contact_state_occupancy": {
+        "0": 0.1377551020408163,
+        "1": 0.5561224489795918,
+        "2": 0.025510204081632654,
+        "3": 0.0,
+        "4": 0.030612244897959183,
+        "5": 0.22959183673469388,
+        "6": 0.02040816326530612
+      },
+      "video": "panel_167_M010213_comparison.mp4"
+    }
+  ],
+  "conditions": [
+    "A P0 CFG 1",
+    "B J3 CFG 1",
+    "C P0 CFG 4.5",
+    "D J3 CFG 4.5",
+    "E Recorded"
+  ],
+  "generation": {
+    "source": "text-conditioned J3 learned geometry/contact prior sampled once per selected motion",
+    "MAR": 18,
+    "reverse_diffusion": "DDPM50",
+    "CFG": [
+      1.0,
+      4.5
+    ],
+    "temperature": 1.0,
+    "visual_seed_slot": 0,
+    "batching": "same selected 64-panel subset groups and descending text-token-length order as transfer run",
+    "paired_randomness": "same priorities and seed reset across P0/J3 and CFG; same single geometry/contact plan across A-D"
+  },
+  "recorded_reference": {
+    "path": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+    "sha256": "57f2f3bff82eed3e9f1784dc6c6a2d1df36fe74e0f3f2e51838a5ef09ed518f2",
+    "array": "normalized_motions",
+    "provenance": "independent validation_reference_panel_256.npz, not archived generated output"
+  },
+  "checkpoint_manifest": "/home/sogang/.codex/worktrees/contact-likelihood-recovery/MARDM/research/verified-physmard/results/evaluation/generation_manifests/Verified_J3_EMA.json",
+  "checkpoints": {
+    "P0": "/disk4/jaehoon/physmard_verified_20261217/P0_final_5000/checkpoint_005000.pt",
+    "P0_sha256": "91aed2d50ab36efe76cf190c00df812376716298eaa36d7ef3c8183b968c9b2c",
+    "J3": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_001000.pt",
+    "J3_sha256": "2e05618f688619f0a9a032540054170f98aa73bede477072144159f0c56fbbd4",
+    "P3": "/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt",
+    "P3_sha256": "7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6",
+    "AE": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "AE_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+  },
+  "posterior_inference": "fixed sampled text-prior geometry for generated samples; geometry-encoder mean for recorded motion; exact J3 contact posterior marginals",
+  "state_color_key": {
+    "0": {
+      "name": "Airborne",
+      "hex": "#7f8790"
+    },
+    "1": {
+      "name": "Flat stick",
+      "hex": "#20834a"
+    },
+    "2": {
+      "name": "Flat slide",
+      "hex": "#d1495b"
+    },
+    "3": {
+      "name": "Forefoot stick",
+      "hex": "#2878b5"
+    },
+    "4": {
+      "name": "Forefoot slide",
+      "hex": "#ef8a24"
+    },
+    "5": {
+      "name": "Toe-tip stick",
+      "hex": "#8052a5"
+    },
+    "6": {
+      "name": "Toe-tip slide",
+      "hex": "#d34ab7"
+    }
+  },
+  "sticking_warning_cm_s": 5.0,
+  "warning_note": "Illustrative visualization threshold, not a formal acceptance criterion",
+  "device": "NVIDIA RTX A6000",
+  "inputs": {
+    "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "selected_panel_sha256": "a2d926a5e73322910a521a3b29b05f4116d86bc89aad93443cc087e7dbb10ab2",
+    "transfer_per_motion_sha256": "c8f55ad645d27a44f01d2bf2b32d814f40a7f8114fec97e72c3d3d56cc24dd74"
+  },
+  "arrays_sha256": "1bcc7fb5c260bfc7f64b7fa7d920cf288c83271d795dd7d014b8c3c3727d0744",
+  "videos_sha256": {
+    "panel_012_M004387_comparison.mp4": "4041cffab284bda7ebe948570f7035b69ae7290588fc703fa43493b3d81eec4b",
+    "panel_025_M000626_comparison.mp4": "06f38444c885a48406e05a658a0a8d5ba36601b77b6c5c009661fa4e70163630",
+    "panel_039_001212_comparison.mp4": "50ad1458f0c6614f191e5ea7b7b060a1a681c204c69620942db7e01fab15da46",
+    "panel_049_011641_comparison.mp4": "2f068c999f264ce3e661fef3e7556d6f01baac682e72eddc825a13bbbc335f86",
+    "panel_069_011199_comparison.mp4": "7d65d00bf4aeab1860874b598c9d9030a36b58d484fc7fb7aed3c3e1416358d2",
+    "panel_072_010753_comparison.mp4": "56729cdf968b78766b6b81a38d6de706126dcf00aa7305b62a66ca3ec2770689",
+    "panel_080_M005095_comparison.mp4": "e43ebdc840f791a7d3a197d4e72a5e1c88d67093dd2da2400e8d4bd739ec4fb8",
+    "panel_081_M005264_comparison.mp4": "ca23b85ef4f2b125a106dd1eb99a631d1abe8e4652f44f41532ca4da32532ee0",
+    "panel_138_013074_comparison.mp4": "02bbfe1894fa82c8cbdb0c09dfc61b216b77b55bbda7e8bd61dafbd0ac08090f",
+    "panel_147_011032_comparison.mp4": "0718f27afcc6ddd377ed3b4a0e3fcf968a4c2246d85c267e482fe1e58a28c3cc",
+    "panel_148_M006169_comparison.mp4": "2e3b2875e11409c0364a3390ff14f11a9a1a5c3d5b8f78c82b0266dc53342d92",
+    "panel_167_M010213_comparison.mp4": "655389a166b42039a11df4bea76a17eec97fda31be964245680240c61812060c"
+  },
+  "visual_deliverables": {
+    "REPORT.md": "83c78def7f467b7896efa1b02942cb23671b5be42890d76455747229c7aba965",
+    "absolute_compliance.json": "4c1ce53a139f9315bb5544c0354ea7b7dec37c42999f49db6237f3b9878c8c0a",
+    "absolute_compliance.csv": "af5a774f10461360672000bae476e3abec4d525b8e59566995a0e8ff93be391e",
+    "category_compliance.json": "4fb58bac0348aa0b63c54bd80bf2fab07daec6819a285b246c4cd9f1aa1ef89a",
+    "category_compliance.csv": "108b3b090824c8e64dd163978fe10df604ad50ec01370c9ac2fe76819dbded2d",
+    "category_absolute_residuals.png": "d9664f5386e6f3999d5237b8fc5006b3f43f6be3dcfe0f3164f0e8c8637ce7af",
+    "sticking_speed_ecdf.png": "d80bb8dada7a5eba2ee7cf9b18489fca45aac18fa61d5e7057ad73aa4d7bc647",
+    "sticking_vs_root_speed.png": "519a7747a2a21a1bad55660b590f572c78ae5d7869a15f25d59b6c6da97cca93",
+    "selected_comparison_arrays.npz": "1bcc7fb5c260bfc7f64b7fa7d920cf288c83271d795dd7d014b8c3c3727d0744",
+    "selected_generation_cache.npz": "3265906b2276183daa6dec0503ee6ca6cd23843d355ff8452be3f945ec4fa410",
+    "render_selected.py": "0b1475be65345e1befa6181ced21c301d5cb95b2ac35b704e0826807b2e1aef2",
+    "analyze_absolute.py": "dbfac89da1e66320cab638c7becabe0ec7ffb165be5ed6fc82a69bfdab9e174f",
+    "build_report.py": "33860dcffb23ddcba81a93b8ed4e93690e1d1a22de5231af5a61abc941697bc4"
+  },
+  "visual_video_layout": "Portrait 1080x1920, one condition per full-width row, full body and close-up foot view, plus synchronized left/right contact timelines.",
+  "recorded_motion_label": "E is actual recorded validation reference. Only fitted posterior states are shown, no conditioning sequence."
+}

@@ -73,16 +73,16 @@
     "secondary": "analyze_results.py"
   },
   "analysis_sha256": {
-    "run_transfer_diagnostic.py": "9fdf0633007328463295cb4118b6975250d9fd97a25dcc125edc8918e0999e76",
-    "analyze_results.py": "2512ec7b458dfbfd23785bc29c751a1e3136327bdb395e01167427b52e9b86dd"
+    "run_transfer_diagnostic.py": "54db0f1fb36b6f6783dfc72325dee79c90955b2c676239237eeaa47eb11c56d4",
+    "analyze_results.py": "dd7c0f70cb806f63f2ca6a255047a1d538a78a561bc5ab8baa6c01ba929b7184"
   },
   "result_files_sha256": {
-    "REPORT.md": "585702782af5cfda746f312975ec0ff48d1520f5f5b123243171dacb0d79fccf",
+    "REPORT.md": "3f194f4bc80539878c4da74a6ae3d06e5eb47f9ed6d238af3eea54ae3d5ac48e",
     "calibration_parameters.json": "f7de1f2ac8ded849bd15c989857b969b0d6bcf9ffeb57c3fcd8bc9a27ae4e32e",
     "selected_panel.json": "a2d926a5e73322910a521a3b29b05f4116d86bc89aad93443cc087e7dbb10ab2",
-    "per_motion_results.jsonl": "c8f55ad645d27a44f01d2bf2b32d814f40a7f8114fec97e72c3d3d56cc24dd74",
+    "per_motion_results.jsonl": "b1db986b3c88623db1e1103e13b964bf4f941d6c79688ae6d9815c57c8485467",
     "frame_level_physical_residuals.npz": "8ad62922fa3db7900c457a395b602c8b596f7b8f5ec735659772bac10b0ab566",
-    "aggregate_statistics.json": "64ea56aceb4603aae0d787c9d385e3c96268c0070e0b1a8d90b1dd416f9e3af9",
+    "aggregate_statistics.json": "c6147d27aebfca744cd0086476296f21d81fcc9e72a276ff568493ff5a670bbe",
     "category_breakdown.json": "3c4f754c7c562817a7196adb6c82ca88687f256994208020d175ee83b04b8898",
     "transfer_ratios.json": "2c9c66b7eaae026322391fb9be168cfc3caa086aecd51dc03c748c9c237125e7",
     "sticking_velocity_ecdf.png": "aa236eb4ed1e1b3649858fd55f478132f53531a9c9fc0a78b9de96fe720c3297",

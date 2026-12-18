@@ -112,7 +112,7 @@ def episode_stats(points,states,n,root,joints):
   vel=np.zeros((n,2));vel[1:]=np.diff(xyz[:,(0,2)],axis=0)*FPS;sp=np.linalg.norm(vel,axis=-1)
   persist=np.zeros(n,bool)
   if n>1:classes[f,1:]=classify_contact_transitions(torch.as_tensor(row[:-1]),torch.as_tensor(row[1:])).numpy();persist[1:]=classes[f,1:]==STICK
-  speeds.extend(sp[persist]);selected.append((xyz,sp,persist))
+  speeds.extend(sp[persist]*100.);selected.append((xyz,sp,persist))
   t=1
   while t<n:
    if not persist[t]:t+=1;continue
@@ -199,7 +199,7 @@ def episode_stats(points,states,n,root,joints):
   s=states[foot,:n];ids=support_indices(torch.as_tensor(s)).numpy();xyz=np.stack([points[foot,t,ids[t]] for t in range(n)])
   v=np.zeros((n,2));v[1:]=np.diff(xyz[:,(0,2)],axis=0)*FPS;sp=np.linalg.norm(v,axis=-1);persist=np.zeros(n,bool)
   if n>1:classes[foot,1:]=classify_contact_transitions(torch.as_tensor(s[:-1]),torch.as_tensor(s[1:])).numpy();persist[1:]=classes[foot,1:]==STICK
-  sticks.extend(sp[persist]);selected.append((xyz,sp,persist));q=1
+  sticks.extend(sp[persist]*100.);selected.append((xyz,sp,persist));q=1
   while q<n:
    if not persist[q]:q+=1;continue
    a=q-1

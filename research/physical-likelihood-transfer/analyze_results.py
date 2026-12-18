@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent
 rows=[json.loads(s) for s in (ROOT/'per_motion_results.jsonl').read_text().splitlines()]
 rng=np.random.default_rng(198412)
 def ci(v,n=4000):
- v=np.asarray(v,float);b=np.asarray([rng.choice(v,len(v),replace=True).mean() for _ in range(n)])
+ v=np.asarray(v,float);b=v[rng.integers(0,len(v),size=(n,len(v)))].mean(axis=1)
  return [float(np.percentile(b,2.5)),float(np.percentile(b,97.5))]
 def metric(r,name):return r['nll_per_valid_observation_nats'][name]
 groups={}
