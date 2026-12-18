@@ -1,0 +1,988 @@
+{
+  "teacher_conditioned|CFG1.0": {
+    "0": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.1670694394269958,
+        "proxy_ci95": [
+          0.07391127964947374,
+          0.2882060557720251
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.20583959805298946,
+          1.4710363171820067
+        ],
+        "fraction_motions_proxy_improved": 0.84375,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": 4.8066624639412225,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.056582819610412116,
+        "proxy_ci95": [
+          0.040359414440808906,
+          0.0740435546120807
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.486013626755539,
+          0.9663069824009654
+        ],
+        "fraction_motions_proxy_improved": 0.875,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 12.576920074119153,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.5830145655017986,
+        "proxy_ci95": [
+          0.411975266002446,
+          0.7829035236589335
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          9.960822825235663,
+          31.705612317811394
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 35.676318434179265,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.40262792937573977,
+        "proxy_ci95": [
+          0.29009671099047407,
+          0.5365751957055181
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.902616689808565,
+          16.67320737906994
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 27.634116721544338,
+        "ratio_interpretable": true
+      }
+    },
+    "4": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.2960628126747906,
+        "proxy_ci95": [
+          0.12928371845046058,
+          0.5087213727529161
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.21303002555723652,
+          1.5166062566546317
+        ],
+        "fraction_motions_proxy_improved": 0.890625,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": 2.7124190171345384,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.1800562089701998,
+        "proxy_ci95": [
+          0.1339454453356666,
+          0.2314368679517429
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.47480241724360894,
+          0.9624055160075841
+        ],
+        "fraction_motions_proxy_improved": 0.875,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 3.95230802580229,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 1.808620955041988,
+        "proxy_ci95": [
+          1.4328341623208871,
+          2.2308463617745478
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          10.541338385127165,
+          31.823062287177894
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 11.500371723893887,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 1.1398256996326381,
+        "proxy_ci95": [
+          0.9101111870888418,
+          1.4153457621523557
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.8398185367066615,
+          16.927757239874335
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 9.761375971175998,
+        "ratio_interpretable": true
+      }
+    },
+    "9": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.45275563120958395,
+        "proxy_ci95": [
+          0.17384384259275976,
+          0.7777900921988475
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.20336961043649354,
+          1.5004629521317838
+        ],
+        "fraction_motions_proxy_improved": 0.703125,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": 1.7736861741951617,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.29165752537755907,
+        "proxy_ci95": [
+          0.2127675893227206,
+          0.374955639886548
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.48615679350368735,
+          0.9648320377323217
+        ],
+        "fraction_motions_proxy_improved": 0.859375,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 2.4399768148866365,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 3.6074309042596724,
+        "proxy_ci95": [
+          2.9401680882765504,
+          4.307095135968121
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          10.13227414239518,
+          31.83766036323941
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 5.765824444772126,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 2.1706180762903386,
+        "proxy_ci95": [
+          1.7792328990995885,
+          2.604474291816177
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.90442573521359,
+          16.73621129109779
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 5.125852086672971,
+        "ratio_interpretable": true
+      }
+    },
+    "19": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.5976588269986678,
+        "proxy_ci95": [
+          0.21125789348734542,
+          1.0610426607483534
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.23720751379951252,
+          1.4721067149388547
+        ],
+        "fraction_motions_proxy_improved": 0.6875,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": 1.343653547958445,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.41317077445273753,
+        "proxy_ci95": [
+          0.3194384379283292,
+          0.5216246040297847
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.4793645694852785,
+          0.9575913306546683
+        ],
+        "fraction_motions_proxy_improved": 0.921875,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 1.722381261721741,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 6.610991285710043,
+        "proxy_ci95": [
+          5.571735019439802,
+          7.721148068834009
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          10.412033025381607,
+          32.278741664838165
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 3.146247270899687,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 3.8008635979203973,
+        "proxy_ci95": [
+          3.173662352276824,
+          4.517074347787275
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.72600668793857,
+          16.607232189027126
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 2.9272997857146263,
+        "ratio_interpretable": true
+      }
+    },
+    "29": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.5565833633008879,
+        "proxy_ci95": [
+          0.18727052176836878,
+          1.0170699752445218
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.2010439101490192,
+          1.502538580034162
+        ],
+        "fraction_motions_proxy_improved": 0.78125,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": 1.4428142418826078,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.47556500411155866,
+        "proxy_ci95": [
+          0.3707918744372364,
+          0.5941257591555769
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.48433966220245567,
+          0.9501680502832642
+        ],
+        "fraction_motions_proxy_improved": 0.953125,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 1.4964044739539288,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 9.552498347748951,
+        "proxy_ci95": [
+          8.054434147842334,
+          11.10772122221108
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          9.960847648691924,
+          31.73637100055494
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 2.1774212916255897,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 5.277285880234558,
+        "proxy_ci95": [
+          4.405670270211703,
+          6.138313205406303
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.7707436617554775,
+          16.879657476325157
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 2.108331337022124,
+        "ratio_interpretable": true
+      }
+    },
+    "39": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.35916731401812285,
+        "proxy_ci95": [
+          0.15103687517985237,
+          0.6150549450656401
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.21966191370520394,
+          1.4732351814782305
+        ],
+        "fraction_motions_proxy_improved": 0.8125,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": 2.2358560259325895,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.4719964902869833,
+        "proxy_ci95": [
+          0.3440814654960377,
+          0.6100721788238843
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.4826486825561915,
+          0.9651532499787209
+        ],
+        "fraction_motions_proxy_improved": 0.921875,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 1.50771799039388,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 10.710110982616243,
+        "proxy_ci95": [
+          8.556274215126177,
+          12.94720503545832
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          10.761850453412627,
+          31.79196997299114
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 1.9420726194497286,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 5.751826371608331,
+        "proxy_ci95": [
+          4.657349317142962,
+          6.941530830317788
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.576135465132757,
+          16.570648366722526
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 1.9343885710186635,
+        "ratio_interpretable": true
+      }
+    },
+    "49": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.0928603004431352,
+        "proxy_ci95": [
+          -0.0471163985406747,
+          0.220810589849134
+        ],
+        "full_generation_P0_minus_J3": 0.8030464033654425,
+        "full_generation_ci95": [
+          0.2101924090362445,
+          1.4460056977171918
+        ],
+        "fraction_motions_proxy_improved": 0.75,
+        "fraction_motions_generation_improved": 0.671875,
+        "transfer_ratio": null,
+        "ratio_interpretable": false
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.3221018087861012,
+        "proxy_ci95": [
+          0.19730904039442976,
+          0.47381024751193773
+        ],
+        "full_generation_P0_minus_J3": 0.711637599808455,
+        "full_generation_ci95": [
+          0.48452693389763224,
+          0.9544298063217866
+        ],
+        "fraction_motions_proxy_improved": 0.84375,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 2.209356111629394,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 6.401805637731741,
+        "proxy_ci95": [
+          3.6689414724231026,
+          9.717560261963445
+        ],
+        "full_generation_P0_minus_J3": 20.799813290606835,
+        "full_generation_ci95": [
+          10.30886344435312,
+          31.6064989445229
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.8125,
+        "transfer_ratio": 3.249054168095071,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 3.394496321619954,
+        "proxy_ci95": [
+          2.045781453314703,
+          5.06918629550928
+        ],
+        "full_generation_P0_minus_J3": 11.126267195722903,
+        "full_generation_ci95": [
+          5.812589774514345,
+          16.572181443044613
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.84375,
+        "transfer_ratio": 3.2777372963577465,
+        "ratio_interpretable": true
+      }
+    }
+  },
+  "teacher_conditioned|CFG4.5": {
+    "0": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.1670694394269958,
+        "proxy_ci95": [
+          0.07667574663646519,
+          0.2829665473022033
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.634881036515435,
+          0.7769264848022434
+        ],
+        "fraction_motions_proxy_improved": 0.84375,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": -11.746172545149268,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.056582819610412116,
+        "proxy_ci95": [
+          0.040949317140848505,
+          0.07410919135290898
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.24297981957934095,
+          0.4518053865089315
+        ],
+        "fraction_motions_proxy_improved": 0.875,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 2.0456157383753646,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.5830145655017986,
+        "proxy_ci95": [
+          0.41400585669834983,
+          0.7769721773295716
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -10.767229934164789,
+          57.08987426554086
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 29.12969688296812,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.40262792937573977,
+        "proxy_ci95": [
+          0.28861785654880806,
+          0.5332423038278649
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -8.017571357999987,
+          28.49533448869625
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 18.643800737050046,
+        "ratio_interpretable": true
+      }
+    },
+    "4": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.2960628126747906,
+        "proxy_ci95": [
+          0.12934315180173145,
+          0.5073620750452392
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.869905695570196,
+          0.7969479883504392
+        ],
+        "fraction_motions_proxy_improved": 0.890625,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": -6.62841254800372,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.1800562089701998,
+        "proxy_ci95": [
+          0.13474202211145894,
+          0.23162074876454428
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.2409207164411782,
+          0.46025220081501184
+        ],
+        "fraction_motions_proxy_improved": 0.875,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 0.6428365174336749,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 1.808620955041988,
+        "proxy_ci95": [
+          1.4223178728410857,
+          2.2417952746196534
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -11.220795468462166,
+          58.753292100806725
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 9.39004799434522,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 1.1398256996326381,
+        "proxy_ci95": [
+          0.8994093213928863,
+          1.402532543694906
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -7.710010029644764,
+          28.10756429768517
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 6.585669097364338,
+        "ratio_interpretable": true
+      }
+    },
+    "9": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.45275563120958395,
+        "proxy_ci95": [
+          0.17771695973206078,
+          0.7883889821488992
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.851066694696056,
+          0.7834876831446324
+        ],
+        "fraction_motions_proxy_improved": 0.703125,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": -4.334405421503051,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.29165752537755907,
+        "proxy_ci95": [
+          0.2104505331844848,
+          0.37551617039625856
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.2485344323562458,
+          0.44790500806557254
+        ],
+        "fraction_motions_proxy_improved": 0.859375,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 0.39685828838764164,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 3.6074309042596724,
+        "proxy_ci95": [
+          2.977369166899007,
+          4.334008375580015
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -11.85976452822797,
+          57.50146370853765
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 4.707792892545523,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 2.1706180762903386,
+        "proxy_ci95": [
+          1.7821726309768564,
+          2.645271522807525
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -8.20642010546726,
+          27.379467646936245
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 3.4582384475859724,
+        "ratio_interpretable": true
+      }
+    },
+    "19": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.5976588269986678,
+        "proxy_ci95": [
+          0.19421720533209738,
+          1.0685418772678534
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.728108785126824,
+          0.8533237795636525
+        ],
+        "fraction_motions_proxy_improved": 0.6875,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": -3.2835229296048385,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.41317077445273753,
+        "proxy_ci95": [
+          0.31922966258243834,
+          0.5204409049354581
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.25854035560187183,
+          0.45720920581952673
+        ],
+        "fraction_motions_proxy_improved": 0.921875,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 0.2801425305795763,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 6.610991285710043,
+        "proxy_ci95": [
+          5.544827552056086,
+          7.740278866500012
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -10.945250657387078,
+          57.74988192864695
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 2.5689093870282904,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 3.8008635979203973,
+        "proxy_ci95": [
+          3.1701621323833935,
+          4.509515659862063
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -7.828963601104624,
+          27.63447289551696
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 1.9749498220771358,
+        "ratio_interpretable": true
+      }
+    },
+    "29": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.5565833633008879,
+        "proxy_ci95": [
+          0.18049197718501092,
+          0.9731795366205915
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.795002561873844,
+          0.8466575526850648
+        ],
+        "fraction_motions_proxy_improved": 0.78125,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": -3.525844629800717,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.47556500411155866,
+        "proxy_ci95": [
+          0.3683253523786334,
+          0.594765289838142
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.24601195921277394,
+          0.4550622364316951
+        ],
+        "fraction_motions_proxy_improved": 0.953125,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 0.2433877710008309,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 9.552498347748951,
+        "proxy_ci95": [
+          8.080647879484854,
+          11.056408750637525
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -10.789463386312127,
+          57.51350830870216
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 1.7778634398219826,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 5.277285880234558,
+        "proxy_ci95": [
+          4.420482735105907,
+          6.177598543484055
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -7.598882497414888,
+          28.113283826137195
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 1.422419602956721,
+        "ratio_interpretable": true
+      }
+    },
+    "39": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.35916731401812285,
+        "proxy_ci95": [
+          0.14995724917680492,
+          0.6123719965602504
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.969208800092019,
+          0.7955909945114407
+        ],
+        "fraction_motions_proxy_improved": 0.8125,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": -5.463822530442837,
+        "ratio_interpretable": true
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.4719964902869833,
+        "proxy_ci95": [
+          0.3446611351507272,
+          0.6181569970804958
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.24307125874038318,
+          0.47186474466288936
+        ],
+        "fraction_motions_proxy_improved": 0.921875,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 0.2452278961785011,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 10.710110982616243,
+        "proxy_ci95": [
+          8.63942899079684,
+          12.851160935058578
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -11.513570021209306,
+          56.60685272637057
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 1.5857013619175566,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 5.751826371608331,
+        "proxy_ci95": [
+          4.6341404605878775,
+          6.891751579781612
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -7.765375268999196,
+          27.295886118066846
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 1.3050663218043859,
+        "ratio_interpretable": true
+      }
+    },
+    "49": {
+      "height": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.0928603004431352,
+        "proxy_ci95": [
+          -0.043659776926506313,
+          0.2285100692970446
+        ],
+        "full_generation_P0_minus_J3": -1.962426462530857,
+        "full_generation_ci95": [
+          -5.634898738584161,
+          0.881804373976047
+        ],
+        "fraction_motions_proxy_improved": 0.75,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": null,
+        "ratio_interpretable": false
+      },
+      "pitch": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 0.3221018087861012,
+        "proxy_ci95": [
+          0.19669137384662463,
+          0.47264722113086466
+        ],
+        "full_generation_P0_minus_J3": 0.11574670631671324,
+        "full_generation_ci95": [
+          -0.2459298715184559,
+          0.46018433331046266
+        ],
+        "fraction_motions_proxy_improved": 0.84375,
+        "fraction_motions_generation_improved": 0.59375,
+        "transfer_ratio": 0.3593482034544469,
+        "ratio_interpretable": true
+      },
+      "velocity": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 6.401805637731741,
+        "proxy_ci95": [
+          3.746295024824758,
+          9.782493113405144
+        ],
+        "full_generation_P0_minus_J3": 16.983037571422756,
+        "full_generation_ci95": [
+          -12.007746472780127,
+          55.403168587444824
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.484375,
+        "transfer_ratio": 2.6528511692585703,
+        "ratio_interpretable": true
+      },
+      "total": {
+        "n_motions": 64,
+        "proxy_P0_minus_J3": 3.394496321619954,
+        "proxy_ci95": [
+          2.055378215738165,
+          4.977531135178288
+        ],
+        "full_generation_P0_minus_J3": 7.506514886452351,
+        "full_generation_ci95": [
+          -7.068888068453816,
+          28.288728226276003
+        ],
+        "fraction_motions_proxy_improved": 1.0,
+        "fraction_motions_generation_improved": 0.453125,
+        "transfer_ratio": 2.211378117761524,
+        "ratio_interpretable": true
+      }
+    }
+  },
+  "text_prior|CFG1.0": {},
+  "text_prior|CFG4.5": {}
+}

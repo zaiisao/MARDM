@@ -27,7 +27,7 @@ DATA=Path('/disk4/jaehoon/HumanML3D')
 BASE=Path('/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar')
 TARGETS=((39,'001212','ab_03'),(167,'M010213','ab_09'))
 ARMS=('A_original_prior','B_flat_sticking','C_flat_sliding')
-ARM_LABELS=('A  Original sampled plan','B  Flat sticking (state 1)','C  Flat sliding (state 2)','Recorded reference')
+ARM_LABELS=('A  Original sampled plan','B  Flat sticking (state 1)','C  Flat sliding (state 2)','D  Archived A replay (re-encoded geometry)')
 FPS=20.0
 EDGES=[(0,1),(0,2),(0,3),(1,4),(2,5),(3,6),(4,7),(5,8),(6,9),(9,10),(9,11),(9,12),(12,13),(12,14),(12,15),(13,16),(14,17),(16,18),(17,19),(18,20),(19,21)]
 STATE_NAMES=('Airborne','Flat stick','Flat slide','Forefoot stick','Forefoot slide','Toe-tip stick','Toe-tip slide')
@@ -335,7 +335,7 @@ def render_saved_outputs(out):
         case['states_by_arm']={key:(None if key=='recorded_reference' else saved['conditioning_states'][ci,ai,:,:length])
             for ai,key in enumerate(arm_keys)}
         videos.append(render_case(case,vdir,analysis,metrics,length))
-        print(f'{case["case_label"]}: rendered {length} frames with J3 annotations and recorded reference',flush=True)
+        print(f'{case["case_label"]}: rendered {length} frames with J3 annotations and archived A replay',flush=True)
     with zipfile.ZipFile(out/'stationary_contact_videos_annotated.zip','w',zipfile.ZIP_DEFLATED) as z:
         for path in videos:z.write(path,path.name)
     return videos

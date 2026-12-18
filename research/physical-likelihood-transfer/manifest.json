@@ -1,0 +1,99 @@
+{
+  "paths": {
+    "panel": "/home/sogang/.codex/worktrees/contact-likelihood-recovery/MARDM/research/historical-physical-evaluation/dev_panel_256.json",
+    "generation_manifest": "/home/sogang/.codex/worktrees/contact-likelihood-recovery/MARDM/research/verified-physmard/results/evaluation/generation_manifests/Verified_J3_EMA.json",
+    "reference_array": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+    "ae_reconstruction_array": "/disk4/jaehoon/physmard_verified_20261217/generated/AE_reconstruction/generated_dev_panel_256.npz",
+    "p0_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P0_final_5000/checkpoint_005000.pt",
+    "j3_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/J3/checkpoint_001000.pt",
+    "p3_checkpoint": "/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt",
+    "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "initializer": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "eval_mean": "/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_mean.npy",
+    "eval_std": "/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_std.npy",
+    "train_mean": "/disk4/jaehoon/HumanML3D/Mean.npy",
+    "train_std": "/disk4/jaehoon/HumanML3D/Std.npy"
+  },
+  "sha256": {
+    "panel": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "generation_manifest": "330562184fac0f012be3e6a08d7ea42c458c615e897700b92044b86a5de7114e",
+    "reference_array": "57f2f3bff82eed3e9f1784dc6c6a2d1df36fe74e0f3f2e51838a5ef09ed518f2",
+    "ae_reconstruction_array": "47abac864650a796b466d06523d4591b339920d1edaccba1ca2ae580e5944874",
+    "p0_checkpoint": "91aed2d50ab36efe76cf190c00df812376716298eaa36d7ef3c8183b968c9b2c",
+    "j3_checkpoint": "2e05618f688619f0a9a032540054170f98aa73bede477072144159f0c56fbbd4",
+    "p3_checkpoint": "7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6",
+    "ae_checkpoint": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "initializer": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "eval_mean": "1f866545af58e1d603b649fbf47680ffdcbf2856f8a3771c7e8aadb1098d560f",
+    "eval_std": "7898ab84360e67ef06046df9e39001b02182d3aeae2ae4e3a3f46277bd748045",
+    "train_mean": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "train_std": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+  },
+  "device": "NVIDIA RTX A6000",
+  "category_counts": {
+    "dancing": 9,
+    "deliberate_foot_lift": 9,
+    "jumping": 9,
+    "other": 9,
+    "running": 9,
+    "stationary": 10,
+    "walking": 9
+  },
+  "seed_protocol": "Two shared seeds per original panel batch, base panel seed and base+10000019. Batch members retain official stable token-length sort. Conditions sampled once per motion and held fixed across both seeds, P0/J3 and CFG.",
+  "generation": {
+    "MAR": 18,
+    "DDPM_steps": 50,
+    "temperature": 1.0,
+    "CFG": [
+      1.0,
+      4.5
+    ],
+    "teacher_and_text_prior": true
+  },
+  "proxy": {
+    "method": "production PhysMARD.differentiable_physics_proxy",
+    "mask": "all valid latent tokens masked, padded tokens excluded",
+    "estimator": "PIDM-DDIM x_t -> x_1 -> x_0, reduced_steps=0, eta=0",
+    "timesteps": [
+      0,
+      4,
+      9,
+      19,
+      29,
+      39,
+      49
+    ],
+    "raw_and_ema": true
+  },
+  "physical_likelihood": "Production PhysMARD.physics_nll and contact_sticking_residual. Primary results use fixed J3 scales. Native P0 uses verified P3 calibration and native J3 uses saved J3 posterior calibration.",
+  "pairing": "Initial MAR priorities are fixed per batch seed and passed identically. Global RNG reset before each P0/J3 and CFG generation call.",
+  "n_result_records": 9600,
+  "analysis_scripts": {
+    "primary": "run_transfer_diagnostic.py",
+    "secondary": "analyze_results.py"
+  },
+  "analysis_sha256": {
+    "run_transfer_diagnostic.py": "9fdf0633007328463295cb4118b6975250d9fd97a25dcc125edc8918e0999e76",
+    "analyze_results.py": "2512ec7b458dfbfd23785bc29c751a1e3136327bdb395e01167427b52e9b86dd"
+  },
+  "result_files_sha256": {
+    "REPORT.md": "585702782af5cfda746f312975ec0ff48d1520f5f5b123243171dacb0d79fccf",
+    "calibration_parameters.json": "f7de1f2ac8ded849bd15c989857b969b0d6bcf9ffeb57c3fcd8bc9a27ae4e32e",
+    "selected_panel.json": "a2d926a5e73322910a521a3b29b05f4116d86bc89aad93443cc087e7dbb10ab2",
+    "per_motion_results.jsonl": "c8f55ad645d27a44f01d2bf2b32d814f40a7f8114fec97e72c3d3d56cc24dd74",
+    "frame_level_physical_residuals.npz": "8ad62922fa3db7900c457a395b602c8b596f7b8f5ec735659772bac10b0ab566",
+    "aggregate_statistics.json": "64ea56aceb4603aae0d787c9d385e3c96268c0070e0b1a8d90b1dd416f9e3af9",
+    "category_breakdown.json": "3c4f754c7c562817a7196adb6c82ca88687f256994208020d175ee83b04b8898",
+    "transfer_ratios.json": "2c9c66b7eaae026322391fb9be168cfc3caa086aecd51dc03c748c9c237125e7",
+    "sticking_velocity_ecdf.png": "aa236eb4ed1e1b3649858fd55f478132f53531a9c9fc0a78b9de96fe720c3297",
+    "physical_residual_energy_ecdf.png": "af8f63a5847b917840de5e3bb574d6df4b11fc9c827e3666d2312b7face2d17a",
+    "training_proxy_by_timestep.png": "0709ec0de60bdf8a64c7e7a0a5546f789984667a091104d9dbcc786793b38cbf",
+    "physical_vs_motion_change.png": "3f31decba44b53c577cbeac5a66237201a72f1a89c172ae3a94b16c8bf44abaf"
+  },
+  "corrected_prior_artifact_note": "The earlier stationary diagnostic row D was the archived generated A motion, analyzed with re-encoded geometry. Its prior report and annotated video labels were corrected. This diagnostic uses a separate recorded-reference panel array.",
+  "external_full_frame_archive": {
+    "path": "/disk4/jaehoon/physmard_verified_20261217/physical_likelihood_transfer/frame_level_physical_residuals_full.npz",
+    "sha256": "70a6ffb1196496d26e65896c1f28b6c784f06acac6aa5f533b2954a271ae1298",
+    "includes": "all compact residual arrays plus per-frame/per-foot support_point_xz trajectories"
+  }
+}

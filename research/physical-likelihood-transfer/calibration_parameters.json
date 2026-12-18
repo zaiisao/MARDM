@@ -1,0 +1,48 @@
+{
+  "P0_native_from_fitted_P3": {
+    "air_height_mean": 0.11639633029699326,
+    "air_height_sd": 0.0690373033285141,
+    "contact_height_sd": 0.02533666044473648,
+    "flat_pitch_sd": 0.10216745734214783,
+    "other_pitch_mean": -0.4262312352657318,
+    "other_pitch_sd": 0.2986377477645874,
+    "stick_speed_sd": 0.06040322408080101,
+    "slide_speed_sd": 0.2212180495262146,
+    "free_speed_sd": 0.4995376169681549
+  },
+  "J3_common_and_native": {
+    "air_height_mean": 0.11642934381961823,
+    "air_height_sd": 0.06905481219291687,
+    "contact_height_sd": 0.025316277518868446,
+    "flat_pitch_sd": 0.10208472609519958,
+    "other_pitch_mean": -0.42692485451698303,
+    "other_pitch_sd": 0.2987957000732422,
+    "stick_speed_sd": 0.06035815551877022,
+    "slide_speed_sd": 0.22128216922283173,
+    "free_speed_sd": 0.4997800886631012
+  },
+  "raw_parameter_tensors_from_checkpoints": {
+    "P3": {
+      "raw_air_mean": -2.092902183532715,
+      "raw_air_sd": -2.6398911476135254,
+      "raw_contact_sd": -3.6668126583099365,
+      "raw_flat_pitch_sd": -2.2306535243988037,
+      "other_pitch_mean": -0.4262312352657318,
+      "raw_other_pitch_sd": -1.0558792352676392,
+      "raw_stick_sd": -2.778066635131836,
+      "raw_slide_increment": -1.7466903924942017,
+      "raw_free_increment": -1.1370116472244263
+    },
+    "J3": {
+      "raw_air_mean": -2.0926015377044678,
+      "raw_air_sd": -2.6396284103393555,
+      "raw_contact_sd": -3.667630910873413,
+      "raw_flat_pitch_sd": -2.231506586074829,
+      "other_pitch_mean": -0.42692485451698303,
+      "raw_other_pitch_sd": -1.055267333984375,
+      "raw_stick_sd": -2.778836965560913,
+      "raw_slide_increment": -1.7459551095962524,
+      "raw_free_increment": -1.1362775564193726
+    }
+  }
+}

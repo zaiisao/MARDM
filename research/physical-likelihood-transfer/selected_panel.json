@@ -1,0 +1,462 @@
+{
+  "method": "SHA256 rank within panel category; 9 each and 10 stationary, forced indices 39 and 167",
+  "counts": {
+    "dancing": 9,
+    "deliberate_foot_lift": 9,
+    "jumping": 9,
+    "other": 9,
+    "running": 9,
+    "stationary": 10,
+    "walking": 9
+  },
+  "motions": [
+    {
+      "panel_index": 2,
+      "motion_id": "M005441",
+      "category": "running",
+      "frames": 108,
+      "panel_seed": 730000
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "frames": 80,
+      "panel_seed": 730001
+    },
+    {
+      "panel_index": 22,
+      "motion_id": "M012946",
+      "category": "jumping",
+      "frames": 52,
+      "panel_seed": 730002
+    },
+    {
+      "panel_index": 24,
+      "motion_id": "M000424",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "panel_seed": 730003
+    },
+    {
+      "panel_index": 25,
+      "motion_id": "M000626",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "panel_seed": 730003
+    },
+    {
+      "panel_index": 35,
+      "motion_id": "M006150",
+      "category": "stationary",
+      "frames": 196,
+      "panel_seed": 730004
+    },
+    {
+      "panel_index": 37,
+      "motion_id": "011310",
+      "category": "other",
+      "frames": 196,
+      "panel_seed": 730004
+    },
+    {
+      "panel_index": 39,
+      "motion_id": "001212",
+      "category": "stationary",
+      "frames": 96,
+      "panel_seed": 730004
+    },
+    {
+      "panel_index": 43,
+      "motion_id": "005264",
+      "category": "dancing",
+      "frames": 172,
+      "panel_seed": 730005
+    },
+    {
+      "panel_index": 48,
+      "motion_id": "000317",
+      "category": "walking",
+      "frames": 196,
+      "panel_seed": 730006
+    },
+    {
+      "panel_index": 49,
+      "motion_id": "011641",
+      "category": "walking",
+      "frames": 196,
+      "panel_seed": 730006
+    },
+    {
+      "panel_index": 57,
+      "motion_id": "008039",
+      "category": "other",
+      "frames": 56,
+      "panel_seed": 730007
+    },
+    {
+      "panel_index": 69,
+      "motion_id": "011199",
+      "category": "running",
+      "frames": 84,
+      "panel_seed": 730008
+    },
+    {
+      "panel_index": 72,
+      "motion_id": "010753",
+      "category": "deliberate_foot_lift",
+      "frames": 108,
+      "panel_seed": 730009
+    },
+    {
+      "panel_index": 74,
+      "motion_id": "M012478",
+      "category": "dancing",
+      "frames": 196,
+      "panel_seed": 730009
+    },
+    {
+      "panel_index": 80,
+      "motion_id": "M005095",
+      "category": "walking",
+      "frames": 68,
+      "panel_seed": 730010
+    },
+    {
+      "panel_index": 81,
+      "motion_id": "M005264",
+      "category": "dancing",
+      "frames": 172,
+      "panel_seed": 730010
+    },
+    {
+      "panel_index": 83,
+      "motion_id": "M002558",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "panel_seed": 730010
+    },
+    {
+      "panel_index": 86,
+      "motion_id": "003649",
+      "category": "walking",
+      "frames": 196,
+      "panel_seed": 730010
+    },
+    {
+      "panel_index": 87,
+      "motion_id": "M000264",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "panel_seed": 730010
+    },
+    {
+      "panel_index": 103,
+      "motion_id": "012795",
+      "category": "walking",
+      "frames": 196,
+      "panel_seed": 730012
+    },
+    {
+      "panel_index": 104,
+      "motion_id": "M012263",
+      "category": "stationary",
+      "frames": 172,
+      "panel_seed": 730013
+    },
+    {
+      "panel_index": 107,
+      "motion_id": "M008331",
+      "category": "other",
+      "frames": 196,
+      "panel_seed": 730013
+    },
+    {
+      "panel_index": 111,
+      "motion_id": "M001130",
+      "category": "jumping",
+      "frames": 104,
+      "panel_seed": 730013
+    },
+    {
+      "panel_index": 114,
+      "motion_id": "M009008",
+      "category": "running",
+      "frames": 196,
+      "panel_seed": 730014
+    },
+    {
+      "panel_index": 116,
+      "motion_id": "M010479",
+      "category": "dancing",
+      "frames": 160,
+      "panel_seed": 730014
+    },
+    {
+      "panel_index": 119,
+      "motion_id": "M002147",
+      "category": "walking",
+      "frames": 172,
+      "panel_seed": 730014
+    },
+    {
+      "panel_index": 121,
+      "motion_id": "M013013",
+      "category": "running",
+      "frames": 80,
+      "panel_seed": 730015
+    },
+    {
+      "panel_index": 133,
+      "motion_id": "M010308",
+      "category": "other",
+      "frames": 196,
+      "panel_seed": 730016
+    },
+    {
+      "panel_index": 137,
+      "motion_id": "M000807",
+      "category": "jumping",
+      "frames": 80,
+      "panel_seed": 730017
+    },
+    {
+      "panel_index": 138,
+      "motion_id": "013074",
+      "category": "dancing",
+      "frames": 196,
+      "panel_seed": 730017
+    },
+    {
+      "panel_index": 142,
+      "motion_id": "001771",
+      "category": "other",
+      "frames": 132,
+      "panel_seed": 730017
+    },
+    {
+      "panel_index": 144,
+      "motion_id": "M006230",
+      "category": "other",
+      "frames": 196,
+      "panel_seed": 730018
+    },
+    {
+      "panel_index": 147,
+      "motion_id": "011032",
+      "category": "jumping",
+      "frames": 108,
+      "panel_seed": 730018
+    },
+    {
+      "panel_index": 148,
+      "motion_id": "M006169",
+      "category": "jumping",
+      "frames": 80,
+      "panel_seed": 730018
+    },
+    {
+      "panel_index": 154,
+      "motion_id": "012508",
+      "category": "stationary",
+      "frames": 196,
+      "panel_seed": 730019
+    },
+    {
+      "panel_index": 159,
+      "motion_id": "M002059",
+      "category": "jumping",
+      "frames": 132,
+      "panel_seed": 730019
+    },
+    {
+      "panel_index": 160,
+      "motion_id": "000489",
+      "category": "stationary",
+      "frames": 196,
+      "panel_seed": 730020
+    },
+    {
+      "panel_index": 167,
+      "motion_id": "M010213",
+      "category": "stationary",
+      "frames": 196,
+      "panel_seed": 730020
+    },
+    {
+      "panel_index": 170,
+      "motion_id": "M005612",
+      "category": "deliberate_foot_lift",
+      "frames": 164,
+      "panel_seed": 730021
+    },
+    {
+      "panel_index": 172,
+      "motion_id": "000557",
+      "category": "stationary",
+      "frames": 112,
+      "panel_seed": 730021
+    },
+    {
+      "panel_index": 173,
+      "motion_id": "014432",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "panel_seed": 730021
+    },
+    {
+      "panel_index": 174,
+      "motion_id": "M013013",
+      "category": "running",
+      "frames": 80,
+      "panel_seed": 730021
+    },
+    {
+      "panel_index": 175,
+      "motion_id": "000605",
+      "category": "walking",
+      "frames": 172,
+      "panel_seed": 730021
+    },
+    {
+      "panel_index": 177,
+      "motion_id": "011022",
+      "category": "jumping",
+      "frames": 196,
+      "panel_seed": 730022
+    },
+    {
+      "panel_index": 180,
+      "motion_id": "005973",
+      "category": "stationary",
+      "frames": 196,
+      "panel_seed": 730022
+    },
+    {
+      "panel_index": 185,
+      "motion_id": "010016",
+      "category": "stationary",
+      "frames": 88,
+      "panel_seed": 730023
+    },
+    {
+      "panel_index": 188,
+      "motion_id": "003229",
+      "category": "other",
+      "frames": 196,
+      "panel_seed": 730023
+    },
+    {
+      "panel_index": 189,
+      "motion_id": "010174",
+      "category": "dancing",
+      "frames": 196,
+      "panel_seed": 730023
+    },
+    {
+      "panel_index": 193,
+      "motion_id": "000317",
+      "category": "walking",
+      "frames": 160,
+      "panel_seed": 730024
+    },
+    {
+      "panel_index": 198,
+      "motion_id": "012187",
+      "category": "dancing",
+      "frames": 88,
+      "panel_seed": 730024
+    },
+    {
+      "panel_index": 199,
+      "motion_id": "002273",
+      "category": "jumping",
+      "frames": 120,
+      "panel_seed": 730024
+    },
+    {
+      "panel_index": 201,
+      "motion_id": "000645",
+      "category": "stationary",
+      "frames": 196,
+      "panel_seed": 730025
+    },
+    {
+      "panel_index": 206,
+      "motion_id": "011590",
+      "category": "other",
+      "frames": 80,
+      "panel_seed": 730025
+    },
+    {
+      "panel_index": 207,
+      "motion_id": "M010405",
+      "category": "running",
+      "frames": 180,
+      "panel_seed": 730025
+    },
+    {
+      "panel_index": 227,
+      "motion_id": "012478",
+      "category": "dancing",
+      "frames": 196,
+      "panel_seed": 730028
+    },
+    {
+      "panel_index": 233,
+      "motion_id": "M011387",
+      "category": "deliberate_foot_lift",
+      "frames": 108,
+      "panel_seed": 730029
+    },
+    {
+      "panel_index": 240,
+      "motion_id": "001077",
+      "category": "running",
+      "frames": 196,
+      "panel_seed": 730030
+    },
+    {
+      "panel_index": 244,
+      "motion_id": "000454",
+      "category": "other",
+      "frames": 52,
+      "panel_seed": 730030
+    },
+    {
+      "panel_index": 249,
+      "motion_id": "012187",
+      "category": "dancing",
+      "frames": 196,
+      "panel_seed": 730031
+    },
+    {
+      "panel_index": 250,
+      "motion_id": "008511",
+      "category": "jumping",
+      "frames": 56,
+      "panel_seed": 730031
+    },
+    {
+      "panel_index": 253,
+      "motion_id": "M007440",
+      "category": "deliberate_foot_lift",
+      "frames": 196,
+      "panel_seed": 730031
+    },
+    {
+      "panel_index": 254,
+      "motion_id": "M002891",
+      "category": "walking",
+      "frames": 188,
+      "panel_seed": 730031
+    },
+    {
+      "panel_index": 255,
+      "motion_id": "014434",
+      "category": "running",
+      "frames": 88,
+      "panel_seed": 730031
+    }
+  ]
+}
