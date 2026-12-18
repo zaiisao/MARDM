@@ -1,4 +1,4 @@
-"""5-fold grouped CV evaluation of physical likelihood variance schedules (Models A-I)."""
+"""5-fold source-family-grouped CV evaluation of physical likelihood variance schedules."""
 import csv
 import json
 import math
@@ -26,14 +26,18 @@ BOOTSTRAP_RESAMPLES = 4000
 SEED = 20261218
 
 
+def source_family(motion_id):
+    return motion_id[1:] if motion_id.startswith("M") else motion_id
+
+
 def bootstrap_ci(values, rng, n_boot=BOOTSTRAP_RESAMPLES):
     values = np.asarray(values, dtype=np.float64)
     values = values[np.isfinite(values)]
     if len(values) == 0:
-        return {"mean": None, "ci_low": None, "ci_high": None, "n_motions": 0}
+        return {"mean": None, "ci_low": None, "ci_high": None, "n_families": 0}
     if len(values) == 1:
         v = float(values[0])
-        return {"mean": v, "ci_low": v, "ci_high": v, "n_motions": 1}
+        return {"mean": v, "ci_low": v, "ci_high": v, "n_families": 1}
     idx = rng.integers(0, len(values), size=(n_boot, len(values)))
     means = values[idx].mean(axis=1)
     lo, hi = np.quantile(means, [0.025, 0.975])
@@ -41,20 +45,29 @@ def bootstrap_ci(values, rng, n_boot=BOOTSTRAP_RESAMPLES):
         "mean": float(values.mean()),
         "ci_low": float(lo),
         "ci_high": float(hi),
-        "n_motions": int(len(values)),
+        "n_families": int(len(values)),
     }
 
 
-def make_5fold_splits(panel_indices, seed=SEED):
+def make_family_5fold_splits(panel_to_family, panel_to_mid, seed=SEED):
+    families = sorted(set(panel_to_family.values()))
     rng = np.random.default_rng(seed)
-    perm = np.array(sorted(panel_indices), dtype=np.int32)
+    perm = np.array(families, dtype=object)
     rng.shuffle(perm)
-    folds = np.array_split(perm, 5)
-    return [set(f.tolist()) for f in folds]
+    fam_folds = [set(f.tolist()) for f in np.array_split(perm, 5)]
+    panel_folds = []
+    for ff in fam_folds:
+        p_set = {p for p, fam in panel_to_family.items() if fam in ff}
+        tr_fam = set(families) - ff
+        assert len(ff & tr_fam) == 0, "Source family leakage!"
+        te_mids = {panel_to_mid[p] for p in p_set}
+        tr_mids = {panel_to_mid[p] for p in panel_to_family if p not in p_set}
+        assert len(te_mids & tr_mids) == 0, "Motion ID leakage!"
+        panel_folds.append(p_set)
+    return panel_folds, fam_folds
 
 
 def extract_residual_arrays(npz_rec, npz_pred, rec_by_panel, pred_by_key, panel_indices, cal):
-    """Extract aligned R (clean recorded) and R_hat (predicted) per (residual, timestep, motion)."""
     data = {res: {t: {} for t in TIMESTEPS} for res, _ in RESIDUALS}
     air_mean = float(cal["air_height_mean"])
 
@@ -79,66 +92,38 @@ def extract_residual_arrays(npz_rec, npz_pred, rec_by_panel, pred_by_key, panel_
         m_fre = vv_mask & (rtc == 2)
 
         for t in TIMESTEPS:
-            h_r_list, h_p_list = [], []
-            hc_r_list, hc_p_list = [], []
-            pf_r_list, pf_p_list = [], []
-            po_r_list, po_p_list = [], []
-            vs_r_list, vs_p_list = [], []
-            vl_r_list, vl_p_list = [], []
-            vf_r_list, vf_p_list = [], []
-
+            buckets = [[] for _ in range(14)]
             for slot in (0, 1):
                 si = pred_by_key[(pidx, slot, t)]
                 hp = npz_pred["height_m"][si].astype(np.float64)
                 pp = npz_pred["pitch_residual_rad"][si].astype(np.float64)
                 vp = npz_pred["velocity_xz_m_s"][si].astype(np.float64)
+                for k, (mask, arr_r, arr_p, shift) in enumerate((
+                    (m_air, h_rec, hp, air_mean),
+                    (m_con, h_rec, hp, 0.0),
+                    (m_flt, p_rec, pp, 0.0),
+                    (m_oth, p_rec, pp, 0.0),
+                    (m_stk, v_rec, vp, 0.0),
+                    (m_sld, v_rec, vp, 0.0),
+                    (m_fre, v_rec, vp, 0.0),
+                )):
+                    if mask.any():
+                        buckets[2 * k].append(arr_r[mask] - shift)
+                        buckets[2 * k + 1].append(arr_p[mask] - shift)
 
-                if m_air.any():
-                    h_r_list.append(h_rec[m_air] - air_mean)
-                    h_p_list.append(hp[m_air] - air_mean)
-                if m_con.any():
-                    hc_r_list.append(h_rec[m_con])
-                    hc_p_list.append(hp[m_con])
-                if m_flt.any():
-                    pf_r_list.append(p_rec[m_flt])
-                    pf_p_list.append(pp[m_flt])
-                if m_oth.any():
-                    po_r_list.append(p_rec[m_oth])
-                    po_p_list.append(pp[m_oth])
-                if m_stk.any():
-                    vs_r_list.append(v_rec[m_stk])
-                    vs_p_list.append(vp[m_stk])
-                if m_sld.any():
-                    vl_r_list.append(v_rec[m_sld])
-                    vl_p_list.append(vp[m_sld])
-                if m_fre.any():
-                    vf_r_list.append(v_rec[m_fre])
-                    vf_p_list.append(vp[m_fre])
-
-            pairs = [
-                ("height_air", h_r_list, h_p_list),
-                ("height_contact", hc_r_list, hc_p_list),
-                ("pitch_flat", pf_r_list, pf_p_list),
-                ("pitch_other", po_r_list, po_p_list),
-                ("vel_sticking", vs_r_list, vs_p_list),
-                ("vel_sliding", vl_r_list, vl_p_list),
-                ("vel_free", vf_r_list, vf_p_list),
-            ]
-            for rname, rl, pl in pairs:
-                if rl:
-                    data[rname][t][pidx] = (np.concatenate(rl, axis=0), np.concatenate(pl, axis=0))
+            for k, (rname, _) in enumerate(RESIDUALS):
+                if buckets[2 * k]:
+                    data[rname][t][pidx] = (
+                        np.concatenate(buckets[2 * k], axis=0),
+                        np.concatenate(buckets[2 * k + 1], axis=0),
+                    )
     return data
 
 
 def fit_moments_and_verify(r_arr, rhat_arr, dim):
-    """Compute moments on training data and verify Sigma_Rhat == Sigma_R + V_cent + C + C^T."""
     n = len(r_arr)
-    if dim == 1:
-        r = r_arr.reshape(-1, 1)
-        rh = rhat_arr.reshape(-1, 1)
-    else:
-        r = r_arr.reshape(-1, 2)
-        rh = rhat_arr.reshape(-1, 2)
+    r = r_arr.reshape(-1, dim)
+    rh = rhat_arr.reshape(-1, dim)
     e = rh - r
     mu_r = r.mean(axis=0)
     mu_rh = rh.mean(axis=0)
@@ -159,7 +144,6 @@ def fit_moments_and_verify(r_arr, rhat_arr, dim):
     if id_err > 1e-10 or mse_err > 1e-10:
         raise AssertionError(f"Moment identity failed: id_err={id_err}, mse_err={mse_err}")
 
-    # Affine regression R ~ a + W R_hat (with tiny ridge fallback if singular)
     reg = sig_rh + 1e-12 * np.eye(dim)
     cov_r_rh = (rc.T @ rhc) / n
     W = cov_r_rh @ np.linalg.inv(reg)
@@ -185,63 +169,60 @@ def fit_moments_and_verify(r_arr, rhat_arr, dim):
     }
 
 
-def eval_expected_nll_and_calib(r_arr, rhat_arr, m_pred, cov_pred, s_mat, dim):
-    """Analytic expected NLL of U = R + eps (eps ~ N(0, S)) and clean calibration metrics."""
+def eval_expected_nll_and_calib(r_arr, rhat_arr, m_pred, cov_pred, s_mat, dim, eps_draws):
+    """Analytic expected NLL of U = R + eps and separate U vs clean-R calibration."""
     r = r_arr.reshape(-1, dim)
     rh = rhat_arr.reshape(-1, dim)
-    diff = r - m_pred(rh)  # [N, d]
+    diff = r - m_pred(rh)
 
     sign, logdet = np.linalg.slogdet(cov_pred)
     if sign <= 0:
         raise ValueError("Non-PD covariance")
     inv_cov = np.linalg.inv(cov_pred)
 
-    quad_r = np.sum((diff @ inv_cov) * diff, axis=1)  # [N]
+    quad_r = np.sum((diff @ inv_cov) * diff, axis=1)
     tr_s = float(np.trace(inv_cov @ s_mat))
     nll_u = 0.5 * (dim * math.log(2.0 * math.pi) + logdet + quad_r + tr_s)
-    # Per-DOF standardized error for U: (quad_r + tr_s) / dim (ideal = 1.0)
-    std_u = (quad_r + tr_s) / dim
-    # Clean residual standardized error under cov_pred: quad_r / dim
-    std_r_pred = quad_r / dim
-    # Coverage against U-scale (using 95% chi2 threshold: 1.96^2=3.8415 for d=1, 5.9915 for d=2)
-    chi2_95 = 3.841458820694124 if dim == 1 else 5.991464547107979
-    cov95_r_under_pred = (quad_r <= chi2_95).astype(np.float64)
+    ms_mahal_u = (quad_r + tr_s) / dim
 
-    # Clean calibration using cov_clean = cov_pred - s_mat if PD
+    chi2_95 = 3.841458820694124 if dim == 1 else 5.991464547107979
+    # Virtual-observation 95% coverage using 16 deterministic Gaussian noise draws per obs
+    # eps_draws has shape [N, 16, dim]
+    u_diff = diff[:, None, :] + eps_draws
+    quad_u = np.einsum("nkd,de,nke->nk", u_diff, inv_cov, u_diff)
+    cov95_u = (quad_u <= chi2_95).mean(axis=1)
+
+    # Clean-residual coverage & standardized error using cov_clean = cov_pred - s_mat
     cov_clean = cov_pred - s_mat
-    eig_min = float(np.linalg.eigvalsh(cov_clean).min())
-    if eig_min > 1e-12:
+    if float(np.linalg.eigvalsh(cov_clean).min()) > 1e-12:
         inv_clean = np.linalg.inv(cov_clean)
         quad_clean = np.sum((diff @ inv_clean) * diff, axis=1)
-        std_r_clean = quad_clean / dim
+        ms_mahal_clean = quad_clean / dim
         cov95_clean = (quad_clean <= chi2_95).astype(np.float64)
     else:
-        std_r_clean = np.full(len(r), np.nan)
+        ms_mahal_clean = np.full(len(r), np.nan)
         cov95_clean = np.full(len(r), np.nan)
 
     return {
         "nll_u_per_dof": nll_u / dim,
-        "std_u": std_u,
-        "std_r_pred": std_r_pred,
-        "cov95_r_under_pred": cov95_r_under_pred,
-        "std_r_clean": std_r_clean,
+        "mean_sq_mahalanobis_u_per_dof": ms_mahal_u,
+        "cov95_u": cov95_u,
+        "mean_sq_mahalanobis_clean_per_dof": ms_mahal_clean,
         "cov95_clean": cov95_clean,
-        "raw_bias_l2": np.linalg.norm(diff, axis=1),
+        "abs_bias": np.linalg.norm(diff, axis=1),
         "signed_diff_mean": diff.mean(axis=0),
     }
 
 
 def diag_mat(M):
-    """Project 2x2 matrix to isotropic scalar * I (matching PhysMARD's isotropic velocity)."""
     if M.shape == (1, 1):
         return M.copy()
-    v = 0.5 * float(np.trace(M))
-    return v * np.eye(2)
+    return (0.5 * float(np.trace(M))) * np.eye(2)
 
 
-def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_orig, c_recal, rng):
-    """Run 5-fold grouped CV for a single generator (P0, Constant_J3, or PIDM_J3)."""
-    # First verify moment identities on full dataset per (res, t)
+def run_cv_for_model(
+    model_name, data, folds, panel_indices, panel_to_family, scales, sigma_t, c_orig, c_recal, rng
+):
     full_moments = {res: {} for res, _ in RESIDUALS}
     for res, dim in RESIDUALS:
         for t in TIMESTEPS:
@@ -251,7 +232,16 @@ def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_
                 np.concatenate(rs, axis=0), np.concatenate(phs, axis=0), dim
             )
 
-    # Model list
+    # Pre-generate deterministic noise draws for virtual-observation coverage cov95_u
+    eps_rng = np.random.default_rng(SEED + 999)
+    eps_cache = {}
+    for res, dim in RESIDUALS:
+        sd = scales[res]
+        for pidx in panel_indices:
+            if pidx in data[res][0]:
+                n_obs = len(data[res][0][pidx][0])
+                eps_cache[(res, pidx)] = eps_rng.normal(0.0, sd, size=(n_obs, 16, dim))
+
     model_names = [
         "A_fixed_tol",
         "B_pdf_orig",
@@ -268,16 +258,20 @@ def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_
         "H_bias_corr_full",
         "I_affine_iso",
         "I_affine_full",
+        "U_uncond_iso",
+        "U_uncond_full",
     ]
 
-    # Collect held-out per-motion scores: scores[mname][res][t][pidx] = dict of scalar means
     heldout = {mn: {res: {t: {} for t in TIMESTEPS} for res, _ in RESIDUALS} for mn in model_names}
     fold_fitted_params = []
+    panel_to_fold = {}
 
     for fi, test_set in enumerate(folds):
+        for p in test_set:
+            panel_to_fold[str(p)] = fi
         train_set = [p for p in panel_indices if p not in test_set]
+        assert len(set(train_set) & set(test_set)) == 0
 
-        # Fit moments on training fold
         tr_mom = {res: {} for res, _ in RESIDUALS}
         for res, dim in RESIDUALS:
             for t in TIMESTEPS:
@@ -287,18 +281,14 @@ def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_
                     np.concatenate(rs, axis=0), np.concatenate(phs, axis=0), dim
                 )
 
-        # Fit D (PDF schedule with statistically optimized coefficient on training folds)
         num_glob, den_glob = 0.0, 0.0
-        alpha_per_res = {}
-        gamma_per_res = {}
-        const_full_per_res = {}
+        alpha_per_res, gamma_per_res, const_full_per_res = {}, {}, {}
         for res, dim in RESIDUALS:
             s_val = scales[res] ** 2
             s_mat = s_val * np.eye(dim)
             inv_s = np.eye(dim) / s_val
-            num_r, den_r = 0.0, 0.0
-            sum_m_plus_s = np.zeros((dim, dim))
-            tot_n = 0
+            num_r, den_r, tot_n = 0.0, 0.0, 0
+            sum_ms = np.zeros((dim, dim))
             for t in TIMESTEPS:
                 mm = tr_mom[res][t]
                 n_jt = mm["n"]
@@ -307,28 +297,41 @@ def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_
                 den_r += n_jt * dim
                 num_glob += n_jt * (tr_val / sigma_t[t])
                 den_glob += n_jt * dim
-                sum_m_plus_s += n_jt * (mm["mse"] + s_mat)
+                sum_ms += n_jt * (mm["mse"] + s_mat)
                 tot_n += n_jt
             alpha_per_res[res] = num_r / den_r
-            mean_ms = sum_m_plus_s / tot_n
-            const_full_per_res[res] = mean_ms
-            gamma_per_res[res] = float(np.trace(inv_s @ mean_ms)) / dim
+            const_full_per_res[res] = sum_ms / tot_n
+            gamma_per_res[res] = float(np.trace(inv_s @ const_full_per_res[res])) / dim
         alpha_glob = num_glob / den_glob
-        fold_fitted_params.append(
-            {
-                "fold": fi,
-                "c_opt_global": float(1.0 / alpha_glob),
-                "c_opt_per_res": {r: float(1.0 / v) for r, v in alpha_per_res.items()},
-                "gamma_const": gamma_per_res,
-            }
-        )
 
-        # Evaluate on held-out test_set motions
+        fold_export = {
+            "fold": fi,
+            "test_panel_indices": sorted(test_set),
+            "test_families": sorted({panel_to_family[p] for p in test_set}),
+            "c_opt_global": float(1.0 / alpha_glob),
+            "c_opt_per_res": {r: float(1.0 / v) for r, v in alpha_per_res.items()},
+            "gamma_const": gamma_per_res,
+            "residuals": {},
+        }
+
         for res, dim in RESIDUALS:
             s_val = scales[res] ** 2
             s_mat = s_val * np.eye(dim)
+            fold_export["residuals"][res] = {}
             for t in TIMESTEPS:
                 mm = tr_mom[res][t]
+                fold_export["residuals"][res][str(t)] = {
+                    "mu_r": mm["mu_r"].tolist(),
+                    "bias": mm["bias"].tolist(),
+                    "sig_r": mm["sig_r"].tolist(),
+                    "v_cent": mm["v_cent"].tolist(),
+                    "mse": mm["mse"].tolist(),
+                    "c_re": mm["c_re"].tolist(),
+                    "W": mm["W"].tolist(),
+                    "a": mm["a"].tolist(),
+                    "v_cond": mm["v_cond"].tolist(),
+                }
+
                 specs = {
                     "A_fixed_tol": (lambda rh: rh, s_mat),
                     "B_pdf_orig": (lambda rh: rh, (sigma_t[t] / c_orig) * s_mat),
@@ -351,86 +354,101 @@ def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_
                         lambda rh, a=mm["a"], W=mm["W"]: a[None, :] + rh @ W.T,
                         s_mat + mm["v_cond"],
                     ),
+                    "U_uncond_iso": (
+                        lambda rh, m=mm["mu_r"]: np.broadcast_to(m[None, :], rh.shape),
+                        s_mat + diag_mat(mm["sig_r"]),
+                    ),
+                    "U_uncond_full": (
+                        lambda rh, m=mm["mu_r"]: np.broadcast_to(m[None, :], rh.shape),
+                        s_mat + mm["sig_r"],
+                    ),
                 }
 
                 for pidx in test_set:
                     if pidx not in data[res][t]:
                         continue
                     r_m, rh_m = data[res][t][pidx]
+                    eps_m = eps_cache[(res, pidx)]
                     for mn, (m_fn, cov_p) in specs.items():
-                        ev = eval_expected_nll_and_calib(r_m, rh_m, m_fn, cov_p, s_mat, dim)
+                        ev = eval_expected_nll_and_calib(r_m, rh_m, m_fn, cov_p, s_mat, dim, eps_m)
                         heldout[mn][res][t][pidx] = {
                             "nll_u_per_dof": float(ev["nll_u_per_dof"].mean()),
-                            "std_u": float(ev["std_u"].mean()),
-                            "std_r_pred": float(ev["std_r_pred"].mean()),
-                            "cov95_r_under_pred": float(ev["cov95_r_under_pred"].mean()),
-                            "std_r_clean": float(np.nanmean(ev["std_r_clean"]))
-                            if np.isfinite(ev["std_r_clean"]).any()
+                            "mean_sq_mahalanobis_u_per_dof": float(ev["mean_sq_mahalanobis_u_per_dof"].mean()),
+                            "cov95_u": float(ev["cov95_u"].mean()),
+                            "mean_sq_mahalanobis_clean_per_dof": float(np.nanmean(ev["mean_sq_mahalanobis_clean_per_dof"]))
+                            if np.isfinite(ev["mean_sq_mahalanobis_clean_per_dof"]).any()
                             else np.nan,
                             "cov95_clean": float(np.nanmean(ev["cov95_clean"]))
                             if np.isfinite(ev["cov95_clean"]).any()
                             else np.nan,
                             "abs_bias": float(np.linalg.norm(ev["signed_diff_mean"])),
                         }
+        fold_fitted_params.append(fold_export)
 
-    # Aggregate motion-level bootstrap CIs per (model, res, t) and macro-averaged across (res, t)
-    summary = {}
-    macro = {}
+    # Aggregate by source family (59 families), then bootstrap over families
+    families = sorted(set(panel_to_family.values()))
+    fam_to_panels = {fam: [p for p, f in panel_to_family.items() if f == fam] for fam in families}
+
+    def family_agg(vals_by_panel):
+        out_f = []
+        for fam in families:
+            pvals = [vals_by_panel[p] for p in fam_to_panels[fam] if p in vals_by_panel and np.isfinite(vals_by_panel[p])]
+            if pvals:
+                out_f.append(float(np.mean(pvals)))
+        return out_f
+
+    summary, macro, paired_vs_B = {}, {}, {}
+    b_macro_by_fam = {}
+    for fam in families:
+        ps = fam_to_panels[fam]
+        b_macro_by_fam[fam] = float(
+            np.mean([
+                heldout["B_pdf_orig"][res][t][p]["nll_u_per_dof"]
+                for p in ps
+                for res, _ in RESIDUALS
+                for t in TIMESTEPS
+                if p in heldout["B_pdf_orig"][res][t]
+            ])
+        )
+
     for mn in model_names:
         summary[mn] = {}
-        motion_macro_nll = {p: [] for p in panel_indices}
-        motion_macro_std_u = {p: [] for p in panel_indices}
-        motion_macro_cov_pred = {p: [] for p in panel_indices}
-        motion_macro_abs_bias = {p: [] for p in panel_indices}
+        fam_macro = {fam: {k: [] for k in ("nll_u", "ms_u", "cov95_u", "cov95_clean", "abs_bias")} for fam in families}
 
         for res, _ in RESIDUALS:
             summary[mn][res] = {}
             for t in TIMESTEPS:
                 d_rt = heldout[mn][res][t]
-                m_keys = sorted(d_rt.keys())
-                nlls = [d_rt[p]["nll_u_per_dof"] for p in m_keys]
-                stdu = [d_rt[p]["std_u"] for p in m_keys]
-                stdrp = [d_rt[p]["std_r_pred"] for p in m_keys]
-                covp = [d_rt[p]["cov95_r_under_pred"] for p in m_keys]
-                stdc = [d_rt[p]["std_r_clean"] for p in m_keys]
-                covc = [d_rt[p]["cov95_clean"] for p in m_keys]
-                ab = [d_rt[p]["abs_bias"] for p in m_keys]
-
-                for p in m_keys:
-                    motion_macro_nll[p].append(d_rt[p]["nll_u_per_dof"])
-                    motion_macro_std_u[p].append(d_rt[p]["std_u"])
-                    motion_macro_cov_pred[p].append(d_rt[p]["cov95_r_under_pred"])
-                    motion_macro_abs_bias[p].append(d_rt[p]["abs_bias"])
+                for fam in families:
+                    for p in fam_to_panels[fam]:
+                        if p in d_rt:
+                            fam_macro[fam]["nll_u"].append(d_rt[p]["nll_u_per_dof"])
+                            fam_macro[fam]["ms_u"].append(d_rt[p]["mean_sq_mahalanobis_u_per_dof"])
+                            fam_macro[fam]["cov95_u"].append(d_rt[p]["cov95_u"])
+                            if np.isfinite(d_rt[p]["cov95_clean"]):
+                                fam_macro[fam]["cov95_clean"].append(d_rt[p]["cov95_clean"])
+                            fam_macro[fam]["abs_bias"].append(d_rt[p]["abs_bias"])
 
                 summary[mn][res][str(t)] = {
-                    "nll_u_per_dof": bootstrap_ci(nlls, rng),
-                    "std_u": bootstrap_ci(stdu, rng),
-                    "std_r_pred": bootstrap_ci(stdrp, rng),
-                    "cov95_r_under_pred": bootstrap_ci(covp, rng),
-                    "std_r_clean": bootstrap_ci(stdc, rng),
-                    "cov95_clean": bootstrap_ci(covc, rng),
-                    "abs_bias": bootstrap_ci(ab, rng),
+                    "nll_u_per_dof": bootstrap_ci(family_agg({p: d_rt[p]["nll_u_per_dof"] for p in d_rt}), rng),
+                    "mean_sq_mahalanobis_u_per_dof": bootstrap_ci(family_agg({p: d_rt[p]["mean_sq_mahalanobis_u_per_dof"] for p in d_rt}), rng),
+                    "cov95_u": bootstrap_ci(family_agg({p: d_rt[p]["cov95_u"] for p in d_rt}), rng),
+                    "mean_sq_mahalanobis_clean_per_dof": bootstrap_ci(family_agg({p: d_rt[p]["mean_sq_mahalanobis_clean_per_dof"] for p in d_rt}), rng),
+                    "cov95_clean": bootstrap_ci(family_agg({p: d_rt[p]["cov95_clean"] for p in d_rt}), rng),
+                    "abs_bias": bootstrap_ci(family_agg({p: d_rt[p]["abs_bias"] for p in d_rt}), rng),
                 }
 
         macro[mn] = {
-            "nll_u_per_dof": bootstrap_ci([np.mean(motion_macro_nll[p]) for p in panel_indices], rng),
-            "std_u": bootstrap_ci([np.mean(motion_macro_std_u[p]) for p in panel_indices], rng),
-            "cov95_r_under_pred": bootstrap_ci([np.mean(motion_macro_cov_pred[p]) for p in panel_indices], rng),
-            "abs_bias": bootstrap_ci([np.mean(motion_macro_abs_bias[p]) for p in panel_indices], rng),
+            "nll_u_per_dof": bootstrap_ci([np.mean(fam_macro[f]["nll_u"]) for f in families], rng),
+            "mean_sq_mahalanobis_u_per_dof": bootstrap_ci([np.mean(fam_macro[f]["ms_u"]) for f in families], rng),
+            "cov95_u": bootstrap_ci([np.mean(fam_macro[f]["cov95_u"]) for f in families], rng),
+            "cov95_clean": bootstrap_ci([np.mean(fam_macro[f]["cov95_clean"]) for f in families if fam_macro[f]["cov95_clean"]], rng),
+            "abs_bias": bootstrap_ci([np.mean(fam_macro[f]["abs_bias"]) for f in families], rng),
         }
+        m_macro_by_fam = np.array([np.mean(fam_macro[f]["nll_u"]) for f in families])
+        b_arr = np.array([b_macro_by_fam[f] for f in families])
+        paired_vs_B[mn] = bootstrap_ci(m_macro_by_fam - b_arr, rng)
 
-    # Paired bootstrap difference vs A_fixed_tol and vs B_pdf_orig for macro NLL
-    paired_vs_B = {}
-    b_nlls = np.array(
-        [np.mean([heldout["B_pdf_orig"][res][t][p]["nll_u_per_dof"] for res, _ in RESIDUALS for t in TIMESTEPS if p in heldout["B_pdf_orig"][res][t]]) for p in panel_indices]
-    )
-    for mn in model_names:
-        m_nlls = np.array(
-            [np.mean([heldout[mn][res][t][p]["nll_u_per_dof"] for res, _ in RESIDUALS for t in TIMESTEPS if p in heldout[mn][res][t]]) for p in panel_indices]
-        )
-        paired_vs_B[mn] = bootstrap_ci(m_nlls - b_nlls, rng)
-
-    # Compact moment table for full dataset
     moment_export = {}
     for res, dim in RESIDUALS:
         moment_export[res] = {}
@@ -440,17 +458,20 @@ def run_cv_for_model(model_name, data, folds, panel_indices, scales, sigma_t, c_
                 "n": mm["n"],
                 "mu_r": mm["mu_r"].tolist(),
                 "bias": mm["bias"].tolist(),
-                "var_r": np.diag(mm["sig_r"]).tolist(),
-                "var_rhat": np.diag(mm["sig_rh"]).tolist(),
-                "var_cent": np.diag(mm["v_cent"]).tolist(),
-                "mse": np.diag(mm["mse"]).tolist(),
-                "cov_r_e": np.diag(mm["c_re"]).tolist(),
-                "var_cond": np.diag(mm["v_cond"]).tolist(),
+                "sig_r": mm["sig_r"].tolist(),
+                "sig_rh": mm["sig_rh"].tolist(),
+                "v_cent": mm["v_cent"].tolist(),
+                "mse": mm["mse"].tolist(),
+                "c_re": mm["c_re"].tolist(),
+                "W": mm["W"].tolist(),
+                "a": mm["a"].tolist(),
+                "v_cond": mm["v_cond"].tolist(),
                 "identity_err": mm["id_err"],
             }
 
     return {
         "model": model_name,
+        "panel_to_fold": panel_to_fold,
         "fold_fitted_params": fold_fitted_params,
         "moments": moment_export,
         "macro_summary": macro,
@@ -491,12 +512,15 @@ def main():
     pidm_npz = {k: pidm_f[k] for k in pidm_f.files}
 
     rec_by_panel, p0_by_key, j3_by_key = {}, {}, {}
+    panel_to_mid, panel_to_family = {}, {}
     for i, m in enumerate(meta):
         if m["calibration"] != "J3_common":
             continue
         pidx = int(m["panel_index"])
         if m["source"] == "recorded_ground_truth":
             rec_by_panel[pidx] = i
+            panel_to_mid[pidx] = m["motion_id"]
+            panel_to_family[pidx] = source_family(m["motion_id"])
         elif m["source"] == "training_two_call_DDIM" and m["generator_weights"] == "ema":
             key = (pidx, int(m["seed_slot"]), int(m["timestep"]))
             if m["generator_checkpoint"] == "P0":
@@ -511,63 +535,67 @@ def main():
 
     panel_indices = sorted(rec_by_panel.keys())
     assert len(panel_indices) == 64
-    folds = make_5fold_splits(panel_indices, seed=SEED)
+    folds, fam_folds = make_family_5fold_splits(panel_to_family, panel_to_mid, seed=SEED)
 
-    # Reconcile Stage 1 velocity variance discrepancy directly on P0 t=49
     d_p0 = extract_residual_arrays(npz, npz, rec_by_panel, p0_by_key, panel_indices, cal)
-    v49 = np.concatenate([d_p0["vel_sticking"][49][p][1] - d_p0["vel_sticking"][49][p][0] for p in panel_indices], axis=0)
-    vx, vz = v49[:, 0], v49[:, 1]
-    var_concat = float(np.concatenate([vx, vz]).var(ddof=0))
-    var_mean_comp = 0.5 * (float(vx.var(ddof=0)) + float(vz.var(ddof=0)))
-    bias_term = 0.25 * float((vx.mean() - vz.mean()) ** 2)
-    reconciliation = {
-        "var_concat": var_concat,
-        "var_mean_component": var_mean_comp,
-        "quarter_bias_diff_sq": bias_term,
-        "identity_err": abs(var_concat - (var_mean_comp + bias_term)),
-    }
-    print("Stage 1 reconciliation:", reconciliation)
-
     d_j3 = extract_residual_arrays(npz, npz, rec_by_panel, j3_by_key, panel_indices, cal)
     d_pidm = extract_residual_arrays(npz, pidm_npz, rec_by_panel, pidm_by_key, panel_indices, cal)
 
+    p0_res = run_cv_for_model("P0", d_p0, folds, panel_indices, panel_to_family, scales, sigma_t, c_orig, c_recal, rng)
+    j3_res = run_cv_for_model("Constant_J3", d_j3, folds, panel_indices, panel_to_family, scales, sigma_t, c_orig, c_recal, rng)
+    pidm_res = run_cv_for_model("PIDM_J3", d_pidm, folds, panel_indices, panel_to_family, scales, sigma_t, c_orig, c_recal, rng)
+
+    # Save fold-fitted parameters separately for Task 2 frozen-checkpoint gradient diagnostic
+    fitted_params_export = {
+        "scales": scales,
+        "c_orig": c_orig,
+        "c_recal": c_recal,
+        "sigma_t": {str(t): sigma_t[t] for t in TIMESTEPS},
+        "P0": {"panel_to_fold": p0_res["panel_to_fold"], "folds": p0_res["fold_fitted_params"]},
+        "Constant_J3": {"panel_to_fold": j3_res["panel_to_fold"], "folds": j3_res["fold_fitted_params"]},
+        "PIDM_J3": {"panel_to_fold": pidm_res["panel_to_fold"], "folds": pidm_res["fold_fitted_params"]},
+    }
+    (OUT_DIR / "cv_fitted_params.json").write_text(json.dumps(fitted_params_export, indent=2) + "\n")
+
     results = {
         "config": {
-            "n_motions": 64,
+            "n_panel_entries": 64,
+            "n_unique_motion_ids": len(set(panel_to_mid.values())),
+            "n_source_families": len(set(panel_to_family.values())),
             "n_folds": 5,
-            "fold_sizes": [len(f) for f in folds],
+            "family_fold_sizes": [len(f) for f in fam_folds],
+            "panel_fold_sizes": [len(f) for f in folds],
             "c_orig": c_orig,
             "c_recal": c_recal,
             "timesteps": TIMESTEPS,
         },
-        "stage1_velocity_reconciliation": reconciliation,
         "models": {
-            "P0": run_cv_for_model("P0", d_p0, folds, panel_indices, scales, sigma_t, c_orig, c_recal, rng),
-            "Constant_J3": run_cv_for_model("Constant_J3", d_j3, folds, panel_indices, scales, sigma_t, c_orig, c_recal, rng),
-            "PIDM_J3": run_cv_for_model("PIDM_J3", d_pidm, folds, panel_indices, scales, sigma_t, c_orig, c_recal, rng),
+            "P0": p0_res,
+            "Constant_J3": j3_res,
+            "PIDM_J3": pidm_res,
         },
     }
-
     (OUT_DIR / "cv_results.json").write_text(json.dumps(results, indent=2) + "\n")
 
-    # Export macro CSV
     with (OUT_DIR / "macro_comparison.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["generator", "variance_model", "nll_u_mean", "nll_u_ci_lo", "nll_u_ci_hi", "diff_vs_B", "std_u_mean", "cov95_pred", "abs_bias"])
+        w.writerow(["generator", "variance_model", "nll_u_mean", "nll_u_ci_lo", "nll_u_ci_hi", "diff_vs_B", "ms_mahalanobis_u", "cov95_u", "cov95_clean", "abs_bias"])
         for gname, gdata in results["models"].items():
             for mn, ms in gdata["macro_summary"].items():
                 diff_b = gdata["macro_nll_diff_vs_B_pdf_orig"][mn]["mean"]
+                cov_cl = ms["cov95_clean"]["mean"]
                 w.writerow([
                     gname, mn,
                     f"{ms['nll_u_per_dof']['mean']:.6f}",
                     f"{ms['nll_u_per_dof']['ci_low']:.6f}",
                     f"{ms['nll_u_per_dof']['ci_high']:.6f}",
                     f"{diff_b:.6f}",
-                    f"{ms['std_u']['mean']:.4f}",
-                    f"{ms['cov95_r_under_pred']['mean']:.4f}",
+                    f"{ms['mean_sq_mahalanobis_u_per_dof']['mean']:.4f}",
+                    f"{ms['cov95_u']['mean']:.4f}",
+                    f"{cov_cl:.4f}" if cov_cl is not None else "NA",
                     f"{ms['abs_bias']['mean']:.5f}",
                 ])
-    print("Saved cv_results.json and macro_comparison.csv")
+    print("Saved corrected CV results (59 source families, 5-fold grouped)")
 
 
 if __name__ == "__main__":
