@@ -1,0 +1,74 @@
+[
+  {
+    "perspective": "Existing calibrate.py (Init: mixed A / fixed B)",
+    "A_norm_median": 28170.931640625,
+    "B_norm_c1_median": 200200.375,
+    "ratio_c1_median": 7.082237244079098,
+    "ratio_c1_max": 124.19019456348066,
+    "cosine_median": -0.04699566029012203,
+    "c_median_cand": 0.010589873992529917,
+    "c_max_cand": 0.0016104330998351778,
+    "c_selected": 0.0016104330998351778,
+    "criterion": "maximum"
+  },
+  {
+    "perspective": "Perspective A: Actual training convention (Init)",
+    "A_norm_median": 30066.634765625,
+    "B_norm_c1_median": 254535.8125,
+    "ratio_c1_median": 10.031999476820225,
+    "ratio_c1_max": 33.20252585001272,
+    "cosine_median": -0.03468864783644676,
+    "criterion": "maximum",
+    "c_median_cand": 0.007476076944909515,
+    "c_max_cand": 0.006023638108241196,
+    "c_selected": 0.006023638108241196
+  },
+  {
+    "perspective": "Perspective A: Actual training convention (Step 1000)",
+    "A_norm_median": 39687.91015625,
+    "B_norm_c1_median": 172087.234375,
+    "ratio_c1_median": 5.247517782612273,
+    "ratio_c1_max": 24.592713145111414,
+    "cosine_median": 0.06245647370815277,
+    "criterion": "maximum",
+    "c_median_cand": 0.014292471813723737,
+    "c_max_cand": 0.008132490255137074,
+    "c_selected": 0.008132490255137074
+  },
+  {
+    "perspective": "Perspective B: Matched-timestep diagnostic (Init)",
+    "A_norm_median": 347.3717346191406,
+    "B_norm_c1_median": 200200.375,
+    "ratio_c1_median": 431.2421878192227,
+    "ratio_c1_max": 7760.497109180546,
+    "cosine_median": 0.0019826992647722363,
+    "criterion": "maximum",
+    "c_median_cand": 0.000173916194005212,
+    "c_max_cand": 2.577154493922859e-05,
+    "c_selected": 2.577154493922859e-05
+  },
+  {
+    "perspective": "Perspective B: Matched-timestep diagnostic (Step 1000)",
+    "A_norm_median": 354.14305114746094,
+    "B_norm_c1_median": 98074.66796875,
+    "ratio_c1_median": 244.41070303390495,
+    "ratio_c1_max": 898.6774412491498,
+    "cosine_median": 0.0011657357681542635,
+    "criterion": "maximum",
+    "c_median_cand": 0.00030686053871215247,
+    "c_max_cand": 0.00022254926052444653,
+    "c_selected": 0.00022254926052444653
+  },
+  {
+    "perspective": "Perspective C: Historical training logs (Steps 100-1000, c=1 inferred)",
+    "A_norm_median": 35122.462890625,
+    "B_norm_c1_median": 140254.40638487774,
+    "ratio_c1_median": 4.666845947666395,
+    "ratio_c1_max": 58.20172269274805,
+    "cosine_median": 0.0030509575735777617,
+    "criterion": "maximum",
+    "c_median_cand": 0.016070811173337085,
+    "c_max_cand": 0.003436324403245199,
+    "c_selected": 0.003436324403245199
+  }
+]
