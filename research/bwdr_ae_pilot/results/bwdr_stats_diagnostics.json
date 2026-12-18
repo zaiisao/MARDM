@@ -1,0 +1,58 @@
+{
+  "train_motions_used": 20942,
+  "total_frames_global": 2746496,
+  "total_frames_disp": 2059872,
+  "total_frames_anch": 686624,
+  "near_zero_var_channels_lt_1e-2": {
+    "global": [],
+    "disp_phase": [],
+    "anch_phase": [],
+    "native": []
+  },
+  "std_summary": {
+    "disp_root_h_std": 0.01170272659510374,
+    "anch_root_h_std": 0.3104931116104126,
+    "disp_joints_mean_std": 0.020587678998708725,
+    "anch_joints_mean_std": 0.2705591320991516,
+    "global_min_std": 0.0117624057456851,
+    "disp_min_std": 0.01170272659510374,
+    "anch_min_std": 0.011671147309243679
+  },
+  "covariance_conditioning_standardized": {
+    "bwdr_disp_phase_norm": {
+      "cond": 344602.5754393249,
+      "max_sv": 20.348446719023148,
+      "min_sv": 5.904902681902897e-05
+    },
+    "bwdr_anch_phase_norm": {
+      "cond": 309004.7279047981,
+      "max_sv": 16.68375756341406,
+      "min_sv": 5.399191681155827e-05
+    },
+    "bwdr_disp_global_norm": {
+      "cond": 291712494.55758375,
+      "max_sv": 2.890285327795613,
+      "min_sv": 9.907992909865139e-09
+    },
+    "bwdr_anch_global_norm": {
+      "cond": 4484225.396420035,
+      "max_sv": 28.96206491212396,
+      "min_sv": 6.458655029973677e-06
+    },
+    "native_ric": {
+      "cond": 332970.5544334434,
+      "max_sv": 17.041220535657448,
+      "min_sv": 5.117936198488618e-05
+    }
+  },
+  "roundtrip_float32": {
+    "phase_norm_feature_max_err": 2.384185791015625e-07,
+    "global_norm_feature_max_err": 4.76837158203125e-07,
+    "phase_norm_ric_max_err": 2.384185791015625e-07,
+    "phase_norm_world_rmse": 3.07899519214061e-08
+  },
+  "noise_amplification_world_rmse_per_unit_norm_eps": {
+    "phase_specific_norm": 0.17112336354330182,
+    "global_norm": 0.49881619634106755
+  }
+}

@@ -136,6 +136,22 @@ def load_b6_ui(device):
     b6=load_model(str(device),checkpoint=str(b6_path)).eval().requires_grad_(False)
     return ui,b6,b6_path
 
+def load_recorded_reference_motion(data_root,target,eval_mean,eval_std,generated_a=None):
+    motion_id=str(target['motion_id'])
+    crop_start=int(target['reference_crop_start'])
+    length=int(target['frames'])
+    path=Path(data_root)/'new_joint_vecs'/f'{motion_id}.npy'
+    raw=np.load(path,allow_pickle=False)
+    if crop_start<0 or crop_start+length>raw.shape[0]:
+        raise ValueError(f'Invalid crop [{crop_start}:{crop_start+length}] for {motion_id} with shape {raw.shape}')
+    cropped=raw[crop_start:crop_start+length,:67].astype(np.float32)
+    ref=((cropped-eval_mean[:67][None])/eval_std[:67][None]).astype(np.float32)
+    if not np.all(np.isfinite(ref)):
+        raise ValueError(f'Non-finite values in recorded reference {motion_id}')
+    if generated_a is not None and np.allclose(ref,generated_a[:length],atol=1e-4,rtol=1e-4):
+        raise AssertionError(f'Recorded reference for {motion_id} unexpectedly matches generated A_original_prior')
+    return ref
+
 def motion_analysis(norm_motion,length,geometry,text_vector,posterior,ui,b6,eval_mean,eval_std,panel_index,device):
     x=torch.as_tensor(norm_motion[:length],device=device,dtype=torch.float32)[None]
     physical=x*eval_std[None,None]+eval_mean[None,None];joints=recover_from_ric(physical,22)
@@ -353,8 +369,8 @@ def main():
     manifest=json.loads(MANIFEST.read_text())
     if sha256(ARCHIVED)!=manifest['generated_array_sha256']:raise ValueError('archived Verified J3 array hash mismatch')
     panel=json.loads(PANEL.read_text())['items'];archived=np.load(ARCHIVED,allow_pickle=False)
-    em=np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_mean.npy').astype(np.float32)
-    es=np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_std.npy').astype(np.float32)
+    em=np.load(ROOT/'utils/eval_mean_std/t2m/eval_mean.npy').astype(np.float32)[:67]
+    es=np.load(ROOT/'utils/eval_mean_std/t2m/eval_std.npy').astype(np.float32)[:67]
     tm=torch.as_tensor(np.load(DATA/'Mean.npy').astype(np.float32),device=device);ts=torch.as_tensor(np.load(DATA/'Std.npy').astype(np.float32),device=device)
     emt=torch.as_tensor(em,device=device);est=torch.as_tensor(es,device=device)
     model,ae,posterior,saved=load_models(manifest,device);ui,b6,b6_path=load_b6_ui(device)
@@ -383,7 +399,7 @@ def main():
             qout[ci,ai,:,:length]=ana[arm]['j3_probs'].reshape(2,length,7);bout[ci,ai,:,:length]=ana[arm]['b6_probs']
             cout[ci,ai,:,:length]=states[arm];priorout[ci,:,:length]=prior
             frame_records.extend(frame_rows(case,arm,length,states[arm],prior,ana[arm],mets[arm]))
-        ref=archived['normalized_motions'][panel_i]
+        ref=load_recorded_reference_motion(DATA,target,em,es,generated_a=data['conditioned_eval_motions']['A_original_prior'])
         ana['recorded_reference']=motion_analysis(ref,length,None,text,posterior,ui,b6,emt,est,panel_i,device)
         mets['recorded_reference']=run_condition_metrics(None,ana['recorded_reference']['points'],ana['recorded_reference']['joints'])
         normout[ci,3,:length]=ref[:length];jout[ci,3,:length]=ana['recorded_reference']['joints'];pout[ci,3,:,:length]=ana['recorded_reference']['points']

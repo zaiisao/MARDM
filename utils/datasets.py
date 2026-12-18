@@ -62,9 +62,12 @@ def collate_motion_clip_rows(rows, requested_ids, text_embeddings, stride=4):
 #                                      Datasets                                 #
 #################################################################################
 class AEDataset(data.Dataset):
-    def __init__(self, mean, std, motion_dir, window_size, split_file):
+    def __init__(self, mean, std, motion_dir, window_size, split_file,
+                 representation='ric', bwdr_normalizer=None):
         self.data = []
         self.lengths = []
+        self.representation = representation
+        self.bwdr_normalizer = bwdr_normalizer
         id_list = []
         with open(split_file, 'r') as f:
             for line in f.readlines():
@@ -97,6 +100,13 @@ class AEDataset(data.Dataset):
             motion_id = 0
             idx = 0
         motion = self.data[motion_id][idx:idx + self.window_size]
+        if self.representation == 'bwdr':
+            from utils.bwdr import ric_to_bwdr
+            motion_t = torch.from_numpy(motion[:, :67].astype(np.float32))
+            bwdr_t = ric_to_bwdr(motion_t)
+            if self.bwdr_normalizer is not None:
+                bwdr_t = self.bwdr_normalizer.normalize(bwdr_t)
+            return bwdr_t.numpy()
         "Z Normalization"
         motion = motion[:, :self.mean.shape[0]]
         motion = (motion - self.mean) / self.std
