@@ -29,7 +29,7 @@ class PhysMARD(MARDM):
 
     def forward_loss(self, latents, y, m_lens, *, decoder=None, mean=None, std=None,
                      geometry=None, contact_states=None, contact_calibration=None,
-                     return_terms=False, c_pidm=None):
+                     return_terms=False, c_pidm=None, additive_variance=None):
         data_loss, reconstruction_mse = super().forward_loss(
             latents, y, m_lens, geometry=geometry, contact_states=contact_states,
             diffusion_objective="nelbo", return_diagnostics=True,
@@ -47,6 +47,7 @@ class PhysMARD(MARDM):
         predicted_motion, physics_nll, metrics, sequence_t = self.differentiable_physics_proxy(
             latents, y, m_lens, decoder=decoder, mean=mean, std=std, geometry=geometry,
             contact_states=contact_states, contact_calibration=contact_calibration, c_pidm=c_pidm,
+            additive_variance=additive_variance,
         )
         total = data_loss + physics_nll
         metrics.update(data_loss=data_loss.detach(), native_reconstruction_mse=reconstruction_mse.detach(),
@@ -90,7 +91,7 @@ class PhysMARD(MARDM):
 
     def differentiable_physics_proxy(self, latents, captions, token_lengths, *, decoder, mean, std,
                                      geometry, contact_states, contact_calibration,
-                                     sequence_t=None, noise=None, c_pidm=None):
+                                     sequence_t=None, noise=None, c_pidm=None, additive_variance=None):
         """Run the production full-mask, two-call DDIM and frozen-decoder estimator.
 
         Explicit sequence timesteps and full latent noise are a deterministic test seam;
@@ -130,14 +131,14 @@ class PhysMARD(MARDM):
         physics_nll, metrics = self.physics_nll(
             predicted_motion, frame_lengths=token_lengths * 4, mean=mean, std=std,
             sequence_t=sequence_t, geometry=geometry, contact_states=contact_states,
-            contact_calibration=contact_calibration, c_pidm=c_pidm,
+            contact_calibration=contact_calibration, c_pidm=c_pidm, additive_variance=additive_variance,
         )
         return predicted_motion, physics_nll, metrics, sequence_t
 
     @staticmethod
     def contact_sticking_residual(joints, geometry, states, lengths, *,
                                   contact_calibration, ground_height=0.0,
-                                  return_terms=False, variance_scale=None):
+                                  return_terms=False, variance_scale=None, additive_variance=None):
         """Reference Eq. (51): standardized support height, pitch and velocity residuals."""
         batch, frames = joints.shape[:2]
         device, dtype = joints.device, joints.dtype
@@ -179,8 +180,18 @@ class PhysMARD(MARDM):
         height_sd = torch.where(air, fixed_scale("air_height_sd"), fixed_scale("contact_height_sd"))
         height_z2 = ((height - height_mean) / height_sd).square()
         height_term = (height_z2 * valid.to(dtype)).sum((1, 2))
-        height_nll = ((0.5 * height_z2 / scale_frame + height_sd.log() + 0.5 * log_scale_frame + 0.5 * math.log(2.0 * math.pi))
-                      * valid.to(dtype)).sum((1, 2))
+        if additive_variance is not None:
+            h_add = torch.where(
+                air,
+                additive_variance["air_height"][:, None, None],
+                additive_variance["contact_height"][:, None, None],
+            )
+            height_var = height_sd.square() + h_add
+            height_nll = ((0.5 * (height - height_mean).square() / height_var + 0.5 * height_var.log()
+                           + 0.5 * math.log(2.0 * math.pi)) * valid.to(dtype)).sum((1, 2))
+        else:
+            height_nll = ((0.5 * height_z2 / scale_frame + height_sd.log() + 0.5 * log_scale_frame + 0.5 * math.log(2.0 * math.pi))
+                          * valid.to(dtype)).sum((1, 2))
 
         _, _, _, pitch = foot_frame(
             ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3)
@@ -198,8 +209,18 @@ class PhysMARD(MARDM):
         )
         pitch_z2 = ((pitch - pitch_mean) / pitch_sd).square()
         pitch_term = (pitch_z2 * valid.to(dtype)).sum((1, 2))
-        pitch_nll = ((0.5 * pitch_z2 / scale_frame + pitch_sd.log() + 0.5 * log_scale_frame + 0.5 * math.log(2.0 * math.pi))
-                     * valid.to(dtype)).sum((1, 2))
+        if additive_variance is not None:
+            p_add = torch.where(
+                flat,
+                additive_variance["flat_pitch"][:, None, None],
+                additive_variance["other_pitch"][:, None, None],
+            )
+            pitch_var = pitch_sd.square() + p_add
+            pitch_nll = ((0.5 * (pitch - pitch_mean).square() / pitch_var + 0.5 * pitch_var.log()
+                          + 0.5 * math.log(2.0 * math.pi)) * valid.to(dtype)).sum((1, 2))
+        else:
+            pitch_nll = ((0.5 * pitch_z2 / scale_frame + pitch_sd.log() + 0.5 * log_scale_frame + 0.5 * math.log(2.0 * math.pi))
+                         * valid.to(dtype)).sum((1, 2))
 
         velocity_term = torch.zeros_like(height_term)
         velocity_nll = torch.zeros_like(height_term)
@@ -223,9 +244,19 @@ class PhysMARD(MARDM):
             valid_step = (valid[:, :, 1:] & valid[:, :, :-1]).to(dtype)
             velocity_z2 = (velocity / scale[..., None]).square()
             velocity_term = (velocity_z2.sum(-1) * valid_step).sum((1, 2))
-            velocity_nll = ((0.5 * velocity_z2 / scale_frame[..., None] + scale[..., None].log() + 0.5 * log_scale_frame[..., None]
-                             + 0.5 * math.log(2.0 * math.pi)).sum(-1)
-                            * valid_step).sum((1, 2))
+            if additive_variance is not None:
+                v_add = torch.where(
+                    sticking, additive_variance["stick_speed"][:, None, None],
+                    torch.where(sliding, additive_variance["slide_speed"][:, None, None],
+                                additive_variance["free_speed"][:, None, None]),
+                )
+                vel_var = scale.square() + v_add
+                velocity_nll = ((0.5 * velocity.square() / vel_var[..., None] + 0.5 * vel_var[..., None].log()
+                                 + 0.5 * math.log(2.0 * math.pi)).sum(-1) * valid_step).sum((1, 2))
+            else:
+                velocity_nll = ((0.5 * velocity_z2 / scale_frame[..., None] + scale[..., None].log() + 0.5 * log_scale_frame[..., None]
+                                 + 0.5 * math.log(2.0 * math.pi)).sum(-1)
+                                * valid_step).sum((1, 2))
         if return_terms:
             return {"height": height_term, "pitch": pitch_term, "velocity": velocity_term,
                     "height_nll": height_nll, "pitch_nll": pitch_nll,
@@ -244,7 +275,7 @@ class PhysMARD(MARDM):
         return schedule[t]
 
     def physics_nll(self, predicted_motion, *, frame_lengths, mean, std,
-                    sequence_t, geometry, contact_states, contact_calibration, c_pidm=None):
+                    sequence_t, geometry, contact_states, contact_calibration, c_pidm=None, additive_variance=None):
         if predicted_motion.ndim != 3 or predicted_motion.shape[-1] != 67:
             raise ValueError("expected HumanML3D motion with shape [B, F, 67]")
         batch, frames, _ = predicted_motion.shape
@@ -258,13 +289,23 @@ class PhysMARD(MARDM):
         physical_motion = motion * std[None, None, :] + mean[None, None, :]
         joints = recover_from_ric(physical_motion, 22)
         variance_scale = None
+        additive_var_batch = None
+        if c_pidm is not None and additive_variance is not None:
+            raise ValueError("cannot specify both c_pidm and additive_variance")
         if c_pidm is not None:
             if not math.isfinite(float(c_pidm)) or float(c_pidm) <= 0:
                 raise ValueError("c_pidm must be finite and positive")
             variance_scale = self.physics_variance(sequence_t, device, motion.dtype) / float(c_pidm)
+        elif additive_variance is not None:
+            t_idx = torch.as_tensor(sequence_t, device=device, dtype=torch.long)
+            additive_var_batch = {
+                k: torch.as_tensor(v, device=device, dtype=motion.dtype)[t_idx]
+                for k, v in additive_variance.items()
+            }
         contact_terms = self.contact_sticking_residual(
             joints, geometry.reshape(batch, 2, -1), contact_states[..., :frames], lengths,
-            contact_calibration=contact_calibration, return_terms=True, variance_scale=variance_scale,
+            contact_calibration=contact_calibration, return_terms=True,
+            variance_scale=variance_scale, additive_variance=additive_var_batch,
         )
         physics_per_sequence = (contact_terms["height_nll"] + contact_terms["pitch_nll"]
                                 + contact_terms["velocity_nll"])

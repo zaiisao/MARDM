@@ -149,6 +149,8 @@ def main():
     p.add_argument('--seed', type=int, default=2026121601)
     p.add_argument('--num-workers', type=int, default=4)
     p.add_argument('--c-pidm', type=float, default=None, help='Enable timestep-dependent B with this fixed coefficient; omit for constant variance')
+    p.add_argument('--additive-schedule', type=str, default=None, help='Path to frozen additive variance schedule JSON')
+    p.add_argument('--freeze-tolerances', action='store_true', help='Freeze physical tolerance parameters during training')
     p.add_argument('--diagnostics-every', type=int, default=100)
     args = p.parse_args()
     device = torch.device(args.device)
@@ -176,7 +178,18 @@ def main():
     names = p0.get('metadata', {}).get('trainable_names')
     if not names:
         raise RuntimeError('P0 checkpoint lacks its recorded trainable_names metadata')
-    train_policy = joint_optimizer_parameter_groups(model, posterior, args.arm, names)
+    train_policy = joint_optimizer_parameter_groups(model, posterior, args.arm, names,
+        tolerance_lr=0.0 if args.freeze_tolerances else 1e-6)
+    if args.freeze_tolerances:
+        tol_set = set(train_policy['posterior']['physical_tolerances'])
+        train_policy['optimizer'] = [
+            g for g in train_policy['optimizer']
+            if not any(p in tol_set for p in g['params'])
+        ]
+    additive_var = None
+    if args.additive_schedule:
+        sched_data = json.loads(Path(args.additive_schedule).read_text())['v_cent_schedule']
+        additive_var = {k: torch.tensor(v, device=device, dtype=torch.float32) for k, v in sched_data.items()}
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     trainable_names = tuple(names)
     groups = train_policy['posterior']
@@ -184,7 +197,8 @@ def main():
     optimizer = AdamW(params, betas=(0.9, 0.99), weight_decay=1e-5)
     out = Path(args.output); out.mkdir(parents=True, exist_ok=False)
     training_config = {
-        'arm': args.arm, 'c_pidm': args.c_pidm, 'dataset_dir': args.dataset_dir,
+        'arm': args.arm, 'c_pidm': args.c_pidm, 'additive_schedule': args.additive_schedule,
+        'freeze_tolerances': args.freeze_tolerances, 'dataset_dir': args.dataset_dir,
         'base_checkpoint': args.base_checkpoint,
         'base_checkpoint_sha256': sha256_file(args.base_checkpoint),
         'p0_checkpoint': args.p0_checkpoint,
@@ -201,7 +215,7 @@ def main():
         'device': torch.cuda.get_device_name(device) if device.type == 'cuda' else str(device),
         'seed': args.seed, 'updates': args.updates, 'batch_size': args.batch_size,
         'num_workers': args.num_workers, 'diagnostics_every': args.diagnostics_every,
-        'generator_lr': 1e-4, 'posterior_lr': 1e-5, 'tolerance_lr': 1e-6,
+        'generator_lr': 1e-4, 'posterior_lr': 1e-5, 'tolerance_lr': 0.0 if args.freeze_tolerances else 1e-6,
         'warmup_updates': 75, 'ema_decay': 0.99,
         'optimizer': 'AdamW betas=(0.9,0.99), weight_decay=1e-5',
         'gradient_clipping': False,
@@ -243,7 +257,8 @@ def main():
                 _, metrics, a, b = model.forward_loss(latent, captions, lengths // 4,
                     decoder=lambda z: ae.decode_for_valid_lengths(z, lengths // 4),
                     mean=mean, std=std, geometry=geom,
-                    contact_states=states, contact_calibration=posterior.scales(), return_terms=True, c_pidm=args.c_pidm)
+                    contact_states=states, contact_calibration=posterior.scales(), return_terms=True,
+                    c_pidm=args.c_pidm, additive_variance=additive_var)
                 reconstruction_mse = metrics['native_reconstruction_mse']
             else:
                 a = model.forward_loss(latent, captions, lengths // 4,
