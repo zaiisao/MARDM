@@ -1,0 +1,80 @@
+[
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_002.mp4",
+    "panel_index": 2,
+    "selection": "running largest improvement",
+    "old_minus_new_cm_s": 20.761767949429014
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_039.mp4",
+    "panel_index": 39,
+    "selection": "historical ab03",
+    "old_minus_new_cm_s": -15.374781150324843
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_049.mp4",
+    "panel_index": 49,
+    "selection": "walking largest deterioration",
+    "old_minus_new_cm_s": -19.410772093614852
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_074.mp4",
+    "panel_index": 74,
+    "selection": "dancing largest deterioration",
+    "old_minus_new_cm_s": -16.456305633830777
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_080.mp4",
+    "panel_index": 80,
+    "selection": "walking largest improvement",
+    "old_minus_new_cm_s": 5.6009423900758435
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_103.mp4",
+    "panel_index": 103,
+    "selection": "walking smallest change",
+    "old_minus_new_cm_s": 0.7669982098584462
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_104.mp4",
+    "panel_index": 104,
+    "selection": "stationary largest improvement",
+    "old_minus_new_cm_s": 1.8224873345186463
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_114.mp4",
+    "panel_index": 114,
+    "selection": "running smallest change",
+    "old_minus_new_cm_s": -1.693790388036902
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_167.mp4",
+    "panel_index": 167,
+    "selection": "historical ab09",
+    "old_minus_new_cm_s": -0.5340712099482263
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_160.mp4",
+    "panel_index": 160,
+    "selection": "stationary smallest change",
+    "old_minus_new_cm_s": -0.11123652088009361
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_198.mp4",
+    "panel_index": 198,
+    "selection": "dancing smallest change",
+    "old_minus_new_cm_s": 0.43039850338097807
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_207.mp4",
+    "panel_index": 207,
+    "selection": "running largest deterioration",
+    "old_minus_new_cm_s": -20.812746816893224
+  },
+  {
+    "file": "/disk4/jaehoon/pidm_timestep_recovery_20261218/visuals/panel_249.mp4",
+    "panel_index": 249,
+    "selection": "dancing largest improvement",
+    "old_minus_new_cm_s": 3.116473369986143
+  }
+]

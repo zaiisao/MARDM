@@ -54,7 +54,7 @@ def main():
      vel=torch.zeros((2,n));vel[:,1:]=torch.linalg.vector_norm(torch.diff(chosen[:,:,(0,2)],dim=1),dim=-1)*2000
      motions.append(joints.numpy());speeds.append(vel.numpy());heights.append(chosen[...,1].numpy()*100)
     proj=[project(x) for x in motions];lo=np.concatenate(proj).min((0,1))-.25;hi=np.concatenate(proj).max((0,1))+.25
-    fig,axes=plt.subplots(1,2,figsize=(10,5),dpi=85);lines=[];labels=[]
+    fig,axes=plt.subplots(1,2,figsize=(10,5.2),dpi=85);lines=[];labels=[]
     for ax,title in zip(axes,('Constant variance J3','Timestep-dependent J3')):
      ax.set(xlim=(lo[0],hi[0]),ylim=(lo[1],hi[1]),title=title);ax.set_aspect('equal');ax.grid(alpha=.15)
      lines.append([ax.plot([],[],lw=2,color='#35689a')[0] for _ in EDGES])

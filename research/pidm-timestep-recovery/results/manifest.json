@@ -1,0 +1,30 @@
+{
+  "checkpoint": "/disk4/jaehoon/pidm_timestep_recovery_20261218/J3/checkpoint_001000.pt",
+  "checkpoint_sha256": "ebf07a3eece52657ed5d4e0a5040cb89db2f295be7aedf9266022383331d4f47",
+  "coefficient": 0.0016104330998351778,
+  "device": "NVIDIA RTX A6000",
+  "protocol": "Original transfer panel, seeds, recorded posterior conditions, MAR18 DDPM50 temperature1; teacher CFG1 and text CFG1/4.5",
+  "reference_tolerances": {
+    "air_height_mean": 0.11642934381961823,
+    "air_height_sd": 0.06905481219291687,
+    "contact_height_sd": 0.025316277518868446,
+    "flat_pitch_sd": 0.10208472609519958,
+    "other_pitch_mean": -0.42692485451698303,
+    "other_pitch_sd": 0.2987957000732422,
+    "stick_speed_sd": 0.06035815551877022,
+    "slide_speed_sd": 0.22128216922283173,
+    "free_speed_sd": 0.4997800886631012
+  },
+  "n_records": 1280,
+  "timesteps": [
+    0,
+    4,
+    9,
+    19,
+    29,
+    39,
+    49
+  ],
+  "baseline": "research/physical-likelihood-transfer/per_motion_results.jsonl",
+  "note": "Pooled distribution goodness-of-fit statistics are descriptive; frames are dependent."
+}

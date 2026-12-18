@@ -78,6 +78,14 @@ def main():
  fig.tight_layout();fig.savefig(out/'training_proxy.png',dpi=150);plt.close(fig)
  pooled=np.load(ext/'evaluation/pooled_observations.npz')
  pooled_summary=json.loads((ext/'evaluation/pooled_distributions.json').read_text())
+ thresholds={}
+ for name in pooled.files:
+  if name.endswith('___stick_speed_m_s'):
+   speed=pooled[name]*100
+   thresholds[name.removesuffix('___stick_speed_m_s')]={'n':len(speed),
+    'fraction_above_cm_s':{str(k):float(np.mean(speed>k)) if len(speed) else None for k in (2,5,10,20)}}
+ (out/'speed_exceedance.json').write_text(json.dumps(thresholds,indent=2)+'\n')
+
  fig,axs=plt.subplots(1,2,figsize=(11,4))
  for t in (0,4,9,19,29,39,49):
   name=f'training_two_call_DDIM__teacher__{t}__None___stick_speed_m_s'
