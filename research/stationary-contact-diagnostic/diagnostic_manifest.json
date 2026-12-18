@@ -125,7 +125,8 @@
     "stationary_contact_videos.zip": "05d8ac6ba62710cc74781bb9c20374be27f0f21861e625605dcdad070c7809d3",
     "stationary_contact_videos_annotated.zip": "ad72f9a8ed8a6831eef53c396ce70dfec3406ee81ec2a79bd97b71fb3490c04f",
     "videos/ab_03_A_B_C_annotated.mp4": "7ea3434d0aa8c9d6afa31947a0b84940f68b459c55c746b8dbd55b9f4905404e",
-    "videos/ab_09_A_B_C_annotated.mp4": "49d19fc82306c5bfc82bed2d7920cbef014c20bc8958adfe60bcb9dbf1d793a3"
+    "videos/ab_09_A_B_C_annotated.mp4": "49d19fc82306c5bfc82bed2d7920cbef014c20bc8958adfe60bcb9dbf1d793a3",
+    "CHATGPT_HANDOFF.md": "86c0fa9b36fd50e9459fb8e306b564104a7640b255ab2d1869bf44d39f333851"
   },
   "annotated_renderer": {
     "source": "saved stationary_counterfactual_motions.npz and fitted_j3_state_probabilities",
@@ -151,5 +152,18 @@
     "timelines": "synchronized left/right J3 MAP state tracks with conditioned-state markers and moving frame cursor",
     "sticking_motion_flag_threshold_cm_s": 5.0,
     "threshold_status": "illustrative diagnostic only"
-  }
+  },
+  "share_bundle_contents": [
+    "CHATGPT_HANDOFF.md",
+    "REPORT.md",
+    "diagnostic_manifest.json",
+    "sampling_and_motion_summary.json",
+    "frame_level_results.jsonl",
+    "stationary_counterfactual_motions.npz",
+    "rng_states_after_contact_sampling.pt",
+    "run_stationary_contact_diagnostic.py",
+    "videos/ab_03_A_B_C_annotated.mp4",
+    "videos/ab_09_A_B_C_annotated.mp4"
+  ],
+  "share_bundle_sha256": "be4c8f5cd8e10039b4394c1ac982155e8cb70fa847d9ace376001b17ce16170c"
 }
