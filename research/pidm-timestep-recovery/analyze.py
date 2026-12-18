@@ -27,6 +27,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--external',required=True);p.add_argument('--out',required=True);a=p.parse_args()
  ext=Path(a.external);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
  old=read(ROOT/'research/physical-likelihood-transfer/per_motion_results.jsonl');new=read(ext/'evaluation/per_motion_results.jsonl')
+ all_old=old
  old=[r for r in old if r['generator_checkpoint']=='J3' and r['generator_weights']=='ema' and r['calibration']=='J3_common']
  groups={}
  for label,rows in [('old',old),('new',new)]:
@@ -48,6 +49,21 @@ def main():
     vals=[v for v in trip if ds['new'][v[0]][0]['category']==cat]
     cats[name].setdefault(cat,{})[metric]={'old':ci([v[1] for v in vals],rng),'new':ci([v[2] for v in vals],rng),
                                           'old_minus_new':ci([v[1]-v[2] for v in vals],rng)}
+ context={}
+ for r in all_old:
+  if r['calibration']!='J3_common' or r['generator_weights'] not in ('ema','shared'):continue
+  k='|'.join(map(str,(*key(r),r['generator_checkpoint'])))
+  context.setdefault(k,{}).setdefault(r['panel_index'],[]).append(r)
+ context_out={}
+ for k,by in context.items():
+  context_out[k]={}
+  for metric,path in METRICS.items():
+   vals=[]
+   for rr in by.values():
+    v=[get(r,path) for r in rr];v=[x for x in v if x is not None]
+    if v:vals.append(float(np.mean(v)))
+   context_out[k][metric]=ci(vals,rng)
+ (out/'historical_context.json').write_text(json.dumps(context_out,indent=2)+'\n')
  (out/'paired_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
  (out/'category_summary.json').write_text(json.dumps(cats,indent=2)+'\n')
  fig,axs=plt.subplots(2,2,figsize=(10,7))
@@ -60,6 +76,20 @@ def main():
    ax.plot(ts,ys,marker='o',label=label)
   ax.set(xlabel='Timestep',ylabel=metric);ax.grid(alpha=.2);ax.legend()
  fig.tight_layout();fig.savefig(out/'training_proxy.png',dpi=150);plt.close(fig)
+ pooled=np.load(ext/'evaluation/pooled_observations.npz')
+ pooled_summary=json.loads((ext/'evaluation/pooled_distributions.json').read_text())
+ fig,axs=plt.subplots(1,2,figsize=(11,4))
+ for t in (0,4,9,19,29,39,49):
+  name=f'training_two_call_DDIM__teacher__{t}__None___stick_speed_m_s'
+  if name in pooled:
+   x=np.sort(pooled[name]*100);axs[0].plot(x,np.arange(1,len(x)+1)/len(x),label=str(t))
+  item=pooled_summary.get(f'training_two_call_DDIM|teacher|{t}|None',{}).get('stick_speed_m_s',{})
+  if item:
+   axs[1].scatter(t,item['mean']*100,color='C0');axs[1].scatter(t,item['sd']*100,color='C1')
+ axs[0].set(xlabel='Sticking speed (cm/s)',ylabel='Pooled ECDF');axs[0].legend(title='Timestep')
+ axs[1].set(xlabel='Timestep',ylabel='Pooled sticking speed (cm/s)')
+ axs[1].plot([],[],color='C0',label='Mean');axs[1].plot([],[],color='C1',label='SD');axs[1].legend()
+ fig.tight_layout();fig.savefig(out/'sticking_distributions.png',dpi=150);plt.close(fig)
  cal=json.loads((ext/'calibration.json').read_text());coef=cal['applied_coefficient']
  checks=[]
  for r in cal['records']:
