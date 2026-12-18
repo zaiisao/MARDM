@@ -108,3 +108,75 @@ def compute_bwdr_posvel_loss(
         "displacement": loss_displacement,
         "total": loss_total,
     }
+
+
+def compute_bwdr_phase_separated_loss(
+    pred_norm: torch.Tensor,
+    target_norm: torch.Tensor,
+    bwdr_norm: BWDRNormalizer,
+    w_position: float = 0.5,
+    w_interior: float = 0.4,
+    w_boundary: float = 0.015,
+    lengths: Optional[torch.Tensor] = None,
+    block_size: int = DEFAULT_BLOCK_SIZE,
+) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
+    """Compute phase-separated BWDR AE reconstruction loss with independent interior/boundary terms."""
+    B, T, _ = pred_norm.shape
+    frame_mask = None
+    edge_mask = None
+    if lengths is not None:
+        l_t = torch.as_tensor(lengths, device=pred_norm.device, dtype=torch.long)
+        idx = torch.arange(T, device=pred_norm.device).unsqueeze(0)
+        frame_mask = idx < l_t.unsqueeze(1)
+        edge_mask = idx[:, 1:] < l_t.unsqueeze(1)
+
+    loss_rec = _masked_smooth_l1(pred_norm, target_norm, frame_mask)
+    loss_exp = _masked_smooth_l1(pred_norm[..., 4:67], target_norm[..., 4:67], frame_mask)
+    loss_native = loss_rec + loss_exp
+
+    pred_raw = bwdr_norm.denormalize(pred_norm, lengths=lengths)
+    target_raw = bwdr_norm.denormalize(target_norm, lengths=lengths)
+    world_pred = bwdr_to_world_joints(pred_raw, lengths=lengths, block_size=block_size)
+    world_target = bwdr_to_world_joints(target_raw, lengths=lengths, block_size=block_size)
+
+    pos_sq = (
+        _horizontal_root_relative_positions(world_pred)
+        - _horizontal_root_relative_positions(world_target)
+    ).square()
+    if frame_mask is not None:
+        fm = frame_mask[:, :, None, None].to(pos_sq.dtype)
+        pos_mse = (pos_sq * fm).sum() / (fm.sum() * 22.0 * 3.0).clamp(min=1.0)
+    else:
+        pos_mse = pos_sq.mean()
+    loss_position = pos_mse / (POS_SCALE ** 2)
+
+    disp_sq = ((world_pred[:, 1:] - world_pred[:, :-1]) - (world_target[:, 1:] - world_target[:, :-1])).square()
+    is_bnd = ((torch.arange(T - 1, device=pred_norm.device) + 1) % block_size) == 0  # [T-1]
+    is_int = ~is_bnd
+
+    if edge_mask is not None:
+        int_m = (edge_mask & is_int.unsqueeze(0))[:, :, None, None].to(disp_sq.dtype)
+        bnd_m = (edge_mask & is_bnd.unsqueeze(0))[:, :, None, None].to(disp_sq.dtype)
+        int_mse = (disp_sq * int_m).sum() / (int_m.sum() * 22.0 * 3.0).clamp(min=1.0)
+        bnd_mse = (disp_sq * bnd_m).sum() / (bnd_m.sum() * 22.0 * 3.0).clamp(min=1.0)
+    else:
+        int_mse = disp_sq[:, is_int].mean()
+        bnd_mse = disp_sq[:, is_bnd].mean()
+
+    loss_interior = int_mse / (DISP_SCALE ** 2)
+    loss_boundary = bnd_mse / (DISP_SCALE ** 2)
+    loss_total = (
+        loss_native
+        + w_position * loss_position
+        + w_interior * loss_interior
+        + w_boundary * loss_boundary
+    )
+    return loss_total, {
+        "native_rec": loss_rec,
+        "native_exp": loss_exp,
+        "native": loss_native,
+        "position": loss_position,
+        "interior": loss_interior,
+        "boundary": loss_boundary,
+        "total": loss_total,
+    }
