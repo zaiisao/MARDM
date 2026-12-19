@@ -1,0 +1,244 @@
+{
+  "checkpoint_audit": {
+    "native_s2b_path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "blob_keys": [
+      "c_pidm",
+      "calibration_identity",
+      "contact_prior_mode",
+      "ema_mardm",
+      "ep",
+      "mardm",
+      "opt_mardm",
+      "physics_mask",
+      "physics_weighting",
+      "posterior_checkpoint_sha256",
+      "posterior_identity",
+      "prediction",
+      "scheduler",
+      "teacher_support_mode",
+      "total_it"
+    ],
+    "raw_missing_keys_count": 302,
+    "raw_missing_keys_sample": [
+      "clip_model.positional_embedding",
+      "clip_model.text_projection",
+      "clip_model.logit_scale",
+      "clip_model.visual.class_embedding",
+      "clip_model.visual.positional_embedding",
+      "clip_model.visual.proj",
+      "clip_model.visual.conv1.weight",
+      "clip_model.visual.ln_pre.weight",
+      "clip_model.visual.ln_pre.bias",
+      "clip_model.visual.transformer.resblocks.0.attn.in_proj_weight"
+    ],
+    "raw_unexpected_keys_count": 23,
+    "raw_unexpected_keys_sample": [
+      "contact_adapter.geometry_side.weight",
+      "contact_adapter.geometry_projection.weight",
+      "contact_adapter.geometry_projection.bias",
+      "contact_adapter.state_embedding.weight",
+      "contact_adapter.state_position_side.weight",
+      "contact_adapter.state_projection.weight",
+      "contact_adapter.state_projection.bias",
+      "MARTransformer.0.geometry_cross_attn.norm.weight",
+      "MARTransformer.0.geometry_cross_attn.norm.bias",
+      "MARTransformer.0.geometry_cross_attn.attention.in_proj_weight"
+    ],
+    "ema_missing_keys_count": 302,
+    "ema_unexpected_keys_count": 23,
+    "native_mean_norm": 4.779275094706472,
+    "native_std_min_med_max": [
+      0.012866834941388926,
+      0.12255538499944874,
+      0.15302042657365372
+    ]
+  },
+  "recomputed_metrics": {
+    "native_raw_cfg1.0": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 32.600250244140625,
+      "pooled_near_ground_sd_cm_s": 58.58568572998047,
+      "pooled_near_ground_q50_q90_cm_s": [
+        14.139104843139648,
+        69.14732360839844
+      ],
+      "per_motion_near_ground_mean_cm_s": 27.909001752734184,
+      "per_motion_near_ground_ci95": [
+        25.036516845226288,
+        30.928973503038286
+      ],
+      "root_speed_m_s": 0.32441489724442363,
+      "whole_body_speed_m_s": 0.45179316808935255,
+      "foot_jerk_mean_m_s3": 102.2123558819294,
+      "cancellation_ratio": 0.4115846808999777
+    },
+    "native_raw_cfg4.5": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 106.54598999023438,
+      "pooled_near_ground_sd_cm_s": 142.34371948242188,
+      "pooled_near_ground_q50_q90_cm_s": [
+        61.45249557495117,
+        247.65985107421875
+      ],
+      "per_motion_near_ground_mean_cm_s": 106.20015642046928,
+      "per_motion_near_ground_ci95": [
+        86.0723557882011,
+        132.32311243861912
+      ],
+      "root_speed_m_s": 0.7850306370528415,
+      "whole_body_speed_m_s": 1.2796556062530726,
+      "foot_jerk_mean_m_s3": 531.1273992061615,
+      "cancellation_ratio": 0.33900799974799156
+    },
+    "native_ema_cfg1.0": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 24.176515579223633,
+      "pooled_near_ground_sd_cm_s": 55.27887725830078,
+      "pooled_near_ground_q50_q90_cm_s": [
+        7.758563995361328,
+        47.65694351196298
+      ],
+      "per_motion_near_ground_mean_cm_s": 20.696227431297302,
+      "per_motion_near_ground_ci95": [
+        17.683444265276194,
+        23.7862812012434
+      ],
+      "root_speed_m_s": 0.337003522523446,
+      "whole_body_speed_m_s": 0.4310969621874392,
+      "foot_jerk_mean_m_s3": 70.37950421869755,
+      "cancellation_ratio": 0.47535222861915827
+    },
+    "native_ema_cfg4.5": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 47.61552810668945,
+      "pooled_near_ground_sd_cm_s": 76.42153930664062,
+      "pooled_near_ground_q50_q90_cm_s": [
+        20.77073097229004,
+        119.08111114501959
+      ],
+      "per_motion_near_ground_mean_cm_s": 37.101219903855096,
+      "per_motion_near_ground_ci95": [
+        32.79354760495443,
+        41.65114793928843
+      ],
+      "root_speed_m_s": 0.5132972330320626,
+      "whole_body_speed_m_s": 0.7205590652301908,
+      "foot_jerk_mean_m_s3": 173.04161661863327,
+      "cancellation_ratio": 0.43364351335912943
+    },
+    "cawd_raw_cfg1.0": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 54.22370147705078,
+      "pooled_near_ground_sd_cm_s": 80.51495361328125,
+      "pooled_near_ground_q50_q90_cm_s": [
+        27.973968505859375,
+        123.78290863037111
+      ],
+      "per_motion_near_ground_mean_cm_s": 58.9687063023448,
+      "per_motion_near_ground_ci95": [
+        44.914442759752276,
+        76.13099738378078
+      ],
+      "root_speed_m_s": 0.663319795683492,
+      "whole_body_speed_m_s": 0.8611425729468465,
+      "foot_jerk_mean_m_s3": 116.33268693089485,
+      "cancellation_ratio": 0.37060045823454857
+    },
+    "cawd_raw_cfg4.5": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 82.89337921142578,
+      "pooled_near_ground_sd_cm_s": 129.80259704589844,
+      "pooled_near_ground_q50_q90_cm_s": [
+        33.95661544799805,
+        216.46077270507826
+      ],
+      "per_motion_near_ground_mean_cm_s": 96.04065960645676,
+      "per_motion_near_ground_ci95": [
+        70.41918416172265,
+        125.82306774631142
+      ],
+      "root_speed_m_s": 0.9003669342782814,
+      "whole_body_speed_m_s": 1.1607775106094778,
+      "foot_jerk_mean_m_s3": 198.68261376023293,
+      "cancellation_ratio": 0.3430795017629862
+    },
+    "cawd_ema_cfg1.0": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 27.723175048828125,
+      "pooled_near_ground_sd_cm_s": 16.6276798248291,
+      "pooled_near_ground_q50_q90_cm_s": [
+        24.827407836914062,
+        50.40071563720703
+      ],
+      "per_motion_near_ground_mean_cm_s": 28.06313070654869,
+      "per_motion_near_ground_ci95": [
+        26.93356695249677,
+        29.11650368347764
+      ],
+      "root_speed_m_s": 0.25748761650174856,
+      "whole_body_speed_m_s": 0.34438664466142654,
+      "foot_jerk_mean_m_s3": 40.20031291246414,
+      "cancellation_ratio": 0.317535113543272
+    },
+    "cawd_ema_cfg4.5": {
+      "n_motions": 64,
+      "motion_ids_match_native_raw_cfg1": true,
+      "pooled_near_ground_cm_s": 26.80552101135254,
+      "pooled_near_ground_sd_cm_s": 16.59270668029785,
+      "pooled_near_ground_q50_q90_cm_s": [
+        23.6527099609375,
+        49.2404468536377
+      ],
+      "per_motion_near_ground_mean_cm_s": 27.451073706150055,
+      "per_motion_near_ground_ci95": [
+        26.17193484455347,
+        28.669015645980835
+      ],
+      "root_speed_m_s": 0.2546124781947583,
+      "whole_body_speed_m_s": 0.33410923229530454,
+      "foot_jerk_mean_m_s3": 37.00238347053528,
+      "cancellation_ratio": 0.3190317638218403
+    }
+  },
+  "paired_bootstrap_cawd_minus_native_ng_cm_s": {
+    "cawd_raw_cfg1.0_minus_native_raw_cfg1.0": {
+      "n_paired": 64,
+      "mean_diff": 31.059704549610615,
+      "ci95": [
+        17.217190012708308,
+        47.79437853693961
+      ]
+    },
+    "cawd_raw_cfg4.5_minus_native_raw_cfg4.5": {
+      "n_paired": 64,
+      "mean_diff": -10.159496814012527,
+      "ci95": [
+        -38.43143133446574,
+        21.080422339588402
+      ]
+    },
+    "cawd_ema_cfg1.0_minus_native_ema_cfg1.0": {
+      "n_paired": 64,
+      "mean_diff": 7.3669032752513885,
+      "ci95": [
+        4.3192145334556695,
+        10.440478042699397
+      ]
+    },
+    "cawd_ema_cfg4.5_minus_native_ema_cfg4.5": {
+      "n_paired": 63,
+      "mean_diff": -9.875609140547494,
+      "ci95": [
+        -14.63746404269385,
+        -5.164210215447441
+      ]
+    }
+  }
+}

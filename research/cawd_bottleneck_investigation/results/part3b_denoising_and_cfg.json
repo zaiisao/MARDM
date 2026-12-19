@@ -1,0 +1,226 @@
+{
+  "native_s2b_raw": {
+    "denoising": {
+      "single_t5": {
+        "n_tokens": 16,
+        "latent_mse": 0.007006816565990448,
+        "var_norm_latent_mse": 0.4784412980079651,
+        "world_pos_rmse_m": 0.013213140031439252,
+        "world_vel_rmse_m_s": 0.015202077847789042,
+        "near_ground_cm_s": 28.0820369720459,
+        "root_speed_m_s": 0.4028073609806597,
+        "foot_jerk_m_s3": 89.66334998607635,
+        "cancellation_ratio": 0.5096402484923601
+      },
+      "multi_t5": {
+        "n_tokens": 586,
+        "latent_mse": 0.007011994253844023,
+        "var_norm_latent_mse": 0.45722824335098267,
+        "world_pos_rmse_m": 0.1988475036341697,
+        "world_vel_rmse_m_s": 0.19532151753082871,
+        "near_ground_cm_s": 31.853588104248047,
+        "root_speed_m_s": 0.3652944825589657,
+        "foot_jerk_m_s3": 106.09062004089355,
+        "cancellation_ratio": 0.4503845740109682
+      },
+      "single_t25": {
+        "n_tokens": 16,
+        "latent_mse": 0.033315714448690414,
+        "var_norm_latent_mse": 1.0927574634552002,
+        "world_pos_rmse_m": 0.039001688826829195,
+        "world_vel_rmse_m_s": 0.03684046518174,
+        "near_ground_cm_s": 28.767847061157227,
+        "root_speed_m_s": 0.3948296857997775,
+        "foot_jerk_m_s3": 92.01613354682922,
+        "cancellation_ratio": 0.5001494865864515
+      },
+      "multi_t25": {
+        "n_tokens": 586,
+        "latent_mse": 0.028285620734095573,
+        "var_norm_latent_mse": 0.867214024066925,
+        "world_pos_rmse_m": 0.6948642693459988,
+        "world_vel_rmse_m_s": 0.4790663695894182,
+        "near_ground_cm_s": 31.19564437866211,
+        "root_speed_m_s": 0.2247535791248083,
+        "foot_jerk_m_s3": 122.94042682647705,
+        "cancellation_ratio": 0.3501850627362728
+      },
+      "single_t45": {
+        "n_tokens": 16,
+        "latent_mse": 0.0753508061170578,
+        "var_norm_latent_mse": 1.450913906097412,
+        "world_pos_rmse_m": 0.06407736023538746,
+        "world_vel_rmse_m_s": 0.05951074679614976,
+        "near_ground_cm_s": 29.115819931030273,
+        "root_speed_m_s": 0.38309117080643773,
+        "foot_jerk_m_s3": 96.81729745864868,
+        "cancellation_ratio": 0.4991913288831711
+      },
+      "multi_t45": {
+        "n_tokens": 586,
+        "latent_mse": 0.061675556004047394,
+        "var_norm_latent_mse": 1.0282635688781738,
+        "world_pos_rmse_m": 0.8783878805115819,
+        "world_vel_rmse_m_s": 0.5696005222853273,
+        "near_ground_cm_s": 10.402710914611816,
+        "root_speed_m_s": 0.05781753547489643,
+        "foot_jerk_m_s3": 58.598149061203,
+        "cancellation_ratio": 0.2997892312705517
+      }
+    },
+    "cfg_geometry_t500": {},
+    "cfg_geometry_t25": {
+      "guidance_over_uncond_norm_ratio": 0.1234385222196579,
+      "cos_guidance_vs_gt_dir": 0.02492782287299633
+    },
+    "cfg_sweep_16": {
+      "cfg1.0": {
+        "near_ground_cm_s": 35.20835876464844,
+        "root_speed_m_s": 0.39844706235453486,
+        "whole_body_speed_m_s": 0.5200585965067148,
+        "foot_jerk_m_s3": 101.97455286979675,
+        "cancellation_ratio": 0.418049119412899
+      },
+      "cfg2.0": {
+        "near_ground_cm_s": 57.42157745361328,
+        "root_speed_m_s": 0.5223370688036084,
+        "whole_body_speed_m_s": 0.7421564161777496,
+        "foot_jerk_m_s3": 185.57201099395752,
+        "cancellation_ratio": 0.3963402099907398
+      },
+      "cfg3.0": {
+        "near_ground_cm_s": 74.48889923095703,
+        "root_speed_m_s": 0.6911977622658014,
+        "whole_body_speed_m_s": 0.9481184612959623,
+        "foot_jerk_m_s3": 256.9813356399536,
+        "cancellation_ratio": 0.40054797008633614
+      },
+      "cfg4.5": {
+        "near_ground_cm_s": 108.42652893066406,
+        "root_speed_m_s": 0.8328251801431179,
+        "whole_body_speed_m_s": 1.2770991772413254,
+        "foot_jerk_m_s3": 452.7092971801758,
+        "cancellation_ratio": 0.36967773735523224
+      },
+      "cfg6.0": {
+        "near_ground_cm_s": 141.2772674560547,
+        "root_speed_m_s": 1.0621654521673918,
+        "whole_body_speed_m_s": 1.6947116814553738,
+        "foot_jerk_m_s3": 747.621958732605,
+        "cancellation_ratio": 0.34825433045625687
+      }
+    }
+  },
+  "cawd_mardm_raw": {
+    "denoising": {
+      "single_t5": {
+        "n_tokens": 16,
+        "latent_mse": 0.026535214856266975,
+        "var_norm_latent_mse": 0.1078421026468277,
+        "world_pos_rmse_m": 0.006208780134329572,
+        "world_vel_rmse_m_s": 0.005693648472515633,
+        "near_ground_cm_s": 25.568580627441406,
+        "root_speed_m_s": 0.40584378549829125,
+        "foot_jerk_m_s3": 74.34303176403046,
+        "cancellation_ratio": 0.5047956556081772
+      },
+      "multi_t5": {
+        "n_tokens": 586,
+        "latent_mse": 0.02071412093937397,
+        "var_norm_latent_mse": 0.0836891159415245,
+        "world_pos_rmse_m": 0.0875607046764344,
+        "world_vel_rmse_m_s": 0.068786820047535,
+        "near_ground_cm_s": 29.20404624938965,
+        "root_speed_m_s": 0.4240743820555508,
+        "foot_jerk_m_s3": 77.48515355587006,
+        "cancellation_ratio": 0.48300967179238796
+      },
+      "single_t25": {
+        "n_tokens": 16,
+        "latent_mse": 0.17874711751937866,
+        "var_norm_latent_mse": 0.6507471203804016,
+        "world_pos_rmse_m": 0.03092938644113019,
+        "world_vel_rmse_m_s": 0.02033977243627305,
+        "near_ground_cm_s": 25.224225997924805,
+        "root_speed_m_s": 0.4117044094018638,
+        "foot_jerk_m_s3": 75.01451689004898,
+        "cancellation_ratio": 0.5020764656364918
+      },
+      "multi_t25": {
+        "n_tokens": 586,
+        "latent_mse": 0.12466993927955627,
+        "var_norm_latent_mse": 0.44672244787216187,
+        "world_pos_rmse_m": 0.3158413846977055,
+        "world_vel_rmse_m_s": 0.24755254271440208,
+        "near_ground_cm_s": 30.813344955444336,
+        "root_speed_m_s": 0.5019317655824125,
+        "foot_jerk_m_s3": 85.96447360515594,
+        "cancellation_ratio": 0.4346228055655956
+      },
+      "single_t45": {
+        "n_tokens": 16,
+        "latent_mse": 0.5608197450637817,
+        "var_norm_latent_mse": 1.8127949237823486,
+        "world_pos_rmse_m": 0.056610254279803485,
+        "world_vel_rmse_m_s": 0.04051148585858755,
+        "near_ground_cm_s": 26.20775604248047,
+        "root_speed_m_s": 0.39445455046370625,
+        "foot_jerk_m_s3": 71.97717899084091,
+        "cancellation_ratio": 0.4948626346886158
+      },
+      "multi_t45": {
+        "n_tokens": 586,
+        "latent_mse": 0.3922593593597412,
+        "var_norm_latent_mse": 1.2016907930374146,
+        "world_pos_rmse_m": 0.7347907293587923,
+        "world_vel_rmse_m_s": 0.5460558226332068,
+        "near_ground_cm_s": 31.175739288330078,
+        "root_speed_m_s": 0.27551155257970095,
+        "foot_jerk_m_s3": 60.326239824295044,
+        "cancellation_ratio": 0.3454781323671341
+      }
+    },
+    "cfg_geometry_t500": {},
+    "cfg_geometry_t25": {
+      "guidance_over_uncond_norm_ratio": 0.08886600285768509,
+      "cos_guidance_vs_gt_dir": -0.32156839966773987
+    },
+    "cfg_sweep_16": {
+      "cfg1.0": {
+        "near_ground_cm_s": 48.79085922241211,
+        "root_speed_m_s": 0.48499012319371104,
+        "whole_body_speed_m_s": 0.6694618025794625,
+        "foot_jerk_m_s3": 95.23789584636688,
+        "cancellation_ratio": 0.3925238400697708
+      },
+      "cfg2.0": {
+        "near_ground_cm_s": 54.24470520019531,
+        "root_speed_m_s": 0.6201853319071233,
+        "whole_body_speed_m_s": 0.7775530312210321,
+        "foot_jerk_m_s3": 102.314138174057,
+        "cancellation_ratio": 0.3693821206688881
+      },
+      "cfg3.0": {
+        "near_ground_cm_s": 56.36481857299805,
+        "root_speed_m_s": 0.6571206962689757,
+        "whole_body_speed_m_s": 0.8310901438817382,
+        "foot_jerk_m_s3": 111.06215500831604,
+        "cancellation_ratio": 0.3663638085126877
+      },
+      "cfg4.5": {
+        "near_ground_cm_s": 59.249324798583984,
+        "root_speed_m_s": 0.6348475865088403,
+        "whole_body_speed_m_s": 0.8138788808137178,
+        "foot_jerk_m_s3": 121.25860607624054,
+        "cancellation_ratio": 0.3581133671104908
+      },
+      "cfg6.0": {
+        "near_ground_cm_s": 63.90439987182617,
+        "root_speed_m_s": 0.7048274143598974,
+        "whole_body_speed_m_s": 0.9146261345595121,
+        "foot_jerk_m_s3": 155.05728936195374,
+        "cancellation_ratio": 0.3467281199991703
+      }
+    }
+  }
+}
