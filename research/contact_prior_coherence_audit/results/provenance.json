@@ -1,0 +1,17 @@
+{
+  "prior_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/eq129_p3_adaptation_v2/geometry_contact_prior_best.pt",
+  "prior_sha256": "9734a886b79c37fe51f43396d7194d5e2bd13e4eec11ea984359d6518dfcb99b",
+  "top_keys": [
+    "prior",
+    "epoch",
+    "validation",
+    "manifest_sha256"
+  ],
+  "missing_keys": 0,
+  "unexpected_keys": 0,
+  "n_seeds": 32,
+  "frames_tested": [
+    100,
+    196
+  ]
+}

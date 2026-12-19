@@ -1,0 +1,684 @@
+{
+  "prompts": {
+    "5s_100f": {
+      "A person stands still.": {
+        "state_occupancy_7": [
+          0.07390625,
+          0.759375,
+          0.02203125,
+          0.03453125,
+          0.02125,
+          0.07640625,
+          0.0125
+        ],
+        "transition_regimes": {
+          "STICK": 0.8517992424242424,
+          "SLIDE": 0.02351641414141414,
+          "FREE": 0.12468434343434344
+        },
+        "switches_per_sec": 1.63125,
+        "mean_state_duration_frames": 10.921501706484642,
+        "mean_state_duration_s": 0.5460750853242321,
+        "bilateral": {
+          "both_air": 0.0025,
+          "both_ground": 0.8546875,
+          "alternating": 0.1428125
+        },
+        "seed_hamming_diversity": 0.37025
+      },
+      "A person walks forward.": {
+        "state_occupancy_7": [
+          0.17953125,
+          0.54296875,
+          0.06375,
+          0.01890625,
+          0.0646875,
+          0.09421875,
+          0.0359375
+        ],
+        "transition_regimes": {
+          "STICK": 0.6060606060606061,
+          "SLIDE": 0.050347222222222224,
+          "FREE": 0.3435921717171717
+        },
+        "switches_per_sec": 4.8375,
+        "mean_state_duration_frames": 3.970223325062035,
+        "mean_state_duration_s": 0.19851116625310175,
+        "bilateral": {
+          "both_air": 0.030625,
+          "both_ground": 0.6715625,
+          "alternating": 0.2978125
+        },
+        "seed_hamming_diversity": 0.6702083333333334
+      },
+      "A person walks backward.": {
+        "state_occupancy_7": [
+          0.18765625,
+          0.48921875,
+          0.08125,
+          0.02078125,
+          0.080625,
+          0.103125,
+          0.03734375
+        ],
+        "transition_regimes": {
+          "STICK": 0.5588699494949495,
+          "SLIDE": 0.05855429292929293,
+          "FREE": 0.38257575757575757
+        },
+        "switches_per_sec": 5.61875,
+        "mean_state_duration_frames": 3.4371643394199785,
+        "mean_state_duration_s": 0.17185821697099893,
+        "bilateral": {
+          "both_air": 0.03375,
+          "both_ground": 0.6584375,
+          "alternating": 0.3078125
+        },
+        "seed_hamming_diversity": 0.7225833333333334
+      },
+      "A person runs forward.": {
+        "state_occupancy_7": [
+          0.17796875,
+          0.50109375,
+          0.08046875,
+          0.02640625,
+          0.08,
+          0.08921875,
+          0.04484375
+        ],
+        "transition_regimes": {
+          "STICK": 0.5549242424242424,
+          "SLIDE": 0.07339015151515152,
+          "FREE": 0.3716856060606061
+        },
+        "switches_per_sec": 5.9375,
+        "mean_state_duration_frames": 3.258655804480652,
+        "mean_state_duration_s": 0.1629327902240326,
+        "bilateral": {
+          "both_air": 0.0315625,
+          "both_ground": 0.675625,
+          "alternating": 0.2928125
+        },
+        "seed_hamming_diversity": 0.7019166666666666
+      },
+      "A person jumps repeatedly.": {
+        "state_occupancy_7": [
+          0.35921875,
+          0.4128125,
+          0.05125,
+          0.02078125,
+          0.0475,
+          0.06859375,
+          0.03984375
+        ],
+        "transition_regimes": {
+          "STICK": 0.44917929292929293,
+          "SLIDE": 0.07039141414141414,
+          "FREE": 0.48042929292929293
+        },
+        "switches_per_sec": 4.2375,
+        "mean_state_duration_frames": 4.507042253521127,
+        "mean_state_duration_s": 0.22535211267605634,
+        "bilateral": {
+          "both_air": 0.1375,
+          "both_ground": 0.4190625,
+          "alternating": 0.4434375
+        },
+        "seed_hamming_diversity": 0.7011666666666666
+      },
+      "A person jumps once and lands.": {
+        "state_occupancy_7": [
+          0.28953125,
+          0.4575,
+          0.055,
+          0.02515625,
+          0.0509375,
+          0.0821875,
+          0.0396875
+        ],
+        "transition_regimes": {
+          "STICK": 0.508364898989899,
+          "SLIDE": 0.07417929292929293,
+          "FREE": 0.41745580808080807
+        },
+        "switches_per_sec": 4.43125,
+        "mean_state_duration_frames": 4.318488529014845,
+        "mean_state_duration_s": 0.21592442645074222,
+        "bilateral": {
+          "both_air": 0.07375,
+          "both_ground": 0.4946875,
+          "alternating": 0.4315625
+        },
+        "seed_hamming_diversity": 0.7210833333333333
+      },
+      "A person slides across the floor.": {
+        "state_occupancy_7": [
+          0.38578125,
+          0.3940625,
+          0.051875,
+          0.0146875,
+          0.04578125,
+          0.07875,
+          0.0290625
+        ],
+        "transition_regimes": {
+          "STICK": 0.4439709595959596,
+          "SLIDE": 0.05587121212121212,
+          "FREE": 0.5001578282828283
+        },
+        "switches_per_sec": 3.725,
+        "mean_state_duration_frames": 5.095541401273885,
+        "mean_state_duration_s": 0.25477707006369427,
+        "bilateral": {
+          "both_air": 0.161875,
+          "both_ground": 0.3903125,
+          "alternating": 0.4478125
+        },
+        "seed_hamming_diversity": 0.6794166666666667
+      },
+      "A person stands on their left leg.": {
+        "state_occupancy_7": [
+          0.17796875,
+          0.6475,
+          0.02515625,
+          0.01796875,
+          0.02234375,
+          0.09296875,
+          0.01609375
+        ],
+        "transition_regimes": {
+          "STICK": 0.7337436868686869,
+          "SLIDE": 0.030934343434343436,
+          "FREE": 0.2353219696969697
+        },
+        "switches_per_sec": 1.934375,
+        "mean_state_duration_frames": 9.370424597364568,
+        "mean_state_duration_s": 0.4685212298682284,
+        "bilateral": {
+          "both_air": 0.021875,
+          "both_ground": 0.6659375,
+          "alternating": 0.3121875
+        },
+        "seed_hamming_diversity": 0.5
+      },
+      "A person stands on their right leg.": {
+        "state_occupancy_7": [
+          0.1603125,
+          0.670625,
+          0.0234375,
+          0.0221875,
+          0.02109375,
+          0.08765625,
+          0.0146875
+        ],
+        "transition_regimes": {
+          "STICK": 0.758364898989899,
+          "SLIDE": 0.028724747474747476,
+          "FREE": 0.21291035353535354
+        },
+        "switches_per_sec": 1.775,
+        "mean_state_duration_frames": 10.126582278481013,
+        "mean_state_duration_s": 0.5063291139240507,
+        "bilateral": {
+          "both_air": 0.015625,
+          "both_ground": 0.695,
+          "alternating": 0.289375
+        },
+        "seed_hamming_diversity": 0.4829583333333334
+      },
+      "A person walks forward and then stops.": {
+        "state_occupancy_7": [
+          0.1878125,
+          0.5134375,
+          0.0765625,
+          0.0178125,
+          0.0759375,
+          0.08921875,
+          0.03921875
+        ],
+        "transition_regimes": {
+          "STICK": 0.5639204545454546,
+          "SLIDE": 0.059027777777777776,
+          "FREE": 0.3770517676767677
+        },
+        "switches_per_sec": 5.56875,
+        "mean_state_duration_frames": 3.466955579631636,
+        "mean_state_duration_s": 0.1733477789815818,
+        "bilateral": {
+          "both_air": 0.0284375,
+          "both_ground": 0.6528125,
+          "alternating": 0.31875
+        },
+        "seed_hamming_diversity": 0.678
+      },
+      "A person climbs stairs.": {
+        "state_occupancy_7": [
+          0.54125,
+          0.31375,
+          0.03796875,
+          0.0040625,
+          0.035625,
+          0.04828125,
+          0.0190625
+        ],
+        "transition_regimes": {
+          "STICK": 0.3374368686868687,
+          "SLIDE": 0.029513888888888888,
+          "FREE": 0.6330492424242424
+        },
+        "switches_per_sec": 2.69375,
+        "mean_state_duration_frames": 6.911447084233261,
+        "mean_state_duration_s": 0.34557235421166305,
+        "bilateral": {
+          "both_air": 0.3053125,
+          "both_ground": 0.2228125,
+          "alternating": 0.471875
+        },
+        "seed_hamming_diversity": 0.6035416666666666
+      },
+      "A person dances.": {
+        "state_occupancy_7": [
+          0.12359375,
+          0.53859375,
+          0.0575,
+          0.08109375,
+          0.055625,
+          0.10703125,
+          0.0365625
+        ],
+        "transition_regimes": {
+          "STICK": 0.6720328282828283,
+          "SLIDE": 0.07828282828282829,
+          "FREE": 0.24968434343434343
+        },
+        "switches_per_sec": 4.39375,
+        "mean_state_duration_frames": 4.35374149659864,
+        "mean_state_duration_s": 0.217687074829932,
+        "bilateral": {
+          "both_air": 0.01375,
+          "both_ground": 0.7665625,
+          "alternating": 0.2196875
+        },
+        "seed_hamming_diversity": 0.6874166666666668
+      },
+      "<EMPTY>": {
+        "state_occupancy_7": [
+          0.10390625,
+          0.59984375,
+          0.04578125,
+          0.0571875,
+          0.04734375,
+          0.103125,
+          0.0428125
+        ],
+        "transition_regimes": {
+          "STICK": 0.7001262626262627,
+          "SLIDE": 0.0790719696969697,
+          "FREE": 0.22080176767676768
+        },
+        "switches_per_sec": 4.31875,
+        "mean_state_duration_frames": 4.426002766251729,
+        "mean_state_duration_s": 0.22130013831258646,
+        "bilateral": {
+          "both_air": 0.005625,
+          "both_ground": 0.7978125,
+          "alternating": 0.1965625
+        },
+        "seed_hamming_diversity": 0.6301666666666667
+      }
+    },
+    "10s_196f": {
+      "A person stands still.": {
+        "state_occupancy_7": [
+          0.07421875,
+          0.7471301020408163,
+          0.02614795918367347,
+          0.027901785714285716,
+          0.025669642857142856,
+          0.08466198979591837,
+          0.014269770408163265
+        ],
+        "transition_regimes": {
+          "STICK": 0.8393429487179487,
+          "SLIDE": 0.027564102564102563,
+          "FREE": 0.13309294871794872
+        },
+        "switches_per_sec": 1.8909438775510203,
+        "mean_state_duration_frames": 10.0352,
+        "mean_state_duration_s": 0.50176,
+        "bilateral": {
+          "both_air": 0.003985969387755102,
+          "both_ground": 0.8555484693877551,
+          "alternating": 0.1404655612244898
+        },
+        "seed_hamming_diversity": 0.4322066326530612
+      },
+      "A person walks forward.": {
+        "state_occupancy_7": [
+          0.16501913265306123,
+          0.568718112244898,
+          0.062420280612244895,
+          0.0196109693877551,
+          0.06321747448979592,
+          0.08689413265306123,
+          0.03411989795918367
+        ],
+        "transition_regimes": {
+          "STICK": 0.6256410256410256,
+          "SLIDE": 0.04855769230769231,
+          "FREE": 0.32580128205128206
+        },
+        "switches_per_sec": 4.748086734693877,
+        "mean_state_duration_frames": 4.123602892833662,
+        "mean_state_duration_s": 0.2061801446416831,
+        "bilateral": {
+          "both_air": 0.02774234693877551,
+          "both_ground": 0.6977040816326531,
+          "alternating": 0.27455357142857145
+        },
+        "seed_hamming_diversity": 0.6408801020408162
+      },
+      "A person walks backward.": {
+        "state_occupancy_7": [
+          0.18877551020408162,
+          0.4995216836734694,
+          0.07461734693877552,
+          0.02112563775510204,
+          0.07509566326530612,
+          0.10355548469387756,
+          0.03730867346938776
+        ],
+        "transition_regimes": {
+          "STICK": 0.5712339743589744,
+          "SLIDE": 0.0532051282051282,
+          "FREE": 0.37556089743589743
+        },
+        "switches_per_sec": 5.403380102040816,
+        "mean_state_duration_frames": 3.6327830871705764,
+        "mean_state_duration_s": 0.18163915435852881,
+        "bilateral": {
+          "both_air": 0.0390625,
+          "both_ground": 0.6615114795918368,
+          "alternating": 0.29942602040816324
+        },
+        "seed_hamming_diversity": 0.6919642857142857
+      },
+      "A person runs forward.": {
+        "state_occupancy_7": [
+          0.1675701530612245,
+          0.5226403061224489,
+          0.07589285714285714,
+          0.02574936224489796,
+          0.07549426020408163,
+          0.08793048469387756,
+          0.04472257653061224
+        ],
+        "transition_regimes": {
+          "STICK": 0.5755608974358974,
+          "SLIDE": 0.06915064102564103,
+          "FREE": 0.35528846153846155
+        },
+        "switches_per_sec": 5.773278061224489,
+        "mean_state_duration_frames": 3.404070556309362,
+        "mean_state_duration_s": 0.1702035278154681,
+        "bilateral": {
+          "both_air": 0.02503188775510204,
+          "both_ground": 0.6898915816326531,
+          "alternating": 0.2850765306122449
+        },
+        "seed_hamming_diversity": 0.6858205782312925
+      },
+      "A person jumps repeatedly.": {
+        "state_occupancy_7": [
+          0.3317123724489796,
+          0.448421556122449,
+          0.052614795918367346,
+          0.021364795918367346,
+          0.04958545918367347,
+          0.06018813775510204,
+          0.03611288265306122
+        ],
+        "transition_regimes": {
+          "STICK": 0.47988782051282053,
+          "SLIDE": 0.06530448717948718,
+          "FREE": 0.4548076923076923
+        },
+        "switches_per_sec": 4.20280612244898,
+        "mean_state_duration_frames": 4.645925925925926,
+        "mean_state_duration_s": 0.2322962962962963,
+        "bilateral": {
+          "both_air": 0.11049107142857142,
+          "both_ground": 0.44706632653061223,
+          "alternating": 0.4424426020408163
+        },
+        "seed_hamming_diversity": 0.6893282312925171
+      },
+      "A person jumps once and lands.": {
+        "state_occupancy_7": [
+          0.2844387755102041,
+          0.4762436224489796,
+          0.054607780612244895,
+          0.0234375,
+          0.05141900510204082,
+          0.07278380102040816,
+          0.03706951530612245
+        ],
+        "transition_regimes": {
+          "STICK": 0.5193108974358974,
+          "SLIDE": 0.06939102564102564,
+          "FREE": 0.4112980769230769
+        },
+        "switches_per_sec": 4.354272959183673,
+        "mean_state_duration_frames": 4.488014311270125,
+        "mean_state_duration_s": 0.22440071556350624,
+        "bilateral": {
+          "both_air": 0.08545918367346939,
+          "both_ground": 0.5165816326530612,
+          "alternating": 0.3979591836734694
+        },
+        "seed_hamming_diversity": 0.6745110544217687
+      },
+      "A person slides across the floor.": {
+        "state_occupancy_7": [
+          0.39150191326530615,
+          0.38950892857142855,
+          0.052455357142857144,
+          0.01921237244897959,
+          0.047751913265306124,
+          0.07238520408163265,
+          0.027184311224489797
+        ],
+        "transition_regimes": {
+          "STICK": 0.4407852564102564,
+          "SLIDE": 0.051522435897435895,
+          "FREE": 0.5076923076923077
+        },
+        "switches_per_sec": 3.6989795918367343,
+        "mean_state_duration_frames": 5.261744966442953,
+        "mean_state_duration_s": 0.2630872483221477,
+        "bilateral": {
+          "both_air": 0.1677295918367347,
+          "both_ground": 0.38472576530612246,
+          "alternating": 0.44754464285714285
+        },
+        "seed_hamming_diversity": 0.6735969387755103
+      },
+      "A person stands on their left leg.": {
+        "state_occupancy_7": [
+          0.1761798469387755,
+          0.6247608418367347,
+          0.03085140306122449,
+          0.021045918367346938,
+          0.028858418367346938,
+          0.10004783163265306,
+          0.018255739795918366
+        ],
+        "transition_regimes": {
+          "STICK": 0.7189903846153847,
+          "SLIDE": 0.03461538461538462,
+          "FREE": 0.24639423076923078
+        },
+        "switches_per_sec": 2.308673469387755,
+        "mean_state_duration_frames": 8.296296296296296,
+        "mean_state_duration_s": 0.4148148148148148,
+        "bilateral": {
+          "both_air": 0.03411989795918367,
+          "both_ground": 0.6817602040816326,
+          "alternating": 0.2841198979591837
+        },
+        "seed_hamming_diversity": 0.5567176870748299
+      },
+      "A person stands on their right leg.": {
+        "state_occupancy_7": [
+          0.16135204081632654,
+          0.6363201530612245,
+          0.02814094387755102,
+          0.024952168367346938,
+          0.026785714285714284,
+          0.10491071428571429,
+          0.017538265306122448
+        ],
+        "transition_regimes": {
+          "STICK": 0.7404647435897436,
+          "SLIDE": 0.03317307692307692,
+          "FREE": 0.2263621794871795
+        },
+        "switches_per_sec": 2.1603954081632653,
+        "mean_state_duration_frames": 8.840028188865398,
+        "mean_state_duration_s": 0.44200140944326993,
+        "bilateral": {
+          "both_air": 0.024075255102040817,
+          "both_ground": 0.7013711734693877,
+          "alternating": 0.27455357142857145
+        },
+        "seed_hamming_diversity": 0.5483630952380952
+      },
+      "A person walks forward and then stops.": {
+        "state_occupancy_7": [
+          0.1864636479591837,
+          0.5278220663265306,
+          0.07055165816326531,
+          0.017458545918367346,
+          0.06975446428571429,
+          0.08936543367346939,
+          0.038584183673469385
+        ],
+        "transition_regimes": {
+          "STICK": 0.5782852564102564,
+          "SLIDE": 0.0561698717948718,
+          "FREE": 0.3655448717948718
+        },
+        "switches_per_sec": 5.338010204081632,
+        "mean_state_duration_frames": 3.676436107854631,
+        "mean_state_duration_s": 0.18382180539273155,
+        "bilateral": {
+          "both_air": 0.034279336734693876,
+          "both_ground": 0.6613520408163265,
+          "alternating": 0.3043686224489796
+        },
+        "seed_hamming_diversity": 0.672406462585034
+      },
+      "A person climbs stairs.": {
+        "state_occupancy_7": [
+          0.5473533163265306,
+          0.31895727040816324,
+          0.03651147959183673,
+          0.004464285714285714,
+          0.03404017857142857,
+          0.040896045918367346,
+          0.017777423469387755
+        ],
+        "transition_regimes": {
+          "STICK": 0.3375801282051282,
+          "SLIDE": 0.027724358974358973,
+          "FREE": 0.6346955128205128
+        },
+        "switches_per_sec": 2.5797193877551017,
+        "mean_state_duration_frames": 7.457788347205708,
+        "mean_state_duration_s": 0.37288941736028536,
+        "bilateral": {
+          "both_air": 0.30038265306122447,
+          "both_ground": 0.20567602040816327,
+          "alternating": 0.49394132653061223
+        },
+        "seed_hamming_diversity": 0.5559523809523809
+      },
+      "A person dances.": {
+        "state_occupancy_7": [
+          0.12627551020408162,
+          0.5365114795918368,
+          0.05763711734693878,
+          0.07541454081632654,
+          0.056521045918367346,
+          0.11073022959183673,
+          0.03691007653061224
+        ],
+        "transition_regimes": {
+          "STICK": 0.6666666666666666,
+          "SLIDE": 0.08060897435897436,
+          "FREE": 0.25272435897435896
+        },
+        "switches_per_sec": 4.500956632653061,
+        "mean_state_duration_frames": 4.344994804295116,
+        "mean_state_duration_s": 0.2172497402147558,
+        "bilateral": {
+          "both_air": 0.01594387755102041,
+          "both_ground": 0.7633928571428571,
+          "alternating": 0.22066326530612246
+        },
+        "seed_hamming_diversity": 0.6853316326530613
+      },
+      "<EMPTY>": {
+        "state_occupancy_7": [
+          0.09446747448979592,
+          0.6224489795918368,
+          0.04663584183673469,
+          0.05428890306122449,
+          0.04846938775510204,
+          0.09422831632653061,
+          0.03946109693877551
+        ],
+        "transition_regimes": {
+          "STICK": 0.7145032051282051,
+          "SLIDE": 0.07387820512820513,
+          "FREE": 0.21161858974358974
+        },
+        "switches_per_sec": 4.198022959183673,
+        "mean_state_duration_frames": 4.651093807934743,
+        "mean_state_duration_s": 0.23255469039673712,
+        "bilateral": {
+          "both_air": 0.009566326530612245,
+          "both_ground": 0.8206313775510204,
+          "alternating": 0.16980229591836735
+        },
+        "seed_hamming_diversity": 0.5823554421768707
+      }
+    }
+  },
+  "text_sensitivity": {
+    "vs_empty_tv_5s": {
+      "A person stands still.": 0.1288972645998001,
+      "A person walks forward.": 0.12940439581871033,
+      "A person walks backward.": 0.17286621034145355,
+      "A person runs forward.": 0.1455070823431015,
+      "A person jumps repeatedly.": 0.23781409859657288,
+      "A person jumps once and lands.": 0.19140495359897614,
+      "A person slides across the floor.": 0.2691439688205719,
+      "A person stands on their left leg.": 0.08715292066335678,
+      "A person stands on their right leg.": 0.08776150643825531,
+      "A person walks forward and then stops.": 0.17161820828914642,
+      "A person climbs stairs.": 0.4082513749599457,
+      "A person dances.": 0.07043066620826721
+    },
+    "contrast_pairs_tv_5s": {
+      "A person stands still. || A person walks forward.": 0.22829975187778473,
+      "A person walks forward. || A person runs forward.": 0.05166303738951683,
+      "A person stands still. || A person slides across the floor.": 0.3611169755458832,
+      "A person stands on their left leg. || A person stands on their right leg.": 0.022688589990139008
+    }
+  },
+  "load_status": {
+    "missing": 0,
+    "unexpected": 0
+  }
+}
