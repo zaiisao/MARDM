@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "case": "standing",
+      "pad_height_abs_max_m": 0.0,
+      "heel_pad_height_difference_max_m": 0.0,
+      "horizontal_speed_m_s": 0.0,
+      "transition_class": 0
+    },
+    {
+      "case": "sliding",
+      "pad_height_abs_max_m": 0.0,
+      "heel_pad_height_difference_max_m": 2.7755575615628914e-17,
+      "horizontal_speed_m_s": 0.3,
+      "transition_class": 1
+    }
+  ],
+  "scope": "Constructive planar support geometry only. Standing and sliding templates are feasible under these assumptions; other manual schedules remain heuristic."
+}

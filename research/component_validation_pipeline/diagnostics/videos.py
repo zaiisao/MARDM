@@ -28,7 +28,7 @@ def main():
    a=j[:,[7,8]].permute(1,0,2);t=j[:,[10,11]].permute(1,0,2)
    pts=support_point_positions(a,t,g)
    joints.append(j.numpy());heights.append(pts[...,1].min(-1).values.numpy())
-  dest=out/f'{cat}_{rows[i]["id"]}.mp4';W,H=1080,470
+  dest=out/f'{cat}_{rows[i]["id"]}.mp4';W,H=1080,600
   proc=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-vcodec','rawvideo','-pix_fmt','rgb24',
     '-s',f'{W}x{H}','-r','20','-i','-','-an','-c:v','libx264','-pix_fmt','yuv420p','-crf','22',str(dest)],stdin=subprocess.PIPE)
   colors=['#ed785a','#4ca9f7','#80c783','#e4bc54','#b68ad9','#71ceba','#eb85ae']
@@ -58,8 +58,18 @@ def main():
      cur=x0+22+int(frame*325/n);d.line((cur,yy-2,cur,yy+13),fill='white',width=2)
     d.text((x0+10,402),'0 air  1 flat stick  2 flat slide',fill='#9eb2c5')
     d.text((x0+10,417),'3/4 forefoot  5/6 toe',fill='#9eb2c5')
+    d.text((x0+10,451),'Foot close-ups | left / right',fill='#9eb2c5')
+    for side,(ank,toe) in enumerate(((7,10),(8,11))):
+     mid=x0+90+side*180;aa=p[ank];tt=p[toe]
+     def footproject(v):
+      return (int(mid+500*(.87*(v[0]-aa[0])+.5*(v[2]-aa[2]))),int(568-500*v[1]))
+     d.line((mid-80,568,mid+80,568),fill='#607080',width=2)
+     d.line((*footproject(aa),*footproject(tt)),fill=('#ff916e','#62b3ff')[side],width=5)
+     for v in (aa,tt):
+      xx,yy=footproject(v);d.ellipse((xx-3,yy-3,xx+3,yy+3),fill='white')
+     d.text((mid-70,581),f'state {int(s[side,frame])}  h {h[side,frame]:+.2f}m',fill='white')
     if col:d.line((x0,0,x0,H),fill='#485461',width=2)
-   d.text((10,446),'Root-following view | fixed geometry and supplied plan | 20 Hz | no correction',fill='#9eb2c5')
+   d.text((10,430),'Root-following view | fixed geometry and supplied plan | 20 Hz | no correction',fill='#9eb2c5')
    proc.stdin.write(im.tobytes())
   proc.stdin.close()
   if proc.wait()!=0:raise RuntimeError('ffmpeg failed')

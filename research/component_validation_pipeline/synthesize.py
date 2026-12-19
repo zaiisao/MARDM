@@ -56,6 +56,7 @@ def read_levels():
   if not files:continue
   if folder.name.endswith('_trace'):
    zs=[dict(np.load(f)) for f in files]
+   levels[folder.name+'_final']=np.concatenate([z['observations'] for z in zs])
    for k,name in enumerate(zs[0]['trace_names']):
     levels[folder.name+'_'+str(name)]=np.concatenate([z[f'trace_{k}'] for z in zs])
   else:levels[folder.name]=np.concatenate([np.load(f)['observations'] for f in files])
@@ -68,31 +69,45 @@ def read_levels():
  return levels
 def figures(levels):
  out=HERE/'figures';out.mkdir(exist_ok=True)
- names=['recorded_24_tracepanel','ae_24_tracepanel','teacher_P0_t25_tracepanel','gen_24_P0_correct_cfg1_d0_trace_mar8_t25_xstart','gen_24_P0_correct_cfg1_d0_tracepanel']
- names=[n for n in names if n in levels]
- for code,label in enumerate(NAMES):
-  fig,axes=plt.subplots(3,len(names),figsize=(3.15*len(names),8),squeeze=False)
-  for col,name in enumerate(names):
-   a=levels[name];a=a[a[:,1]==code]
-   if not len(a):continue
-   z=(a[:,3]-a[:,4])/a[:,5];z=np.sort(z)
-   if len(z)>10000:z=z[np.linspace(0,len(z)-1,10000).astype(int)]
-   if code in SPEED:
-    scale=1/math.sqrt((4-math.pi)/2)
-    ref=stats.rayleigh(loc=-math.sqrt(math.pi/2)*scale,scale=scale)
-   else:ref=stats.norm()
-   lo,hi=np.quantile(z,[.005,.995]);lo=min(lo,ref.ppf(.005));hi=max(hi,ref.ppf(.995))
-   xx=np.linspace(lo,hi,300)
-   axes[0,col].hist(z,bins=50,range=(lo,hi),density=True,alpha=.55)
-   axes[0,col].plot(xx,ref.pdf(xx),'r');axes[0,col].set_title(name.replace('gen_24_','').replace('_','\n'),fontsize=8)
-   p=(np.arange(len(z))+.5)/len(z)
-   axes[1,col].plot(ref.ppf(p),z,'.',ms=1);axes[1,col].plot(xx,xx,'r',lw=1)
-   axes[2,col].plot(z,p,label='empirical');axes[2,col].plot(xx,ref.cdf(xx),'r',label='reference')
-  for i,title in enumerate(('Density','Q–Q','ECDF')):axes[i,0].set_ylabel(title)
-  fig.suptitle(label+' · standardized by virtual target');fig.tight_layout()
-  fig.savefig(out/f'{label}.png',dpi=125);plt.close(fig)
+ for model in ('P0','J3'):
+  trace=f'gen_24_{model}_correct_cfg1_d0_trace'
+  if trace+'_mar8_t25_xstart' not in levels:continue
+  ids=np.unique(levels[trace+'_mar8_t25_xstart'][:,0])
+  bases=['recorded_24','ae_24',f'teacher_{model}_t25']
+  names=[]
+  for base in bases:
+   name=base+'_'+model+'_matched'
+   levels[name]=levels[base][np.isin(levels[base][:,0],ids)];names.append(name)
+  names += [trace+'_mar8_t25_xstart',trace+'_final']
+  for code,label in enumerate(NAMES):
+   fig,axes=plt.subplots(3,len(names),figsize=(3.15*len(names),8),squeeze=False)
+   for col,name in enumerate(names):
+    a=levels[name];a=a[a[:,1]==code]
+    if not len(a):continue
+    z=(a[:,3]-a[:,4])/a[:,5];z=np.sort(z)
+    if len(z)>10000:z=z[np.linspace(0,len(z)-1,10000).astype(int)]
+    if code in SPEED:
+     scale=1/math.sqrt((4-math.pi)/2)
+     ref=stats.rayleigh(loc=-math.sqrt(math.pi/2)*scale,scale=scale)
+    else:ref=stats.norm()
+    lo,hi=np.quantile(z,[.005,.995]);lo=min(lo,ref.ppf(.005));hi=max(hi,ref.ppf(.995))
+    xx=np.linspace(lo,hi,300)
+    axes[0,col].hist(z,bins=50,range=(lo,hi),density=True,alpha=.55)
+    axes[0,col].plot(xx,ref.pdf(xx),'r');axes[0,col].set_title(name.replace('gen_24_','').replace('_','\n'),fontsize=8)
+    p=(np.arange(len(z))+.5)/len(z)
+    axes[1,col].plot(ref.ppf(p),z,'.',ms=1);axes[1,col].plot(xx,xx,'r',lw=1)
+    axes[2,col].plot(z,p,label='empirical');axes[2,col].plot(xx,ref.cdf(xx),'r',label='reference')
+   for i,title in enumerate(('Density','Q–Q','ECDF')):axes[i,0].set_ylabel(title)
+   fig.suptitle(model+' · '+label+' · standardized by virtual target');fig.tight_layout()
+   fig.savefig(out/f'{model}_{label}.png',dpi=105);plt.close(fig)
 def motion_effects():
  out={}
+ ref=STORE/'reference_metrics.json'
+ if ref.exists():
+  out.update(json.loads(ref.read_text()))
+  for name in ('recorded_24','ae_24'):
+   movement=json.loads((STORE/(name+'_movement.json')).read_text())
+   for r,extra in zip(out[name],movement):r.update(extra)
  for folder in sorted(STORE.glob('gen_*')):
   if not (folder/'complete.json').exists() or folder.name.endswith('_trace'):continue
   rows=[]
@@ -154,11 +169,37 @@ def main():
  dump(HERE/'results'/'physical_distributions.json',summary)
  with gzip.open(HERE/'results'/'physical_by_category.json.gz','wt') as f:json.dump(categories,f,allow_nan=False)
  rows=motion_effects();s,e=paired(rows)
+ diversity={}
+ for folder in sorted(STORE.glob('gen_*_d0')):
+  other=folder.with_name(folder.name[:-1]+'1')
+  if not (folder/'complete.json').exists() or not (other/'complete.json').exists():continue
+  n=int(folder.name.split('_')[1]);z=np.load(STORE/f'plans_{n}.npz');ls=z['lengths']
+  from models.foot_contact.inference import recover_world_joints
+  vals=[]
+  for f in sorted(folder.glob('batch_*.npz')):
+   a=dict(np.load(f));b=dict(np.load(other/f.name));ix=a['indices']
+   l=torch.tensor(ls[ix]);mu=torch.tensor(z['mean']);sd=torch.tensor(z['std'])
+   ja=recover_world_joints(torch.tensor(a['motion']),l,mu,sd)
+   jb=recover_world_joints(torch.tensor(b['motion']),l,mu,sd)
+   # Horizontal root centering separates pose diversity from global travel.
+   ja[...,0]-=ja[:,:,0:1,0].clone();ja[...,2]-=ja[:,:,0:1,2].clone()
+   jb[...,0]-=jb[:,:,0:1,0].clone();jb[...,2]-=jb[:,:,0:1,2].clone()
+   for k,i in enumerate(ix):vals.append(float((ja[k,:ls[i]]-jb[k,:ls[i]]).square().sum(-1).mean().sqrt()))
+  diversity[folder.name[:-3]]=ci(vals)
+ dump(HERE/'results'/'motion_diversity.json',diversity)
  # The diagnostic panel is nested in confirmation. Report disjoint sources separately.
  diag={r['source_id'] for r in panel(24)}
  held={k:[r for r in v if panel(64)[r['source']]['source_id'] not in diag] for k,v in rows.items() if k.startswith('gen_64_')}
  if held:
   hs,he=paired(held);dump(HERE/'results'/'confirmation_new40.json',dict(summary=hs,effects=he))
+ motioncats={}
+ for name,rr in rows.items():
+  if not name.startswith('gen_'):continue
+  n=int(name.split('_')[1]);pr=panel(n);by=defaultdict(list)
+  for r in rr:by[pr[r['source']]['category']].append(r)
+  motioncats[name]={cat:{k:ci([r.get(k) for r in rs if isinstance(r.get(k),(int,float))])
+    for k in set().union(*(r.keys() for r in rs))-{'source'}} for cat,rs in by.items()}
+ with gzip.open(HERE/'results'/'motion_by_category.json.gz','wt') as f:json.dump(motioncats,f,allow_nan=False)
  dump(HERE/'results'/'motion_summary.json',s);dump(HERE/'results'/'paired_effects.json',e)
  with gzip.open(HERE/'results'/'per_motion.json.gz','wt') as f:json.dump(rows,f,allow_nan=False)
  figures(levels)

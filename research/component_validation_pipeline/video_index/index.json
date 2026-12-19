@@ -4,7 +4,7 @@
     "source": "001212",
     "selection": "first preselected diagnostic source in category",
     "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/standing_001212.mp4",
-    "sha256": "07d64c5851cda26542c44aed2dd46e9771d0a64492d65155b09a319acb0c575d",
+    "sha256": "757c1d441a2eb806dde857c517a51ef572359a9e34f905592e72c7b3ffb47ff3",
     "frames": 96,
     "models": [
       "recorded",
@@ -19,7 +19,7 @@
     "source": "002147",
     "selection": "first preselected diagnostic source in category",
     "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/walking_M002147.mp4",
-    "sha256": "f274e6afb8e0a469cae5370b4441deaf68088f392c40ff2ea9be6598841b21fc",
+    "sha256": "d203201ad2202a30b925431fa25c1ce4d6f39b33c46cb3f6832fa87184bf7f57",
     "frames": 172,
     "models": [
       "recorded",
@@ -34,7 +34,7 @@
     "source": "001048",
     "selection": "first preselected diagnostic source in category",
     "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/running_M001048.mp4",
-    "sha256": "772847857414cd6b51c3facb1114b08a535bd2aed617901f4b6fcdde8447dc4a",
+    "sha256": "9605b119df2a10c7810575e9018fd0ece5e4da5f4ecd20a647f4fb23b915a194",
     "frames": 196,
     "models": [
       "recorded",
@@ -49,7 +49,7 @@
     "source": "010479",
     "selection": "first preselected diagnostic source in category",
     "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/jumping_M010479.mp4",
-    "sha256": "7707ad6d457e0571d368da1f43a3e7d125223f6e1f1e156ba5d2b5da14beb598",
+    "sha256": "ca6bab382b258005f7938e983dabd8f6f51604e9f61e5598123ad718303a17c2",
     "frames": 160,
     "models": [
       "recorded",
@@ -64,7 +64,7 @@
     "source": "010052",
     "selection": "first preselected diagnostic source in category",
     "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/sliding_010052.mp4",
-    "sha256": "27c24751bac5879c380f731d503d5bcfefb2a6b0297f8cdaeb5bba88672f80be",
+    "sha256": "402f8196fb2ac382bbf564b9d25c6faa5fbbca0d556fbebb9b740e41d90e9ea8",
     "frames": 196,
     "models": [
       "recorded",

@@ -53,7 +53,9 @@ def main():
    for cfg in ((1,4.5) if mode=='correct' else (1,)):
     label=f'gen_64_{model}_{mode}_cfg{cfg:g}_d0'
     run(label,[rel+'diagnostics/generation.py','--n','64','--model',model,'--mode',mode,'--cfg',str(cfg)],STORE/label/'complete.json')
+ run('reference_metrics',[rel+'diagnostics/reference_metrics.py'],STORE/'reference_metrics.json')
  run('semantics',[rel+'diagnostics/semantics.py'],STORE/'semantics_complete.json',cap=7200)
+ run('plan_contracts',[rel+'diagnostics/plan_contracts.py'],HERE/'results'/'plan_contracts.json')
  run('videos',[rel+'diagnostics/videos.py'],HERE/'video_index'/'index.json')
  run('component_summary',[rel+'component_summary.py'],HERE/'results'/'teacher_summary.json')
  run('estimator_summary',[rel+'estimator_summary.py'],HERE/'results'/'conditioning_trace_summary.json')

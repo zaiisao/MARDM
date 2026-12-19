@@ -66,10 +66,18 @@ def main():
  'Actual reverse-state moments against the forward-noised reference proxy are in reverse_noise.json on server storage. This comparison alone does not establish exposure bias.','',
  '## Native generation','',
  '| Setting | Stick cm/s | Episode cm | Root travel m | Swing m/s | Body m/s | Proxy event error s | Text cosine |','|---|---:|---:|---:|---:|---:|---:|---:|']
- for name in (p0,j3,p45,j45,'gen_24_released_correct_cfg1','gen_24_released_correct_cfg4.5'):
+ for name in ('recorded_24','ae_24',p0,j3,p45,j45,'gen_24_released_correct_cfg1','gen_24_released_correct_cfg4.5'):
   L.append('| '+name+' | '+' | '.join(fmt(mov(name,k)) for k in ('stick_cm_s','episode_cm','root_travel_m','swing_speed','body_speed','event_error_s','text_cosine'))+' |')
  L+=['','Intervals are source bootstrap 95% CIs. Event error matches onset/release events of a fixed-geometry height proxy to supplied states, with 0.5 s penalty for unmatched events. This is not independent annotation. The 10% movement warning is a screening margin. Source-paired effects and disjoint 40-source confirmation are in paired_effects.json and confirmation_new40.json.',
- 'The J3–P0 comparison is a checkpoint contrast, and cannot isolate one training term. Changed plans may be incompatible with the recorded motion. CFG changes text extrapolation under the native sampler. A difference between generated and reference motion also includes differences in intent and stochasticity.','',
+ 'Re-inferred sticking speed and state reassignment are reported separately in motion_summary.json. The J3–P0 comparison is a checkpoint contrast, and cannot isolate one training term. Changed plans may be incompatible with the recorded motion. CFG changes text extrapolation under the native sampler. A difference between generated and reference motion also includes differences in intent and stochasticity.','',
+ '## Native reverse trace','',
+ 'Sticking speed is in cm/s on seven matched sources per trace. Clean estimates retain committed MAR tokens. Each trace uses its own native trajectory and random stream.',
+ '| Model | MAR0 t49 | MAR0 t0 | MAR8 t25 | MAR17 t0 | Final |',
+ '|---|---:|---:|---:|---:|---:|',
+ *[f"| {model} | "+' | '.join(fmt({'mean':100*q['source_mean']['mean'],'ci95':[100*v for v in q['source_mean']['ci95']]})
+   if q else '—' for q in [p.get(f'gen_24_{model}_correct_cfg1_d0_trace_'+step,{}).get('stick_speed')
+    for step in ('mar0_t49_xstart','mar0_t0_xstart','mar8_t25_xstart','mar17_t0_xstart','final')])+" |"
+   for model in ('P0','J3')], '',
  '## Physical probability screens','',
  'The following table reports pooled standardized mean and SD on the same trace sources. Each entry is mean / SD. Signed components use Gaussian targets. Horizontal magnitudes use the Rayleigh distribution induced by two isotropic Gaussian components. Coverage, tails, NLL, episode dispersion and quantiles are in physical_distributions.json.',
  '', '| Residual | Recorded | AE | Teacher t25 | Reverse MAR8 t25 xstart | Final CFG1 | First screen divergence* |',
