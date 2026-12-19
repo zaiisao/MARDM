@@ -36,8 +36,8 @@ def main():
  if comp['coverage95']['mean']<.8:
   decision('Prior coverage below 80%','Geometry mean/covariance mismatch or ground reference',
    'Compare matched geometry and ground-reference controls; synthetic recovery does not prove anatomy.')
-  run('geometry',[rel+'diagnostics/geometry_controls.py'],HERE/'results'/'geometry_controls.json')
- teach=json.loads((HERE/'results'/'teacher_summary.json').read_text())
+  run('geometry',[rel+'diagnostics/geometry_controls.py'],STORE/'geometry_controls.json')
+ teach=json.loads((STORE/'component_summary_complete.json').read_text())
  if teach['J3_t49_mask1.0_shifted']['minus_correct']['mean']<teach['P0_t49_mask1.0_shifted']['minus_correct']['mean']:
   decision('J3 high-noise shifted-plan advantage below P0','Weak transmission or different denoiser response',
    'Trace adapter, transformer and decoded response with phase reversal and unilateral shifts.')
@@ -56,10 +56,11 @@ def main():
  run('reference_metrics',[rel+'diagnostics/reference_metrics.py'],STORE/'reference_metrics.json')
  run('semantics',[rel+'diagnostics/semantics.py'],STORE/'semantics_complete.json',cap=7200)
  run('plan_contracts',[rel+'diagnostics/plan_contracts.py'],HERE/'results'/'plan_contracts.json')
- run('videos',[rel+'diagnostics/videos.py'],HERE/'video_index'/'index.json')
- run('component_summary',[rel+'component_summary.py'],HERE/'results'/'teacher_summary.json')
- run('estimator_summary',[rel+'estimator_summary.py'],HERE/'results'/'conditioning_trace_summary.json')
+ run('videos',[rel+'diagnostics/videos.py'],STORE/'videos'/'complete.json')
+ run('component_summary',[rel+'component_summary.py'],STORE/'component_summary_complete.json')
+ run('estimator_summary',[rel+'estimator_summary.py'],STORE/'estimator_summary_complete.json')
  run('synthesis',[rel+'synthesize.py'],STORE/'synthesis_complete.json',cap=7200)
- run('report',[rel+'report.py'],HERE/'results'/'report_complete.json',final=True)
+ run('report',[rel+'report.py'],STORE/'report_complete.json',final=True)
  write(statep,state)
+ write(HERE/'followup_state.json',state)
 if __name__=='__main__':main()

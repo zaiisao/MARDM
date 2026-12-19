@@ -1,0 +1,101 @@
+{
+  "G1": {
+    "verdict": "PARTIAL",
+    "evidence": "Posterior anatomy is mostly within simple bounds; no independent real-foot geometry labels. Synthetic known-support recovery is a separate identifiable contract."
+  },
+  "G2": {
+    "verdict": "FAIL",
+    "evidence": "Prior 95% ellipsoid contains 39.4% of posterior draws; raw KL 25.114 [15.835, 37.108] nats/foot. This screens prior agreement with inferred geometry."
+  },
+  "G3": {
+    "verdict": "PARTIAL",
+    "evidence": "Refined planted and airborne fixtures recover intended states; sliding and roll are ambiguous. Independent real contact annotations are unavailable."
+  },
+  "G4": {
+    "verdict": "PARTIAL",
+    "evidence": "Correct text improves posterior-path score by 0.012 [0.006, 0.018] nats/frame. Scores use model-derived paths."
+  },
+  "G5": {
+    "verdict": "PARTIAL",
+    "evidence": "At t=49 full mask, shifted-minus-correct MSE P0 0.00545 [0.00175, 0.00976], J3 0.00153 [0.00011, 0.00407]."
+  },
+  "G6": {
+    "verdict": "FAIL",
+    "evidence": "Fixed-plan P0/J3 CFG1 sticking speeds 40.859 [24.816, 62.931] / 23.260 [13.421, 36.335] cm/s. Timing uses a geometric proxy and heuristic geometry. Event errors exceed the provisional 0.1 s screen; independent contact truth is unavailable."
+  },
+  "G7": {
+    "verdict": "PARTIAL",
+    "evidence": "Individual residual screens follow below. The virtual likelihood does not require equality of generated marginal distributions.",
+    "residual_screens": {
+      "air_height": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "contact_height": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "flat_pitch": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "other_pitch": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "stick_vx": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "stick_vz": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "slide_vx": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "teacher_P0_t25_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "slide_vz": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "teacher_P0_t25_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "free_vx": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "free_vz": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "stick_speed": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "slide_speed": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "teacher_P0_t25_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      },
+      "free_speed": {
+        "verdict": "FAIL",
+        "first_screen_divergence": "recorded_24_tracepanel",
+        "scope": "Exploratory bias/spread screen only, not a required marginal distribution"
+      }
+    }
+  },
+  "G8": {
+    "verdict": "FAIL",
+    "evidence": "CFG1 root travel P0/J3 2.612 [1.604, 3.986] / 1.253 [0.740, 1.832] m. J3 fails the 10% movement-preservation screen versus P0 at CFG1. Semantic cosine is a proxy; independent quality judgments are unavailable."
+  }
+}

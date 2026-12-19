@@ -30,4 +30,6 @@ def main():
     summary[f'{model}_t{t}_{mode}']=item
  dump(HERE/'results'/'training_estimator_summary.json',out)
  dump(HERE/'results'/'conditioning_trace_summary.json',summary)
-if __name__=='__main__':main()
+if __name__=='__main__':
+ main()
+ dump(STORE/'estimator_summary_complete.json',dict(status='complete'))

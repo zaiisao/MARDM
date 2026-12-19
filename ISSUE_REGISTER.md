@@ -387,3 +387,8 @@ The original IDs and scientific closure criteria above remain authoritative.
 Implementation and verification evidence for the consolidation is tracked in
 `FIX_PROVENANCE.csv` and `verification/consolidation/`. No open scientific
 issue is closed by the smoke tests alone.
+
+
+## Component validation evidence — research/component-validation-pipeline
+
+The frozen component campaign adds source-clustered evidence without closing existing issues. See research/component_validation_pipeline/REPORT.md and gate_status.json. Correct-text posterior-path advantage is 0.012 [0.006, 0.018] nats/frame, and geometry prior coverage is 39.4%. CC-01 remains scoped to its historical continuation; CC-02 gains paired teacher-forcing evidence, and CC-03 retains the execution gap. PE-01–04 gain fixed-plan speed, clearance and distribution screens. PE-05 remains limited by the inactive penetration likelihood. CP-01–03 retain independent-label and geometry caveats. LO-06–07 retain the virtual-likelihood distinction. TE-01 gains native trace evidence without a controlled training-term attribution. Fixed-plan residuals, movement and CFG contrasts are reported separately from re-inferred states.

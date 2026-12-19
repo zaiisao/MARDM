@@ -76,5 +76,6 @@ def main():
   index.append(dict(category=cat,source=rows[i]['source_id'],selection='first preselected diagnostic source in category',
     path=str(dest),sha256=sha(dest),frames=n,models=['recorded','P0','J3'],cfg=1,draw=0))
  dump(HERE/'video_index'/'index.json',index)
+ dump(STORE/'videos'/'complete.json',dict(status='complete',index=index))
  print('videos complete',flush=True)
 if __name__=='__main__':main()

@@ -1,0 +1,250 @@
+{
+  "stages": {
+    "geometry": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/home/sogang/.codex/worktrees/component-validation-pipeline/MARDM/research/component_validation_pipeline/results/geometry_controls.json"
+    },
+    "conditioning": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/signal.json"
+    },
+    "reverse_noise": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/reverse_noise.json"
+    },
+    "training_estimator": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/training_estimator_complete.json"
+    },
+    "gen_64_P0_correct_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "P0",
+        "--mode",
+        "correct",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_P0_correct_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_P0_correct_cfg1_d0/complete.json"
+    },
+    "gen_64_P0_correct_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "P0",
+        "--mode",
+        "correct",
+        "--cfg",
+        "4.5"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_P0_correct_cfg4.5_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_P0_correct_cfg4.5_d0/complete.json"
+    },
+    "gen_64_P0_shifted_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "P0",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_P0_shifted_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_P0_shifted_cfg1_d0/complete.json"
+    },
+    "gen_64_P0_manual_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_P0_manual_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_P0_manual_cfg1_d0/complete.json"
+    },
+    "gen_64_J3_correct_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "J3",
+        "--mode",
+        "correct",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_J3_correct_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_J3_correct_cfg1_d0/complete.json"
+    },
+    "gen_64_J3_correct_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "J3",
+        "--mode",
+        "correct",
+        "--cfg",
+        "4.5"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_J3_correct_cfg4.5_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_J3_correct_cfg4.5_d0/complete.json"
+    },
+    "gen_64_J3_shifted_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "J3",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_J3_shifted_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_J3_shifted_cfg1_d0/complete.json"
+    },
+    "gen_64_J3_manual_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_J3_manual_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_J3_manual_cfg1_d0/complete.json"
+    },
+    "gen_64_released_correct_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "released",
+        "--mode",
+        "correct",
+        "--cfg",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_released_correct_cfg1_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_released_correct_cfg1_d0/complete.json"
+    },
+    "gen_64_released_correct_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--n",
+        "64",
+        "--model",
+        "released",
+        "--mode",
+        "correct",
+        "--cfg",
+        "4.5"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_gen_64_released_correct_cfg4.5_d0.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_64_released_correct_cfg4.5_d0/complete.json"
+    },
+    "reference_metrics": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/reference_metrics.json"
+    },
+    "semantics": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/semantics.py"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_semantics.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/semantics_complete.json"
+    },
+    "plan_contracts": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/home/sogang/.codex/worktrees/component-validation-pipeline/MARDM/research/component_validation_pipeline/results/plan_contracts.json"
+    },
+    "videos": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/home/sogang/.codex/worktrees/component-validation-pipeline/MARDM/research/component_validation_pipeline/video_index/index.json"
+    },
+    "component_summary": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/home/sogang/.codex/worktrees/component-validation-pipeline/MARDM/research/component_validation_pipeline/results/teacher_summary.json"
+    },
+    "estimator_summary": {
+      "status": "complete",
+      "reused": true,
+      "marker": "/home/sogang/.codex/worktrees/component-validation-pipeline/MARDM/research/component_validation_pipeline/results/conditioning_trace_summary.json"
+    },
+    "synthesis": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/synthesize.py"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_synthesis.log",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/synthesis_complete.json"
+    },
+    "report": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/report.py"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followup_report.log",
+      "marker": "/home/sogang/.codex/worktrees/component-validation-pipeline/MARDM/research/component_validation_pipeline/results/report_complete.json"
+    }
+  },
+  "decisions": [
+    {
+      "observed": "Prior coverage below 80%",
+      "alternatives": "Geometry mean/covariance mismatch or ground reference",
+      "action": "Compare matched geometry and ground-reference controls; synthetic recovery does not prove anatomy."
+    },
+    {
+      "observed": "J3 high-noise shifted-plan advantage below P0",
+      "alternatives": "Weak transmission or different denoiser response",
+      "action": "Trace adapter, transformer and decoded response with phase reversal and unilateral shifts."
+    },
+    {
+      "observed": "Diagnostic panel informs confirmation",
+      "alternatives": "Small-panel effects and CFG interactions may not replicate",
+      "action": "Evaluate 64-source matched correct, shifted and manual controls, reporting the 40 nonoverlapping sources separately."
+    }
+  ]
+}

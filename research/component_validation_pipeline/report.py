@@ -14,7 +14,7 @@ def fmt(v,d=3):
 def main():
  c=read(R/'components_summary_64.json');t=read(R/'teacher_summary.json')
  m=read(R/'motion_summary.json');e=read(R/'paired_effects.json');p=read(R/'physical_distributions.json')
- cp=read(R/'contact_prior_summary.json');gc=read(R/'geometry_controls.json');fx=read(R/'fixtures_refined.json')
+ conf=read(R/'confirmation_new40.json');cp=read(R/'contact_prior_summary.json');gc=read(R/'geometry_controls.json');fx=read(R/'fixtures_refined.json')
  sig=read(R/'conditioning_trace_summary.json');est=read(R/'training_estimator_summary.json')
  def mov(key,metric):return m.get(key,{}).get(metric,{})
  def diff(a,b,metric):
@@ -27,9 +27,9 @@ def main():
  'G3':dict(verdict='PARTIAL',evidence='Refined planted and airborne fixtures recover intended states; sliding and roll are ambiguous. Independent real contact annotations are unavailable.'),
  'G4':dict(verdict='PARTIAL',evidence=f"Correct text improves posterior-path score by {fmt(c['text_prior_advantage'])} nats/frame. Scores use model-derived paths."),
  'G5':dict(verdict='PARTIAL',evidence=f"At t=49 full mask, shifted-minus-correct MSE P0 {fmt(t['P0_t49_mask1.0_shifted']['minus_correct'],5)}, J3 {fmt(t['J3_t49_mask1.0_shifted']['minus_correct'],5)}."),
- 'G6':dict(verdict='PARTIAL',evidence=f"Fixed-plan P0/J3 CFG1 sticking speeds {fmt(mov(p0,'stick_cm_s'))} / {fmt(mov(j3,'stick_cm_s'))} cm/s. Timing uses a geometric proxy and heuristic geometry."),
+ 'G6':dict(verdict='FAIL',evidence=f"Fixed-plan P0/J3 CFG1 sticking speeds {fmt(mov(p0,'stick_cm_s'))} / {fmt(mov(j3,'stick_cm_s'))} cm/s. Timing uses a geometric proxy and heuristic geometry. Event errors exceed the provisional 0.1 s screen; independent contact truth is unavailable."),
  'G7':dict(verdict='PARTIAL',evidence='Individual residual screens follow below. The virtual likelihood does not require equality of generated marginal distributions.'),
- 'G8':dict(verdict='PARTIAL',evidence=f"CFG1 root travel P0/J3 {fmt(mov(p0,'root_travel_m'))} / {fmt(mov(j3,'root_travel_m'))} m. Semantic cosine is a proxy; independent quality judgments are unavailable.")}
+ 'G8':dict(verdict='FAIL',evidence=f"CFG1 root travel P0/J3 {fmt(mov(p0,'root_travel_m'))} / {fmt(mov(j3,'root_travel_m'))} m. J3 fails the 10% movement-preservation screen versus P0 at CFG1. Semantic cosine is a proxy; independent quality judgments are unavailable.")}
  dump(HERE/'gate_status.json',gates)
  L=['# PhysMARD component validation and failure attribution','',
  '## Direct answers','',
@@ -52,7 +52,7 @@ def main():
  '| Verified PhysMARD and manuscript | Native direct xstart, sequence likelihood and temporal state semantics checked against code. Physical likelihood is composite and ground reference is fixed. |','',
  '## Geometry and contact','',
  f"Raw geometry KL {fmt(c['raw_kl'])}, mean contribution {fmt(c['mean_kl'])}, covariance contribution {fmt(c['covariance_kl'])} nats/foot. Mean posterior/prior coordinate SD {fmt(c['q_sd'])} / {fmt(c['p_sd'])}. The training floor is relu(KL−0.1) per foot, summed over feet. The weak validity screen passes {100*c['q_valid']['mean']:.1f}% / {100*c['p_valid']['mean']:.1f}% of posterior/prior samples.",
- f"Prior mean versus posterior mean changes measurement log partition by {fmt(gc['prior_mean'])} nats/frame. Ground offsets +5/−5 cm change it by {fmt(gc['ground_plus_5cm'])} / {fmt(gc['ground_minus_5cm'])}. These are likelihood sensitivities and cannot establish anatomical accuracy.",
+ f"Prior mean versus posterior mean changes measurement log partition by {fmt(gc['prior_mean'])} nats/frame. Vertical motion offsets +5/−5 cm relative to the fixed ground change it by {fmt(gc['ground_plus_5cm'])} / {fmt(gc['ground_minus_5cm'])}. These are likelihood sensitivities and cannot establish anatomical accuracy.",
  f"On 40 sources outside the diagnostic panel, the prior exceeds a stationary transition-frequency control by {fmt(cp['prior_minus_stationary_transition_logp_per_frame'])} nats/frame. The control is estimated on the 24 diagnostic sources. Category-specific durations, occupancy and bilateral statistics are in contact_prior_summary.json.",
  'Synthetic full-chain accuracies are '+', '.join(f"{x['case']} {x['full_accuracy']:.3f}" for x in fx['synthetic'])+'. The first fixture used an inconsistent flat pitch and is retained for audit. The refined fixture uses the geometry-derived angle.','',
  '## Teacher forcing and conditioning','',
@@ -70,6 +70,22 @@ def main():
   L.append('| '+name+' | '+' | '.join(fmt(mov(name,k)) for k in ('stick_cm_s','episode_cm','root_travel_m','swing_speed','body_speed','event_error_s','text_cosine'))+' |')
  L+=['','Intervals are source bootstrap 95% CIs. Event error matches onset/release events of a fixed-geometry height proxy to supplied states, with 0.5 s penalty for unmatched events. This is not independent annotation. The 10% movement warning is a screening margin. Source-paired effects and disjoint 40-source confirmation are in paired_effects.json and confirmation_new40.json.',
  'Re-inferred sticking speed and state reassignment are reported separately in motion_summary.json. The J3–P0 comparison is a checkpoint contrast, and cannot isolate one training term. Changed plans may be incompatible with the recorded motion. CFG changes text extrapolation under the native sampler. A difference between generated and reference motion also includes differences in intent and stochasticity.','',
+ '## Disjoint confirmation','',
+ 'The 40 sources outside the diagnostic panel provide the independent source check. Each setting uses one matched draw.',
+ '| Setting | Stick cm/s | Root travel m | Swing m/s | Text cosine |',
+ '|---|---:|---:|---:|---:|',
+ *[f"| {name} | "+' | '.join(fmt(conf['summary'][name].get(k)) for k in ('stick_cm_s','root_travel_m','swing_speed','text_cosine'))+' |'
+  for name in ('gen_64_P0_correct_cfg1','gen_64_J3_correct_cfg1','gen_64_P0_correct_cfg4.5','gen_64_J3_correct_cfg4.5')],
+ f"J3 minus P0 at CFG1 changes sticking speed by {fmt(conf['effects']['gen_64_J3_correct_cfg1 minus gen_64_P0_correct_cfg1']['stick_cm_s'])} cm/s and root travel by {fmt(conf['effects']['gen_64_J3_correct_cfg1 minus gen_64_P0_correct_cfg1']['root_travel_m'])} m.",
+ '',
+ '## Contact execution controls','',
+ '| Model / supplied plan | Proxy contact F1 | Event error s | Reassigned fraction | Re-inferred stick cm/s |',
+ '|---|---:|---:|---:|---:|',
+ *[f"| {model} / {mode} | "+' | '.join(fmt(mov(f'gen_24_{model}_{mode}_cfg1',k)) for k in
+    ('contact_proxy_f1','event_error_s','state_reassignment_fraction','reinferred_stick_cm_s'))+' |'
+   for model in ('P0','J3') for mode in ('correct','shifted','manual','prior','shuffled','absent')],
+ 'Plans differ across rows, so fixed-state speed denominators also differ. Re-inference can select low-speed intervals and conceal violations. The planar standing and sliding templates have constructive feasibility checks in plan_contracts.json; other manual templates remain heuristic.',
+ '',
  '## Native reverse trace','',
  'Sticking speed is in cm/s on seven matched sources per trace. Clean estimates retain committed MAR tokens. Each trace uses its own native trajectory and random stream.',
  '| Model | MAR0 t49 | MAR0 t0 | MAR8 t25 | MAR17 t0 | Final |',
@@ -78,6 +94,8 @@ def main():
    if q else '—' for q in [p.get(f'gen_24_{model}_correct_cfg1_d0_trace_'+step,{}).get('stick_speed')
     for step in ('mar0_t49_xstart','mar0_t0_xstart','mar8_t25_xstart','mar17_t0_xstart','final')])+" |"
    for model in ('P0','J3')], '',
+ f"On 24 sources, AE minus recorded sticking speed is {fmt(e.get('ae_24 minus recorded_24',{}).get('stick_cm_s'))} cm/s. This is a paired intrinsic reconstruction difference.",
+ '',
  '## Physical probability screens','',
  'The following table reports pooled standardized mean and SD on the same trace sources. Each entry is mean / SD. Signed components use Gaussian targets. Horizontal magnitudes use the Rayleigh distribution induced by two isotropic Gaussian components. Coverage, tails, NLL, episode dispersion and quantiles are in physical_distributions.json.',
  '', '| Residual | Recorded | AE | Teacher t25 | Reverse MAR8 t25 xstart | Final CFG1 | First screen divergence* |',
@@ -122,20 +140,21 @@ def main():
  txt+=('The frozen component campaign adds source-clustered evidence without closing existing issues. '
   'See research/component_validation_pipeline/REPORT.md and gate_status.json. '
   f"Correct-text posterior-path advantage is {fmt(c['text_prior_advantage'])} nats/frame, and geometry prior coverage is {100*c['coverage95']['mean']:.1f}%. "
-  'CC-01–03 remain open because transmission and proxy timing do not establish independently verified execution. '
-  'PE-01–05, CP-01–03, LO-06–07 and TE-01 retain their existing closure criteria. '
+  'CC-01 remains scoped to its historical continuation; CC-02 gains paired teacher-forcing evidence, and CC-03 retains the execution gap. '
+  'PE-01–04 gain fixed-plan speed, clearance and distribution screens. PE-05 remains limited by the inactive penetration likelihood. CP-01–03 retain independent-label and geometry caveats. LO-06–07 retain the virtual-likelihood distinction. TE-01 gains native trace evidence without a controlled training-term attribution. '
   'Fixed-plan residuals, movement and CFG contrasts are reported separately from re-inferred states.\n')
  reg.write_text(txt)
  # Publish hashes and sizes of server artifacts without committing motion archives.
  artifacts=[]
  for f in sorted(STORE.rglob('*')):
-  if f.is_file() and f.name not in ('pipeline_state.json','followup_state.json') and '/logs/' not in str(f):
+  if f.is_file() and f.name not in ('pipeline_state.json','followup_state.json','report_complete.json') and '/logs/' not in str(f):
    artifacts.append(dict(path=str(f),bytes=f.stat().st_size,sha256=sha(f)))
  dump(HERE/'manifests'/'artifact_manifest.json',artifacts)
  for name in ('pipeline_state.json','followup_state.json'):
   if (STORE/name).exists():dump(HERE/name,read(STORE/name))
  decisions=read(STORE/'followup_state.json').get('decisions',[]) if (STORE/'followup_state.json').exists() else []
  dump(HERE/'decision_log.json',decisions)
- dump(R/'report_complete.json',dict(gates=list(gates),artifact_files=len(artifacts),generated=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+ result=dict(gates=list(gates),artifact_files=len(artifacts),generated=datetime.datetime.now(datetime.timezone.utc).isoformat())
+ dump(R/'report_complete.json',result);dump(STORE/'report_complete.json',result)
  print('report complete',flush=True)
 if __name__=='__main__':main()

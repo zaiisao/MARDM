@@ -1,0 +1,17 @@
+[
+  {
+    "observed": "Prior coverage below 80%",
+    "alternatives": "Geometry mean/covariance mismatch or ground reference",
+    "action": "Compare matched geometry and ground-reference controls; synthetic recovery does not prove anatomy."
+  },
+  {
+    "observed": "J3 high-noise shifted-plan advantage below P0",
+    "alternatives": "Weak transmission or different denoiser response",
+    "action": "Trace adapter, transformer and decoded response with phase reversal and unilateral shifts."
+  },
+  {
+    "observed": "Diagnostic panel informs confirmation",
+    "alternatives": "Small-panel effects and CFG interactions may not replicate",
+    "action": "Evaluate 64-source matched correct, shifted and manual controls, reporting the 40 nonoverlapping sources separately."
+  }
+]

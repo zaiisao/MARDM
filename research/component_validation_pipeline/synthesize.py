@@ -34,7 +34,9 @@ def describe(a,code):
  count=np.bincount(inv);avg=np.bincount(inv,weights=v)/count
  within=float(np.mean((v-avg[inv])**2));between=float(np.mean((avg[inv]-v.mean())**2))
  summary=dict(observations=len(v),sources=len(ids),episodes=len(count),target_mean=float(mu.mean()),
-  target_sd=float(sd.mean()),mean=float(v.mean()),variance=float(v.var()),standardized_mean=float(z.mean()),
+  target_sd=float(sd.mean()),target_variance_mean=float((sd**2).mean()),
+  target_variance_pooled=float((sd**2).mean()+mu.var()),mean=float(v.mean()),variance=float(v.var()),
+  pooled_nll=float(nll.mean()),standardized_mean=float(z.mean()),
   standardized_sd=float(z.std()),quantiles=np.quantile(v,[.01,.025,.1,.5,.9,.975,.99]).tolist(),
   source_mean=ci([r['mean'] for r in per]),source_zmean=ci([r['zmean'] for r in per]),
   coverage=ci([r['coverage'] for r in per]),tail=ci([r['tail'] for r in per]),
@@ -151,6 +153,12 @@ def paired(rows):
    keys=set.intersection(*(set(r) for r in rr))&set.intersection(*(set(r) for r in rows[comp]))-{'source'}
    effects[comp+' minus '+name]={k:ci([b[i][k]-a[i][k] for i in a.keys()&b.keys()
     if isinstance(a[i][k],(int,float)) and isinstance(b[i][k],(int,float))]) for k in keys}
+ for a,b in [('ae_24','recorded_24'),('gen_24_P0_correct_cfg1','ae_24'),('gen_24_J3_correct_cfg1','ae_24')]:
+  if a not in rows or b not in rows:continue
+  aa={r['source']:r for r in rows[a]};bb={r['source']:r for r in rows[b]}
+  keys=set.intersection(*(set(r) for r in rows[a]))&set.intersection(*(set(r) for r in rows[b]))-{'source'}
+  effects[a+' minus '+b]={k:ci([aa[i][k]-bb[i][k] for i in aa.keys()&bb.keys()
+    if isinstance(aa[i][k],(int,float)) and isinstance(bb[i][k],(int,float))]) for k in keys}
  return summary,effects
 def main():
  levels=read_levels();summary={};categories={};perpath=STORE/'residual_per_source.csv.gz'

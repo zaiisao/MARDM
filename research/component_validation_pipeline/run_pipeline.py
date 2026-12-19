@@ -19,7 +19,7 @@ def main():
   marker=Path(marker);rec=state['stages']
   if a.resume and marker.exists():
    rec[name]={'status':'complete','marker':str(marker),'reused':True};write(statefile,state);return True
-  left=end-time.monotonic()-(0 if name=='report' else 1800)
+  left=end-time.monotonic()-(0 if name in ('report','followups') else 1800)
   if left<=0:
    rec[name]={'status':'budget_blocked'};write(statefile,state);return False
   limit=min(left,seconds or left);log=STORE/'logs'/f'{name}.log';log.parent.mkdir(exist_ok=True)
@@ -56,6 +56,7 @@ def main():
  if a.phase in ('all','post'):
   remaining=max(0,end-time.monotonic())
   run('followups',[rel+'followups.py','--resume','--budget-hours',str(remaining/3600)],
-      HERE/'results'/'report_complete.json',seconds=remaining)
+      STORE/'report_complete.json',seconds=remaining)
  write(statefile,state)
+ if (STORE/'report_complete.json').exists():write(HERE/'pipeline_state.json',state)
 if __name__=='__main__':main()

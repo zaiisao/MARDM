@@ -1,0 +1,835 @@
+{
+  "stages": {
+    "gen_24_P0_correct_cfg1_d0": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_P0_correct_cfg1_d0/complete.json",
+      "reused": true
+    },
+    "gen_24_P0_correct_cfg1_d1": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_P0_correct_cfg1_d1/complete.json",
+      "reused": true
+    },
+    "gen_24_J3_correct_cfg1_d0": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_J3_correct_cfg1_d0/complete.json",
+      "reused": true
+    },
+    "gen_24_J3_correct_cfg1_d1": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_J3_correct_cfg1_d1/complete.json",
+      "reused": true
+    },
+    "gen_24_P0_correct_cfg4.5_d0": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_P0_correct_cfg4.5_d0/complete.json",
+      "reused": true
+    },
+    "gen_24_P0_correct_cfg4.5_d1": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_P0_correct_cfg4.5_d1/complete.json",
+      "reused": true
+    },
+    "gen_24_J3_correct_cfg4.5_d0": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_J3_correct_cfg4.5_d0/complete.json",
+      "reused": true
+    },
+    "gen_24_J3_correct_cfg4.5_d1": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_J3_correct_cfg4.5_d1/complete.json",
+      "reused": true
+    },
+    "gen_24_P0_shifted_cfg1_d0": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_P0_shifted_cfg1_d0/complete.json",
+      "reused": true
+    },
+    "gen_24_P0_shifted_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shifted_cfg1_d1.log",
+      "started": "2026-12-19T18:32:52.043012+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shifted_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shifted_cfg1_d0.log",
+      "started": "2026-12-19T18:33:37.094832+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shifted_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shifted_cfg1_d1.log",
+      "started": "2026-12-19T18:34:21.350788+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_shifted_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shifted_cfg4.5_d0.log",
+      "started": "2026-12-19T18:35:04.338713+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_shifted_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shifted_cfg4.5_d1.log",
+      "started": "2026-12-19T18:36:04.257985+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shifted_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shifted_cfg4.5_d0.log",
+      "started": "2026-12-19T18:37:04.223921+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shifted_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shifted",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shifted_cfg4.5_d1.log",
+      "started": "2026-12-19T18:38:04.659193+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_manual_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_manual_cfg1_d0.log",
+      "started": "2026-12-19T18:39:07.448903+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_manual_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_manual_cfg1_d1.log",
+      "started": "2026-12-19T18:39:50.092194+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_manual_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_manual_cfg1_d0.log",
+      "started": "2026-12-19T18:40:45.910153+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_manual_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_manual_cfg1_d1.log",
+      "started": "2026-12-19T18:41:33.005946+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_manual_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_manual_cfg4.5_d0.log",
+      "started": "2026-12-19T18:42:16.243745+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_manual_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_manual_cfg4.5_d1.log",
+      "started": "2026-12-19T18:43:20.087430+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_manual_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_manual_cfg4.5_d0.log",
+      "started": "2026-12-19T18:44:20.032637+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_manual_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_manual_cfg4.5_d1.log",
+      "started": "2026-12-19T18:45:20.410541+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_prior_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "prior",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_prior_cfg1_d0.log",
+      "started": "2026-12-19T18:46:20.904375+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_prior_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "prior",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_prior_cfg1_d1.log",
+      "started": "2026-12-19T18:47:03.301877+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_prior_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "prior",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_prior_cfg1_d0.log",
+      "started": "2026-12-19T18:47:45.592610+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_prior_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "prior",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_prior_cfg1_d1.log",
+      "started": "2026-12-19T18:48:28.879590+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_prior_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "prior",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_prior_cfg4.5_d0.log",
+      "started": "2026-12-19T18:49:12.211769+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_prior_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "prior",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_prior_cfg4.5_d1.log",
+      "started": "2026-12-19T18:50:12.234341+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_prior_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "prior",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_prior_cfg4.5_d0.log",
+      "started": "2026-12-19T18:51:12.113104+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_prior_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "prior",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_prior_cfg4.5_d1.log",
+      "started": "2026-12-19T18:52:12.482434+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_shuffled_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shuffled_cfg1_d0.log",
+      "started": "2026-12-19T18:53:12.906047+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_shuffled_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shuffled_cfg1_d1.log",
+      "started": "2026-12-19T18:53:55.497676+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shuffled_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shuffled_cfg1_d0.log",
+      "started": "2026-12-19T18:54:37.801457+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shuffled_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shuffled_cfg1_d1.log",
+      "started": "2026-12-19T18:55:20.742121+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_shuffled_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shuffled_cfg4.5_d0.log",
+      "started": "2026-12-19T18:56:04.051090+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_shuffled_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_shuffled_cfg4.5_d1.log",
+      "started": "2026-12-19T18:57:03.969817+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shuffled_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shuffled_cfg4.5_d0.log",
+      "started": "2026-12-19T18:58:03.836217+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_shuffled_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "shuffled",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_shuffled_cfg4.5_d1.log",
+      "started": "2026-12-19T18:59:04.299878+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_absent_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "absent",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_absent_cfg1_d0.log",
+      "started": "2026-12-19T19:00:04.935798+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_absent_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "absent",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_absent_cfg1_d1.log",
+      "started": "2026-12-19T19:00:47.425264+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_absent_cfg1_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "absent",
+        "--cfg",
+        "1",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_absent_cfg1_d0.log",
+      "started": "2026-12-19T19:01:29.768626+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_absent_cfg1_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "absent",
+        "--cfg",
+        "1",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_absent_cfg1_d1.log",
+      "started": "2026-12-19T19:02:12.874550+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_absent_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "absent",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_absent_cfg4.5_d0.log",
+      "started": "2026-12-19T19:02:55.677399+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_absent_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "absent",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_absent_cfg4.5_d1.log",
+      "started": "2026-12-19T19:03:55.521696+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_absent_cfg4.5_d0": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "absent",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "0"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_absent_cfg4.5_d0.log",
+      "started": "2026-12-19T19:04:55.347560+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_absent_cfg4.5_d1": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "absent",
+        "--cfg",
+        "4.5",
+        "--draw",
+        "1"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_absent_cfg4.5_d1.log",
+      "started": "2026-12-19T19:05:55.787539+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_correct_cfg1_d0_trace": {
+      "status": "complete",
+      "marker": "/disk3/jaehoon/component_validation_pipeline_20261219/gen_24_P0_correct_cfg1_d0_trace/complete.json",
+      "reused": true
+    },
+    "gen_24_P0_correct_cfg4.5_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "correct",
+        "--cfg",
+        "4.5",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_correct_cfg4.5_d0_trace.log",
+      "started": "2026-12-19T19:06:56.123782+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_manual_cfg1_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_manual_cfg1_d0_trace.log",
+      "started": "2026-12-19T19:07:22.346574+00:00",
+      "exit_code": 0
+    },
+    "gen_24_P0_manual_cfg4.5_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "P0",
+        "--mode",
+        "manual",
+        "--cfg",
+        "4.5",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_P0_manual_cfg4.5_d0_trace.log",
+      "started": "2026-12-19T19:07:43.056145+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_correct_cfg1_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "correct",
+        "--cfg",
+        "1",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_correct_cfg1_d0_trace.log",
+      "started": "2026-12-19T19:08:09.321074+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_correct_cfg4.5_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "correct",
+        "--cfg",
+        "4.5",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_correct_cfg4.5_d0_trace.log",
+      "started": "2026-12-19T19:08:30.674459+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_manual_cfg1_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "1",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_manual_cfg1_d0_trace.log",
+      "started": "2026-12-19T19:08:57.491855+00:00",
+      "exit_code": 0
+    },
+    "gen_24_J3_manual_cfg4.5_d0_trace": {
+      "status": "complete",
+      "command": [
+        "research/component_validation_pipeline/diagnostics/generation.py",
+        "--model",
+        "J3",
+        "--mode",
+        "manual",
+        "--cfg",
+        "4.5",
+        "--trace"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/gen_24_J3_manual_cfg4.5_d0_trace.log",
+      "started": "2026-12-19T19:09:18.898109+00:00",
+      "exit_code": 0
+    },
+    "followups": {
+      "status": "complete",
+      "state": "/disk3/jaehoon/component_validation_pipeline_20261219/followup_state.json",
+      "execution": "separate resumable followup invocation"
+    }
+  },
+  "decisions": []
+}
