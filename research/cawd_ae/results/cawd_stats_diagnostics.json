@@ -1,0 +1,10 @@
+{
+  "lambda": 0.1,
+  "train_motions_used": 20942,
+  "n_outgoing_frames": 2703582,
+  "n_terminal_frames": 42914,
+  "outgoing_min_std": 0.011780866421759129,
+  "outgoing_max_std": 0.043368835002183914,
+  "terminal_min_std": 0.002123540034517646,
+  "terminal_max_std": 0.030634336173534393
+}
