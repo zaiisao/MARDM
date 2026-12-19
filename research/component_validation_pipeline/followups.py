@@ -37,7 +37,7 @@ def main():
   decision('Prior coverage below 80%','Geometry mean/covariance mismatch or ground reference',
    'Compare matched geometry and ground-reference controls; synthetic recovery does not prove anatomy.')
   run('geometry',[rel+'diagnostics/geometry_controls.py'],STORE/'geometry_controls.json')
- teach=json.loads((STORE/'component_summary_complete.json').read_text())
+ teach=json.loads((HERE/'results'/'teacher_summary.json').read_text())
  if teach['J3_t49_mask1.0_shifted']['minus_correct']['mean']<teach['P0_t49_mask1.0_shifted']['minus_correct']['mean']:
   decision('J3 high-noise shifted-plan advantage below P0','Weak transmission or different denoiser response',
    'Trace adapter, transformer and decoded response with phase reversal and unilateral shifts.')
@@ -57,6 +57,7 @@ def main():
  run('semantics',[rel+'diagnostics/semantics.py'],STORE/'semantics_complete.json',cap=7200)
  run('plan_contracts',[rel+'diagnostics/plan_contracts.py'],HERE/'results'/'plan_contracts.json')
  run('videos',[rel+'diagnostics/videos.py'],STORE/'videos'/'complete.json')
+ run('contrast_videos',[rel+'diagnostics/videos.py','--contrasts'],STORE/'videos_contrasts'/'complete.json')
  run('component_summary',[rel+'component_summary.py'],STORE/'component_summary_complete.json')
  run('estimator_summary',[rel+'estimator_summary.py'],STORE/'estimator_summary_complete.json')
  run('synthesis',[rel+'synthesize.py'],STORE/'synthesis_complete.json',cap=7200)
@@ -72,6 +73,8 @@ def main():
     STORE/f'factorial_{panel}_{model}'/'complete.json',cap=7200)
    run(f'feasible_{panel}_{model}',[rel+'diagnostics/feasible_plan_execution.py','--model',model,'--panel',panel],
     STORE/f'feasible_execution_{panel}_{model}'/'complete.json',cap=7200)
+ run('contact_normalization',[rel+'contact_normalization.py'],STORE/'contact_normalization_complete.json')
+ run('trace_screens',[rel+'trace_screens.py'],STORE/'trace_screens_complete.json')
  run('extended_summary',[rel+'extended_summary.py'],STORE/'extended_summary_complete.json')
  run('extended_plots',[rel+'plot_extended.py'],STORE/'extended_plots_complete.json')
  run('report',[rel+'report.py'],STORE/'report_v2_complete.json',final=True)

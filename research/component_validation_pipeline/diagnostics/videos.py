@@ -13,12 +13,24 @@ def get_motion(folder,index):
   a=dict(np.load(p));where=np.flatnonzero(a['indices']==index)
   if len(where):return torch.tensor(a['motion'][where[0]])
  raise KeyError(index)
-def main():
+def main(contrasts=False):
  torch.set_num_threads(2)
  z=dict(np.load(STORE/'plans_24.npz'));rows=panel(24);m=torch.tensor(z['mean']);sd=torch.tensor(z['std'])
- out=STORE/'videos';out.mkdir(exist_ok=True);index=[]
- for cat in ('standing','walking','running','jumping','sliding'):
-  i=next(j for j,r in enumerate(rows) if r['category']==cat);n=int(z['lengths'][i])
+ out=STORE/('videos_contrasts' if contrasts else 'videos');out.mkdir(exist_ok=True);index=[]
+ if contrasts:
+  scores=[]
+  for batch in sorted((STORE/'gen_24_P0_correct_cfg1_d0').glob('batch_*.npz')):
+   with np.load(batch) as a:
+    scores.extend(dict(source=int(i),**r) for i,r in zip(a['indices'],json.loads(str(a['movement']))))
+  eligible=sorted((r['stick_cm_s'],r['source']) for r in scores if r.get('stick_cm_s') is not None)
+  picks=[('lower_stick_speed',eligible[round((len(eligible)-1)*.1)][1]),
+         ('higher_stick_speed',eligible[round((len(eligible)-1)*.9)][1])]
+  selection='P0 CFG1 diagnostic panel, 10th/90th percentile prescribed sticking speed; excludes missing targets'
+ else:
+  picks=[(cat,next(j for j,r in enumerate(rows) if r['category']==cat)) for cat in ('standing','walking','running','jumping','sliding')]
+  selection='first preselected diagnostic source in category'
+ for cat,i in picks:
+  n=int(z['lengths'][i])
   xs=[torch.tensor(z['x'][i])]
   for model in ('P0','J3'):
    xs.append(get_motion(STORE/f'gen_24_{model}_correct_cfg1_d0',i))
@@ -73,9 +85,11 @@ def main():
    proc.stdin.write(im.tobytes())
   proc.stdin.close()
   if proc.wait()!=0:raise RuntimeError('ffmpeg failed')
-  index.append(dict(category=cat,source=rows[i]['source_id'],selection='first preselected diagnostic source in category',
+  index.append(dict(category=cat,source=rows[i]['source_id'],selection=selection,
     path=str(dest),sha256=sha(dest),frames=n,models=['recorded','P0','J3'],cfg=1,draw=0))
- dump(HERE/'video_index'/'index.json',index)
- dump(STORE/'videos'/'complete.json',dict(status='complete',index=index))
+ dump(HERE/'video_index'/('contrasts.json' if contrasts else 'index.json'),index)
+ dump(out/'complete.json',dict(status='complete',index=index))
  print('videos complete',flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':
+ import argparse
+ ap=argparse.ArgumentParser();ap.add_argument('--contrasts',action='store_true');main(ap.parse_args().contrasts)

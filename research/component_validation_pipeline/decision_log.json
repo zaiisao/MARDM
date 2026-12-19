@@ -13,5 +13,227 @@
     "observed": "Diagnostic panel informs confirmation",
     "alternatives": "Small-panel effects and CFG interactions may not replicate",
     "action": "Evaluate 64-source matched correct, shifted and manual controls, reporting the 40 nonoverlapping sources separately."
+  },
+  {
+    "observed": "Geometry encoder fails known-support synthetic coverage while identifiable linear inversion succeeds",
+    "alternatives": "Synthetic support identities are unavailable to the encoder; real anatomical accuracy remains unmeasured",
+    "diagnostic": "Rank and noise/ground-offset controls",
+    "verdict": "Identifiability limited; real geometry unresolved",
+    "next_action": "Obtain calibrated support positions on real feet"
+  },
+  {
+    "observed": "Independent binary sensor transfer and prior/physical-only controls evaluated",
+    "alternatives": "Approximate landmark mapping, domain shift, and coarse text affect agreement",
+    "diagnostic": "Matched UnderPressure binary loading windows",
+    "verdict": "Binary information useful; seven-state truth unresolved",
+    "next_action": "Collect synchronized independently labeled sticking/sliding intervals",
+    "measurements": {
+      "full_minus_physical_only": {
+        "f1": {
+          "n": 66,
+          "mean": 0.04764709382445454,
+          "ci95": [
+            0.038325038125138856,
+            0.05755992425590312
+          ]
+        },
+        "brier": {
+          "n": 66,
+          "mean": -0.04319608503360787,
+          "ci95": [
+            -0.05176741379974983,
+            -0.034560633114313274
+          ]
+        },
+        "log_loss": {
+          "n": 66,
+          "mean": 0.04410266844701198,
+          "ci95": [
+            -0.01500997050069676,
+            0.10711791466739931
+          ]
+        }
+      },
+      "full_minus_prior_only": {
+        "f1": {
+          "n": 66,
+          "mean": 0.06863593783281986,
+          "ci95": [
+            0.02061050697577409,
+            0.11690510546900004
+          ]
+        },
+        "brier": {
+          "n": 66,
+          "mean": -0.1523138248111836,
+          "ci95": [
+            -0.19497154511498074,
+            -0.11200025706831013
+          ]
+        },
+        "log_loss": {
+          "n": 66,
+          "mean": 0.4397710362468295,
+          "ci95": [
+            -0.017869187406791356,
+            0.8951886484553874
+          ]
+        }
+      }
+    }
+  },
+  {
+    "observed": "Native reference-context, reverse initialization, and direct/reverse contrasts measured on disjoint sources",
+    "alternatives": "Oracle context and q-noising supply reference information; generated state errors interact",
+    "diagnostic": "Matched factorial interventions",
+    "verdict": "Context and reverse effects depend on checkpoint and setting",
+    "next_action": "Validate on independent feasible contact trajectories before changing sampling",
+    "measurements": {
+      "factorial_diagnostic_P0": {
+        "n": 24,
+        "mean": 9.619024376074472,
+        "ci95": [
+          7.838774925967058,
+          11.45328197777271
+        ]
+      },
+      "factorial_diagnostic_J3": {
+        "n": 24,
+        "mean": 1.9540843069553375,
+        "ci95": [
+          1.0777601550022762,
+          2.929450884958108
+        ]
+      },
+      "factorial_new40_P0": {
+        "n": 40,
+        "mean": 10.899770259857178,
+        "ci95": [
+          9.607361985445023,
+          12.232394466996192
+        ]
+      },
+      "factorial_new40_J3": {
+        "n": 40,
+        "mean": 2.6152227759361266,
+        "ci95": [
+          1.8236252853274344,
+          3.450421821251511
+        ]
+      }
+    }
+  },
+  {
+    "observed": "Feasible planar foot plans tested with matched text and noise",
+    "alternatives": "Whole-body feasibility and text neutrality are unverified",
+    "diagnostic": "Timing, laterality and slide contrasts",
+    "verdict": "Execution screen only",
+    "next_action": "Use independently measured whole-body counterfactuals to establish semantic execution",
+    "measurements": {
+      "feasible_diagnostic_P0": {
+        "timing_height_m": {
+          "n": 24,
+          "mean": 0.01534982562679943,
+          "ci95": [
+            0.010643187691562162,
+            0.02035222834178208
+          ]
+        },
+        "lateral_height_m": {
+          "n": 24,
+          "mean": -0.0011296676614923247,
+          "ci95": [
+            -0.005180105105773691,
+            0.0017617197594821214
+          ]
+        },
+        "slide_root_m": {
+          "n": 24,
+          "mean": 2.0115334015960493,
+          "ci95": [
+            1.502950335480273,
+            2.5267684275827684
+          ]
+        }
+      },
+      "feasible_diagnostic_J3": {
+        "timing_height_m": {
+          "n": 24,
+          "mean": 0.0019323745157938295,
+          "ci95": [
+            0.0014597964178695597,
+            0.0023953552363612587
+          ]
+        },
+        "lateral_height_m": {
+          "n": 24,
+          "mean": 4.3477998891224466e-05,
+          "ci95": [
+            -0.00010248537995115233,
+            0.0001903071757017945
+          ]
+        },
+        "slide_root_m": {
+          "n": 24,
+          "mean": 0.7613070883477727,
+          "ci95": [
+            0.48686414189481486,
+            1.0789509866697091
+          ]
+        }
+      },
+      "feasible_new40_P0": {
+        "timing_height_m": {
+          "n": 40,
+          "mean": 0.020448771773772023,
+          "ci95": [
+            0.008918966224632641,
+            0.03477306422759284
+          ]
+        },
+        "lateral_height_m": {
+          "n": 40,
+          "mean": -0.004408248326853936,
+          "ci95": [
+            -0.009338319035759922,
+            -0.00035148275968822565
+          ]
+        },
+        "slide_root_m": {
+          "n": 40,
+          "mean": 1.8325016485527157,
+          "ci95": [
+            1.3742489051120355,
+            2.329536699615419
+          ]
+        }
+      },
+      "feasible_new40_J3": {
+        "timing_height_m": {
+          "n": 40,
+          "mean": 0.003099622774607269,
+          "ci95": [
+            0.0014306206980108983,
+            0.005664723199897706
+          ]
+        },
+        "lateral_height_m": {
+          "n": 40,
+          "mean": -0.0002168515136872884,
+          "ci95": [
+            -0.0008348416268563597,
+            0.00030591798536988763
+          ]
+        },
+        "slide_root_m": {
+          "n": 40,
+          "mean": 0.3360472748056054,
+          "ci95": [
+            0.22475623379461468,
+            0.46024940805975345
+          ]
+        }
+      }
+    }
   }
 ]

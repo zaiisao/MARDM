@@ -59,4 +59,6 @@ def main():
       STORE/'report_v2_complete.json',seconds=remaining)
  write(statefile,state)
  if (STORE/'report_v2_complete.json').exists():write(HERE/'pipeline_state.json',state)
+ if any(v['status']!='complete' for v in state['stages'].values()):
+  raise SystemExit('Some stages remain blocked or failed; inspect pipeline_state.json and logs.')
 if __name__=='__main__':main()

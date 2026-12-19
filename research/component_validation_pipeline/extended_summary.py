@@ -6,6 +6,9 @@ def read(p):return json.loads(Path(p).read_text())
 def fmt(v,scale=1):
  if not v or v.get('mean') is None:return '—'
  return f"{v['mean']*scale:.2f} [{v['ci95'][0]*scale:.2f}, {v['ci95'][1]*scale:.2f}]"
+def precise(v):
+ if not v or v.get('mean') is None:return '—'
+ return f"{v['mean']:.4f} [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]"
 def build():
  out={}
  for panelname in ('diagnostic','new40'):
@@ -52,6 +55,11 @@ def build():
    alternatives='Whole-body feasibility and text neutrality are unverified',
    diagnostic='Timing, laterality and slide contrasts',verdict='Execution screen only',
    next_action='Use independently measured whole-body counterfactuals to establish semantic execution')]
+ decisions[1]['measurements']=out['sensor_paired']
+ decisions[2]['measurements']={k:v['effects']['fullmask_q25_reverse minus fullmask_q25_direct']['stick_cm_s']
+  for k,v in out.items() if k.startswith('factorial_')}
+ decisions[3]['measurements']={k:{m:v[m] for m in ('timing_height_m','lateral_height_m','slide_root_m')}
+  for k,v in out.items() if k.startswith('feasible_')}
  dump(STORE/'extended_decisions.json',decisions)
  dump(STORE/'extended_summary_complete.json',dict(keys=list(out)))
  return out
@@ -75,8 +83,8 @@ def render():
  for p in ('diagnostic','new40'):
   for m in ('P0','J3'):
    x=d[f'feasible_{p}_{m}']
-   L.append(f"| {p} {m} | {fmt(x['timing_height_m'])} | {fmt(x['lateral_height_m'])} | {fmt(x['slide_root_m'])} | {fmt(x['stick_speed'])} |")
- L+=['','Sliding permits movement and does not require a prescribed speed. These tests measure response to controlled plans, not reconstruction of an incompatible recorded motion.','',
+   L.append(f"| {p} {m} | {precise(x['timing_height_m'])} | {precise(x['lateral_height_m'])} | {fmt(x['slide_root_m'])} | {fmt(x['stick_speed'])} |")
+ L+=['','The constructed hop has mean airborne height 0.147 m in the seven-frame window. The ideal timing contrast is 0.294 m and lateral contrast 0.147 m. These are planar-foot reference values, with whole-body feasibility unverified. Sliding permits movement and does not require a prescribed speed.','',
  '### Independent binary loading screen','',
  'UnderPressure is an InterDigital product. See Mourot et al. (2022), https://doi.org/10.1111/cgf.14635, and the source license. Official S8–S10 held-out insole labels were evaluated on 90 existing windows from 66 sequences. Approximate Xsens-to-HumanML ankle/toe mapping and coarse text limit transfer. Binary loading cannot validate seven-state semantics. Sequence-level bootstrap intervals do not account for having only three subjects.','',
  '| Method | F1 | Brier | Log loss |','|---|---:|---:|---:|']
@@ -88,11 +96,13 @@ def render():
  L+=['','The full chain improves binary F1 and Brier over the prior-only control, while log loss can be worse. This is a cross-domain screen, not independent validation of stick/slide or anatomical states.','',
  '### Identifiability and contact evidence','']
  g=read(HERE/'results'/'geometry_identifiability.json')['summary']['noise0.0_offset0.0']
- L.append(f"Synthetic known anatomy, 128 fixtures: all support points identifiable in {fmt(g['all_points_identifiable'],100)}% of fixtures. Encoder error {fmt(g['posterior_error'])} geometry units versus anatomical-mean error {fmt(g['anatomical_mean_error'])}. Linear inversion error on identifiable fixtures {fmt(g['ls_error'])}. The encoder sees ankle/toe observations without support identities, and real anatomical accuracy remains unknown.")
+ L.append(f"Synthetic known anatomy, 128 fixtures: all support points identifiable in {fmt(g['all_points_identifiable'],100)}% of fixtures. Encoder error {fmt(g['posterior_error'])} geometry units versus anatomical-mean error {fmt(g['anatomical_mean_error'])}. Linear inversion error on identifiable fixtures {g['ls_error']['mean']:.2e}. The encoder sees ankle/toe observations without support identities, and real anatomical accuracy remains unknown.")
  gp=read(HERE/'results'/'geometry_prior_controls.json')
  L.append(f"\nGeometry posterior between-mean SD / within RMS SD: {gp['posterior']['between_mean_sd']:.3f} / {gp['posterior']['within_rms_sd']:.3f}. Prior: {gp['prior']['between_mean_sd']:.3f} / {gp['prior']['within_rms_sd']:.3f}. Weak invalid sample fraction: {fmt(gp['prior_invalid'],100)}%. Prompt contrasts are reported in geometry_prior_controls.json.")
  c=read(HERE/'results'/'contact_evidence.json')['summary']
  L.append(f"\nThe 64-source composite posterior-path versus shifted-path score advantage is {fmt(c['base']['posterior_minus_shifted'])} nats/frame. It is model-relative, not independent ground truth. Halving velocity SD changes log partition by {fmt(c['velocity_sd_x0.5']['logz_minus_base'])} nats/frame; doubling changes it by {fmt(c['velocity_sd_x2']['logz_minus_base'])}. Different SDs change normalizers and density units.")
+ norm=read(HERE/'results'/'contact_normalization.json')['summary']['base']
+ L.append(f"\nBase composite log partition per scalar physical observation is {fmt(norm['logz_per_scalar_observation'])} nats. Expected frame and velocity log densities per scalar are {fmt(norm['frame_logp_per_scalar'])} and {fmt(norm['velocity_logp_per_scalar'])}. These densities depend on measurement units.")
  prior=read(HERE/'results'/'prior_coherence.json')['results']
  L+=['','| Prompt | Left contact | Right contact | Bilateral alternation | Air episodes |','|---|---:|---:|---:|---:|']
  for prompt in ('A person stands still.','A person walks forward.','A person runs forward.',
@@ -100,6 +110,19 @@ def render():
    'A person jumps once and lands.','A person jumps repeatedly.','A person slides across the floor.'):
   v=prior['base|'+prompt]
   L.append('| '+prompt+' | '+' | '.join(f"{v[k]['mean']:.2f}" for k in ('left_contact','right_contact','bilateral_alternation','air_episodes'))+' |')
+ w=prior['base|A person walks forward.'];wl=prior['base|A person stands on their left leg.'];wr=prior['base|A person stands on their right leg.']
+ L.append(f"\nWalking bilateral alternation is {w['bilateral_alternation']['mean']:.3f}, versus {w['independent_time_shuffle_alternation']['mean']:.3f} after independent right-foot time shuffling. Left-leg and right-leg prompts yield left/right contact fractions {wl['left_contact']['mean']:.3f}/{wl['right_contact']['mean']:.3f} and {wr['left_contact']['mean']:.3f}/{wr['right_contact']['mean']:.3f}. The prior samples feet independently conditional on text and geometry, limiting explicit joint phase control. These prompt tests have no independent action labels.")
+ trace=read(HERE/'results'/'physical_trace_matched.json')['J3']
+ L+=['','### J3 matched physical trace','',
+ 'Standardized mean / SD on the same trace sources. The reverse column is a clean estimate with committed tokens retained. This screen is descriptive of virtual observation targets.', '',
+ '| Residual | Recorded | AE | Teacher t25 | Reverse clean | Final |','|---|---:|---:|---:|---:|---:|']
+ stages=('recorded','ae','teacher_t25','reverse_clean','final')
+ for name in trace['levels']['recorded']:
+  cells=[]
+  for stage in stages:
+   v=trace['levels'][stage].get(name)
+   cells.append('—' if v is None else f"{v['standardized_mean']:.2f} / {v['standardized_sd']:.2f}")
+  L.append('| '+name+' | '+' | '.join(cells)+' |')
  L+=['','Synthetic contact controls isolate frame/edge/prior effects in contact_identifiability.json. Prior coherence tests compare 32 draws per prompt and geometry perturbation; pooled occupancy alone cannot establish timing or laterality. See prior_coherence.json for event and bilateral statistics.']
  return L
 if __name__=='__main__':build()

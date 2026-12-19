@@ -136,7 +136,7 @@ Penetration is measured geometrically. No penetration likelihood is active in th
 |---|---|---|
 | G1 | PARTIAL | Posterior anatomy is mostly within simple bounds; no independent real-foot geometry labels. Synthetic known-support recovery is a separate identifiable contract. |
 | G2 | FAIL | Prior 95% ellipsoid contains 39.4% of posterior draws; raw KL 25.114 [15.835, 37.108] nats/foot. This screens prior agreement with inferred geometry. |
-| G3 | PARTIAL | Refined planted and airborne fixtures recover intended states; sliding and roll are ambiguous. Independent real contact annotations are unavailable. |
+| G3 | PARTIAL | Refined planted and airborne fixtures recover intended states; sliding and roll are ambiguous. Independent seven-state annotations are unavailable; binary cross-domain loading is screened separately below. |
 | G4 | PARTIAL | Correct text improves posterior-path score by 0.012 [0.006, 0.018] nats/frame. Scores use model-derived paths. |
 | G5 | PARTIAL | At t=49 full mask, shifted-minus-correct MSE P0 0.00545 [0.00175, 0.00976], J3 0.00153 [0.00011, 0.00407]. |
 | G6 | FAIL | Fixed-plan P0/J3 CFG1 sticking speeds 40.859 [24.816, 62.931] / 23.260 [13.421, 36.335] cm/s. Timing uses a geometric proxy and heuristic geometry. Event errors exceed the provisional 0.1 s screen; independent contact truth is unavailable. |
@@ -157,8 +157,99 @@ Penetration is measured geometrically. No penetration likelihood is active in th
 
 ## Limitations
 
-No independent real contact labels or ground-truth anatomy are available. Text cosine is an embedding proxy. Checkpoint differences bundle training changes. Geometry posterior and path scores share model assumptions. The 40-source disjoint confirmation is small per category. Source bootstrap intervals do not cover training-seed uncertainty. Physical target distributions need not be generated marginals. No production behavior, checkpoints or training were changed.
+No independent seven-state labels or ground-truth anatomy are available for the HumanML panel. The separate UnderPressure screen uses approximate cross-domain landmarks and binary loading labels. Text cosine is an embedding proxy. Checkpoint differences bundle training changes. Geometry posterior and path scores share model assumptions. The 40-source disjoint confirmation is small per category. Source bootstrap intervals do not cover training-seed uncertainty. Physical target distributions need not be generated marginals. No production behavior, checkpoints or training were changed.
 
 ## Artifacts
 
-Large arrays, per-motion residual CSV and videos are under /disk3/jaehoon/component_validation_pipeline_20261219. Video checksums and selection rules are in video_index/index.json. Compact metrics, figures, manifests and scripts are committed here.
+Large arrays, per-motion residual CSV and videos are under /disk3/jaehoon/component_validation_pipeline_20261219. Video checksums and selection rules are in video_index/index.json and video_index/contrasts.json. Compact metrics, figures, manifests and scripts are committed here.
+
+## Targeted component and stage interventions
+
+All intervals below are 95% bootstrap intervals over source motions unless noted. The 40-source panel excludes the 24 diagnostic sources.
+
+### Context and reverse process
+
+The native49 contrast changes visible reference versus generated context during native sampling. The q25 versus Gaussian25 contrast changes initialization at the same starting timestep with a fixed context; q25 is a forward-noised reference proxy. The full-mask contrast compares direct clean prediction with actual reverse sampling from that same q25 state. These effects are not additive. Negative reference-minus-generated means lower sticking speed with reference context.
+
+| Panel/model | Native reference − generated (cm/s) | q25 − Gaussian25, reference (cm/s) | Full-mask reverse − direct (cm/s) | Native reference − generated root travel (m) |
+|---|---:|---:|---:|---:|
+| diagnostic P0 | -16.74 [-30.89, -5.41] | -4.98 [-6.55, -3.83] | 9.62 [7.84, 11.45] | 0.37 [-0.20, 0.96] |
+| diagnostic J3 | -5.67 [-20.47, 4.41] | -3.17 [-4.58, -2.13] | 1.95 [1.08, 2.93] | 1.55 [0.97, 2.23] |
+| new40 P0 | -14.26 [-22.49, -6.89] | -6.01 [-7.35, -4.70] | 10.90 [9.61, 12.23] | 0.28 [-0.16, 0.73] |
+| new40 J3 | 1.41 [-9.32, 10.02] | -4.57 [-5.86, -3.32] | 2.62 [1.82, 3.45] | 1.47 [0.94, 2.04] |
+
+Reference context reduces P0 native sticking error on both panels. The J3 context contrast is uncertain and its root travel changes. Reverse sampling worsens the full-mask q25 sticking metric for both models. The q/Gaussian comparison mixes reference information with initialization distribution and does not establish exposure bias.
+
+### Feasible plan execution
+
+Constant neutral text, geometry and noise are matched. Plans have constructive planar foot trajectories; whole-body feasibility is unverified. Timing is the early-minus-late left-foot height response to early versus late hops. Lateral response is the left-minus-right early height contrast for unilateral versus bilateral hops. Positive timing/lateral values indicate the requested direction.
+
+| Panel/model | Timing (m) | Lateral (m) | Slide − stick root travel (m) | Stick speed (cm/s) |
+|---|---:|---:|---:|---:|
+| diagnostic P0 | 0.0153 [0.0106, 0.0204] | -0.0011 [-0.0052, 0.0018] | 2.01 [1.50, 2.53] | 10.18 [6.70, 14.38] |
+| diagnostic J3 | 0.0019 [0.0015, 0.0024] | 0.0000 [-0.0001, 0.0002] | 0.76 [0.49, 1.08] | 8.36 [4.32, 13.63] |
+| new40 P0 | 0.0204 [0.0089, 0.0348] | -0.0044 [-0.0093, -0.0004] | 1.83 [1.37, 2.33] | 11.98 [9.20, 14.96] |
+| new40 J3 | 0.0031 [0.0014, 0.0057] | -0.0002 [-0.0008, 0.0003] | 0.34 [0.22, 0.46] | 11.47 [7.89, 15.56] |
+
+The constructed hop has mean airborne height 0.147 m in the seven-frame window. The ideal timing contrast is 0.294 m and lateral contrast 0.147 m. These are planar-foot reference values, with whole-body feasibility unverified. Sliding permits movement and does not require a prescribed speed.
+
+### Independent binary loading screen
+
+UnderPressure is an InterDigital product. See Mourot et al. (2022), https://doi.org/10.1111/cgf.14635, and the source license. Official S8–S10 held-out insole labels were evaluated on 90 existing windows from 66 sequences. Approximate Xsens-to-HumanML ankle/toe mapping and coarse text limit transfer. Binary loading cannot validate seven-state semantics. Sequence-level bootstrap intervals do not account for having only three subjects.
+
+| Method | F1 | Brier | Log loss |
+|---|---:|---:|---:|
+| full | 0.82 [0.78, 0.87] | 0.16 [0.13, 0.19] | 1.38 [0.94, 1.83] |
+| physical_only | 0.77 [0.73, 0.81] | 0.20 [0.18, 0.23] | 1.34 [0.93, 1.76] |
+| prior_only | 0.75 [0.73, 0.78] | 0.31 [0.29, 0.34] | 0.94 [0.87, 1.02] |
+
+full_minus_physical_only F1: 0.05 [0.04, 0.06]; Brier: -0.04 [-0.05, -0.03].
+
+full_minus_prior_only F1: 0.07 [0.02, 0.12]; Brier: -0.15 [-0.19, -0.11].
+
+The full chain improves binary F1 and Brier over the prior-only control, while log loss can be worse. This is a cross-domain screen, not independent validation of stick/slide or anatomical states.
+
+### Identifiability and contact evidence
+
+Synthetic known anatomy, 128 fixtures: all support points identifiable in 62.50 [54.69, 71.09]% of fixtures. Encoder error 0.22 [0.21, 0.23] geometry units versus anatomical-mean error 0.03 [0.03, 0.03]. Linear inversion error on identifiable fixtures 1.99e-06. The encoder sees ankle/toe observations without support identities, and real anatomical accuracy remains unknown.
+
+Geometry posterior between-mean SD / within RMS SD: 0.227 / 0.066. Prior: 0.080 / 0.114. Weak invalid sample fraction: 7.92 [6.98, 8.82]%. Prompt contrasts are reported in geometry_prior_controls.json.
+
+The 64-source composite posterior-path versus shifted-path score advantage is 110.77 [83.63, 141.69] nats/frame. It is model-relative, not independent ground truth. Halving velocity SD changes log partition by -7.83 [-10.39, -5.49] nats/frame; doubling changes it by 1.10 [0.50, 1.75]. Different SDs change normalizers and density units.
+
+Base composite log partition per scalar physical observation is -0.26 [-0.77, 0.21] nats. Expected frame and velocity log densities per scalar are 0.10 [-0.63, 0.71] and -0.47 [-0.97, -0.01]. These densities depend on measurement units.
+
+| Prompt | Left contact | Right contact | Bilateral alternation | Air episodes |
+|---|---:|---:|---:|---:|
+| A person stands still. | 0.95 | 0.92 | 0.13 | 0.03 |
+| A person walks forward. | 0.82 | 0.79 | 0.31 | 1.22 |
+| A person runs forward. | 0.88 | 0.82 | 0.26 | 0.75 |
+| A person stands on their left leg. | 0.93 | 0.93 | 0.14 | 0.16 |
+| A person stands on their right leg. | 0.94 | 0.91 | 0.15 | 0.03 |
+| A person jumps once and lands. | 0.83 | 0.77 | 0.31 | 1.31 |
+| A person jumps repeatedly. | 0.83 | 0.74 | 0.35 | 1.38 |
+| A person slides across the floor. | 0.93 | 0.82 | 0.23 | 0.22 |
+
+Walking bilateral alternation is 0.315, versus 0.313 after independent right-foot time shuffling. Left-leg and right-leg prompts yield left/right contact fractions 0.925/0.925 and 0.945/0.905. The prior samples feet independently conditional on text and geometry, limiting explicit joint phase control. These prompt tests have no independent action labels.
+
+### J3 matched physical trace
+
+Standardized mean / SD on the same trace sources. The reverse column is a clean estimate with committed tokens retained. This screen is descriptive of virtual observation targets.
+
+| Residual | Recorded | AE | Teacher t25 | Reverse clean | Final |
+|---|---:|---:|---:|---:|---:|
+| air_height | 0.26 / 1.59 | 0.23 / 1.59 | -1.47 / 0.36 | -1.61 / 0.50 | -1.64 / 0.45 |
+| contact_height | 0.12 / 0.79 | 0.07 / 0.78 | 0.26 / 0.44 | -0.22 / 0.57 | -0.27 / 0.59 |
+| flat_pitch | -0.05 / 0.65 | -0.06 / 0.65 | 0.23 / 0.50 | -0.15 / 1.07 | -0.13 / 1.13 |
+| other_pitch | -0.49 / 1.68 | -0.48 / 1.67 | 0.40 / 0.09 | 0.08 / 0.46 | 0.07 / 0.49 |
+| stick_vx | 0.02 / 0.54 | 0.02 / 0.77 | -0.02 / 0.43 | 0.54 / 5.21 | 0.59 / 5.52 |
+| stick_vz | -0.00 / 0.58 | -0.00 / 1.08 | -0.47 / 0.54 | -0.08 / 3.55 | 0.05 / 3.57 |
+| slide_vx | 0.08 / 0.91 | 0.11 / 0.93 | -0.07 / 0.16 | 0.51 / 2.85 | 0.54 / 3.14 |
+| slide_vz | 0.15 / 0.95 | 0.19 / 0.99 | -0.06 / 0.17 | 0.04 / 1.43 | 0.11 / 1.52 |
+| free_vx | -0.10 / 2.47 | -0.10 / 2.47 | -0.02 / 0.06 | 0.13 / 0.83 | 0.16 / 0.94 |
+| free_vz | 0.19 / 4.04 | 0.19 / 4.04 | -0.01 / 0.08 | 0.09 / 0.77 | 0.10 / 0.78 |
+| stick_speed | -1.22 / 0.99 | -0.90 / 1.75 | -0.85 / 0.70 | 0.59 / 9.34 | 0.69 / 9.74 |
+| slide_speed | -0.13 / 0.96 | -0.06 / 1.00 | -1.61 / 0.23 | -0.39 / 4.69 | -0.20 / 5.11 |
+| free_speed | 3.76 / 4.48 | 3.78 / 4.48 | -1.78 / 0.08 | -1.24 / 1.61 | -1.18 / 1.75 |
+
+Synthetic contact controls isolate frame/edge/prior effects in contact_identifiability.json. Prior coherence tests compare 32 draws per prompt and geometry perturbation; pooled occupancy alone cannot establish timing or laterality. See prior_coherence.json for event and bilateral statistics.

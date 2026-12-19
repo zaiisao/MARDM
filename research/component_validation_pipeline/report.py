@@ -131,7 +131,7 @@ def main():
  '## Limitations','',
  'No independent seven-state labels or ground-truth anatomy are available for the HumanML panel. The separate UnderPressure screen uses approximate cross-domain landmarks and binary loading labels. Text cosine is an embedding proxy. Checkpoint differences bundle training changes. Geometry posterior and path scores share model assumptions. The 40-source disjoint confirmation is small per category. Source bootstrap intervals do not cover training-seed uncertainty. Physical target distributions need not be generated marginals. No production behavior, checkpoints or training were changed.','',
  '## Artifacts','',
- f'Large arrays, per-motion residual CSV and videos are under {STORE}. Video checksums and selection rules are in video_index/index.json. Compact metrics, figures, manifests and scripts are committed here.']
+ f'Large arrays, per-motion residual CSV and videos are under {STORE}. Video checksums and selection rules are in video_index/index.json and video_index/contrasts.json. Compact metrics, figures, manifests and scripts are committed here.']
  if (R/'extended_summary.json').exists():
   from extended_summary import render
   L+=render()
@@ -143,7 +143,7 @@ def main():
  txt+=('The frozen component campaign adds source-clustered evidence without closing existing issues. '
   'See research/component_validation_pipeline/REPORT.md and gate_status.json. '
   f"Correct-text posterior-path advantage is {fmt(c['text_prior_advantage'])} nats/frame, and geometry prior coverage is {100*c['coverage95']['mean']:.1f}%. "
-  'CC-01 remains scoped to its historical continuation; CC-02 gains paired teacher-forcing evidence, and CC-03 retains the execution gap. '
+  'The separate UnderPressure binary loading screen adds cross-domain evidence for contact inference without resolving seven-state semantics. CC-01 remains scoped to its historical continuation; CC-02 gains paired teacher-forcing evidence, and CC-03 retains the execution gap. '
   'PE-01–04 gain fixed-plan speed, clearance and distribution screens. PE-05 remains limited by the inactive penetration likelihood. CP-01–03 retain independent-label and geometry caveats. LO-06–07 retain the virtual-likelihood distinction. TE-01 gains native trace evidence without a controlled training-term attribution. '
   'Fixed-plan residuals, movement and CFG contrasts are reported separately from re-inferred states.\n')
  reg.write_text(txt)

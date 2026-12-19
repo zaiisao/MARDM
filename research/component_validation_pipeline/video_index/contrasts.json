@@ -1,0 +1,32 @@
+[
+  {
+    "category": "lower_stick_speed",
+    "source": "010052",
+    "selection": "P0 CFG1 diagnostic panel, 10th/90th percentile prescribed sticking speed; excludes missing targets",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos_contrasts/lower_stick_speed_010052.mp4",
+    "sha256": "d784d1ef187815c634df915979e8138b11a0649e51cac3cb35263a73eaea39b9",
+    "frames": 196,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  },
+  {
+    "category": "higher_stick_speed",
+    "source": "013763",
+    "selection": "P0 CFG1 diagnostic panel, 10th/90th percentile prescribed sticking speed; excludes missing targets",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos_contrasts/higher_stick_speed_M013763.mp4",
+    "sha256": "22bcc58d7cc67843bca6fbe9dc6b11cf4e4feee6463bd36377501ef775d04a6d",
+    "frames": 88,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  }
+]

@@ -827,8 +827,15 @@
     },
     "followups": {
       "status": "complete",
-      "state": "/disk3/jaehoon/component_validation_pipeline_20261219/followup_state.json",
-      "execution": "separate resumable followup invocation"
+      "command": [
+        "research/component_validation_pipeline/followups.py",
+        "--resume",
+        "--budget-hours",
+        "7.999999987773869"
+      ],
+      "log": "/disk3/jaehoon/component_validation_pipeline_20261219/logs/followups.log",
+      "started": "2026-12-19T19:58:45.481436+00:00",
+      "exit_code": 0
     }
   },
   "decisions": []
