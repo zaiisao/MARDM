@@ -35,6 +35,24 @@ def build():
  out['sensor_paired']={f'full_minus_{other}':{m:ci([np.mean([r[m] for r in v['full']])-np.mean([r[m] for r in v[other]])
   for v in groups.values()]) for m in ('f1','brier','log_loss')} for other in ('physical_only','prior_only')}
  dump(HERE/'results'/'extended_summary.json',out)
+ decisions=[
+  dict(observed='Geometry encoder fails known-support synthetic coverage while identifiable linear inversion succeeds',
+   alternatives='Synthetic support identities are unavailable to the encoder; real anatomical accuracy remains unmeasured',
+   diagnostic='Rank and noise/ground-offset controls',verdict='Identifiability limited; real geometry unresolved',
+   next_action='Obtain calibrated support positions on real feet'),
+  dict(observed='Independent binary sensor transfer and prior/physical-only controls evaluated',
+   alternatives='Approximate landmark mapping, domain shift, and coarse text affect agreement',
+   diagnostic='Matched UnderPressure binary loading windows',verdict='Binary information useful; seven-state truth unresolved',
+   next_action='Collect synchronized independently labeled sticking/sliding intervals'),
+  dict(observed='Native reference-context, reverse initialization, and direct/reverse contrasts measured on disjoint sources',
+   alternatives='Oracle context and q-noising supply reference information; generated state errors interact',
+   diagnostic='Matched factorial interventions',verdict='Context and reverse effects depend on checkpoint and setting',
+   next_action='Validate on independent feasible contact trajectories before changing sampling'),
+  dict(observed='Feasible planar foot plans tested with matched text and noise',
+   alternatives='Whole-body feasibility and text neutrality are unverified',
+   diagnostic='Timing, laterality and slide contrasts',verdict='Execution screen only',
+   next_action='Use independently measured whole-body counterfactuals to establish semantic execution')]
+ dump(STORE/'extended_decisions.json',decisions)
  dump(STORE/'extended_summary_complete.json',dict(keys=list(out)))
  return out
 def render():
@@ -71,8 +89,17 @@ def render():
  '### Identifiability and contact evidence','']
  g=read(HERE/'results'/'geometry_identifiability.json')['summary']['noise0.0_offset0.0']
  L.append(f"Synthetic known anatomy, 128 fixtures: all support points identifiable in {fmt(g['all_points_identifiable'],100)}% of fixtures. Encoder error {fmt(g['posterior_error'])} geometry units versus anatomical-mean error {fmt(g['anatomical_mean_error'])}. Linear inversion error on identifiable fixtures {fmt(g['ls_error'])}. The encoder sees ankle/toe observations without support identities, and real anatomical accuracy remains unknown.")
+ gp=read(HERE/'results'/'geometry_prior_controls.json')
+ L.append(f"\nGeometry posterior between-mean SD / within RMS SD: {gp['posterior']['between_mean_sd']:.3f} / {gp['posterior']['within_rms_sd']:.3f}. Prior: {gp['prior']['between_mean_sd']:.3f} / {gp['prior']['within_rms_sd']:.3f}. Weak invalid sample fraction: {fmt(gp['prior_invalid'],100)}%. Prompt contrasts are reported in geometry_prior_controls.json.")
  c=read(HERE/'results'/'contact_evidence.json')['summary']
  L.append(f"\nThe 64-source composite posterior-path versus shifted-path score advantage is {fmt(c['base']['posterior_minus_shifted'])} nats/frame. It is model-relative, not independent ground truth. Halving velocity SD changes log partition by {fmt(c['velocity_sd_x0.5']['logz_minus_base'])} nats/frame; doubling changes it by {fmt(c['velocity_sd_x2']['logz_minus_base'])}. Different SDs change normalizers and density units.")
+ prior=read(HERE/'results'/'prior_coherence.json')['results']
+ L+=['','| Prompt | Left contact | Right contact | Bilateral alternation | Air episodes |','|---|---:|---:|---:|---:|']
+ for prompt in ('A person stands still.','A person walks forward.','A person runs forward.',
+   'A person stands on their left leg.','A person stands on their right leg.',
+   'A person jumps once and lands.','A person jumps repeatedly.','A person slides across the floor.'):
+  v=prior['base|'+prompt]
+  L.append('| '+prompt+' | '+' | '.join(f"{v[k]['mean']:.2f}" for k in ('left_contact','right_contact','bilateral_alternation','air_episodes'))+' |')
  L+=['','Synthetic contact controls isolate frame/edge/prior effects in contact_identifiability.json. Prior coherence tests compare 32 draws per prompt and geometry perturbation; pooled occupancy alone cannot establish timing or laterality. See prior_coherence.json for event and bilateral statistics.']
  return L
 if __name__=='__main__':build()

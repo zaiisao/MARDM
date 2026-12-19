@@ -156,8 +156,11 @@ def main():
  for name in ('pipeline_state.json','followup_state.json'):
   if (STORE/name).exists():dump(HERE/name,read(STORE/name))
  decisions=read(STORE/'followup_state.json').get('decisions',[]) if (STORE/'followup_state.json').exists() else []
+ if (STORE/'extended_decisions.json').exists():decisions+=read(STORE/'extended_decisions.json')
  dump(HERE/'decision_log.json',decisions)
  result=dict(gates=list(gates),artifact_files=len(artifacts),generated=datetime.datetime.now(datetime.timezone.utc).isoformat())
- dump(R/'report_complete.json',result);dump(STORE/'report_complete.json',result);dump(STORE/'report_v2_complete.json',result)
+ dump(R/'report_complete.json',result);dump(STORE/'report_complete.json',result)
+ if (STORE/'extended_summary_complete.json').exists() and (STORE/'extended_plots_complete.json').exists():
+  dump(STORE/'report_v2_complete.json',result)
  print('report complete',flush=True)
 if __name__=='__main__':main()

@@ -1,0 +1,25 @@
+{
+  "scope": "Adaptive follow-ups selected after the initial component screens. These are exploratory; the 40-source confirmation panel is disjoint from the 24-source diagnostic panel.",
+  "models": [
+    "P0",
+    "J3"
+  ],
+  "panels": [
+    "24 diagnostic sources",
+    "40 disjoint sources"
+  ],
+  "cfg": 1,
+  "interventions": {
+    "context": "Native MAR with reference visible tokens versus generated visible tokens, matched noise and priorities.",
+    "initialization": "Start at t=25 with q-noised reference versus Gaussian noise, matched context. The reference distribution is a proxy.",
+    "reverse": "Full-mask direct xstart versus native reverse from identical q25 initial state.",
+    "plans": "Constructive planar foot trajectories: standing stick, sliding, early/late bilateral hops and left hop. Neutral text, geometry and RNG matched.",
+    "sensor": "Official UnderPressure S8-S10 binary loading, 90 historical windows, 66 sequences; approximate Xsens landmark transfer."
+  },
+  "metrics": {
+    "timing": "(early left height minus late left height) under early hop minus same under late hop, metres",
+    "lateral": "early left-minus-right height under left hop minus same under bilateral hop, metres",
+    "uncertainty": "Paired source bootstrap; sensor windows averaged within sequence. Sensor intervals do not account for subject clustering.",
+    "thresholds": "Exploratory contrasts without new pass thresholds. Original protocol screening margins remain unchanged."
+  }
+}

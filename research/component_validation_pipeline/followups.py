@@ -64,6 +64,7 @@ def main():
  # prior coherence, context/initialization/reverse controls and feasible plan execution.
  for name in ('geometry_identifiability','contact_identifiability','prior_coherence','contact_evidence'):
   run(name,[rel+'diagnostics/'+name+'.py'],STORE/(name+'_complete.json'),cap=3600)
+ run('geometry_prior_controls',[rel+'diagnostics/geometry_prior_controls.py'],STORE/'geometry_prior_controls_complete.json')
  run('sensor_transfer',[rel+'diagnostics/sensor_contact_transfer.py'],STORE/'sensor_contact_transfer_complete.json',cap=3600)
  for panel in ('diagnostic','new40'):
   for model in ('P0','J3'):
@@ -72,7 +73,10 @@ def main():
    run(f'feasible_{panel}_{model}',[rel+'diagnostics/feasible_plan_execution.py','--model',model,'--panel',panel],
     STORE/f'feasible_execution_{panel}_{model}'/'complete.json',cap=7200)
  run('extended_summary',[rel+'extended_summary.py'],STORE/'extended_summary_complete.json')
+ run('extended_plots',[rel+'plot_extended.py'],STORE/'extended_plots_complete.json')
  run('report',[rel+'report.py'],STORE/'report_v2_complete.json',final=True)
  write(statep,state)
  write(HERE/'followup_state.json',state)
+ if any(v['status']!='complete' for v in state['stages'].values()):
+  raise SystemExit('Some stages remain blocked or failed; inspect followup_state.json and logs.')
 if __name__=='__main__':main()

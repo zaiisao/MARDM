@@ -1,0 +1,49 @@
+{
+  "posterior": {
+    "between_mean_sd": 0.2273290455341339,
+    "within_rms_sd": 0.066210076212883
+  },
+  "prior": {
+    "between_mean_sd": 0.0796140804886818,
+    "within_rms_sd": 0.11445305496454239
+  },
+  "prior_invalid": {
+    "n": 64,
+    "mean": 0.07916259765625,
+    "ci95": [
+      0.06982421875,
+      0.08819580078125
+    ]
+  },
+  "paired_mean_l2": {
+    "n": 64,
+    "mean": 0.40094789722934365,
+    "ci95": [
+      0.3177046256081667,
+      0.4984100193774793
+    ]
+  },
+  "prompt_contrasts": {
+    "A person stands on their left leg. minus A person stands on their right leg.": {
+      "mean_l2_by_side": [
+        0.012364951893687248,
+        0.011898739263415337
+      ],
+      "covariance_frobenius_by_side": [
+        0.0020386897958815098,
+        0.0018968769581988454
+      ]
+    },
+    "A person walks forward. minus A person slides across the floor.": {
+      "mean_l2_by_side": [
+        0.20057275891304016,
+        0.24281872808933258
+      ],
+      "covariance_frobenius_by_side": [
+        0.04037709906697273,
+        0.038097694516181946
+      ]
+    }
+  },
+  "scope": "Across 64 held-out source motions, variation of posterior/prior means is separate from conditional covariance. Geometry coordinates are foot-local; validity uses only the weak ordering/height screen."
+}
