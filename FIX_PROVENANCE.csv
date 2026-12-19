@@ -1,0 +1,7 @@
+fix_id,component,origin_branch,origin_commit,status,verification
+FIX-01,Continuous direct-z0 VLB & reductions,research/verified-physmard,a617375,already_present,models/nelbo.py + models/DiffMLPs.py
+FIX-02,7-state / 49-transition contact semantics,research/verified-physmard,a617375,already_present,pytest tests/test_contact_transition_semantics.py (passed)
+FIX-03,Singular geometry & boundary validation,research/verified-physmard,a617375,already_present,pytest tests/test_contact_geometry_boundary.py (passed)
+FIX-04,Valid-length AE decoding,research/verified-physmard,a617375,already_present,models/AE.py
+FIX-05,aligned_local attention & ordered_state_projection,research/contact-likelihood-recovery,87cb072,already_present,models/contact_conditioning.py
+FIX-06,BWDR / CAWD (lambda=0.10) optional modules & stats,research/cawd-mardm-baseline,be46328,ported_optional,ric_err=2.38e-07 world_err=2.38e-07

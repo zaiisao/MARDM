@@ -1,0 +1,15 @@
+branch,role,status_relative_to_consolidated,notes
+research/verified-physmard,Canonical base,base_commit (a617375),Contains physmard_contract.py and verified fixes
+research/contact-likelihood-recovery,Corrected P0/J3/P3 recovery,reference_checkpoints,Authoritative P0_final_5000 & J3 checkpoints
+research/cawd-mardm-baseline,Optional CAWD representation,ported_optional_modules,utils/bwdr.py utils/cawd.py utils/cawd_adapter.py
+research/cawd-bottleneck-investigation,Frozen bottleneck audit,historical_diagnostic,Commit 5c6c9ea
+research/cawd-physical-optimization-test,Direct CAWD likelihood test,historical_diagnostic,Commit f5a1360 (CONTRADICTED in AE latent space)
+research/cawd-contact-posterior-audit,Frozen P3 posterior audit,historical_diagnostic,Commit 1f7d1e5
+research/cawd-physics-informed-training,Initial CAWD physics training,superseded_by_corrected,Commit ec723e9 (TE-07 deviations)
+research/cawd-physics-informed-corrected,Corrected MAR-coupled NELBO CAWD,historical_experiment,Commit 1583950
+research/contact-prior-coherence-audit,Frozen P3 MLP prior audit,historical_diagnostic,Commit fa2d3d3
+research/oracle-contact-conditioning,Oracle conditioning on S2-B,historical_diagnostic,Commit f7de8b9
+research/oracle-physics-guided-diffusion,Post-gen oracle latent refinement,historical_diagnostic,Commit bced16b
+research/oracle-reverse-diffusion,In-loop DDPM50 oracle guidance,historical_diagnostic,Commit 55fe12f
+research/corrected-oracle-contact-conditioning,Full 5-prompt 5-arm S2-B/P0/J3 test,historical_diagnostic,Commit 515b145
+research/contact-conditioning-loss-isolation,Stage 1/2 + 6-arm loss isolation,historical_experiment,Commit 5b99b9b
