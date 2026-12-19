@@ -1,0 +1,39 @@
+{
+  "uncond": {
+    "manual_stick_cm_s": 48.17693914052143,
+    "manual_grounded_stick_cm_s": 9.454724628853896,
+    "grounded_adh_pct": 40.09533898305085,
+    "root_speed_m_s": 0.5284274183213711,
+    "wb_speed_m_s": 0.5555161256343126,
+    "z_diff_vs_uncond": 0.0,
+    "pos_diff_vs_uncond_m": 0.0
+  },
+  "manual": {
+    "manual_stick_cm_s": 56.010056652421554,
+    "manual_grounded_stick_cm_s": 10.942556482724683,
+    "grounded_adh_pct": 38.45338983050847,
+    "root_speed_m_s": 0.5620400868356228,
+    "wb_speed_m_s": 0.5903975646942854,
+    "z_diff_vs_uncond": 0.26530951261520386,
+    "pos_diff_vs_uncond_m": 0.2091856300830841
+  },
+  "shifted": {
+    "manual_stick_cm_s": 54.727039366671306,
+    "manual_grounded_stick_cm_s": 10.904026909420574,
+    "grounded_adh_pct": 38.29449152542373,
+    "root_speed_m_s": 0.55774737149477,
+    "wb_speed_m_s": 0.5857172291725874,
+    "z_diff_vs_uncond": 0.26722079515457153,
+    "pos_diff_vs_uncond_m": 0.20147761702537537
+  },
+  "shuffled": {
+    "manual_stick_cm_s": 54.474691105533566,
+    "manual_grounded_stick_cm_s": 11.121103967816854,
+    "grounded_adh_pct": 44.22669491525424,
+    "root_speed_m_s": 0.5357119254767895,
+    "wb_speed_m_s": 0.5638250466436148,
+    "z_diff_vs_uncond": 0.23019865155220032,
+    "pos_diff_vs_uncond_m": 0.1827070564031601
+  },
+  "manual_vs_shifted_note": "see z_diff/pos_diff vs uncond and summary"
+}

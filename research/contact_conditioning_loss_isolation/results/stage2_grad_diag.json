@@ -1,0 +1,164 @@
+{
+  "loss_values": {
+    "native_MSE": 0.027441803365945816,
+    "A_VLB": -9687.4794921875,
+    "B_height": 2.7856240272521973,
+    "B_pitch": 0.06463881582021713,
+    "B_velocity": 2.8702971935272217,
+    "full_J3": -9681.759765625
+  },
+  "group_grad_norms": {
+    "DiffMLPs": {
+      "native_MSE": 0.12086563557386398,
+      "A_VLB": 104985.109375,
+      "B_height": 20.082788467407227,
+      "B_pitch": 1.639519214630127,
+      "B_velocity": 37.65486526489258,
+      "full_J3": 104987.421875
+    },
+    "contact_cross_attn_out": {
+      "native_MSE": 0.006312922108918428,
+      "A_VLB": 1524.361328125,
+      "B_height": 0.34994417428970337,
+      "B_pitch": 0.03983524069190025,
+      "B_velocity": 0.586295485496521,
+      "full_J3": 1524.6614990234375
+    },
+    "contact_cross_attn_qkv": {
+      "native_MSE": 0.003250175854191184,
+      "A_VLB": 676.0875244140625,
+      "B_height": 0.25928446650505066,
+      "B_pitch": 0.041557371616363525,
+      "B_velocity": 0.2243083119392395,
+      "full_J3": 675.9688110351562
+    },
+    "ordered_state_projection": {
+      "native_MSE": 0.00568542443215847,
+      "A_VLB": 910.5145874023438,
+      "B_height": 0.5344374179840088,
+      "B_pitch": 0.0506942942738533,
+      "B_velocity": 0.3845888078212738,
+      "full_J3": 910.6002197265625
+    },
+    "other_trainable": {
+      "native_MSE": 0.08159689605236053,
+      "A_VLB": 22912.97265625,
+      "B_height": 8.11639404296875,
+      "B_pitch": 0.5510177612304688,
+      "B_velocity": 8.920018196105957,
+      "full_J3": 22918.087890625
+    },
+    "state_embedding": {
+      "native_MSE": 0.006116700824350119,
+      "A_VLB": 1751.8995361328125,
+      "B_height": 0.752277672290802,
+      "B_pitch": 0.09803236275911331,
+      "B_velocity": 0.5645793080329895,
+      "full_J3": 1752.566650390625
+    }
+  },
+  "group_cosines": {
+    "DiffMLPs": {
+      "native_MSE vs A_VLB": 0.24820375106082906,
+      "native_MSE vs B_height": 0.04018118581611892,
+      "native_MSE vs B_pitch": -0.04407186352144512,
+      "native_MSE vs B_velocity": 0.21185550892722668,
+      "native_MSE vs full_J3": 0.24828124591440548,
+      "A_VLB vs B_height": 0.023709245926246614,
+      "A_VLB vs B_pitch": 0.0025145242263075593,
+      "A_VLB vs B_velocity": 0.04841165677649148,
+      "A_VLB vs full_J3": 0.9999997096250709,
+      "B_height vs B_pitch": 0.07913189088603323,
+      "B_height vs B_velocity": 0.02414073057255975,
+      "B_height vs full_J3": 0.02390990729904215,
+      "B_pitch vs B_velocity": 0.0028432487301332148,
+      "B_pitch vs full_J3": 0.0025462546274666264,
+      "B_velocity vs full_J3": 0.0487738719742736
+    },
+    "contact_cross_attn_out": {
+      "native_MSE vs A_VLB": 0.8967322473356717,
+      "native_MSE vs B_height": -0.47750958485341194,
+      "native_MSE vs B_pitch": -0.3450433128414091,
+      "native_MSE vs B_velocity": 0.821588008458954,
+      "native_MSE vs full_J3": 0.896752875154398,
+      "A_VLB vs B_height": -0.36626829537239775,
+      "A_VLB vs B_pitch": -0.3236377659799557,
+      "A_VLB vs B_velocity": 0.7529568700729051,
+      "A_VLB vs full_J3": 0.9999999881278754,
+      "B_height vs B_pitch": 0.38236064081467597,
+      "B_height vs B_velocity": -0.3030356141795179,
+      "B_height vs full_J3": -0.3660731534874107,
+      "B_pitch vs B_velocity": -0.11835605831123894,
+      "B_pitch vs full_J3": -0.3235056191395605,
+      "B_velocity vs full_J3": 0.7531203258600365
+    },
+    "contact_cross_attn_qkv": {
+      "native_MSE vs A_VLB": 0.5377644706032177,
+      "native_MSE vs B_height": -0.8149581186172786,
+      "native_MSE vs B_pitch": -0.1430769510065641,
+      "native_MSE vs B_velocity": 0.5444827787881555,
+      "native_MSE vs full_J3": 0.5377178376316818,
+      "A_VLB vs B_height": -0.3754904902902223,
+      "A_VLB vs B_pitch": -0.13805445983112605,
+      "A_VLB vs B_velocity": -0.06938536099821765,
+      "A_VLB vs full_J3": 0.999999824876564,
+      "B_height vs B_pitch": 0.05577280144767691,
+      "B_height vs B_velocity": -0.28324128192123255,
+      "B_height vs full_J3": -0.37526321688586617,
+      "B_pitch vs B_velocity": 0.41002192984504865,
+      "B_pitch vs full_J3": -0.13785987895586863,
+      "B_velocity vs full_J3": -0.06914936851421412
+    },
+    "ordered_state_projection": {
+      "native_MSE vs A_VLB": -0.01796767510078947,
+      "native_MSE vs B_height": -0.7150017260083452,
+      "native_MSE vs B_pitch": -0.27181508108359775,
+      "native_MSE vs B_velocity": 0.7616232136136093,
+      "native_MSE vs full_J3": -0.018079470761130912,
+      "A_VLB vs B_height": 0.5074641283249556,
+      "A_VLB vs B_pitch": -0.48678447603014285,
+      "A_VLB vs B_velocity": -0.4186350744927953,
+      "A_VLB vs full_J3": 0.9999998090097804,
+      "B_height vs B_pitch": 0.016385059818937415,
+      "B_height vs B_velocity": -0.5700143035156603,
+      "B_height vs full_J3": 0.5077637169516128,
+      "B_pitch vs B_velocity": 0.29912660580134265,
+      "B_pitch vs full_J3": -0.48654706446540885,
+      "B_velocity vs full_J3": -0.4184915720433289
+    },
+    "other_trainable": {
+      "native_MSE vs A_VLB": 0.8198009788962249,
+      "native_MSE vs B_height": -0.17931983131422813,
+      "native_MSE vs B_pitch": -0.13837351057914363,
+      "native_MSE vs B_velocity": 0.8120679995726866,
+      "native_MSE vs full_J3": 0.8198670328034408,
+      "A_VLB vs B_height": -0.1409167182282555,
+      "A_VLB vs B_pitch": -0.12348143414739252,
+      "A_VLB vs B_velocity": 0.7092303857333672,
+      "A_VLB vs full_J3": 0.9999999673000931,
+      "B_height vs B_pitch": 0.1820819132286917,
+      "B_height vs B_velocity": -0.14865730514373557,
+      "B_height vs full_J3": -0.14058451515526166,
+      "B_pitch vs B_velocity": -0.03082175898556366,
+      "B_pitch vs full_J3": -0.12337730575133472,
+      "B_velocity vs full_J3": 0.7094077015133224
+    },
+    "state_embedding": {
+      "native_MSE vs A_VLB": -0.17844020396855675,
+      "native_MSE vs B_height": -0.7069261111693054,
+      "native_MSE vs B_pitch": -0.0725127546164665,
+      "native_MSE vs B_velocity": 0.4579298404582992,
+      "native_MSE vs full_J3": -0.1785324470788994,
+      "A_VLB vs B_height": 0.6066804613441937,
+      "A_VLB vs B_pitch": -0.013762737376609168,
+      "A_VLB vs B_velocity": 0.37560731881729736,
+      "A_VLB vs full_J3": 0.999999934254043,
+      "B_height vs B_pitch": -0.30005734453467264,
+      "B_height vs B_velocity": -0.21406701613469148,
+      "B_height vs full_J3": 0.6067930320754147,
+      "B_pitch vs B_velocity": 0.3212229608202686,
+      "B_pitch vs full_J3": -0.013726834550727127,
+      "B_velocity vs full_J3": 0.3757124107360416
+    }
+  }
+}
