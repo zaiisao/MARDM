@@ -152,6 +152,7 @@ def main():
     p.add_argument('--c-pidm', type=float)
     p.add_argument('--additive-schedule')
     p.add_argument('--geometry-gradient', choices=('detached', 'full'), default='detached')
+    p.add_argument('--velocity-supervision', choices=('all', 'stick'), default='all')
     p.add_argument('--penetration', action='store_true')
     p.add_argument('--conditioning-demanding-probability', type=float, default=0.0)
     p.add_argument('--updates', type=int, default=1000)
@@ -189,7 +190,7 @@ def main():
         contact_attention_mode='aligned_local', diffusion_objective=args.diffusion_objective,
         physical_variance=args.physical_variance, c_pidm=args.c_pidm,
         additive_schedule=args.additive_schedule, geometry_gradient=args.geometry_gradient,
-        penetration=args.penetration,
+        penetration=args.penetration, velocity_supervision=args.velocity_supervision,
         conditioning_demanding_probability=args.conditioning_demanding_probability).to(device)
     p0 = load_generator(model, args.base_checkpoint, args.p0_checkpoint)
     conditioner = P3PosteriorConditioner(args.p3_checkpoint, args.p3_config, device)
@@ -226,8 +227,11 @@ def main():
         'warmup_updates': 75, 'ema_decay': 0.99,
         'optimizer': 'AdamW betas=(0.9,0.99), weight_decay=1e-5',
         'gradient_clipping': False,
-        'checkpoint_steps': sorted({0, 100, 300, args.updates}),
-        'objective': 'A_VLB + B_height + B_pitch + B_velocity - C + D',
+        'checkpoint_steps': sorted({0, 100, 300, 500, args.updates}),
+        'objective': ('A_native_MSE' if args.diffusion_objective == 'native' else 'A_VLB') +
+                     (' + B_height + B_pitch + B_velocity' if args.arm in ('J1', 'J3') else '') +
+                     (' - C + D' if args.arm in ('J2', 'J3') else ''),
+        'velocity_supervision': args.velocity_supervision,
         'decoder': 'MotionRepresentation.decode',
         'representation': args.representation, 'representation_manifest': args.representation_manifest,
         'cawd_stats': args.cawd_stats, 'diffusion_objective': args.diffusion_objective,
@@ -240,7 +244,7 @@ def main():
     (out / 'training_config.json').write_text(json.dumps(training_config, indent=2) + '\n')
     anomaly_path = out / 'anomalies.jsonl'
     step = 0
-    save_steps = {0, 100, 300, args.updates}
+    save_steps = {0, 100, 300, 500, args.updates}
     def save_checkpoint(at_step):
         raw_delta = {name: value.detach().cpu() for name, value in model.state_dict().items()
                      if name in trainable_names}

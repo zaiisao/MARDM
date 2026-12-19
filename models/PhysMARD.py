@@ -31,7 +31,7 @@ class PhysMARD(MARDM):
     def __init__(self, *args, physics_ddim_steps=0, physical_variance="constant",
                  c_pidm=None, additive_schedule=None, geometry_gradient="detached",
                  penetration=False, diffusion_objective="nelbo",
-                 conditioning_demanding_probability=0.0, **kwargs):
+                 conditioning_demanding_probability=0.0, velocity_supervision="all", **kwargs):
         super().__init__(*args, **kwargs)
         if not self.contact_conditioning or self.DiffMLPs.prediction != "xstart":
             raise ValueError("PhysMARD requires contact conditioning and direct xstart DDPM")
@@ -64,6 +64,9 @@ class PhysMARD(MARDM):
             self.additive_schedule = {key: additive_schedule[key] for key in keys}
         else:
             self.additive_schedule = None
+        if velocity_supervision not in ("all", "stick"):
+            raise ValueError("velocity_supervision must be all or stick")
+        self.velocity_supervision = velocity_supervision
         self.physical_variance = physical_variance
         self.c_pidm = c_pidm
         self.geometry_gradient = geometry_gradient
@@ -182,8 +185,11 @@ class PhysMARD(MARDM):
     @staticmethod
     def contact_sticking_residual(joints, geometry, states, lengths, *,
                                   contact_calibration, ground_height=0.0,
-                                  return_terms=False, variance_scale=None, additive_variance=None, full_geometry=False):
+                                  return_terms=False, variance_scale=None, additive_variance=None, full_geometry=False,
+                                  velocity_supervision="all"):
         """Reference Eq. (51): standardized support height, pitch and velocity residuals."""
+        if velocity_supervision not in ("all", "stick"):
+            raise ValueError("velocity_supervision must be all or stick")
         batch, frames = joints.shape[:2]
         device, dtype = joints.device, joints.dtype
         # Stop the direct measurement-residual path; geometry-conditioned generation
@@ -287,6 +293,8 @@ class PhysMARD(MARDM):
                 torch.where(sliding, fixed_scale("slide_speed_sd"), fixed_scale("free_speed_sd")),
             )
             valid_step = (valid[:, :, 1:] & valid[:, :, :-1]).to(dtype)
+            if velocity_supervision == "stick":
+                valid_step = valid_step * sticking.to(dtype)
             velocity_z2 = (velocity / scale[..., None]).square()
             velocity_term = (velocity_z2.sum(-1) * valid_step).sum((1, 2))
             if additive_variance is not None:
@@ -365,7 +373,7 @@ class PhysMARD(MARDM):
             joints, geometry.reshape(batch, 2, -1), contact_states[..., :frames], lengths,
             contact_calibration=contact_calibration, return_terms=True,
             variance_scale=variance_scale, additive_variance=additive,
-            full_geometry=self.geometry_gradient == "full",
+            full_geometry=self.geometry_gradient == "full", velocity_supervision=self.velocity_supervision,
         )
         physics_per_sequence = (contact_terms["height_nll"] + contact_terms["pitch_nll"]
                                 + contact_terms["velocity_nll"])
