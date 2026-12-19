@@ -15,9 +15,10 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--root',default=OUT+'/evaluation');a=p.parse_args()
  root=Path(a.root);arms=('P0','A','B','C','D');out=root.parent/'videos';out.mkdir(exist_ok=True)
  torch.set_num_threads(2)
- for cond in ('recorded','manual'):
-  sets=[np.load(root/arm/('ema_cfg1_'+cond+'_seed0_examples.npz')) for arm in arms]
-  for case in range(5):
+ for cond in ('standing','recorded','manual'):
+  filename='standing_examples.npz' if cond=='standing' else 'ema_cfg1_'+cond+'_seed0_examples.npz'
+  sets=[np.load(root/arm/filename) for arm in arms]
+  for case in (range(1) if cond=='standing' else range(1,5)):
    ns=[int(q['lengths'][case]) for q in sets]
    js=[]
    for q,n in zip(sets,ns):
@@ -32,8 +33,8 @@ def main():
                   for k in range(len(t2m_kinematic_chain))])
    title=fig.suptitle('')
    path=out/(cond+'_'+str(sets[0]['ids'][case])+'.mp4')
-   with FFMpegWriter(fps=20,metadata={'title':'PhysMARD native generation'},bitrate=1800).saving(fig,str(path),100) as writer:
-    for t in range(min(ns)):
+   with FFMpegWriter(fps=10,metadata={'title':'PhysMARD native generation'},bitrate=1800).saving(fig,str(path),100) as writer:
+    for t in range(0,min(ns),2):
      for ai,(j,ls) in enumerate(zip(js,lines)):
       # Follow horizontal root and project diagonally to retain depth.
       xyz=j[t].copy();xyz[:,0]-=xyz[0,0];xyz[:,2]-=xyz[0,2]

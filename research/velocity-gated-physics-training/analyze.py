@@ -9,7 +9,10 @@ METRICS=('stick_cm_s','grounded_stick_cm_s','grounded_speed_cm_s','episode_displ
  'pitch_error_rad','penetration_m','contact_timing_s','contact_height_agreement',
  'root_speed_m_s','root_travel_m','root_energy_m2_s2','swing_speed_m_s','slide_speed_m_s',
  'relative_support_speed_m_s','cancellation','whole_body_speed_m_s','amplitude_m',
- 'clip_cosine','reference_mse','plan_agreement_advantage','plan_timing_advantage')
+ 'clip_cosine','reference_mse','plan_agreement_advantage','plan_timing_advantage',
+ 'inferred_stick_cm_s','inferred_grounded_stick_cm_s','inferred_contact_height_agreement',
+ *('prescribed_occupancy_'+str(k) for k in range(7)),
+ *('inferred_occupancy_'+str(k) for k in range(7)))
 
 def load(root):
  data={}
@@ -19,6 +22,10 @@ def load(root):
    for line in p.read_text().splitlines():
     r=json.loads(line);key=(arm,r['weights'],r['cfg'],r['condition'],r['motion_id'].lstrip('M'))
     vals={**r['metrics'],'clip_cosine':r['clip_cosine'],'reference_mse':r['reference_mse']}
+    inf=r.get('inferred',{})
+    for k in ('stick_cm_s','grounded_stick_cm_s','contact_height_agreement'):vals['inferred_'+k]=inf.get(k)
+    for k,v in enumerate(r['metrics']['occupancy']):vals['prescribed_occupancy_'+str(k)]=v
+    for k,v in enumerate(inf.get('occupancy',[])):vals['inferred_occupancy_'+str(k)]=v
     alt=r.get('alternate')
     if alt:
      vals['plan_agreement_advantage']=r['metrics']['contact_height_agreement']-alt['contact_height_agreement']
