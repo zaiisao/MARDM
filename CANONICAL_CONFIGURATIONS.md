@@ -1,12 +1,101 @@
-# Canonical Reference Configurations
+# Canonical configurations
 
-| Config Name | Role | Generator Checkpoint | AE Checkpoint | Posterior / Likelihood | Representation |
-|---|---|---|---|---|---|
-| **Native MARDM (`S2-B`)** | Historical negative control | `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar` | `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar` | `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt` | Native 67D RIC |
-| **Corrected P0** | Verified conditioning recovery | `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt` (`aligned_local`) | `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar` | `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt` | Native 67D RIC |
-| **Corrected J3** | Verified joint-training reference | `/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt` (`aligned_local` + `ema_contact`) | `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar` | Embedded `saved['posterior']` | Native 67D RIC |
-| **CAWD AE / MARDM (Optional)** | Experimental representation | `/disk4/jaehoon/cawd_mardm_baseline_20261219/cawd_mardm_step003000.pt` | `/disk4/jaehoon/cawd_ae_20261219/F_cawd_step10000.pt` | Optional via `utils/cawd_adapter.py` | CAWD 67D ($\lambda=0.10$) |
+## Reference
 
-## Notes
-- **Disk safety:** `/disk4` is at 100% capacity (`0` bytes free). Write new checkpoints/artifacts to `/disk3` (`66 GB` free) or `/disk1` (`62 GB` free).
-- **TE-07 policy:** Do not duplicate production likelihood, masking, or contact-inference code in ad-hoc scripts. Always import canonical helpers from `models/`, `utils/`, and `physmard_contract.py`.
+The inherited reference is native 67D RIC, direct-xstart DDPM, continuous VLB,
+constant physical variance, detached measurement geometry, no penetration and
+ordinary masking. Corrected P0/J3 use aligned-local contact conditioning.
+The P3 conditioner supplies jointly sampled geometry and temporal contact paths.
+
+```sh
+export CUDA_VISIBLE_DEVICES=2
+PY=/home/sogang/mnt/db_1/anaconda3/envs/qwen/bin/python
+ROOT=/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217
+BASE=/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar
+AE=/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar
+"$PY" -m scripts.checkpoint_smoke --out /tmp/physmard-smoke.json
+PYTHON="$PY" sh scripts/run_regressions.sh
+"$PY" scripts/run_mutation_checks.py
+```
+
+The Python environment needs PyTorch, NumPy, SciPy, pytest, CLIP, torchvision,
+timm, torchdiffeq and matplotlib. CLIP weights must be available locally.
+The smoke script loads actual checkpoints, generates one 64-frame sequence
+using motion-derived posterior contact states and takes one disposable J3
+optimizer step. It writes no model checkpoint. Select an idle GPU before running.
+
+The following is a training command template. It was not launched during
+consolidation. Choose a new output directory and a GPU with sufficient memory.
+
+```sh
+"$PY" train_physmard.py --arm J3 --dataset-dir /disk4/jaehoon \
+  --base-checkpoint "$BASE" --p0-checkpoint "$ROOT/P0_final_5000/checkpoint_005000.pt" \
+  --p3-checkpoint "$ROOT/P3/posterior_update_64.pt" \
+  --p3-config "$ROOT/P3/p3_corrected_config.json" --ae-checkpoint "$AE" \
+  --output /disk3/jaehoon/new-physmard-run
+```
+
+## Explicit alternatives
+
+Append options to the training command only after checking their assumptions.
+
+| Option | Meaning |
+|---|---|
+| `--diffusion-objective native` | Native DDPM reconstruction loss, with native token averaging |
+| `--physical-variance pidm --c-pidm 0.0016104330998351778` | Historical calibrated coefficient, with physical variance equal to clipped reverse variance divided by the coefficient |
+| `--physical-variance additive --additive-schedule configs/physical_additive_schedule.json` | Add fitted centered residual variance to each fixed physical variance |
+| `--geometry-gradient full` | Enable direct geometry measurement gradients in addition to conditioning gradients |
+| `--penetration` | Add the historical one-sided probit ground-clearance likelihood |
+| `--conditioning-demanding-probability 0.25` | Select full-mask conditioning contexts with the specified probability |
+
+Native demanding MSE retains the historical upper-half timestep sampler.
+Its expectation differs from ordinary uniform MSE. Demanding VLB uses a
+half-uniform, half-upper-half proposal with full timestep support and weights
+each sampled term by its inverse marginal probability. Replicas are averaged
+before token sums and sequence averaging. This preserves the full timestep
+sum for each sampled context. Uniform VLB retains the original factor of T.
+Physical NLL includes Gaussian normalizers and sums valid frames per sequence.
+Penetration is independent of inferred contact state.
+
+Historical PIDM calibration can be rerun with
+`"$PY" -m scripts.calibrate_pidm --config configs/calibration_reference.json --out /tmp/new-pidm-calibration.json`.
+The additive equivalent is
+`"$PY" -m scripts.calibrate_additive --config configs/calibration_reference.json --out /tmp/new-additive-schedule.json`.
+These are optional research workloads and were not run here. Calibration
+depends on the checkpoint, physical tolerances and objective. The bundled
+historical coefficient and schedule are not guaranteed to transfer.
+
+## CAWD
+
+Use `--representation cawd --cawd-stats research/cawd_ae/results/cawd_stats.npz
+--representation-manifest PATH` with an AE, base generator and P0 trained for
+the same CAWD representation. The manifest is JSON with `representation` equal
+to `cawd` and a `sha256` object containing `ae`, `base`, `p0` and `stats`.
+The hashes bind artifacts but cannot establish their training provenance.
+Native RIC checkpoints are not interchangeable with CAWD checkpoints even
+when tensor shapes match. The historical CAWD baseline is a plain MARDM
+checkpoint and does not contain a corrected PhysMARD P0. A compatible
+CAWD-conditioned P0 was not verified in this campaign.
+
+The evaluation entry point `evaluation_MARDM.py` accepts the same representation
+and stats options, explicit `--ae-checkpoint` and `--generator-checkpoint`,
+`--prediction xstart`, and `--split val`. Its CAWD manifest requires `ae`,
+`base` and `stats` hashes. The default evaluation split remains test for
+backward compatibility. Do not use test results for calibration.
+
+## Evaluation
+
+`python -m scripts.evaluate_motion_artifacts --motions PANEL.npz --out NEW.json`
+accepts raw RIC and lengths, with optional paired embedding panels and
+calibration arrays. Semantic panels must have identical ordered IDs. Embeddings
+must come from the same frozen evaluator. The historical B6 evaluation scripts
+remain under `research/historical-physical-evaluation/` and require the
+historical teacher and external evaluator assets. They distinguish B6 inferred
+landmarks from joint-center penetration. Use the production generation and
+physics entry points in `physmard_contract.py` for oracle interventions and
+gradient diagnostics. Explicit sampling seeds are restored after interventions.
+
+The endpoint reconstruction experiment from the separate PhysMARD repository
+is not a selectable PhysMARD training objective here. Its timestep weighting
+and shared-geometry corrections inform the verified kernels. Full historical
+endpoint experiments remain on their source branch.

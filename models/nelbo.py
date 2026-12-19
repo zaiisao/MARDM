@@ -27,9 +27,9 @@ def continuous_token_vlb(target, noisy, prediction, timesteps, diffusion):
 
 
 def reduce_sequence_vlb(token_terms, sequence_ids, num_sequences, replicas=1,
-                        num_steps=1):
+                        num_steps=1, timestep_weights=None):
     """Apply uniform-timestep correction, average replicas, sum tokens, mean sequences."""
     per_sequence = token_terms.new_zeros((num_sequences,))
-    per_sequence.scatter_add_(0, sequence_ids, token_terms * float(num_steps))
+    per_sequence.scatter_add_(0, sequence_ids, token_terms * (float(num_steps) if timestep_weights is None else timestep_weights))
     per_sequence = per_sequence / float(replicas)
     return per_sequence.mean(), per_sequence

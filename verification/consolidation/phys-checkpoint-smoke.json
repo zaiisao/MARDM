@@ -1,0 +1,29 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "checks": {
+    "P0_restored": true,
+    "J3_restored": true,
+    "native_AE_decode": [
+      1,
+      64,
+      67
+    ],
+    "CAWD_AE_decode": [
+      1,
+      64,
+      67
+    ],
+    "text_generation_oracle_motion_posterior_contacts": [
+      1,
+      64,
+      67
+    ],
+    "B_height_gradient_norm": 418.11663818359375,
+    "B_pitch_gradient_norm": 980.2005004882812,
+    "B_velocity_gradient_norm": 1112.7447509765625,
+    "disposable_optimizer_step": {
+      "A": 1256.53076171875,
+      "B": -936.6668090820312
+    }
+  }
+}

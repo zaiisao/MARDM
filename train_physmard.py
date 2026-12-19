@@ -18,6 +18,7 @@ from models.foot_contact.p3_conditioner import P3PosteriorConditioner
 from models.joint_objective import (compose_joint_objective, joint_optimizer_parameter_groups,
                                     joint_posterior_terms)
 from utils.datasets import Text2MotionDataset
+from utils.motion_representation import MotionRepresentation, verify_representation_manifest
 from utils.motion_process import recover_from_ric
 from utils.train_utils import update_ema_named
 
@@ -143,6 +144,16 @@ def main():
     p.add_argument('--p3-config', default='configs/physmard_p3_scheme2_adaptation.json')
     p.add_argument('--ae-checkpoint', required=True)
     p.add_argument('--output', required=True)
+    p.add_argument('--representation', choices=('ric', 'cawd'), default='ric')
+    p.add_argument('--cawd-stats')
+    p.add_argument('--representation-manifest')
+    p.add_argument('--diffusion-objective', choices=('nelbo', 'native'), default='nelbo')
+    p.add_argument('--physical-variance', choices=('constant', 'pidm', 'additive'), default='constant')
+    p.add_argument('--c-pidm', type=float)
+    p.add_argument('--additive-schedule')
+    p.add_argument('--geometry-gradient', choices=('detached', 'full'), default='detached')
+    p.add_argument('--penetration', action='store_true')
+    p.add_argument('--conditioning-demanding-probability', type=float, default=0.0)
     p.add_argument('--updates', type=int, default=1000)
     p.add_argument('--batch-size', type=int, default=4)
     p.add_argument('--device', default='cuda:0')
@@ -150,6 +161,13 @@ def main():
     p.add_argument('--num-workers', type=int, default=4)
     p.add_argument('--diagnostics-every', type=int, default=100)
     args = p.parse_args()
+    if args.representation == 'cawd':
+        if not args.representation_manifest or not args.cawd_stats:
+            p.error('CAWD requires --cawd-stats and --representation-manifest')
+        verify_representation_manifest(args.representation_manifest, 'cawd', {
+            'ae': args.ae_checkpoint, 'base': args.base_checkpoint, 'p0': args.p0_checkpoint,
+            'stats': args.cawd_stats})
+    representation = MotionRepresentation(args.representation, args.cawd_stats)
     device = torch.device(args.device)
     if device.type == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA requested but unavailable; no CPU fallback for training')
@@ -168,7 +186,11 @@ def main():
     ae.to(device).eval().requires_grad_(False)
     model = physmard_manuscript(ae_dim=ae.output_emb_width, cond_mode='text',
         prediction='xstart', use_kl=False, contact_conditioning=True,
-        contact_attention_mode='aligned_local').to(device)
+        contact_attention_mode='aligned_local', diffusion_objective=args.diffusion_objective,
+        physical_variance=args.physical_variance, c_pidm=args.c_pidm,
+        additive_schedule=args.additive_schedule, geometry_gradient=args.geometry_gradient,
+        penetration=args.penetration,
+        conditioning_demanding_probability=args.conditioning_demanding_probability).to(device)
     p0 = load_generator(model, args.base_checkpoint, args.p0_checkpoint)
     conditioner = P3PosteriorConditioner(args.p3_checkpoint, args.p3_config, device)
     posterior = conditioner.posterior
@@ -206,7 +228,13 @@ def main():
         'gradient_clipping': False,
         'checkpoint_steps': sorted({0, 100, 300, args.updates}),
         'objective': 'A_VLB + B_height + B_pitch + B_velocity - C + D',
-        'decoder': 'AE.decode_for_valid_lengths',
+        'decoder': 'MotionRepresentation.decode',
+        'representation': args.representation, 'representation_manifest': args.representation_manifest,
+        'cawd_stats': args.cawd_stats, 'diffusion_objective': args.diffusion_objective,
+        'physical_variance': args.physical_variance, 'c_pidm': args.c_pidm,
+        'additive_schedule': args.additive_schedule, 'geometry_gradient': args.geometry_gradient,
+        'penetration': args.penetration,
+        'conditioning_demanding_probability': args.conditioning_demanding_probability,
         'trainable_generator_names': list(trainable_names),
     }
     (out / 'training_config.json').write_text(json.dumps(training_config, indent=2) + '\n')
@@ -230,7 +258,7 @@ def main():
         for captions, motion, lengths in loader:
             motion = motion.to(device).float(); lengths = lengths.to(device).long()
             with torch.no_grad():
-                latent = ae.encode(motion)
+                latent = representation.encode(ae, motion, lengths, mean, std)
                 text = model.encode_text(captions)
             ankle, toe = motion_feet(motion, lengths, mean, std)
             geom, states, neglogz, kl_floor, posterior_diagnostics = joint_posterior_terms(
@@ -240,7 +268,7 @@ def main():
             reconstruction_mse = torch.zeros((), device=device)
             if args.arm in ('J1', 'J3'):
                 _, metrics, a, b = model.forward_loss(latent, captions, lengths // 4,
-                    decoder=lambda z: ae.decode_for_valid_lengths(z, lengths // 4),
+                    decoder=representation.decoder(ae, lengths // 4, mean, std),
                     mean=mean, std=std, geometry=geom,
                     contact_states=states, contact_calibration=posterior.scales(), return_terms=True)
                 reconstruction_mse = metrics['native_reconstruction_mse']

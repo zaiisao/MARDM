@@ -1,0 +1,108 @@
+............F...FF.F.                                                    [100%]
+=================================== FAILURES ===================================
+___ DDIMx0Tests.test_forward_exposes_noisy_input_without_changing_data_loss ____
+
+self = <research.legacy-physmard-tests.test_physics_ddim_x0.DDIMx0Tests testMethod=test_forward_exposes_noisy_input_without_changing_data_loss>
+
+    def test_forward_exposes_noisy_input_without_changing_data_loss(self):
+        torch.manual_seed(7)
+>       loss, pred_xstart, noisy = self.model(target=self.target, z=self.z, t=self.t)
+
+research/legacy-physmard-tests/test_physics_ddim_x0.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = tensor(286848.6562, grad_fn=<MeanBackward0>)
+
+    def __iter__(self):
+        # NB: we use 'imap' and not 'map' here, so that in Python 2 we get a
+        # generator and don't eagerly perform all the indexes.  This could
+        # save us work, and also helps keep trace ordering deterministic
+        # (e.g., if you zip(*hiddens), the eager map will force all the
+        # indexes of hiddens[0] before hiddens[1], while the generator
+        # map will interleave them.)
+        # NB: We have intentionally skipped __torch_function__ dispatch here.
+        # See gh-54457
+        if self.dim() == 0:
+>           raise TypeError("iteration over a 0-d tensor")
+E           TypeError: iteration over a 0-d tensor
+
+/home/sogang/mnt/db_1/anaconda3/envs/qwen/lib/python3.11/site-packages/torch/_tensor.py:1109: TypeError
+----------------------------- Captured stdout call -----------------------------
+learn noise = True
+learn noise = True
+___________ DDIMx0Tests.test_zero_timestep_returns_direct_prediction ___________
+
+self = <research.legacy-physmard-tests.test_physics_ddim_x0.DDIMx0Tests testMethod=test_zero_timestep_returns_direct_prediction>
+
+    def test_zero_timestep_returns_direct_prediction(self):
+        torch.manual_seed(7)
+>       _, pred_xstart, noisy = self.model(target=self.target, z=self.z, t=self.t)
+
+research/legacy-physmard-tests/test_physics_ddim_x0.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = tensor(286848.6562, grad_fn=<MeanBackward0>)
+
+    def __iter__(self):
+        # NB: we use 'imap' and not 'map' here, so that in Python 2 we get a
+        # generator and don't eagerly perform all the indexes.  This could
+        # save us work, and also helps keep trace ordering deterministic
+        # (e.g., if you zip(*hiddens), the eager map will force all the
+        # indexes of hiddens[0] before hiddens[1], while the generator
+        # map will interleave them.)
+        # NB: We have intentionally skipped __torch_function__ dispatch here.
+        # See gh-54457
+        if self.dim() == 0:
+>           raise TypeError("iteration over a 0-d tensor")
+E           TypeError: iteration over a 0-d tensor
+
+/home/sogang/mnt/db_1/anaconda3/envs/qwen/lib/python3.11/site-packages/torch/_tensor.py:1109: TypeError
+----------------------------- Captured stdout call -----------------------------
+learn noise = True
+learn noise = True
+___ PhysicsMetricsTests.test_extreme_penetration_has_finite_correct_gradient ___
+
+self = <research.legacy-physmard-tests.test_physics_metrics.PhysicsMetricsTests testMethod=test_extreme_penetration_has_finite_correct_gradient>
+
+    def test_extreme_penetration_has_finite_correct_gradient(self):
+        model = make_physics_model()
+        joints = torch.zeros(1, 1, 22, 3, requires_grad=True)
+        with torch.no_grad():
+            joints[..., [7, 10, 8, 11], 1] = -100.
+>       loss = model.ground_penetration_nll(
+            joints, torch.ones(1, 1, dtype=torch.bool), 0., .001, torch.tensor([0]),
+        )
+E       TypeError: PhysMARD.ground_penetration_nll() takes 4 positional arguments but 6 were given
+
+research/legacy-physmard-tests/test_physics_metrics.py:86: TypeError
+_________ PhysicsMetricsTests.test_metrics_preserve_loss_and_gradient __________
+
+self = <research.legacy-physmard-tests.test_physics_metrics.PhysicsMetricsTests testMethod=test_metrics_preserve_loss_and_gradient>
+
+    def test_metrics_preserve_loss_and_gradient(self):
+        model = make_physics_model()
+        motion = torch.zeros(1, 3, 67, requires_grad=True)
+        kwargs = dict(reference_motion=None, frame_lengths=torch.tensor([2]),
+                      mean=torch.zeros(67), std=torch.ones(67),
+                      foot_height_bias=0., foot_height_sigma=.01,
+                      sequence_t=torch.tensor([0]))
+        from utils.motion_process import recover_from_ric
+        joints = recover_from_ric(motion, 22)
+>       plain = model.ground_penetration_nll(
+            joints, torch.tensor([[True, True, False]]), 0., .01, torch.tensor([0]),
+        )
+E       TypeError: PhysMARD.ground_penetration_nll() takes 4 positional arguments but 6 were given
+
+research/legacy-physmard-tests/test_physics_metrics.py:104: TypeError
+=============================== warnings summary ===============================
+../phys-pytest/clip/clip.py:6
+  /tmp/phys-pytest/clip/clip.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import packaging
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED research/legacy-physmard-tests/test_physics_ddim_x0.py::DDIMx0Tests::test_forward_exposes_noisy_input_without_changing_data_loss
+FAILED research/legacy-physmard-tests/test_physics_ddim_x0.py::DDIMx0Tests::test_zero_timestep_returns_direct_prediction
+FAILED research/legacy-physmard-tests/test_physics_metrics.py::PhysicsMetricsTests::test_extreme_penetration_has_finite_correct_gradient
+FAILED research/legacy-physmard-tests/test_physics_metrics.py::PhysicsMetricsTests::test_metrics_preserve_loss_and_gradient
+4 failed, 17 passed, 1 warning in 9.48s

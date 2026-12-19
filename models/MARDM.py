@@ -271,11 +271,27 @@ class MARDM(nn.Module):
         target = target[mask]
         z = z[mask]
         if diffusion_objective == 'nelbo':
-            if not isinstance(self.DiffMLPs, DiffMLPs_DDPM) or demanding is not None:
-                raise ValueError('the NELBO objective requires ordinary DDPM token masking')
-            result = self.DiffMLPs.nelbo_loss(
-                target, z, sequence_ids, b, self.diffmlps_batch_mul
-            )
+            if not isinstance(self.DiffMLPs, DiffMLPs_DDPM):
+                raise ValueError('NELBO requires DDPM')
+            if demanding is None:
+                result = self.DiffMLPs.nelbo_loss(
+                    target, z, sequence_ids, b, self.diffmlps_batch_mul)
+            else:
+                # A 50:50 mixture of uniform and upper-half draws retains full
+                # support. Weight each term by the inverse marginal probability.
+                n = self.DiffMLPs.train_diffusion.num_timesteps
+                count = target.shape[0]
+                demanding_tokens = demanding[sequence_ids]
+                high = torch.rand(count, device=device) < 0.5
+                uniform = torch.randint(n, (count,), device=device)
+                upper = torch.randint(n // 2, n, (count,), device=device)
+                token_t = torch.where(demanding_tokens & high, upper, uniform)
+                probability = torch.full((count,), 1.0 / n, device=device)
+                probability = torch.where(demanding_tokens,
+                    0.5 / n + (token_t >= n // 2).float() * (0.5 / (n - n // 2)),
+                    probability)
+                result = self.DiffMLPs.nelbo_loss(target, z, sequence_ids, b,
+                    self.diffmlps_batch_mul, timesteps=token_t, timestep_weights=1.0 / probability)
             return result if return_diagnostics else result[0]
         if diffusion_objective != 'native':
             raise ValueError(f'unknown diffusion objective {diffusion_objective!r}')
@@ -291,7 +307,7 @@ class MARDM(nn.Module):
             token_t = token_t.repeat(self.diffmlps_batch_mul)
             loss = self.DiffMLPs(z=z, target=target, t=token_t)
 
-        return loss
+        return (loss, loss.detach()) if return_diagnostics else loss
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1, contact=None):
         if hard_pseudo_reorder:

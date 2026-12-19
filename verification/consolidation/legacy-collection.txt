@@ -1,0 +1,21 @@
+
+==================================== ERRORS ====================================
+_____ ERROR collecting research/legacy-physmard-tests/test_contact_cvae.py _____
+ImportError while importing test module '/tmp/physmard-consolidation/research/legacy-physmard-tests/test_contact_cvae.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+research/legacy-physmard-tests/test_contact_cvae.py:7: in <module>
+    from models.contact_cvae import (
+E   ModuleNotFoundError: No module named 'models.contact_cvae'
+___ ERROR collecting research/legacy-physmard-tests/test_continuous_elbo.py ____
+ImportError while importing test module '/tmp/physmard-consolidation/research/legacy-physmard-tests/test_continuous_elbo.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+research/legacy-physmard-tests/test_continuous_elbo.py:9: in <module>
+    from diffusions.diffusion.diffusion_utils import continuous_gaussian_log_likelihood
+E   ImportError: cannot import name 'continuous_gaussian_log_likelihood' from 'diffusions.diffusion.diffusion_utils' (/tmp/physmard-consolidation/diffusions/diffusion/diffusion_utils.py)
+=========================== short test summary info ============================
+ERROR research/legacy-physmard-tests/test_contact_cvae.py
+ERROR research/legacy-physmard-tests/test_continuous_elbo.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.86s

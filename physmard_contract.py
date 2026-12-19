@@ -452,16 +452,24 @@ def mar_generate(model, sampler, text, lengths, geometry, states, initial_priori
         tokens = int(initial_priorities.shape[-1])
         model = make_tiny_stack({'hidden': 8, 'heads': 2, 'latent': 4, 'frames': tokens * 4,
                                  'tokens': tokens, 'diffusion_steps': 2})['generator']
-    model.encode_text = types.MethodType(lambda self, value: torch.as_tensor(text,
-                                  device=next(self.parameters()).device), model)
-    if sampler is not None:
-        def sample(_self, z, temperature=1., cfg=1.):
-            chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
-            return sampler.sample(z, chosen, temperature, cfg)
-        model.DiffMLPs.sample = types.MethodType(sample, model.DiffMLPs)
-    return model.generate(text, lengths, outer_steps, cfg, temperature=temperature,
-                          geometry=geometry, contact_states=states,
-                          initial_priorities=initial_priorities)
+    from unittest.mock import patch
+    from contextlib import ExitStack
+    with ExitStack() as stack:
+        stack.enter_context(patch.object(model, "encode_text", types.MethodType(
+            lambda self, value: torch.as_tensor(text, device=next(self.parameters()).device), model)))
+        if sampler is not None:
+            def sample(_self, z, temperature=1., cfg=1.):
+                chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
+                return sampler.sample(z, chosen, temperature, cfg)
+            stack.enter_context(patch.object(model.DiffMLPs, "sample", types.MethodType(sample, model.DiffMLPs)))
+        if sampler_randomness is not None:
+            device = next(model.parameters()).device
+            devices = [device.index or 0] if device.type == "cuda" else []
+            stack.enter_context(torch.random.fork_rng(devices=devices))
+            torch.manual_seed(int(sampler_randomness))
+        return model.generate(text, lengths, outer_steps, cfg, temperature=temperature,
+                              geometry=geometry, contact_states=states,
+                              initial_priorities=initial_priorities)
 
 
 def posterior_fit_terms(posterior, ankle, toe, lengths, sides, text, weak_paths,
@@ -519,12 +527,13 @@ def physics_proxy(model, latents, text_condition, lengths, geometry, states, tim
                   noise, decoder, mean, std, calibration):
     if not hasattr(model, 'differentiable_physics_proxy'):
         raise TypeError("physics proxy requires the production PhysMARD implementation")
-    model.encode_text = types.MethodType(lambda self, value: text_condition, model)
-    motion, loss, metrics, used_t = model.differentiable_physics_proxy(
-        latents, text_condition, torch.as_tensor(lengths, device=latents.device) // 4,
-        decoder=decoder, mean=mean, std=std, geometry=geometry, contact_states=states,
-        contact_calibration=calibration, sequence_t=timesteps, noise=noise,
-    )
+    from unittest.mock import patch
+    with patch.object(model, "encode_text", types.MethodType(lambda self, value: text_condition, model)):
+        motion, loss, metrics, used_t = model.differentiable_physics_proxy(
+            latents, text_condition, torch.as_tensor(lengths, device=latents.device) // 4,
+            decoder=decoder, mean=mean, std=std, geometry=geometry, contact_states=states,
+            contact_calibration=calibration, sequence_t=timesteps, noise=noise,
+        )
     return {'motion': motion, 'B': loss, 'components': metrics, 'timesteps': used_t}
 
 

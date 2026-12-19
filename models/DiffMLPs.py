@@ -68,7 +68,7 @@ class DiffMLPs_DDPM(nn.Module):
         return loss.mean()
 
     def nelbo_loss(self, target, z, sequence_ids, num_sequences, batch_mul=1,
-                   timesteps=None, noise=None):
+                   timesteps=None, noise=None, timestep_weights=None):
         """Monte Carlo estimate of the continuous Gaussian diffusion NELBO terms.
 
         Timestep sampling is uniform, so each sampled term is weighted by T.
@@ -93,7 +93,7 @@ class DiffMLPs_DDPM(nn.Module):
         token_terms = continuous_token_vlb(target, noisy, prediction, timesteps, diffusion)
         loss, per_sequence = reduce_sequence_vlb(
             token_terms, sequence_ids, num_sequences, batch_mul,
-            diffusion.num_timesteps,
+            diffusion.num_timesteps, timestep_weights=timestep_weights,
         )
         reconstruction_mse = (prediction - target).square().mean()
         return loss, reconstruction_mse

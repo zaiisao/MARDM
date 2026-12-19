@@ -1,0 +1,10 @@
+{
+  "seed": 2026121601,
+  "batch_size": 6,
+  "dataset_dir": "/disk4/jaehoon",
+  "base_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "p0_checkpoint": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "p3_checkpoint": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt",
+  "p3_config": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/p3_corrected_config.json"
+}

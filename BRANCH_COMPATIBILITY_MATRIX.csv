@@ -13,3 +13,11 @@ research/oracle-physics-guided-diffusion,Post-gen oracle latent refinement,histo
 research/oracle-reverse-diffusion,In-loop DDPM50 oracle guidance,historical_diagnostic,Commit 55fe12f
 research/corrected-oracle-contact-conditioning,Full 5-prompt 5-arm S2-B/P0/J3 test,historical_diagnostic,Commit 515b145
 research/contact-conditioning-loss-isolation,Stage 1/2 + 6-arm loss isolation,historical_experiment,Commit 5b99b9b
+research/nelbo-full-geometry-gradient,Direct measurement gradients,selectable,Use geometry-gradient full with detached default
+research/nelbo-pidm-penetration,Unilateral ground likelihood,selectable,Use penetration flag
+research/pidm-timestep-recovery,PIDM physical variance,selectable,Requires calibrated c-pidm
+research/additive-variance-training,Additive physical variance,selectable,Historical fitted schedule in configs
+research/additive-vs-affine-gradient-diagnostic,Variance comparison,diagnostic_only,No affine training option validated
+research/cawd-continuous-anchor-ae,CAWD representation,integrated_with_constraints,AE smoke passed compatible PhysMARD generator required
+research/historical-physical-evaluation,Physical and semantic evaluation,partial,Historical B6 evaluator requires external assets and teacher
+PhysMARD/research/stage6b-optimizer-diagnostics,Endpoint diagnostic corrections,partially_applicable,Separate endpoint objective is not a canonical PhysMARD training option

@@ -706,11 +706,11 @@
           }
         },
         "recorded_reference": {
-          "root_travel_m": 0.21629023551940918,
-          "root_net_displacement_m": 0.11219381541013718,
-          "mean_root_speed_m_s": 0.04506046697497368,
-          "mean_local_joint_speed_m_s": 0.08391157537698746,
-          "mean_conditioned_support_speed_cm_s": 13.728412985801697,
+          "root_travel_m": 0.2553159296512604,
+          "root_net_displacement_m": 0.022790320217609406,
+          "mean_root_speed_m_s": 0.05319083109498024,
+          "mean_local_joint_speed_m_s": 0.09108210355043411,
+          "mean_conditioned_support_speed_cm_s": 1.5834758058190346,
           "conditioned_sticking_intervals": {
             "self_transition_count": 0,
             "segment_count": 0,
@@ -2068,11 +2068,11 @@
           }
         },
         "recorded_reference": {
-          "root_travel_m": 0.7803395986557007,
-          "root_net_displacement_m": 0.15485092997550964,
-          "mean_root_speed_m_s": 0.07962648570537567,
-          "mean_local_joint_speed_m_s": 0.07139530032873154,
-          "mean_conditioned_support_speed_cm_s": 7.734652608633041,
+          "root_travel_m": 0.7035839557647705,
+          "root_net_displacement_m": 0.06366852670907974,
+          "mean_root_speed_m_s": 0.07179427891969681,
+          "mean_local_joint_speed_m_s": 0.039714064449071884,
+          "mean_conditioned_support_speed_cm_s": 0.935814157128334,
           "conditioned_sticking_intervals": {
             "self_transition_count": 0,
             "segment_count": 0,

@@ -9,6 +9,7 @@ from models.MARDM import MARDM_models
 from utils.evaluators import Evaluators
 from utils.datasets import Text2MotionDataset, collate_fn
 from utils.eval_utils import evaluation_mardm
+from utils.motion_representation import MotionRepresentation, verify_representation_manifest
 import argparse
 
 def main(args):
@@ -41,7 +42,7 @@ def main(args):
     # std = np.load(f'utils/eval_mean_std/{args.dataset_name}/eval_std.npy')
     eval_mean = np.load(f'utils/eval_mean_std/{args.dataset_name}/eval_mean.npy')
     eval_std = np.load(f'utils/eval_mean_std/{args.dataset_name}/eval_std.npy')
-    split_file = pjoin(data_root, 'test.txt')
+    split_file = pjoin(data_root, args.split + '.txt')
     eval_dataset = Text2MotionDataset(eval_mean, eval_std, split_file, args.dataset_name, motion_dir, text_dir,
                                       4, max_motion_length, 20, evaluation=True)
     eval_loader = DataLoader(eval_dataset, batch_size=32, num_workers=args.num_workers, drop_last=True,
@@ -52,14 +53,21 @@ def main(args):
     model_dir = pjoin(args.checkpoints_dir, args.dataset_name, args.name, 'model')
 
     ae = AE_models[args.ae_model](input_width=dim_pose)
-    ckpt = torch.load(pjoin(args.checkpoints_dir, args.dataset_name, args.ae_name, 'model',
-                            'latest.tar' if args.dataset_name == 't2m' else 'net_best_fid.tar'), map_location='cpu')
+    ae_path = args.ae_checkpoint or pjoin(args.checkpoints_dir, args.dataset_name, args.ae_name, 'model',
+                            'latest.tar' if args.dataset_name == 't2m' else 'net_best_fid.tar')
+    generator_path = args.generator_checkpoint or pjoin(model_dir, 'latest.tar')
+    if args.representation == 'cawd':
+        if args.dataset_name != 't2m' or not args.cawd_stats or not args.representation_manifest:
+            raise ValueError('CAWD requires t2m, stats and a representation manifest')
+        verify_representation_manifest(args.representation_manifest, 'cawd',
+            {'ae': ae_path, 'base': generator_path, 'stats': args.cawd_stats})
+    representation = MotionRepresentation(args.representation, args.cawd_stats)
+    ckpt = torch.load(ae_path, map_location='cpu')
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
 
-    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
-    model_dir = os.path.join(model_dir, 'latest.tar')
-    checkpoint = torch.load(model_dir, map_location='cpu')
+    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text', prediction=args.prediction)
+    checkpoint = torch.load(generator_path, map_location='cpu')
     missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
     assert len(unexpected_keys2) == 0
     assert all([k.startswith('clip_model.') for k in missing_keys2])
@@ -96,7 +104,7 @@ def main(args):
                 best_div=best_div, best_top1=best_top1, best_top2=best_top2, best_top3=best_top3,
                 best_matching=best_matching, eval_wrapper=eval_wrapper, device=device, train_mean=mean, train_std=std,
                 time_steps=args.time_steps, cond_scale=args.cfg, temperature=args.temperature, cal_mm=args.cal_mm,
-                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder)
+                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder, representation=representation)
         fid.append(best_fid)
         div.append(best_div)
         top1.append(best_top1)
@@ -133,6 +141,13 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--name', type=str, default='MARDM')
+    parser.add_argument('--representation', choices=('ric','cawd'), default='ric')
+    parser.add_argument('--cawd-stats')
+    parser.add_argument('--representation-manifest')
+    parser.add_argument('--ae-checkpoint')
+    parser.add_argument('--generator-checkpoint')
+    parser.add_argument('--prediction', choices=('epsilon','xstart'), default='epsilon')
+    parser.add_argument('--split', choices=('train','val','test'), default='test')
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')
     parser.add_argument('--model', type=str, default='MARDM-SiT-XL')
