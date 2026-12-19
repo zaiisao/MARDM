@@ -1,0 +1,239 @@
+{
+  "S2-B": {
+    "unexpected_keys": 0,
+    "cfg1.0": {
+      "1_uncond": {
+        "manual_stick_cm_s": 49.495263035441894,
+        "manual_air_swing_m_s": 0.7039626988883867,
+        "root_speed_m_s": 0.5663182102143764,
+        "whole_body_speed_m_s": 0.5921988841146231,
+        "foot_jerk_m_s3": 75.7494764328003,
+        "latent_diff_vs_uncond": 0.0,
+        "world_pos_diff_vs_uncond_m": 0.0
+      },
+      "3_manual": {
+        "manual_stick_cm_s": 49.49909050557835,
+        "manual_air_swing_m_s": 0.7035808713035668,
+        "root_speed_m_s": 0.5662236176431179,
+        "whole_body_speed_m_s": 0.5920845661312342,
+        "foot_jerk_m_s3": 75.71300673484802,
+        "latent_diff_vs_uncond": 0.0008427899447269738,
+        "world_pos_diff_vs_uncond_m": 0.0004693421069532633
+      },
+      "4_shifted": {
+        "manual_stick_cm_s": 49.49971689162339,
+        "manual_air_swing_m_s": 0.7035801663415154,
+        "root_speed_m_s": 0.5662227887660265,
+        "whole_body_speed_m_s": 0.5920840352773666,
+        "foot_jerk_m_s3": 75.71249985694885,
+        "latent_diff_vs_uncond": 0.0008426771964877844,
+        "world_pos_diff_vs_uncond_m": 0.0004793836851604283
+      },
+      "5_shuffled": {
+        "manual_stick_cm_s": 49.499869221826884,
+        "manual_air_swing_m_s": 0.7035822530148946,
+        "root_speed_m_s": 0.5662280507385731,
+        "whole_body_speed_m_s": 0.5920895915478468,
+        "foot_jerk_m_s3": 75.71753096580505,
+        "latent_diff_vs_uncond": 0.0008563094306737185,
+        "world_pos_diff_vs_uncond_m": 0.00046577604371123016
+      }
+    },
+    "cfg4.5": {
+      "1_uncond": {
+        "manual_stick_cm_s": 91.23456653060202,
+        "manual_air_swing_m_s": 0.7742824718624346,
+        "root_speed_m_s": 0.8120851553976536,
+        "whole_body_speed_m_s": 0.861030574887991,
+        "foot_jerk_m_s3": 138.14290237426758,
+        "latent_diff_vs_uncond": 0.0,
+        "world_pos_diff_vs_uncond_m": 0.0
+      },
+      "3_manual": {
+        "manual_stick_cm_s": 91.22069375243882,
+        "manual_air_swing_m_s": 0.7741248915004839,
+        "root_speed_m_s": 0.8119727559387684,
+        "whole_body_speed_m_s": 0.8608995117247105,
+        "foot_jerk_m_s3": 138.11711406707764,
+        "latent_diff_vs_uncond": 0.0009159291512332857,
+        "world_pos_diff_vs_uncond_m": 0.0005892175249755383
+      },
+      "4_shifted": {
+        "manual_stick_cm_s": 91.22157907138899,
+        "manual_air_swing_m_s": 0.7741366766955776,
+        "root_speed_m_s": 0.811980377882719,
+        "whole_body_speed_m_s": 0.8609078638255596,
+        "foot_jerk_m_s3": 138.12127256393433,
+        "latent_diff_vs_uncond": 0.0009139784961007535,
+        "world_pos_diff_vs_uncond_m": 0.0005878788651898503
+      },
+      "5_shuffled": {
+        "manual_stick_cm_s": 91.22336779664693,
+        "manual_air_swing_m_s": 0.7741431086164433,
+        "root_speed_m_s": 0.8119870610535145,
+        "whole_body_speed_m_s": 0.8609154485166073,
+        "foot_jerk_m_s3": 138.11638116836548,
+        "latent_diff_vs_uncond": 0.0009051118977367878,
+        "world_pos_diff_vs_uncond_m": 0.0005872688489034772
+      }
+    }
+  },
+  "Corrected_P0": {
+    "unexpected_keys": 0,
+    "cfg1.0": {
+      "1_uncond": {
+        "manual_stick_cm_s": 51.81847565816497,
+        "manual_air_swing_m_s": 0.6676475925755082,
+        "root_speed_m_s": 0.5634699854999781,
+        "whole_body_speed_m_s": 0.5901171881705523,
+        "foot_jerk_m_s3": 78.44181156158447,
+        "latent_diff_vs_uncond": 0.0,
+        "world_pos_diff_vs_uncond_m": 0.0
+      },
+      "3_manual": {
+        "manual_stick_cm_s": 67.05114535557186,
+        "manual_air_swing_m_s": 0.7468504530239343,
+        "root_speed_m_s": 0.6769846547394991,
+        "whole_body_speed_m_s": 0.7043232396245003,
+        "foot_jerk_m_s3": 85.50392031669617,
+        "latent_diff_vs_uncond": 0.3313220739364624,
+        "world_pos_diff_vs_uncond_m": 0.4349789321422577
+      },
+      "4_shifted": {
+        "manual_stick_cm_s": 65.78912734570622,
+        "manual_air_swing_m_s": 0.7401914569988411,
+        "root_speed_m_s": 0.6691946256905794,
+        "whole_body_speed_m_s": 0.6962112784385681,
+        "foot_jerk_m_s3": 84.34037256240845,
+        "latent_diff_vs_uncond": 0.3309744596481323,
+        "world_pos_diff_vs_uncond_m": 0.3962615430355072
+      },
+      "5_shuffled": {
+        "manual_stick_cm_s": 56.90387590060254,
+        "manual_air_swing_m_s": 0.704739663055179,
+        "root_speed_m_s": 0.5973861049860716,
+        "whole_body_speed_m_s": 0.6246770471334457,
+        "foot_jerk_m_s3": 77.7091703414917,
+        "latent_diff_vs_uncond": 0.2602812647819519,
+        "world_pos_diff_vs_uncond_m": 0.20065414905548096
+      }
+    },
+    "cfg4.5": {
+      "1_uncond": {
+        "manual_stick_cm_s": 87.59959193210649,
+        "manual_air_swing_m_s": 0.8063625710136664,
+        "root_speed_m_s": 0.809979572892189,
+        "whole_body_speed_m_s": 0.859350360929966,
+        "foot_jerk_m_s3": 144.71338033676147,
+        "latent_diff_vs_uncond": 0.0,
+        "world_pos_diff_vs_uncond_m": 0.0
+      },
+      "3_manual": {
+        "manual_stick_cm_s": 91.16506891960853,
+        "manual_air_swing_m_s": 0.8297975691526168,
+        "root_speed_m_s": 0.8362413980066776,
+        "whole_body_speed_m_s": 0.8835580796003342,
+        "foot_jerk_m_s3": 134.6070637702942,
+        "latent_diff_vs_uncond": 0.5736223459243774,
+        "world_pos_diff_vs_uncond_m": 0.4368339776992798
+      },
+      "4_shifted": {
+        "manual_stick_cm_s": 88.47045458432149,
+        "manual_air_swing_m_s": 0.7964942685487598,
+        "root_speed_m_s": 0.8053134977817535,
+        "whole_body_speed_m_s": 0.8522198647260666,
+        "foot_jerk_m_s3": 128.64488315582275,
+        "latent_diff_vs_uncond": 0.5344774127006531,
+        "world_pos_diff_vs_uncond_m": 0.32591620087623596
+      },
+      "5_shuffled": {
+        "manual_stick_cm_s": 93.3374340589944,
+        "manual_air_swing_m_s": 0.6726561593986595,
+        "root_speed_m_s": 0.7790089324116707,
+        "whole_body_speed_m_s": 0.8270977064967155,
+        "foot_jerk_m_s3": 127.18927717208862,
+        "latent_diff_vs_uncond": 0.5074819922447205,
+        "world_pos_diff_vs_uncond_m": 0.2607234716415405
+      }
+    }
+  },
+  "Corrected_J3": {
+    "unexpected_keys": 0,
+    "cfg1.0": {
+      "1_uncond": {
+        "manual_stick_cm_s": 37.7928587569113,
+        "manual_air_swing_m_s": 0.5744224409777853,
+        "root_speed_m_s": 0.43682471849024296,
+        "whole_body_speed_m_s": 0.4599614264443517,
+        "foot_jerk_m_s3": 67.34418511390686,
+        "latent_diff_vs_uncond": 0.0,
+        "world_pos_diff_vs_uncond_m": 0.0
+      },
+      "3_manual": {
+        "manual_stick_cm_s": 50.25721776358296,
+        "manual_air_swing_m_s": 0.6566471567030894,
+        "root_speed_m_s": 0.5429871901869774,
+        "whole_body_speed_m_s": 0.5670063775032759,
+        "foot_jerk_m_s3": 77.90337634086609,
+        "latent_diff_vs_uncond": 0.2686392664909363,
+        "world_pos_diff_vs_uncond_m": 0.3688744604587555
+      },
+      "4_shifted": {
+        "manual_stick_cm_s": 49.0501577228315,
+        "manual_air_swing_m_s": 0.6730169399529524,
+        "root_speed_m_s": 0.5396134946495295,
+        "whole_body_speed_m_s": 0.5639665648341179,
+        "foot_jerk_m_s3": 77.82605147361755,
+        "latent_diff_vs_uncond": 0.2593119144439697,
+        "world_pos_diff_vs_uncond_m": 0.3468434512615204
+      },
+      "5_shuffled": {
+        "manual_stick_cm_s": 44.783863354027744,
+        "manual_air_swing_m_s": 0.6662955530944052,
+        "root_speed_m_s": 0.512578884139657,
+        "whole_body_speed_m_s": 0.5368832759559155,
+        "foot_jerk_m_s3": 75.80777931213379,
+        "latent_diff_vs_uncond": 0.20045927166938782,
+        "world_pos_diff_vs_uncond_m": 0.20120598375797272
+      }
+    },
+    "cfg4.5": {
+      "1_uncond": {
+        "manual_stick_cm_s": 67.23734549095752,
+        "manual_air_swing_m_s": 0.7916149188846772,
+        "root_speed_m_s": 0.667816273868084,
+        "whole_body_speed_m_s": 0.7092782743275166,
+        "foot_jerk_m_s3": 110.67722368240356,
+        "latent_diff_vs_uncond": 0.0,
+        "world_pos_diff_vs_uncond_m": 0.0
+      },
+      "3_manual": {
+        "manual_stick_cm_s": 74.28863726035388,
+        "manual_air_swing_m_s": 0.845424219388742,
+        "root_speed_m_s": 0.7403095867484808,
+        "whole_body_speed_m_s": 0.7753394320607185,
+        "foot_jerk_m_s3": 113.01289367675781,
+        "latent_diff_vs_uncond": 0.4255070686340332,
+        "world_pos_diff_vs_uncond_m": 0.39007318019866943
+      },
+      "4_shifted": {
+        "manual_stick_cm_s": 67.41557346022091,
+        "manual_air_swing_m_s": 0.9019883272412699,
+        "root_speed_m_s": 0.7294148914515972,
+        "whole_body_speed_m_s": 0.7641200236976147,
+        "foot_jerk_m_s3": 111.46023464202881,
+        "latent_diff_vs_uncond": 0.4342062473297119,
+        "world_pos_diff_vs_uncond_m": 0.3776121437549591
+      },
+      "5_shuffled": {
+        "manual_stick_cm_s": 74.88993090137228,
+        "manual_air_swing_m_s": 0.7959675069172565,
+        "root_speed_m_s": 0.712612684816122,
+        "whole_body_speed_m_s": 0.7507029045373201,
+        "foot_jerk_m_s3": 111.38786125183105,
+        "latent_diff_vs_uncond": 0.36764615774154663,
+        "world_pos_diff_vs_uncond_m": 0.24321334064006805
+      }
+    }
+  }
+}
