@@ -1,0 +1,17 @@
+{
+  "p3_posterior_path": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+  "p3_posterior_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "p3_arm": "P3",
+  "p3_update": 64,
+  "fitted_scales": {
+    "air_height_mean": 0.1011781319975853,
+    "air_height_sd": 0.05969356745481491,
+    "contact_height_sd": 0.029524577781558037,
+    "flat_pitch_sd": 0.12564320862293243,
+    "other_pitch_mean": -0.31079715490341187,
+    "other_pitch_sd": 0.26590344309806824,
+    "stick_speed_sd": 0.04821629077196121,
+    "slide_speed_sd": 0.17668209969997406,
+    "free_speed_sd": 0.49328503012657166
+  }
+}
