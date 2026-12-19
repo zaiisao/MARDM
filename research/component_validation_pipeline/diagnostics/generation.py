@@ -34,7 +34,7 @@ def run(n,which,mode,cfg,draw,trace=False):
   if mode=='absent':
    hook=model.contact_adapter.register_forward_hook(lambda mod,inp,out:(out[0],torch.zeros_like(out[1]),out[2]))
   snapshots=[];stage=[-1];current={}
-  kwargs={} if which=='released' else dict(geometry=g.reshape(-1,12),contact_states=s)
+  kwargs={} if which=='released' else dict(geometry=g.reshape(-1,12),contact_states=s[:,:,:4*int((l//4).max())])
   if trace:
    original_forward=model.forward_with_CFG
    original_pm=model.DiffMLPs.gen_diffusion.p_mean_variance

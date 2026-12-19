@@ -39,6 +39,9 @@ def main():
   for n in (24,64):run(f'plans{n}',[rel+'plans.py',str(n)],STORE/f'ae_motion_{n}.npz',seconds=1800)
   run('teacher',[rel+'diagnostics/teacher.py'],STORE/'teacher_complete.json',seconds=3600)
  if a.phase in ('all','generation'):
+  for cfg in (1,4.5):
+   label=f'gen_24_released_correct_cfg{cfg:g}_d0'
+   run(label,[rel+'diagnostics/generation.py','--model','released','--cfg',str(cfg)],STORE/label/'complete.json',seconds=1800)
   for mode in ('correct','shifted','manual','prior','shuffled','absent'):
    for cfg in (1,4.5):
     for model in ('P0','J3'):
@@ -51,7 +54,8 @@ def main():
      label=f'gen_24_{model}_{mode}_cfg{cfg:g}_d0_trace'
      run(label,[rel+'diagnostics/generation.py','--model',model,'--mode',mode,'--cfg',str(cfg),'--trace'],STORE/label/'complete.json',seconds=1800)
  if a.phase in ('all','post'):
-  run('synthesis',[rel+'synthesize.py'],STORE/'synthesis_complete.json',seconds=3600)
-  run('report',[rel+'report.py'],HERE/'results'/'report_complete.json',seconds=1800)
+  remaining=max(0,end-time.monotonic())
+  run('followups',[rel+'followups.py','--resume','--budget-hours',str(remaining/3600)],
+      HERE/'results'/'report_complete.json',seconds=remaining)
  write(statefile,state)
 if __name__=='__main__':main()

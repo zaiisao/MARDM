@@ -4,7 +4,7 @@ Frozen-checkpoint diagnostics for PhysMARD. No optimizer, training, model change
 
 ## Reproduction
 
-Use the MARDM environment from the repository root and set `PYTHONPATH="$PWD"`. Select an available GPU through `CUDA_VISIBLE_DEVICES`. The default artifact directory is `/disk3/jaehoon/component_validation_pipeline_20261219`. Set `CV_STORE` to relocate it. The pipeline resumes completed stages and individual generation batches. The full generation grid is expensive.
+Use the MARDM environment from the repository root and set `PYTHONPATH="$PWD"`. Select an available GPU through `CUDA_VISIBLE_DEVICES`. The default artifact directory is `/disk3/jaehoon/component_validation_pipeline_20261219`. Set `CV_STORE` to relocate it. The pipeline resumes completed stages and individual generation batches. The full generation grid and adaptive confirmation are expensive. The entry point invokes followups automatically after generation.
 
 ```sh
 CUDA_VISIBLE_DEVICES=2 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u research/component_validation_pipeline/run_pipeline.py --resume --budget-hours 8
@@ -15,3 +15,5 @@ The generation uses native 18-pass MAR and 50-step DDPM. P0 and J3 share correct
 ## Artifacts
 
 Manifests pin checkpoint SHA-256, source IDs, captions, splits and definitions. Raw arrays and motions remain under the server artifact directory. Compact results and figures are in this directory. See `REPORT.md` and `DECISIONS.md` for interpretation and limitations. The initial and refined synthetic fixtures are both retained to expose the effect of incorrect flat-pitch construction.
+
+The training-estimator diagnostic enables training-mode dropout with frozen parameters and matched random draws. The main teacher-forced and generation diagnostics use evaluation mode.

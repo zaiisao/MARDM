@@ -1,0 +1,77 @@
+[
+  {
+    "category": "standing",
+    "source": "001212",
+    "selection": "first preselected diagnostic source in category",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/standing_001212.mp4",
+    "sha256": "07d64c5851cda26542c44aed2dd46e9771d0a64492d65155b09a319acb0c575d",
+    "frames": 96,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  },
+  {
+    "category": "walking",
+    "source": "002147",
+    "selection": "first preselected diagnostic source in category",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/walking_M002147.mp4",
+    "sha256": "f274e6afb8e0a469cae5370b4441deaf68088f392c40ff2ea9be6598841b21fc",
+    "frames": 172,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  },
+  {
+    "category": "running",
+    "source": "001048",
+    "selection": "first preselected diagnostic source in category",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/running_M001048.mp4",
+    "sha256": "772847857414cd6b51c3facb1114b08a535bd2aed617901f4b6fcdde8447dc4a",
+    "frames": 196,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  },
+  {
+    "category": "jumping",
+    "source": "010479",
+    "selection": "first preselected diagnostic source in category",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/jumping_M010479.mp4",
+    "sha256": "7707ad6d457e0571d368da1f43a3e7d125223f6e1f1e156ba5d2b5da14beb598",
+    "frames": 160,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  },
+  {
+    "category": "sliding",
+    "source": "010052",
+    "selection": "first preselected diagnostic source in category",
+    "path": "/disk3/jaehoon/component_validation_pipeline_20261219/videos/sliding_010052.mp4",
+    "sha256": "27c24751bac5879c380f731d503d5bcfefb2a6b0297f8cdaeb5bba88672f80be",
+    "frames": 196,
+    "models": [
+      "recorded",
+      "P0",
+      "J3"
+    ],
+    "cfg": 1,
+    "draw": 0
+  }
+]

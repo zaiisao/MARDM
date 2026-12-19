@@ -1,5 +1,5 @@
 """Source-clustered residual distributions, paired effects and reference-curve figures."""
-import csv,gzip,sys,glob,math
+import csv,gzip,sys,glob,math,re
 from collections import defaultdict
 from common import *
 from cv_stats import ci
@@ -45,6 +45,8 @@ def read_levels():
  for name in ('recorded_24','ae_24','recorded_64','ae_64'):
   levels[name]=np.load(STORE/f'{name}.npz')['observations']
  for model in ('P0','J3'):
+  proxies=sorted(STORE.glob(f'proxy_{model}_d*_*.npz'))
+  if proxies:levels[f'production_proxy_{model}']=np.concatenate([np.load(f)['observations'] for f in proxies])
   for t in (0,10,25,40,49):
    files=sorted(STORE.glob(f'teacher_{model}_t{t}_*.npz'))
    if files:levels[f'teacher_{model}_t{t}']=np.concatenate([np.load(f)['observations'] for f in files])
@@ -57,10 +59,16 @@ def read_levels():
    for k,name in enumerate(zs[0]['trace_names']):
     levels[folder.name+'_'+str(name)]=np.concatenate([z[f'trace_{k}'] for z in zs])
   else:levels[folder.name]=np.concatenate([np.load(f)['observations'] for f in files])
+ # Match the trace panel exactly across all five stages.
+ trace='gen_24_P0_correct_cfg1_d0_trace'
+ if trace+'_mar8_t25_xstart' in levels:
+  ids=np.unique(levels[trace+'_mar8_t25_xstart'][:,0])
+  for name in ('recorded_24','ae_24','teacher_P0_t25','gen_24_P0_correct_cfg1_d0'):
+   if name in levels:levels[name+'_tracepanel']=levels[name][np.isin(levels[name][:,0],ids)]
  return levels
 def figures(levels):
  out=HERE/'figures';out.mkdir(exist_ok=True)
- names=['recorded_24','ae_24','teacher_P0_t25','gen_24_P0_correct_cfg1_d0_trace_mar8_t25_xstart','gen_24_P0_correct_cfg1_d0']
+ names=['recorded_24_tracepanel','ae_24_tracepanel','teacher_P0_t25_tracepanel','gen_24_P0_correct_cfg1_d0_trace_mar8_t25_xstart','gen_24_P0_correct_cfg1_d0_tracepanel']
  names=[n for n in names if n in levels]
  for code,label in enumerate(NAMES):
   fig,axes=plt.subplots(3,len(names),figsize=(3.15*len(names),8),squeeze=False)
@@ -91,40 +99,66 @@ def motion_effects():
   for file in sorted(folder.glob('batch_*.npz')):
    a=dict(np.load(file));base=json.loads(str(a['movement']))
    for i,r in zip(a['indices'],base):rows.append(dict(source=int(i),**r))
-  off=folder/'offline.json'
+  off=folder/'offline_version2.json'
+  if not off.exists():off=folder/'offline.json'
   if off.exists():
    other={r['source']:r for r in json.loads(off.read_text())}
    for r in rows:r.update({k:v for k,v in other[r['source']].items() if k not in ('source','inferred_path')})
   out[folder.name]=rows
  return out
 def paired(rows):
+ # Average repeated draws within source before bootstrapping.
+ groups=defaultdict(lambda:defaultdict(list))
+ for name,rr in rows.items():
+  group=re.sub(r'_d[01]$','',name)
+  for r in rr:groups[group][r['source']].append(r)
+ rows={}
+ for name,byid in groups.items():
+  rows[name]=[]
+  for i,rs in byid.items():
+   keys=set().union(*(r.keys() for r in rs))-{'source'}
+   out={'source':i}
+   for k in keys:
+    vals=[r[k] for r in rs if isinstance(r.get(k),(int,float))]
+    out[k]=float(np.mean(vals)) if vals else None
+   rows[name].append(out)
  summary={};effects={}
  for name,rr in rows.items():
   keys=set().union(*(r.keys() for r in rr))-{'source'}
   summary[name]={k:ci([r.get(k) for r in rr]) for k in keys}
  for name,rr in rows.items():
-  if '_P0_' not in name:continue
-  for comp in [name.replace('_P0_','_J3_'),name.replace('cfg1_','cfg4.5_') if 'cfg1_' in name else '',
-               name.replace('_correct_','_shifted_') if '_correct_' in name else '']:
-   if comp not in rows:continue
+  for comp in [name.replace('_P0_','_J3_') if '_P0_' in name else '',name.replace('cfg1','cfg4.5') if 'cfg1' in name else '',
+               name.replace('_correct_','_shifted_') if '_correct_' in name else '',
+               name.replace('_correct_','_manual_') if '_correct_' in name else '',
+               name.replace('_correct_','_prior_') if '_correct_' in name else '']:
+   if not comp or comp==name or comp not in rows:continue
    a={r['source']:r for r in rr};b={r['source']:r for r in rows[comp]}
    keys=set.intersection(*(set(r) for r in rr))&set.intersection(*(set(r) for r in rows[comp]))-{'source'}
    effects[comp+' minus '+name]={k:ci([b[i][k]-a[i][k] for i in a.keys()&b.keys()
     if isinstance(a[i][k],(int,float)) and isinstance(b[i][k],(int,float))]) for k in keys}
  return summary,effects
 def main():
- levels=read_levels();summary={};perpath=STORE/'residual_per_source.csv.gz'
+ levels=read_levels();summary={};categories={};perpath=STORE/'residual_per_source.csv.gz'
  with gzip.open(perpath,'wt',newline='') as f:
   w=csv.writer(f);w.writerow(['level','residual','source','mean','variance','zmean','zsecond','coverage','tail','nll','count'])
   for level,a in levels.items():
-   summary[level]={}
+   summary[level]={};categories[level]={}
    for code,label in enumerate(NAMES):
     sub=a[a[:,1]==code]
     if not len(sub):continue
     s,per=describe(sub,code);summary[level][label]=s
+    bycat=defaultdict(list);pr=panel(64 if '_64' in level else 24)
+    for r in per:bycat[pr[r['source']]['category']].append(r)
+    categories[level][label]={cat:{k:ci([r[k] for r in rr]) for k in ('mean','zmean','coverage','tail','nll')} for cat,rr in bycat.items()}
     for r in per:w.writerow([level,label,*[r[k] for k in ('source','mean','variance','zmean','zsecond','coverage','tail','nll','count')]])
  dump(HERE/'results'/'physical_distributions.json',summary)
+ with gzip.open(HERE/'results'/'physical_by_category.json.gz','wt') as f:json.dump(categories,f,allow_nan=False)
  rows=motion_effects();s,e=paired(rows)
+ # The diagnostic panel is nested in confirmation. Report disjoint sources separately.
+ diag={r['source_id'] for r in panel(24)}
+ held={k:[r for r in v if panel(64)[r['source']]['source_id'] not in diag] for k,v in rows.items() if k.startswith('gen_64_')}
+ if held:
+  hs,he=paired(held);dump(HERE/'results'/'confirmation_new40.json',dict(summary=hs,effects=he))
  dump(HERE/'results'/'motion_summary.json',s);dump(HERE/'results'/'paired_effects.json',e)
  with gzip.open(HERE/'results'/'per_motion.json.gz','wt') as f:json.dump(rows,f,allow_nan=False)
  figures(levels)

@@ -1,0 +1,6 @@
+{
+  "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar",
+  "sha256": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87",
+  "normalization": "eval_mean.json and eval_std.json copied from archived validation evaluator",
+  "metric": "MotionCLIP cosine; no independent quality labels"
+}

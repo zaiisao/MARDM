@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from common import *
 from diagnostics.motion_metrics import metrics
+from physical import observations
 from cv_stats import sample_chain,path_stats
 from utils.evaluators import MotionCLIP
 from models.foot_contact.chain import chain_marginals
@@ -17,10 +18,10 @@ def main():
  model.load_state_dict(torch.load(ck,map_location='cpu',weights_only=False)['contrast_model'])
  model.to(device).eval().requires_grad_(False)
  post=models(device,generator=False)
- em=torch.tensor(np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_mean.npy'),device=device)
- es=torch.tensor(np.load('/tmp/physmard_validation_source_20261203/utils/eval_mean_std/t2m/eval_std.npy'),device=device)
+ em=torch.tensor(json.loads((HERE/'manifests/eval_mean.json').read_text()),device=device,dtype=torch.float32)
+ es=torch.tensor(json.loads((HERE/'manifests/eval_std.json').read_text()),device=device,dtype=torch.float32)
  for folder in sorted(STORE.glob('gen_*')):
-  if not (folder/'complete.json').exists() or (folder/'offline.json').exists() or folder.name.endswith('_trace'):continue
+  if not (folder/'complete.json').exists() or (folder/'offline_version2.json').exists() or folder.name.endswith('_trace'):continue
   n=int(folder.name.split('_')[1]);rows=panel(n);z=dict(np.load(STORE/f'plans_{n}.npz'));res=[]
   gen=torch.Generator().manual_seed(SEED)
   for file in sorted(folder.glob('batch_*.npz')):
@@ -40,8 +41,14 @@ def main():
    te=encode(main.clipmodel,caps,device).repeat_interleave(2,0)
    init,trans=post.contact_prior(te,gg,side,x.shape[1])
    path=sample_chain(init.cpu(),frame.cpu(),(trans+edge).cpu(),fl.cpu(),1,gen)[0].reshape(len(ix),2,-1)
+   sc=json.loads((STORE/f'scales_{n}.json').read_text())
+   _,inferred=observations(x.cpu(),l.cpu(),m.cpu(),sd.cpu(),g.cpu(),path,sc)
    for k,idx in enumerate(ix):
+    valid=int(l[k]);reassign=float((path[k,:,:valid]!=s[k,:,:valid].cpu()).float().mean())
     res.append(dict(source=int(idx),text_cosine=float(sim[k]),**mm[k],
-      inferred_path=path_stats(path[k].numpy(),int(l[k]))))
-  dump(folder/'offline.json',res);print(folder.name,flush=True)
+      inferred_path=path_stats(path[k].numpy(),int(l[k])),
+      state_reassignment_fraction=reassign,reinferred_stick_cm_s=inferred[k]['stick_cm_s'],
+      reinferred_episode_cm=inferred[k]['episode_cm']))
+  dump(folder/'offline_version2.json',res);print(folder.name,flush=True)
+ dump(STORE/'semantics_complete.json',dict(note='MotionCLIP cosine and P3 re-inferred paths, separate from fixed plan metrics.'))
 if __name__=='__main__':main()
