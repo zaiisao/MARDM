@@ -1,0 +1,262 @@
+{
+  "n_motions": 64,
+  "parity_and_root_grad_check": {
+    "world_joint_max_abs_diff_m": 8.344650268554688e-07,
+    "nll_native": 22.342309951782227,
+    "nll_cawd": 22.342309951782227,
+    "nll_abs_diff": 0.0,
+    "cawd_edge_root_disp_max_abs_grad": 0.0,
+    "native_edge_root_disp_max_abs_grad": 0.9981522560119629
+  },
+  "summaries": {
+    "rep_native_ric": {
+      "velocity": {
+        "init_sticking_cm_s": 16.138803744363408,
+        "init_root_speed_m_s": 0.41336344595765695,
+        "grad_norm_mean": 0.20137503743171692,
+        "max_slip_red_pct": 6.231257087475841,
+        "targets": {
+          "target_10pct": {
+            "attained": false,
+            "max_attained_pct": 6.23
+          },
+          "target_25pct": {
+            "attained": false,
+            "max_attained_pct": 6.23
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 6.23
+          }
+        }
+      },
+      "combined": {
+        "init_sticking_cm_s": 16.138803744363408,
+        "init_root_speed_m_s": 0.41336344595765695,
+        "grad_norm_mean": 0.21615126729011536,
+        "max_slip_red_pct": 10.916974355489051,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 0.23484477603929246,
+            "swing_red_pct": 0.09458185595001889,
+            "wb_red_pct": 0.15955935980593386,
+            "world_pos_dev_m": 0.0030741765128313187
+          },
+          "target_25pct": {
+            "attained": false,
+            "max_attained_pct": 10.92
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 10.92
+          }
+        }
+      }
+    },
+    "rep_cawd": {
+      "velocity": {
+        "init_sticking_cm_s": 16.138803054889042,
+        "init_root_speed_m_s": 0.41336344480805565,
+        "grad_norm_mean": 0.07054898142814636,
+        "max_slip_red_pct": 20.757066860798993,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 0.781365649859718,
+            "swing_red_pct": 0.01570666891884003,
+            "wb_red_pct": 0.6146574011211839,
+            "world_pos_dev_m": 0.012935597585185157
+          },
+          "target_25pct": {
+            "attained": false,
+            "max_attained_pct": 20.76
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 20.76
+          }
+        }
+      },
+      "combined": {
+        "init_sticking_cm_s": 16.138803054889042,
+        "init_root_speed_m_s": 0.41336344480805565,
+        "grad_norm_mean": 0.14381828904151917,
+        "max_slip_red_pct": 27.668076734256736,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 1.0156116372907689,
+            "swing_red_pct": -0.1357761969712163,
+            "wb_red_pct": 0.6510505651977272,
+            "world_pos_dev_m": 0.018067279914064458
+          },
+          "target_25pct": {
+            "attained": true,
+            "root_red_pct": 3.448282879357574,
+            "swing_red_pct": -0.5536133725758228,
+            "wb_red_pct": 1.8821882168508404,
+            "world_pos_dev_m": 0.06424761321029905
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 27.67
+          }
+        }
+      }
+    },
+    "ae_E_native_10k": {
+      "velocity": {
+        "init_sticking_cm_s": 21.56839909439995,
+        "init_root_speed_m_s": 0.43386627646395937,
+        "grad_norm_mean": 0.10723467916250229,
+        "max_slip_red_pct": 25.471172119023947,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 2.484790829288686,
+            "swing_red_pct": 0.04913886086632356,
+            "wb_red_pct": 1.5403414298144986,
+            "world_pos_dev_m": 0.03242075539982441
+          },
+          "target_25pct": {
+            "attained": true,
+            "root_red_pct": 9.33872243168321,
+            "swing_red_pct": 0.2071988532346687,
+            "wb_red_pct": 5.506910193361473,
+            "world_pos_dev_m": 0.16232307538597554
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 25.47
+          }
+        }
+      },
+      "combined": {
+        "init_sticking_cm_s": 21.56839909439995,
+        "init_root_speed_m_s": 0.43386627646395937,
+        "grad_norm_mean": 0.11727289110422134,
+        "max_slip_red_pct": 31.24980695570289,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 2.5079034308068278,
+            "swing_red_pct": 0.04919533827717318,
+            "wb_red_pct": 1.6094405822592535,
+            "world_pos_dev_m": 0.03186236784022971
+          },
+          "target_25pct": {
+            "attained": true,
+            "root_red_pct": 6.986781663041666,
+            "swing_red_pct": 0.14103103740822379,
+            "wb_red_pct": 4.419253450490732,
+            "world_pos_dev_m": 0.09478910440156549
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 31.25
+          }
+        }
+      }
+    },
+    "ae_F_cawd_10k": {
+      "velocity": {
+        "init_sticking_cm_s": 16.89122025361137,
+        "init_root_speed_m_s": 0.4135643619520124,
+        "grad_norm_mean": 0.05090966820716858,
+        "max_slip_red_pct": 17.825929528073416,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 4.437289713636527,
+            "swing_red_pct": -0.26037303877709317,
+            "wb_red_pct": 2.8237543887097933,
+            "world_pos_dev_m": 0.07557815917832174
+          },
+          "target_25pct": {
+            "attained": false,
+            "max_attained_pct": 17.83
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 17.83
+          }
+        }
+      },
+      "combined": {
+        "init_sticking_cm_s": 16.89122025361137,
+        "init_root_speed_m_s": 0.4135643619520124,
+        "grad_norm_mean": NaN,
+        "max_slip_red_pct": 0.0,
+        "targets": {
+          "target_10pct": {
+            "attained": false,
+            "max_attained_pct": 0.0
+          },
+          "target_25pct": {
+            "attained": false,
+            "max_attained_pct": 0.0
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 0.0
+          }
+        }
+      }
+    },
+    "ae_Ref_pretrained_native": {
+      "velocity": {
+        "init_sticking_cm_s": 23.50475582007378,
+        "init_root_speed_m_s": 0.41831789941352326,
+        "grad_norm_mean": 0.23643890023231506,
+        "max_slip_red_pct": 33.16688441219843,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 1.3706486072156157,
+            "swing_red_pct": -0.3756491214832004,
+            "wb_red_pct": 0.8611699449557464,
+            "world_pos_dev_m": 0.0175583694868336
+          },
+          "target_25pct": {
+            "attained": true,
+            "root_red_pct": 6.982191875879169,
+            "swing_red_pct": -2.6849875703920905,
+            "wb_red_pct": 3.6861591349894995,
+            "world_pos_dev_m": 0.1188263803013242
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 33.17
+          }
+        }
+      },
+      "combined": {
+        "init_sticking_cm_s": 23.50475582007378,
+        "init_root_speed_m_s": 0.41831789941352326,
+        "grad_norm_mean": 0.24728801846504211,
+        "max_slip_red_pct": 35.04864354905557,
+        "targets": {
+          "target_10pct": {
+            "attained": true,
+            "root_red_pct": 1.3197676447065365,
+            "swing_red_pct": -0.3888508168258629,
+            "wb_red_pct": 0.8604304247375667,
+            "world_pos_dev_m": 0.015769946608254592
+          },
+          "target_25pct": {
+            "attained": true,
+            "root_red_pct": 4.820062155589464,
+            "swing_red_pct": -1.724570946175544,
+            "wb_red_pct": 2.877810783123084,
+            "world_pos_dev_m": 0.06748012911145165
+          },
+          "target_50pct": {
+            "attained": false,
+            "max_attained_pct": 35.05
+          }
+        }
+      }
+    }
+  }
+}
