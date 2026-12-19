@@ -11,7 +11,7 @@ def table(path,rows):
  fields=sorted(set().union(*(r.keys() for r in rows)))
  opener=gzip.open if path.suffix=='.gz' else open
  with opener(path,'wt',newline='') as f:
-  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+  w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");w.writeheader();w.writerows(rows)
 
 def flatten(r):
  out={k:v for k,v in r.items() if not isinstance(v,(dict,list))}

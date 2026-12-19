@@ -21,7 +21,7 @@ def main():
       key=(arm,r['cfg'],r['condition'],r['category'],m)
       groups[key][r['motion_id'].lstrip('M')].append(v)
  with open(a.out,'w',newline='') as f:
-  w=csv.writer(f);w.writerow(('left','right','cfg','condition','category','metric','difference','ci_low','ci_high','n_sources'))
+  w=csv.writer(f,lineterminator="\n");w.writerow(('left','right','cfg','condition','category','metric','difference','ci_low','ci_high','n_sources'))
   for (arm,cfg,cond,cat,m),v in sorted(groups.items()):
    if arm!='C':continue
    for right in ('B','D','A','P0'):
