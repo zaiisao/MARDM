@@ -1,0 +1,69 @@
+{
+  "plan_occupancy_matches": 3024,
+  "video_files": [
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/manual_004786.mp4",
+      "sha256": "d6406ed262e4872a5e8d3b00f4809838cc193413d1510016718d85f88832ee31",
+      "bytes": 283448,
+      "duration_s": 2.6,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/manual_005876.mp4",
+      "sha256": "6a24af7eddb4b7e9b2535a5d9b404e6e8a844b037e0cc1dc7c28d4cba20e92c1",
+      "bytes": 995376,
+      "duration_s": 9.0,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/manual_M001653.mp4",
+      "sha256": "895352dcda64c39485002a638f335836641f1a7bc59efb4fb35a618960d61799",
+      "bytes": 1051310,
+      "duration_s": 7.2,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/manual_M014280.mp4",
+      "sha256": "10d5333b32eca6eb51bd8ca2f0fe159833d2b15e66024bb44a9c629ca91ac975",
+      "bytes": 393302,
+      "duration_s": 3.4,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/recorded_004786.mp4",
+      "sha256": "8321821ad5454d0b12a86e33e20c82569f3f9c2eece73c634e998b9463e3e622",
+      "bytes": 285849,
+      "duration_s": 2.6,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/recorded_005876.mp4",
+      "sha256": "910bd89b50d5833096f9dd947bef678d4aa08dbf9f990c6ed1380001cc2c0ce7",
+      "bytes": 797466,
+      "duration_s": 9.0,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/recorded_M001653.mp4",
+      "sha256": "9f59ee19461aab67bb56f175c797343ef3ee39419275d17a534de768fe1aa649",
+      "bytes": 1077760,
+      "duration_s": 7.2,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/recorded_M014280.mp4",
+      "sha256": "7ef9f9553bedc554c12c7a0c60ebf7a8b42cddabf331dafa817e6e909ed0d857",
+      "bytes": 365544,
+      "duration_s": 3.4,
+      "codec": "h264"
+    },
+    {
+      "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/videos/standing_011132.mp4",
+      "sha256": "5350ee125d60cc0aa6318548e374d5ab7999a57d729aca15f462a22891d9b6ee",
+      "bytes": 772557,
+      "duration_s": 9.8,
+      "codec": "h264"
+    }
+  ],
+  "plan_sha256": "3050afa57655ae9b16b518a6c95f24d7ec24906baca7a8bbcd4e119eccca9427"
+}

@@ -52,3 +52,16 @@ applied to held-out reference motions. These are external to the generator but
 are inferred labels, without independent contact verification. Text plans use
 the frozen P3 text prior. Manual plans are explicit cyclic templates and their
 phase shifts. Standing and constant sliding templates have no shift effect.
+
+The final packaging and verification steps are
+
+```sh
+CUDA_VISIBLE_DEVICES=1 "$PY" "$DIR/save_plans.py"
+"$PY" "$DIR/package.py"
+"$PY" "$DIR/summarize.py"
+"$PY" "$DIR/verify_outputs.py"
+```
+
+The parity tests read the pinned base implementation from Git history.
+The complete run passed five tests. The plan audit matched all 3,024
+generated records and verified nine server-side videos.

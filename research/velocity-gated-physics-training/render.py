@@ -8,7 +8,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.animation import FFMpegWriter
 from utils.motion_process import recover_from_ric
-from utils.paramUtil import t2m_kinematic_chain
+from utils.motion_process import t2m_kinematic_chain
 from vg_common import OUT
 
 def main():

@@ -387,3 +387,27 @@ The original IDs and scientific closure criteria above remain authoritative.
 Implementation and verification evidence for the consolidation is tracked in
 `FIX_PROVENANCE.csv` and `verification/consolidation/`. No open scientific
 issue is closed by the smoke tests alone.
+
+## Velocity-gated continuation evidence
+
+The [matched campaign](research/velocity-gated-physics-training/REPORT.md)
+completed 1,000 updates per arm from corrected P0. The [paired tables](research/velocity-gated-physics-training/results/quantitative_tables.md)
+and [full statistics](research/velocity-gated-physics-training/results/statistics.json.gz)
+cover raw and EMA generation at CFG 1 and 4.5. The training and generation
+evidence is scoped to one seed and 20 held-out source motions. Existing issue
+statuses and closure criteria remain in force.
+
+| ID | Campaign evidence and remaining gap |
+|---|---|
+| CC-01 | Corrected P0 retained a correct-path advantage at t=49. Manual-plan response remained inconsistent across arms and CFG. Stable semantic execution is unproven. |
+| CC-02 | Corrected P0 correct versus shifted latent MSE was 0.09007 versus 0.09239 at t=49. The bounded test used temporal posterior paths. Changed-region physical and semantic preservation criteria remain open. |
+| CC-03 | At CFG 1 the C−B difference in manual agreement advantage was +0.0013 with interval [−0.0021, +0.0049]. Predictable per-foot event shifts remain unverified. |
+| LO-04 | At CFG 1 C reduced recorded-plan root travel 23.2%, swing speed 19.7% and sliding speed 25.1% versus A. Gating did not remove the movement trade-off. |
+| LO-07 | Gating changes the virtual observations deliberately. Lower training NLL and modest movement gains over B and D do not establish a distribution-level physical objective. |
+| PE-01 | Recorded-plan grounded sticking speed at CFG 1 was 25.8 cm/s for A, 17.1 for B, 18.3 for C and 16.6 for D. Movement suppression and remaining slip prevent closure. |
+| PE-02 | Manual-plan air-clearance rate at CFG 1 was 0.128 for A and 0.077 for C. Independent contact annotations and timing validation remain needed. |
+| PE-03 | C retained somewhat more sliding speed than B and D at CFG 1. Fixed-plan stick and slide metrics remain dependent on inferred or templated states. |
+| PE-04 | Fixed-plan and inferred-plan speed differ materially. Full signed residual distributions and episode-level calibration remain unverified. |
+| TE-01 | Full native generation showed the sticking and movement trade-off despite lower training NLL. A matched proxy-to-terminal intervention is still needed for causal attribution. |
+
+The campaign does not close any of these issues.

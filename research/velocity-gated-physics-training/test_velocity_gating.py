@@ -52,3 +52,25 @@ def test_stick_only_and_padding(additive):
  assert torch.equal(vgrad[0,2:],torch.zeros_like(vgrad[0,2:]))
  grad=torch.autograd.grad(total(b),j)[0]
  for i,n in enumerate(l):assert torch.equal(grad[i,n:],torch.zeros_like(grad[i,n:]))
+
+@pytest.mark.parametrize('additive',[False,True])
+def test_full_matches_pinned_original_implementation(additive):
+ import ast,subprocess,importlib
+ module=importlib.import_module('models.PhysMARD')
+ source=subprocess.check_output(['git','show','1ec24606a8c73ee26668e3579d4abd62dc4bea07:models/PhysMARD.py'],text=True)
+ tree=ast.parse(source)
+ cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='PhysMARD')
+ method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='contact_sticking_residual')
+ method.decorator_list=[]
+ namespace=dict(vars(module))
+ exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),'pinned_original','exec'),namespace)
+ j,g,s,l,c=fixture()
+ kw={}
+ if additive:
+  kw['additive_variance']={k:torch.full((3,),.01,dtype=j.dtype) for k in
+   ('air_height','contact_height','flat_pitch','other_pitch','stick_speed','slide_speed','free_speed')}
+ ref=namespace['contact_sticking_residual'](j,g,s,l,contact_calibration=c,return_terms=True,**kw)
+ cur=terms(j,g,s,l,c,velocity_supervision='all',**kw)
+ for k in ref:torch.testing.assert_close(ref[k],cur[k],rtol=0,atol=0)
+ torch.testing.assert_close(torch.autograd.grad(total(ref),j)[0],
+                            torch.autograd.grad(total(cur),j)[0],rtol=0,atol=0)

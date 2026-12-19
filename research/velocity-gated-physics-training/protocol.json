@@ -1,0 +1,83 @@
+{
+  "base_commit": "1ec24606a8c73ee26668e3579d4abd62dc4bea07",
+  "branch": "research/velocity-gated-physics-training",
+  "representation": "native 67D RIC, frozen AE",
+  "initialization": "corrected P0 EMA step 5000",
+  "contact": "corrected P3 frozen, posterior geometry and FFBS paths",
+  "generator": {
+    "prediction": "xstart",
+    "diffusion": "cosine DDPM",
+    "reconstruction": "native MSE, native token reduction",
+    "contact_attention": "aligned_local",
+    "ordered_state_projection": true,
+    "text_condition_dropout": 0.1,
+    "transformer_dropout": 0.2,
+    "conditioning_demanding_probability": 0.0,
+    "diffusion_replicas": 4
+  },
+  "physics": {
+    "variance": "constant",
+    "geometry_gradient": "detached",
+    "penetration_term": false,
+    "reduction": "sum valid observations per sequence then average batch",
+    "estimator": "production full-mask two-call differentiable DDIM proxy",
+    "coefficient": 2.3207840296595112e-08,
+    "attenuation_D": 0.9742123852205032,
+    "B": "all transition velocity NLL",
+    "C": "STICK transition velocity NLL only",
+    "D": "all transition velocity NLL times attenuation"
+  },
+  "training": {
+    "seed": 2026122001,
+    "updates_per_arm": 1000,
+    "batch_size": 4,
+    "optimizer": "fresh AdamW",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "weight_decay": 1e-05,
+    "warmup_updates": 75,
+    "gradient_clipping": false,
+    "ema_decay": 0.99,
+    "checkpoint_steps": [
+      0,
+      100,
+      300,
+      500,
+      1000
+    ],
+    "trainable_parameters": "corrected P0 recorded generator parameter names",
+    "random_stream": "seed + 10 * zero_based_step for batch, +1 posterior, +2 native, +3 physical"
+  },
+  "evaluation": {
+    "mar_steps": 18,
+    "cfg": [
+      1,
+      4.5
+    ],
+    "ddpm_sampling_steps": 50,
+    "temperature": 1,
+    "weights": [
+      "raw",
+      "ema"
+    ],
+    "plans": [
+      "recorded",
+      "text",
+      "manual",
+      "manual_shifted"
+    ],
+    "generation_draws": [
+      0,
+      1
+    ],
+    "generation_seed": "training_seed + 20000 + draw",
+    "priority_seed": "training_seed + 10000 + draw",
+    "plan_seed": "training_seed + 500",
+    "bootstrap_resamples": 5000,
+    "bootstrap_unit": "source motion, mirrored IDs merged and draws averaged",
+    "movement_warning_relative_to_A": 0.1
+  }
+}
