@@ -1,0 +1,267 @@
+{
+  "stream_hash_matches_vs_A": {
+    "A": 1000,
+    "B": 1000,
+    "C": 1000,
+    "D": 1000
+  },
+  "initial_parameter_sha256": {
+    "A": "ba28ae83719ef8fe37e1914c40fd63d097a613d5d99a183704ad4f325cd5e97e",
+    "B": "ba28ae83719ef8fe37e1914c40fd63d097a613d5d99a183704ad4f325cd5e97e",
+    "C": "ba28ae83719ef8fe37e1914c40fd63d097a613d5d99a183704ad4f325cd5e97e",
+    "D": "ba28ae83719ef8fe37e1914c40fd63d097a613d5d99a183704ad4f325cd5e97e"
+  },
+  "training_seed_count": 1,
+  "summary": {
+    "A": {
+      "A": {
+        "mean": 0.005339931781694758,
+        "last100": 0.005184360196581111
+      },
+      "B": {
+        "mean": 0.0,
+        "last100": 0.0
+      },
+      "total": {
+        "mean": 0.005339931781694758,
+        "last100": 0.005184360196581111
+      },
+      "gradient_norm": {
+        "mean": 0.014537996355909855,
+        "last100": 0.014895443110726775
+      },
+      "optimizer_update_l2": {
+        "mean": 0.07004173567611724,
+        "last100": 0.07168886758387089
+      },
+      "occupancy_mean": [
+        0.12922321170545184,
+        0.6777729451954365,
+        0.025040178038412707,
+        0.03412818826542934,
+        0.02243877504603006,
+        0.09049170716741355,
+        0.0209049740190967
+      ],
+      "components_last100": {}
+    },
+    "B": {
+      "A": {
+        "mean": 0.005343571710691322,
+        "last100": 0.00518674488295801
+      },
+      "B": {
+        "mean": -316.1395392189026,
+        "last100": -605.351986618042
+      },
+      "total": {
+        "mean": 0.005336234785267152,
+        "last100": 0.005172695983201265
+      },
+      "gradient_norm": {
+        "mean": 0.01453889927174896,
+        "last100": 0.0149003203259781
+      },
+      "optimizer_update_l2": {
+        "mean": 0.07010047332150862,
+        "last100": 0.07183259889483452
+      },
+      "occupancy_mean": [
+        0.12922321170545184,
+        0.6777729451954365,
+        0.025040178038412707,
+        0.03412818826542934,
+        0.02243877504603006,
+        0.09049170716741355,
+        0.0209049740190967
+      ],
+      "components_last100": {
+        "height": -570.0265324401855,
+        "pitch": -197.6404648399353,
+        "velocity": 162.31500499725342
+      }
+    },
+    "C": {
+      "A": {
+        "mean": 0.00534299160487717,
+        "last100": 0.005186118789715692
+      },
+      "B": {
+        "mean": -455.8026245689392,
+        "last100": -682.0775611114502
+      },
+      "total": {
+        "mean": 0.005332413410360459,
+        "last100": 0.00517028922913596
+      },
+      "gradient_norm": {
+        "mean": 0.014539229890797287,
+        "last100": 0.0149026381643489
+      },
+      "optimizer_update_l2": {
+        "mean": 0.07009914635657333,
+        "last100": 0.07183042459189892
+      },
+      "occupancy_mean": [
+        0.12922321170545184,
+        0.6777729451954365,
+        0.025040178038412707,
+        0.03412818826542934,
+        0.02243877504603006,
+        0.09049170716741355,
+        0.0209049740190967
+      ],
+      "components_last100": {
+        "height": -564.3806784057617,
+        "pitch": -192.84262649536132,
+        "velocity": 75.14573097229004
+      }
+    },
+    "D": {
+      "A": {
+        "mean": 0.005343441865989007,
+        "last100": 0.00518665302079171
+      },
+      "B": {
+        "mean": -303.8934070968628,
+        "last100": -590.2031093978882
+      },
+      "total": {
+        "mean": 0.005336571036488749,
+        "last100": 0.0051733088796027
+      },
+      "gradient_norm": {
+        "mean": 0.014538638037629425,
+        "last100": 0.014900129898451268
+      },
+      "optimizer_update_l2": {
+        "mean": 0.07009875015914441,
+        "last100": 0.07183132603764535
+      },
+      "occupancy_mean": [
+        0.12922321170545184,
+        0.6777729451954365,
+        0.025040178038412707,
+        0.03412818826542934,
+        0.02243877504603006,
+        0.09049170716741355,
+        0.0209049740190967
+      ],
+      "components_last100": {
+        "height": -569.168794708252,
+        "pitch": -196.92270317077637,
+        "velocity": 175.88839500427247
+      }
+    }
+  },
+  "checkpoints": {
+    "A": {
+      "0": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/A/step_0000.pt",
+        "bytes": 109628730,
+        "sha256": "180869c4c9daf590954b8efe4a93c9710fe6c69960002c4c36ed96011025d193"
+      },
+      "100": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/A/step_0100.pt",
+        "bytes": 219257540,
+        "sha256": "5698a52370a560db1676130fef5e7a51c190bdb42afdd0ac7234302463ab9ace"
+      },
+      "300": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/A/step_0300.pt",
+        "bytes": 219257540,
+        "sha256": "a2897fe33424bad0caa29fdc8a6f4ad6587da16cfa20e8ede21719ad784f9c36"
+      },
+      "500": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/A/step_0500.pt",
+        "bytes": 219257540,
+        "sha256": "c8c5644fe33f7b85098a0d42338f6399cdef35cca3727a7e6a76dc2993bb5075"
+      },
+      "1000": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/A/step_1000.pt",
+        "bytes": 219257540,
+        "sha256": "10aa327e4bd897988042fb1d01ada2e7d89db05086c146b535ee12455fe3f386"
+      }
+    },
+    "B": {
+      "0": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/B/step_0000.pt",
+        "bytes": 109628730,
+        "sha256": "c709eb1a99729960e0f97d96c799e31f71b5bfe86f6d6f638399de1865d590e2"
+      },
+      "100": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/B/step_0100.pt",
+        "bytes": 219257604,
+        "sha256": "d367d745d49472e96974069b2f4e2ab7ee572d11d7098f0a265813d93e1a4992"
+      },
+      "300": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/B/step_0300.pt",
+        "bytes": 219257604,
+        "sha256": "c4a16055c997e7acacc7a19347519de651cdfde304dada7ab470f7fd01170e7b"
+      },
+      "500": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/B/step_0500.pt",
+        "bytes": 219257604,
+        "sha256": "d74eae4b2240c218b9c1da812aae3b333d773784dbf0eef6107e8c05b46088f2"
+      },
+      "1000": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/B/step_1000.pt",
+        "bytes": 219257604,
+        "sha256": "a51eb0f42549a9039a30b737c134bcb2c7af42a4540de5ea293f2a9a4e4db152"
+      }
+    },
+    "C": {
+      "0": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/C/step_0000.pt",
+        "bytes": 109628730,
+        "sha256": "9efb4a0b2bd126a56e304267562a25b71f9fc770b5a86f305c9c5197dc8b0bfd"
+      },
+      "100": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/C/step_0100.pt",
+        "bytes": 219257604,
+        "sha256": "a01eb9b64f14ec42ce0fee8986e8030eed9d3a358536a554fdfd66cb98410fa5"
+      },
+      "300": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/C/step_0300.pt",
+        "bytes": 219257604,
+        "sha256": "27f3eec5c8930a14047ccf0e191f050d3b1efeccca3d486b3701101bda970a0c"
+      },
+      "500": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/C/step_0500.pt",
+        "bytes": 219257604,
+        "sha256": "a00bdff197e501cbcdb7ddafc7b14638293043d33d237a59d3b4cf39be34cc5f"
+      },
+      "1000": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/C/step_1000.pt",
+        "bytes": 219257604,
+        "sha256": "47cd0d8aeddfe43bda39ec9729998e56e9b2fa76613f9ee759d76cd5ef198905"
+      }
+    },
+    "D": {
+      "0": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/D/step_0000.pt",
+        "bytes": 109628730,
+        "sha256": "759dcfbeee9d03488ff01bbeb0f34461638a8d240e16da596aecc8a3374f69d7"
+      },
+      "100": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/D/step_0100.pt",
+        "bytes": 219257604,
+        "sha256": "173cc51c301961cec9e504c57284bc619be1f3355b12e1ef14ac989c7cfed1da"
+      },
+      "300": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/D/step_0300.pt",
+        "bytes": 219257604,
+        "sha256": "6d8837bf5b47ba0619080735d9f3de5df6028b4e8a03c120aa258a3013a6f97c"
+      },
+      "500": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/D/step_0500.pt",
+        "bytes": 219257604,
+        "sha256": "97111d32765bb3cf5b6b9b98de06cab5563da87fa1c917962aa41eb6bb54dddb"
+      },
+      "1000": {
+        "path": "/disk3/jaehoon/velocity_gated_physics_training_20261220/D/step_1000.pt",
+        "bytes": 219257604,
+        "sha256": "f182dc767f84bbd1b963dc6787acd8eee273c16e0d5c7a804f7dc4e73a11ee9e"
+      }
+    }
+  }
+}
