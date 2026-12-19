@@ -1,0 +1,40 @@
+{
+  "checkpoints": {
+    "base": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+      "bytes": 4863641846
+    },
+    "p0": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+      "sha256": "ce82a5640218015639f524bad4da739a49935ea8087adb4c62bde0ee46e4cc6a",
+      "bytes": 220103532
+    },
+    "p3": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt",
+      "sha256": "e7d098313a608faf622d05f18e5ff18906de0429f5ac85b81c7497d980e65e9f",
+      "bytes": 26543424
+    },
+    "p3_config": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/p3_corrected_config.json",
+      "sha256": "9bc98120742626f5518998f415caba968c9a445636ebe057b4387179e1fc567f",
+      "bytes": 1114
+    },
+    "j3": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt",
+      "sha256": "5f4dfad3710ceb1d841b3ba9fac80ee7cbf349c3d1ae6a1deb0117445adfbcb5",
+      "bytes": 1879121029
+    },
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "bytes": 226090326
+    },
+    "released": {
+      "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+      "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+      "bytes": 4694250651
+    }
+  },
+  "base_commit": "1ec24606a8c73ee26668e3579d4abd62dc4bea07"
+}

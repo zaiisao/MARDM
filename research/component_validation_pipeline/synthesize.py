@@ -1,0 +1,133 @@
+"""Source-clustered residual distributions, paired effects and reference-curve figures."""
+import csv,gzip,sys,glob,math
+from collections import defaultdict
+from common import *
+from cv_stats import ci
+from physical import NAMES
+from scipy import stats
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+SPEED={10,11,12}
+def dist(v,code):
+ return stats.rayleigh(scale=1/math.sqrt((4-math.pi)/2)) if False else None
+def describe(a,code):
+ # Columns source, residual, episode, value, target mean, target SD
+ v=a[:,3].astype(float);mu=a[:,4].astype(float);sd=a[:,5].astype(float)
+ z=(v-mu)/sd
+ if code in SPEED:
+  scale=sd/math.sqrt((4-math.pi)/2);u=stats.rayleigh.cdf(v,scale=scale)
+  nll=-stats.rayleigh.logpdf(np.maximum(v,1e-12),scale=scale)
+ else:
+  u=stats.norm.cdf(z);nll=-stats.norm.logpdf(v,loc=mu,scale=sd)
+ cover=(u>=.025)&(u<=.975);tail=(u<.0013499)|(u>.9986501)
+ ids=np.unique(a[:,0]).astype(int)
+ per=[]
+ for i in ids:
+  q=a[:,0]==i
+  per.append(dict(source=int(i),mean=float(v[q].mean()),variance=float(v[q].var()),
+   zmean=float(z[q].mean()),zsecond=float((z[q]**2).mean()),coverage=float(cover[q].mean()),
+   tail=float(tail[q].mean()),nll=float(nll[q].mean()),count=int(q.sum())))
+ # Episode keys include source, since episode IDs are local.
+ keys=np.stack([a[:,0],a[:,2]],1);_,inv=np.unique(keys,axis=0,return_inverse=True)
+ count=np.bincount(inv);avg=np.bincount(inv,weights=v)/count
+ within=float(np.mean((v-avg[inv])**2));between=float(np.mean((avg[inv]-v.mean())**2))
+ summary=dict(observations=len(v),sources=len(ids),episodes=len(count),target_mean=float(mu.mean()),
+  target_sd=float(sd.mean()),mean=float(v.mean()),variance=float(v.var()),standardized_mean=float(z.mean()),
+  standardized_sd=float(z.std()),quantiles=np.quantile(v,[.01,.025,.1,.5,.9,.975,.99]).tolist(),
+  source_mean=ci([r['mean'] for r in per]),source_zmean=ci([r['zmean'] for r in per]),
+  coverage=ci([r['coverage'] for r in per]),tail=ci([r['tail'] for r in per]),
+  nll=ci([r['nll'] for r in per]),within_episode_variance=within,between_episode_variance=between)
+ return summary,per
+def read_levels():
+ levels={}
+ for name in ('recorded_24','ae_24','recorded_64','ae_64'):
+  levels[name]=np.load(STORE/f'{name}.npz')['observations']
+ for model in ('P0','J3'):
+  for t in (0,10,25,40,49):
+   files=sorted(STORE.glob(f'teacher_{model}_t{t}_*.npz'))
+   if files:levels[f'teacher_{model}_t{t}']=np.concatenate([np.load(f)['observations'] for f in files])
+ for folder in sorted(STORE.glob('gen_*')):
+  if not (folder/'complete.json').exists():continue
+  files=sorted(folder.glob('batch_*.npz'))
+  if not files:continue
+  if folder.name.endswith('_trace'):
+   zs=[dict(np.load(f)) for f in files]
+   for k,name in enumerate(zs[0]['trace_names']):
+    levels[folder.name+'_'+str(name)]=np.concatenate([z[f'trace_{k}'] for z in zs])
+  else:levels[folder.name]=np.concatenate([np.load(f)['observations'] for f in files])
+ return levels
+def figures(levels):
+ out=HERE/'figures';out.mkdir(exist_ok=True)
+ names=['recorded_24','ae_24','teacher_P0_t25','gen_24_P0_correct_cfg1_d0_trace_mar8_t25_xstart','gen_24_P0_correct_cfg1_d0']
+ names=[n for n in names if n in levels]
+ for code,label in enumerate(NAMES):
+  fig,axes=plt.subplots(3,len(names),figsize=(3.15*len(names),8),squeeze=False)
+  for col,name in enumerate(names):
+   a=levels[name];a=a[a[:,1]==code]
+   if not len(a):continue
+   z=(a[:,3]-a[:,4])/a[:,5];z=np.sort(z)
+   if len(z)>10000:z=z[np.linspace(0,len(z)-1,10000).astype(int)]
+   if code in SPEED:
+    scale=1/math.sqrt((4-math.pi)/2)
+    ref=stats.rayleigh(loc=-math.sqrt(math.pi/2)*scale,scale=scale)
+   else:ref=stats.norm()
+   lo,hi=np.quantile(z,[.005,.995]);lo=min(lo,ref.ppf(.005));hi=max(hi,ref.ppf(.995))
+   xx=np.linspace(lo,hi,300)
+   axes[0,col].hist(z,bins=50,range=(lo,hi),density=True,alpha=.55)
+   axes[0,col].plot(xx,ref.pdf(xx),'r');axes[0,col].set_title(name.replace('gen_24_','').replace('_','\n'),fontsize=8)
+   p=(np.arange(len(z))+.5)/len(z)
+   axes[1,col].plot(ref.ppf(p),z,'.',ms=1);axes[1,col].plot(xx,xx,'r',lw=1)
+   axes[2,col].plot(z,p,label='empirical');axes[2,col].plot(xx,ref.cdf(xx),'r',label='reference')
+  for i,title in enumerate(('Density','Q–Q','ECDF')):axes[i,0].set_ylabel(title)
+  fig.suptitle(label+' · standardized by virtual target');fig.tight_layout()
+  fig.savefig(out/f'{label}.png',dpi=125);plt.close(fig)
+def motion_effects():
+ out={}
+ for folder in sorted(STORE.glob('gen_*')):
+  if not (folder/'complete.json').exists() or folder.name.endswith('_trace'):continue
+  rows=[]
+  for file in sorted(folder.glob('batch_*.npz')):
+   a=dict(np.load(file));base=json.loads(str(a['movement']))
+   for i,r in zip(a['indices'],base):rows.append(dict(source=int(i),**r))
+  off=folder/'offline.json'
+  if off.exists():
+   other={r['source']:r for r in json.loads(off.read_text())}
+   for r in rows:r.update({k:v for k,v in other[r['source']].items() if k not in ('source','inferred_path')})
+  out[folder.name]=rows
+ return out
+def paired(rows):
+ summary={};effects={}
+ for name,rr in rows.items():
+  keys=set().union(*(r.keys() for r in rr))-{'source'}
+  summary[name]={k:ci([r.get(k) for r in rr]) for k in keys}
+ for name,rr in rows.items():
+  if '_P0_' not in name:continue
+  for comp in [name.replace('_P0_','_J3_'),name.replace('cfg1_','cfg4.5_') if 'cfg1_' in name else '',
+               name.replace('_correct_','_shifted_') if '_correct_' in name else '']:
+   if comp not in rows:continue
+   a={r['source']:r for r in rr};b={r['source']:r for r in rows[comp]}
+   keys=set.intersection(*(set(r) for r in rr))&set.intersection(*(set(r) for r in rows[comp]))-{'source'}
+   effects[comp+' minus '+name]={k:ci([b[i][k]-a[i][k] for i in a.keys()&b.keys()
+    if isinstance(a[i][k],(int,float)) and isinstance(b[i][k],(int,float))]) for k in keys}
+ return summary,effects
+def main():
+ levels=read_levels();summary={};perpath=STORE/'residual_per_source.csv.gz'
+ with gzip.open(perpath,'wt',newline='') as f:
+  w=csv.writer(f);w.writerow(['level','residual','source','mean','variance','zmean','zsecond','coverage','tail','nll','count'])
+  for level,a in levels.items():
+   summary[level]={}
+   for code,label in enumerate(NAMES):
+    sub=a[a[:,1]==code]
+    if not len(sub):continue
+    s,per=describe(sub,code);summary[level][label]=s
+    for r in per:w.writerow([level,label,*[r[k] for k in ('source','mean','variance','zmean','zsecond','coverage','tail','nll','count')]])
+ dump(HERE/'results'/'physical_distributions.json',summary)
+ rows=motion_effects();s,e=paired(rows)
+ dump(HERE/'results'/'motion_summary.json',s);dump(HERE/'results'/'paired_effects.json',e)
+ with gzip.open(HERE/'results'/'per_motion.json.gz','wt') as f:json.dump(rows,f,allow_nan=False)
+ figures(levels)
+ dump(STORE/'synthesis_complete.json',dict(levels=len(levels),generation_settings=len(rows),per_source=str(perpath)))
+ print('synthesis',len(levels),len(rows),flush=True)
+if __name__=='__main__':main()

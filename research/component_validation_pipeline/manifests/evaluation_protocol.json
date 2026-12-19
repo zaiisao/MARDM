@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "seed": 2026121901,
+  "base_commit": "1ec24606a8c73ee26668e3579d4abd62dc4bea07",
+  "diagnostic_sources": 24,
+  "confirmation_sources": 64,
+  "strata": [
+    "standing",
+    "walking",
+    "running",
+    "jumping",
+    "dancing",
+    "sliding",
+    "unilateral",
+    "stairs"
+  ],
+  "bootstrap_resamples": 2000,
+  "generation": {
+    "mar": 18,
+    "ddpm_steps": 50,
+    "cfg": [
+      1,
+      4.5
+    ],
+    "temperature": 1,
+    "draws": 2
+  },
+  "teacher": {
+    "timesteps": [
+      0,
+      10,
+      25,
+      40,
+      49
+    ],
+    "mask_fractions": [
+      0.5,
+      1.0
+    ]
+  },
+  "prior_draws": 8,
+  "geometry_draws": 16,
+  "timing_screen_seconds": 0.1,
+  "movement_warning_fraction": 0.1,
+  "geometry_validity": "finite positive Cholesky and nondegenerate finite support frame; anatomical bounds described relative to anatomical population, no independent ground truth",
+  "conditional_advantage": "paired correct versus shifted MSE greater than zero with 95% source bootstrap interval excluding zero",
+  "timing": "nearest same-direction contact event, missing event penalty 0.5 seconds; target <=0.1 seconds",
+  "physical": "report standardized bias, SD, 95% coverage and >3 SD tails; Gaussian reference is a virtual likelihood, not a mandated generated marginal",
+  "screen": "provisional only, compare physical bias/spread/coverage/tails jointly; independent labels required for contact PASS",
+  "movement": "flag >10% reduction in root travel, swing speed or whole-body speed relative to matched control",
+  "splits": "HumanML3D validation, canonical IDs strip mirror prefix M; deterministic hash selection independent of model outputs",
+  "uncertainty": "paired source bootstrap after averaging draws; no frame-level independence",
+  "budget_hours": 8,
+  "reserve_minutes": 30
+}

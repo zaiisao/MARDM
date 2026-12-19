@@ -1,0 +1,724 @@
+{
+  "diagnostic": [
+    {
+      "id": "001212",
+      "source_id": "001212",
+      "category": "standing",
+      "caption": "a person stands with left foot in front of right, leans the upper body to the right awkwardly, then straightens the upper body.",
+      "frames": 96,
+      "start": 0
+    },
+    {
+      "id": "000531",
+      "source_id": "000531",
+      "category": "standing",
+      "caption": "someone moving his left hand while standing",
+      "frames": 68,
+      "start": 0
+    },
+    {
+      "id": "012508",
+      "source_id": "012508",
+      "category": "standing",
+      "caption": "a person is creeping forward with both arms bent and hands at chest-level, then looks around and stands up straight but unsteadily.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M002147",
+      "source_id": "002147",
+      "category": "walking",
+      "caption": "a person walks slowly backward.",
+      "frames": 172,
+      "start": 0
+    },
+    {
+      "id": "007654",
+      "source_id": "007654",
+      "category": "walking",
+      "caption": "half moon walk in anticlockwise direction",
+      "frames": 100,
+      "start": 0
+    },
+    {
+      "id": "M005095",
+      "source_id": "005095",
+      "category": "walking",
+      "caption": "a person walks in a forward motion",
+      "frames": 68,
+      "start": 0
+    },
+    {
+      "id": "M001048",
+      "source_id": "001048",
+      "category": "running",
+      "caption": "a man is running in a circular motion.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "010852",
+      "source_id": "010852",
+      "category": "running",
+      "caption": "a person runs and then turns to do a cartwheel.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "008984",
+      "source_id": "008984",
+      "category": "running",
+      "caption": "a figure runs in place effortlessly.",
+      "frames": 92,
+      "start": 0
+    },
+    {
+      "id": "M010479",
+      "source_id": "010479",
+      "category": "jumping",
+      "caption": "a person raised left and right hand while jumping",
+      "frames": 160,
+      "start": 0
+    },
+    {
+      "id": "011022",
+      "source_id": "011022",
+      "category": "jumping",
+      "caption": "a man makes several small jumps and then large jumps.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "009058",
+      "source_id": "009058",
+      "category": "jumping",
+      "caption": "someone jumps into the air and does spinning twist in the air.",
+      "frames": 80,
+      "start": 0
+    },
+    {
+      "id": "M013041",
+      "source_id": "013041",
+      "category": "dancing",
+      "caption": "the person is dancing around",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "003464",
+      "source_id": "003464",
+      "category": "dancing",
+      "caption": "a person is doing the macarena dance.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M012187",
+      "source_id": "012187",
+      "category": "dancing",
+      "caption": "a man holds his hands together in front of his chest, before dancing forward and moving his hands in small circles in front of his body.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "010052",
+      "source_id": "010052",
+      "category": "sliding",
+      "caption": "the person moves uses their right hand to slide something to the right and then something down and then reaches forward.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M006150",
+      "source_id": "006150",
+      "category": "sliding",
+      "caption": "the person stands still and shuffles their feet for a little.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "009103",
+      "source_id": "009103",
+      "category": "sliding",
+      "caption": "a person walks forward, the quickly shuffles to the right.",
+      "frames": 100,
+      "start": 0
+    },
+    {
+      "id": "009230",
+      "source_id": "009230",
+      "category": "unilateral",
+      "caption": "a person steps forward onto a structure with their arms straight out from their sides,  one foot in front of the other as if they trying to balance themselves, then they step off the structure again.",
+      "frames": 152,
+      "start": 0
+    },
+    {
+      "id": "006848",
+      "source_id": "006848",
+      "category": "unilateral",
+      "caption": "a man walks forwards, spins around anti-clockwise on one leg and walks the other way.",
+      "frames": 140,
+      "start": 0
+    },
+    {
+      "id": "005341",
+      "source_id": "005341",
+      "category": "unilateral",
+      "caption": "person side steps one leg infront of another side on then walks forward long strides",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "005694",
+      "source_id": "005694",
+      "category": "stairs",
+      "caption": "a person steps up, then takes a few steps forward, before finally stepping down.",
+      "frames": 136,
+      "start": 0
+    },
+    {
+      "id": "M013763",
+      "source_id": "013763",
+      "category": "stairs",
+      "caption": "a person walks down stairs.",
+      "frames": 88,
+      "start": 0
+    },
+    {
+      "id": "M002107",
+      "source_id": "002107",
+      "category": "stairs",
+      "caption": "someone seems to be coming down the stairs",
+      "frames": 196,
+      "start": 0
+    }
+  ],
+  "confirmation": [
+    {
+      "id": "001212",
+      "source_id": "001212",
+      "category": "standing",
+      "caption": "a person stands with left foot in front of right, leans the upper body to the right awkwardly, then straightens the upper body.",
+      "frames": 96,
+      "start": 0
+    },
+    {
+      "id": "000531",
+      "source_id": "000531",
+      "category": "standing",
+      "caption": "someone moving his left hand while standing",
+      "frames": 68,
+      "start": 0
+    },
+    {
+      "id": "012508",
+      "source_id": "012508",
+      "category": "standing",
+      "caption": "a person is creeping forward with both arms bent and hands at chest-level, then looks around and stands up straight but unsteadily.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M007429",
+      "source_id": "007429",
+      "category": "standing",
+      "caption": "a person standing throws something.",
+      "frames": 88,
+      "start": 0
+    },
+    {
+      "id": "M003470",
+      "source_id": "003470",
+      "category": "standing",
+      "caption": "a figure kneels with the support of arms.",
+      "frames": 124,
+      "start": 0
+    },
+    {
+      "id": "M010213",
+      "source_id": "010213",
+      "category": "standing",
+      "caption": "a standing person gently sways back and forth from right foot to left foot.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M010016",
+      "source_id": "010016",
+      "category": "standing",
+      "caption": "a person who is standing with his hands down by his sides raises his right hand and scrubs his stomach.",
+      "frames": 88,
+      "start": 0
+    },
+    {
+      "id": "M012267",
+      "source_id": "012267",
+      "category": "standing",
+      "caption": "a standing person does forearm lifts twice in place.",
+      "frames": 160,
+      "start": 0
+    },
+    {
+      "id": "M002147",
+      "source_id": "002147",
+      "category": "walking",
+      "caption": "a person walks slowly backward.",
+      "frames": 172,
+      "start": 0
+    },
+    {
+      "id": "007654",
+      "source_id": "007654",
+      "category": "walking",
+      "caption": "half moon walk in anticlockwise direction",
+      "frames": 100,
+      "start": 0
+    },
+    {
+      "id": "M005095",
+      "source_id": "005095",
+      "category": "walking",
+      "caption": "a person walks in a forward motion",
+      "frames": 68,
+      "start": 0
+    },
+    {
+      "id": "008973",
+      "source_id": "008973",
+      "category": "walking",
+      "caption": "a man walks forward slowly.",
+      "frames": 132,
+      "start": 0
+    },
+    {
+      "id": "000317",
+      "source_id": "000317",
+      "category": "walking",
+      "caption": "a person walks forward then turns around and walks back",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "014330",
+      "source_id": "014330",
+      "category": "walking",
+      "caption": "a person walks several steps backwards.",
+      "frames": 104,
+      "start": 0
+    },
+    {
+      "id": "M012044",
+      "source_id": "012044",
+      "category": "walking",
+      "caption": "a man stands straight up with his arms down to his sides and walks in a counter counterclockwise circle.",
+      "frames": 152,
+      "start": 0
+    },
+    {
+      "id": "M009535",
+      "source_id": "009535",
+      "category": "walking",
+      "caption": "the figure walks forward and appears to be wiping it's feet off",
+      "frames": 172,
+      "start": 0
+    },
+    {
+      "id": "M001048",
+      "source_id": "001048",
+      "category": "running",
+      "caption": "a man is running in a circular motion.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "010852",
+      "source_id": "010852",
+      "category": "running",
+      "caption": "a person runs and then turns to do a cartwheel.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "008984",
+      "source_id": "008984",
+      "category": "running",
+      "caption": "a figure runs in place effortlessly.",
+      "frames": 92,
+      "start": 0
+    },
+    {
+      "id": "011199",
+      "source_id": "011199",
+      "category": "running",
+      "caption": "someone starts running across the street",
+      "frames": 84,
+      "start": 0
+    },
+    {
+      "id": "M007577",
+      "source_id": "007577",
+      "category": "running",
+      "caption": "a person runs forward and then picks something up in both arms and walks back",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M010405",
+      "source_id": "010405",
+      "category": "running",
+      "caption": "person is running back and forth",
+      "frames": 180,
+      "start": 0
+    },
+    {
+      "id": "M007960",
+      "source_id": "007960",
+      "category": "running",
+      "caption": "a man runs forward several steps, stopping in a standing position.",
+      "frames": 48,
+      "start": 0
+    },
+    {
+      "id": "M005359",
+      "source_id": "005359",
+      "category": "running",
+      "caption": "a man jogs briefly then stops.",
+      "frames": 84,
+      "start": 0
+    },
+    {
+      "id": "M010479",
+      "source_id": "010479",
+      "category": "jumping",
+      "caption": "a person raised left and right hand while jumping",
+      "frames": 160,
+      "start": 0
+    },
+    {
+      "id": "011022",
+      "source_id": "011022",
+      "category": "jumping",
+      "caption": "a man makes several small jumps and then large jumps.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "009058",
+      "source_id": "009058",
+      "category": "jumping",
+      "caption": "someone jumps into the air and does spinning twist in the air.",
+      "frames": 80,
+      "start": 0
+    },
+    {
+      "id": "011032",
+      "source_id": "011032",
+      "category": "jumping",
+      "caption": "a person jumps around in a circle clockwise then counter clockwise.",
+      "frames": 108,
+      "start": 0
+    },
+    {
+      "id": "005275",
+      "source_id": "005275",
+      "category": "jumping",
+      "caption": "a man jumps up with his whole body.",
+      "frames": 64,
+      "start": 0
+    },
+    {
+      "id": "005573",
+      "source_id": "005573",
+      "category": "jumping",
+      "caption": "the sim is standing than kicks twice with their right foot, before doing a jumping back kick.",
+      "frames": 180,
+      "start": 0
+    },
+    {
+      "id": "M012477",
+      "source_id": "012477",
+      "category": "jumping",
+      "caption": "a person bends to a squat, then jumps forward.",
+      "frames": 80,
+      "start": 0
+    },
+    {
+      "id": "M002273",
+      "source_id": "002273",
+      "category": "jumping",
+      "caption": "a person jumps and spins and then steps one back",
+      "frames": 120,
+      "start": 0
+    },
+    {
+      "id": "M013041",
+      "source_id": "013041",
+      "category": "dancing",
+      "caption": "the person is dancing around",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "003464",
+      "source_id": "003464",
+      "category": "dancing",
+      "caption": "a person is doing the macarena dance.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M012187",
+      "source_id": "012187",
+      "category": "dancing",
+      "caption": "a man holds his hands together in front of his chest, before dancing forward and moving his hands in small circles in front of his body.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "003202",
+      "source_id": "003202",
+      "category": "dancing",
+      "caption": "the stick figure is in a squat postition dancing.",
+      "frames": 52,
+      "start": 0
+    },
+    {
+      "id": "M010182",
+      "source_id": "010182",
+      "category": "dancing",
+      "caption": "person is doing a dance",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M007635",
+      "source_id": "007635",
+      "category": "dancing",
+      "caption": "the person just did a ballet twirl.",
+      "frames": 120,
+      "start": 0
+    },
+    {
+      "id": "005264",
+      "source_id": "005264",
+      "category": "dancing",
+      "caption": "a figure dances ballet elegantly",
+      "frames": 172,
+      "start": 0
+    },
+    {
+      "id": "009088",
+      "source_id": "009088",
+      "category": "dancing",
+      "caption": "a person walks a few steps forward and then starts dancing as if with a partner and then turns to the right.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "010052",
+      "source_id": "010052",
+      "category": "sliding",
+      "caption": "the person moves uses their right hand to slide something to the right and then something down and then reaches forward.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M006150",
+      "source_id": "006150",
+      "category": "sliding",
+      "caption": "the person stands still and shuffles their feet for a little.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "009103",
+      "source_id": "009103",
+      "category": "sliding",
+      "caption": "a person walks forward, the quickly shuffles to the right.",
+      "frames": 100,
+      "start": 0
+    },
+    {
+      "id": "005876",
+      "source_id": "005876",
+      "category": "sliding",
+      "caption": "person slides to the right.",
+      "frames": 180,
+      "start": 0
+    },
+    {
+      "id": "003315",
+      "source_id": "003315",
+      "category": "sliding",
+      "caption": "the motion seems similar to an axel twist in ice skating",
+      "frames": 72,
+      "start": 0
+    },
+    {
+      "id": "001742",
+      "source_id": "001742",
+      "category": "sliding",
+      "caption": "a person kicks with their right leg, does a jig with both feet, and slides forward and kicks with each foot.",
+      "frames": 96,
+      "start": 0
+    },
+    {
+      "id": "M012478",
+      "source_id": "012478",
+      "category": "sliding",
+      "caption": "a character shuffles towards camera and proceeds to dances around  in a counterclockwise circle.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "M001305",
+      "source_id": "001305",
+      "category": "sliding",
+      "caption": "he walks then shuffles his leg",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "009230",
+      "source_id": "009230",
+      "category": "unilateral",
+      "caption": "a person steps forward onto a structure with their arms straight out from their sides,  one foot in front of the other as if they trying to balance themselves, then they step off the structure again.",
+      "frames": 152,
+      "start": 0
+    },
+    {
+      "id": "006848",
+      "source_id": "006848",
+      "category": "unilateral",
+      "caption": "a man walks forwards, spins around anti-clockwise on one leg and walks the other way.",
+      "frames": 140,
+      "start": 0
+    },
+    {
+      "id": "005341",
+      "source_id": "005341",
+      "category": "unilateral",
+      "caption": "person side steps one leg infront of another side on then walks forward long strides",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "002952",
+      "source_id": "002952",
+      "category": "unilateral",
+      "caption": "person walking forward one foot at a time",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "013260",
+      "source_id": "013260",
+      "category": "unilateral",
+      "caption": "a person walks forward carefully, placing one foot in front of the other in a line, almost loses his balance, but recovers and keeps walking.",
+      "frames": 64,
+      "start": 0
+    },
+    {
+      "id": "009165",
+      "source_id": "009165",
+      "category": "unilateral",
+      "caption": "a man walks in a straight line leading off with his right foot, replaces one foot in front of the while extending his arms to his side, he then turns towards his and walks a few more steps.",
+      "frames": 128,
+      "start": 0
+    },
+    {
+      "id": "M000814",
+      "source_id": "000814",
+      "category": "unilateral",
+      "caption": "person jumps forward diagonally with one leg at a time.",
+      "frames": 96,
+      "start": 0
+    },
+    {
+      "id": "001836",
+      "source_id": "001836",
+      "category": "unilateral",
+      "caption": "a person is sitting with one leg crossed, then switches and crosses the other leg.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "005694",
+      "source_id": "005694",
+      "category": "stairs",
+      "caption": "a person steps up, then takes a few steps forward, before finally stepping down.",
+      "frames": 136,
+      "start": 0
+    },
+    {
+      "id": "M013763",
+      "source_id": "013763",
+      "category": "stairs",
+      "caption": "a person walks down stairs.",
+      "frames": 88,
+      "start": 0
+    },
+    {
+      "id": "M002107",
+      "source_id": "002107",
+      "category": "stairs",
+      "caption": "someone seems to be coming down the stairs",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "004078",
+      "source_id": "004078",
+      "category": "stairs",
+      "caption": "the man walks up and down 2 steps then around them to sit on the stairs.",
+      "frames": 196,
+      "start": 0
+    },
+    {
+      "id": "004304",
+      "source_id": "004304",
+      "category": "stairs",
+      "caption": "a person walks backwards down stairs.",
+      "frames": 164,
+      "start": 0
+    },
+    {
+      "id": "002589",
+      "source_id": "002589",
+      "category": "stairs",
+      "caption": "a person walks up and then down stairs",
+      "frames": 188,
+      "start": 0
+    },
+    {
+      "id": "009298",
+      "source_id": "009298",
+      "category": "stairs",
+      "caption": "a person walks forward down the stairs.",
+      "frames": 148,
+      "start": 0
+    },
+    {
+      "id": "003649",
+      "source_id": "003649",
+      "category": "stairs",
+      "caption": "robot walking up the stairs, turned back and then walk down the stairs.",
+      "frames": 196,
+      "start": 0
+    }
+  ],
+  "counts": {
+    "standing": 22,
+    "walking": 38,
+    "running": 26,
+    "jumping": 30,
+    "dancing": 18,
+    "sliding": 15,
+    "unilateral": 11,
+    "stairs": 21
+  },
+  "train_overlap": 0,
+  "train_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+  "val_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+  "selection": "hash rank within strata; raw full clip truncated to 196 and multiple of 4"
+}

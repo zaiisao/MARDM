@@ -1,0 +1,9 @@
+{
+  "coordinates": "HumanML3D native 67D RIC, denormalize with train Mean/Std, 22 world joints, Y up, 20 Hz",
+  "geometry": "6 ankle-to-toe and perpendicular-up offsets per foot in foot lengths",
+  "states": "production seven states, temporal FFBS, fixed source paths for comparisons",
+  "masks": "valid frames only, lengths multiples of 4",
+  "seed": 2026121901,
+  "source": "HumanML3D validation; source-level train exclusion; historical 256 panel plus caption-selected special strata",
+  "independent_contact_truth": false
+}
