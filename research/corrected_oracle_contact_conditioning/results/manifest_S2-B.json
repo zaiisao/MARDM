@@ -1,0 +1,34 @@
+{
+  "ckpt": "S2-B",
+  "meta": {
+    "ckpt_path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "ckpt_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "missing_keys_count": 304,
+    "unexpected_keys_count": 0,
+    "attention_mode": "global (historical S2-B)",
+    "posterior_source": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt",
+    "fitted_scales": {
+      "air_height_mean": 0.11627032607793808,
+      "air_height_sd": 0.06904780864715576,
+      "contact_height_sd": 0.025327127426862717,
+      "flat_pitch_sd": 0.1021789163351059,
+      "other_pitch_mean": -0.42652711272239685,
+      "other_pitch_sd": 0.29854923486709595,
+      "stick_speed_sd": 0.06040006875991821,
+      "slide_speed_sd": 0.2212247997522354,
+      "free_speed_sd": 0.4994964897632599
+    }
+  },
+  "artifacts": {
+    "standing_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/standing_cfg1.0.npz",
+    "standing_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/standing_cfg4.5.npz",
+    "walking_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/walking_cfg1.0.npz",
+    "walking_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/walking_cfg4.5.npz",
+    "running_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/running_cfg1.0.npz",
+    "running_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/running_cfg4.5.npz",
+    "jumping_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/jumping_cfg1.0.npz",
+    "jumping_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/jumping_cfg4.5.npz",
+    "sliding_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/sliding_cfg1.0.npz",
+    "sliding_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/S2-B/sliding_cfg4.5.npz"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "ckpt": "Corrected_J3",
+  "meta": {
+    "ckpt_path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt",
+    "ckpt_sha256": "5f4dfad3710ceb1d841b3ba9fac80ee7cbf349c3d1ae6a1deb0117445adfbcb5",
+    "base_p0_path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+    "unexpected_keys_count": 0,
+    "attention_mode": "aligned_local",
+    "posterior_source": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt::posterior",
+    "fitted_scales": {
+      "air_height_mean": 0.11630340665578842,
+      "air_height_sd": 0.06906537711620331,
+      "contact_height_sd": 0.025306643918156624,
+      "flat_pitch_sd": 0.1020965576171875,
+      "other_pitch_mean": -0.42721647024154663,
+      "other_pitch_sd": 0.29870685935020447,
+      "stick_speed_sd": 0.06035502254962921,
+      "slide_speed_sd": 0.22128897905349731,
+      "free_speed_sd": 0.49973928928375244
+    }
+  },
+  "artifacts": {
+    "standing_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/standing_cfg1.0.npz",
+    "standing_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/standing_cfg4.5.npz",
+    "walking_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/walking_cfg1.0.npz",
+    "walking_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/walking_cfg4.5.npz",
+    "running_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/running_cfg1.0.npz",
+    "running_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/running_cfg4.5.npz",
+    "jumping_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/jumping_cfg1.0.npz",
+    "jumping_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/jumping_cfg4.5.npz",
+    "sliding_cfg1.0": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/sliding_cfg1.0.npz",
+    "sliding_cfg4.5": "/disk4/jaehoon/corrected_oracle_artifacts_20261219/Corrected_J3/sliding_cfg4.5.npz"
+  }
+}

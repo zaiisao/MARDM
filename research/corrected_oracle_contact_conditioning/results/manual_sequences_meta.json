@@ -1,0 +1,77 @@
+{
+  "standing": {
+    "shift_frames": 25,
+    "STICK_pct": 100.0,
+    "SLIDE_pct": 0.0,
+    "FREE_pct": 0.0,
+    "state_occ_pct": [
+      0.0,
+      100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "walking": {
+    "shift_frames": 12,
+    "STICK_pct": 50.505050505050505,
+    "SLIDE_pct": 0.0,
+    "FREE_pct": 49.494949494949495,
+    "state_occ_pct": [
+      41.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      9.0,
+      0.0
+    ]
+  },
+  "running": {
+    "shift_frames": 7,
+    "STICK_pct": 21.71717171717172,
+    "SLIDE_pct": 0.0,
+    "FREE_pct": 78.28282828282829,
+    "state_occ_pct": [
+      64.0,
+      28.999999999999996,
+      0.0,
+      0.0,
+      0.0,
+      7.000000000000001,
+      0.0
+    ]
+  },
+  "jumping": {
+    "shift_frames": 25,
+    "STICK_pct": 63.63636363636363,
+    "SLIDE_pct": 0.0,
+    "FREE_pct": 36.36363636363637,
+    "state_occ_pct": [
+      32.0,
+      64.0,
+      0.0,
+      0.0,
+      0.0,
+      4.0,
+      0.0
+    ]
+  },
+  "sliding": {
+    "shift_frames": 25,
+    "STICK_pct": 18.181818181818183,
+    "SLIDE_pct": 81.81818181818183,
+    "FREE_pct": 0.0,
+    "state_occ_pct": [
+      0.0,
+      20.0,
+      80.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

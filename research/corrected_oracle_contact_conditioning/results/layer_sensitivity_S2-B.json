@@ -1,0 +1,232 @@
+{
+  "standing": {
+    "n_geo_blocks": 1,
+    "n_con_blocks": 1,
+    "manual_geo_residual_norm_mean": 0.011162214912474155,
+    "manual_con_residual_norm_mean": 0.020366305485367775,
+    "diffs_vs_manual": {
+      "uncond": {
+        "contact_emb_l2": null,
+        "geo_attn_res_l2_mean": null,
+        "con_attn_res_l2_mean": null,
+        "con_attn_res_l2_per_block": [],
+        "mar_output_l2": 0.02473377250134945,
+        "diff_x0_t25_l2": 0.004501091782003641
+      },
+      "prior": {
+        "contact_emb_l2": 0.015354350209236145,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.0030160110909491777,
+        "con_attn_res_l2_per_block": [
+          0.0030160110909491777
+        ],
+        "mar_output_l2": 0.0030160110909491777,
+        "diff_x0_t25_l2": 0.000601314241066575
+      },
+      "shifted": {
+        "contact_emb_l2": 0.0,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_per_block": [
+          0.0
+        ],
+        "mar_output_l2": 0.0,
+        "diff_x0_t25_l2": 0.0
+      },
+      "shuffled": {
+        "contact_emb_l2": 0.0,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_per_block": [
+          0.0
+        ],
+        "mar_output_l2": 0.0,
+        "diff_x0_t25_l2": 0.0
+      }
+    }
+  },
+  "walking": {
+    "n_geo_blocks": 1,
+    "n_con_blocks": 1,
+    "manual_geo_residual_norm_mean": 0.011910189874470234,
+    "manual_con_residual_norm_mean": 0.00578011991456151,
+    "diffs_vs_manual": {
+      "uncond": {
+        "contact_emb_l2": null,
+        "geo_attn_res_l2_mean": null,
+        "con_attn_res_l2_mean": null,
+        "con_attn_res_l2_per_block": [],
+        "mar_output_l2": 0.01553592924028635,
+        "diff_x0_t25_l2": 0.0013476430904120207
+      },
+      "prior": {
+        "contact_emb_l2": 0.09280145168304443,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.0062665436416864395,
+        "con_attn_res_l2_per_block": [
+          0.0062665436416864395
+        ],
+        "mar_output_l2": 0.0062665436416864395,
+        "diff_x0_t25_l2": 0.0006847401382401586
+      },
+      "shifted": {
+        "contact_emb_l2": 0.14128568768501282,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 9.621908247936517e-07,
+        "con_attn_res_l2_per_block": [
+          9.621908247936517e-07
+        ],
+        "mar_output_l2": 9.621908247936517e-07,
+        "diff_x0_t25_l2": 6.492168154181854e-07
+      },
+      "shuffled": {
+        "contact_emb_l2": 0.1378190815448761,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.0003048692306037992,
+        "con_attn_res_l2_per_block": [
+          0.0003048692306037992
+        ],
+        "mar_output_l2": 0.0003048692306037992,
+        "diff_x0_t25_l2": 3.4672615583986044e-05
+      }
+    }
+  },
+  "running": {
+    "n_geo_blocks": 1,
+    "n_con_blocks": 1,
+    "manual_geo_residual_norm_mean": 0.011429136618971825,
+    "manual_con_residual_norm_mean": 0.009643224067986012,
+    "diffs_vs_manual": {
+      "uncond": {
+        "contact_emb_l2": null,
+        "geo_attn_res_l2_mean": null,
+        "con_attn_res_l2_mean": null,
+        "con_attn_res_l2_per_block": [],
+        "mar_output_l2": 0.016682470217347145,
+        "diff_x0_t25_l2": 0.001569245825521648
+      },
+      "prior": {
+        "contact_emb_l2": 0.12234105914831161,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.019153356552124023,
+        "con_attn_res_l2_per_block": [
+          0.019153356552124023
+        ],
+        "mar_output_l2": 0.019153356552124023,
+        "diff_x0_t25_l2": 0.0027733987662941217
+      },
+      "shifted": {
+        "contact_emb_l2": 0.14570221304893494,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 6.59982833894901e-05,
+        "con_attn_res_l2_per_block": [
+          6.59982833894901e-05
+        ],
+        "mar_output_l2": 6.59982833894901e-05,
+        "diff_x0_t25_l2": 9.765255526872352e-06
+      },
+      "shuffled": {
+        "contact_emb_l2": 0.12274490296840668,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 6.203149678185582e-05,
+        "con_attn_res_l2_per_block": [
+          6.203149678185582e-05
+        ],
+        "mar_output_l2": 6.203149678185582e-05,
+        "diff_x0_t25_l2": 8.229224476963282e-06
+      }
+    }
+  },
+  "jumping": {
+    "n_geo_blocks": 1,
+    "n_con_blocks": 1,
+    "manual_geo_residual_norm_mean": 0.012966958805918694,
+    "manual_con_residual_norm_mean": 0.008082794956862926,
+    "diffs_vs_manual": {
+      "uncond": {
+        "contact_emb_l2": null,
+        "geo_attn_res_l2_mean": null,
+        "con_attn_res_l2_mean": null,
+        "con_attn_res_l2_per_block": [],
+        "mar_output_l2": 0.017200617119669914,
+        "diff_x0_t25_l2": 0.002121469471603632
+      },
+      "prior": {
+        "contact_emb_l2": 0.08781539648771286,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.005743565037846565,
+        "con_attn_res_l2_per_block": [
+          0.005743565037846565
+        ],
+        "mar_output_l2": 0.005743565037846565,
+        "diff_x0_t25_l2": 0.0010312440572306514
+      },
+      "shifted": {
+        "contact_emb_l2": 0.11590385437011719,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 6.733109785272973e-07,
+        "con_attn_res_l2_per_block": [
+          6.733109785272973e-07
+        ],
+        "mar_output_l2": 6.733109785272973e-07,
+        "diff_x0_t25_l2": 8.230633739003679e-07
+      },
+      "shuffled": {
+        "contact_emb_l2": 0.12320944666862488,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.00011990117491222918,
+        "con_attn_res_l2_per_block": [
+          0.00011990117491222918
+        ],
+        "mar_output_l2": 0.00011990117491222918,
+        "diff_x0_t25_l2": 1.8932769307866693e-05
+      }
+    }
+  },
+  "sliding": {
+    "n_geo_blocks": 1,
+    "n_con_blocks": 1,
+    "manual_geo_residual_norm_mean": 0.012206494808197021,
+    "manual_con_residual_norm_mean": 0.009440121240913868,
+    "diffs_vs_manual": {
+      "uncond": {
+        "contact_emb_l2": null,
+        "geo_attn_res_l2_mean": null,
+        "con_attn_res_l2_mean": null,
+        "con_attn_res_l2_per_block": [],
+        "mar_output_l2": 0.017440347000956535,
+        "diff_x0_t25_l2": 0.002181289019063115
+      },
+      "prior": {
+        "contact_emb_l2": 0.07931243628263474,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.008242500014603138,
+        "con_attn_res_l2_per_block": [
+          0.008242500014603138
+        ],
+        "mar_output_l2": 0.008242500014603138,
+        "diff_x0_t25_l2": 0.0012568668462336063
+      },
+      "shifted": {
+        "contact_emb_l2": 0.03836553916335106,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 3.1926492738421075e-07,
+        "con_attn_res_l2_per_block": [
+          3.1926492738421075e-07
+        ],
+        "mar_output_l2": 3.1926492738421075e-07,
+        "diff_x0_t25_l2": 7.236012606881559e-07
+      },
+      "shuffled": {
+        "contact_emb_l2": 0.048312410712242126,
+        "geo_attn_res_l2_mean": 0.0,
+        "con_attn_res_l2_mean": 0.00015764101408421993,
+        "con_attn_res_l2_per_block": [
+          0.00015764101408421993
+        ],
+        "mar_output_l2": 0.00015764101408421993,
+        "diff_x0_t25_l2": 2.2445417926064692e-05
+      }
+    }
+  }
+}
