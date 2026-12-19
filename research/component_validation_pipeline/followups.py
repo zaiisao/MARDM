@@ -60,7 +60,19 @@ def main():
  run('component_summary',[rel+'component_summary.py'],STORE/'component_summary_complete.json')
  run('estimator_summary',[rel+'estimator_summary.py'],STORE/'estimator_summary_complete.json')
  run('synthesis',[rel+'synthesize.py'],STORE/'synthesis_complete.json',cap=7200)
- run('report',[rel+'report.py'],STORE/'report_complete.json',final=True)
+ # Discriminating follow-ups: independent loading labels, synthetic identifiability,
+ # prior coherence, context/initialization/reverse controls and feasible plan execution.
+ for name in ('geometry_identifiability','contact_identifiability','prior_coherence','contact_evidence'):
+  run(name,[rel+'diagnostics/'+name+'.py'],STORE/(name+'_complete.json'),cap=3600)
+ run('sensor_transfer',[rel+'diagnostics/sensor_contact_transfer.py'],STORE/'sensor_contact_transfer_complete.json',cap=3600)
+ for panel in ('diagnostic','new40'):
+  for model in ('P0','J3'):
+   run(f'factorial_{panel}_{model}',[rel+'diagnostics/context_reverse_factorial.py','--model',model,'--panel',panel],
+    STORE/f'factorial_{panel}_{model}'/'complete.json',cap=7200)
+   run(f'feasible_{panel}_{model}',[rel+'diagnostics/feasible_plan_execution.py','--model',model,'--panel',panel],
+    STORE/f'feasible_execution_{panel}_{model}'/'complete.json',cap=7200)
+ run('extended_summary',[rel+'extended_summary.py'],STORE/'extended_summary_complete.json')
+ run('report',[rel+'report.py'],STORE/'report_v2_complete.json',final=True)
  write(statep,state)
  write(HERE/'followup_state.json',state)
 if __name__=='__main__':main()

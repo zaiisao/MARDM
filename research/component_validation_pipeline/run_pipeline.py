@@ -56,7 +56,7 @@ def main():
  if a.phase in ('all','post'):
   remaining=max(0,end-time.monotonic())
   run('followups',[rel+'followups.py','--resume','--budget-hours',str(remaining/3600)],
-      STORE/'report_complete.json',seconds=remaining)
+      STORE/'report_v2_complete.json',seconds=remaining)
  write(statefile,state)
- if (STORE/'report_complete.json').exists():write(HERE/'pipeline_state.json',state)
+ if (STORE/'report_v2_complete.json').exists():write(HERE/'pipeline_state.json',state)
 if __name__=='__main__':main()

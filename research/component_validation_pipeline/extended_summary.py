@@ -1,0 +1,78 @@
+"""Summarize targeted source-matched interventions without rerunning models."""
+from common import *
+from cv_stats import ci
+from collections import defaultdict
+def read(p):return json.loads(Path(p).read_text())
+def fmt(v,scale=1):
+ if not v or v.get('mean') is None:return '—'
+ return f"{v['mean']*scale:.2f} [{v['ci95'][0]*scale:.2f}, {v['ci95'][1]*scale:.2f}]"
+def build():
+ out={}
+ for panelname in ('diagnostic','new40'):
+  for model in ('P0','J3'):
+   key=f'{panelname}_{model}'
+   d=read(STORE/f'factorial_{key}'/'summary.json')
+   out['factorial_'+key]=dict(summary={k:{m:v.get(m) for m in ('stick_cm_s','root_travel_m','episode_cm','swing_speed')} for k,v in d['summary'].items()},
+    effects={k:{m:v.get(m) for m in ('stick_cm_s','root_travel_m','episode_cm','swing_speed')} for k,v in d['effects'].items()})
+   f=STORE/f'feasible_execution_{key}'
+   rows=read(f/'cases.json')
+   by={(r['source'],r['mode']):r for r in rows};ids=sorted({r['source'] for r in rows})
+   def contrast(terms):
+    return ci([sum(w*by[i,mode][metric] for w,mode,metric in terms) for i in ids])
+   timing=contrast([(1,'hop_early','early_left_height'),(-1,'hop_early','late_left_height'),
+    (-1,'hop_late','early_left_height'),(1,'hop_late','late_left_height')])
+   lateral=contrast([(1,'left_hop','early_left_height'),(-1,'left_hop','early_right_height'),
+    (-1,'hop_early','early_left_height'),(1,'hop_early','early_right_height')])
+   slide=contrast([(1,'slide','root_travel_m'),(-1,'stick','root_travel_m')])
+   out['feasible_'+key]=dict(n=len(ids),timing_height_m=timing,lateral_height_m=lateral,slide_root_m=slide,
+    stick_speed=ci([by[i,'stick']['pad_speed_cm_s'] for i in ids]),
+    slide_speed=ci([by[i,'slide']['pad_speed_cm_s'] for i in ids]),
+    stick_root=ci([by[i,'stick']['root_travel_m'] for i in ids]),
+    slide_root=ci([by[i,'slide']['root_travel_m'] for i in ids]))
+ sensor=read(STORE/'sensor_contact_transfer_cases.json')
+ groups=defaultdict(lambda:defaultdict(list))
+ for r in sensor:groups[r['subject'],r['sequence']][r['method']].append(r)
+ out['sensor_paired']={f'full_minus_{other}':{m:ci([np.mean([r[m] for r in v['full']])-np.mean([r[m] for r in v[other]])
+  for v in groups.values()]) for m in ('f1','brier','log_loss')} for other in ('physical_only','prior_only')}
+ dump(HERE/'results'/'extended_summary.json',out)
+ dump(STORE/'extended_summary_complete.json',dict(keys=list(out)))
+ return out
+def render():
+ d=read(HERE/'results'/'extended_summary.json');L=['','## Targeted component and stage interventions','',
+ 'All intervals below are 95% bootstrap intervals over source motions unless noted. The 40-source panel excludes the 24 diagnostic sources.','',
+ '### Context and reverse process','',
+ 'The native49 contrast changes visible reference versus generated context during native sampling. The q25 versus Gaussian25 contrast changes initialization at the same starting timestep with a fixed context; q25 is a forward-noised reference proxy. The full-mask contrast compares direct clean prediction with actual reverse sampling from that same q25 state. These effects are not additive. Negative reference-minus-generated means lower sticking speed with reference context.','',
+ '| Panel/model | Native reference − generated (cm/s) | q25 − Gaussian25, reference (cm/s) | Full-mask reverse − direct (cm/s) | Native reference − generated root travel (m) |',
+ '|---|---:|---:|---:|---:|']
+ for p in ('diagnostic','new40'):
+  for m in ('P0','J3'):
+   e=d[f'factorial_{p}_{m}']['effects']
+   a=e['native49_reference minus native49_generated'];b=e['q25_reference minus gaussian25_reference'];c=e['fullmask_q25_reverse minus fullmask_q25_direct']
+   L.append(f"| {p} {m} | {fmt(a['stick_cm_s'])} | {fmt(b['stick_cm_s'])} | {fmt(c['stick_cm_s'])} | {fmt(a['root_travel_m'])} |")
+ L+=['','Reference context reduces P0 native sticking error on both panels. The J3 context contrast is uncertain and its root travel changes. Reverse sampling worsens the full-mask q25 sticking metric for both models. The q/Gaussian comparison mixes reference information with initialization distribution and does not establish exposure bias.','',
+ '### Feasible plan execution','',
+ 'Constant neutral text, geometry and noise are matched. Plans have constructive planar foot trajectories; whole-body feasibility is unverified. Timing is the early-minus-late left-foot height response to early versus late hops. Lateral response is the left-minus-right early height contrast for unilateral versus bilateral hops. Positive timing/lateral values indicate the requested direction.','',
+ '| Panel/model | Timing (m) | Lateral (m) | Slide − stick root travel (m) | Stick speed (cm/s) |',
+ '|---|---:|---:|---:|---:|']
+ for p in ('diagnostic','new40'):
+  for m in ('P0','J3'):
+   x=d[f'feasible_{p}_{m}']
+   L.append(f"| {p} {m} | {fmt(x['timing_height_m'])} | {fmt(x['lateral_height_m'])} | {fmt(x['slide_root_m'])} | {fmt(x['stick_speed'])} |")
+ L+=['','Sliding permits movement and does not require a prescribed speed. These tests measure response to controlled plans, not reconstruction of an incompatible recorded motion.','',
+ '### Independent binary loading screen','',
+ 'UnderPressure is an InterDigital product. See Mourot et al. (2022), https://doi.org/10.1111/cgf.14635, and the source license. Official S8–S10 held-out insole labels were evaluated on 90 existing windows from 66 sequences. Approximate Xsens-to-HumanML ankle/toe mapping and coarse text limit transfer. Binary loading cannot validate seven-state semantics. Sequence-level bootstrap intervals do not account for having only three subjects.','',
+ '| Method | F1 | Brier | Log loss |','|---|---:|---:|---:|']
+ sensor=read(HERE/'results'/'sensor_contact_transfer.json')['summary']
+ for k in ('full','physical_only','prior_only'):
+  L.append(f"| {k} | {fmt(sensor[k]['f1'])} | {fmt(sensor[k]['brier'])} | {fmt(sensor[k]['log_loss'])} |")
+ for k,v in d['sensor_paired'].items():
+  L.append(f"\n{k} F1: {fmt(v['f1'])}; Brier: {fmt(v['brier'])}.")
+ L+=['','The full chain improves binary F1 and Brier over the prior-only control, while log loss can be worse. This is a cross-domain screen, not independent validation of stick/slide or anatomical states.','',
+ '### Identifiability and contact evidence','']
+ g=read(HERE/'results'/'geometry_identifiability.json')['summary']['noise0.0_offset0.0']
+ L.append(f"Synthetic known anatomy, 128 fixtures: all support points identifiable in {fmt(g['all_points_identifiable'],100)}% of fixtures. Encoder error {fmt(g['posterior_error'])} geometry units versus anatomical-mean error {fmt(g['anatomical_mean_error'])}. Linear inversion error on identifiable fixtures {fmt(g['ls_error'])}. The encoder sees ankle/toe observations without support identities, and real anatomical accuracy remains unknown.")
+ c=read(HERE/'results'/'contact_evidence.json')['summary']
+ L.append(f"\nThe 64-source composite posterior-path versus shifted-path score advantage is {fmt(c['base']['posterior_minus_shifted'])} nats/frame. It is model-relative, not independent ground truth. Halving velocity SD changes log partition by {fmt(c['velocity_sd_x0.5']['logz_minus_base'])} nats/frame; doubling changes it by {fmt(c['velocity_sd_x2']['logz_minus_base'])}. Different SDs change normalizers and density units.")
+ L+=['','Synthetic contact controls isolate frame/edge/prior effects in contact_identifiability.json. Prior coherence tests compare 32 draws per prompt and geometry perturbation; pooled occupancy alone cannot establish timing or laterality. See prior_coherence.json for event and bilateral statistics.']
+ return L
+if __name__=='__main__':build()

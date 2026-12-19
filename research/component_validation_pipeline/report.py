@@ -24,7 +24,7 @@ def main():
  gates={
  'G1':dict(verdict='PARTIAL',evidence='Posterior anatomy is mostly within simple bounds; no independent real-foot geometry labels. Synthetic known-support recovery is a separate identifiable contract.'),
  'G2':dict(verdict='FAIL',evidence=f"Prior 95% ellipsoid contains {100*c['coverage95']['mean']:.1f}% of posterior draws; raw KL {fmt(c['raw_kl'])} nats/foot. This screens prior agreement with inferred geometry."),
- 'G3':dict(verdict='PARTIAL',evidence='Refined planted and airborne fixtures recover intended states; sliding and roll are ambiguous. Independent real contact annotations are unavailable.'),
+ 'G3':dict(verdict='PARTIAL',evidence='Refined planted and airborne fixtures recover intended states; sliding and roll are ambiguous. Independent seven-state annotations are unavailable; binary cross-domain loading is screened separately below.'),
  'G4':dict(verdict='PARTIAL',evidence=f"Correct text improves posterior-path score by {fmt(c['text_prior_advantage'])} nats/frame. Scores use model-derived paths."),
  'G5':dict(verdict='PARTIAL',evidence=f"At t=49 full mask, shifted-minus-correct MSE P0 {fmt(t['P0_t49_mask1.0_shifted']['minus_correct'],5)}, J3 {fmt(t['J3_t49_mask1.0_shifted']['minus_correct'],5)}."),
  'G6':dict(verdict='FAIL',evidence=f"Fixed-plan P0/J3 CFG1 sticking speeds {fmt(mov(p0,'stick_cm_s'))} / {fmt(mov(j3,'stick_cm_s'))} cm/s. Timing uses a geometric proxy and heuristic geometry. Event errors exceed the provisional 0.1 s screen; independent contact truth is unavailable."),
@@ -129,9 +129,12 @@ def main():
  '| Native generation | Fixed-plan sticking errors and motion changes persist; CFG increases error on matched samples. | High for measured contrast, limited for cause | Compare motion-preserving adherence on independent contact annotations. |',
  '| Representation / likelihood | AE and recorded residuals are separately measured. Virtual targets can disagree before generation. | Moderate for measured floor, low for a defect | Calibrate observation geometry and tolerances on independent measurements. |','',
  '## Limitations','',
- 'No independent real contact labels or ground-truth anatomy are available. Text cosine is an embedding proxy. Checkpoint differences bundle training changes. Geometry posterior and path scores share model assumptions. The 40-source disjoint confirmation is small per category. Source bootstrap intervals do not cover training-seed uncertainty. Physical target distributions need not be generated marginals. No production behavior, checkpoints or training were changed.','',
+ 'No independent seven-state labels or ground-truth anatomy are available for the HumanML panel. The separate UnderPressure screen uses approximate cross-domain landmarks and binary loading labels. Text cosine is an embedding proxy. Checkpoint differences bundle training changes. Geometry posterior and path scores share model assumptions. The 40-source disjoint confirmation is small per category. Source bootstrap intervals do not cover training-seed uncertainty. Physical target distributions need not be generated marginals. No production behavior, checkpoints or training were changed.','',
  '## Artifacts','',
  f'Large arrays, per-motion residual CSV and videos are under {STORE}. Video checksums and selection rules are in video_index/index.json. Compact metrics, figures, manifests and scripts are committed here.']
+ if (R/'extended_summary.json').exists():
+  from extended_summary import render
+  L+=render()
  (HERE/'REPORT.md').write_text('\n'.join(L)+'\n')
  # Preserve every existing issue ID and closure criterion.
  reg=ROOT/'ISSUE_REGISTER.md';txt=reg.read_text();tag='\n## Component validation evidence — research/component-validation-pipeline'
@@ -147,7 +150,7 @@ def main():
  # Publish hashes and sizes of server artifacts without committing motion archives.
  artifacts=[]
  for f in sorted(STORE.rglob('*')):
-  if f.is_file() and f.name not in ('pipeline_state.json','followup_state.json','report_complete.json') and '/logs/' not in str(f):
+  if f.is_file() and f.name not in ('pipeline_state.json','followup_state.json','report_complete.json','report_v2_complete.json') and '/logs/' not in str(f):
    artifacts.append(dict(path=str(f),bytes=f.stat().st_size,sha256=sha(f)))
  dump(HERE/'manifests'/'artifact_manifest.json',artifacts)
  for name in ('pipeline_state.json','followup_state.json'):
@@ -155,6 +158,6 @@ def main():
  decisions=read(STORE/'followup_state.json').get('decisions',[]) if (STORE/'followup_state.json').exists() else []
  dump(HERE/'decision_log.json',decisions)
  result=dict(gates=list(gates),artifact_files=len(artifacts),generated=datetime.datetime.now(datetime.timezone.utc).isoformat())
- dump(R/'report_complete.json',result);dump(STORE/'report_complete.json',result)
+ dump(R/'report_complete.json',result);dump(STORE/'report_complete.json',result);dump(STORE/'report_v2_complete.json',result)
  print('report complete',flush=True)
 if __name__=='__main__':main()

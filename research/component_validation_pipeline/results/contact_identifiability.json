@@ -1,0 +1,605 @@
+{
+  "cases": [
+    {
+      "speed": 0.0,
+      "pattern": "flat",
+      "method": "correct",
+      "accuracy": 1.0,
+      "true_probability": 0.9999935626983643,
+      "nll": 6.3881402638799045e-06,
+      "slide_mass": 6.127202595962444e-06,
+      "stick_mass": 0.9999935626983643
+    },
+    {
+      "speed": 0.0,
+      "pattern": "flat",
+      "method": "distractor",
+      "accuracy": 1.0,
+      "true_probability": 0.9999784827232361,
+      "nll": 2.152199886040762e-05,
+      "slide_mass": 2.0477649741224013e-05,
+      "stick_mass": 0.9999784827232361
+    },
+    {
+      "speed": 0.0,
+      "pattern": "flat",
+      "method": "uniform",
+      "accuracy": 1.0,
+      "true_probability": 0.990906298160553,
+      "nll": 0.009222115390002728,
+      "slide_mass": 0.007877245545387268,
+      "stick_mass": 0.9909063577651978
+    },
+    {
+      "speed": 0.0,
+      "pattern": "flat",
+      "method": "frame_only",
+      "accuracy": 1.0,
+      "true_probability": 0.3004454970359802,
+      "nll": 1.2026023864746094,
+      "slide_mass": 0.300445556640625,
+      "stick_mass": 0.300445556640625
+    },
+    {
+      "speed": 0.0,
+      "pattern": "flat",
+      "method": "prior_frame",
+      "accuracy": 1.0,
+      "true_probability": 0.9983500242233276,
+      "nll": 0.0016515114111825824,
+      "slide_mass": 0.0012478223070502281,
+      "stick_mass": 0.9983500242233276
+    },
+    {
+      "speed": 0.0,
+      "pattern": "flat",
+      "method": "edge_only",
+      "accuracy": 1.0,
+      "true_probability": 0.9909064769744873,
+      "nll": 0.009221946820616722,
+      "slide_mass": 0.00787704810500145,
+      "stick_mass": 0.9909064769744873
+    },
+    {
+      "speed": 0.0,
+      "pattern": "alternating_air",
+      "method": "correct",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.994507908821106,
+      "nll": 0.01649860106408596,
+      "slide_mass": 0.00046420766739174724,
+      "stick_mass": 0.49950820207595825
+    },
+    {
+      "speed": 0.0,
+      "pattern": "alternating_air",
+      "method": "distractor",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.9943557381629944,
+      "nll": 0.016323033720254898,
+      "slide_mass": 0.0005400469526648521,
+      "stick_mass": 0.4993560314178467
+    },
+    {
+      "speed": 0.0,
+      "pattern": "alternating_air",
+      "method": "uniform",
+      "accuracy": 1.0,
+      "true_probability": 0.9824443459510803,
+      "nll": 0.020656105130910873,
+      "slide_mass": 0.011966179125010967,
+      "stick_mass": 0.48744460940361023
+    },
+    {
+      "speed": 0.0,
+      "pattern": "alternating_air",
+      "method": "frame_only",
+      "accuracy": 1.0,
+      "true_probability": 0.6467024087905884,
+      "nll": 0.6073895692825317,
+      "slide_mass": 0.15170235931873322,
+      "stick_mass": 0.15170235931873322
+    },
+    {
+      "speed": 0.0,
+      "pattern": "alternating_air",
+      "method": "prior_frame",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.9416111707687378,
+      "nll": 0.07660062611103058,
+      "slide_mass": 0.020811738446354866,
+      "stick_mass": 0.4466112554073334
+    },
+    {
+      "speed": 0.0,
+      "pattern": "alternating_air",
+      "method": "edge_only",
+      "accuracy": 1.0,
+      "true_probability": 0.9824444651603699,
+      "nll": 0.02065596543252468,
+      "slide_mass": 0.011966004967689514,
+      "stick_mass": 0.48744475841522217
+    },
+    {
+      "speed": 0.05,
+      "pattern": "flat",
+      "method": "correct",
+      "accuracy": 0.0,
+      "true_probability": 3.488277434371412e-05,
+      "nll": 10.581827163696289,
+      "slide_mass": 3.488277434371412e-05,
+      "stick_mass": 0.9999635815620422
+    },
+    {
+      "speed": 0.05,
+      "pattern": "flat",
+      "method": "distractor",
+      "accuracy": 0.0,
+      "true_probability": 1.0183951417275239e-05,
+      "nll": 11.914848327636719,
+      "slide_mass": 1.0183951417275239e-05,
+      "stick_mass": 0.9999894499778748
+    },
+    {
+      "speed": 0.05,
+      "pattern": "flat",
+      "method": "uniform",
+      "accuracy": 0.0,
+      "true_probability": 0.01461916882544756,
+      "nll": 4.313064098358154,
+      "slide_mass": 0.01461916882544756,
+      "stick_mass": 0.9832600355148315
+    },
+    {
+      "speed": 0.05,
+      "pattern": "flat",
+      "method": "frame_only",
+      "accuracy": 0.0,
+      "true_probability": 0.3004454970359802,
+      "nll": 1.2026023864746094,
+      "slide_mass": 0.300445556640625,
+      "stick_mass": 0.300445556640625
+    },
+    {
+      "speed": 0.05,
+      "pattern": "flat",
+      "method": "prior_frame",
+      "accuracy": 0.0,
+      "true_probability": 0.004384123720228672,
+      "nll": 5.467647075653076,
+      "slide_mass": 0.004384123720228672,
+      "stick_mass": 0.9943118095397949
+    },
+    {
+      "speed": 0.05,
+      "pattern": "flat",
+      "method": "edge_only",
+      "accuracy": 0.0,
+      "true_probability": 0.01461915485560894,
+      "nll": 4.313068866729736,
+      "slide_mass": 0.01461915485560894,
+      "stick_mass": 0.9832600951194763
+    },
+    {
+      "speed": 0.05,
+      "pattern": "alternating_air",
+      "method": "correct",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.49572429060935974,
+      "nll": 4.658483982086182,
+      "slide_mass": 0.0007244123262353241,
+      "stick_mass": 0.4990123510360718
+    },
+    {
+      "speed": 0.05,
+      "pattern": "alternating_air",
+      "method": "distractor",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.495619535446167,
+      "nll": 5.147712230682373,
+      "slide_mass": 0.0006196500035002828,
+      "stick_mass": 0.4992382228374481
+    },
+    {
+      "speed": 0.05,
+      "pattern": "alternating_air",
+      "method": "uniform",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5125439167022705,
+      "nll": 1.9143846035003662,
+      "slide_mass": 0.01754409447312355,
+      "stick_mass": 0.4801986515522003
+    },
+    {
+      "speed": 0.05,
+      "pattern": "alternating_air",
+      "method": "frame_only",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.6467024087905884,
+      "nll": 0.6073895692825317,
+      "slide_mass": 0.15170235931873322,
+      "stick_mass": 0.15170235931873322
+    },
+    {
+      "speed": 0.05,
+      "pattern": "alternating_air",
+      "method": "prior_frame",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5139970779418945,
+      "nll": 1.8431750535964966,
+      "slide_mass": 0.018997136503458023,
+      "stick_mass": 0.4447769522666931
+    },
+    {
+      "speed": 0.05,
+      "pattern": "alternating_air",
+      "method": "edge_only",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5125439167022705,
+      "nll": 1.9143850803375244,
+      "slide_mass": 0.017544064670801163,
+      "stick_mass": 0.4801986515522003
+    },
+    {
+      "speed": 0.15,
+      "pattern": "flat",
+      "method": "correct",
+      "accuracy": 0.0,
+      "true_probability": 0.004317316692322493,
+      "nll": 5.503926753997803,
+      "slide_mass": 0.004317316692322493,
+      "stick_mass": 0.995539665222168
+    },
+    {
+      "speed": 0.15,
+      "pattern": "flat",
+      "method": "distractor",
+      "accuracy": 0.0,
+      "true_probability": 0.0011486879084259272,
+      "nll": 6.832830429077148,
+      "slide_mass": 0.0011486877920106053,
+      "stick_mass": 0.9988093376159668
+    },
+    {
+      "speed": 0.15,
+      "pattern": "flat",
+      "method": "uniform",
+      "accuracy": 1.0,
+      "true_probability": 0.5027097463607788,
+      "nll": 0.6880906820297241,
+      "slide_mass": 0.5027097463607788,
+      "stick_mass": 0.4067431688308716
+    },
+    {
+      "speed": 0.15,
+      "pattern": "flat",
+      "method": "frame_only",
+      "accuracy": 0.0,
+      "true_probability": 0.3004454970359802,
+      "nll": 1.2026023864746094,
+      "slide_mass": 0.300445556640625,
+      "stick_mass": 0.300445556640625
+    },
+    {
+      "speed": 0.15,
+      "pattern": "flat",
+      "method": "prior_frame",
+      "accuracy": 0.0,
+      "true_probability": 0.004384123720228672,
+      "nll": 5.467647075653076,
+      "slide_mass": 0.004384123720228672,
+      "stick_mass": 0.9943118095397949
+    },
+    {
+      "speed": 0.15,
+      "pattern": "flat",
+      "method": "edge_only",
+      "accuracy": 1.0,
+      "true_probability": 0.5027084350585938,
+      "nll": 0.6880933046340942,
+      "slide_mass": 0.5027084350585938,
+      "stick_mass": 0.40674376487731934
+    },
+    {
+      "speed": 0.15,
+      "pattern": "alternating_air",
+      "method": "correct",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5057289600372314,
+      "nll": 2.3150908946990967,
+      "slide_mass": 0.01072901114821434,
+      "stick_mass": 0.47686517238616943
+    },
+    {
+      "speed": 0.15,
+      "pattern": "alternating_air",
+      "method": "distractor",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5031978487968445,
+      "nll": 2.724581480026245,
+      "slide_mass": 0.008197850547730923,
+      "stick_mass": 0.48370635509490967
+    },
+    {
+      "speed": 0.15,
+      "pattern": "alternating_air",
+      "method": "uniform",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.7373748421669006,
+      "nll": 0.3723584711551666,
+      "slide_mass": 0.24237491190433502,
+      "stick_mass": 0.200127974152565
+    },
+    {
+      "speed": 0.15,
+      "pattern": "alternating_air",
+      "method": "frame_only",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.6467024087905884,
+      "nll": 0.6073895692825317,
+      "slide_mass": 0.15170235931873322,
+      "stick_mass": 0.15170235931873322
+    },
+    {
+      "speed": 0.15,
+      "pattern": "alternating_air",
+      "method": "prior_frame",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5139970779418945,
+      "nll": 1.8431750535964966,
+      "slide_mass": 0.018997136503458023,
+      "stick_mass": 0.4447769522666931
+    },
+    {
+      "speed": 0.15,
+      "pattern": "alternating_air",
+      "method": "edge_only",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.7373748421669006,
+      "nll": 0.37235838174819946,
+      "slide_mass": 0.2423749417066574,
+      "stick_mass": 0.20012789964675903
+    },
+    {
+      "speed": 0.3,
+      "pattern": "flat",
+      "method": "correct",
+      "accuracy": 0.6499999761581421,
+      "true_probability": 0.5032833218574524,
+      "nll": 0.6953753232955933,
+      "slide_mass": 0.5032833218574524,
+      "stick_mass": 0.03750501945614815
+    },
+    {
+      "speed": 0.3,
+      "pattern": "flat",
+      "method": "distractor",
+      "accuracy": 0.5649999976158142,
+      "true_probability": 0.5004072189331055,
+      "nll": 0.7017008066177368,
+      "slide_mass": 0.5004072189331055,
+      "stick_mass": 0.014188875444233418
+    },
+    {
+      "speed": 0.3,
+      "pattern": "flat",
+      "method": "uniform",
+      "accuracy": 1.0,
+      "true_probability": 0.5309596061706543,
+      "nll": 0.6337822079658508,
+      "slide_mass": 0.5309596061706543,
+      "stick_mass": 0.23557108640670776
+    },
+    {
+      "speed": 0.3,
+      "pattern": "flat",
+      "method": "frame_only",
+      "accuracy": 0.0,
+      "true_probability": 0.300445556640625,
+      "nll": 1.2026023864746094,
+      "slide_mass": 0.300445556640625,
+      "stick_mass": 0.300445556640625
+    },
+    {
+      "speed": 0.3,
+      "pattern": "flat",
+      "method": "prior_frame",
+      "accuracy": 0.0,
+      "true_probability": 0.004384123720228672,
+      "nll": 5.467647075653076,
+      "slide_mass": 0.004384123720228672,
+      "stick_mass": 0.9943118095397949
+    },
+    {
+      "speed": 0.3,
+      "pattern": "flat",
+      "method": "edge_only",
+      "accuracy": 1.0,
+      "true_probability": 0.5309595465660095,
+      "nll": 0.6337822675704956,
+      "slide_mass": 0.5309595465660095,
+      "stick_mass": 0.23557047545909882
+    },
+    {
+      "speed": 0.3,
+      "pattern": "alternating_air",
+      "method": "correct",
+      "accuracy": 0.6949999928474426,
+      "true_probability": 0.7010224461555481,
+      "nll": 0.5774886012077332,
+      "slide_mass": 0.2060224711894989,
+      "stick_mass": 0.019679898396134377
+    },
+    {
+      "speed": 0.3,
+      "pattern": "alternating_air",
+      "method": "distractor",
+      "accuracy": 0.7099999785423279,
+      "true_probability": 0.7132967710494995,
+      "nll": 0.608738899230957,
+      "slide_mass": 0.21829676628112793,
+      "stick_mass": 0.0077550834976136684
+    },
+    {
+      "speed": 0.3,
+      "pattern": "alternating_air",
+      "method": "uniform",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.7502802610397339,
+      "nll": 0.3475910723209381,
+      "slide_mass": 0.2552802860736847,
+      "stick_mass": 0.12123111635446548
+    },
+    {
+      "speed": 0.3,
+      "pattern": "alternating_air",
+      "method": "frame_only",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.6467024087905884,
+      "nll": 0.6073894500732422,
+      "slide_mass": 0.15170235931873322,
+      "stick_mass": 0.15170235931873322
+    },
+    {
+      "speed": 0.3,
+      "pattern": "alternating_air",
+      "method": "prior_frame",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5139970779418945,
+      "nll": 1.8431750535964966,
+      "slide_mass": 0.018997129052877426,
+      "stick_mass": 0.4447769522666931
+    },
+    {
+      "speed": 0.3,
+      "pattern": "alternating_air",
+      "method": "edge_only",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.7502798438072205,
+      "nll": 0.34759193658828735,
+      "slide_mass": 0.2552798390388489,
+      "stick_mass": 0.12123112380504608
+    },
+    {
+      "speed": 0.6,
+      "pattern": "flat",
+      "method": "correct",
+      "accuracy": 0.5,
+      "true_probability": 0.4998215436935425,
+      "nll": 0.7010201215744019,
+      "slide_mass": 0.4998215436935425,
+      "stick_mass": 0.0025242238771170378
+    },
+    {
+      "speed": 0.6,
+      "pattern": "flat",
+      "method": "distractor",
+      "accuracy": 0.5,
+      "true_probability": 0.4993518590927124,
+      "nll": 0.7266471982002258,
+      "slide_mass": 0.4993518590927124,
+      "stick_mass": 0.0015449232887476683
+    },
+    {
+      "speed": 0.6,
+      "pattern": "flat",
+      "method": "uniform",
+      "accuracy": 1.0,
+      "true_probability": 0.24300435185432434,
+      "nll": 1.4149456024169922,
+      "slide_mass": 0.24300435185432434,
+      "stick_mass": 0.19499816000461578
+    },
+    {
+      "speed": 0.6,
+      "pattern": "flat",
+      "method": "frame_only",
+      "accuracy": 0.0,
+      "true_probability": 0.300445556640625,
+      "nll": 1.2026023864746094,
+      "slide_mass": 0.300445556640625,
+      "stick_mass": 0.300445556640625
+    },
+    {
+      "speed": 0.6,
+      "pattern": "flat",
+      "method": "prior_frame",
+      "accuracy": 0.0,
+      "true_probability": 0.004384123720228672,
+      "nll": 5.467647075653076,
+      "slide_mass": 0.004384123720228672,
+      "stick_mass": 0.9943118095397949
+    },
+    {
+      "speed": 0.6,
+      "pattern": "flat",
+      "method": "edge_only",
+      "accuracy": 1.0,
+      "true_probability": 0.24300315976142883,
+      "nll": 1.4149504899978638,
+      "slide_mass": 0.24300315976142883,
+      "stick_mass": 0.19499826431274414
+    },
+    {
+      "speed": 0.6,
+      "pattern": "alternating_air",
+      "method": "correct",
+      "accuracy": 0.7149999737739563,
+      "true_probability": 0.7197721600532532,
+      "nll": 0.6074005961418152,
+      "slide_mass": 0.22477221488952637,
+      "stick_mass": 0.0021304693073034286
+    },
+    {
+      "speed": 0.6,
+      "pattern": "alternating_air",
+      "method": "distractor",
+      "accuracy": 0.7199999690055847,
+      "true_probability": 0.7242768406867981,
+      "nll": 0.6589341759681702,
+      "slide_mass": 0.2292768657207489,
+      "stick_mass": 0.001159696956165135
+    },
+    {
+      "speed": 0.6,
+      "pattern": "alternating_air",
+      "method": "uniform",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.619775652885437,
+      "nll": 0.7071519494056702,
+      "slide_mass": 0.12477565556764603,
+      "stick_mass": 0.10225160419940948
+    },
+    {
+      "speed": 0.6,
+      "pattern": "alternating_air",
+      "method": "frame_only",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.6467024087905884,
+      "nll": 0.6073894500732422,
+      "slide_mass": 0.1517023742198944,
+      "stick_mass": 0.1517023742198944
+    },
+    {
+      "speed": 0.6,
+      "pattern": "alternating_air",
+      "method": "prior_frame",
+      "accuracy": 0.4949999749660492,
+      "true_probability": 0.5139970779418945,
+      "nll": 1.8431750535964966,
+      "slide_mass": 0.018997129052877426,
+      "stick_mass": 0.4447769522666931
+    },
+    {
+      "speed": 0.6,
+      "pattern": "alternating_air",
+      "method": "edge_only",
+      "accuracy": 0.9950000047683716,
+      "true_probability": 0.6197758913040161,
+      "nll": 0.7071508765220642,
+      "slide_mass": 0.12477592378854752,
+      "stick_mass": 0.10225161910057068
+    }
+  ],
+  "scope": "Known synthetic flat support and slip speed, two feet. Uniform chain removes learned prior; frame-only removes edge factors. Speed >0 labels denote intentional sliding by construction. Alternating airborne trajectories have abrupt boundaries and are geometric fixtures."
+}
