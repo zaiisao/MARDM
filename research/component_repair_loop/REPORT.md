@@ -419,3 +419,7 @@ Averaging four native states per update failed source 009240 at 29–40 cm/s and
 ### Latent-only shared imitation
 
 Direct latent imitation improved both training sources under native generation. Source 013673 had F1 1 and 5.9–8.9 cm/s sticking, but swing fell to 1.12 m/s on one seed. Source 009240 had 8–150 ms timing and 7.8–13.6 cm/s sticking, with swing 1.48–1.88 m/s. This is incomplete capacity, with no source-disjoint evidence. Test full reverse-schedule coverage.
+
+### Full schedule control
+
+Full-schedule imitation did not improve the joint screen. Source 009240 reached 12–21 cm/s sticking and 8–150 ms timing. Reject. Evaluate the earlier latent-only candidate on six other coherent training sources as a source-disjoint diagnostic, with matched P0 and no training.

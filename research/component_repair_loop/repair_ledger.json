@@ -1112,5 +1112,14 @@
     "evidence": "results/native_teacher_latent_only.json",
     "decision_reason": "Direct latent imitation improved both sources; 009240 still missed timing and swing, and 013673 missed swing on one seed. Test full reverse-schedule coverage before confirmation.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_full_schedule",
+    "decision": "rejected_development",
+    "target": "Full reverse schedule imitation",
+    "implementation": "native_teacher_full_schedule.py",
+    "evidence": "results/native_teacher_full_schedule.json",
+    "decision_reason": "Source 009240 reached 12\u201321 cm/s sticking and 8\u2013150 ms timing. Retain latent-only candidate for scoped source-disjoint diagnostic only.",
+    "rollback": "No production promotion"
   }
 ]
