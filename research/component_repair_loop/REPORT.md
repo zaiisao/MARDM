@@ -415,3 +415,7 @@ Freezing the first diffusion head failed source 009240 (25–28 cm/s, 0.37–0.3
 ### Gradient accumulation control
 
 Averaging four native states per update failed source 009240 at 29–40 cm/s and 183–308 ms timing. Source 013673 retained timing but penetration reached 30 mm. Reject. Test latent-only teacher imitation to separate the decoded objective conditioning from shared target accessibility. Physical gates remain unchanged.
+
+### Latent-only shared imitation
+
+Direct latent imitation improved both training sources under native generation. Source 013673 had F1 1 and 5.9–8.9 cm/s sticking, but swing fell to 1.12 m/s on one seed. Source 009240 had 8–150 ms timing and 7.8–13.6 cm/s sticking, with swing 1.48–1.88 m/s. This is incomplete capacity, with no source-disjoint evidence. Test full reverse-schedule coverage.

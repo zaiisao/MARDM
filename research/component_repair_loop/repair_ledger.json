@@ -1103,5 +1103,14 @@
     "evidence": "results/native_teacher_accumulated.json",
     "decision_reason": "Source 009240 failed at 29\u201340 cm/s and 183\u2013308 ms. Accumulation did not resolve source retention. Test direct latent teacher imitation without decoded loss conditioning.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_latent_only",
+    "decision": "partial_capacity",
+    "target": "Shared native teacher imitation",
+    "implementation": "native_teacher_latent_only.py",
+    "evidence": "results/native_teacher_latent_only.json",
+    "decision_reason": "Direct latent imitation improved both sources; 009240 still missed timing and swing, and 013673 missed swing on one seed. Test full reverse-schedule coverage before confirmation.",
+    "rollback": "No production promotion"
   }
 ]
