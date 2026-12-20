@@ -108,7 +108,7 @@ def metrics(world,geom,states,sc):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--step',type=int,default=10000);p.add_argument('--count',type=int,default=18)
     p.add_argument('--variant',choices=['trained','J3'],default='trained')
-    p.add_argument('--cfg',type=float,default=1.);p.add_argument('--device',default='cuda:0');p.add_argument('--controls',default='correct,shifted,shuffled,absent,prior')
+    p.add_argument('--cfg',type=float,default=1.);p.add_argument('--device',default='cuda:0');p.add_argument('--controls',default='correct,shifted,shuffled,absent,prior,side_swapped')
     args=p.parse_args();torch.set_num_threads(2);seed();verify();d=args.device
     tr,va,emb,teacher,dep,ae,mu,sd=load_frozen(d)
     adapter=Adapter(va,emb,teacher,ae,mu,sd,d);pan=panel(va,args.count)
@@ -140,6 +140,8 @@ def main():
             plan=st.clone()
             if mode=='shifted':
                 for j,L in enumerate(lens.tolist()):plan[j,:,:L]=st[j,:,:L].roll(12,-1)
+            elif mode=='side_swapped':
+                plan=st.flip(1)
             elif mode=='shuffled':
                 rng=np.random.default_rng(90017)
                 for j,L in enumerate(lens.tolist()):plan[j,:,:L]=st[j,:,torch.as_tensor(rng.permutation(L),device=d)]
