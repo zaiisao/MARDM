@@ -407,3 +407,7 @@ Paired updates did not preserve source 013673. Its local mean gradient norm was 
 ### Reverse initialization control
 
 Reversing the starting teacher reversed the failure. Source 013673 retained F1 1.0 and 7.9–8.4 cm/s sticking, though swing fell to 1.15 m/s on two seeds. Source 009240 failed at 23–29 cm/s and 108–263 ms. This supports optimization path dependence, not impossibility. Test a frozen diffusion head with adaptation limited to contact-facing parameters.
+
+### Conditioning-only control
+
+Freezing the first diffusion head failed source 009240 (25–28 cm/s, 0.37–0.39 s timing), and source 013673 also exceeded the sticking screen. Reject. The high variation in paired losses motivates a fixed-compute test averaging two native states per source per update.

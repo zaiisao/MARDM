@@ -1085,5 +1085,14 @@
     "evidence": "results/native_teacher_reverse_init.json",
     "decision_reason": "Source 013673 retained F1 1.0, but 009240 failed with 23\u201329 cm/s sticking and 0.11\u20130.26 s timing. Initialization changes which source is retained. Test whether conditioning-facing parameters alone can preserve both with the first head frozen.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_condition_only",
+    "decision": "rejected_development",
+    "target": "Conditioning-only shared distillation",
+    "implementation": "native_teacher_condition_only.py",
+    "evidence": "results/native_teacher_condition_only.json",
+    "decision_reason": "Source 009240 failed strongly. Source 013673 retained timing but speed and penetration regressed. Test variance reduction from multiple native states per update.",
+    "rollback": "No production promotion"
   }
 ]
