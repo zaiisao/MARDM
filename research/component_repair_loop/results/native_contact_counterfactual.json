@@ -1,0 +1,66 @@
+{
+  "source": "013673",
+  "cases": [
+    {
+      "seed": 1101,
+      "original": {
+        "error": 0.0,
+        "f1": 1.0,
+        "stick_cm_s": 4.7449631690979,
+        "root_travel_m": 0.714157223701477,
+        "swing_m_s": 1.66334068775177,
+        "penetration_m": 0.011446390300989151
+      },
+      "shifted": {
+        "error": 0.125,
+        "f1": 0.5,
+        "stick_cm_s": 20.313232421875,
+        "root_travel_m": 0.6438038349151611,
+        "swing_m_s": 1.0975886583328247,
+        "penetration_m": 0.012532085180282593
+      },
+      "height_response_m": 0.19254952669143677
+    },
+    {
+      "seed": 1102,
+      "original": {
+        "error": 0.0,
+        "f1": 1.0,
+        "stick_cm_s": 6.32938814163208,
+        "root_travel_m": 0.7271967530250549,
+        "swing_m_s": 1.5642067193984985,
+        "penetration_m": 0.010703936219215393
+      },
+      "shifted": {
+        "error": 0.025,
+        "f1": 1.0,
+        "stick_cm_s": 13.171707153320312,
+        "root_travel_m": 0.6272447109222412,
+        "swing_m_s": 1.3117207288742065,
+        "penetration_m": 0.011759743094444275
+      },
+      "height_response_m": 0.22774389386177063
+    },
+    {
+      "seed": 1103,
+      "original": {
+        "error": 0.0,
+        "f1": 1.0,
+        "stick_cm_s": 5.518535137176514,
+        "root_travel_m": 0.7173588871955872,
+        "swing_m_s": 1.6022170782089233,
+        "penetration_m": 0.008065242320299149
+      },
+      "shifted": {
+        "error": 0.025,
+        "f1": 1.0,
+        "stick_cm_s": 13.856596946716309,
+        "root_travel_m": 0.6114047169685364,
+        "swing_m_s": 1.3340650796890259,
+        "penetration_m": 0.010575342923402786
+      },
+      "height_response_m": 0.234755277633667
+    }
+  ],
+  "scope": "Single training source. Shift is a counterfactual plan, not a validated full-body target. Matched native seeds; positive height response means the foot moves up on newly airborne frames."
+}

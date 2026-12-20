@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "id": "009240",
+      "arm": "P0",
+      "values": [
+        {
+          "seed": 1201,
+          "event_error_s": 0.4583333333333333,
+          "event_f1": 0.0,
+          "stick_cm_s": 13.413198471069336,
+          "root_travel_m": 1.0031301975250244,
+          "swing_m_s": 1.0159727334976196,
+          "penetration_m": 0.026681002229452133,
+          "motion_mse": 0.4333648383617401
+        },
+        {
+          "seed": 1202,
+          "event_error_s": 0.5,
+          "event_f1": 0.0,
+          "stick_cm_s": 65.9415054321289,
+          "root_travel_m": 1.4086968898773193,
+          "swing_m_s": 0.07461601495742798,
+          "penetration_m": 0.03041808307170868,
+          "motion_mse": 0.3226834833621979
+        }
+      ]
+    },
+    {
+      "id": "005855",
+      "arm": "P0",
+      "values": [
+        {
+          "seed": 1201,
+          "event_error_s": 0.4428571428571429,
+          "event_f1": 0.0,
+          "stick_cm_s": 18.205177307128906,
+          "root_travel_m": 0.7501577138900757,
+          "swing_m_s": 0.0912126749753952,
+          "penetration_m": 0.041962359100580215,
+          "motion_mse": 0.17943912744522095
+        },
+        {
+          "seed": 1202,
+          "event_error_s": 0.5,
+          "event_f1": 0.0,
+          "stick_cm_s": 53.13370132446289,
+          "root_travel_m": 1.2419052124023438,
+          "swing_m_s": 0.11286308616399765,
+          "penetration_m": 0.043782658874988556,
+          "motion_mse": 0.3594084084033966
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "arm": "single_source",
+      "values": [
+        {
+          "seed": 1201,
+          "event_error_s": 0.2583333333333333,
+          "event_f1": 0.2,
+          "stick_cm_s": 27.322593688964844,
+          "root_travel_m": 0.5943516492843628,
+          "swing_m_s": 0.2996268570423126,
+          "penetration_m": 0.01711638644337654,
+          "motion_mse": 0.4649365544319153
+        },
+        {
+          "seed": 1202,
+          "event_error_s": 0.4000000000000001,
+          "event_f1": 0.25,
+          "stick_cm_s": 25.995763778686523,
+          "root_travel_m": 0.637529194355011,
+          "swing_m_s": 0.5799223780632019,
+          "penetration_m": 0.01868664100766182,
+          "motion_mse": 0.5131217241287231
+        }
+      ]
+    },
+    {
+      "id": "005855",
+      "arm": "single_source",
+      "values": [
+        {
+          "seed": 1201,
+          "event_error_s": 0.5,
+          "event_f1": 0.0,
+          "stick_cm_s": 23.301910400390625,
+          "root_travel_m": 0.5428426265716553,
+          "swing_m_s": 0.17818745970726013,
+          "penetration_m": 0.027177982032299042,
+          "motion_mse": 0.34524020552635193
+        },
+        {
+          "seed": 1202,
+          "event_error_s": 0.5,
+          "event_f1": 0.0,
+          "stick_cm_s": 22.638675689697266,
+          "root_travel_m": 0.5675067901611328,
+          "swing_m_s": 0.15898117423057556,
+          "penetration_m": 0.027954675257205963,
+          "motion_mse": 0.3585657775402069
+        }
+      ]
+    }
+  ],
+  "scope": "Two additional official training sources unseen by this fit. Selected by preexisting physical and AE contracts, not model performance. No generalization claim."
+}

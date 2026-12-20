@@ -934,5 +934,12 @@
     "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_root.pt",
     "scope": "Single training source, three unseen noise seeds only; no production promotion or causal contact-use claim.",
     "decision_reason": "Event F1 1.0 and error 0 ms, sticking 5.2 cm/s, root travel 0.722 m, swing 1.577 m/s, penetration 11.4 mm. Passed the single-source screen."
+  },
+  {
+    "repair": "native_capacity_transfer",
+    "decision": "rejected_transfer",
+    "target": "Transfer of scoped native contact capacity",
+    "evidence": "results/native_capacity_transfer.json",
+    "decision_reason": "Two additional coherent sources achieved event F1 0.225 and 0.0 with substantial root-travel reduction versus P0. No source-general promotion."
   }
 ]

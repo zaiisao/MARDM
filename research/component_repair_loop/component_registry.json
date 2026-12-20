@@ -139,5 +139,16 @@
       "results/structured_map_timing.json"
     ],
     "remaining_failure": "Sampled posterior plans disagree with recorded geometric events, while native output timing remains above gate. Neither proxy establishes independent contact truth."
+  },
+  "native_capacity": {
+    "status": "accepted_scoped",
+    "gate": "G6 FAIL",
+    "accepted": "Single-source capacity demonstration only",
+    "evidence": [
+      "results/native_reverse_root.json",
+      "results/native_contact_counterfactual.json"
+    ],
+    "transfer": "results/native_capacity_transfer.json",
+    "reason": "Native one-source fit passed on unseen noise; additional sources failed and lost root travel. No production promotion."
   }
 }

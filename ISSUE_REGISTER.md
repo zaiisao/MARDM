@@ -467,3 +467,5 @@ Reference-plan controls found 401 ms recorded-motion and 411 ms AE event error o
 A native one/two-source capacity ladder improved reconstruction but failed contact timing and movement checks. CC-03, PE-01–04 and TE-01 remain open.
 
 A single-source native capacity screen passed after explicit root preservation, on three noise seeds. This does not close CC-03, PE-01–04 or TE-01. No production promotion.
+
+Single-source native capacity passed, but transfer to two additional sources failed event and root preservation checks. Existing issue closure criteria remain unmet.

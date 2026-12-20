@@ -12,7 +12,7 @@ import argparse
 
 
 @torch.no_grad()
-def prepare(d,model,post,ae):
+def prepare(d,model,post,ae,count=2):
     rows=read(HERE/'manifests/splits.json')['splits']['train']
     chosen=[]
     for start in range(0,min(len(rows),256),4):
@@ -35,7 +35,7 @@ def prepare(d,model,post,ae):
             if agreement>=.90 and switches>=2 and float(speed[i])<=.12:
                 chosen.append(dict(id=r['source_id'],x=x[i:i+1],l=l[i:i+1],g=gc[i:i+1],
                     st=st[i:i+1],agreement=agreement,speed=float(speed[i]),switches=switches))
-                if len(chosen)==2:return chosen,m,sd
+                if len(chosen)==count:return chosen,m,sd
     return chosen,m,sd
 
 
