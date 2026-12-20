@@ -93,3 +93,7 @@ The expanded structured fit passed cached calibration for timing and speed but f
 The decoded root and bone contract passed native constructive-plan confirmation P on 64 sources. F1 improved 0.282 [0.221,0.349] and event error fell 0.172 s. Speed ratio was 1.032 [1.011,1.057]; the point gate passed, with uncertainty extending above 1.05. This is an output contract, and caption and prior checks remain pending.
 
 Reject the structured decoded contract on caption Q. Speed ratio 1.223 [1.157,1.298] and bone RMS 4.70 [4.25,5.17] mm failed despite stable text cosine. The reserved prior R was not run. Residual AE encoding preserved the cached correction, but applying it during MAR commits failed on eight development sources, with root RMS 63.2 mm and speed ratio 1.378. No candidate promoted.
+
+### Native caption and posterior-plan transfer
+
+Reject the posterior-plan readout at development for speed. Direct speed minimization reduced the point ratio to 0.989 but its upper bound was 1.073. An interior-airborne clearance target passed the speed screen at 0.959 [0.887,1.043], while timing error remained 252 ms. No candidate was promoted. The clearance floor is a proxy intervention and does not redefine airborne states. Test individual latent accessibility on the same cached training cases before another repair.

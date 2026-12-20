@@ -121,5 +121,16 @@
     "integration_status": "rejected_original_combination_development",
     "integration_evidence": "results/integrated_native_development.json",
     "reason": "Combined event plus original physical readout improved sticking only 6.41%, below 10% gate. No default change."
+  },
+  "structured_generation_probe": {
+    "gate": "G6 FAIL",
+    "status": "rejected_development",
+    "accepted": "P0 and previously scoped physical output stream remain unchanged",
+    "reason": "Caption/posterior plans fail joint timing and speed requirements. Clearance revision passes speed but misses event timing.",
+    "evidence": [
+      "results/structured_posterior_native_development.json",
+      "results/structured_speed_native_development.json",
+      "results/structured_clearance_native_development.json"
+    ]
   }
 }

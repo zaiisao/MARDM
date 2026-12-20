@@ -862,5 +862,13 @@
     "evidence": "results/structured_speed_native_development.json",
     "configuration": "repairs/structured_speed_protocol.json",
     "decision_reason": "Mean speed ratio 0.989 [0.918,1.073] misses upper 1.05; event error 0.275 s misses 0.1 s. No promotion."
+  },
+  {
+    "repair": "structured_clearance_v1",
+    "decision": "rejected_development",
+    "target": "Interior airborne clearance and event timing",
+    "evidence": "results/structured_clearance_native_development.json",
+    "configuration": "repairs/structured_clearance_protocol.json",
+    "decision_reason": "Speed ratio 0.959 [0.887,1.043] met its gate, but event error 0.252 s exceeded 0.1 s. No promotion."
   }
 ]

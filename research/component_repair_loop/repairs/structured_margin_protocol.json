@@ -1,0 +1,8 @@
+{
+  "motivation": "Individual latent edits on eight training sources reached 0.46 cm/s versus 10.31 cm/s shared, with event error 0.111 s on four sources. Timing remains uncertain.",
+  "intervention": "Add a squared hinge on the existing grounded proxy: contact absolute height at most 3 cm, airborne height at least 5 cm. Normalize violations by the fixed 4 cm threshold. Preserve the existing physical speed and movement constraints.",
+  "initialization": "structured_clearance_fit.pt, unpromoted",
+  "training": "800 updates on the same 256 official training sources, seed 2026124502.",
+  "criteria": "Unchanged native development and fresh S/R gates in structured_posterior_protocol.json.",
+  "limitations": "The margin optimizes a geometric event proxy. Airborne does not universally require 5 cm clearance. Individual optimization is not evidence of shared generalization."
+}
