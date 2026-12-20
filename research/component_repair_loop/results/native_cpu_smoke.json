@@ -1,0 +1,8 @@
+{
+  "device": "cpu",
+  "sources": 1,
+  "status": "failed_before_generation",
+  "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0",
+  "cause": "Native p_sample_loop_progressive creates its timestep tensor with .cuda() in diffusions/diffusion/gaussian_diffusion.py. No production change was made.",
+  "scope": "Compatibility smoke only; no validation result."
+}
