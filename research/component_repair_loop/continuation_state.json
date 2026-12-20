@@ -195,15 +195,16 @@
       "exit_code": 0
     },
     "native_event_rollout_confirmation": {
-      "status": "running",
+      "status": "pass",
       "command": [
         "native_event_rollout.py",
         "confirmation_J"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_rollout_confirmation.log"
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_rollout_confirmation.log",
+      "exit_code": 0
     }
   },
-  "remaining_seconds": 12546,
-  "updated": 1797748291.7054195,
+  "remaining_seconds": 11416,
+  "updated": 1797749422.1649768,
   "event_next": "Reserve fresh confirmation and validate before promotion"
 }

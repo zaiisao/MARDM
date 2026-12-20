@@ -437,3 +437,5 @@ Geometry issues remain open. P3 anatomical buffers match the original SMPL cache
 Geometry follow-up retains open anatomical inference issues. Cross-crop likelihood gains concentrate in pitch; a scalar crop estimate beats posterior pitch. Native fixed-plan P0 differences are negligible on development. Confirmation and plan mediation are pending.
 
 Geometry audit decision. Keep anatomical reference distinct from effective observation geometry. Fixed anatomy replacement remains unaccepted for deployment because independent loading degraded; the learned prior still lacks anatomical validation. See geometry contact factorial and sensor text results in the repair loop.
+
+Native event readout passed fresh J for incremental timing and laterality only. Physical and full generation issues remain open. Geometry height-factor interventions support an effective-observation mismatch; simple ground and pitch offsets did not replace the learned prior.

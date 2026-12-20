@@ -520,13 +520,12 @@
   },
   {
     "repair": "native_event_readout",
-    "decision": "confirmation_running",
+    "decision": "accepted_scoped",
     "evidence": [
-      "results/native_event_development.json",
-      "results/native_event_rollout_development.json",
-      "results/native_event_calibration.json"
+      "results/native_event_rollout_confirmation_J.json",
+      "results/native_event_development.json"
     ],
-    "decision_reason": "Native development timing and laterality improve 0.273 and 0.198 over decoded-event baseline, with small speed and penetration costs. Fresh J confirmation is running."
+    "decision_reason": "Fresh J native constructive-plan timing +0.283 [0.277,0.288], laterality +0.204 [0.197,0.211] versus decoded-event baseline. Speed +0.231 cm/s, penetration +4.32 mm. Partial execution only."
   },
   {
     "repair": "geometry_effective_vs_anatomical",
@@ -549,5 +548,33 @@
       "results/geometry_sensor_text_confirmation.json"
     ],
     "decision_reason": "Fixed SMPL preserves direct fixed-plan P0 generation on K, but degrades independent binary loading readout Brier by 0.0233 versus the learned geometry prior. Factorial localization attributes most of the gain to physical observation geometry. Correct text beats pooled geometry on the same historically inspected sensor subjects. Preserve anatomical truth separately from effective observation geometry."
+  },
+  {
+    "repair": "geometry_ground_loading",
+    "decision": "rejected_full_replacement",
+    "evidence": [
+      "results/geometry_ground_loading_fit.json",
+      "results/geometry_ground_loading_confirmation.json"
+    ],
+    "decision_reason": "One train-only ground offset of -20.98 mm improves independent readout Brier 0.00947 but remains 0.0139 worse than learned prior, missing the 0.01 margin. No production change."
+  },
+  {
+    "repair": "geometry_height_calibration",
+    "decision": "rejected_screen",
+    "evidence": [
+      "results/geometry_height_calibration_fit.json",
+      "results/geometry_height_calibration_confirmation.json",
+      "results/geometry_height_calibration_development.json"
+    ],
+    "decision_reason": "Two-parameter pitch-dependent height offset reduced readout Brier only 0.00646 on test and failed development 0.005 improvement screen. No production change."
+  },
+  {
+    "repair": "geometry_physical_factorial",
+    "decision": "diagnostic_supported",
+    "evidence": [
+      "results/geometry_physical_factorial_confirmation.json",
+      "results/geometry_plan_mediation.json"
+    ],
+    "decision_reason": "Independent binary loading gains concentrate in height likelihood geometry, with smaller velocity effects. Crossed P0 generation confirms direct geometry effect near zero; plan changes alter movement. No anatomical accuracy claim."
   }
 ]

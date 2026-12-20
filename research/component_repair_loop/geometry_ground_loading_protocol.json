@@ -1,0 +1,7 @@
+{
+ "hypothesis": "The learned prior's contact-loading gain comes largely from effective support heights. A shared ground-reference offset may recover part of that gain while keeping SMPL anatomy fixed.",
+ "fit": "Fit one shared scalar ground-reference offset on official UnderPressure S1-S6 binary loading labels using raw exact-chain binary log loss. Fixed SMPL geometry and fixed native likelihood scales and transition prior. Offset bounded to +/- 0.05 m via tanh. No production changes.",
+ "evaluation": "Apply the frozen offset to S7 and historically inspected S8-S10. Report raw and frozen-readout F1, Brier and log loss, sequence and subject effects. Compare fixed anatomy, learned prior and motion posterior. No selection on test subjects.",
+ "screen": "Scoped screen requires improved frozen-readout Brier by at least 0.005 versus fixed anatomy, no F1 loss beyond 0.02, and Brier within 0.01 of learned prior. This sensor-domain result cannot validate human anatomical parameters or transfer to HumanML.",
+ "limitations": "A fitted reference offset may absorb landmark or likelihood mismatch. It does not identify the actual floor and does not change observation tolerances."
+}

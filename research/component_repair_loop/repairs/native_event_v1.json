@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "Opt-in P0 native CFG1 constructive contact-plan response. Native context unchanged. Partial event execution only.",
+  "checkpoints": {
+    "event_adapter": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_plan.pt",
+      "sha256": "7b1778ed0783fb47425509bd81647bad684bd4fa9d10e9ef9301166e3fad1bf8"
+    },
+    "decoded_event": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/decoded_event_fit.pt",
+      "sha256": "039a81a950df011fdbc2eafe447e0d618723b12bc646be6c3caf66166bc51698"
+    },
+    "native_event": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_event_calibrated.pt",
+      "sha256": "cd40db4eaffe847f42328c99d5a13bf06ca3d504887c5ee2d20a5814f22b22fb"
+    }
+  },
+  "evidence": [
+    "results/native_event_rollout_confirmation_J.json"
+  ]
+}

@@ -61,6 +61,12 @@
       "status": "accepted_scoped",
       "evidence": "results/decoded_event_native_confirmation_G.json",
       "scope": "Native CFG1 constructive event timing and laterality increments over the existing event adapter; full execution remains unvalidated."
+    },
+    "native_event_scoped": {
+      "status": "accepted_scoped",
+      "manifest": "repairs/native_event_v1.json",
+      "evidence": "results/native_event_rollout_confirmation_J.json",
+      "scope": "Constructive foot-plan timing and laterality increments at CFG1. Whole-body physical adherence remains unvalidated."
     }
   },
   "physical_likelihood": {

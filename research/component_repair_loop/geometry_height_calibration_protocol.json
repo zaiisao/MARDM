@@ -1,0 +1,7 @@
+{
+ "hypothesis": "The fixed-anatomy scalar height offset recovered part of the independent loading gain but missed the prior-equivalence margin. A pitch-dependent effective support-height correction may account for the remainder.",
+ "model": "Add delta(t)=0.05*tanh(b0+b1*sin(pitch(t))) meters to the assumed ground reference in the height factor only. All anatomical parameters, contact transitions, pitch and velocity likelihoods, and observation scales remain fixed.",
+ "fit": "Two scalar coefficients, initialized at zero, fitted once by binary exact-chain log loss on official S1-S6 training subjects. No test selection.",
+ "screen": "Report S7 and historically inspected S8-S10 separately. Require readout Brier improvement >=0.005 versus anatomy, F1 loss <=0.02 and Brier within 0.01 of learned prior. This is a sensor-domain effective observation calibration, not anatomical truth.",
+ "limitations": "No production change, no tolerance inflation. A pitch-dependent correction is not a literal ground-plane estimate. Independent seven-state and anatomical truth remain unavailable."
+}
