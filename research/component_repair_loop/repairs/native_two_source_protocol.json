@@ -1,0 +1,8 @@
+{
+ "motivation": "One-source native capacity and a shifted-plan response passed locally, but two additional sources failed transfer and root preservation.",
+ "intervention": "Continue the diffusion head on coherent native reverse states from sources 013673 and 009240, preserving each source's own physical trajectory and contact plan.",
+ "initialization": "native_physical_capacity.pt plus native_reverse_root.pt",
+ "budget": "800 alternating updates, 12 native trajectories per source, 1e-5 AdamW. Freeze all other parameters.",
+ "criteria": "Per source on three new seeds, event F1 >=0.5, error <=100 ms, sticking <=12 cm/s, penetration <= recorded +1 cm, root and swing >=90% of recorded. No source-disjoint promotion until confirmed.",
+ "limitations": "Two source-specific geometries, fixed text, detached reverse-state cache. Physical event proxy is not independent contact truth."
+}
