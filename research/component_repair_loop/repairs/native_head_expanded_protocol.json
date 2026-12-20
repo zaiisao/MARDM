@@ -1,0 +1,8 @@
+{
+  "motivation": "The 128-source decoded native-head fit passes in-sample but fails held-out calibration, supporting a source transfer limitation.",
+  "intervention": "Expand training from 128 to 512 disjoint official training sources; retain same native t=0 linear head, existing decoded objective and fixed gate.",
+  "initialization": "128-source native_head_physical_fit.pt",
+  "training": "800 further bounded preconditioned steps, seed 2026123301, same objective and regularized RMS step bound 0.003",
+  "screen": "Existing calibration thresholds, then development and native rollout only on pass. Fresh confirmation if native passes.",
+  "limitations": "Cached native trajectories approximate feedback. No base checkpoint is modified."
+}

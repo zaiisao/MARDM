@@ -81,3 +81,5 @@ Reject the horizontal-root task fit at the unchanged bone threshold. Test a dire
 A deterministic float64 test matched fixed-path posterior frame and edge log densities to the generated-motion height, pitch, and velocity NLL, including gradients with respect to joints and geometry. The fixture covers both feet, all seven states, and unequal lengths. This verifies the unscaled, constant-variance factor contract only. It does not validate the likelihood against real observations.
 
 Reject native-head latent ridge at calibration. Its 1.112 speed ratio, 5.94 mm root displacement and 0.163 s event error miss fixed gates. Test one decoded physical fit of the same head features to distinguish latent-regression mismatch from the feature restriction.
+
+Reject the decoded native-head fit at calibration. Training speed ratio 0.952 and event F1 0.886 contrast with calibration 1.110 and 0.761. One fixed expansion to 512 training sources tests the contribution of source coverage.

@@ -81,7 +81,7 @@ def fit():
 
 @torch.no_grad()
 def evaluate(split):
- torch.set_num_threads(2);d=device();ae=decoder().to(d);z=prepare(split,d,ae)
+ torch.set_num_threads(2);d=device();ae=decoder().to(d);z=__import__('native_oracle_scale').load_z() if split=='train' else prepare(split,d,ae)
  model=torch.load(STORE/'native_head_physical_fit.pt',map_location=d,weights_only=True)
  h,ids,parity=load_h(split,d);assert ids==z['ids']
  records=[]

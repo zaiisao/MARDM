@@ -783,5 +783,15 @@
       "results/native_head_calibration.json"
     ],
     "decision_reason": "Native t=0 hidden-state ridge failed cached calibration on 16 sources. Speed ratio 1.112, root 5.94 mm and event timing 0.163 s. No native promotion."
+  },
+  {
+    "repair": "native_head_physical_fit",
+    "decision": "rejected_calibration",
+    "evidence": [
+      "results/native_head_physical_fit.json",
+      "results/native_head_physical_train.json",
+      "results/native_head_physical_calibration.json"
+    ],
+    "decision_reason": "Training speed ratio 0.952 and event F1 0.886; calibration speed ratio 1.110 and root 7.38 mm. The held-out transfer gate failed."
   }
 ]
