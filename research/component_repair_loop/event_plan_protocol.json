@@ -1,0 +1,6 @@
+{
+ "mechanism": "The temporal kernel improves event timing but perturbs steady-state tokens and worsens penetration uncertainty. High-pass state features restrict correction to event neighborhoods.",
+ "method": "One train-only ridge fit on differences of ordered state features at offsets -2,-1,+1,+2 minus the central feature. Apply the same native timestep gate.",
+ "gate": "Same native paired-local gate: timing gain lower CI >0, n>=12, event error upper CI <0, stick upper CI <=5 cm/s, penetration upper CI <=0.01m, text lower CI >=-0.02, root/swing 90% margin points >=0. Confirmation C only after development.",
+ "scope": "Exploratory development; zero correction for constant state neighborhoods."
+}

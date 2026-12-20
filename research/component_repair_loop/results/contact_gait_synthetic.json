@@ -1,0 +1,23 @@
+{
+  "true_amplitude": 1.5,
+  "true_frequency_hz": 1.75,
+  "estimated_amplitude": 1.4989923238754272,
+  "estimated_frequency_hz": 1.7505435943603516,
+  "score_gain_per_transition": {
+    "n": 64,
+    "mean": 0.0667157678399235,
+    "ci95": [
+      0.06048207200146862,
+      0.07262448494366254
+    ]
+  },
+  "oracle_gap_per_transition": {
+    "n": 64,
+    "mean": 6.0333925238964525e-05,
+    "ci95": [
+      6.519436185126186e-07,
+      0.00011922914875204248
+    ]
+  },
+  "scope": "Synthetic correctly specified phase-mixture process, 192 fit and 64 held-out paths. Not real contact validation."
+}

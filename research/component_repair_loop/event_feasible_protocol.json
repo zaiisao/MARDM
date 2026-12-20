@@ -1,0 +1,6 @@
+{
+ "purpose": "Check whether the frozen event-local candidate executes constructive unilateral and bilateral contact interventions.",
+ "development": "First 24 development sources, neutral caption, matched geometry and noise. Compare early/late ballistic foot arcs and left/right unilateral arcs.",
+ "gate": "Paired timing and laterality projection gains lower 95% CI > 0, stick increase upper CI <= 5 cm/s, penetration increase upper CI <= 0.01 m, root and swing 90% margin point >= 0. Confirmation only after development.",
+ "limitations": "Constructive planar foot trajectories do not prove whole-body feasibility. Additional GPU run blocked by approval review on occupied GPU 1. Wait for an idle device."
+}

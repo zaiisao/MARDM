@@ -1,0 +1,12 @@
+{
+  "mse_change": {
+    "n": 50,
+    "mean": -0.007324946219829479,
+    "ci95": [
+      -0.010362630950939051,
+      -0.00429925629820032
+    ]
+  },
+  "sha256": "7b1778ed0783fb47425509bd81647bad684bd4fa9d10e9ef9301166e3fad1bf8",
+  "scope": "High-pass ordered-state differences; constant-state neighborhoods have exactly zero correction."
+}

@@ -12,7 +12,16 @@
     "contact_context_development",
     "contact_joint_confirmation_B",
     "contact_moment_development",
-    "contact_duration_development"
+    "contact_duration_development",
+    "event_plan_development",
+    "event_plan_historical",
+    "geometry_contact_update",
+    "geometry_identifiable_contract",
+    "physical_calibration",
+    "contact_gait_synthetic",
+    "contact_gait_phase_development",
+    "contact_loading_development",
+    "contextual_plan_target"
   ],
   "rejected": [
     "direct_plan_residual: development text noninferiority interval failed",
@@ -20,12 +29,21 @@
     "contact_context_residual: sampled alternation and left occupancy failed",
     "contact_joint_residual: confirmation alternation failed",
     "contact_moment: alternation worsened",
-    "contact_duration: duration improvement uncertain"
+    "contact_duration: duration improvement uncertain",
+    "temporal_plan: penetration/text gates",
+    "contextual_plan: target MSE worsened",
+    "geometry_contact_update: real height error worsened",
+    "contact_gait_phase: real gate failed"
   ],
   "confirmation_C": "unopened",
   "next": [
     "Investigate semantic preservation of direct plan residual and validate a justified narrower correction",
     "Validate real-data probability calibration and conditional contact prior learning"
   ],
-  "confirmation_B": "consumed by contact_joint; rejected"
+  "confirmation_B": "consumed by contact_joint; rejected",
+  "pending": [
+    "event_plan confirmation_C on GPU 0",
+    "event_plan feasible laterality (GPU 1 denied by automatic review due VLLM occupancy; wait for idle GPU)",
+    "contact_loading independent CPU confirmation"
+  ]
 }

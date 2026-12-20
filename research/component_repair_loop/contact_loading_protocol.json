@@ -1,0 +1,6 @@
+{
+ "mechanism": "A single likelihood temperature cannot independently correct temporal prior odds and frame evidence for binary loading.",
+ "method": "L2 logistic readout of frozen full posterior log odds, prior-only log odds, and frame contact-vs-air evidence. Fit S1–S6 only; standardize on training.",
+ "development": "S7. Require F1 paired lower CI >= -0.02, Brier and log-loss paired upper CIs < 0. Test S8–S10 only if development passes; these subjects were inspected historically.",
+ "scope": "Binary loading readout only, not a seven-state posterior. No modifications to tolerances or state meanings."
+}

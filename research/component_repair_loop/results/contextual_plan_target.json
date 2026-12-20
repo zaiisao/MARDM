@@ -1,0 +1,12 @@
+{
+  "mse_change": {
+    "n": 50,
+    "mean": 0.01388816133607179,
+    "ci95": [
+      0.00276043331247638,
+      0.028432038312137586
+    ]
+  },
+  "sha256": "50ef08837a679e5af199584656a638da1ff57a14f539b9a2bb9444a3ceadfd77",
+  "scope": "Four native xstart principal components modulate high-pass ordered state features; shared t49 contrast."
+}

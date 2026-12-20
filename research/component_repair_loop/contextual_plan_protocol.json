@@ -1,0 +1,6 @@
+{
+ "mechanism": "Fixed event kernels cannot adapt the correction to motion context. Native event timing improved but physical and text preservation gates failed.",
+ "method": "Modulate event features with four training-only principal components of native xstart. Fit one ridge to shared-noise t49 conditional contrasts. Apply to the native xstart head with the same noise gate.",
+ "gate": "Native timing gain lower CI > 0 (n>=12), event error upper CI < 0, stick upper CI <=5 cm/s, penetration upper CI <=0.01m, text lower CI >=-0.02, root/swing 90% margin points >=0. Confirmation C only after development.",
+ "scope": "Development reused; no joint model training or changes to production weights."
+}

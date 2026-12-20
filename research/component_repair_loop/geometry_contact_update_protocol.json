@@ -1,0 +1,6 @@
+{
+ "mechanism": "Known ground-contact support heights give linear constraints on anatomical foot offsets, conditional on point identity. The learned encoder need not satisfy these constraints.",
+ "repair": "Regularized linear support-height estimator with anatomical Gaussian prior and unchanged P3 contact-height scale. Use every fifth fitting frame in alternating ten-frame blocks; test on remaining blocks.",
+ "screen": "Synthetic known-geometry error and held-out real fixed-path support-height RMSE must improve over encoder. Check geometry validity and downstream generation before integration. Synthetic truth is restricted to identifiable directions; real contact paths are inferred.",
+ "limitations": "Geometry and ground reference remain confounded; no independent real anatomy. Existing encoder sees all frames."
+}

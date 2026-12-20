@@ -1,0 +1,7 @@
+{
+  "mechanism": "A shared latent gait phase can represent persistent bilateral rhythm beyond independent Markov transitions. Restrict to caption-matched locomotion.",
+  "model": "Uniform four-phase mixture of normalized Markov chains. Opposite sinusoidal ground-state logit offsets by foot. Fit one amplitude and one frequency by sequence marginal likelihood.",
+  "fit": "Train paths only; frequency constrained 0.5\u20133 Hz, initial 1.75 Hz; LBFGS, fixed regularizer 0.001. Initial amplitude 0.25 breaks the exact zero-gradient symmetry at amplitude zero, discovered in the first fit.",
+  "gate": "Development score gain lower 95% CI > 0, alternation discrepancy upper CI < 0, other occupancy discrepancy changes upper CI <= 0.05. Fresh confirmation before integration.",
+  "scope": "Model-derived paths; excludes nonlocomotion captions. Phase is latent, not externally labeled."
+}

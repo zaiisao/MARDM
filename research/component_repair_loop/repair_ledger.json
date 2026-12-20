@@ -194,5 +194,89 @@
     "decision_reason": "Paired target improved, but native timing, event error and text confidence failed. No promotion.",
     "configuration": "protocol.json",
     "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "direct_plan",
+    "decision": "rejected_development",
+    "evidence": "results/direct_plan_development.json",
+    "decision_reason": "Text lower CI failed \u22120.02 margin.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "text_protected_plan",
+    "decision": "rejected_development",
+    "evidence": "results/text_protected_development.json",
+    "decision_reason": "Timing response improved but event error did not.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contact_context",
+    "decision": "rejected_development",
+    "evidence": "results/contact_context_development.json",
+    "decision_reason": "Sampled alternation and left occupancy did not improve.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contact_joint",
+    "decision": "rejected_confirmation",
+    "evidence": "results/contact_joint_confirmation_B.json",
+    "decision_reason": "Score improved, alternation confirmation failed.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contact_moment",
+    "decision": "rejected_development",
+    "evidence": "results/contact_moment_development.json",
+    "decision_reason": "Exact rollout alternation worsened.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contact_duration",
+    "decision": "rejected_development",
+    "evidence": "results/contact_duration_development.json",
+    "decision_reason": "Duration survival gain inconclusive.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "temporal_plan",
+    "decision": "rejected_development",
+    "evidence": "results/temporal_plan_development.json",
+    "decision_reason": "Penetration and text confidence gates failed.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contextual_plan",
+    "decision": "rejected_development",
+    "evidence": "results/contextual_plan_target.json",
+    "decision_reason": "Held-out contrast MSE worsened.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "geometry_contact_update",
+    "decision": "rejected_development",
+    "evidence": "results/geometry_contact_update.json",
+    "decision_reason": "Real withheld height RMSE worsened.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contact_gait_phase",
+    "decision": "rejected_development",
+    "evidence": "results/contact_gait_phase_development.json",
+    "decision_reason": "Synthetic capacity passed, real score and alternation gates failed.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "event_plan",
+    "decision": "confirmation_pending",
+    "evidence": "results/event_plan_development.json",
+    "decision_reason": "Development passes; historical text confidence inconclusive. Native C and feasible laterality required.",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contact_loading_readout",
+    "decision": "confirmation_pending",
+    "evidence": "results/contact_loading_development.json",
+    "decision_reason": "S7 binary readout passed; independent test pending.",
+    "rollback": "Original integrated P0/P3 retained"
   }
 ]
