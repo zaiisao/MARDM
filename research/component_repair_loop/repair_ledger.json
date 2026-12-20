@@ -585,5 +585,14 @@
       "native_event_physical_integration_protocol.json"
     ],
     "decision_reason": "6.22% stick reduction versus 10% gate. Event preservation passed; no promotion."
+  },
+  {
+    "repair": "native_physical_gradient_coherence",
+    "decision": "diagnostic_supported",
+    "evidence": [
+      "results/native_physical_gradient_coherence_checked.json",
+      "results/native_gradient_precision_check.json"
+    ],
+    "decision_reason": "Positive local cross-source alignment; float32 finite differences unreliable, double-precision check agrees. No repair promoted."
   }
 ]

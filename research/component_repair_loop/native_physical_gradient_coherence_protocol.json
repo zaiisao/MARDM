@@ -1,0 +1,7 @@
+{
+  "question": "Does a shared physical readout face conflicting local descent directions across sources after the native event correction?",
+  "data": "First 32 cached training source rollouts and the 24 previously inspected development sources. No confirmation sources.",
+  "method": "Differentiate per-source mean sticking speed relative to its uncorrected value with respect to the existing root-projected, velocity-feature linear readout at zero. Compare gradient norms, pairwise cosines, mean-gradient coherence and held-out alignment to the training mean. Compare the fitted direction with the local gradients. Verify finite differences on four training sources.",
+  "interpretation": "Low coherence supports conflict within this feature parameterization locally. It does not prove global impossibility or justify a new architecture. Positive held-out alignment supports a shared local direction, not native-generation success.",
+  "scope": "Diagnostic only. No updates, no threshold changes or new inference guidance."
+}

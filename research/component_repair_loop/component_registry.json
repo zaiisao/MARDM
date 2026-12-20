@@ -19,7 +19,9 @@
       "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
       "scope": "Prior/posterior consistency only"
     },
-    "anatomical_audit": "Fixed SMPL anatomy is the anatomical reference. Earlier scoped mean adapter acceptance measures posterior agreement only. No anatomical promotion."
+    "anatomical_audit": "Fixed SMPL anatomy is the anatomical reference. Earlier scoped mean adapter acceptance measures posterior agreement only. No anatomical promotion.",
+    "native_confirmation": "J3 K: fixed-plan speed -0.285 cm/s, penetration +7.9 mm for learned prior vs SMPL. Functional geometry remains scoped.",
+    "native_evidence": "results/geometry_anatomical_generation_confirmation_K_64_J3.json"
   },
   "contact_posterior": {
     "gate": "G3 PARTIAL",
