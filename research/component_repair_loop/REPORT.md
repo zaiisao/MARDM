@@ -335,3 +335,7 @@ The next discriminating task is to compare posterior frame and transition factor
 ### Native capacity ladder
 
 A bounded native xstart/MSE continuation on one coherent training target reduced sampled motion MSE from 0.343 to 0.038 across three seeds. Contact-event F1 remained zero and error rose to the 0.5 s penalty. At two sources, sampled MSE was 0.114 and 0.154, with event F1 0.095 and 0.186. The all-masked training protocol differs from iterative MAR visible context. No candidate is promoted. This is a training-capacity test, with source-specific geometry and no causal contact-use or generalization claim. A matched one-versus-18 MAR and timestep trace tests the discrepancy.
+
+### Native reverse-state follow-up
+
+The decoded one-source fit achieved 0.367 event F1 but missed timing. Replacing visible context with reference tokens reduced motion MSE from 0.0582 to 0.0165 while event error stayed near 0.38 s. A head fit on actual detached native reverse states reduced event error from 379 to 125 ms on three new seeds, but F1 was 0.333 and sticking speed rose from 9.5 to 18.4 cm/s. Reject. These are single-source capacity tests.

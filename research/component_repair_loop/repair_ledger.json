@@ -896,5 +896,15 @@
     "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_capacity_ladder.pt",
     "sha256": "57c1d28920980e5af281f40de73ef58eda2ff878ee7ec0ba103bc7f6f07b6322",
     "decision_reason": "One-source native motion MSE improved 89%, but event F1 stayed zero and movement changed. Two-source stage also failed timing. Training-only capacity test, no promotion."
+  },
+  {
+    "repair": "native_reverse_fit",
+    "decision": "rejected_noise_screen",
+    "target": "Native reverse-state physical fitting",
+    "evidence": "results/native_reverse_fit.json",
+    "configuration": "repairs/native_reverse_fit_protocol.json",
+    "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_fit.pt",
+    "sha256": "73cdc602d5d41b38f6af29cf43e868c9b43dfa1c9ee512d137f6e3f4e23e40fc",
+    "decision_reason": "Event error 0.125 s vs 0.379 s, F1 0.333, sticking speed 18.4 vs 9.5 cm/s. Single source, three fresh noise seeds. No promotion."
   }
 ]

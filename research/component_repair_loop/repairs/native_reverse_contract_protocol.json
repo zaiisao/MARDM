@@ -1,0 +1,8 @@
+{
+ "motivation": "Native reverse fit reduced event error to 125 ms but increased sticking speed from 9.5 to 18.4 cm/s.",
+ "intervention": "Continue the same single-source head using a direct prescribed sticking-speed term normalized by 0.12 m/s and a margin around the fixed 4 cm geometric event threshold. Preserve original decoded motion and velocity terms.",
+ "initialization": "native_reverse_fit.pt, unpromoted",
+ "budget": "400 updates on 12 fresh native reverse trajectories, AdamW 1e-5",
+ "evaluation": "Three fresh noise seeds, native DDPM/MAR. Event error <=100 ms, F1 >=0.5, no sticking or penetration regression, root and swing >=90% of starting fit.",
+ "scope": "Single-source capacity only. The airborne margin is a geometric proxy, not a universal physical requirement."
+}

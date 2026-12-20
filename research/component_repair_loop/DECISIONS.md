@@ -107,3 +107,5 @@ Reference controls show that the sampled posterior path itself has 401 ms event 
 MAP timing control changed paired error by only −3.1 ms on 20 development sources. Do not replace the posterior path with MAP on this evidence. Next isolate observation and transition factors with independent binary loading and feasible geometric controls.
 
 Reject native capacity ladder as a generator repair. Single-source MSE improved, but contact execution failed. Trace native one-pass versus iterative MAR and timestep-specific predictions before choosing a repair.
+
+Reject the native reverse-state fit for speed regression and incomplete event recovery. Test the same bounded source with direct prescribed sticking and event-margin terms.
