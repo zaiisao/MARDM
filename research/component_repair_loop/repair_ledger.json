@@ -995,5 +995,14 @@
     "evidence": "results/native_second_reverse_root.json",
     "decision_reason": "Root and swing recovered but timing remained 108\u2013256 ms, sticking 11.2\u201312.4 cm/s and penetration reached 14.1 mm. Test boundary-localized height supervision on actual native states.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_second_boundary",
+    "decision": "rejected_development",
+    "target": "Contact boundary timing on 009240",
+    "implementation": "native_second_boundary.py",
+    "evidence": "results/native_second_boundary.json",
+    "decision_reason": "Timing 83\u2013100 ms and sticking 5.2\u20137.5 cm/s; swing missed 90% reference on one seed and timing F1 ranged 0.5\u20130.67. Test explicit movement preservation at the same threshold.",
+    "rollback": "No production promotion"
   }
 ]

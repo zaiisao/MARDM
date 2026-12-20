@@ -371,3 +371,7 @@ Full-mask exact-target fitting on 009240 reduced native MSE to 0.036–0.045, bu
 ### Second-source reverse refinement
 
 Actual reverse-state fitting restored root travel and swing on 009240, but timing remained 108–256 ms, sticking 11.2–12.4 cm/s, and penetration reached 14.1 mm. Reject the joint screen. Test whether broad height margins leave contact boundaries underconstrained by fitting recorded heights within two frames of each prescribed transition.
+
+### Boundary-localized refinement
+
+On three fresh noise seeds for 009240, timing was 83–100 ms, sticking 5.2–7.5 cm/s and penetration 0.6–1.2 mm. Swing was 1.65–1.89 m/s against 1.90 m/s recorded, missing the 90% floor once. Reject the joint screen. Test a preservation penalty scaled to the existing 10% margin.
