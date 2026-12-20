@@ -986,5 +986,14 @@
     "evidence": "results/native_second_exact_capacity.json",
     "decision_reason": "Native MSE improved but timing and movement failed joint screen. Actual reverse-state refinement is the next discriminating test.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_second_reverse_root",
+    "decision": "rejected_development",
+    "target": "Native reverse fitting on 009240",
+    "implementation": "native_second_reverse_root.py",
+    "evidence": "results/native_second_reverse_root.json",
+    "decision_reason": "Root and swing recovered but timing remained 108\u2013256 ms, sticking 11.2\u201312.4 cm/s and penetration reached 14.1 mm. Test boundary-localized height supervision on actual native states.",
+    "rollback": "No production promotion"
   }
 ]

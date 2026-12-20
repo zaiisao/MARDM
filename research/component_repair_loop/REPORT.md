@@ -367,3 +367,7 @@ Recomputing posterior factors on 90 windows from 66 sequences gave maximum veloc
 ### Second-source exact capacity
 
 Full-mask exact-target fitting on 009240 reduced native MSE to 0.036–0.045, but event F1 ranged 0.43–0.83, timing 75–213 ms, and swing 1.31–1.46 m/s versus 1.90 m/s recorded. Sticking was 11.1–14.1 cm/s. Reject as a complete native repair. The next test fits the diffusion head on actual reverse states.
+
+### Second-source reverse refinement
+
+Actual reverse-state fitting restored root travel and swing on 009240, but timing remained 108–256 ms, sticking 11.2–12.4 cm/s, and penetration reached 14.1 mm. Reject the joint screen. Test whether broad height margins leave contact boundaries underconstrained by fitting recorded heights within two frames of each prescribed transition.
