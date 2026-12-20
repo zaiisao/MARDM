@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-20T16:24:35Z",
+  "data_root": "/disk4/jaehoon/HumanML3D",
+  "cache_dir": "/disk3/jaehoon/full_dataset_contact_20261221",
+  "source_disjoint_verified": true,
+  "total_unique_captions": 45590,
+  "total_unique_laterality_captions": 24636,
+  "train": {
+    "split_file": "train.txt",
+    "total_ids_in_split": 23384,
+    "usable_motions": 18810,
+    "original_sources": 9405,
+    "mirrored_entries": 9405,
+    "total_valid_frames": 2631870,
+    "total_hours_20fps": 36.55375,
+    "min_len": 3,
+    "max_len": 469,
+    "total_caption_pairs": 56290,
+    "segment_specific_pairs": 1918,
+    "explicit_laterality_pairs": 20644,
+    "exclusions": {
+      "vertical_foot": 4570,
+      "too_short_lt2": 4
+    },
+    "unique_captions": 36798
+  },
+  "val": {
+    "split_file": "val.txt",
+    "total_ids_in_split": 1460,
+    "usable_motions": 1134,
+    "original_sources": 567,
+    "mirrored_entries": 567,
+    "total_valid_frames": 159728,
+    "total_hours_20fps": 2.218444444444444,
+    "min_len": 12,
+    "max_len": 199,
+    "total_caption_pairs": 3388,
+    "segment_specific_pairs": 120,
+    "explicit_laterality_pairs": 1214,
+    "exclusions": {
+      "vertical_foot": 326
+    },
+    "unique_captions": 2323
+  },
+  "test": {
+    "split_file": "test.txt",
+    "total_ids_in_split": 4384,
+    "usable_motions": 3516,
+    "original_sources": 1758,
+    "mirrored_entries": 1758,
+    "total_valid_frames": 492260,
+    "total_hours_20fps": 6.836944444444445,
+    "min_len": 6,
+    "max_len": 281,
+    "total_caption_pairs": 10524,
+    "segment_specific_pairs": 404,
+    "explicit_laterality_pairs": 3906,
+    "exclusions": {
+      "vertical_foot": 868
+    },
+    "unique_captions": 7149
+  }
+}
