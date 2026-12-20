@@ -846,5 +846,13 @@
       "results/structured_latent_feedback.json"
     ],
     "decision_reason": "Residual encoding preserved cached behavior, but native commit feedback increased root RMS to 63.2 mm and speed ratio to 1.378 on eight sources. Retain terminal-only scope as diagnostic."
+  },
+  {
+    "repair": "structured_posterior_v1",
+    "decision": "rejected_development",
+    "target": "Native caption and posterior-plan transfer",
+    "evidence": "results/structured_posterior_native_development.json",
+    "configuration": "repairs/structured_posterior_protocol.json",
+    "decision_reason": "24-source speed ratio 1.096 [1.031,1.183] exceeded 1.05 upper bound; event error improved 54 ms on 16 paired sources. No promotion."
   }
 ]

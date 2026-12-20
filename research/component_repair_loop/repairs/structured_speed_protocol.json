@@ -1,0 +1,9 @@
+{
+  "motivation": "Native development on 24 sources failed speed ratio 1.096 [1.031,1.183] despite improved timing. The preceding objective constrained speed without directly minimizing it.",
+  "intervention": "Refine the same structured readout on the same 256 official training sources with the direct mean prescribed sticking speed divided by 0.1 m/s added to the existing decoded objective. This scale is the order of the sticking tolerance, making velocity and height terms dimensionless.",
+  "initialization": "structured_posterior_fit.pt, not promoted",
+  "steps": 800,
+  "seed": 2026124502,
+  "criteria": "Unchanged structured_posterior_protocol.json screening and confirmation gates. Development then fresh S then prior R only on pass. No further tuning on confirmation.",
+  "scope": "Frozen native generator with terminal decoded root and bone contracts. No production replacement."
+}
