@@ -1,0 +1,8 @@
+{
+ "motivation": "The direct sticking fit improved F1 to 0.667 and speed to 11.0 cm/s but increased penetration from 10.5 to 28.8 mm and reduced swing by 17%.",
+ "intervention": "Continue the same head with penalties for maximum penetration above the recorded reference plus 1 cm and swing below 90% of recorded reference. Retain existing contact and movement terms.",
+ "initialization": "native_reverse_contract.pt, unpromoted",
+ "budget": "400 updates, 12 new native reverse trajectories, AdamW 1e-5",
+ "evaluation": "Three fresh seeds, full native sampling. Same joint gate as prior protocol, compared to the starting fit.",
+ "scope": "One training source. No generalization claim."
+}

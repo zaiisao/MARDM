@@ -906,5 +906,14 @@
     "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_fit.pt",
     "sha256": "73cdc602d5d41b38f6af29cf43e868c9b43dfa1c9ee512d137f6e3f4e23e40fc",
     "decision_reason": "Event error 0.125 s vs 0.379 s, F1 0.333, sticking speed 18.4 vs 9.5 cm/s. Single source, three fresh noise seeds. No promotion."
+  },
+  {
+    "repair": "native_reverse_contract",
+    "decision": "rejected_noise_screen",
+    "target": "Direct sticking and event-margin fit",
+    "evidence": "results/native_reverse_contract.json",
+    "configuration": "repairs/native_reverse_contract_protocol.json",
+    "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_contract.pt",
+    "decision_reason": "F1 rose 0.167 to 0.667 and speed fell 20.1 to 11.0 cm/s, but event error 108 ms, penetration 10.5 to 28.8 mm and swing 1.31 to 1.09 m/s fail joint gate."
   }
 ]

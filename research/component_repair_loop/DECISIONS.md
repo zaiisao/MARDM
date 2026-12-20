@@ -109,3 +109,5 @@ MAP timing control changed paired error by only −3.1 ms on 20 development sour
 Reject native capacity ladder as a generator repair. Single-source MSE improved, but contact execution failed. Trace native one-pass versus iterative MAR and timestep-specific predictions before choosing a repair.
 
 Reject the native reverse-state fit for speed regression and incomplete event recovery. Test the same bounded source with direct prescribed sticking and event-margin terms.
+
+Reject the direct sticking refinement for penetration and swing regression. Test explicit preservation constraints on the same source before adding complexity.
