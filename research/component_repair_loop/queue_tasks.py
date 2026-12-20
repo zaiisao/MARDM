@@ -76,6 +76,7 @@ def run_queues(run,iteration,registry):
     registry['geometry_prior']['integration_status']='accepted_scoped' if accept else 'rejected'
   else:iteration('geometry_mean_integration','rejected_development','results/geometry_downstream_development.json')
  run_generator(run,iteration,registry)
+ run_retimed(run,iteration,registry)
 
 def run_generator(run,iteration,registry):
  if not run('generator_train',['generator.py','extract','--split','train'],STORE/'generator_train.npz',7200):
@@ -108,3 +109,34 @@ def run_generator(run,iteration,registry):
   decision='accepted_scoped' if accept else 'rejected'
   iteration('context_adapter_v1',decision,'results/generator_confirmation_C.json')
   registry['generation'].update(status=decision,evidence='results/generator_confirmation_C.json')
+
+def run_retimed(run,iteration,registry):
+ if not run('retimed_contract',['retimed.py','test'],STORE/'retimed_contract.json'):
+  registry['generation'].update(status='blocked',reason='Native RIC warp contract failed or budget exhausted.')
+  return
+ if not run('retimed_train',['retimed.py','extract','--split','train'],STORE/'retimed_train.npz',7200):
+  registry['generation'].update(status='blocked',reason='Retimed training extraction blocked.')
+  return
+ if len(np.load(STORE/'retimed_train.npz')['indices'])<128:
+  iteration('retimed_adapter_v2','rejected_screen','Insufficient screened retimed examples')
+  return
+ if not run('retimed_fit',['retimed.py','fit'],STORE/'retimed_fit.json',7200):return
+ if not run('retimed_dev',['retimed_eval.py','development'],HERE/'results/retimed_development.json',7200):return
+ def gate(v):
+  p=v['paired'];m=v['movement_margin']
+  return (p['timing_response']['n']>=12 and p['timing_response']['ci95'][0]>0 and
+   p['event_error_s']['ci95'][1]<0 and p['stick_cm_s']['ci95'][1]<=5 and
+   p['penetration_max_m']['ci95'][1]<=.01 and p['text_cosine']['ci95'][0]>=-.02 and
+   all(m[k]['mean']>=0 for k in m))
+ if not gate(read(HERE/'results/retimed_development.json')):
+  iteration('retimed_adapter_v2','rejected_development','results/retimed_development.json')
+  registry['generation'].update(status='rejected_development',accepted='P0',evidence='results/retimed_development.json',
+   reason='Neither context-only nor retimed adapter passed native generation gates.')
+  return
+ if not run('retimed_hist',['retimed_eval.py','historical'],HERE/'results/retimed_historical.json',7200):return
+ if not gate(read(HERE/'results/retimed_historical.json')):
+  iteration('retimed_adapter_v2','rejected_regression','results/retimed_historical.json');return
+ if run('retimed_confirm',['retimed_eval.py','confirmation_C'],HERE/'results/retimed_confirmation_C.json',14400):
+  accept=gate(read(HERE/'results/retimed_confirmation_C.json'))
+  iteration('retimed_adapter_v2','accepted_scoped' if accept else 'rejected','results/retimed_confirmation_C.json')
+  registry['generation'].update(status='accepted_scoped' if accept else 'rejected',accepted=str(STORE/'retimed_contact_delta.pt') if accept else 'P0')

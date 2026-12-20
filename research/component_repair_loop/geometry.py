@@ -5,11 +5,14 @@ from models.foot_contact.geometry_distributions import full_covariance_kl
 from models.foot_contact.chain import chain_log_partition_forward
 from diagnostics.components import text_encoder,encode
 import argparse
+def rows_for(split):
+ if split=='historical':return baseline.panel(24)
+ return read(HERE/'manifests/splits.json')['splits'][split]
 def extract(split):
  path=STORE/f'geometry_{split}.npz'
  if path.exists():return
  d=device();post=baseline.models(d,generator=False);clip=text_encoder(d)
- rows=read(HERE/'manifests/splits.json')['splits'][split];out={k:[] for k in ('qm','qc','pm','pc','text','side')}
+ rows=rows_for(split);out={k:[] for k in ('qm','qc','pm','pc','text','side')}
  with torch.inference_mode():
   for start in range(0,len(rows),8):
    rr=rows[start:start+8];x,l,m,s=baseline.tensors(rr,d);_,a,t,side=baseline.feet(x,l,m,s)
@@ -40,7 +43,7 @@ def fit():
   checkpoint_sha256=sha(STORE/'geometry_mean_adapter.pt'),posterior_sha256=sha(baseline.P3)))
 def evaluate(split):
  d=device();post=baseline.models(d,generator=False);clip=text_encoder(d)
- z=dict(np.load(STORE/f'geometry_{split}.npz'));rows=read(HERE/'manifests/splits.json')['splits'][split]
+ z=dict(np.load(STORE/f'geometry_{split}.npz'));rows=rows_for(split)
  w=torch.load(STORE/'geometry_mean_adapter.pt',map_location=d,weights_only=True)
  rng=torch.Generator(device=d).manual_seed(2026122002);records=[]
  with torch.inference_mode():
@@ -77,7 +80,7 @@ def evaluate(split):
  print(split,json.dumps(out['paired']),flush=True)
  return out
 def main():
- p=argparse.ArgumentParser();p.add_argument('stage',choices=['extract','fit','development','confirmation_A']);p.add_argument('--split',default='train');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('stage',choices=['extract','fit','development','confirmation_A','historical']);p.add_argument('--split',default='train');a=p.parse_args()
  if a.stage=='extract':extract(a.split)
  elif a.stage=='fit':fit()
  else:evaluate(a.stage)

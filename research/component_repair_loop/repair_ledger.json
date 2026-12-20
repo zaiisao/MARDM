@@ -33,5 +33,15 @@
     "repair": "cross_lag_prior_v1",
     "decision": "rejected_development",
     "evidence": "results/contact_lag_development.json"
+  },
+  {
+    "repair": "context_adapter_v1",
+    "decision": "rejected_development",
+    "evidence": "results/generator_development.json"
+  },
+  {
+    "repair": "context_adapter_native_regression",
+    "decision": "rejected",
+    "evidence": "results/generator_regression_development.json"
   }
 ]

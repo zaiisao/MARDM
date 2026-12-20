@@ -44,5 +44,14 @@
   "contact_lag": {
     "mechanism": "Independent feet omit dependence on the other foot previous state; a same-time state potential did not establish a benefit. Fit a normalized side-specific cross-lag logit correction to frozen posterior paths.",
     "development": "Require positive lower paired log-score CI over independent calibration and negative upper alternation-discrepancy CI, with no >0.05 absolute occupancy discrepancy increase. Confirmation B only after development. Shuffled lag is a negative control."
+  },
+  "generator_regression": {
+    "criteria": "Before native regression results: recorded-caption CFG1 paired screen requires stick increase upper CI <= 5 cm/s, penetration increase upper CI <= 0.01 m, text cosine lower CI >= -0.02 and root/swing 90% margin point >= 0. Historical 24 sources are reused for debugging only; new development 24 and C used for confirmation if candidate passes plan execution.",
+    "scope": "Matched P3 posterior paths and geometry. Generation repair also must pass feasible-plan screen."
+  },
+  "retimed": {
+    "mechanism": "Context-only augmentation improved masked MSE slightly but worsened native timing/physics. Time-warped recorded motions and matched paths supply genuine within-source variation in event timing.",
+    "method": "One fixed +/-0.12 sinusoidal monotone warp of native RIC, reconstructed root increments, resampled temporal posterior states. Screen world joint interpolation <= 1 cm, stick increase <= max(5 cm/s,10%), root travel >=90%, penetration <= +1 cm. Fit only contact adapter/cross-attention, 300 native MSE updates at 1e-5.",
+    "development": "Before results: evaluate paired native generation with +/- retimed posterior paths, same caption and noise. Require event error improvement and greater signed contact-timing response with lower paired CI > 0; stick change upper CI <=5 cm/s, penetration upper CI <=0.01m, text cosine lower CI >=-0.02 and root/swing 90% margin point >=0. Confirmation C only if development passes. Scope synthetic retiming of inferred paths."
   }
 }

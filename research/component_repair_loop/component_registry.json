@@ -8,7 +8,7 @@
   "geometry_prior": {
     "gate": "G2 PARTIAL",
     "status": "accepted_scoped",
-    "accepted": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
+    "accepted": "P3 original for integrated generation; mean v1 accepted only for posterior consistency",
     "reason": "Mean KL dominates mismatch.",
     "evidence": "results/geometry_confirmation_A.json",
     "integration_status": "rejected_development",
@@ -33,7 +33,7 @@
   },
   "diffusion": {
     "gate": "G5 PARTIAL",
-    "status": "pending",
+    "status": "rejected_development",
     "accepted": "P0",
     "reason": "Teacher-forced response exceeds native execution.",
     "reorder_fix": "accepted_scoped",
@@ -41,9 +41,10 @@
   },
   "generation": {
     "gate": "G6 FAIL",
-    "status": "pending",
+    "status": "rejected_development",
     "accepted": "P0",
-    "reason": "Weak timing and laterality in native generation."
+    "reason": "Context-only adapter failed native timing, sticking and text screens.",
+    "evidence": "results/generator_development.json"
   },
   "physical_likelihood": {
     "gate": "G7 PARTIAL",
@@ -53,7 +54,7 @@
   },
   "movement": {
     "gate": "G8 FAIL",
-    "status": "pending",
+    "status": "no_promoted_generator",
     "accepted": "P0",
     "reason": "Movement preservation required for generator promotion."
   }

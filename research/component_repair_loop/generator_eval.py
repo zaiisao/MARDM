@@ -28,7 +28,12 @@ def main(split):
  rows=read(HERE/'manifests/splits.json')['splits'][split]
  if split=='development':rows=rows[:24]
  records=[]
+ cache=STORE/('generator_batches_'+split+'_'+sha(STORE/'generator_contact_delta.pt')[:12]);cache.mkdir(exist_ok=True)
  for start in range(0,len(rows),4):
+  batchfile=cache/f'{start:04d}.json'
+  if batchfile.exists():
+   records.extend(read(batchfile));continue
+  batch_records=[]
   rr=rows[start:start+4];x,l,m,sd=baseline.tensors(rr,d)
   _,a,t,side=baseline.feet(x,l,m,sd);fl=l.repeat_interleave(2)
   g,_=post.geometry_encoder(a,t,fl,side);g=g.reshape(-1,2,6)
@@ -71,7 +76,9 @@ def main(split):
        root_travel_m=e['root_travel_m'],swing_speed=e['swing_speed'],
        penetration_max_m=max(v[m][i]['penetration_max_m'] for m in v),
        text_cosine=e['text_cosine'])
-   records.append(dict(id=r['source_id'],**obj))
+   batch_records.append(dict(id=r['source_id'],**obj))
+  dump(batchfile,batch_records);records.extend(batch_records)
+  print(split,start+len(rr),'/',len(rows),flush=True)
  keys=tuple(records[0]['baseline'])
  out=dict(split=split,n=len(records),metrics={k:{m:ci([r[k][m] for r in records if r[k][m] is not None]) for m in keys} for k in ('baseline','repair')},
    paired={m:ci([r['repair'][m]-r['baseline'][m] for r in records if r['repair'][m] is not None and r['baseline'][m] is not None]) for m in keys},
