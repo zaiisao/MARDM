@@ -1,0 +1,6 @@
+{
+ "hypothesis": "Stationary support-point differences identify some foot geometry independently of ground height, unlike absolute contact-height equations.",
+ "method": "Solve a regularized linear horizontal velocity equation for fixed sticking transitions, centered at the frozen encoder mean with anatomical covariance and unchanged P3 stick-speed scale. Use alternating ten-frame blocks for fitting and evaluation, subsampling every second transition.",
+ "screen": "Known synthetic pivot fixtures must improve identifiable geometry error and be translation invariant to numerical tolerance. Real held-out velocity and height must not worsen before any further test. Compare to the encoder and retain source-level intervals.",
+ "scope": "CPU-only frozen encoder outputs cached from development. Fixed P3 paths are inferred, not truth. The update is a diagnostic, not a calibrated posterior."
+}

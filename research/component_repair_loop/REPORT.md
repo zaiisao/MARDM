@@ -151,3 +151,5 @@ On 24 reserved C sources, constructive laterality response improved by 0.101 [0.
 The constrained physical-feature fit passed the offline screen at t49, improving sticking speed 29.59% [27.13%,32.19%] with root RMS 2.98 mm, unrelated RMS 3.11 mm, and mean maximum bone change 9.45 mm. The bone interval extends above 10 mm. Native generation is required before promotion.
 
 The native zero-padding contract retains the offline improvement at 29.29% [26.86%,31.75%]. The offline mean hides important tails. Of 100 paired variants, 11 exceeded 5 mm root RMS and 38 exceeded 10 mm maximum bone change. Worst values were 15.74 mm and 31.36 mm respectively. These variants represent 50 sources and are not independent. Native acceptance remains pending.
+
+Ground-independent adjacent-frame geometry fitting failed. Synthetic identifiable error changed from 0.021667 to 0.021629, while real held-out height worsened 0.024 mm. Velocity improved only 0.000097 m/s. Differencing noisy positions has poor signal relative to the geometry displacement; the next test uses longer planted episodes.

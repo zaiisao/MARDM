@@ -354,5 +354,11 @@
     "decision": "development_pass_pending_native",
     "evidence": "results/physical_velocity_features_constrained.json",
     "decision_reason": "Held-out speed reduction 29.59% [27.13%,32.19%], root 2.98 mm, noncontact 3.11 mm, mean bone maximum 9.45 mm. Native sampling not yet validated."
+  },
+  {
+    "repair": "geometry_stationary_differences",
+    "decision": "rejected_development",
+    "evidence": "results/geometry_stationary.json",
+    "decision_reason": "Synthetic identifiable error barely changed under noisy adjacent-frame differences; real height worsened. Long-baseline stationarity is the next diagnostic."
   }
 ]

@@ -1,0 +1,64 @@
+{
+  "synthetic": {
+    "rank": {
+      "n": 256,
+      "mean": 2.0,
+      "ci95": [
+        2.0,
+        2.0
+      ]
+    },
+    "prior_error": {
+      "n": 256,
+      "mean": 0.021667499667728407,
+      "ci95": [
+        0.01989620201317166,
+        0.02341919887728636
+      ]
+    },
+    "repair_error": {
+      "n": 256,
+      "mean": 0.021629377857152576,
+      "ci95": [
+        0.019851328972413283,
+        0.02339118740608228
+      ]
+    },
+    "heldout_velocity_before": {
+      "n": 256,
+      "mean": 0.08035593968816102,
+      "ci95": [
+        0.07920092499516614,
+        0.08152729223329516
+      ]
+    },
+    "heldout_velocity_after": {
+      "n": 256,
+      "mean": 0.08035543537698686,
+      "ci95": [
+        0.07920037323783617,
+        0.08152659999468596
+      ]
+    }
+  },
+  "translation_max_error": 1.6132835298776627e-05,
+  "real": {
+    "velocity_change": {
+      "n": 126,
+      "mean": -9.695939730764145e-05,
+      "ci95": [
+        -0.0001412065387869786,
+        -5.974938103463502e-05
+      ]
+    },
+    "height_change": {
+      "n": 126,
+      "mean": 2.409577681978662e-05,
+      "ci95": [
+        6.202502279645867e-06,
+        4.594633388074319e-05
+      ]
+    }
+  },
+  "scope": "Fixed inferred sticking paths, alternating fit and test blocks. Ground-independent velocity equations; encoder mean already sees all frames. Real accuracy is unknown."
+}
