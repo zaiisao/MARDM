@@ -391,5 +391,42 @@
       "results/native_commit_calibration.json"
     ],
     "decision_reason": "Native-commit assembled fit improved speed 15.05% [9.54%,19.56%], but mean maximum bone change was 10.33 mm, exceeding the 10 mm gate. No promotion."
+  },
+  {
+    "repair": "native_commit_calibrated_v1",
+    "decision": "rejected_native_development",
+    "evidence": [
+      "results/native_commit_calibrated_development.json",
+      "results/native_commit_calibration.json",
+      "results/physical_native_calibrated_development.json"
+    ],
+    "decision_reason": "Disjoint train calibration scaled the direction to 0.958. Offline development speed improved 14.84%, but native paired speed reduction was -7.76% [-26.78%,7.45%], with episode drift +4.44 cm [-0.82,11.08]."
+  },
+  {
+    "repair": "native_feedback_diagnostic_v1",
+    "decision": "mechanism_supported_scoped",
+    "evidence": [
+      "results/native_feedback_v1_development.json"
+    ],
+    "decision_reason": "Matched native rollouts show pre-readout context displacement 4.61 times direct displacement on average. Feedback-free speed reduction 14.84% versus native -14.76% using per-source RMS speed. Feature changes also contribute. Separate output stream tests this mechanism."
+  },
+  {
+    "repair": "contact_action_phase_v1",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/contact_action_phase_development.json",
+      "results/contact_text_signal.json"
+    ],
+    "decision_reason": "Action-phase score gain -0.000156 [-0.000468,0.000168] nats/foot-frame vs native; no gain vs action-independent phase. Caption residual regression did not beat train mean conclusively."
+  },
+  {
+    "repair": "physical_output_stream_v1",
+    "decision": "confirmation_pass_scoped_pending_integration",
+    "evidence": [
+      "results/physical_native_output_stream_development.json",
+      "results/physical_native_output_stream_confirmation_D.json",
+      "results/native_probability_output_stream_confirmation_D.json"
+    ],
+    "decision_reason": "Separate output stream avoids context feedback. Reserved D: 12.54% [10.92%,14.09%] sticking reduction, episode -1.99 cm, root and swing preserved. Jerk +6.38 [4.55,8.45]; fixed inferred plans only. Await combined regression."
   }
 ]

@@ -1,0 +1,260 @@
+{
+  "files": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_calibrated.pt",
+      "bytes": 34097,
+      "sha256": "3b01d5a667e61d259c3121b9730b2cd74a39e04f42dd91741d54da97fd4c1b48"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0000.pt",
+      "bytes": 429162,
+      "sha256": "83d98724f91e99e620bec11df56c9e2da9c2685063ffff9abc0c36e20fbbd894"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0004.pt",
+      "bytes": 429162,
+      "sha256": "5351177686111a9c576fce1db8c05e98edd953eb802405536f499e5699ae65cf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0008.pt",
+      "bytes": 429162,
+      "sha256": "28dde8881208de8ccc645935fee447fb164e63aa045ca1b73651625a37239055"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0012.pt",
+      "bytes": 429162,
+      "sha256": "899e1eb56b797f233fc6cf1819a99e8b31a80bf1265d26aad46f063188fbece3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0016.pt",
+      "bytes": 429162,
+      "sha256": "9cad14b8955ad27542d2a46aa1847c2588fdf3f3b94817c108ba6b3dc84b9e5f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0020.pt",
+      "bytes": 429162,
+      "sha256": "6edff23c57c573a48746aab31ddf7f76236abbeec06513d54abca092ca14fa52"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0024.pt",
+      "bytes": 429162,
+      "sha256": "bcc29f476329083efb30f1c2a8af2c0769cb13f127f0e244a3eaf357187049f0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_calibration/0028.pt",
+      "bytes": 429162,
+      "sha256": "bbb3a42dd62a409a0d985ff0ac99e7d903b5e90643075bba9045865eba0733a4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_feedback_v1_development/0000.pt",
+      "bytes": 429162,
+      "sha256": "557db0c0dd2525c74ddf600b3190579ea53f9e9e579dad4fff7e590a5ebda1db"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_feedback_v1_development/0004.pt",
+      "bytes": 429162,
+      "sha256": "eb26650c3d4f631f473c4607a0a33420d5e3a680ddad123f7d7e95362ff94b2f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_feedback_v1_development/0008.pt",
+      "bytes": 429162,
+      "sha256": "5c93184e68cc4bedc63bbe6c3a8bd986ad9db1ccf8bdfecf1729ec1f317f9100"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_feedback_v1_development/0012.pt",
+      "bytes": 429162,
+      "sha256": "213775a428fb0815e4d12412b8c10f38ba97683a9ea850777c87909c9b29e140"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_feedback_v1_development/0016.pt",
+      "bytes": 429162,
+      "sha256": "e1b691546aa6283a77358532d99c4cf3321dda8d1bdc1c9bae7579d70ceda194"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_feedback_v1_development/0020.pt",
+      "bytes": 429162,
+      "sha256": "8404e9f84b3d84c63b675757398965a36da5b9733e7f69b0dcf5681687f08f94"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0000.json",
+      "bytes": 5389,
+      "sha256": "e076f9752360787a469aa4bd65349fa254eb89709e4f20c31d581dad1e9226fa"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0000.npz",
+      "bytes": 44508,
+      "sha256": "82bd508fbc313953e0af205bbce0489fa3ea767fef727a47f9b6bb3f3e331e0e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0004.json",
+      "bytes": 5545,
+      "sha256": "8e165c10eb7f8f0576da1a0ffb3c06c89f7fdb7cf6b2a15fab9d18a8651ee577"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0004.npz",
+      "bytes": 40572,
+      "sha256": "e6c6484ebc17431a1cf4e1cf82e483d5ebcfb3811efec2be7bcccf3e6c9ec52c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0008.json",
+      "bytes": 5520,
+      "sha256": "fc2c868e82618174eab1d61e43813a2befe22be559b270b6d5441f817574cf08"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0008.npz",
+      "bytes": 57187,
+      "sha256": "33fda1b7597d73b5050582cf7d089d4f73b51b754837af30363cc8f03e63384e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0012.json",
+      "bytes": 5495,
+      "sha256": "abb025fac1cb19bdf447e5442c7e6feaa93a6bdc76511612cfbec3b0d3308e16"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0012.npz",
+      "bytes": 49713,
+      "sha256": "a392af083968f904d7b7f46a9b290fb57fc8fb41a1767e016ec05c2ea6d550a2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0016.json",
+      "bytes": 5412,
+      "sha256": "8ae8d8e3ee297f65b5d216c317abe780448861bc3c353709b6c6a4fbe5622a9c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0016.npz",
+      "bytes": 43177,
+      "sha256": "42d52213107f6cb1b114099fb83d349ef453cd148e98ae0e12ccb579641b7af7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0020.json",
+      "bytes": 5372,
+      "sha256": "dfc3f77e0f52511982f938569f4a0c08293ca0fc82ffd9a24174e48f99dfe8a7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0020.npz",
+      "bytes": 45595,
+      "sha256": "4a41fd98fdf240f4b7d04a7170347d5fd673cbabce214d8c8bb291ecde2e9adf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0024.json",
+      "bytes": 5325,
+      "sha256": "601e8737be6e8ad71990d52cdf6fe1d5ee06e875783415fdaf8327c3d3acffb1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0024.npz",
+      "bytes": 61269,
+      "sha256": "feb346f80ca5ac00eb11d94d4131d300a5851eb2f6576e3c3124ddce0180c40e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0028.json",
+      "bytes": 5388,
+      "sha256": "996596040db7b14065e9f7f12f110e4848dd8f9b5e341d0942a629037d76d935"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0028.npz",
+      "bytes": 53228,
+      "sha256": "f925e352cfd7e7743f4cf117dfee541dd5bbbf603fbaae345e559d082434b72e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0032.json",
+      "bytes": 5303,
+      "sha256": "b70e37a3bbc8c236fe7f3e2af30bca4cfa888e770c97501fbca77f6aa39739b9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0032.npz",
+      "bytes": 65778,
+      "sha256": "2c5d5d2c1ff42696b9d78e2e2a3752e29c6f7b74f11a7c11c80beaa6bb19cb72"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0036.json",
+      "bytes": 5532,
+      "sha256": "f67ca80a0826aed653febdaf1c7f27f30b4d9b7e48b5f2b7c71d1fefea31214a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0036.npz",
+      "bytes": 62416,
+      "sha256": "a50c28b5164554a05c162ee85bc1947905a460431637ed2f5d0c4fa50b741ef0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0040.json",
+      "bytes": 5398,
+      "sha256": "2586333d0e992ad04bc3d1f5b984aeaaa459f5c28f397fef0eb0d700c625aa6a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0040.npz",
+      "bytes": 44076,
+      "sha256": "bbb114147571eff0ba5ef221f32e22577094f30f39a93413424a6f25a22da860"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0044.json",
+      "bytes": 5468,
+      "sha256": "7d12f720e2289490cfcffe4d16177ea5580a58bb76413628e56e58a005f2f608"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0044.npz",
+      "bytes": 47349,
+      "sha256": "a8925291cf54cf238eaa4221906bfed2adaefbcf688e4345095b274fb824f8a1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0048.json",
+      "bytes": 5404,
+      "sha256": "31499304bef21badb86e12594375993de37309a43261625aa337ef58156438fc"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0048.npz",
+      "bytes": 55056,
+      "sha256": "d628745f60f48aec5f4ac4a412d16fa94e02adbe794be03d05b771927d39f095"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0052.json",
+      "bytes": 5476,
+      "sha256": "d15c626db32d1fd125f3c658486a838bce3d2cd9b0fae0289c8f20216993f9bf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0052.npz",
+      "bytes": 52910,
+      "sha256": "a90543ee22cd7a8c4b34b2b8b382681b556aa7da8ce6a72529d0cb45818fe360"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0056.json",
+      "bytes": 5414,
+      "sha256": "1846855bf0f1cd13fcdeb15d7b55cd87f63ad3ef6db185d4b116e7e5f1d30cc8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0056.npz",
+      "bytes": 37361,
+      "sha256": "44f5f9fa5c7d4d06477c43d2343a2313ce072f90114113e4c1f44d21a2cf8e24"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0060.json",
+      "bytes": 5444,
+      "sha256": "bcf7c1034e9751a5c6d9b1ecc7dd5af782754d8000d30e761fccccb8d42d2857"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_batches/0060.npz",
+      "bytes": 67712,
+      "sha256": "d163d4c25c1f2e91873fb1d89e0440db6c32fcda68a6dc1e8515dbf57e4e54f1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_baseline_observations.npz",
+      "bytes": 410727,
+      "sha256": "22ac3dd03d51f49365b0da32a57120a435b168b661c00492c572aa9b68120f2a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_cases.json",
+      "bytes": 86840,
+      "sha256": "e9c91143d672b9ee65aad227e6fe8af9c2f5c6a0b6a36ee34d8e45434d08bf45"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_native_output_stream_confirmation_D_repair_observations.npz",
+      "bytes": 410162,
+      "sha256": "2c4774aed7a9f09933ac11c8364400fc9ab2668c3d290cd6e491849eb9eb271b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_action_phase.pt",
+      "bytes": 3174,
+      "sha256": "59a3cc0f64d63e252c2cfec569de45051b1269ada93a8fa962c2a18ad75d2a8a"
+    }
+  ],
+  "scope": "Calibration, diagnostic and confirmation artifacts"
+}

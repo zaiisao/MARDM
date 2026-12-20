@@ -1,0 +1,7 @@
+{
+ "hypothesis": "The scoped physical output readout can coexist with the event-local contact adapter without degrading execution of constructive plans.",
+ "comparison": "Event adapter alone versus event adapter plus the frozen physical output stream. Native CFG1 MAR18 DDPM50, common noise, fixed reference-derived geometry and constructive plans.",
+ "development": "24 development sources. Screen timing and laterality response differences with lower 95% source-bootstrap bounds >= -0.02, sticking reduction mean >= 0.10 and lower bound > 0, episode drift upper bound <= 0 cm, penetration max upper bound <= 0.01 m, bone RMS difference <= 0.005 m, root and swing 90% margins >= 0.",
+ "confirmation": "Only after development passes, repeat unchanged on 64 newly reserved source-disjoint E sources. Do not retune on E.",
+ "scope": "Constructive foot trajectories do not certify whole-body feasibility. This test does not validate sampled text priors."
+}

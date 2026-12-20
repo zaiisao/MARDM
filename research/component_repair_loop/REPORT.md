@@ -167,3 +167,17 @@ Native t49-only application failed: sticking reduction was 0.010% [−0.002%,0.0
 Terminal-step application of the frozen physical readout failed. Sticking reduction was −21.3% [−50.0%,2.1%], episode drift increased 8.06 cm [0.15,18.17], and text noninferiority failed. The early-step null result alone therefore cannot explain the transfer failure. Native-context offline diagnostics are in progress.
 
 Native commit diagnostics found that correcting all first-pass tokens yields 47.8% offline speed reduction, while the first pass commits no tokens. Subsequent committed-only effects were 1–3%. A 128-source native-commit fit improved feedback-free development speed 15.05% [9.54%,19.56%], but mean maximum bone change was 10.33 mm, exceeding the 10 mm gate. This unscaled fit is rejected. A disjoint training calibration panel is being used to constrain the fixed direction with source-bootstrap bounds.
+
+### Native feedback and calibrated fit
+
+A disjoint 32-source training calibration selected scale 0.958 for the fixed direction. The feedback-free development screen passed with 14.84% [9.75%,19.02%] RMS sticking-speed reduction and 9.90 mm mean maximum bone change. Native generation on 24 sources failed. Mean per-source speed reduction was -7.76% [-26.78%,7.45%], and episode drift changed +4.44 cm [-0.82,11.08]. The different speed aggregation from the offline RMS screen matters.
+
+A paired rollout diagnostic measured a pre-readout context-displacement norm 4.61 [3.17,6.18] times the direct latent displacement. RMS speed reduction was 14.84% offline versus -14.76% natively, a paired -29.59 percentage point change [-64.15,-4.05]. Native root RMS displacement averaged 169 mm versus 3.68 mm offline. The native/offline gap includes changed readout features as well as context feedback. This rejects the single-stream readout and motivates testing a separate committed-output stream with unchanged sampling context. No candidate has been promoted.
+
+### Output stream and contact-prior follow-up
+
+The separate output stream passed the unchanged 24-source development gate with 10.07% [7.48%,12.44%] mean sticking-speed reduction. On the reserved 64-source D panel, 63 had sticking transitions. Reduction was 12.54% [10.92%,14.09%], sticking speed -4.77 cm/s [-6.08,-3.56], and episode displacement -1.99 cm [-2.61,-1.44]. Root travel changed +1.42 mm [-1.38,4.69], swing speed +0.047 m/s [0.029,0.071], and maximum penetration +0.06 mm [-0.48,0.73]. Text cosine was unchanged within uncertainty. Jerk increased 6.38 [4.55,8.45] in the metric's units. Body speed decreased 0.0017 m/s. The output readout is feed-forward and leaves native context unchanged. This scoped result uses fixed P3-derived paths and geometry at CFG1. It does not establish execution of arbitrary contact plans. Combined regression is pending.
+
+Per-factor virtual-likelihood comparisons and uncertainty are in native_probability_output_stream_confirmation_D.json. These descriptive residual scores do not imply that generated marginals should equal the virtual likelihood.
+
+An action-by-phase transition offset failed development likelihood screening on 128 sources. Its score gain was -0.000156 [-0.000468,0.000168] nats per foot-frame versus native. Caption kernel regression predicted some residuals better than shuffled captions, but did not clearly beat the train-mean residual. Retain the native prior.

@@ -1,0 +1,9 @@
+{
+  "hypothesis": "Feedback of corrected committed latents into subsequent MAR predictions is responsible for much of the failed native readout transfer.",
+  "intervention": "Use native unmodified committed latents as MAR context; add the previously fitted fixed feed-forward readout to a separate committed output stream. No test-time optimization.",
+  "weights": "native_commit_calibrated.pt, unchanged",
+  "screen": "24 development sources, matched P0 CFG1 MAR18 DDPM50 seeds, geometry and state paths.",
+  "criteria": "Identical native generation criteria in physical_native_protocol.json.",
+  "confirmation": "Only if development passes, reserved source-disjoint confirmation_D; no further fitting.",
+  "limitation": "The internal context and decoded output differ. This is a scoped component change and does not establish full physical validity."
+}

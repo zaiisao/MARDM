@@ -20,3 +20,9 @@ Decisions are listed in execution order. Rejected candidates never replace the i
 | shared_noise_adapter_v5 | rejected_development | results/shared_noise_development.json |
 
 Development gates prevented further confirmation for rejected candidates. Scoped geometry consistency acceptance and optional reorder correctness are independent of full generation acceptance.
+
+| native_commit_calibrated_v1 | rejected_native_development | results/physical_native_calibrated_development.json |
+| native_feedback_diagnostic_v1 | mechanism_supported_scoped | results/native_feedback_v1_development.json |
+
+| contact_action_phase_v1 | rejected_development | results/contact_action_phase_development.json |
+| physical_output_stream_v1 | confirmation_pass_scoped_pending_integration | results/physical_native_output_stream_confirmation_D.json |

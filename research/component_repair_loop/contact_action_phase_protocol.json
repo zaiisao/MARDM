@@ -1,0 +1,7 @@
+{
+ "hypothesis": "A single length-relative phase correction shared across actions misses action-specific state timing in the contact prior.",
+ "model": "Normalized native transition logits plus centered action-by-phase state offsets. Actions are deterministic caption categories fixed before fitting.",
+ "fit": "512 frozen training posterior paths, regularized maximum likelihood; compare with native and a nested action-independent phase offset.",
+ "screen": "128 development sources. Require positive source-bootstrap score gain versus both controls, lower phase occupancy error versus native, and no occupancy or alternation error increase above 0.05. Confirm on fresh sources before promotion.",
+ "scope": "Model-derived paths and coarse caption categories, not independent contact truth. No change to geometry, physical tolerances or state semantics."
+}

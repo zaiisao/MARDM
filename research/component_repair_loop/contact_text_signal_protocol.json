@@ -1,0 +1,8 @@
+{
+ "question": "Do captions predict sequence-level discrepancies left by the native contact prior?",
+ "method": "Train a fixed ridge kernel on TF-IDF word and bigram caption similarities to predict source-level residuals in phase occupancy, alternation, switching, and laterality. Compare against the train-mean residual and shuffled development captions.",
+ "split": "512 training sources and 128 development sources, cached posterior paths.",
+ "regularization": 1.0,
+ "screen": "Paired source bootstrap mean absolute error must improve over both controls. This is a signal diagnostic, not a normalized prior or a repair.",
+ "scope": "Posterior-derived path statistics. Native expectations are exact under independent feet."
+}

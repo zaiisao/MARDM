@@ -63,7 +63,8 @@ def evaluate(mode='fit'):
  torch.set_num_threads(2);device=torch.device('cuda:0') if torch.cuda.is_available() else None
  if device is None:raise RuntimeError('Native fit screen requires CUDA')
  d=load('development',device);ae=decoder().to(device)
- w=torch.load(STORE/f'native_commit_fit_{mode}.pt',map_location=device,weights_only=True)['w'];rows=[]
+ path=STORE/'native_commit_calibrated.pt' if mode=='calibrated' else STORE/f'native_commit_fit_{mode}.pt'
+ w=torch.load(path,map_location=device,weights_only=True)['w'];rows=[]
  for i in range(0,len(d['x']),4):
   ix=np.arange(i,min(i+4,len(d['x'])))
   ratio,v,has,root,non,bd,tr,sw=terms(ae,d,w,ix)
@@ -76,7 +77,7 @@ def evaluate(mode='fit'):
   out['root']['mean']<=.005 and out['noncontact']['mean']<=.005 and out['bone']['mean']<=.01 and
   out['travel']['mean']>=0 and out['swing']['mean']>=0)
  out['scope']='Development native committed features, feedback-free assembled latent. Not native generation after repair.'
- dump(STORE/'native_commit_fit_dev_cases.json',rows);dump(HERE/'results/native_commit_fit_development.json',out);print(json.dumps(out),flush=True)
+ dump(STORE/f'native_commit_{mode}_dev_cases.json',rows);dump(HERE/f'results/native_commit_{mode}_development.json',out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('mode',choices=['control','fit','evaluate']);p.add_argument('--steps',type=int,default=50);a=p.parse_args()
- evaluate() if a.mode=='evaluate' else train(a.mode,a.steps)
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['control','fit','evaluate']);p.add_argument('--steps',type=int,default=50);p.add_argument('--candidate',choices=['fit','calibrated'],default='fit');a=p.parse_args()
+ evaluate(a.candidate) if a.mode=='evaluate' else train(a.mode,a.steps)
