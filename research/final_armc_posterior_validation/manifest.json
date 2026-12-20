@@ -1,0 +1,119 @@
+{
+  "checkpoints": {
+    "P3": {
+      "path": "/disk4/jaehoon/physmard_verified_20261217/P3/posterior_update_64.pt",
+      "sha256": "7fe5eff79b6f9cd5c4a43e78a626e499a7766515ac6d23c28e7da65ec4e0edd6",
+      "missing_expected": [
+        "smpl_mean",
+        "smpl_cov",
+        "smpl_chol"
+      ]
+    },
+    "ArmC_Stage1": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+      "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+    },
+    "ArmC_Stage2": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+      "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+    },
+    "AE": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    }
+  },
+  "panel": {
+    "path": "/home/sogang/jaehoon/MARDM/final_armc_val_wt/research/physical-likelihood-transfer/selected_panel.json",
+    "n_motions": 64,
+    "motion_ids": [
+      "M005441",
+      "M004387",
+      "M012946",
+      "M000424",
+      "M000626",
+      "M006150",
+      "011310",
+      "001212",
+      "005264",
+      "000317",
+      "011641",
+      "008039",
+      "011199",
+      "010753",
+      "M012478",
+      "M005095",
+      "M005264",
+      "M002558",
+      "003649",
+      "M000264",
+      "012795",
+      "M012263",
+      "M008331",
+      "M001130",
+      "M009008",
+      "M010479",
+      "M002147",
+      "M013013",
+      "M010308",
+      "M000807",
+      "013074",
+      "001771",
+      "M006230",
+      "011032",
+      "M006169",
+      "012508",
+      "M002059",
+      "000489",
+      "M010213",
+      "M005612",
+      "000557",
+      "014432",
+      "M013013",
+      "000605",
+      "011022",
+      "005973",
+      "010016",
+      "003229",
+      "010174",
+      "000317",
+      "012187",
+      "002273",
+      "000645",
+      "011590",
+      "M010405",
+      "012478",
+      "M011387",
+      "001077",
+      "000454",
+      "012187",
+      "008511",
+      "M007440",
+      "M002891",
+      "014434"
+    ]
+  },
+  "scales": {
+    "P3": {
+      "air_height_mean": 0.11639633029699326,
+      "air_height_sd": 0.0690373033285141,
+      "contact_height_sd": 0.02533666044473648,
+      "flat_pitch_sd": 0.10216745734214783,
+      "other_pitch_mean": -0.4262312352657318,
+      "other_pitch_sd": 0.2986377477645874,
+      "stick_speed_sd": 0.06040322408080101,
+      "slide_speed_sd": 0.2212180495262146,
+      "free_speed_sd": 0.4995376169681549
+    },
+    "ArmC": {
+      "air_height_mean": 0.12672114372253418,
+      "air_height_sd": 0.07805517315864563,
+      "contact_height_sd": 0.020287618041038513,
+      "flat_pitch_sd": 0.0940244197845459,
+      "other_pitch_mean": -0.5634639263153076,
+      "other_pitch_sd": 0.3225632309913635,
+      "stick_speed_sd": 0.032643504440784454,
+      "slide_speed_sd": 0.20922277867794037,
+      "free_speed_sd": 0.6380796432495117
+    }
+  }
+}
