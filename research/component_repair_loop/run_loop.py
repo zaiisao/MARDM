@@ -12,7 +12,8 @@ def main():
   state['remaining_seconds']=max(0,int(deadline-time.time()))
   dump(statep,state);dump(HERE/'pipeline_state.json',state)
  def run(name,args,marker,cap=3600):
-  if a.resume and marker.exists():return True
+  if a.resume and marker.exists():
+   state['stages'].setdefault(name,dict(status='reused',args=args,marker=str(marker)));persist();return True
   left=deadline-time.time()-1800
   if left<=0:state['stages'][name]={'status':'budget_blocked'};persist();return False
   state['stages'][name]=dict(status='running',args=args);persist()

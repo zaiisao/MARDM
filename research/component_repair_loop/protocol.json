@@ -58,5 +58,11 @@
     "mechanism": "Prior has absolute positions but no per-sequence length input. A length-relative residual can align transitions to the requested endpoint.",
     "method": "Fit one normalized three-knot transition-logit residual on training FFBS paths; compare constant calibration with identical baseline and regularization.",
     "gate": "Development then B confirmation only if paired score lower CI > 0, phase occupancy absolute-error change upper CI < 0. No change to state semantics. Scope model-relative only."
+  },
+  "paired_local": {
+    "mechanism": "Global retiming also changed visible context, allowing the denoiser to ignore the changed plan. A local paired intervention holds visible latent context, text, geometry, timestep and noise identical while changing the masked motion and its contact timing.",
+    "method": "One fixed local +/- 0.12 sin-squared warp, native RIC reconstruction, token-aligned masked span with guard, physically screened decoded targets. Fit contact adapter and cross-attention only for 300 native MSE updates at 1e-5. Require at least 64 valid pairs.",
+    "gate": "Before evaluation: same retimed native gate (timing-response lower paired CI > 0, n >= 12, event-error upper CI < 0, stick upper CI <= 5 cm/s, penetration upper CI <= 0.01 m, text cosine lower CI >= -0.02, root and swing 90% margin point >= 0). Test historical panel and confirmation C only after development passes.",
+    "limits": "Synthetic within-source timing changes based on inferred P3 paths. No independent contact labels. No change to production inference."
   }
 }

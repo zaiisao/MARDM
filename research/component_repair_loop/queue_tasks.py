@@ -78,6 +78,7 @@ def run_queues(run,iteration,registry):
  run_phase(run,iteration,registry)
  run_generator(run,iteration,registry)
  run_retimed(run,iteration,registry)
+ run_local(run,iteration,registry)
 
 def run_generator(run,iteration,registry):
  if not run('generator_train',['generator.py','extract','--split','train'],STORE/'generator_train.npz',7200):
@@ -154,3 +155,27 @@ def run_phase(run,iteration,registry):
   accept=gate(read(HERE/'results/contact_phase_confirmation_B.json'))
   iteration('relative_phase_prior_v1','accepted_scoped' if accept else 'rejected','results/contact_phase_confirmation_B.json')
   registry['contact_prior']['phase_status']='accepted_scoped' if accept else 'rejected'
+
+def run_local(run,iteration,registry):
+ if not run('local_train',['paired_local.py','extract','--split','train'],STORE/'paired_local_train.npz',7200):return
+ if len(np.load(STORE/'paired_local_train.npz')['indices'])<64:
+  iteration('paired_local_v3','rejected_screen','Fewer than 64 physically screened pairs');return
+ if not run('local_fit',['paired_local.py','fit'],STORE/'paired_local_fit.json',7200):return
+ if not run('local_dev',['paired_local_eval.py','development'],HERE/'results/paired_local_development.json',7200):return
+ def gate(v):
+  p=v['paired'];m=v['movement_margin']
+  return (p['timing_response']['n']>=12 and p['timing_response']['ci95'][0]>0 and
+   p['event_error_s']['ci95'][1]<0 and p['stick_cm_s']['ci95'][1]<=5 and
+   p['penetration_max_m']['ci95'][1]<=.01 and p['text_cosine']['ci95'][0]>=-.02 and
+   all(m[k]['mean']>=0 for k in m))
+ if not gate(read(HERE/'results/paired_local_development.json')):
+  iteration('paired_local_v3','rejected_development','results/paired_local_development.json')
+  registry['generation'].update(status='rejected_development',accepted='P0',evidence='results/paired_local_development.json')
+  return
+ if not run('local_hist',['paired_local_eval.py','historical'],HERE/'results/paired_local_historical.json',7200):return
+ if not gate(read(HERE/'results/paired_local_historical.json')):
+  iteration('paired_local_v3','rejected_regression','results/paired_local_historical.json');return
+ if run('local_confirm',['paired_local_eval.py','confirmation_C'],HERE/'results/paired_local_confirmation_C.json',14400):
+  accept=gate(read(HERE/'results/paired_local_confirmation_C.json'))
+  iteration('paired_local_v3','accepted_scoped' if accept else 'rejected','results/paired_local_confirmation_C.json')
+  registry['generation'].update(status='accepted_scoped' if accept else 'rejected',accepted=str(STORE/'paired_local_delta.pt') if accept else 'P0')
