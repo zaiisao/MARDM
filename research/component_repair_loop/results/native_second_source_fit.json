@@ -1,0 +1,113 @@
+{
+  "references": [
+    {
+      "id": "009240",
+      "root_travel_m": 1.1883102655410767,
+      "swing_m_s": 1.903108835220337,
+      "penetration_m": 0.0
+    }
+  ],
+  "before": [
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.4083333333333334,
+          "event_f1": 0.25,
+          "stick_cm_s": 25.595897674560547,
+          "root_travel_m": 0.597740650177002,
+          "swing_m_s": 0.5002024173736572,
+          "penetration_m": 0.018132779747247696,
+          "motion_mse": 0.4759294390678406
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.30833333333333335,
+          "event_f1": 0.2,
+          "stick_cm_s": 24.78068733215332,
+          "root_travel_m": 0.6125532388687134,
+          "swing_m_s": 0.3577907085418701,
+          "penetration_m": 0.019085023552179337,
+          "motion_mse": 0.47338420152664185
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.3083333333333333,
+          "event_f1": 0.2,
+          "stick_cm_s": 27.6160831451416,
+          "root_travel_m": 0.613427996635437,
+          "swing_m_s": 0.3582751750946045,
+          "penetration_m": 0.020597126334905624,
+          "motion_mse": 0.4692557752132416
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.39166666666666666,
+          "event_f1": 0.2,
+          "stick_cm_s": 29.009166717529297,
+          "root_travel_m": 1.361940622329712,
+          "swing_m_s": 0.8697819709777832,
+          "penetration_m": 0.0,
+          "motion_mse": 0.1372704803943634
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.4000000000000001,
+          "event_f1": 0.25,
+          "stick_cm_s": 28.6080322265625,
+          "root_travel_m": 1.3945951461791992,
+          "swing_m_s": 0.9611436724662781,
+          "penetration_m": 0.0,
+          "motion_mse": 0.12130463868379593
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.42500000000000004,
+          "event_f1": 0.25,
+          "stick_cm_s": 28.826868057250977,
+          "root_travel_m": 1.3727383613586426,
+          "swing_m_s": 0.976728081703186,
+          "penetration_m": 0.0,
+          "motion_mse": 0.12679056823253632
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "step": 100,
+      "source": 0,
+      "loss": 34.56976318359375,
+      "gradient": 747.7054443359375
+    },
+    {
+      "step": 200,
+      "source": 0,
+      "loss": 18.165180206298828,
+      "gradient": 800.8392333984375
+    },
+    {
+      "step": 300,
+      "source": 0,
+      "loss": 270.3465270996094,
+      "gradient": 2125.7265625
+    },
+    {
+      "step": 400,
+      "source": 0,
+      "loss": 37.6794548034668,
+      "gradient": 439.0297546386719
+    }
+  ],
+  "sha256": "5d87656408626147832f331c96f5bd4768afaae675a29262959f22eb41a75130",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_second_source_fit.pt",
+  "scope": "One isolated training source and three unseen noise seeds. Full native DDPM/MAR, no output correction."
+}

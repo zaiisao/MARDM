@@ -1,0 +1,7 @@
+{
+ "motivation": "Isolated source 009240 still failed with a frozen contact-facing representation: F1 0.233, 28.8 cm/s sticking and 0.936 m/s swing.",
+ "intervention": "Allow the contact adapter and cross-attention to adapt alongside the diffusion MLP. Recompute conditioning on cached native visible contexts during fitting.",
+ "budget": "400 updates with the same native reverse states, physical objective and source as the isolated head fit.",
+ "criteria": "Same per-source physical and movement criteria as native_two_source_protocol.json. Three matched evaluation seeds.",
+ "scope": "Single-source capacity diagnosis only. No production promotion."
+}

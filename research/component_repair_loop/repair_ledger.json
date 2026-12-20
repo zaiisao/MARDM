@@ -950,5 +950,14 @@
     "configuration": "repairs/native_two_source_protocol.json",
     "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_fit.pt",
     "decision_reason": "Source 013673 F1 0.8 but 152 ms timing and 12.8 cm/s sticking. Source 009240 F1 0.524, 34.3 cm/s sticking and swing 0.685 vs 1.903 m/s reference. No promotion."
+  },
+  {
+    "repair": "native_second_source_fit",
+    "decision": "rejected_noise_screen",
+    "target": "Isolated source 009240 capacity with frozen conditioning",
+    "evidence": "results/native_second_source_fit.json",
+    "configuration": "repairs/native_second_source_protocol.json",
+    "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_second_source_fit.pt",
+    "decision_reason": "F1 0.233, event error 406 ms, sticking 28.8 cm/s and swing 0.936 vs 1.903 m/s reference. Joint interference alone cannot explain failure."
   }
 ]
