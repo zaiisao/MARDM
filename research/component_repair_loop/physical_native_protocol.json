@@ -1,0 +1,7 @@
+{
+  "candidate": "Constrained decoder-fitted physical velocity feature readout, applied only to xstart at native t49 in each MAR pass.",
+  "development": "24 development sources, native P0 CFG1 MAR18 DDPM50; same P3 paths, geometry, seeds and captions.",
+  "gate": "Mean paired sticking reduction >=10% with bootstrap lower CI >0; episode drift difference upper CI <=0 cm; penetration difference upper CI <=10 mm; text cosine lower CI >=-0.02; event error upper CI <=50 ms; root travel and swing mean >=90% of baseline.",
+  "confirmation": "Only after development passes, use 64 source-disjoint test sources reserved in manifests/physical_confirmation_D.json before native results. No fitting on these sources.",
+  "scope": "No inference-time optimization or production weight changes. This screen does not establish general physical consistency."
+}

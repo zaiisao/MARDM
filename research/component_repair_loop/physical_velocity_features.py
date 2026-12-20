@@ -27,7 +27,7 @@ def features(ae,x,lens,st,g,m,sd):
  vel=(pts[:,:,1:].gather(3,dest)-pts[:,:,:-1].gather(3,dest)).squeeze(3)*20
  vel=qrot(rot[:,:-1,None].transpose(1,2).expand(-1,2,-1,-1),vel)
  stick=(classify_contact_transitions(st[:,:,:-1],st[:,:,1:])==0)
- valid=torch.arange(195)[None,None,:]+1<lens[:,None,None]
+ valid=torch.arange(195,device=x.device)[None,None,:]+1<lens[:,None,None]
  v=vel[...,[0,2]]*(stick&valid)[...,None]
  v=torch.nn.functional.pad(v,(0,0,0,1)).reshape(-1,2,49,4,2)
  return v.permute(0,2,3,1,4).reshape(-1,49,16)
