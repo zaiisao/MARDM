@@ -1,0 +1,51 @@
+{
+  "signal_target": {
+    "n": 256,
+    "mean": 1.7023781221359968,
+    "ci95": [
+      1.691551035013981,
+      1.7143628664663992
+    ]
+  },
+  "signal_response": {
+    "n": 256,
+    "mean": 0.23105495224081096,
+    "ci95": [
+      0.2074622092818572,
+      0.2583954710571561
+    ]
+  },
+  "alignment": {
+    "n": 256,
+    "mean": -0.05219258448187247,
+    "ci95": [
+      -0.059388281999810034,
+      -0.04527796188359617
+    ]
+  },
+  "relative_error": {
+    "n": 256,
+    "mean": 1.0631492470856756,
+    "ci95": [
+      1.0547486784867943,
+      1.0723176085099113
+    ]
+  },
+  "nuisance_translation": {
+    "n": 256,
+    "mean": 5.135629003401846,
+    "ci95": [
+      4.711388954153517,
+      5.612741711526177
+    ]
+  },
+  "nuisance_ground": {
+    "n": 256,
+    "mean": 4.210931397974491,
+    "ci95": [
+      4.070679905987345,
+      4.356436514784582
+    ]
+  },
+  "scope": "256 independent synthetic feet, known SMPL geometry, fixed foot pose sweep and position noise. Six paired anatomical-Cholesky directions, projected onto the horizontal velocity design row space. Nuisance shifts preserve anatomy. Bootstrap over synthetic feet."
+}

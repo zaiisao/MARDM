@@ -41,3 +41,5 @@ Development gates prevented further confirmation for rejected candidates. Scoped
 Accept decoded-event readout only for the confirmed incremental event response on G. Reject pose-conditioned physical fit at the fixed development threshold.
 
 Use fixed SMPL anatomy as the anatomical reference. Retain prior posterior-agreement results as scoped historical evidence. Do not refit toward the learned posterior before evaluating functional effects.
+
+Cross-crop pitch prediction supports effective motion fitting as an alternative explanation of posterior gains. Retain fixed SMPL as anatomical reference and await matched K/J3 generation before any inference change.

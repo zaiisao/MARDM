@@ -527,5 +527,16 @@
       "results/native_event_calibration.json"
     ],
     "decision_reason": "Native development timing and laterality improve 0.273 and 0.198 over decoded-event baseline, with small speed and penetration costs. Fresh J confirmation is running."
+  },
+  {
+    "repair": "geometry_effective_vs_anatomical",
+    "decision": "diagnostic_supported",
+    "evidence": [
+      "results/geometry_crosscrop.json",
+      "results/geometry_effective_pitch.json",
+      "results/geometry_signal_nuisance.json",
+      "results/geometry_anatomical_generation_development_24.json"
+    ],
+    "decision_reason": "Cross-crop effective geometry gains concentrate in pitch. On 116 eligible sources a one-angle estimate from the opposite crop outperformed posterior pitch by 0.0203 rad. Fixed-SMPL and learned geometry produced nearly identical motion under fixed plans in P0 development; conditional plans remain a separate path. No geometry model promoted."
   }
 ]

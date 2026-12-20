@@ -8,11 +8,11 @@ from utils.evaluators import MotionCLIP
 import argparse
 
 @torch.inference_mode()
-def main(split,n):
- d,model,post,ae=setup()
- rows=read(HERE/'manifests/splits.json')['splits'][split][:n]
+def main(split,n,which="P0"):
+ d=device();model,post,ae=baseline.models(d,which)
+ rows=(read(HERE/'manifests/physical_confirmation_K.json')['rows'][:n] if split=='confirmation_K' else read(HERE/'manifests/splits.json')['splits'][split][:n])
  sc=read(baseline.STORE/'scales_64.json')
- fixed_paths=dict(np.load(STORE/f'contact_{split}.npz'))['paths'][:n]
+ fixed_paths=None if split=='confirmation_K' else dict(np.load(STORE/f'contact_{split}.npz'))['paths'][:n]
  clip=MotionCLIP(67)
  ck='/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar'
  clip.load_state_dict(torch.load(ck,map_location='cpu',weights_only=False)['contrast_model'])
@@ -20,7 +20,8 @@ def main(split,n):
  basepath=ROOT/'research/component_validation_pipeline/manifests'
  em=torch.tensor(read(basepath/'eval_mean.json'),device=d).float()
  es=torch.tensor(read(basepath/'eval_std.json'),device=d).float()
- folder=STORE/f'geometry_anatomical_generation_{split}_{n}';folder.mkdir(exist_ok=True)
+ tag='' if which=='P0' else '_'+which
+ folder=STORE/f'geometry_anatomical_generation_{split}_{n}{tag}';folder.mkdir(exist_ok=True)
  records=[]
  for start in range(0,len(rows),4):
   dest=folder/f'{start:04d}.json'
@@ -34,7 +35,13 @@ def main(split,n):
   rng=torch.Generator(device=d).manual_seed(202612205500+start)
   eps=torch.randn(am.shape,device=d,generator=rng)
   geoms={k:mu+(ch@eps[...,None]).squeeze(-1) for k,mu,ch in [('SMPL',am,ac),('prior',pm,pc),('posterior',qm,qc)]}
-  fixed=torch.tensor(fixed_paths[start:start+len(rr)],device=d).long()
+  if fixed_paths is not None:
+   fixed=torch.tensor(fixed_paths[start:start+len(rr)],device=d).long()
+  else:
+   frame,edge_ll=post.compatibility(a,t,qm,fl)
+   ini,edge=post.contact_prior(text,qm,side,196)
+   fixed=sample_chain(ini.cpu(),frame.cpu(),(edge+edge_ll).cpu(),fl.cpu(),1,
+    torch.Generator().manual_seed(202612205503+start))[0].reshape(len(rr),2,196).to(d)
   result={}
   for geom,g in geoms.items():
    ini,edge=post.contact_prior(text,g,side,196)
@@ -84,9 +91,9 @@ def main(split,n):
      p['nll_'+k]=ci([r['arms'][aa][level]['residual_nll'][k]-r['arms'][bb][level]['residual_nll'][k] for r in records
       if r['arms'][aa][level]['residual_nll'][k] is not None and r['arms'][bb][level]['residual_nll'][k] is not None])
     pairs[aa+'-minus-'+bb][level]=p
- result=dict(n=len(records),split=split,levels=out,paired=pairs,
-  scope='P0 native DDPM MAR18 CFG1. Fixed recorded-motion FFBS paths are model-derived. Conditional paths use the frozen P3 internal contact prior. Common Gaussian geometry noise and sampling seeds. Anatomical evaluation uses the same SMPL draw for all arms; own uses supplied geometry. NLL is a virtual-factor score, not a normalized motion likelihood.')
- dump(HERE/f'results/geometry_anatomical_generation_{split}_{n}.json',result)
+ result=dict(n=len(records),split=split,model=which,levels=out,paired=pairs,
+  scope='Native DDPM MAR18 CFG1. Fixed recorded-motion FFBS paths are model-derived. Conditional paths use the frozen P3 internal contact prior. Common Gaussian geometry noise and sampling seeds. Anatomical evaluation uses the same SMPL draw for all arms; own uses supplied geometry. NLL is a virtual-factor score, not a normalized motion likelihood.')
+ dump(HERE/f'results/geometry_anatomical_generation_{split}_{n}{tag}.json',result)
  print(json.dumps({k:v['anatomical']['stick_cm_s'] for k,v in pairs.items()}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--split',default='development');p.add_argument('--n',type=int,default=24);a=p.parse_args();main(a.split,a.n)
+ p=argparse.ArgumentParser();p.add_argument('--split',default='development');p.add_argument('--n',type=int,default=24);p.add_argument('--model',choices=['P0','J3'],default='P0');a=p.parse_args();main(a.split,a.n,a.model)
