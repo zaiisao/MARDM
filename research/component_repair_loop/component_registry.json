@@ -10,25 +10,34 @@
     "status": "accepted_scoped",
     "accepted": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
     "reason": "Mean KL dominates mismatch.",
-    "evidence": "results/geometry_confirmation_A.json"
+    "evidence": "results/geometry_confirmation_A.json",
+    "integration_status": "rejected_development",
+    "integration_reason": "Penetration change upper CI 0.0111 m exceeds predeclared 0.01 m limit; retain original for generation.",
+    "downstream_evidence": "results/geometry_downstream_development.json"
   },
   "contact_posterior": {
     "gate": "G3 PARTIAL",
-    "status": "pending",
+    "status": "rejected_development",
     "accepted": "P3 frozen",
-    "reason": "Sliding and roll semantics ambiguous; independent binary loading only."
+    "reason": "Sliding and roll semantics ambiguous; independent binary loading only.",
+    "evidence": "results/sensor_development.json"
   },
   "contact_prior": {
     "gate": "G4 PARTIAL",
-    "status": "pending",
+    "status": "rejected_development",
     "accepted": "P3 independent-foot prior",
-    "reason": "Missing bilateral dependence."
+    "reason": "No demonstrated gain over independent calibration or alternation improvement; retain original prior.",
+    "evidence": "results/contact_development.json",
+    "lag_status": "rejected_development",
+    "lag_evidence": "results/contact_lag_development.json"
   },
   "diffusion": {
     "gate": "G5 PARTIAL",
     "status": "pending",
     "accepted": "P0",
-    "reason": "Teacher-forced response exceeds native execution."
+    "reason": "Teacher-forced response exceeds native execution.",
+    "reorder_fix": "accepted_scoped",
+    "reorder_scope": "Optional hard pseudo reordering only; default generation unchanged."
   },
   "generation": {
     "gate": "G6 FAIL",

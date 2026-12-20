@@ -1,12 +1,35 @@
 {
-  "stages": {},
+  "stages": {
+    "reorder_test": {
+      "status": "complete",
+      "args": [
+        "diagnostics/test_contact_reorder.py"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/reorder_test.log"
+    }
+  },
   "iterations": [
     {
       "repair": "geometry_mean_v1",
       "decision": "accepted_scoped",
       "evidence": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_confirmation_A.json"
+    },
+    {
+      "repair": "bilateral_prior_v1",
+      "decision": "rejected_development",
+      "evidence": "results/contact_development.json"
+    },
+    {
+      "repair": "binary_temperature_v1",
+      "decision": "rejected_development",
+      "evidence": "results/sensor_development.json"
+    },
+    {
+      "repair": "aligned_reorder_v1",
+      "decision": "accepted_scoped",
+      "evidence": "diagnostics/test_contact_reorder.py"
     }
   ],
   "started": 1797732038.3822048,
-  "remaining_seconds": 28799
+  "remaining_seconds": 28322
 }

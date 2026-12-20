@@ -52,7 +52,7 @@ def reorder_transformer_inputs(hidden, padding_mask, contact_context, contact_pa
     if contact_context is not None and aligned_local:
         if contact_context.shape[1] != 2 * hidden.shape[1]:
             raise ValueError("aligned contact context must contain two keys per motion token")
-        key_permutation = permutation.repeat_interleave(2, dim=1)
+        key_permutation = (2 * permutation[..., None] + torch.arange(2, device=permutation.device)).reshape(permutation.shape[0], -1)
         contact_context = torch.gather(
             contact_context, 1,
             key_permutation.unsqueeze(-1).expand(-1, -1, contact_context.shape[-1]),
@@ -213,7 +213,7 @@ class MARDM(nn.Module):
 
         for block in self.MARTransformer:
             x = block(x, cond, padding_mask, geometry_context,
-                      contact_context, contact_padding_mask)
+                      contact_context, contact_padding_mask, sort_indices)
         if mask is not None:
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
@@ -609,12 +609,12 @@ class MARTransBlock(nn.Module):
         )
 
     def forward(self, x, c, padding_mask=None, geometry_context=None,
-                contact_context=None, contact_padding_mask=None):
+                contact_context=None, contact_padding_mask=None, contact_positions=None):
         shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp = self.adaLN_modulation(c).chunk(6, dim=1)
         x = x + gate_msa.unsqueeze(1) * self.attn(modulate_here(self.norm1(x), shift_msa, scale_msa), mask=padding_mask)
         x = x + gate_mlp.unsqueeze(1) * self.mlp(modulate_here(self.norm2(x), shift_mlp, scale_mlp))
         if geometry_context is not None and self.geometry_cross_attn is not None:
             x = self.geometry_cross_attn(x, geometry_context)
         if contact_context is not None and self.contact_cross_attn is not None:
-            x = self.contact_cross_attn(x, contact_context, contact_padding_mask)
+            x = self.contact_cross_attn(x, contact_context, contact_padding_mask, positions=contact_positions)
         return x

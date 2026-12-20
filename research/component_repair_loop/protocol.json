@@ -17,5 +17,31 @@
   "generator": {
     "confirmation": "Use confirmation_C only after development. Require improved feasible-plan timing and laterality with paired lower CI > 0, <=10% loss of root and swing movement, and no penetration increase >0.01 m. No joint training."
   },
-  "uncertainty": "2000 paired source bootstrap resamples; no frame independence. Fixed panels and splits in manifests/splits.json."
+  "uncertainty": "2000 paired source bootstrap resamples; no frame independence. Fixed panels and splits in manifests/splits.json.",
+  "binary_temperature": {
+    "mechanism": "Repeated correlated physical observations may overconcentrate binary loading posteriors.",
+    "method": "Fit one bounded scalar likelihood temperature by binary marginal log loss on UnderPressure S1\u2013S6; S7 development; S8\u2013S10 confirmation. Original official train/test subject boundary preserved.",
+    "confirmation": "Require upper paired 95% CI of log loss and Brier changes < 0, lower F1 change CI >= -0.02. S8\u2013S10 baseline was previously inspected; not a wholly fresh test. Scope binary only.",
+    "limits": "No change to physical tolerances or seven-state semantics. Approximate Xsens landmarks; subject bootstrap uncertainty limited."
+  },
+  "generator_context": {
+    "mechanism": "Reference visible context improves native P0 sticking; test coherent, locally perturbed context rather than incompatible targets.",
+    "method": "Generate P0 train motions with frozen posterior plans. Interpolate visible latents by 0.25 toward native generation, retain a coherent full hybrid target, and reject hybrids failing fixed physical and movement checks. Fit contact adapter and contact cross-attention only, 300 updates, native xstart MSE, LR 1e-5.",
+    "screen": "At least 64/256 physically screened training hybrids. Development compare native generation to P0. Require positive paired timing and laterality gains, negative sticking-speed change, no >10% movement loss or >0.01m penetration increase. Confirmation_C only if development passes.",
+    "limitations": "Interpolation is a local proxy for generated context; selection may bias motion types. No joint training."
+  },
+  "geometry_covariance": {
+    "mechanism": "After accepted mean repair, residual KL includes covariance and mean uncertainty. Fit one side-specific relative covariance by Gaussian moment matching to training posterior distributions, using ridge leave-one-out mean residuals.",
+    "confirmation": "Compare to accepted mean-only prior. Require KL upper CI < 0, coverage gain >= 0.05 and lower CI > 0, invalid increase upper CI <= 0.01, logZ change lower CI >= -0.10 nats/frame. Fresh confirmation_B only after development.",
+    "limits": "Posterior consistency only. No change to physical tolerances or anatomy labels."
+  },
+  "geometry_downstream": {
+    "scope": "Required downstream screen for mean-only prior integration; development first, B reserved for confirmation after covariance rejection.",
+    "criteria": "Native CFG1 paired generation: stick delta upper CI <= 5 cm/s, penetration delta upper CI <= 0.01m, text cosine delta lower CI >= -0.02, root and swing margin point estimates >= 0. Geometry and plan changes can change metric denominators.",
+    "status": "Scoped geometry consistency acceptance remains separate until this downstream check."
+  },
+  "contact_lag": {
+    "mechanism": "Independent feet omit dependence on the other foot previous state; a same-time state potential did not establish a benefit. Fit a normalized side-specific cross-lag logit correction to frozen posterior paths.",
+    "development": "Require positive lower paired log-score CI over independent calibration and negative upper alternation-discrepancy CI, with no >0.05 absolute occupancy discrepancy increase. Confirmation B only after development. Shuffled lag is a negative control."
+  }
 }

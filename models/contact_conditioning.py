@@ -66,7 +66,7 @@ class ContactCrossAttention(nn.Module):
         nn.init.zeros_(self.output.weight)
         nn.init.zeros_(self.output.bias)
 
-    def forward(self, query, keys, key_padding_mask=None):
+    def forward(self, query, keys, key_padding_mask=None, positions=None):
         normalized = self.norm(query)
         attention_mask = None
         if self.aligned_local:
@@ -74,18 +74,19 @@ class ContactCrossAttention(nn.Module):
             key_len = keys.shape[1]
             if key_len != 2 * query_len:
                 raise ValueError("aligned contact attention expects two ordered keys per motion token")
-            query_positions = torch.arange(query_len, device=query.device)[:, None]
-            key_positions = torch.arange(key_len, device=query.device)[None, :] // 2
-            allowed = (query_positions - key_positions).abs() <= 1
-            if key_padding_mask is None:
-                per_batch = allowed[None].expand(batch, -1, -1).clone()
-            else:
-                valid_lengths = (~key_padding_mask).sum(1) // 2
-                per_batch = allowed[None].expand(batch, -1, -1).clone()
-                for index, valid_length in enumerate(valid_lengths.tolist()):
-                    if valid_length < 1:
-                        raise ValueError("each sequence needs one valid contact token")
-                    per_batch[index, valid_length:, :2] = True
+            if positions is None:
+                positions = torch.arange(query_len, device=query.device)[None].expand(batch, -1)
+            if positions.shape != (batch, query_len):
+                raise ValueError("contact positions must have shape [B, query_len]")
+            key_positions = positions.repeat_interleave(2, dim=1)
+            per_batch = (positions[:, :, None] - key_positions[:, None, :]).abs() <= 1
+            if key_padding_mask is not None:
+                valid_keys = ~key_padding_mask
+                if not valid_keys.any(dim=1).all():
+                    raise ValueError("each sequence needs one valid contact token")
+                # Padded queries can have no valid local key after a permutation.
+                missing = ~(per_batch & valid_keys[:, None, :]).any(-1)
+                per_batch = per_batch | (missing[:, :, None] & valid_keys[:, None, :])
             attention_mask = (~per_batch).repeat_interleave(self.attention.num_heads, dim=0)
         attended = self.attention(
             normalized, keys, keys, key_padding_mask=key_padding_mask,

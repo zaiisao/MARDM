@@ -3,5 +3,35 @@
     "repair": "geometry_mean_v1",
     "decision": "accepted_scoped",
     "evidence": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_confirmation_A.json"
+  },
+  {
+    "repair": "bilateral_prior_v1",
+    "decision": "rejected_development",
+    "evidence": "results/contact_development.json"
+  },
+  {
+    "repair": "binary_temperature_v1",
+    "decision": "rejected_development",
+    "evidence": "results/sensor_development.json"
+  },
+  {
+    "repair": "aligned_reorder_v1",
+    "decision": "accepted_scoped",
+    "evidence": "diagnostics/test_contact_reorder.py"
+  },
+  {
+    "repair": "geometry_covariance_v2",
+    "decision": "rejected_development",
+    "evidence": "results/geometry_cov_development.json"
+  },
+  {
+    "repair": "geometry_mean_integration",
+    "decision": "rejected_development",
+    "evidence": "results/geometry_downstream_development.json"
+  },
+  {
+    "repair": "cross_lag_prior_v1",
+    "decision": "rejected_development",
+    "evidence": "results/contact_lag_development.json"
   }
 ]
