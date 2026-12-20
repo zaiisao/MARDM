@@ -163,6 +163,7 @@ def main():
   if scale=='pass':
    run('native_oracle_scale_development','native_oracle_scale.py',['development'],file('native_oracle_scale_development.json'),
     gate=gate('native_oracle_scale_development.json'))
+ # Native-head regression and its decoded physical fit remain separate candidates.
  headscript=HERE/'native_head_capture.py'
  headactive=any(process_running(headscript,[split]) for split in ('train','calibration','development'))
  if headactive:
@@ -170,6 +171,26 @@ def main():
  else:
   run('native_head','run_native_head.sh',[],file('native_head_calibration.json'),cap=5400,
    gate=gate('native_head_calibration.json'))
+ physical=run('native_head_physical_fit','native_head_physical_fit.py',['fit'],file('native_head_physical_fit.json'))
+ if physical=='pass':
+  run('native_head_physical_calibration','native_head_physical_fit.py',['calibration'],
+   file('native_head_physical_calibration.json'),gate=gate('native_head_physical_calibration.json'))
+ def expanded_done():
+  for name in ('native_head_expanded_calibration.json','native_head_expanded_development.json',
+               'native_head_expanded_rollout_development.json','native_head_expanded_rollout_confirmation_P.json',
+               'native_head_expanded_caption_Q.json'):
+   path=HERE/'results'/name
+   if not path.exists():return False
+   if not read(path)['gate_pass']:return True
+  return True
+ def expanded_pass():
+  path=HERE/'results/native_head_expanded_caption_Q.json'
+  return path.exists() and read(path)['gate_pass']
+ expanding=any(process_running(HERE/'native_head_expand.py',['--shard',str(i)]) for i in (0,1))
+ if expanding:
+  state['stages']['native_head_expanded']=dict(status='running_external',command=['sh','run_native_head_expanded.sh']);save()
+ else:
+  run('native_head_expanded','run_native_head_expanded.sh',[],expanded_done,cap=5400,gate=expanded_pass)
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

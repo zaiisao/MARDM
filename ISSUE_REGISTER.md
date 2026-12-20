@@ -453,3 +453,5 @@ Shared oracle-readout candidates failed calibration despite training improvement
 A scoped binary loading sequence readout improves official-test sequence NLL, but its fine-state lift fails physical frame-score preservation. Contact posterior G3 and CC issues remain open.
 
 Ground-reference calibration improved sensor loading but missed its control-relative confirmation bound. Expanded native readout failed root/bone preservation. G3, G6, G8 and existing issue closure criteria remain open.
+
+Native-head calibration failed after a decoded physical fit despite an in-sample pass. The source-transfer gap leaves CC-03, PE-01–04 and TE-01 open. Fixed-path posterior and generated physical factors agree numerically on the synthetic parity contract, which does not establish real-data calibration. A single expanded training-panel check is in progress.
