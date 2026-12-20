@@ -64,5 +64,16 @@
     "method": "One fixed local +/- 0.12 sin-squared warp, native RIC reconstruction, token-aligned masked span with guard, physically screened decoded targets. Fit contact adapter and cross-attention only for 300 native MSE updates at 1e-5. Require at least 64 valid pairs.",
     "gate": "Before evaluation: same retimed native gate (timing-response lower paired CI > 0, n >= 12, event-error upper CI < 0, stick upper CI <= 5 cm/s, penetration upper CI <= 0.01 m, text cosine lower CI >= -0.02, root and swing 90% margin point >= 0). Test historical panel and confirmation C only after development passes.",
     "limits": "Synthetic within-source timing changes based on inferred P3 paths. No independent contact labels. No change to production inference."
+  },
+  "contrast_repair": {
+    "mechanism": "Native paired MSE is common MSE plus one-quarter differential MSE. Eight training batches show materially smaller trainable gradient for differential timing, especially t49.",
+    "method": "One fixed contrast coefficient from RMS common / RMS contrast gradient on train-only t25 and t49 batches. Fit the same contact-facing parameters for 300 steps using common MSE plus weighted quarter-scaled difference MSE. No coefficient search.",
+    "screen": "Require paired development t49 target-difference MSE improvement upper CI < 0 and gain lower CI > 0 before native generation. Native gate identical to paired_local, then historical regression and confirmation C. Reject if any fails.",
+    "limitations": "Synthetic paired plans, proxy contacts, no independent seven-state labels. This intervention changes the isolated training objective."
+  },
+  "contrast_positive_control": {
+    "purpose": "Distinguish inability to fit a fixed conditional difference from failure to generalize. The calibrated contrast candidate failed its held-out MSE/gain gate.",
+    "method": "Four fixed training pairs, fixed midpoint noise at t49, 300 steps on difference MSE only with the same trainable subset and LR. Diagnostic only, no promotion.",
+    "limits": "A successful fit establishes capacity for these pairs only. Failure remains optimizer/budget dependent."
   }
 }

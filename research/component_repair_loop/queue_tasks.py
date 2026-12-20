@@ -79,6 +79,7 @@ def run_queues(run,iteration,registry):
  run_generator(run,iteration,registry)
  run_retimed(run,iteration,registry)
  run_local(run,iteration,registry)
+ run_contrast(run,iteration,registry)
 
 def run_generator(run,iteration,registry):
  if not run('generator_train',['generator.py','extract','--split','train'],STORE/'generator_train.npz',7200):
@@ -179,3 +180,29 @@ def run_local(run,iteration,registry):
   accept=gate(read(HERE/'results/paired_local_confirmation_C.json'))
   iteration('paired_local_v3','accepted_scoped' if accept else 'rejected','results/paired_local_confirmation_C.json')
   registry['generation'].update(status='accepted_scoped' if accept else 'rejected',accepted=str(STORE/'paired_local_delta.pt') if accept else 'P0')
+
+def run_contrast(run,iteration,registry):
+ stages=[('pair_dev_extract',['paired_local.py','extract','--split','development'],STORE/'paired_local_development.npz'),
+  ('pair_diag_train',['paired_diagnostic.py','train'],HERE/'results/paired_diagnostic_train.json'),
+  ('pair_diag_dev',['paired_diagnostic.py','development'],HERE/'results/paired_diagnostic_development.json'),
+  ('pair_gradient',['paired_gradient.py'],HERE/'results/paired_gradient.json'),
+  ('contrast_fit',['contrast_fit.py'],STORE/'contrast_fit.json'),
+  ('contrast_diag_dev',['contrast_diagnostic.py','development'],HERE/'results/contrast_diagnostic_development.json'),
+  ('contrast_diag_train',['contrast_diagnostic.py','train'],HERE/'results/contrast_diagnostic_train.json')]
+ if not all(run(*s) for s in stages):return
+ p=read(HERE/'results/contrast_diagnostic_development.json')['paired']['49']
+ if p['mse']['ci95'][1]<0 and p['gain']['ci95'][0]>0:
+  if run('contrast_native',['contrast_eval.py','development'],HERE/'results/contrast_development.json',7200):
+   v=read(HERE/'results/contrast_development.json');q=v['paired'];m=v['movement_margin']
+   good=(q['timing_response']['n']>=12 and q['timing_response']['ci95'][0]>0 and
+    q['event_error_s']['ci95'][1]<0 and q['stick_cm_s']['ci95'][1]<=5 and
+    q['penetration_max_m']['ci95'][1]<=.01 and q['text_cosine']['ci95'][0]>=-.02 and all(x['mean']>=0 for x in m.values()))
+   if not good:iteration('contrast_adapter_v4','rejected_development','results/contrast_development.json')
+   else:
+    iteration('contrast_adapter_v4','inconclusive','Native development passed. Historical and confirmation validation remain required.')
+    registry['generation']['status']='confirmation_required'
+    return
+ else:
+  iteration('contrast_adapter_v4','rejected_development','results/contrast_diagnostic_development.json')
+  registry['generation'].update(status='rejected_development',accepted='P0',evidence='results/contrast_diagnostic_development.json')
+ run('contrast_positive',['contrast_positive_control.py'],HERE/'results/contrast_positive_control.json',7200)
