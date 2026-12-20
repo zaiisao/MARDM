@@ -411,3 +411,7 @@ Reversing the starting teacher reversed the failure. Source 013673 retained F1 1
 ### Conditioning-only control
 
 Freezing the first diffusion head failed source 009240 (25–28 cm/s, 0.37–0.39 s timing), and source 013673 also exceeded the sticking screen. Reject. The high variation in paired losses motivates a fixed-compute test averaging two native states per source per update.
+
+### Gradient accumulation control
+
+Averaging four native states per update failed source 009240 at 29–40 cm/s and 183–308 ms timing. Source 013673 retained timing but penetration reached 30 mm. Reject. Test latent-only teacher imitation to separate the decoded objective conditioning from shared target accessibility. Physical gates remain unchanged.

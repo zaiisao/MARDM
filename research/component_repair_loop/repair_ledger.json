@@ -1094,5 +1094,14 @@
     "evidence": "results/native_teacher_condition_only.json",
     "decision_reason": "Source 009240 failed strongly. Source 013673 retained timing but speed and penetration regressed. Test variance reduction from multiple native states per update.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_accumulated",
+    "decision": "rejected_development",
+    "target": "Variance reduction in shared distillation",
+    "implementation": "native_teacher_accumulated.py",
+    "evidence": "results/native_teacher_accumulated.json",
+    "decision_reason": "Source 009240 failed at 29\u201340 cm/s and 183\u2013308 ms. Accumulation did not resolve source retention. Test direct latent teacher imitation without decoded loss conditioning.",
+    "rollback": "No production promotion"
   }
 ]
