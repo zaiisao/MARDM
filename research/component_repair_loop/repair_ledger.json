@@ -538,5 +538,16 @@
       "results/geometry_anatomical_generation_development_24.json"
     ],
     "decision_reason": "Cross-crop effective geometry gains concentrate in pitch. On 116 eligible sources a one-angle estimate from the opposite crop outperformed posterior pitch by 0.0203 rad. Fixed-SMPL and learned geometry produced nearly identical motion under fixed plans in P0 development; conditional plans remain a separate path. No geometry model promoted."
+  },
+  {
+    "repair": "fixed_anatomy_as_deployment_prior",
+    "decision": "rejected_scoped",
+    "evidence": [
+      "results/geometry_anatomical_generation_confirmation_K_64.json",
+      "results/geometry_sensor_confirmation.json",
+      "results/geometry_contact_factorial_confirmation.json",
+      "results/geometry_sensor_text_confirmation.json"
+    ],
+    "decision_reason": "Fixed SMPL preserves direct fixed-plan P0 generation on K, but degrades independent binary loading readout Brier by 0.0233 versus the learned geometry prior. Factorial localization attributes most of the gain to physical observation geometry. Correct text beats pooled geometry on the same historically inspected sensor subjects. Preserve anatomical truth separately from effective observation geometry."
   }
 ]

@@ -43,3 +43,5 @@ Accept decoded-event readout only for the confirmed incremental event response o
 Use fixed SMPL anatomy as the anatomical reference. Retain prior posterior-agreement results as scoped historical evidence. Do not refit toward the learned posterior before evaluating functional effects.
 
 Cross-crop pitch prediction supports effective motion fitting as an alternative explanation of posterior gains. Retain fixed SMPL as anatomical reference and await matched K/J3 generation before any inference change.
+
+Retain learned deployment geometry for now. Fixed anatomy is the reference distribution, but replacing effective geometry degraded independent loading prediction. The factorial and text controls localize functional benefit to observation geometry and text-dependent information. No geometry architecture or tolerance was changed.
