@@ -129,3 +129,7 @@ A direct constrained latent gradient screen on 16 training sources accepted no s
 Full-covariance geometry KL matches the distribution library to 4.4e-16. Synthetic ordered Gaussian scale fitting recovered all three P3 scales within 0.8% and achieved held-out 95% coverage of 0.948–0.951. This checks the assumed statistical model, not its real-data truth.
 
 A damped Jacobian projection against root and unrelated joints made the constrained target feasible on 16 training sources, reducing sticking speed by 24.3% [13.5%,38.2%] under the existing 5 mm root/noncontact and 10 mm bone bounds and 90% movement margins. A resumable, CPU-only target construction and frozen-head regression is running on the training split. The fitted model must pass held-out decoder and native generation gates. No production model has changed.
+
+### Constrained-target transfer
+
+Projected targets were feasible, but their per-token and temporal linear fits failed the unchanged development gate. Temporal access recovered 1.91% [1.51%,2.24%] of speed with 8.17 mm root displacement. This rejects these fits, not the existence of useful nonlinear parameter directions.

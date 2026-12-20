@@ -300,5 +300,23 @@
     "evidence": "results/physical_target_screen.json",
     "decision_reason": "No feasible steps under the root/noncontact constraints.",
     "rollback": "Original P3/P0 retained"
+  },
+  {
+    "repair": "physical_target_projected",
+    "decision": "accepted_target_feasibility_only",
+    "evidence": "results/physical_target_projected.json",
+    "decision_reason": "Projected targets improve speed within motion constraints; not an integrated repair."
+  },
+  {
+    "repair": "physical_target_distill",
+    "decision": "rejected_development",
+    "evidence": "results/physical_target_distill.json",
+    "decision_reason": "Only 1.46% held-out speed reduction and 7.5 mm root displacement."
+  },
+  {
+    "repair": "physical_target_temporal",
+    "decision": "rejected_development",
+    "evidence": "results/physical_target_temporal.json",
+    "decision_reason": "Temporal features yield 1.91% reduction and 8.17 mm root displacement, below the speed gate and above the root limit."
   }
 ]
