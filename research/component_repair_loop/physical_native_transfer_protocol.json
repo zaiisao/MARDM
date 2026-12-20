@@ -1,0 +1,6 @@
+{
+  "hypothesis": "The offline readout is attenuated when applied at the first reverse step. Applying it at the terminal step distinguishes early-step survival from native-input mismatch.",
+  "method": "Same frozen readout, same 24 development sources, same RNG and native gate. Only intervention time changes from t49 to t0. No new fitting.",
+  "confirmation": "If development passes, run t0-only on reserved 64-source D. No threshold changes.",
+  "scope": "This is a focused transfer diagnostic, not a timestep sweep."
+}

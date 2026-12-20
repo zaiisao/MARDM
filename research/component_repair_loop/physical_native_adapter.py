@@ -1,6 +1,6 @@
 """Opt-in, frozen physical-feature xstart readout for native CFG=1 sampling.
 
-The readout is evaluated once at the first DDPM step of each MAR pass. It uses
+The readout is evaluated once at the selected DDPM step of each MAR pass. It uses
 the current clean prediction and committed context. There is no inference
 optimization, random draw or gradient calculation.
 """
@@ -10,7 +10,7 @@ import contextlib,types
 from torch.nn import functional as F
 
 @contextlib.contextmanager
-def install(model,states,geometry,ae,mean,std,weights):
+def install(model,states,geometry,ae,mean,std,weights,timestep=49):
  original=model.forward_with_CFG
  net=model.DiffMLPs.net
  forward=net.forward
@@ -27,8 +27,8 @@ def install(model,states,geometry,ae,mean,std,weights):
   if st.shape[-1]!=196:raise ValueError('Contact state extent mismatch')
   def corrected(x,t,c=None):
    pred=forward(x,t,c=c)
-   if not torch.all(t==49):
-    if torch.any(t==49):raise ValueError('Mixed diffusion timesteps')
+   if not torch.all(t==timestep):
+    if torch.any(t==timestep):raise ValueError('Mixed diffusion timesteps')
     return pred
    full=latents.clone()
    full[mask]=pred

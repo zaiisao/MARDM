@@ -351,9 +351,10 @@
   },
   {
     "repair": "physical_constrained_fit",
-    "decision": "development_pass_pending_native",
+    "decision": "rejected_native_t49",
     "evidence": "results/physical_velocity_features_constrained.json",
-    "decision_reason": "Held-out speed reduction 29.59% [27.13%,32.19%], root 2.98 mm, noncontact 3.11 mm, mean bone maximum 9.45 mm. Native sampling not yet validated."
+    "decision_reason": "Offline 29.6% speed gain did not transfer. Native t49-only speed reduction was 0.010% [\u22120.002%,0.028%].",
+    "native_evidence": "results/physical_native_development.json"
   },
   {
     "repair": "geometry_stationary_differences",

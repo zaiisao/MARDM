@@ -161,3 +161,5 @@ The normalized mirror-symmetry contact prior failed its 46-source screen. Path s
 ### Simulation-based contact calibration
 
 Under a deliberately simplified shared-support observation model, the exact contact chain achieved 96.5% state accuracy and 0.099 nats/frame NLL on 48,128 simulated frames from 32 source templates. Frame-only NLL was 0.285 and prior-only 1.112. Top-label ECE was 0.020. This supports internal inference under the assumed factors. Shared synthetic supports remove the geometric coupling present in real motion, so the result does not establish real-data calibration.
+
+Native t49-only application failed: sticking reduction was 0.010% [−0.002%,0.028%] on 24 sources, despite the 29.6% offline gain. The same readout is being tested at t0 to separate early-step attenuation from native-input mismatch.
