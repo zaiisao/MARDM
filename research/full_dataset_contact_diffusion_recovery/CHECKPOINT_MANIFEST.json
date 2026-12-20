@@ -1,0 +1,82 @@
+{
+  "ema_0": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_00000.pt",
+    "bytes": 1226655159,
+    "sha256": "9c1bd2c5d44ec6f8ad72c2e29ec8a7ddb9cee2ad58338e3ee9f1976b157b2c79"
+  },
+  "ema_1000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_01000.pt",
+    "bytes": 1226655159,
+    "sha256": "58753ed2b86a2632e616787e3a1548de115f7d599edbfca897a0d83a9564c737"
+  },
+  "ema_3000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_03000.pt",
+    "bytes": 1226655159,
+    "sha256": "a98cb4cfb3b39c5c364d99e1c0dea8155564145f7b03c0d4e6058e020d682c89"
+  },
+  "ema_5000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_05000.pt",
+    "bytes": 1226655159,
+    "sha256": "fe5b515e6e0a6e05ac01f897fb83964701ce7150c81d06a2daf70e61702bebfb"
+  },
+  "ema_10000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+    "bytes": 1226655159,
+    "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+  },
+  "raw_1000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/raw_01000.pt",
+    "bytes": 1226654970,
+    "sha256": "723065197ab3955fe29d11d9fa3e5791b28047be9a895bc91a5011cb3ff8a853"
+  },
+  "raw_3000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/raw_03000.pt",
+    "bytes": 1226654970,
+    "sha256": "dbe19ffe4650f05becbe9ca459a377d07d7afb3e452c16f681aa220e71890e8d"
+  },
+  "raw_5000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/raw_05000.pt",
+    "bytes": 1226654970,
+    "sha256": "65520afb7fc3f585324c538a2fbc7f9f95f9a782dce0d245976af78cc799ee19"
+  },
+  "raw_10000": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/raw_10000.pt",
+    "bytes": 1226654970,
+    "sha256": "685a5d94a4fc8dbc30461794c858507c210570dc73a5d4bdccac07b2aecee90e"
+  },
+  "P0": {
+    "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+    "bytes": 220103532,
+    "sha256": "ce82a5640218015639f524bad4da739a49935ea8087adb4c62bde0ee46e4cc6a"
+  },
+  "base": {
+    "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "bytes": 4863641846,
+    "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57"
+  },
+  "AE": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "bytes": 226090326,
+    "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+  },
+  "arm_c_posterior": {
+    "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+    "bytes": 13255913,
+    "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+  },
+  "arm_c_prior": {
+    "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+    "bytes": 13255913,
+    "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+  },
+  "J3_reference": {
+    "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt",
+    "bytes": 1879121029,
+    "sha256": "5f4dfad3710ceb1d841b3ba9fac80ee7cbf349c3d1ae6a1deb0117445adfbcb5"
+  },
+  "semantic_evaluator": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar",
+    "bytes": 516142414,
+    "sha256": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87"
+  }
+}

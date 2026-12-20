@@ -30,3 +30,38 @@ increased after distillation, but bilateral and temporal execution remain
 unverified. SCI-05 and SCI-06 retain their existing open status. See
 `research/region_balanced_contact_training/REPORT.md` for the separate
 uniform-prior and learned-prior results and retargeting limitations.
+
+### Full-dataset contact-conditioned diffusion recovery
+
+Historical issue definitions below are retained from `research/component-repair-loop`. Statuses remain scoped to the original evidence.
+
+| ID | Historical finding | Status | Priority | Dependencies |
+|---|---|---|---|---|
+| CC-01 | Conditioning sensitivity deteriorates in VLB continuation | CONFIRMED | P0 | LO-01, LO-03, TE-07 |
+| CC-02 | Correct contact timing has weak/inconsistent reconstruction advantage | CONFIRMED | P0 | LO-05, CP-02, TE-07 |
+| CC-03 | Oracle contact timing is not reliably executed by complete generation | CONFIRMED | P0 | CC-01, CC-02, MR-04, TE-01 |
+| CC-04 | Within-token contact order may be poorly represented or utilized | HYPOTHESIS | P1 | CC-02, LO-02 |
+| LO-01 | VLB coefficients concentrate on low-noise timesteps | CONFIRMED | P0 | LO-03, TE-07 |
+| LO-02 | VLB/physical gradients conflict on contact-order parameters | CONFIRMED | P1 | LO-03, TE-07 |
+| LO-03 | Objective/optimizer gradient allocation is unresolved | HYPOTHESIS | P0 | LO-01, LO-02, TE-07 |
+| LO-04 | Motion suppression is a low-physics-loss solution | CONFIRMED | P0 | LO-07, MR-04 |
+| LO-05 | Recorded latent and MAR context may substitute for contact information | HYPOTHESIS | P0 | CC-02, TE-01 |
+| PE-01 | Prescribed sticking still slips when grounded | CONFIRMED | P0 | CC-03, MR-04 |
+| PE-02 | Prescribed airborne states often remain grounded | CONFIRMED | P0 | CC-03, CP-03 |
+| PE-03 | Sticking, sliding and free motion not reliably distinguished | CONFIRMED | P1 | CC-02, LO-04, CP-01 |
+| PE-04 | Generated physical residual distributions remain miscalibrated | CONFIRMED | P0 | PE-01–03, LO-06, TE-01, TE-04 |
+
+The 10k reconstruction-only run improves held-out MSE, but does not establish
+better temporal advantage than P0. Native event F1 remains 0.125 and the
+side-swap grounding response projection is -0.003. CC-02 is partially
+mitigated under teacher forcing. CC-03 and PE-01–04 remain open. CC-04 remains
+a hypothesis because the experiment does not isolate within-token order.
+LO-03 has a bounded fresh-AdamW comparison, which does not resolve long-run
+optimizer attribution. LO-01, LO-02, LO-04 and LO-05 retain their historical
+scope. No issue is closed by the reconstruction result.
+
+TE-07 remains open as a fidelity policy. This run explicitly calls native
+`MARDM.forward_loss` with frozen Arm C temporal paths and no physical term.
+The production physical estimator was used only in the bounded Phase I
+diagnostic. Evidence and limitations are in
+`research/full_dataset_contact_diffusion_recovery/REPORT.md`.

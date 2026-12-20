@@ -44,29 +44,31 @@ def main():
           (args.tag,'correct','Trained'),(args.tag,'recorded','Recorded'),(args.tag,'ae','AE')]
     allsets={label:collect(tag,mode) for tag,mode,label in tags}
     if any(not x for x in allsets.values()):raise RuntimeError('Missing generation arrays')
-    fig,axes=plt.subplots(3,3,figsize=(13,9),constrained_layout=True)
-    bins=[np.linspace(-.15,.25,81),np.linspace(-1.5,1.5,81),np.linspace(-1.5,1.5,81)]
+    fig,axes=plt.subplots(4,2,figsize=(12,12),constrained_layout=True)
+    hb=np.linspace(-.15,.25,81);pb=np.linspace(-1.5,1.5,81);vb=np.linspace(-1.5,1.5,81)
     hist={}
     for label,items in allsets.items():
         heights=[];pitch=[];vel=[[],[],[]];hist[label]={}
         for i,(w,g,s) in items.items():
             h,p,v,tc,_=residuals(w,g,s)
             heights.extend(h.flatten().tolist());pitch.extend(p.flatten().tolist())
-            for c in range(3):vel[c].extend(v[tc==c][:,0].tolist())
+            for c in range(3):vel[c].extend(v[tc==c].tolist())
             hist[label][str(i)]=dict(height_rms_m=float(h.square().mean().sqrt()),
                   pitch_rms_rad=float(p.square().mean().sqrt()),
                   velocity_rms_m_s=float(v.square().mean().sqrt()))
-        for col,values in enumerate((heights,pitch,vel[0])):
-            if len(values):axes[0,col].hist(values,bins=bins[col],density=True,histtype='step',label=label)
-        for row in (1,2):
-            values=vel[row]
-            if len(values):axes[row,0].hist(values,bins=bins[2],density=True,histtype='step',label=label)
-    for ax,title in zip(axes.flat,['Height residual (m)','Pitch residual (rad)','STICK velocity X (m/s)',
-            'SLIDE velocity X (m/s)','Unused','Unused','FREE velocity X (m/s)','Unused','Unused']):
+        for ax,values,bins in [(axes[0,0],heights,hb),(axes[0,1],pitch,pb)]:
+            if len(values):ax.hist(values,bins=bins,density=True,histtype='step',label=label)
+        for c in range(3):
+            if not vel[c]:continue
+            v=np.asarray(vel[c])
+            for k in range(2):
+                axes[c+1,k].hist(v[:,k],bins=vb,density=True,histtype='step',label=label)
+    for ax,title in zip(axes.flat,['Height residual (m)','Pitch residual (rad)',
+        'STICK velocity X (m/s)','STICK velocity Z (m/s)',
+        'SLIDE velocity X (m/s)','SLIDE velocity Z (m/s)',
+        'FREE velocity X (m/s)','FREE velocity Z (m/s)']):
         ax.set_title(title)
-    for r in (1,2):
-        for c in (1,2):axes[r,c].set_visible(False)
-    for ax in [axes[0,0],axes[0,1],axes[0,2],axes[1,0],axes[2,0]]:ax.legend(fontsize=8)
+    axes[0,0].legend(fontsize=8)
     fig.savefig(folder/'residual_distributions.png',dpi=130);plt.close(fig)
     (folder/'residual_cases.json').write_text(json.dumps(hist,indent=2)+'\n')
     manifest=json.loads((OUT/'eval_panel_18.json').read_text())
@@ -81,7 +83,7 @@ def main():
             w,g,s=allsets[label][idx];*_,ground=residuals(w,g,s)
             axis.imshow(torch.cat((s!=0,ground),0).numpy(),aspect='auto',interpolation='nearest',
                          extent=[0,len(w)/20,3.5,-.5],vmin=0,vmax=1,cmap='Blues')
-            axis.set_yticks(range(4),labels=['Plan L','Plan R','Measured L','Measured R'])
+            axis.set_yticks(range(4));axis.set_yticklabels(['Plan L','Plan R','Measured L','Measured R'])
             axis.set_title(label)
         ax[-1].set_xlabel('Seconds')
         fig.savefig(folder/f'timing_{idx:02d}.png',dpi=120);plt.close(fig)

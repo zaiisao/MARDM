@@ -53,3 +53,27 @@ overrides forward_loss with the VLB/physical objective. No physical loss is
 enabled. Training uses every caption pair in a shuffled length-bucketed
 schedule. Validation uses a fixed source-grouped panel, with geometry
 retained for the state-absent control.
+
+## Ranked hypotheses and stopping decision
+
+1. Native execution remains the dominant measured failure. The final
+   shifted-plan response projection was 0.105 and the side-swap projection
+   was -0.003. Generated context and reverse sampling are plausible contributors
+   from earlier work, but this run does not isolate either.
+2. Reconstruction objective and optimizer allocation remain plausible
+   contributors. The mixed-timestep VLB norm was about 1.14 million times
+   the native norm, while fresh-AdamW head update magnitudes were similar.
+   The head update direction cosine was approximately 0.20. This bounded
+   screen cannot identify the long-run causal effect of weighting or clipping.
+3. Within-token interpretation is unresolved. The side-swap result is
+   consistent with poor unilateral execution, but does not isolate the
+   ordered-state projection from the rest of the generator.
+
+The physical gradient was measured at sequence timestep 25 in the production
+two-call estimator. The reconstruction comparison covered timesteps 0, 12,
+25 and 49. The screen did not measure physical gradients across the full
+timestep grid or use historical optimizer moments.
+
+The validation curve plateaued between 5k and 10k. Stop at the requested
+initial budget and retain the final checkpoint for reference. No physical
+supervision or additional training is scheduled.

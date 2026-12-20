@@ -25,9 +25,13 @@ def main():
             priority=torch.rand(B,T,device=d).masked_fill(~valid,2.)
             mask=(priority.argsort(1).argsort(1)<torch.ceil(l*ratio)[:,None])&valid
             inp=torch.where(mask[...,None],m.mask_latent.expand(B,T,-1),z)
-            shuffled=st[:,:,torch.randperm(st.shape[-1],device=d)]
+            shifted=st.clone();shuffled=st.clone()
+            for j,nt in enumerate(l.tolist()):
+                frames=4*nt
+                shifted[j,:,:frames]=st[j,:,:frames].roll(12,-1)
+                shuffled[j,:,:frames]=st[j,:,torch.randperm(frames,device=d)]
             ctx={}
-            for name,s in [('correct',st),('shifted',st.roll(12,-1)),('shuffled',shuffled),('absent',st)]:
+            for name,s in [('correct',st),('shifted',shifted),('shuffled',shuffled),('absent',st)]:
                 c=m.contact_tokens(g,s,~valid)
                 if name=='absent':c=(c[0],None,None)
                 ctx[name]=m.forward(inp,txt,~valid,contact=c)

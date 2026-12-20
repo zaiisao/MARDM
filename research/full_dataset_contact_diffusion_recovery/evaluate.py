@@ -108,7 +108,7 @@ def metrics(world,geom,states,sc):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--step',type=int,default=10000);p.add_argument('--count',type=int,default=18)
     p.add_argument('--variant',choices=['trained','J3'],default='trained')
-    p.add_argument('--cfg',type=float,default=1.);p.add_argument('--device',default='cuda:0');p.add_argument('--controls',default='correct,shifted,shuffled,absent,prior,side_swapped')
+    p.add_argument('--suffix',default='');p.add_argument('--cfg',type=float,default=1.);p.add_argument('--device',default='cuda:0');p.add_argument('--controls',default='correct,shifted,shuffled,absent,prior,side_swapped')
     args=p.parse_args();torch.set_num_threads(2);seed();verify();d=args.device
     tr,va,emb,teacher,dep,ae,mu,sd=load_frozen(d)
     adapter=Adapter(va,emb,teacher,ae,mu,sd,d);pan=panel(va,args.count)
@@ -140,6 +140,9 @@ def main():
             plan=st.clone()
             if mode=='shifted':
                 for j,L in enumerate(lens.tolist()):plan[j,:,:L]=st[j,:,:L].roll(12,-1)
+            elif mode=='reversed':
+                # Time reversal has a reference kinematic witness: reversed recorded motion.
+                for j,L in enumerate(lens.tolist()):plan[j,:,:L]=st[j,:,:L].flip(-1)
             elif mode=='side_swapped':
                 plan=st.flip(1)
             elif mode=='shuffled':
@@ -175,7 +178,7 @@ def main():
             motions.append(dict(mode=mode,start=start,motion=decoded.cpu().numpy(),states=plan.cpu().numpy(),
                                 lengths=lens.cpu().numpy(),geometry=g.cpu().numpy()))
         print('generation batch',start,flush=True)
-    tag=f'{"J3" if args.variant=="J3" else f"{args.step:05d}"}_cfg{args.cfg:g}_n{args.count}'
+    tag=f'{"J3" if args.variant=="J3" else f"{args.step:05d}"}_cfg{args.cfg:g}_n{args.count}{args.suffix}'
     with gzip.open(OUT/f'metrics_{tag}.json.gz','wt') as f:json.dump(out,f,separators=(',',':'),allow_nan=False)
     folder=STORE/'generation';folder.mkdir(exist_ok=True)
     for v in motions:np.savez_compressed(folder/f"{tag}_{v['start']:03d}_{v['mode']}.npz",**v)

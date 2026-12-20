@@ -26,7 +26,7 @@ def main():
                 if mode=='correct':continue
                 delta={}
                 for k in res['correct']:
-                    v=[modes['correct'][i][k]-by[i][k] for i in modes['correct'].keys()&by.keys()
+                    v=[modes['correct'][i][k]-by[i][k] for i in sorted(modes['correct'].keys()&by.keys())
                        if modes['correct'][i][k] is not None and by[i][k] is not None]
                     if not v:continue
                     x=np.asarray(v);rng=np.random.default_rng(1234)

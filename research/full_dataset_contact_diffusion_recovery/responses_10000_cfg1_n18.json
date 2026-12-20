@@ -1,0 +1,730 @@
+{
+  "shifted": [
+    {
+      "index": 0,
+      "changed_frames": 44.0,
+      "projection": -0.04545454680919647,
+      "unchanged_region_change": 0.012345679104328156,
+      "foot_projection": [
+        0.0,
+        -0.0555555559694767
+      ]
+    },
+    {
+      "index": 1,
+      "changed_frames": 108.0,
+      "projection": 0.0833333358168602,
+      "unchanged_region_change": 0.09848485141992569,
+      "foot_projection": [
+        0.0555555559694767,
+        0.1111111119389534
+      ]
+    },
+    {
+      "index": 2,
+      "changed_frames": 48.0,
+      "projection": 0.02083333395421505,
+      "unchanged_region_change": 0.046875,
+      "foot_projection": [
+        0.125,
+        -0.0833333358168602
+      ]
+    },
+    {
+      "index": 3,
+      "changed_frames": 50.0,
+      "projection": 0.019999999552965164,
+      "unchanged_region_change": 0.048192769289016724,
+      "foot_projection": [
+        0.1428571492433548,
+        -0.02777777798473835
+      ]
+    },
+    {
+      "index": 4,
+      "changed_frames": 30.0,
+      "projection": 0.3333333432674408,
+      "unchanged_region_change": 0.1621621549129486,
+      "foot_projection": [
+        0.375,
+        0.2857142984867096
+      ]
+    },
+    {
+      "index": 5,
+      "changed_frames": 80.0,
+      "projection": 0.03750000149011612,
+      "unchanged_region_change": 0.18333333730697632,
+      "foot_projection": [
+        -0.02631578966975212,
+        0.095238097012043
+      ]
+    },
+    {
+      "index": 6,
+      "changed_frames": 38.0,
+      "projection": 0.31578946113586426,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.3333333432674408,
+        0.30000001192092896
+      ]
+    },
+    {
+      "index": 7,
+      "changed_frames": 42.0,
+      "projection": 0.1190476194024086,
+      "unchanged_region_change": 0.07692307978868484,
+      "foot_projection": [
+        0.1818181872367859,
+        0.05000000074505806
+      ]
+    },
+    {
+      "index": 8,
+      "changed_frames": 28.0,
+      "projection": 0.0714285746216774,
+      "unchanged_region_change": 0.09285714477300644,
+      "foot_projection": [
+        0.1428571492433548,
+        0.0
+      ]
+    },
+    {
+      "index": 9,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    },
+    {
+      "index": 10,
+      "changed_frames": 124.0,
+      "projection": -0.016129031777381897,
+      "unchanged_region_change": 0.02631578966975212,
+      "foot_projection": [
+        -0.095238097012043,
+        0.024390242993831635
+      ]
+    },
+    {
+      "index": 11,
+      "changed_frames": 24.0,
+      "projection": 0.2083333283662796,
+      "unchanged_region_change": 0.0446428582072258,
+      "foot_projection": [
+        0.0833333358168602,
+        0.3333333432674408
+      ]
+    },
+    {
+      "index": 12,
+      "changed_frames": 112.0,
+      "projection": 0.0357142873108387,
+      "unchanged_region_change": 0.21250000596046448,
+      "foot_projection": [
+        -0.02083333395421505,
+        0.078125
+      ]
+    },
+    {
+      "index": 13,
+      "changed_frames": 6.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        0.0
+      ]
+    },
+    {
+      "index": 14,
+      "changed_frames": 40.0,
+      "projection": 0.125,
+      "unchanged_region_change": 0.046875,
+      "foot_projection": [
+        0.0,
+        0.2083333283662796
+      ]
+    },
+    {
+      "index": 15,
+      "changed_frames": 96.0,
+      "projection": 0.010416666977107525,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.021739130839705467,
+        0.0
+      ]
+    },
+    {
+      "index": 16,
+      "changed_frames": 48.0,
+      "projection": 0.3541666567325592,
+      "unchanged_region_change": 0.029605263844132423,
+      "foot_projection": [
+        0.4583333432674408,
+        0.25
+      ]
+    },
+    {
+      "index": 17,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    }
+  ],
+  "shuffled": [
+    {
+      "index": 0,
+      "changed_frames": 42.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.015337423421442509,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 1,
+      "changed_frames": 86.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.04545454680919647,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 2,
+      "changed_frames": 58.0,
+      "projection": 0.03448275849223137,
+      "unchanged_region_change": 0.08241758495569229,
+      "foot_projection": [
+        0.0,
+        0.06666667014360428
+      ]
+    },
+    {
+      "index": 3,
+      "changed_frames": 44.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "changed_frames": 32.0,
+      "projection": 0.0625,
+      "unchanged_region_change": 0.0972222238779068,
+      "foot_projection": [
+        0.0,
+        0.125
+      ]
+    },
+    {
+      "index": 5,
+      "changed_frames": 92.0,
+      "projection": 0.021739130839705467,
+      "unchanged_region_change": 0.1111111119389534,
+      "foot_projection": [
+        0.07999999821186066,
+        -0.0476190485060215
+      ]
+    },
+    {
+      "index": 6,
+      "changed_frames": 38.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 7,
+      "changed_frames": 36.0,
+      "projection": 0.0555555559694767,
+      "unchanged_region_change": 0.10106383264064789,
+      "foot_projection": [
+        0.1111111119389534,
+        0.0
+      ]
+    },
+    {
+      "index": 8,
+      "changed_frames": 34.0,
+      "projection": 0.20588235557079315,
+      "unchanged_region_change": 0.11194030195474625,
+      "foot_projection": [
+        0.25,
+        0.1666666716337204
+      ]
+    },
+    {
+      "index": 9,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    },
+    {
+      "index": 10,
+      "changed_frames": 116.0,
+      "projection": 0.03448275849223137,
+      "unchanged_region_change": 0.055084746330976486,
+      "foot_projection": [
+        0.0,
+        0.05000000074505806
+      ]
+    },
+    {
+      "index": 11,
+      "changed_frames": 24.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.02678571455180645,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 12,
+      "changed_frames": 90.0,
+      "projection": -0.12222222238779068,
+      "unchanged_region_change": 0.20588235557079315,
+      "foot_projection": [
+        -0.261904776096344,
+        0.0
+      ]
+    },
+    {
+      "index": 13,
+      "changed_frames": 6.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        0.0
+      ]
+    },
+    {
+      "index": 14,
+      "changed_frames": 36.0,
+      "projection": 0.0555555559694767,
+      "unchanged_region_change": 0.03787878900766373,
+      "foot_projection": [
+        -0.1666666716337204,
+        0.1666666716337204
+      ]
+    },
+    {
+      "index": 15,
+      "changed_frames": 76.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.007575757801532745,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 16,
+      "changed_frames": 66.0,
+      "projection": 0.4848484992980957,
+      "unchanged_region_change": 0.05244755372405052,
+      "foot_projection": [
+        0.4749999940395355,
+        0.5
+      ]
+    },
+    {
+      "index": 17,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    }
+  ],
+  "side_swapped": [
+    {
+      "index": 0,
+      "changed_frames": 44.0,
+      "projection": -0.022727273404598236,
+      "unchanged_region_change": 0.006172839552164078,
+      "foot_projection": [
+        0.0,
+        -0.04545454680919647
+      ]
+    },
+    {
+      "index": 1,
+      "changed_frames": 108.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.01515151560306549,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 2,
+      "changed_frames": 44.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.005102040711790323,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 3,
+      "changed_frames": 56.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "changed_frames": 30.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 5,
+      "changed_frames": 118.0,
+      "projection": -0.008474576286971569,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        -0.016949152573943138
+      ]
+    },
+    {
+      "index": 6,
+      "changed_frames": 2.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 7,
+      "changed_frames": 6.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 8,
+      "changed_frames": 4.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 9,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    },
+    {
+      "index": 10,
+      "changed_frames": 144.0,
+      "projection": -0.02083333395421505,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        -0.0416666679084301
+      ]
+    },
+    {
+      "index": 11,
+      "changed_frames": 12.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 12,
+      "changed_frames": 142.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 13,
+      "changed_frames": 6.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 14,
+      "changed_frames": 46.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 15,
+      "changed_frames": 96.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 16,
+      "changed_frames": 16.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 17,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    }
+  ],
+  "reversed": [
+    {
+      "index": 0,
+      "changed_frames": 44.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.015432098880410194,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 1,
+      "changed_frames": 88.0,
+      "projection": 0.06818182021379471,
+      "unchanged_region_change": 0.02631578966975212,
+      "foot_projection": [
+        0.05882352963089943,
+        0.07407407462596893
+      ]
+    },
+    {
+      "index": 2,
+      "changed_frames": 44.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0357142873108387,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 3,
+      "changed_frames": 32.0,
+      "projection": -0.03125,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        -0.0357142873108387
+      ]
+    },
+    {
+      "index": 4,
+      "changed_frames": 42.0,
+      "projection": 0.2142857164144516,
+      "unchanged_region_change": 0.29032257199287415,
+      "foot_projection": [
+        0.2777777910232544,
+        0.1666666716337204
+      ]
+    },
+    {
+      "index": 5,
+      "changed_frames": 86.0,
+      "projection": 0.10465116053819656,
+      "unchanged_region_change": 0.21052631735801697,
+      "foot_projection": [
+        0.18000000715255737,
+        0.0
+      ]
+    },
+    {
+      "index": 6,
+      "changed_frames": 38.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 7,
+      "changed_frames": 42.0,
+      "projection": 0.5,
+      "unchanged_region_change": 0.04395604506134987,
+      "foot_projection": [
+        0.4545454680919647,
+        0.550000011920929
+      ]
+    },
+    {
+      "index": 8,
+      "changed_frames": 44.0,
+      "projection": 0.15909090638160706,
+      "unchanged_region_change": 0.016129031777381897,
+      "foot_projection": [
+        0.1818181872367859,
+        0.13636364042758942
+      ]
+    },
+    {
+      "index": 9,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    },
+    {
+      "index": 10,
+      "changed_frames": 136.0,
+      "projection": 0.007352941203862429,
+      "unchanged_region_change": 0.05092592537403107,
+      "foot_projection": [
+        -0.1190476194024086,
+        0.06382978707551956
+      ]
+    },
+    {
+      "index": 11,
+      "changed_frames": 24.0,
+      "projection": 0.0833333358168602,
+      "unchanged_region_change": 0.0892857164144516,
+      "foot_projection": [
+        0.0833333358168602,
+        0.0833333358168602
+      ]
+    },
+    {
+      "index": 12,
+      "changed_frames": 66.0,
+      "projection": 0.01515151560306549,
+      "unchanged_region_change": 0.007936508394777775,
+      "foot_projection": [
+        0.029411764815449715,
+        0.0
+      ]
+    },
+    {
+      "index": 13,
+      "changed_frames": 6.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        0.0
+      ]
+    },
+    {
+      "index": 14,
+      "changed_frames": 26.0,
+      "projection": 0.07692307978868484,
+      "unchanged_region_change": 0.014084506779909134,
+      "foot_projection": [
+        0.0,
+        0.20000000298023224
+      ]
+    },
+    {
+      "index": 15,
+      "changed_frames": 96.0,
+      "projection": 0.0,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 16,
+      "changed_frames": 72.0,
+      "projection": 0.6111111044883728,
+      "unchanged_region_change": 0.02500000037252903,
+      "foot_projection": [
+        0.5454545617103577,
+        0.7142857313156128
+      ]
+    },
+    {
+      "index": 17,
+      "changed_frames": 0.0,
+      "projection": null,
+      "unchanged_region_change": 0.0,
+      "foot_projection": [
+        null,
+        null
+      ]
+    }
+  ]
+}
