@@ -291,3 +291,7 @@ The fixed source-held-out learning curve gave speed ratios 1.795, 1.687 and 1.48
 ### Clarification of the P3 gradient boundary
 
 The historical contact-likelihood-recovery README and report explicitly scope geometry detachment to generated-motion measurement B. They explicitly retain gradients through recorded-motion likelihood C and geometry KL. The P3 adaptation script calls the connected recorded-motion posterior, consistent with that description. The earlier expected-failure test incorrectly interpreted the abbreviated configuration field as applying to C. The corrected two-test contract passes. The measured local P3 derivatives remain valid; the claimed historical ambiguity about the C boundary is withdrawn. No production change is needed on this evidence.
+
+### Exact temporal inference contract
+
+An exhaustive three-state, four-frame synthetic comparison with unequal valid lengths passed for both partition implementations, node and edge marginals, path scores, and partition gradients. Together with the generated-measurement boundary and 49 transition-pair checks, four tests passed. This validates the tested mathematical contract, not the physical interpretation of the states.
