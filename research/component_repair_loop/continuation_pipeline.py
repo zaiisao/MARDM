@@ -211,6 +211,22 @@ def main():
      if caption=='pass':
       run('structured_bone_text_prior','native_structured_bone_text.py',[],
        file('native_structured_bone_text_R.json'),gate=gate('native_structured_bone_text_R.json'))
+ postactive=any(process_running(HERE/'structured_posterior_cache.py',['--shard',str(i)]) for i in (0,1))
+ postactive=postactive or process_running(HERE/'structured_posterior_fit.py',[])
+ def posterior_done():
+  for name in ('structured_posterior_native_development.json','structured_posterior_native_confirmation_S.json',
+               'structured_posterior_native_prior_R.json'):
+   path=HERE/'results'/name
+   if not path.exists():return False
+   if not read(path)['gate_pass']:return True
+  return True
+ def posterior_pass():
+  path=HERE/'results/structured_posterior_native_prior_R.json'
+  return path.exists() and read(path)['gate_pass']
+ if postactive:
+  state['stages']['structured_posterior']=dict(status='running_external',command=['sh','run_structured_posterior.sh']);save()
+ else:
+  run('structured_posterior','run_structured_posterior.sh',[],posterior_done,cap=5400,gate=posterior_pass)
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

@@ -1,0 +1,8 @@
+{
+  "motivation": "The structured candidate failed fresh caption Q. A 12-source factorial found speed-ratio increases of 0.092 for actual captions and 0.102 for posterior plans at matched actual captions. No interaction was resolved.",
+  "intervention": "One isolated structured readout fit on 256 official training sources with actual captions and sampled posterior paths. Preserve the frozen base generator and original physical thresholds.",
+  "training": "800 bounded decoded physical updates, seed 2026124502, initialized from the expanded structured fit. Contact height target zero; preserve nonnegative baseline airborne height. Speed constraint targets no increase.",
+  "screen": "Native development then untouched confirmation S. Speed ratio upper CI <= 1.05, event error improvement upper CI < 0, penetration upper CI <= 0.01 m, text cosine lower CI >= -0.02, movement margins >= 0.",
+  "bone_measurement": "Prior Q absolute bone RMS against the baseline median includes the baseline's own temporal variation. The new gate uses paired candidate-minus-baseline median RMS upper CI <= 0.5 mm. Report both absolute values. The previous Q remains failed.",
+  "limits": "Decoded root and bone contracts are deterministic output operations. No internal DDPM learning claim. Native MAR feedback was rejected separately."
+}
