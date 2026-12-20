@@ -21,3 +21,12 @@
 | **SCI-06** | Scientific | On 64 disjoint UnderPressure binary foot-loading motions, exact posterior reproduction (`OO`) **degrades** F1 vs. the learned prior (`LL`) across A/B/C (Config C: `0.9428` vs `0.9888`, Brier `0.1007` vs `0.0380`), exposing a posterior-supervision limitation | `research/fixed-geometry-contact` (`prior_component_diagnostic/`) | **RESOLVED (CLASS IMBALANCE)** | `underpressure_t2m_humanml3d_train_v1.npz` has `95.60%` loaded prevalence (always-loaded majority baseline `F1=0.9775`, `bal_acc=0.5000`); see `SCI-07` |
 | **SCI-07** | Scientific | Controlled raw UnderPressure (`S1–S5 → S8–S10`, `73.84%` loaded prev, maj `F1=0.8495`) calibration: `B_supervised` wins probability calibration across all 3 test subjects (`Brier=0.0892`, `NLL=0.3019`, `test_all F1=0.8973`), while matched `D_unsupervised` wins hard-threshold discrimination (`bal_acc=0.7939`, `regF1=0.7720`, `onset=0.056s`), isolating domain shift vs. supervision | `research/underpressure-supervised-contact` | **VERIFIED** | 3 seeds × `S8/S9/S10`; velocity params bit-for-bit frozen; `Arm C` blocked (no captions) |
 | **SCI-08** | State Space | Real raw UnderPressure level-ground frames contain **`5.4%` heel-only loading** (`h=+15.4±19.1 mm`, `pitch=+0.040±0.104 rad`), for which PhysMARD's 7-state space has no dedicated `HEEL_ONLY` state | `research/underpressure-supervised-contact` | **OPEN** | Documented in `ANNOTATION_SPEC.md` and `split_manifest.json` |
+
+### Controlled physical observation likelihood repair
+
+Frozen multi-point height and velocity ablations reduced posterior-weighted
+residuals but degraded regional classification. The common nonpenetration
+penalty cancels from state posteriors. Pitch removal substantially degraded
+flat discrimination. Retain existing issue IDs and closure criteria. No
+production likelihood was promoted and no unsupervised refit was warranted.
+See `research/physical_likelihood_repair/REPORT.md` and `RESULTS.json`.

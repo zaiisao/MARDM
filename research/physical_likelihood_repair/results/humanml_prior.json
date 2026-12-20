@@ -1,0 +1,27 @@
+{
+  "n_feet": 256,
+  "scope": "HumanML3D val, same fixed C likelihood; mean log partition per foot-frame, not independent contact accuracy. Shuffling is across feet and may retain mirrored captions.",
+  "seeds": {
+    "3407": {
+      "learned": 3.0564381588778744,
+      "shuffled_text": 2.9952517868843365,
+      "uniform7": 1.7297296812878322,
+      "uniform_region": 1.8092531207870177,
+      "learned_minus_shuffled": 0.061186371993537686
+    },
+    "3408": {
+      "learned": 3.2027749740002776,
+      "shuffled_text": 3.142863838866086,
+      "uniform7": 1.7719212757330194,
+      "uniform_region": 1.849283967915811,
+      "learned_minus_shuffled": 0.059911135134191974
+    },
+    "3409": {
+      "learned": 3.141024950458214,
+      "shuffled_text": 3.096777723697716,
+      "uniform7": 1.7357791693485933,
+      "uniform_region": 1.8153668880533425,
+      "learned_minus_shuffled": 0.0442472267604983
+    }
+  }
+}
