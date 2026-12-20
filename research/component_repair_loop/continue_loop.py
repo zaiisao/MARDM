@@ -1,13 +1,11 @@
-"""Resume the current repair iteration without duplicating active evaluations.
+"""Resume the current repair iteration without duplicating or interrupting jobs.
 
-GPU work is launched only on a device with no compute processes, low memory
-usage and low utilization. Existing jobs are never stopped or modified.
+This status controller records decisions from preregistered result files.
+GPU launches remain explicit when the only devices host unrelated workloads.
 """
-import argparse,json,os,subprocess,sys,time
-from pathlib import Path
-from common import HERE,STORE,read,dump,sha
+import argparse,json,subprocess,time
+from common import HERE,read,dump
 STATE=HERE/'continuation_state.json'
-PY='/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python'
 def active(script,split):
  lines=subprocess.check_output(['ps','-eo','args'],text=True).splitlines()
  return any((' -u ' in l and script+' '+split in l) for l in lines)
@@ -22,29 +20,27 @@ def idle_gpu():
  except (OSError,ValueError,subprocess.CalledProcessError):pass
  return None
 def decide():
- s=read(STATE);s['status']='active';s['goal_complete']=False
- c=HERE/'results/event_plan_confirmation_C.json';f=HERE/'results/event_feasible_development.json'
- if c.exists():
-  x=read(c);p=x['paired'];m=x['movement_margin']
-  s['event_confirmation_gate']=bool(p['timing_response']['n']>=12 and p['timing_response']['ci95'][0]>0 and
-    p['event_error_s']['ci95'][1]<0 and p['stick_cm_s']['ci95'][1]<=5 and
-    p['penetration_max_m']['ci95'][1]<=.01 and p['text_cosine']['ci95'][0]>=-.02 and
-    all(v['mean']>=0 for v in m.values()))
-  s['event_feasible_status']='complete' if f.exists() else 'pending_idle_gpu'
- else:s['event_feasible_status']='waiting_for_confirmation'
- s['native_confirmation_status']='complete' if c.exists() else 'running' if active('event_plan_eval.py','confirmation_C') else 'interrupted'
- s['idle_gpu']=idle_gpu()
+ s=read(STATE);s.update(status='active',goal_complete=False,idle_gpu=idle_gpu())
+ for split,script,key in [('confirmation_C','event_plan_eval.py','event_native'),('confirmation_C','event_plan_feasible.py','event_feasible')]:
+  name='event_plan_'+split if key=='event_native' else 'event_feasible_'+split
+  path=HERE/f'results/{name}.json'
+  s[key+'_status']='complete' if path.exists() else 'running' if active(script,split) else 'pending'
+ for split in ('development','confirmation_D'):
+  path=HERE/f'results/physical_native_{split}.json'
+  key='physical_native_'+split
+  s[key]=('pass' if read(path)['gate_pass'] else 'fail') if path.exists() else 'running' if active('physical_native.py',split) else 'pending'
+ s['event_adapter']='accepted_scoped' if s['event_native_status']=='complete' and s['event_feasible_status']=='complete' and read(HERE/'results/event_feasible_confirmation_C.json')['gate_pass'] else 'pending'
+ if s['physical_native_development']=='fail':s['next_action']='Diagnose native physical transfer failure'
+ elif s['physical_native_development']=='pass' and s['physical_native_confirmation_D']=='pending':s['next_action']='Run fresh confirmation D with authorized GPU capacity'
+ elif s['physical_native_confirmation_D']=='pass':s['next_action']='Run event and combined regression checks before scoped promotion'
+ else:s['next_action']='Run native physical development screen with authorized GPU capacity'
  dump(STATE,s);return s
 def main():
  p=argparse.ArgumentParser();p.add_argument('--resume',action='store_true');p.add_argument('--budget-hours',type=float,default=8)
- p.add_argument('--run-cpu',action='store_true');p.add_argument('--watch',action='store_true');a=p.parse_args()
+ p.add_argument('--watch',action='store_true');a=p.parse_args()
  end=time.monotonic()+max(0,a.budget_hours)*3600
  while True:
-  s=decide()
-  if a.run_cpu and not (HERE/'results/probability_contracts.json').exists():
-   subprocess.run([PY,'-u',str(HERE/'probability_contracts.py')],cwd=HERE.parents[1],check=True)
-   s=decide()
-  print(json.dumps({k:s.get(k) for k in ('native_confirmation_status','event_confirmation_gate','event_feasible_status','idle_gpu')}),flush=True)
+  s=decide();print(json.dumps({k:s.get(k) for k in ('event_adapter','physical_native_development','physical_native_confirmation_D','idle_gpu','next_action')}),flush=True)
   if not a.watch or time.monotonic()>=end:break
   time.sleep(min(60,max(0,end-time.monotonic())))
 if __name__=='__main__':main()

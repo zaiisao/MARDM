@@ -54,8 +54,13 @@
   "accepted_scoped": [
     "contact_loading_v1 binary readout only"
   ],
-  "event_feasible_status": "pending_idle_gpu",
+  "event_feasible_status": "complete",
   "native_confirmation_status": "complete",
   "idle_gpu": null,
-  "event_confirmation_gate": true
+  "event_confirmation_gate": true,
+  "event_native_status": "complete",
+  "physical_native_development": "pending",
+  "physical_native_confirmation_D": "pending",
+  "event_adapter": "accepted_scoped",
+  "next_action": "Run native physical development screen with authorized GPU capacity"
 }
