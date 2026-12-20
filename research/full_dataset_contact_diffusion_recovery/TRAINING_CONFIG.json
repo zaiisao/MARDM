@@ -1,0 +1,262 @@
+{
+  "seed": 3407,
+  "updates": 10000,
+  "batch": 16,
+  "lr": 2e-05,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "weight_decay": 0.0,
+  "clip": 1.0,
+  "ema": 0.999,
+  "objective": "native feature-mean xstart MSE, uniform t",
+  "demanding_probability": 0.0,
+  "mar_training": "production ordinary cosine mask",
+  "trainable": "all generator parameters except frozen CLIP",
+  "geometry": "fixed side-specific SMPL mean",
+  "paths": "exact frozen Arm C posterior, one FFBS path cached per motion-caption-segment crop",
+  "milestones": [
+    0,
+    1000,
+    3000,
+    5000,
+    10000
+  ],
+  "sampling": "all valid caption pairs, length bucketed per epoch; max 196 frames, stride 4",
+  "initialization": "corrected P0 EMA overlay on S2-B",
+  "device": "cuda",
+  "trainable_parameters": 301528960,
+  "train_motion_entries": 18810,
+  "train_caption_pairs": 56284,
+  "validation_panel": [
+    [
+      228,
+      37427,
+      0,
+      68
+    ],
+    [
+      474,
+      38098,
+      0,
+      135
+    ],
+    [
+      775,
+      37374,
+      0,
+      135
+    ],
+    [
+      749,
+      38540,
+      0,
+      192
+    ],
+    [
+      692,
+      9511,
+      0,
+      105
+    ],
+    [
+      501,
+      38167,
+      0,
+      142
+    ],
+    [
+      947,
+      37839,
+      0,
+      89
+    ],
+    [
+      458,
+      38052,
+      0,
+      66
+    ],
+    [
+      1052,
+      38864,
+      20,
+      60
+    ],
+    [
+      853,
+      38634,
+      0,
+      86
+    ],
+    [
+      75,
+      37008,
+      0,
+      132
+    ],
+    [
+      1008,
+      38007,
+      0,
+      162
+    ],
+    [
+      1055,
+      5285,
+      0,
+      91
+    ],
+    [
+      1112,
+      38923,
+      0,
+      99
+    ],
+    [
+      366,
+      37801,
+      0,
+      103
+    ],
+    [
+      107,
+      37095,
+      0,
+      82
+    ],
+    [
+      699,
+      38488,
+      0,
+      64
+    ],
+    [
+      245,
+      37474,
+      0,
+      107
+    ],
+    [
+      955,
+      37863,
+      0,
+      103
+    ],
+    [
+      77,
+      37012,
+      0,
+      165
+    ],
+    [
+      224,
+      37418,
+      0,
+      194
+    ],
+    [
+      279,
+      37565,
+      0,
+      151
+    ],
+    [
+      344,
+      37738,
+      0,
+      37
+    ],
+    [
+      540,
+      38264,
+      0,
+      168
+    ],
+    [
+      516,
+      38207,
+      0,
+      122
+    ],
+    [
+      907,
+      38706,
+      0,
+      145
+    ],
+    [
+      141,
+      37184,
+      0,
+      191
+    ],
+    [
+      227,
+      37423,
+      0,
+      45
+    ],
+    [
+      814,
+      38595,
+      0,
+      79
+    ],
+    [
+      803,
+      37448,
+      0,
+      165
+    ],
+    [
+      439,
+      38000,
+      0,
+      83
+    ],
+    [
+      946,
+      6134,
+      0,
+      114
+    ]
+  ],
+  "validation_sources": [
+    "000016",
+    "000516",
+    "001522",
+    "001539",
+    "001771",
+    "002137",
+    "002646",
+    "002797",
+    "002839",
+    "002891",
+    "003892",
+    "004304",
+    "004329",
+    "004363",
+    "004427",
+    "005186",
+    "005248",
+    "005275",
+    "005543",
+    "005809",
+    "005873",
+    "007014",
+    "008166",
+    "010329",
+    "011270",
+    "012267",
+    "012477",
+    "012951",
+    "013529",
+    "013810",
+    "014434",
+    "014529"
+  ],
+  "frozen_posterior": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+  "deployment_prior": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt"
+}

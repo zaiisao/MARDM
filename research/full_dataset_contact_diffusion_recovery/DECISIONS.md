@@ -38,3 +38,18 @@ under VLB is evidence for the combined change, not proof that weighting alone
 caused it. The verified P0 EMA is used as initialization because it retains
 the recovered aligned-local ordered-state interface; J3 additionally carries
 physical adaptation and is not the requested reconstruction reference.
+
+## Phase II
+
+One configuration: all generator parameters except CLIP trainable, native
+uniform-timestep MSE, AdamW 2e-5, betas (0.9,0.99), clip 1, EMA 0.999,
+batch 16. Use all valid caption segments with at least four frames, rounded
+down to the AE stride, with random crops for segments longer than 196 frames.
+The frozen Arm C posterior is evaluated with the actual caption and motion;
+one exact temporal path is cached per cropped motion-caption segment.
+The generator is initialized from the verified P0 EMA overlay. Native
+MARDM.forward_loss is called explicitly because the PhysMARD subclass
+overrides forward_loss with the VLB/physical objective. No physical loss is
+enabled. Training uses every caption pair in a shuffled length-bucketed
+schedule. Validation uses a fixed source-grouped panel, with geometry
+retained for the state-absent control.
