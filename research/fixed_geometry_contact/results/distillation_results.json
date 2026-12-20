@@ -1,0 +1,213 @@
+{
+  "config": {
+    "steps": 150,
+    "batch_size": 16,
+    "lr": 0.0005
+  },
+  "models": {
+    "A_learned": {
+      "seed3407": {
+        "loss_first": 31.198688507080078,
+        "loss_last": 28.946918487548828,
+        "before": {
+          "prior_ce_correct": 0.33614179491996765,
+          "prior_ce_deranged": 0.4175046980381012,
+          "text_advantage_deranged_minus_correct": 0.08136289566755295,
+          "switch_freq_90pct_coverage": 0.63671875,
+          "switch_freq_mae": 0.06575159367275774,
+          "grounded_frac_90pct_coverage": 0.765625,
+          "grounded_frac_mae": 0.10995343525428325
+        },
+        "after": {
+          "prior_ce_correct": 0.34159207344055176,
+          "prior_ce_deranged": 0.4178352952003479,
+          "text_advantage_deranged_minus_correct": 0.07624319940805435,
+          "switch_freq_90pct_coverage": 0.6015625,
+          "switch_freq_mae": 0.0672412909079867,
+          "grounded_frac_90pct_coverage": 0.796875,
+          "grounded_frac_mae": 0.10944652900798246
+        }
+      },
+      "seed3408": {
+        "loss_first": 40.178871154785156,
+        "loss_last": 30.54878807067871,
+        "before": {
+          "prior_ce_correct": 0.35072821378707886,
+          "prior_ce_deranged": 0.43173396587371826,
+          "text_advantage_deranged_minus_correct": 0.08100573718547821,
+          "switch_freq_90pct_coverage": 0.6484375,
+          "switch_freq_mae": 0.06452955236818525,
+          "grounded_frac_90pct_coverage": 0.70703125,
+          "grounded_frac_mae": 0.09386144961172249
+        },
+        "after": {
+          "prior_ce_correct": 0.34748756885528564,
+          "prior_ce_deranged": 0.4171992838382721,
+          "text_advantage_deranged_minus_correct": 0.06971170008182526,
+          "switch_freq_90pct_coverage": 0.671875,
+          "switch_freq_mae": 0.058967493278032634,
+          "grounded_frac_90pct_coverage": 0.73828125,
+          "grounded_frac_mae": 0.08346389574580826
+        }
+      },
+      "seed3409": {
+        "loss_first": 30.11025619506836,
+        "loss_last": 31.316497802734375,
+        "before": {
+          "prior_ce_correct": 0.34318113327026367,
+          "prior_ce_deranged": 0.42221397161483765,
+          "text_advantage_deranged_minus_correct": 0.07903286814689636,
+          "switch_freq_90pct_coverage": 0.59375,
+          "switch_freq_mae": 0.0708767485525641,
+          "grounded_frac_90pct_coverage": 0.796875,
+          "grounded_frac_mae": 0.09719999064691365
+        },
+        "after": {
+          "prior_ce_correct": 0.35037869215011597,
+          "prior_ce_deranged": 0.4322301745414734,
+          "text_advantage_deranged_minus_correct": 0.08185146003961563,
+          "switch_freq_90pct_coverage": 0.59765625,
+          "switch_freq_mae": 0.06929151974327397,
+          "grounded_frac_90pct_coverage": 0.80859375,
+          "grounded_frac_mae": 0.07993258499482181
+        }
+      }
+    },
+    "B_fixed_smpl_prior": {
+      "seed3407": {
+        "loss_first": 27.676891326904297,
+        "loss_last": 27.466453552246094,
+        "before": {
+          "prior_ce_correct": 0.3434678316116333,
+          "prior_ce_deranged": 0.5075691938400269,
+          "text_advantage_deranged_minus_correct": 0.16410133242607117,
+          "switch_freq_90pct_coverage": 0.55078125,
+          "switch_freq_mae": 0.07531964301961125,
+          "grounded_frac_90pct_coverage": 0.70703125,
+          "grounded_frac_mae": 0.14283466184861027
+        },
+        "after": {
+          "prior_ce_correct": 0.3425626754760742,
+          "prior_ce_deranged": 0.5338307619094849,
+          "text_advantage_deranged_minus_correct": 0.19126811623573303,
+          "switch_freq_90pct_coverage": 0.58984375,
+          "switch_freq_mae": 0.08084562471913159,
+          "grounded_frac_90pct_coverage": 0.74609375,
+          "grounded_frac_mae": 0.12793883524136618
+        }
+      },
+      "seed3408": {
+        "loss_first": 36.96751022338867,
+        "loss_last": 27.538415908813477,
+        "before": {
+          "prior_ce_correct": 0.3331443965435028,
+          "prior_ce_deranged": 0.40824052691459656,
+          "text_advantage_deranged_minus_correct": 0.07509614527225494,
+          "switch_freq_90pct_coverage": 0.57421875,
+          "switch_freq_mae": 0.0809395029928055,
+          "grounded_frac_90pct_coverage": 0.7578125,
+          "grounded_frac_mae": 0.12047517352038994
+        },
+        "after": {
+          "prior_ce_correct": 0.3295120298862457,
+          "prior_ce_deranged": 0.42420458793640137,
+          "text_advantage_deranged_minus_correct": 0.09469257295131683,
+          "switch_freq_90pct_coverage": 0.5859375,
+          "switch_freq_mae": 0.07718859432497993,
+          "grounded_frac_90pct_coverage": 0.8203125,
+          "grounded_frac_mae": 0.10788541048532352
+        }
+      },
+      "seed3409": {
+        "loss_first": 26.800514221191406,
+        "loss_last": 29.387348175048828,
+        "before": {
+          "prior_ce_correct": 0.3142356276512146,
+          "prior_ce_deranged": 0.3970978856086731,
+          "text_advantage_deranged_minus_correct": 0.0828622356057167,
+          "switch_freq_90pct_coverage": 0.65625,
+          "switch_freq_mae": 0.0754211945231873,
+          "grounded_frac_90pct_coverage": 0.8125,
+          "grounded_frac_mae": 0.1314057453419082
+        },
+        "after": {
+          "prior_ce_correct": 0.3181937336921692,
+          "prior_ce_deranged": 0.43264704942703247,
+          "text_advantage_deranged_minus_correct": 0.11445336043834686,
+          "switch_freq_90pct_coverage": 0.58984375,
+          "switch_freq_mae": 0.07855414835466945,
+          "grounded_frac_90pct_coverage": 0.73046875,
+          "grounded_frac_mae": 0.1231786654680036
+        }
+      }
+    },
+    "C_det_smpl_mean": {
+      "seed3407": {
+        "loss_first": 26.147716522216797,
+        "loss_last": 27.837602615356445,
+        "before": {
+          "prior_ce_correct": 0.30260390043258667,
+          "prior_ce_deranged": 0.41170400381088257,
+          "text_advantage_deranged_minus_correct": 0.1091000884771347,
+          "switch_freq_90pct_coverage": 0.61328125,
+          "switch_freq_mae": 0.0639688905357616,
+          "grounded_frac_90pct_coverage": 0.69921875,
+          "grounded_frac_mae": 0.14568679669173434
+        },
+        "after": {
+          "prior_ce_correct": 0.3094753623008728,
+          "prior_ce_deranged": 0.4461192190647125,
+          "text_advantage_deranged_minus_correct": 0.13664381206035614,
+          "switch_freq_90pct_coverage": 0.5390625,
+          "switch_freq_mae": 0.06836475372074347,
+          "grounded_frac_90pct_coverage": 0.6796875,
+          "grounded_frac_mae": 0.1312403121846728
+        }
+      },
+      "seed3408": {
+        "loss_first": 36.17166519165039,
+        "loss_last": 33.161224365234375,
+        "before": {
+          "prior_ce_correct": 0.3592873513698578,
+          "prior_ce_deranged": 0.467538446187973,
+          "text_advantage_deranged_minus_correct": 0.10825106501579285,
+          "switch_freq_90pct_coverage": 0.65234375,
+          "switch_freq_mae": 0.08213483646250097,
+          "grounded_frac_90pct_coverage": 0.75390625,
+          "grounded_frac_mae": 0.11514016584260389
+        },
+        "after": {
+          "prior_ce_correct": 0.35211387276649475,
+          "prior_ce_deranged": 0.4904143810272217,
+          "text_advantage_deranged_minus_correct": 0.13830050826072693,
+          "switch_freq_90pct_coverage": 0.5625,
+          "switch_freq_mae": 0.07638536180729716,
+          "grounded_frac_90pct_coverage": 0.77734375,
+          "grounded_frac_mae": 0.12497859634459019
+        }
+      },
+      "seed3409": {
+        "loss_first": 28.798450469970703,
+        "loss_last": 31.14458656311035,
+        "before": {
+          "prior_ce_correct": 0.3192925453186035,
+          "prior_ce_deranged": 0.4328855276107788,
+          "text_advantage_deranged_minus_correct": 0.1135929673910141,
+          "switch_freq_90pct_coverage": 0.67578125,
+          "switch_freq_mae": 0.058806147258110286,
+          "grounded_frac_90pct_coverage": 0.765625,
+          "grounded_frac_mae": 0.12305112514877692
+        },
+        "after": {
+          "prior_ce_correct": 0.3176049590110779,
+          "prior_ce_deranged": 0.4317731261253357,
+          "text_advantage_deranged_minus_correct": 0.1141681969165802,
+          "switch_freq_90pct_coverage": 0.578125,
+          "switch_freq_mae": 0.07076078801037511,
+          "grounded_frac_90pct_coverage": 0.71484375,
+          "grounded_frac_mae": 0.13974026177311316
+        }
+      }
+    }
+  }
+}
