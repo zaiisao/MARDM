@@ -90,7 +90,7 @@ def collate_batch(motions, text_embs_fp16, entries, idxs, device):
 
 
 def get_scales_dict(model):
-    return {k: float(v.detach().cpu().item()) for k, v in model.compatibility.scales().items()}
+    return {k: float(v.detach().cpu().item()) for k, v in model.scales().items()}
 
 
 @torch.no_grad()

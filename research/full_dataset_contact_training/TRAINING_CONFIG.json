@@ -1,0 +1,44 @@
+{
+  "branch": "research/full-dataset-contact-training",
+  "base_branch": "research/region-balanced-contact-training",
+  "base_commit": "fae44fe",
+  "model": "Config A (original categorical ContactMarkovPrior + deterministic SMPL mean geometry)",
+  "seed_completed": 3407,
+  "gpu": "CUDA_VISIBLE_DEVICES=2 (NVIDIA RTX A6000, isolated from Codex)",
+  "cache_dir": "/disk3/jaehoon/full_dataset_contact_20261221",
+  "stage1": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 5.0,
+    "batch_size": 64,
+    "early_stop_epoch": 19,
+    "total_steps": 11172,
+    "best_epoch": 15,
+    "best_val_seq": -937.8128,
+    "best_val_frame": -6.7150
+  },
+  "stage2": {
+    "optimizer": "Adam",
+    "lr": 0.0005,
+    "grad_clip": 1.0,
+    "batch_size": 64,
+    "early_stop_epoch": 6,
+    "total_steps": 3528,
+    "best_epoch": 3,
+    "best_val_seq": 65.0975,
+    "best_val_frame": 0.4661
+  },
+  "checkpoints": {
+    "A_full_stage1_best_3407.pt": {
+      "path": "/disk3/jaehoon/full_dataset_contact_20261221/A_full_stage1_best_3407.pt",
+      "sha256": "7a6f5eb63d8c9d5476f8d7e653f20c610106fbaa77a84824840c34d9a5d74f39",
+      "size_mb": 13.3
+    },
+    "A_full_stage2_best_3407.pt": {
+      "path": "/disk3/jaehoon/full_dataset_contact_20261221/A_full_stage2_best_3407.pt",
+      "sha256": "9c1fc6c24da73bc96d60d9ddd292a852eefb7a05e09705e0d0869c57cd249837",
+      "size_mb": 13.3
+    }
+  }
+}
