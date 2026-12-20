@@ -977,5 +977,14 @@
     "implementation": "geometry_sensor_parity.py",
     "target": "Verify binary-loading readout sensitivity to cached factor differences",
     "decision_reason": "Mean probability difference 0.000056; Brier difference 0.000006 over 66 sequences. No production repair."
+  },
+  {
+    "repair": "native_second_exact_capacity",
+    "decision": "partial_capacity",
+    "target": "Source 009240 exact-context fit",
+    "implementation": "native_second_exact_capacity.py",
+    "evidence": "results/native_second_exact_capacity.json",
+    "decision_reason": "Native MSE improved but timing and movement failed joint screen. Actual reverse-state refinement is the next discriminating test.",
+    "rollback": "No production promotion"
   }
 ]

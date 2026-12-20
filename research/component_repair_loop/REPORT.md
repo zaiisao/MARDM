@@ -363,3 +363,7 @@ Source 009240 failed the fixed native screen after adapting contact-facing param
 ### Sensor cache parity check
 
 Recomputing posterior factors on 90 windows from 66 sequences gave maximum velocity log-factor discrepancy 0.979, but mean absolute binary readout probability difference 0.000056 and paired Brier change +0.0000055 [0.0000013,0.0000101]. This bounds the effect on this readout only. The fixed SMPL distribution remains the anatomical reference, and learned distributions are effective observation geometry. No geometry repair was promoted.
+
+### Second-source exact capacity
+
+Full-mask exact-target fitting on 009240 reduced native MSE to 0.036–0.045, but event F1 ranged 0.43–0.83, timing 75–213 ms, and swing 1.31–1.46 m/s versus 1.90 m/s recorded. Sticking was 11.1–14.1 cm/s. Reject as a complete native repair. The next test fits the diffusion head on actual reverse states.

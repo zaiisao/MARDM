@@ -8,7 +8,7 @@ from common import *
 
 def main():
     torch.set_num_threads(2);torch.manual_seed(2026125300)
-    d,model,post,ae=setup();examples,m,sd=prepare(d,model,post,ae)
+    d,model,post,ae=setup();examples,m,sd=prepare(d,model,post,ae,count=8)
     # Fixed failing source selected before fitting, with unchanged AE contract.
     ex=next(item for item in examples if item['id']=='009240')
     with torch.no_grad():
