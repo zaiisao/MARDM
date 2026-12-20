@@ -15,7 +15,8 @@
     "confirmation": "Use confirmation_B only after development; require paired sequence log-score gain lower CI > 0, alternation discrepancy decreases, no >0.05 absolute occupancy error increase, exact normalization test."
   },
   "generator": {
-    "confirmation": "Use confirmation_C only after development. Require improved feasible-plan timing and laterality with paired lower CI > 0, <=10% loss of root and swing movement, and no penetration increase >0.01 m. No joint training."
+    "confirmation": "Use confirmation_C only after development. Require improved feasible-plan timing and laterality with paired lower CI > 0, <=10% loss of root and swing movement, and no penetration increase >0.01 m. No joint training.",
+    "development_gate": "Before native results: timing and laterality paired gain lower CI > 0; mean stick speed change < 0; penetration change upper CI <= 0.01 m; MotionCLIP cosine change lower CI >= -0.02; root and swing 90% noninferiority margin point >= 0. Same criteria on C."
   },
   "uncertainty": "2000 paired source bootstrap resamples; no frame independence. Fixed panels and splits in manifests/splits.json.",
   "binary_temperature": {

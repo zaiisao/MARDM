@@ -46,3 +46,65 @@ def run_queues(run,iteration,registry):
    reorder_scope='Optional hard pseudo reordering only; default generation unchanged.')
  from sensor_queue import run_sensor
  run_sensor(run,iteration,registry)
+ # A lagged interaction is distinct from a same-time pair potential.
+ lagdev=HERE/'results/contact_lag_development.json'
+ if run('lag_fit',['contact_lag.py','fit'],STORE/'contact_lag_fit.json') and run(
+   'lag_dev',['contact_lag.py','evaluate','--split','development'],lagdev):
+  def laggate(p):
+   v=read(p)
+   return (v['paired']['independent']['ci95'][0]>0 and
+    v['discrepancy_change']['alternation']['ci95'][1]<0 and
+    all(v['discrepancy_change'][k]['mean']<=.05 for k in ('left','right')))
+  if laggate(lagdev):
+   ok=run('lag_confirm_extract',['contact_prior.py','extract','--split','confirmation_B'],STORE/'contact_confirmation_B.npz')
+   ok=ok and run('lag_confirm',['contact_lag.py','evaluate','--split','confirmation_B'],HERE/'results/contact_lag_confirmation_B.json')
+   if ok:
+    accept=laggate(HERE/'results/contact_lag_confirmation_B.json')
+    iteration('cross_lag_prior_v1','accepted_scoped' if accept else 'rejected','results/contact_lag_confirmation_B.json')
+  else:iteration('cross_lag_prior_v1','rejected_development','results/contact_lag_development.json')
+ # Native generation is required before integrating the geometry adapter.
+ if run('geometry_downstream_dev',['geometry_downstream.py','development'],HERE/'results/geometry_downstream_development.json'):
+  v=read(HERE/'results/geometry_downstream_development.json')
+  def geodown(v):
+   p=v['paired'];m=v['movement_margin']
+   return (p['stick_cm_s']['ci95'][1]<=5 and p['penetration_max_m']['ci95'][1]<=.01 and
+    p['text_cosine']['ci95'][0]>=-.02 and all(m[k]['mean']>=0 for k in m))
+  if geodown(v):
+   if run('geometry_downstream_confirm',['geometry_downstream.py','confirmation_B'],HERE/'results/geometry_downstream_confirmation_B.json',7200):
+    accept=geodown(read(HERE/'results/geometry_downstream_confirmation_B.json'))
+    iteration('geometry_mean_integration','accepted_scoped' if accept else 'rejected','results/geometry_downstream_confirmation_B.json')
+    registry['geometry_prior']['integration_status']='accepted_scoped' if accept else 'rejected'
+  else:iteration('geometry_mean_integration','rejected_development','results/geometry_downstream_development.json')
+ run_generator(run,iteration,registry)
+
+def run_generator(run,iteration,registry):
+ if not run('generator_train',['generator.py','extract','--split','train'],STORE/'generator_train.npz',7200):
+  registry['generation'].update(status='blocked',reason='Training hybrid extraction did not finish.')
+  return
+ z=np.load(STORE/'generator_train.npz')
+ if len(z['ids'])<64:
+  iteration('context_adapter_v1','rejected_screen','Training hybrid count below 64/256')
+  registry['generation'].update(status='rejected_screen')
+  return
+ if not run('generator_fit',['generator.py','fit'],STORE/'generator_fit.json',7200):
+  registry['generation'].update(status='blocked',reason='Isolated adapter fit failed or timed out.')
+  return
+ if not run('generator_dev',['generator_eval.py','development'],HERE/'results/generator_development.json',7200):
+  registry['generation'].update(status='blocked',reason='Native development evaluation failed or timed out.')
+  return
+ def gate(v):
+  p=v['paired'];m=v['movement_margin']
+  return (p['timing_m']['ci95'][0]>0 and p['laterality_m']['ci95'][0]>0 and
+   p['stick_cm_s']['mean']<0 and p['penetration_max_m']['ci95'][1]<=.01 and
+   p['text_cosine']['ci95'][0]>=-.02 and all(m[k]['mean']>=0 for k in m))
+ if not gate(read(HERE/'results/generator_development.json')):
+  iteration('context_adapter_v1','rejected_development','results/generator_development.json')
+  registry['generation'].update(status='rejected_development',evidence='results/generator_development.json')
+  registry['diffusion'].update(status='rejected_development')
+  registry['movement'].update(status='no_promoted_generator')
+  return
+ if run('generator_confirm',['generator_eval.py','confirmation_C'],HERE/'results/generator_confirmation_C.json',14400):
+  accept=gate(read(HERE/'results/generator_confirmation_C.json'))
+  decision='accepted_scoped' if accept else 'rejected'
+  iteration('context_adapter_v1',decision,'results/generator_confirmation_C.json')
+  registry['generation'].update(status=decision,evidence='results/generator_confirmation_C.json')
