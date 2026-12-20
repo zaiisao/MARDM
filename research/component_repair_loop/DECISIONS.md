@@ -73,3 +73,5 @@ Resolve the P3 gradient-boundary question using the historical source and report
 Accept the constant-odds binary loading sequence readout only. Reject the fine-state lift after a large frame-likelihood regression. Do not replace geometric contact states with sensor loading labels. Investigate the frame-versus-loading discrepancy before further integration.
 
 Reject the scaled readout and decoded-root contracts at development. The single large root outlier was not high leverage, so do not adopt an unsupported out-of-domain guard. Reject ground calibration under its strict confirmation gate despite improvements versus the original. Test one physically weighted fit of the horizontal-root contract to address the measured bone regression.
+
+Reject the horizontal-root task fit at the unchanged bone threshold. Test a direct final-step denoiser head residual on native hidden activations, with native feedback required before promotion.

@@ -765,5 +765,14 @@
       "results/contact_ground_calibration_confirmation.json"
     ],
     "decision_reason": "Motion-only ground estimator improved F1 0.071 and Brier 0.053 vs original, but Brier upper CI vs q05 was +0.000021, missing the fixed strict gate. No production promotion."
+  },
+  {
+    "repair": "native_oracle_horizontal_fit",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_oracle_horizontal_fit.json",
+      "results/native_oracle_horizontal_fit_development.json"
+    ],
+    "decision_reason": "A fixed 800-step decoded physical fit with horizontal root contract reduced development bone RMS to 3.56 mm, still above 3 mm. Speed ratio 1.010 and event F1 0.918. No native promotion."
   }
 ]

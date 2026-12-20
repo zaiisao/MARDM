@@ -305,3 +305,5 @@ The original temporal odds degraded calibrated binary sequence NLL by 0.269 [0.0
 A 128-source readout passed calibration and reached development event F1 0.920, but root RMS was 9.15 mm against 5 mm. One source had 124 mm root error; its feature leverage was ordinary. Copying decoded root channels removed horizontal drift, while bone error remained 3.64 mm against 3 mm. Copying root height too increased bone error to 4.06 mm. Neither candidate passed.
 
 On sensor windows the frame mismatch was height dominated. A train-only motion-based ground estimator improved test F1 from 0.827 to 0.898 and Brier from 0.146 to 0.093. Its confirmation Brier difference versus the q05 control had upper CI +0.000021, narrowly failing the prespecified gate. This sensor-domain result does not establish a better ground estimate for HumanML3D. The candidate remains unpromoted.
+
+The 800-step horizontal-root-preserving task fit reached development bone RMS 3.56 mm against 3 mm, with speed ratio 1.010 and event F1 0.918. It was rejected. A direct final-denoiser-layer test is capturing matched native DDPM states and checking valid-token parity. It has no new output-side correction.

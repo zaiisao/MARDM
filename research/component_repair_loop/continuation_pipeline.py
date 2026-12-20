@@ -163,6 +163,13 @@ def main():
   if scale=='pass':
    run('native_oracle_scale_development','native_oracle_scale.py',['development'],file('native_oracle_scale_development.json'),
     gate=gate('native_oracle_scale_development.json'))
+ headscript=HERE/'native_head_capture.py'
+ headactive=any(process_running(headscript,[split]) for split in ('train','calibration','development'))
+ if headactive:
+  state['stages']['native_head']=dict(status='running_external',command=['sh','run_native_head.sh']);save()
+ else:
+  run('native_head','run_native_head.sh',[],file('native_head_calibration.json'),cap=5400,
+   gate=gate('native_head_calibration.json'))
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

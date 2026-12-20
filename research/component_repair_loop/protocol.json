@@ -105,5 +105,11 @@
   "contact_loading_lift": {
     "method": "Lift calibrated binary paths via the original fine-state chain conditional on binary state > 0. Compare four paired samples per window.",
     "gate": "Development frame and velocity log-score lower CI >= -1 nat/frame relative to original; only then evaluate confirmation. This is a model-relative physical score, not independent seven-state truth."
+  },
+  "native_head": {
+    "mechanism": "A native final-hidden-state linear head can access the same conditioned information used by DDPM, unlike the failed terminal readout.",
+    "method": "Capture committed t=0 hidden activations on matched native rollouts for 128 training sources. Fit one unit-ridge linear residual to constrained oracle edits. Apply only at DDPM t=0, with the fixed token trust bound. Do not change base weights.",
+    "gate": "Same cached event/physical thresholds as native_oracle_scale. If calibration and development pass, test actual native CFG1 generation on development then fresh P. Compare with the identical frozen event/physical baseline. Caption Q required before any promotion.",
+    "limits": "Cached screening ignores MAR feedback and downstream readout response. Native generation is mandatory. Existing baseline output readouts remain unchanged."
   }
 }
