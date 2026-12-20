@@ -251,3 +251,7 @@ Float32 centered finite differences were dominated by cancellation at small step
 ### Native event and physical readout development
 
 The 24-source native CFG1 test passed its scoped development gate. Sticking speed fell 21.6% [18.9,24.4], or 2.36 [1.96,2.78] cm/s. Episode drift fell 0.84 [0.49,1.29] cm. Timing and laterality projection changes were -0.0013 and -0.0026, within the preregistered 0.02 noninferiority margin. Maximum penetration decreased 0.71 mm and bone RMS change was 2.51 [2.05,3.03] mm. Root and swing movement margins passed. This used constructive foot plans and neutral captions. Fresh L confirmation is running, followed by a separately preregistered text-conditioned M check if L passes.
+
+### Fresh native physical confirmation
+
+On 64 fresh L sources, event plus physical readout reduced sticking speed 25.35% [23.41,27.26] relative to event-only, or 2.61 [2.25,2.98] cm/s. Episode displacement decreased 0.737 [0.602,0.886] cm. Timing and laterality projection changes were -0.00014 and -0.00132, within the preregistered preservation margin. Maximum penetration decreased 0.62 mm, bone RMS change was 2.45 [2.18,2.74] mm, and root/swing margins passed. This confirms the constructive-plan CFG1 scope with neutral captions. The independent caption-conditioned M check is required for broader acceptance.

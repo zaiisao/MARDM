@@ -53,3 +53,5 @@ J3 K confirms geometry effects are small on speed and worsen penetration. Retain
 Shared physical-readout gradients show positive cross-source alignment. Do not assume gradient conflict explains native failure. Check the actual native physical and preservation gates before considering a repair.
 
 Native combined development passed. Confirm on L, then evaluate actual caption-conditioned generation on disjoint M before promoting the combined readout.
+
+Fresh L passed all native constructive-plan gates. Continue to caption-conditioned M before promoting the combined readout.

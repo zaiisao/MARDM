@@ -216,8 +216,7 @@
         "--steps",
         "300"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_fit.log",
-      "exit_code": 0
+      "reused": true
     },
     "native_event_physical_calibration": {
       "status": "pass",
@@ -225,8 +224,7 @@
         "native_event_physical_fit.py",
         "calibrate"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_calibration.log",
-      "exit_code": 0
+      "reused": true
     },
     "native_event_physical_screen": {
       "status": "pass",
@@ -234,8 +232,7 @@
         "native_event_physical_fit.py",
         "evaluate"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_screen.log",
-      "exit_code": 0
+      "reused": true
     },
     "native_event_physical_terminal_development": {
       "status": "pass",
@@ -243,19 +240,25 @@
         "native_event_physical_terminal.py",
         "development"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_terminal_development.log",
-      "exit_code": 0
+      "reused": true
     },
     "native_event_physical_terminal_confirmation": {
-      "status": "running",
+      "status": "pass",
       "command": [
         "native_event_physical_terminal.py",
         "confirmation_L"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_terminal_confirmation.log"
+      "reused": true
+    },
+    "native_physical_text_confirmation_M": {
+      "status": "running",
+      "command": [
+        "native_physical_text.py"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_physical_text_confirmation_M.log"
     }
   },
-  "remaining_seconds": 10565,
-  "updated": 1797750273.236209,
+  "remaining_seconds": 9792,
+  "updated": 1797751045.7180357,
   "event_next": "Native event confirmation passed; test physical integration"
 }

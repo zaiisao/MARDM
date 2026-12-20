@@ -603,5 +603,13 @@
       "native_physical_text_protocol.json"
     ],
     "decision_reason": "Native development passed all scoped gates. Fresh L and caption-conditioned M required."
+  },
+  {
+    "repair": "native_event_physical_v1",
+    "decision": "confirmation_L_pass",
+    "evidence": [
+      "results/native_event_physical_terminal_confirmation_L.json"
+    ],
+    "decision_reason": "25.35% reduction with event and movement preservation on neutral-caption constructive plans. Caption-conditioned M remains required."
   }
 ]
