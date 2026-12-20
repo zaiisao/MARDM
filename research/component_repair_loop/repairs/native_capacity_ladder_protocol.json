@@ -1,0 +1,7 @@
+{
+  "question": "Can native DDPM/MAR memorize a single feasible recorded contact-conditioned target before increasing complexity?",
+  "selection": "First two official training sources, cropped to 64 frames, with >=90% fixed geometric proxy agreement, >=2 binary switches and <=12 cm/s prescribed sticking speed. No model-generation scores used for selection.",
+  "intervention": "Freeze AE, P3, text and transformer except contact adapter/cross attention; train diffusion MLP and contact-facing parameters with native xstart MSE, all tokens masked.",
+  "schedule": "300 updates on one source; add second only if native sampled MSE improves by at least 25%. Three matched native seeds per stage, CFG 1, MAR 18.",
+  "limitations": "Training-only capacity screen. Geometry differs between sources; no causal contact-use or generalization claim. Report physical event and movement metrics separately."
+}
