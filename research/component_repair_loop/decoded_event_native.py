@@ -18,7 +18,7 @@ def main(split):
  torch.set_num_threads(2);d,model,post,ae=setup()
  ew=torch.load(STORE/'event_plan.pt',map_location=d,weights_only=True)
  pw=torch.load(STORE/'decoded_event_fit.pt',map_location=d,weights_only=True)['w']
- rows=(read(HERE/'manifests/physical_confirmation_E.json')['rows'] if split=='confirmation_E'
+ rows=(read(HERE/'manifests/physical_confirmation_G.json')['rows'] if split=='confirmation_G'
        else read(HERE/'manifests/splits.json')['splits']['development'][:24])
  sc=read(baseline.STORE/'scales_64.json')
  folder=STORE/f'decoded_event_native_{split}';folder.mkdir(exist_ok=True)
@@ -80,4 +80,4 @@ def main(split):
   paired['penetration_max_m']['ci95'][1]<=.01 and bone['ci95'][1]<=.005 and all(v['mean']>=0 for v in margins.values()))
  dump(HERE/f'results/decoded_event_native_{split}.json',out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_E']);main(p.parse_args().split)
+ p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_G']);main(p.parse_args().split)

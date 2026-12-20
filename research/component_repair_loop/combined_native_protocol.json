@@ -1,0 +1,7 @@
+{
+ "hypothesis": "The decoded-event and event-conditioned physical output readouts can jointly improve actual plan execution and physical adherence without degrading movement.",
+ "comparison": "Event-adapted native P0 versus the same native context with both frozen output readouts. Both are feed-forward at the output; no inference optimization.",
+ "screen": "24 development sources. Timing and laterality gains each mean >=0.05 and lower CI >0; mean sticking reduction >=10% and lower CI >0; episode displacement upper CI <=0; max penetration upper CI <=0.01m; bone RMS upper CI <=0.005m; root/swing 90% margins >=0.",
+ "confirmation": "If development passes and separate component confirmations pass, repeat unchanged on 64 new H sources.",
+ "scope": "Constructive foot plans, neutral text, CFG1. Whole-body feasibility remains unverified."
+}

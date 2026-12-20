@@ -187,3 +187,9 @@ An action-by-phase transition offset failed development likelihood screening on 
 The fixed output readout also passed on 64 source-disjoint text-prior samples (F). Mean sticking reduction 10.90% [9.43%,12.45%], episode displacement -1.07 cm [-1.42,-0.75], text cosine +0.0022 [-0.0014,0.0058], maximum penetration +0.05 mm [-0.42,0.60], and jerk +5.18 [3.71,6.91]. Root and swing margins passed. This is scoped acceptance of the output readout only. Its combination with the event adapter failed the 10% development gate, achieving 6.41% [5.03%,7.80%]. Event timing and laterality changed -0.0003 and -0.0063, respectively. No combined configuration was promoted.
 
 A decoded-height event readout trained on coherent synthetic retimings reduced contrast MSE by 59.1% against the old terminal readout on 50 development pairs. Mean root change was 2.89 mm and mean maximum bone change 9.90 mm. Native generation is being tested. A separate event-conditioned physical refit uses only native committed training outputs and a disjoint calibration panel.
+
+### Native decoded-event development
+
+The decoded-event output readout passed native development on 24 sources. Timing projection increased 0.1396 [0.1258,0.1545] and laterality 0.1338 [0.1204,0.1478]. Sticking speed changed +0.082 cm/s, maximum penetration +3.63 mm, bone RMS +2.20 mm. The readout is being confirmed on fresh G sources. Projection 1 denotes the prescribed height contrast, so this is still partial plan execution.
+
+The event-conditioned physical refit passed its offline development screen with 15.82% [10.69%,20.70%] speed reduction, 2.76 mm root RMS, 2.87 mm unrelated RMS, 8.16 mm mean maximum bone change and 1.46 mm foot-height RMS. Training calibration selected scale 1.0. Full native integration is running. The combined decoded-event and physical output candidate has a separately preregistered screen and H confirmation panel.
