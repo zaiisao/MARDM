@@ -915,5 +915,14 @@
     "configuration": "repairs/native_reverse_contract_protocol.json",
     "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_contract.pt",
     "decision_reason": "F1 rose 0.167 to 0.667 and speed fell 20.1 to 11.0 cm/s, but event error 108 ms, penetration 10.5 to 28.8 mm and swing 1.31 to 1.09 m/s fail joint gate."
+  },
+  {
+    "repair": "native_reverse_preserved",
+    "decision": "rejected_noise_screen",
+    "target": "Penetration and swing preservation",
+    "evidence": "results/native_reverse_preserved.json",
+    "configuration": "repairs/native_reverse_preserved_protocol.json",
+    "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_preserved.pt",
+    "decision_reason": "Event F1 1.0, error 50 ms, sticking 5.7 cm/s, penetration 17.1 mm. Root travel 0.584 m vs 0.699 m missed 90% preservation. No promotion."
   }
 ]

@@ -111,3 +111,5 @@ Reject native capacity ladder as a generator repair. Single-source MSE improved,
 Reject the native reverse-state fit for speed regression and incomplete event recovery. Test the same bounded source with direct prescribed sticking and event-margin terms.
 
 Reject the direct sticking refinement for penetration and swing regression. Test explicit preservation constraints on the same source before adding complexity.
+
+Reject the preservation fit on root travel. Test a root-travel floor using the original comparator, then increase source complexity only if the joint screen passes.

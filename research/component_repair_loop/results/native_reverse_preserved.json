@@ -1,0 +1,107 @@
+{
+  "source": "013673",
+  "cache_states": 648,
+  "before": [
+    {
+      "event_error_s": 0.05,
+      "event_f1": 1.0,
+      "stick_cm_s": 6.722494125366211,
+      "root_travel_m": 0.6972625255584717,
+      "swing_m_s": 1.6615811586380005,
+      "penetration_m": 0.033691927790641785,
+      "motion_mse": 0.014677237719297409
+    },
+    {
+      "event_error_s": 0.05,
+      "event_f1": 1.0,
+      "stick_cm_s": 9.208964347839355,
+      "root_travel_m": 0.7006117105484009,
+      "swing_m_s": 1.4161226749420166,
+      "penetration_m": 0.026334993541240692,
+      "motion_mse": 0.028002725914120674
+    },
+    {
+      "event_error_s": 0.125,
+      "event_f1": 0.5,
+      "stick_cm_s": 11.593937873840332,
+      "root_travel_m": 0.6991182565689087,
+      "swing_m_s": 0.9581491947174072,
+      "penetration_m": 0.03181764483451843,
+      "motion_mse": 0.04276769608259201
+    }
+  ],
+  "after": [
+    {
+      "event_error_s": 0.05,
+      "event_f1": 1.0,
+      "stick_cm_s": 5.956250190734863,
+      "root_travel_m": 0.5966575741767883,
+      "swing_m_s": 1.4029760360717773,
+      "penetration_m": 0.018675372004508972,
+      "motion_mse": 0.014710254967212677
+    },
+    {
+      "event_error_s": 0.05,
+      "event_f1": 1.0,
+      "stick_cm_s": 5.662764072418213,
+      "root_travel_m": 0.5762812495231628,
+      "swing_m_s": 1.4419411420822144,
+      "penetration_m": 0.016078095883131027,
+      "motion_mse": 0.014553440734744072
+    },
+    {
+      "event_error_s": 0.05,
+      "event_f1": 1.0,
+      "stick_cm_s": 5.413272857666016,
+      "root_travel_m": 0.577832043170929,
+      "swing_m_s": 1.4614688158035278,
+      "penetration_m": 0.016410604119300842,
+      "motion_mse": 0.013653560541570187
+    }
+  ],
+  "history": [
+    {
+      "step": 50,
+      "loss": 0.9176588654518127,
+      "gradient": 87.27489471435547
+    },
+    {
+      "step": 100,
+      "loss": 0.46658194065093994,
+      "gradient": 23.07419204711914
+    },
+    {
+      "step": 150,
+      "loss": 2.6983253955841064,
+      "gradient": 401.2676696777344
+    },
+    {
+      "step": 200,
+      "loss": 1.3315924406051636,
+      "gradient": 154.4265594482422
+    },
+    {
+      "step": 250,
+      "loss": 0.8108971118927002,
+      "gradient": 91.13164520263672
+    },
+    {
+      "step": 300,
+      "loss": 0.5140650868415833,
+      "gradient": 24.62437629699707
+    },
+    {
+      "step": 350,
+      "loss": 0.9613230228424072,
+      "gradient": 186.86602783203125
+    },
+    {
+      "step": 400,
+      "loss": 0.5184040665626526,
+      "gradient": 87.3687744140625
+    }
+  ],
+  "sha256": "833c782e4fb5db26adb153ad60bd803f2178b07ba32c022d390ee293bbdd7d44",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_preserved.pt",
+  "scope": "Single-source training on detached native reverse states. Evaluation uses unseen noise seeds and complete native sampling."
+}

@@ -1,0 +1,7 @@
+{
+ "motivation": "Preservation fit achieved event F1 1.0 and 5.7 cm/s but reduced root travel to 0.584 m versus 0.699 m before refinement.",
+ "intervention": "Add a hinge for root travel below 0.629 m, 90% of the previous comparator's 0.699 m, to the existing preservation objective.",
+ "initialization": "native_reverse_preserved.pt, unpromoted",
+ "budget": "400 updates on 12 new native reverse trajectories, AdamW 1e-5",
+ "evaluation": "Three fresh seeds. Require event error <=100 ms, F1 >=0.5, no speed or penetration regression, swing >=90% comparator and root travel >=0.629 m. Single-source capacity only."
+}
