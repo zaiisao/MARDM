@@ -83,3 +83,5 @@ A deterministic float64 test matched fixed-path posterior frame and edge log den
 Reject native-head latent ridge at calibration. Its 1.112 speed ratio, 5.94 mm root displacement and 0.163 s event error miss fixed gates. Test one decoded physical fit of the same head features to distinguish latent-regression mismatch from the feature restriction.
 
 Reject the decoded native-head fit at calibration. Training speed ratio 0.952 and event F1 0.886 contrast with calibration 1.110 and 0.761. One fixed expansion to 512 training sources tests the contribution of source coverage.
+
+The scoped binary loading sequence gain occurs on each of the three exposed test subjects, ranging from 0.099 to 0.147 nats/frame versus independent marginals. Leave-one-subject-out means remain favorable. Three subjects cannot support a precise population-level uncertainty estimate.

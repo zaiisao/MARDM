@@ -1,0 +1,48 @@
+{
+  "subjects": {
+    "S10": {
+      "sequences": 22,
+      "vs_base": -225.76258898670446,
+      "vs_independent": -0.12425247474306088,
+      "nll": 0.2189834414572503
+    },
+    "S8": {
+      "sequences": 22,
+      "vs_base": -271.6705813907404,
+      "vs_independent": -0.09891635807999878,
+      "nll": 0.20510057402286447
+    },
+    "S9": {
+      "sequences": 22,
+      "vs_base": -236.3882901220312,
+      "vs_independent": -0.1471778602697469,
+      "nll": 0.22924084959599386
+    }
+  },
+  "leave_one_subject_out": {
+    "S10": {
+      "vs_base": -254.02943575638577,
+      "vs_independent": -0.12304710917487284,
+      "nll": 0.21717071180942912
+    },
+    "S8": {
+      "vs_base": -231.07543955436785,
+      "vs_independent": -0.13571516750640386,
+      "nll": 0.22411214552662206
+    },
+    "S9": {
+      "vs_base": -248.71658518872243,
+      "vs_independent": -0.11158441641152983,
+      "nll": 0.2120420077400574
+    }
+  },
+  "subject_equal_vs_independent": {
+    "n": 3,
+    "mean": -0.12344889769760219,
+    "ci95": [
+      -0.1471778602697469,
+      -0.09891635807999878
+    ]
+  },
+  "scope": "Descriptive sensitivity on three historically exposed official test subjects. Sequence bootstrap does not establish population-level subject generalization."
+}
