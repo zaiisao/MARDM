@@ -1,6 +1,13 @@
-"""Entry point for the current resumable, gate-driven repair continuation.
+"""Resume the current bounded component-repair sequence.
 
-The original historical campaign is preserved in run_loop_legacy.py.
+Use --legacy to access the earlier controller and its historical queues.
 """
-from continuation_pipeline import main
-if __name__=='__main__':main()
+import sys
+
+if __name__ == '__main__':
+    if '--legacy' in sys.argv:
+        sys.argv.remove('--legacy')
+        from continuation_pipeline import main
+    else:
+        from structured_controller import main
+    main()
