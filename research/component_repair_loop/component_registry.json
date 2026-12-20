@@ -1,10 +1,15 @@
 {
   "geometry_posterior": {
     "gate": "G1 PARTIAL",
-    "status": "blocked",
+    "status": "partial",
     "accepted": "P3 frozen",
-    "reason": "No independent real anatomical geometry or identifiable support identities.",
-    "anatomical_audit": "Synthetic known-geometry and rigid-transform tests expose estimation sensitivity. See geometry_anatomy_fixtures.json and geometry_nuisance_audit.json."
+    "reason": "The 1,000-shape SMPL distribution supplies an anatomical reference. Learned posterior geometry also absorbs observation and ground-reference effects; synthetic identifiable recovery and nuisance invariance remain incomplete.",
+    "anatomical_audit": "Synthetic known-geometry and rigid-transform tests expose estimation sensitivity. See geometry_anatomy_fixtures.json and geometry_nuisance_audit.json.",
+    "evidence": [
+      "results/geometry_anatomical_audit.json",
+      "results/geometry_canonical.json",
+      "results/contact_loading_factor_confirmation.json"
+    ]
   },
   "geometry_prior": {
     "gate": "G2 FAIL",
