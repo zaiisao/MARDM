@@ -375,3 +375,7 @@ Actual reverse-state fitting restored root travel and swing on 009240, but timin
 ### Boundary-localized refinement
 
 On three fresh noise seeds for 009240, timing was 83–100 ms, sticking 5.2–7.5 cm/s and penetration 0.6–1.2 mm. Swing was 1.65–1.89 m/s against 1.90 m/s recorded, missing the 90% floor once. Reject the joint screen. Test a preservation penalty scaled to the existing 10% margin.
+
+### Second-source preservation fit
+
+On source 009240, scaling the preservation penalty to the existing margin gave F1 0.86–1.0, speed 4.6–6.2 cm/s, penetration 5.9–7.9 mm, and preserved movement. Timing was 25, 150 and 33 ms, so the strict per-seed screen remains incomplete. Test matched shifted plans before increasing source count.

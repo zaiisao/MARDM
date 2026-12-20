@@ -1004,5 +1004,14 @@
     "evidence": "results/native_second_boundary.json",
     "decision_reason": "Timing 83\u2013100 ms and sticking 5.2\u20137.5 cm/s; swing missed 90% reference on one seed and timing F1 ranged 0.5\u20130.67. Test explicit movement preservation at the same threshold.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_second_preserve",
+    "decision": "partial_capacity",
+    "target": "Native contact execution on source 009240",
+    "implementation": "native_second_preserve.py",
+    "evidence": "results/native_second_preserve.json",
+    "decision_reason": "Two of three seeds passed timing; F1 0.86\u20131, speed 4.6\u20136.2 cm/s, penetration 5.9\u20137.9 mm, root and swing above reference floors. Test causal plan response before scaling.",
+    "rollback": "No production promotion"
   }
 ]
