@@ -57,3 +57,5 @@ Native combined development passed. Confirm on L, then evaluate actual caption-c
 Fresh L passed all native constructive-plan gates. Continue to caption-conditioned M before promoting the combined readout.
 
 Do not promote the combined candidate after M. Decompose the text difference and run the preregistered training-only scale screen with matched native captions. Keep M as a failed confirmation. N tests absolute event timing separately.
+
+N establishes improved but incomplete absolute event execution. Excess transitions motivate a bounded absolute-height readout. Its cached development screen failed physical speed and timing, so only the prespecified train-only scale calibration is eligible to continue. The earlier physical candidate remains rejected on M.

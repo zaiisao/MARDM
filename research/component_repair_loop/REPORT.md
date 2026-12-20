@@ -261,3 +261,11 @@ On 64 fresh L sources, event plus physical readout reduced sticking speed 25.35%
 Fresh M (64 sources, recorded posterior paths and captions) reduced sticking 28.75% [27.16,30.24] versus event-only. Episode drift improved 1.63 [1.29,2.00] cm and motion margins passed. The combined candidate failed the preregistered bone upper bound, 5.45 mm versus 5 mm, and the text cosine lower bound versus P0, -0.0213 versus -0.02. The physical increment itself changed text cosine +0.0015 [-0.0009,0.0045]; event-only versus P0 was -0.0049 [-0.0246,0.0142]. No full promotion follows from L alone. Combined versus P0 increased maximum penetration 13.8 [11.1,16.6] mm and jerk 14.45 [11.07,17.97] in the metric's units.
 
 A cached constructive-plan training calibration found a 2.14 mm baseline bone floor and selected scale 1.0, so it did not resolve the native caption mismatch. A matched native training-caption calibration is running under a fixed scale selection rule. Fresh O remains untouched. An independent N test measures absolute event execution.
+
+### Absolute event execution and targeted height readout
+
+Fresh N (32 sources) measured actual ground-proxy events under four constructive plans. Combined event F1 was 0.660 [0.566,0.745] versus P0 0.031 [0.012,0.053], but penalized event error was 218 [176,261] ms, failing the 100 ms screen. Event-only F1 was 0.661. Maximum penetration increased 11.4 [9.4,13.4] mm versus P0. These are geometric proxy events and foot-only plans.
+
+On cached training rollouts, 877 predicted transitions were counted against 384 reference transitions, with 100 ms precision 0.385 and recall 0.880. Excess transitions dominate this diagnostic. One bounded absolute-height readout improved cached development event F1 to 0.844 from 0.618, but error remained 108 ms and sticking worsened 14.6% [7.5,25.5]. It is unpromoted. Train-only scale calibration is checking whether any feasible scale satisfies the unchanged criteria.
+
+The matched training-caption scale screen for the earlier physical readout found no eligible scale. Even the event-only bone metric was 5.14 [4.28,6.15] mm because the historical metric measures deviation from the reference sequence median rather than per-frame changes. This does not alter the failed M decision.

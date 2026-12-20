@@ -621,5 +621,23 @@
       "results/native_physical_scale_screen.json"
     ],
     "decision_reason": "M failed bone RMS upper bound 5 mm and text lower bound -0.02 versus P0. Physical increment did not materially worsen text; event baseline has broad uncertainty."
+  },
+  {
+    "repair": "native_contact_event_contract",
+    "decision": "diagnostic_supported",
+    "evidence": [
+      "results/native_contact_event_contract_N.json",
+      "results/native_event_error_breakdown.json"
+    ],
+    "decision_reason": "Absolute event timing fails; cached native output has excess threshold crossings."
+  },
+  {
+    "repair": "native_absolute_event_v1",
+    "decision": "screen_failed_pending_calibration",
+    "evidence": [
+      "results/native_absolute_event_fit.json",
+      "results/native_absolute_event_development.json"
+    ],
+    "decision_reason": "Cached dev F1 improved but timing and speed gates failed. No promotion."
   }
 ]

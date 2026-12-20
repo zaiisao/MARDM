@@ -1,0 +1,9 @@
+{
+  "trigger": "Fresh N event F1 0.660 but penalized timing error 218ms. Cached training has 877 predicted transitions versus 384 reference, with recall 0.880 and precision 0.385. Excess transitions dominate.",
+  "hypothesis": "The existing contrast-only event readout does not enforce absolute support height on prescribed contact frames. A bounded linear latent readout informed by decoded height and prescribed state may reduce threshold crossings.",
+  "method": "Fit one root-projected linear output readout on cached native constructive-plan training rollouts. Supervise support height against the constructive ballistic target and preserve root, unrelated joints, bone lengths, speed and movement. Apply once feed-forward after the existing event and physical readouts.",
+  "budget": "250 Adam updates, batch 2, fixed learning rate 0.0003. Calibrate only on separate training sources using preservation constraints.",
+  "screen": "Previously inspected development sources. Original event contract: mean event F1 >=0.5, penalized error <=0.1s and positive paired F1 gain vs P0. Physical speed reduction >=10%, movement margins >=0. No threshold changes to prior failed candidate.",
+  "confirmation": "Fresh P constructive-plan native evaluation, then separate caption regression if feasible. Keep absolute event metrics and prior failed M gate visible.",
+  "scope": "Constructive foot plans. No inference optimization, no change to physical tolerances or base generator."
+}

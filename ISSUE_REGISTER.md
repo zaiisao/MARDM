@@ -443,3 +443,5 @@ Native event readout passed fresh J for incremental timing and laterality only. 
 J3 geometry K confirmation found small fixed-plan speed gains with increased penetration for learned effective geometry. Native event/physical combination missed the 10% speed screen. PE and CC closure criteria remain unmet; native-specific physical refit is under validation. See component repair report.
 
 Native event/physical integration passed constructive L but failed caption M bone and text confidence bounds. Keep CC and PE open. A train-only matched calibration and independent absolute event test are underway.
+
+Fresh N confirms partial event response (F1 0.660) but 218 ms penalized error misses 100 ms. Excess transitions are evident in cached training. CC-03 remains open. A bounded absolute-height readout failed cached development speed and timing screens.
