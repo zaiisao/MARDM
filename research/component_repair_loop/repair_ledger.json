@@ -1049,5 +1049,14 @@
     "evidence": "results/native_teacher_distill.json",
     "decision_reason": "Student preserved source 009240 but failed source 013673 despite low sampled training loss. Distillation covered only three diffusion timesteps. Diagnose teacher-forced discrepancy across the full reverse schedule before further fitting.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_schedule_trace",
+    "decision": "accepted_scoped",
+    "target": "Localize shared distillation error",
+    "implementation": "native_teacher_schedule_trace.py",
+    "evidence": "results/native_teacher_schedule_trace.json",
+    "decision_reason": "Source 013673 has xstart MSE 0.0099\u20130.0227 even on teacher states at trained timesteps. Previous logs sampled only source 009240; test paired updates.",
+    "rollback": "Diagnostic only"
   }
 ]

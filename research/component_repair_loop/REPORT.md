@@ -395,3 +395,7 @@ Distinct recorded captions did not rescue the shared fit. Source 013673 had 13.2
 ### Teacher distillation
 
 Distillation on native teacher states at timesteps 0, 25 and 49 failed shared execution. Source 013673 retained only 0.29–0.68 m/s swing versus 1.59 m/s recorded, with 28–44 cm/s sticking. Source 009240 remained near its teacher. Reject. Test full-schedule teacher-forced prediction error to localize the discrepancy. Low loss on three timesteps does not establish native transfer.
+
+### Native schedule trace
+
+On matched teacher states, source 013673 xstart MSE was 0.0099 at t=0, 0.0174 at t=25 and 0.0227 at t=49. Source 009240 was approximately 0.0005. The prior 100-step logging interval always selected source 009240. Test equal-source paired gradient updates with separate loss logging.
