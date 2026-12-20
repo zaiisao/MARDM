@@ -7,6 +7,14 @@ from cv_stats import sample_chain
 from physical import observations
 from diagnostics.motion_metrics import metrics
 from utils.evaluators import MotionCLIP
+from models.foot_contact.inference import recover_world_joints
+from utils.motion_process import t2m_kinematic_chain
+BONES=torch.tensor(sorted({tuple(sorted((a,b))) for ch in t2m_kinematic_chain for a,b in zip(ch[:-1],ch[1:])}))
+def bone_error(x,ref,l,m,sd):
+ j=recover_world_joints(x,l,m,sd);r=recover_world_joints(ref,l,m,sd)
+ def lengths(z):return (z[:,:,BONES[:,0]]-z[:,:,BONES[:,1]]).norm(dim=-1)
+ a,b=lengths(j),lengths(r)
+ return [float((a[i,:n]-b[i,:n].median(0).values).square().mean().sqrt()) for i,n in enumerate(l.tolist())]
 import argparse
 
 @torch.inference_mode()
@@ -44,8 +52,9 @@ def main(split):
    lc,mc,sdc,gc,stc=l.cpu(),m.cpu(),sd.cpu(),g.reshape(-1,2,6).cpu(),st.cpu()
    _,mov=observations(yy.cpu(),lc,mc,sdc,gc,stc,sc)
    extra=metrics(yy.cpu(),lc,mc,sdc,gc,stc)
+   bones=bone_error(yy.cpu(),x.cpu(),lc,mc,sdc)
    results[label]=[dict(**v,penetration_max_m=e['penetration_max_m'],event_error_s=e['event_error_s'],
-      text_cosine=float(c)) for v,e,c in zip(mov,extra,sim)]
+      text_cosine=float(c),bone_rms_m=b) for v,e,c,b in zip(mov,extra,sim,bones)]
   batch=[dict(id=r['source_id'],**{k:v[i] for k,v in results.items()}) for i,r in enumerate(rr)]
   dump(path,batch);records.extend(batch);print(split,start+len(rr),'/',len(rows),flush=True)
  keys=tuple(records[0]['baseline'])
@@ -57,6 +66,7 @@ def main(split):
  out['gate_pass']=bool(reduction['mean']>=.1 and reduction['ci95'][0]>0 and
   paired['episode_cm']['ci95'][1]<=0 and paired['penetration_max_m']['ci95'][1]<=.01 and
   paired['text_cosine']['ci95'][0]>=-.02 and paired['event_error_s']['ci95'][1]<=.05 and
+  paired['bone_rms_m']['ci95'][1]<=.005 and
   all(v['mean']>=0 for v in margins.values()))
  dump(STORE/f'physical_native_{split}_cases.json',records);dump(marker,out);print(json.dumps(out),flush=True)
 if __name__=='__main__':

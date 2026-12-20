@@ -1,0 +1,11 @@
+{
+  "variants": 100,
+  "sources": 50,
+  "speed_worsened_variants": 0,
+  "root_above_5mm": 11,
+  "noncontact_above_5mm": 11,
+  "bone_above_10mm": 38,
+  "worst_root_mm": 15.74065163731575,
+  "worst_bone_mm": 31.36231005191803,
+  "scope": "Descriptive variant-level tails on reused development. Variants are paired and not independent."
+}

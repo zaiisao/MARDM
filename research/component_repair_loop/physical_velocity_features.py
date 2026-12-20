@@ -57,10 +57,10 @@ def fit():
  print('fit',len(f),sha(STORE/'physical_velocity_features.pt'),flush=True)
 
 @torch.no_grad()
-def evaluate(tag=""):
+def evaluate(tag="",weight_tag=None):
  torch.set_num_threads(2);ae=decoder();d=load('development')
  z,x,mask,st,g,lens,m,sd=d
- w=torch.load(STORE/('physical_velocity_features'+tag+'.pt'),weights_only=True)['w']
+ w=torch.load(STORE/('physical_velocity_features'+(tag if weight_tag is None else weight_tag)+'.pt'),weights_only=True)['w']
  delta=feat_batches(ae,d)@w;candidate=x.clone();candidate[mask]+=delta;rows=[]
  for i in range(0,len(x),4):
   sl=slice(i,i+4)
