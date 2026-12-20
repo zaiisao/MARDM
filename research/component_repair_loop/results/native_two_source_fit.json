@@ -1,0 +1,213 @@
+{
+  "references": [
+    {
+      "id": "013673",
+      "root_travel_m": 0.6418911814689636,
+      "swing_m_s": 1.5900077819824219,
+      "penetration_m": 0.03570610284805298
+    },
+    {
+      "id": "009240",
+      "root_travel_m": 1.1883102655410767,
+      "swing_m_s": 1.903108835220337,
+      "penetration_m": 0.0
+    }
+  ],
+  "before": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.0,
+          "event_f1": 1.0,
+          "stick_cm_s": 5.438394069671631,
+          "root_travel_m": 0.7022079825401306,
+          "swing_m_s": 1.551316499710083,
+          "penetration_m": 0.009398024529218674,
+          "motion_mse": 0.01452506985515356
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.0,
+          "event_f1": 1.0,
+          "stick_cm_s": 5.151828765869141,
+          "root_travel_m": 0.7012916207313538,
+          "swing_m_s": 1.5344477891921997,
+          "penetration_m": 0.010724145919084549,
+          "motion_mse": 0.01590579003095627
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.0,
+          "event_f1": 1.0,
+          "stick_cm_s": 6.473138332366943,
+          "root_travel_m": 0.716078519821167,
+          "swing_m_s": 1.5648407936096191,
+          "penetration_m": 0.010085225105285645,
+          "motion_mse": 0.026676729321479797
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.4083333333333334,
+          "event_f1": 0.25,
+          "stick_cm_s": 25.595897674560547,
+          "root_travel_m": 0.597740650177002,
+          "swing_m_s": 0.5002024173736572,
+          "penetration_m": 0.018132779747247696,
+          "motion_mse": 0.4759294390678406
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.30833333333333335,
+          "event_f1": 0.2,
+          "stick_cm_s": 24.78068733215332,
+          "root_travel_m": 0.6125532388687134,
+          "swing_m_s": 0.3577907085418701,
+          "penetration_m": 0.019085023552179337,
+          "motion_mse": 0.47338420152664185
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.3083333333333333,
+          "event_f1": 0.2,
+          "stick_cm_s": 27.6160831451416,
+          "root_travel_m": 0.613427996635437,
+          "swing_m_s": 0.3582751750946045,
+          "penetration_m": 0.020597126334905624,
+          "motion_mse": 0.4692557752132416
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.05,
+          "event_f1": 1.0,
+          "stick_cm_s": 7.630213260650635,
+          "root_travel_m": 0.7213888168334961,
+          "swing_m_s": 1.387834072113037,
+          "penetration_m": 0.019696928560733795,
+          "motion_mse": 0.017804227769374847
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 7.315759181976318,
+          "root_travel_m": 0.6915034651756287,
+          "swing_m_s": 1.5773676633834839,
+          "penetration_m": 0.03000197559595108,
+          "motion_mse": 0.018377969041466713
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.38125,
+          "event_f1": 0.4,
+          "stick_cm_s": 23.471277236938477,
+          "root_travel_m": 1.1229338645935059,
+          "swing_m_s": 1.6622642278671265,
+          "penetration_m": 0.014056414365768433,
+          "motion_mse": 0.09016157686710358
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.32999999999999996,
+          "event_f1": 0.5714285714285714,
+          "stick_cm_s": 38.48759460449219,
+          "root_travel_m": 1.281853199005127,
+          "swing_m_s": 0.6481691002845764,
+          "penetration_m": 0.003509834408760071,
+          "motion_mse": 0.24525673687458038
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.35625,
+          "event_f1": 0.3333333333333333,
+          "stick_cm_s": 34.51315689086914,
+          "root_travel_m": 1.0792274475097656,
+          "swing_m_s": 0.5917261838912964,
+          "penetration_m": 0.00451408326625824,
+          "motion_mse": 0.23012077808380127
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.2916666666666667,
+          "event_f1": 0.6666666666666666,
+          "stick_cm_s": 29.761329650878906,
+          "root_travel_m": 1.15836501121521,
+          "swing_m_s": 0.8139860033988953,
+          "penetration_m": 0.009614035487174988,
+          "motion_mse": 0.21615342795848846
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "step": 100,
+      "source": 1,
+      "loss": 92.24797058105469,
+      "gradient": 1553.705078125
+    },
+    {
+      "step": 200,
+      "source": 1,
+      "loss": 29.860475540161133,
+      "gradient": 540.42919921875
+    },
+    {
+      "step": 300,
+      "source": 1,
+      "loss": 337.1089172363281,
+      "gradient": 841.8574829101562
+    },
+    {
+      "step": 400,
+      "source": 1,
+      "loss": 45.79032897949219,
+      "gradient": 1619.344970703125
+    },
+    {
+      "step": 500,
+      "source": 1,
+      "loss": 23.515836715698242,
+      "gradient": 299.8714904785156
+    },
+    {
+      "step": 600,
+      "source": 1,
+      "loss": 17.52724266052246,
+      "gradient": 804.1203002929688
+    },
+    {
+      "step": 700,
+      "source": 1,
+      "loss": 18.506261825561523,
+      "gradient": 396.3380432128906
+    },
+    {
+      "step": 800,
+      "source": 1,
+      "loss": 43.019439697265625,
+      "gradient": 1259.4010009765625
+    }
+  ],
+  "sha256": "df11e4410930d00c1f32885281df0f06872e7f9759a23dbd8e4f8773543c1996",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_fit.pt",
+  "scope": "Two training sources and three unseen noise seeds. Full native DDPM/MAR, no output correction."
+}

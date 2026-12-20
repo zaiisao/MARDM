@@ -941,5 +941,14 @@
     "target": "Transfer of scoped native contact capacity",
     "evidence": "results/native_capacity_transfer.json",
     "decision_reason": "Two additional coherent sources achieved event F1 0.225 and 0.0 with substantial root-travel reduction versus P0. No source-general promotion."
+  },
+  {
+    "repair": "native_two_source_fit",
+    "decision": "rejected_noise_screen",
+    "target": "Two-source native physical capacity",
+    "evidence": "results/native_two_source_fit.json",
+    "configuration": "repairs/native_two_source_protocol.json",
+    "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_fit.pt",
+    "decision_reason": "Source 013673 F1 0.8 but 152 ms timing and 12.8 cm/s sticking. Source 009240 F1 0.524, 34.3 cm/s sticking and swing 0.685 vs 1.903 m/s reference. No promotion."
   }
 ]

@@ -117,3 +117,5 @@ Reject the preservation fit on root travel. Test a root-travel floor using the o
 Accept the root-preserving fit only as a single-source native capacity demonstration. Test contact-input dependence with matched native noise before increasing source complexity.
 
 The shifted-plan response establishes limited input dependence on the fitted source, but speed regressed under the shift. Reject transfer to two additional sources for poor event F1 and root suppression. Increase coherent training source count to two before testing broader generalization.
+
+Reject the two-source fit. Test the failing source in isolation with the same per-source update budget and initialization.

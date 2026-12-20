@@ -349,3 +349,7 @@ The preservation fit achieved event F1 1.0 and 50 ms error on three fresh seeds 
 The root-preserving follow-up passed the bounded one-source screen on three unseen noise seeds. Event F1 was 1.0, timing error 0 ms, sticking 5.2 cm/s, root travel 0.722 m, swing 1.577 m/s and penetration 11.4 mm. The previous preservation fit was rejected for root travel. This establishes a limited native sampling capacity on one training source, with source-specific geometry and text fixed. It does not establish causal contact control or source generalization. A shifted-plan intervention tests that distinction.
 
 The matched shifted-plan intervention on the one-source fit produced a positive 0.19–0.23 m height response across three seeds. Shifted-plan sticking worsened to 15.8 cm/s versus 5.5 cm/s on the original plan. The shift is a counterfactual, without independently validated whole-body feasibility. On two additional coherent sources, event F1 was 0.225 and 0.0, versus 0.0 for P0 on both. Root travel fell to 0.616 and 0.555 m from 1.206 and 0.996 m. The candidate fails transfer. The next test is a two-source coherent native fit, followed by source-disjoint validation. No production promotion.
+
+### Two-source native fit
+
+The two-source continuation failed its per-source gates. Source 013673 regressed to 152 ms timing and 12.8 cm/s sticking. Source 009240 reached F1 0.524 but 34.3 cm/s sticking and 0.685 m/s swing against 1.903 m/s recorded. A matched isolated fit of 009240 tests whether the failure reflects interference or inaccessible physical targets.

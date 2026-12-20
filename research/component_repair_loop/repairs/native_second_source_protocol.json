@@ -1,0 +1,6 @@
+{
+ "motivation": "Joint two-source fit failed especially on source 009240, with 34.3 cm/s sticking and 0.685 m/s swing vs 1.903 m/s reference.",
+ "intervention": "Fit only source 009240 using the identical initialization, native reverse cache protocol and 400 updates allocated to that source in the joint fit.",
+ "criteria": "Unchanged per-source physical gates from native_two_source_protocol.json; same three evaluation seeds for paired comparison.",
+ "scope": "Diagnostic of source interference versus single-source learning capacity. No generalization or production promotion."
+}
