@@ -149,6 +149,11 @@
       "results/native_contact_counterfactual.json"
     ],
     "transfer": "results/native_capacity_transfer.json",
-    "reason": "Native one-source fit passed on unseen noise; additional sources failed and lost root travel. No production promotion."
+    "reason": "Native one-source fit passed on unseen noise; additional sources failed and lost root travel. No production promotion.",
+    "final_shared_head": {
+      "decision": "rejected_development",
+      "evidence": "results/shared_head_development_128.json",
+      "reason": "Text and root noninferiority failed; penetration increased. No integrated promotion."
+    }
   }
 }

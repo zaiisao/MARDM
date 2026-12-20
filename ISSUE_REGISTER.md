@@ -477,3 +477,7 @@ The two-source latent imitation candidate failed source-disjoint movement preser
 ### Contact loading prior scoped validation
 
 Independent binary loading supervision improved sequence scoring on the inspected sensor subjects. Native integration worsened fixed-plan sticking by 19.6 cm/s on 18 eligible sources. Retain existing issue statuses and default prior. See component repair loop report.
+
+### Component repair suspension
+
+The shared-head adaptation and loading-plan transfer check remain unpromoted. The 128-source native evaluation and acceptance decision are recorded in `research/component_repair_loop/FINAL_REPORT.md`. Binary loading improvements remain scoped to the inspected sensor data; they do not establish seven-state contact accuracy or native execution. Geometry, CC-03, PE-01–PE-04 and TE-01 retain their existing closure criteria and statuses. The component repair workflow is suspended.

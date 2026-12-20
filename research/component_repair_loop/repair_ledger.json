@@ -1158,5 +1158,19 @@
     "evidence": "results/contact_loading_prior_response.json",
     "decision_reason": "Full plan changes elicited only 7.9 mm [4.3,12.3] directional height response, with 11.4 mm unchanged-region RMS. Binary-only changes were similar. Recorded-motion plan feasibility did not clearly worsen. Test conditioning-facing plus diffusion-head adaptation on existing coherent paired targets.",
     "rollback": "Diagnostic only"
+  },
+  {
+    "repair": "shared_head_adaptation_v1",
+    "decision": "rejected_development",
+    "target": "Native execution of coherent paired contact plans",
+    "implementation": "shared_head_fit.py",
+    "fit_manifest": "manifests/shared_head_fit.json",
+    "evidence": [
+      "results/shared_head_development_128.json",
+      "results/shared_head_diagnostic_development.json",
+      "results/shared_head_loading_transfer.json"
+    ],
+    "decision_reason": "Timing and sticking improve but text and root noninferiority do not pass; penetration increases. No integration.",
+    "rollback": "Frozen P0/P3 retained"
   }
 ]

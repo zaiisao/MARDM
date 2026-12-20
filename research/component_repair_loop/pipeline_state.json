@@ -471,5 +471,14 @@
     "controller": "structured_controller_state.json",
     "last_evidence": "results/native_capacity_transfer.json",
     "remaining": "Two-source coherent native training with explicit root, swing, penetration and contact constraints, then separate source confirmation."
+  },
+  "suspension": {
+    "status": "suspended",
+    "reason": "User requested wrap-up and suspension",
+    "controller": "run_loop.py requires explicit --reactivate",
+    "automatic_continuation": false,
+    "final_evaluation": "results/shared_head_development_128.json",
+    "final_evaluation_complete": true,
+    "decision": "rejected_development"
   }
 }

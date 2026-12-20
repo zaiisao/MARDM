@@ -131,3 +131,7 @@ Reject the latent-only candidate for deployment. Six source-disjoint training mo
 Accept the loading-prior tilt only as an opt-in binary-loading model on the inspected sensor domain. Reject native generation integration because fixed-plan sticking worsens. Check sampled-plan feasibility on recorded motions.
 
 The shared diffusion-head adaptation improves native paired timing response on 24 development sources by 0.078 [0.037,0.125], but absolute response remains low and root noninferiority is uncertain. Penetration increases 3.1 [0.6,5.9] mm. Do not promote. Expand the identical evaluation to 128 development sources without changing the candidate or thresholds.
+
+### Suspension decision
+
+The 128-source shared-head native evaluation is complete. Timing and sticking improved, but root and text noninferiority failed and penetration increased. Reject the candidate for integration. Preserve the checkpoint and completed exploratory transfer check. The controller is suspended and requires explicit manual reactivation. See FINAL_REPORT.md.

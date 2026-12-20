@@ -1,0 +1,636 @@
+{
+  "scope": "Preserved component-repair checkpoint files; no baseline overwritten",
+  "dependencies": "Frozen P0/P3 and AE paths and settings are recorded in common.py, baseline.py and per-fit scripts; see manifests/fits.json and repair_ledger.json",
+  "files": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_action_phase.pt",
+      "bytes": 3174,
+      "sha256": "59a3cc0f64d63e252c2cfec569de45051b1269ada93a8fa962c2a18ad75d2a8a",
+      "hash_source": "research/component_repair_loop/manifests/output_stream_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_context_residual.pt",
+      "bytes": 28786,
+      "sha256": "586fb091553f057fb25d547dcd91d6111a3f99c12b142eb604ad66fe96f06b82",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_duration.pt",
+      "bytes": 1678,
+      "sha256": "52db83b9a102a2842b10544a8eb7c541df3836277aac16c8d74c809d1bed07d9",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_ground_heights_confirmation.pt",
+      "bytes": 203048,
+      "sha256": "863ce228ac9cea6cf111f6dfe56d93e6a131edf26768004b109f1d09513bb187",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_ground_heights_development.pt",
+      "bytes": 68643,
+      "sha256": "0fdb4a94832c35523ab651c76aa4c6e11bf13dacc9d75f1818adaacea95c216e",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_ground_heights_train.pt",
+      "bytes": 400133,
+      "sha256": "a44b5b200a55deb3052aa8e594cd44dd6876760a9bb02b0c1c2a5a8990143251",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_joint_residual.pt",
+      "bytes": 40990,
+      "sha256": "6dd13477e0cb83a32dae3587b3103821f37e5fbb479a2924fab8afb645a48108",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_lag.pt",
+      "bytes": 2736,
+      "sha256": "30dbf50674d8bc2b1e4132dfc9928143ce6fd03b88d85ddbc189f34edb2c1611",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_loading_prior_tilt.pt",
+      "bytes": 2107,
+      "sha256": "59f357c4b7e2c66bc2c047557e226edbecb1a575dd8e81ef809113c4e92be0a6",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_pair_potential.pt",
+      "bytes": 2632,
+      "sha256": "fd82bd460ddde0954e30b902c706964fdb40224ae3057bc16b7693e1d04de111",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_phase.pt",
+      "bytes": 4288,
+      "sha256": "2364a85efd72d09777a98da593177d1a9e77e7d016b7789f56b071d1d4aaa3c3",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_style.pt",
+      "bytes": 1984,
+      "sha256": "391dded14b0401206eac594cbdf4e2080efc2b35120bcd2d1e7fc08f2a556f33",
+      "hash_source": "research/component_repair_loop/manifests/repair_iteration_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contextual_plan.pt",
+      "bytes": 2314192,
+      "sha256": "50ef08837a679e5af199584656a638da1ff57a14f539b9a2bb9444a3ceadfd77",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contrast_delta.pt",
+      "bytes": 21855734,
+      "sha256": "fc2724e5417aaa40944e2518f36057d315000f2b55cf5af1edeceb671517cd9e",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/decoded_event_control.pt",
+      "bytes": 460002,
+      "sha256": "486a4ded01a38cb6309735065920aa41f9107e181967d0ee51861b8e4bc3868f",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/decoded_event_fit.pt",
+      "bytes": 459982,
+      "sha256": "039a81a950df011fdbc2eafe447e0d618723b12bc646be6c3caf66166bc51698",
+      "hash_source": "research/component_repair_loop/manifests/text_prior_native_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/direct_plan_residual.pt",
+      "bytes": 116390,
+      "sha256": "4241ef7dd5c1054cb41408288404a9a35519901a1974d7e7b822dc3497748a19",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_physical_calibrated.pt",
+      "bytes": 34102,
+      "sha256": "9bb5c4462c9b7a9bcb57dc8d4a0e3f8a4861d1031ee918696b98cb5902219b33",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_physical_capacity.pt",
+      "bytes": 525868,
+      "sha256": "3af178b50d894afccd8822474210337acf4e9765e061f7dec58981580277b013",
+      "hash_source": "research/component_repair_loop/manifests/repair_iteration_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_physical_fit.pt",
+      "bytes": 34003,
+      "sha256": "3c258b0ace408ee8194f6888c4aaf5290e36740f6bd7edfad81dfd87e383c372",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_physical_mean_calibrated.pt",
+      "bytes": 34191,
+      "sha256": "3b79ed44f671d29d5656e3a81082541528087778b1442619494cb6505a8c6789",
+      "hash_source": "research/component_repair_loop/manifests/repair_iteration_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_physical_mean_fit.pt",
+      "bytes": 34092,
+      "sha256": "a7d7257d9eb6af3ee8c6428050dc770510a45bba0f39bcebee558c5f641db617",
+      "hash_source": "research/component_repair_loop/manifests/repair_iteration_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_plan.pt",
+      "bytes": 459947,
+      "sha256": "7b1778ed0783fb47425509bd81647bad684bd4fa9d10e9ef9301166e3fad1bf8",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_contact_delta.pt",
+      "bytes": 21855987,
+      "sha256": "2415077a66ef3b48b62274bb79b493c55a7529b4f641dff1abdf5753d1d4254c",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_covariance_adapter.pt",
+      "bytes": 1600,
+      "sha256": "d3cea9eac124d6b49d6afbf40df101149355ae18d2516e4f8f824a49183ebe36",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_ground_loading_confirmation.pt",
+      "bytes": 3595612,
+      "sha256": "eacee6842a4ca1defc335972c7ae614bfd8b0bdea826aca4dd3ff7c4bd7a28ee",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_ground_loading_development.pt",
+      "bytes": 1200784,
+      "sha256": "a86277437c114ff82087118bed3f773aaa075a974d145c75655a2c695a21cd60",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_ground_loading_train.pt",
+      "bytes": 7107784,
+      "sha256": "c62a0c7a857f9e4f069f0dbea853e7d3a5554d3b8474207b42c4a9319073ecc1",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_height_pitch_confirmation.pt",
+      "bytes": 30179,
+      "sha256": "024596736d16e5267fdcb5884daaf81b98e7f676cf48802e7dc679237bb57d48",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_height_pitch_development.pt",
+      "bytes": 10974,
+      "sha256": "8a61ead2bf52ff4e7f2ddeab011f3bfe58e264ebcf1b446b90ebda47b868355a",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_height_pitch_train.pt",
+      "bytes": 58304,
+      "sha256": "69a08b64b7b5ce4fc1dcf7e6c1b8e2fe5743df11e6e7d3fec0ce2fa283c98c6f",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
+      "bytes": 25826,
+      "sha256": "d9e91bf4466f64b5dbb7115d4e865f45ffb8ec01478b13faf3df94350788b7e0",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/linear_plan_control.pt",
+      "bytes": 230616,
+      "sha256": "135adb930a07f42f34d7ad9084ef02739e3868eb7edb0e4fab91df16748ce407",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_absolute_event_fit.pt",
+      "bytes": 50486,
+      "sha256": "1a80cdbbb13c73661594785840df092ce90fe3e53ee06726405e5f39c07f24b9",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_absolute_event_fit_v2.pt",
+      "bytes": 50565,
+      "sha256": "cde70484f858f8f4d629b5c1d26038969ffc04b62532e5f4cda9836adf3db17d",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_capacity_ladder.pt",
+      "bytes": 1105404583,
+      "sha256": "57c1d28920980e5af281f40de73ef58eda2ff878ee7ec0ba103bc7f6f07b6322",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_calibrated.pt",
+      "bytes": 34097,
+      "sha256": "3b01d5a667e61d259c3121b9730b2cd74a39e04f42dd91741d54da97fd4c1b48",
+      "hash_source": "research/component_repair_loop/manifests/output_stream_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_fit_control.pt",
+      "bytes": 34102,
+      "sha256": "adf7ea2eb2104d02141167055130c61b903104ea9a7f80275382d7d8a2086b70",
+      "hash_source": "research/component_repair_loop/manifests/native_commit_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_fit_fit.pt",
+      "bytes": 34018,
+      "sha256": "0604abcc2e9469938698f547adb9d6094ee879e2991786c305a6ea445652cfc4",
+      "hash_source": "research/component_repair_loop/manifests/native_commit_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_fit_trust.pt",
+      "bytes": 34092,
+      "sha256": "ffac3507a317034ebad9e9994c9709d828dc3686be5a18411de74e0db35c6314",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_event_calibrated.pt",
+      "bytes": 460076,
+      "sha256": "cd40db4eaffe847f42328c99d5a13bf06ca3d504887c5ee2d20a5814f22b22fb",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_event_fit.pt",
+      "bytes": 459977,
+      "sha256": "1c64376d02362993f0066011cd02680cb6f305e92e274d8d53a0136c1cb3efd2",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_event_physical_calibrated.pt",
+      "bytes": 34201,
+      "sha256": "b1b73358a9f85f76babd6ce95fe834e9130c2302dca681af95d6f69e0c7c33ec",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_event_physical_conservative.pt",
+      "bytes": 34211,
+      "sha256": "226613fb69e0ba54dbdfc8b2b8064eedcf8c5bc29affc249f1c0388afc5898d7",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_event_physical_fit.pt",
+      "bytes": 34102,
+      "sha256": "2b8ec6382af0f8d6c5f932e6c9e46b6a38d95127593a7c01e39ecad48095340a",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_fit.pt",
+      "bytes": 3688204,
+      "sha256": "c94812533798918a600259f15c456f5e72a7fd6bbfcd35c69f0891c7e9d55484",
+      "hash_source": "research/component_repair_loop/manifests/native_structured_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_physical_fit.pt",
+      "bytes": 3688331,
+      "sha256": "62cb41789f729b0312cbdce396d989703a1a2f49a31b68ab143bc928621bbaf9",
+      "hash_source": "research/component_repair_loop/manifests/native_structured_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_joint_event_ladder_edits.pt",
+      "bytes": 1611270,
+      "sha256": "797c3a0576f076f1c5809327ed0a9ac97d3d40ea4786dda7f11acdbbcd0241a6",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_joint_event_ladder_edits_n32_v2.pt",
+      "bytes": 12885614,
+      "sha256": "5787726330f72559a9b108f91028045ed1bac30f90ec7d61f15fd966300ded5d",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_joint_event_ladder_edits_n4_v2.pt",
+      "bytes": 1611390,
+      "sha256": "43d46079dce128165e176ae45612d9af2636d937a4402e6102fa5d7bd2bb1920",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_distilled_expanded_v2.pt",
+      "bytes": 1566552,
+      "sha256": "bb280d222caed728f5bc45ed7bb2ff897591e13f257cc3c5ffc3bdda6ff36b2c",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_horizontal_fit.pt",
+      "bytes": 1566503,
+      "sha256": "e5b94ed53b10a4386d735092e84eba3e008f1df3932f15233c94d800c5170965",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_scale_fit.pt",
+      "bytes": 1566468,
+      "sha256": "8cbbc94ed6be67904d32f0bee5b60a0123500d775b212fa2a400a64d7c44ea08",
+      "hash_source": "research/component_repair_loop/manifests/native_structured_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_scale_prepared.pt",
+      "bytes": 78688973,
+      "sha256": "d69cd93f30c99681a6c400fdde41cee4d1ed81c37fbd66f36afbbcc3ab29d57f",
+      "hash_source": "research/component_repair_loop/manifests/native_structured_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_support.pt",
+      "bytes": 4634274,
+      "sha256": "5bace1bfde150d715e860ee57a12b073320212fb94a7234c5dd43893c60960ff",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_task_fit.pt",
+      "bytes": 1566461,
+      "sha256": "99401960c698e4e2615ecb8e033353976217f0eac2036bc7314da7ed831a251d",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_physical_capacity.pt",
+      "bytes": 1105404905,
+      "sha256": "33c5125b1025067b87a4c472ceea06f7b60c47becfe39d82bc468e27abc72b8d",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_contract.pt",
+      "bytes": 1083556698,
+      "sha256": "de8734cdeb533525cec437517efbbc7799a1721b5ad065def731dd6aadeba950",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_fit.pt",
+      "bytes": 1083555914,
+      "sha256": "73cdc602d5d41b38f6af29cf43e868c9b43dfa1c9ee512d137f6e3f4e23e40fc",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_preserved.pt",
+      "bytes": 1083556842,
+      "sha256": "833c782e4fb5db26adb153ad60bd803f2178b07ba32c022d390ee293bbdd7d44",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_reverse_root.pt",
+      "bytes": 1083556058,
+      "sha256": "510eb539b8cdc91987044ab32c97dda94952981b7216a9f1341b057cfbea82ad",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_second_boundary.pt",
+      "bytes": 1083556554,
+      "sha256": "02dc72c781ca3759509a1049e5ef37a70d691eb7db9b017ce092c5170cd0361f",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_second_condition_fit.pt",
+      "bytes": 1105405388,
+      "sha256": "3dd89cda01275cad68e007f85d88addcffb4b2bc6c7bbe94fa66cffed75a859e",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_second_exact_capacity.pt",
+      "bytes": 1105405549,
+      "sha256": "639ec7c083ab08d7d080bb9ced84d599b3855c88d378b5726ce44e48a4574bc6",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_second_preserve.pt",
+      "bytes": 1083556554,
+      "sha256": "f2a2212d9209ceae2f2ed176632f8eaecfa9cf33c9e109d314ac4a663c14ecfd",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_second_reverse_root.pt",
+      "bytes": 1083557130,
+      "sha256": "68b73b90c8de0a7f1ddef686faab91797192ddcccac9e2f17e7b3a4a7b0908ec",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_second_source_fit.pt",
+      "bytes": 1083556842,
+      "sha256": "5d87656408626147832f331c96f5bd4768afaae675a29262959f22eb41a75130",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_structured_expanded_fit.pt",
+      "bytes": 1566517,
+      "sha256": "b40d0dce1eda00d102669cf7e2a4fc8cb190cd52d8e1d6815436f13cda00e7bf",
+      "hash_source": "research/component_repair_loop/manifests/native_structured_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_accumulated.pt",
+      "bytes": 1105405227,
+      "sha256": "2eb308fb908df4d65f3768f8cb818ecd76b0cfaaa3081ada5be3380366a94d8d",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_condition_only.pt",
+      "bytes": 21856113,
+      "sha256": "c772567df18d040ad74d4547923f376e18d510a014b8924d66236a6a402f7292",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_distill.pt",
+      "bytes": 1105404583,
+      "sha256": "751d286a5e45c13f7d9e8d2e3cc0a18c61d223fc40b86d5001b02e034a91ae11",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_full_schedule.pt",
+      "bytes": 1105405549,
+      "sha256": "8f76a312048d303d63e5440f7cc26a11911e236846db056412480196e4bbd9c1",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_latent_only.pt",
+      "bytes": 1105405227,
+      "sha256": "cc7e181b6239d715067cdc53545d2d90e790f8501dd5c3a1320090e472afa531",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_paired.pt",
+      "bytes": 1105404358,
+      "sha256": "0da5ec7616f8c5f5d22127fc31920aebd48ca09984c5953409a696631b83de31",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_reverse_init.pt",
+      "bytes": 1105405388,
+      "sha256": "cbba470cb4e317265564baf21f99493717ea9d116c3100f63cd0fe2c0b48eb04",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_boundary.pt",
+      "bytes": 1105405227,
+      "sha256": "9331a89bb62932a63d6d34e187ecd21bb290c58f6fe07b3fe479cd2662cd3a35",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_caption.pt",
+      "bytes": 1105405066,
+      "sha256": "023bdae1406126a0649b077d40d53542d0b01a42087096819f8832f3322659e8",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_fit.pt",
+      "bytes": 1083556346,
+      "sha256": "df11e4410930d00c1f32885281df0f06872e7f9759a23dbd8e4f8773543c1996",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_delta.pt",
+      "bytes": 21855818,
+      "sha256": "ff34b32c83ce9ba3c4a9e80d6061d06a82b54713a5f8015e437c1f5f52300516",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_constrained_control.pt",
+      "bytes": 34181,
+      "sha256": "93f26c26d50cb31e98fe69782de7b93ae73b799785571180e0bf3369298bf241",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_direct_control.pt",
+      "bytes": 1504104,
+      "sha256": "837a228e1df22a6cdf17e8dc0f5dceeca9e04c3a48cc720501617dcba760a4a0",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_direct_fit.pt",
+      "bytes": 1504000,
+      "sha256": "702b68a4b7534a610534b9e721b4eaff787dc87ba9f591dd187fde1a6bb60d11",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_root_projector.pt",
+      "bytes": 1049900,
+      "sha256": "f362a543aff4d34429e4b274968dc905c6efee87969635b48f39187135379325",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_projected.pt",
+      "bytes": 1467702,
+      "sha256": "829e7b36e5b2ea1ec2c28eb3528c16ff19559081e18ca5374efbefac05515723",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_residual.pt",
+      "bytes": 1625662,
+      "sha256": "ba75fc77a4665802378965037ba74e14827c8109d41fa43266737e563bf1a58d",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_screen.pt",
+      "bytes": 1467687,
+      "sha256": "14f6bcbdbf37654f5f4a983133c913f814caf1deef5a3f91abfe5baae5587aa9",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_temporal.pt",
+      "bytes": 2019147,
+      "sha256": "aa8fb0c6c43ab21ae08f09b8af44eeb3edc1f7ed0f0cf9394306e8960626ffee",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_velocity_features.pt",
+      "bytes": 34107,
+      "sha256": "4207fbc1f0ab47661e5070b5603540f6add91ec71acc57098c1e62e3428cb384",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_velocity_features_constrained.pt",
+      "bytes": 34231,
+      "sha256": "f7a105570b255ff0f59d6dc4ef77ee982da49b23370803c7294e123485fe5652",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_velocity_features_root.pt",
+      "bytes": 34196,
+      "sha256": "d962a4d527106fc78fbf3513d54aa8ed76770a8252ff449bf02ddcb66ea2799a",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/plan_probe_hidden.pt",
+      "bytes": 2102740,
+      "sha256": "34b4c46ea4fc27d605300954a8bb371421bd5a5e9aa1ee3a3ab2a3cdeeebde27",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/plan_probe_raw.pt",
+      "bytes": 116354,
+      "sha256": "5d9a0a7242fc9dafbcb425abc93dfb51ecb8ea6b7e0ea20ba10a73b8f795f6e8",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/pose_physical_calibrated.pt",
+      "bytes": 165169,
+      "sha256": "d8e408ee41b9c885462b03298abb504a73301fe81c868219a756a59f8ccfde36",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/pose_physical_fit.pt",
+      "bytes": 165070,
+      "sha256": "3eaa8127100030a5fc50d8a98d492adfa967a985bbd99b8825235ea7618f0e10",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/pose_physical_stats.pt",
+      "bytes": 1504,
+      "sha256": "0bdff071bb5c3d4c0a2b4d8d9195d86334c60f6f5b11404536e45a44392ff334",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_contact_delta.pt",
+      "bytes": 21855881,
+      "sha256": "278d33c4a6a6bcb900d4b44ba012785dd52456ca05a5840b5a4beada07fafdb9",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_head_delta.pt",
+      "bytes": 1105403714,
+      "sha256": "a5e10955e2646c397ce64dd7277c3ed9b1d58ce4f7175ef46688ca61c98d404c",
+      "hash_source": "manifests/shared_head_fit.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_delta.pt",
+      "bytes": 21855818,
+      "sha256": "dc5c964778f21a3b4de1bb575f780df29805d421ae734f50089baa6151e8a72b",
+      "hash_source": "research/component_repair_loop/manifests/artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_fit.pt",
+      "bytes": 1566475,
+      "sha256": "0037d2a4a0cf940f36b562c485155f1ae3e2b40d018b9aee64cc2b36781737f5",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_fit.pt",
+      "bytes": 1566390,
+      "sha256": "50138d21cb05024323a32889da8d27e28065af40ef7027db7893150306920022",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_nonlinear_fit.pt",
+      "bytes": 2225650,
+      "sha256": "dab8301826557ccb8b6a11527d33479a49e03cfdeb8c5ae3ca55eafc1bcfe3a2",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_fit.pt",
+      "bytes": 1566475,
+      "sha256": "aa44badc72f96e28e24cfce7694298b830741434201d2ad9f8b7a3ed120017c1",
+      "hash_source": "research/component_repair_loop/manifests/structured_posterior_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_fit.pt",
+      "bytes": 1566383,
+      "sha256": "689b1467e50e978ad62f9352ccb678dc2352f57d7f31a63153e168a29ac85a19",
+      "hash_source": "suspension inventory"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/temporal_plan.pt",
+      "bytes": 575996,
+      "sha256": "f683f4c672361accb199202ede7c4871dda8cfc17a2306ea3e9e21c1b02f3ba0",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/text_protected_plan.pt",
+      "bytes": 116384,
+      "sha256": "0e576a4bcb51481eb428a5e993fed95bd43aeeb64e5fa53bed223496d8529f4d",
+      "hash_source": "research/component_repair_loop/manifests/continuation_artifacts.json"
+    }
+  ]
+}
