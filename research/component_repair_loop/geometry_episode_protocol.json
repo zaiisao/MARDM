@@ -1,0 +1,6 @@
+{
+ "hypothesis": "Adjacent-frame differences amplify position noise. Centering within planted episodes exposes larger orientation changes and removes the unknown world anchor and ground height.",
+ "method": "Fit geometry from centered horizontal support positions on alternating frames in >=6-frame sticking episodes. Keep anatomical covariance as a fixed regularizer. Synthetic noise scale is 2 mm; real screening regularizer uses the existing P3 contact-height scale.",
+ "gate": "Synthetic identifiable geometry error and held-out drift improve. Real held-out drift and height must not worsen before further independent validation. No geometry truth or calibrated posterior claim.",
+ "scope": "Cached development paths and encoder means, CPU only. Alternating frames are correlated and the encoder has seen all frames."
+}

@@ -1,0 +1,63 @@
+{
+  "synthetic": {
+    "rank": {
+      "n": 256,
+      "mean": 2.0,
+      "ci95": [
+        2.0,
+        2.0
+      ]
+    },
+    "prior_error": {
+      "n": 256,
+      "mean": 0.020319485352501943,
+      "ci95": [
+        0.018702689620181446,
+        0.022057223089473155
+      ]
+    },
+    "repair_error": {
+      "n": 256,
+      "mean": 0.01157887662657231,
+      "ci95": [
+        0.010639413440156887,
+        0.012556171810803107
+      ]
+    },
+    "heldout_before": {
+      "n": 256,
+      "mean": 0.0029833702592441114,
+      "ci95": [
+        0.0029498648741309807,
+        0.003018749672537524
+      ]
+    },
+    "heldout_after": {
+      "n": 256,
+      "mean": 0.002875160871553817,
+      "ci95": [
+        0.0028490509657558504,
+        0.002900894455092384
+      ]
+    }
+  },
+  "real": {
+    "heldout_drift_change": {
+      "n": 126,
+      "mean": -9.9851992369319e-06,
+      "ci95": [
+        -1.5895625706651205e-05,
+        -5.1857487772986905e-06
+      ]
+    },
+    "height_change": {
+      "n": 126,
+      "mean": -3.0722996656088127e-06,
+      "ci95": [
+        -1.048952968659929e-05,
+        2.968385778663168e-06
+      ]
+    }
+  },
+  "scope": "Fixed P3 inferred states, alternating frames of >=6-frame sticking episodes. Encoder already sees all frames. Synthetic known geometry and 2 mm position noise. Real anatomy and state truth unknown."
+}

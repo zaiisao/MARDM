@@ -360,5 +360,14 @@
     "decision": "rejected_development",
     "evidence": "results/geometry_stationary.json",
     "decision_reason": "Synthetic identifiable error barely changed under noisy adjacent-frame differences; real height worsened. Long-baseline stationarity is the next diagnostic."
+  },
+  {
+    "repair": "geometry_episode_stationarity",
+    "decision": "inconclusive_real",
+    "evidence": [
+      "results/geometry_episode.json",
+      "results/geometry_excitation.json"
+    ],
+    "decision_reason": "Broad synthetic pitch recovered identifiable geometry, but recorded orientations offer only 0.24 effective dimensions under 2 mm noise. Real held-out drift changed by 0.010 mm and height was unchanged. No anatomical repair promoted."
   }
 ]

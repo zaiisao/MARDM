@@ -1,0 +1,62 @@
+{
+  "n": 126,
+  "metrics": {
+    "prior": {
+      "n": 126,
+      "mean": 0.03282313626111737,
+      "ci95": [
+        0.030858434315046503,
+        0.034898721230851984
+      ]
+    },
+    "estimate": {
+      "n": 126,
+      "mean": 0.031020803347466482,
+      "ci95": [
+        0.02926073039212959,
+        0.03300157932117434
+      ]
+    },
+    "before": {
+      "n": 126,
+      "mean": 0.0029657394070887848,
+      "ci95": [
+        0.002928365880784224,
+        0.00300309009289199
+      ]
+    },
+    "after": {
+      "n": 126,
+      "mean": 0.0029537682218240603,
+      "ci95": [
+        0.0029187829460069125,
+        0.0029875337971755054
+      ]
+    },
+    "effective_dims": {
+      "n": 126,
+      "mean": 0.24313509768422042,
+      "ci95": [
+        0.19681159376701718,
+        0.2906329355059405
+      ]
+    },
+    "top_snr": {
+      "n": 126,
+      "mean": 0.8446764339090488,
+      "ci95": [
+        0.4726452011240846,
+        1.2829000645377189
+      ]
+    }
+  },
+  "paired_error": {
+    "n": 126,
+    "mean": -0.0018023329136508798,
+    "ci95": [
+      -0.002754542155797401,
+      -0.0008801509886758317
+    ]
+  },
+  "scope": "Synthetic known geometry and planted supports, using recorded foot orientation and inferred state timing. Independent 2 mm common ankle/toe translation noise. This is excitation evidence, not real anatomical accuracy."
+}
