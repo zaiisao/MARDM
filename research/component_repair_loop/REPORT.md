@@ -399,3 +399,7 @@ Distillation on native teacher states at timesteps 0, 25 and 49 failed shared ex
 ### Native schedule trace
 
 On matched teacher states, source 013673 xstart MSE was 0.0099 at t=0, 0.0174 at t=25 and 0.0227 at t=49. Source 009240 was approximately 0.0005. The prior 100-step logging interval always selected source 009240. Test equal-source paired gradient updates with separate loss logging.
+
+### Paired distillation and gradient control
+
+Paired updates did not preserve source 013673. Its local mean gradient norm was 89.6 versus 37.5 for 009240, with cosine +0.064 across nine native states per source. Diffusion-only cosine was +0.027 and contact-only +0.659. This does not establish opposing objectives. Test the same paired protocol initialized from the other teacher.

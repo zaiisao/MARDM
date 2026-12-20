@@ -1,0 +1,30 @@
+{
+  "source_losses": [
+    3.180508428149753,
+    0.4156513023707602
+  ],
+  "gradients": {
+    "all": {
+      "norms": [
+        89.56621551513672,
+        37.45798873901367
+      ],
+      "cosine": 0.06364873051643372
+    },
+    "diffusion": {
+      "norms": [
+        87.46000671386719,
+        36.15482711791992
+      ],
+      "cosine": 0.027394255623221397
+    },
+    "contact": {
+      "norms": [
+        19.569438934326172,
+        9.840564727783203
+      ],
+      "cosine": 0.6590500473976135
+    }
+  },
+  "scope": "Local mean gradients at the rejected paired checkpoint, nine native teacher states per source. Cosine is optimizer-independent and local."
+}

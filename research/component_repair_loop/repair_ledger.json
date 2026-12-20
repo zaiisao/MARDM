@@ -1058,5 +1058,23 @@
     "evidence": "results/native_teacher_schedule_trace.json",
     "decision_reason": "Source 013673 has xstart MSE 0.0099\u20130.0227 even on teacher states at trained timesteps. Previous logs sampled only source 009240; test paired updates.",
     "rollback": "Diagnostic only"
+  },
+  {
+    "repair": "native_teacher_paired",
+    "decision": "rejected_development",
+    "target": "Paired shared native distillation",
+    "implementation": "native_teacher_paired.py",
+    "evidence": "results/native_teacher_paired.json",
+    "decision_reason": "Source 013673 failed with 30\u201337 cm/s sticking and 0.25\u20130.52 m/s swing. Local gradient cosine was +0.064, so simple opposition is unproven.",
+    "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_gradient",
+    "decision": "accepted_scoped",
+    "target": "Test local gradient opposition",
+    "implementation": "native_teacher_gradient.py",
+    "evidence": "results/native_teacher_gradient.json",
+    "decision_reason": "Nine teacher states per source gave near-orthogonal total gradients and larger source 013673 norm. Reverse initialization tests path dependence.",
+    "rollback": "Diagnostic only"
   }
 ]
