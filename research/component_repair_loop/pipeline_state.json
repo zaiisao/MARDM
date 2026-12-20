@@ -465,5 +465,11 @@
   "remaining_seconds": 25742,
   "status": "completed_with_scoped_blockers",
   "ended": 1797735095.7343621,
-  "stop_reason": "All justified bounded repairs screened. Independent anatomical and seven-state labels remain unavailable. No candidate passed native promotion."
+  "stop_reason": "All justified bounded repairs screened. Independent anatomical and seven-state labels remain unavailable. No candidate passed native promotion.",
+  "structured_continuation": {
+    "state": "screened_no_promoted_generator",
+    "controller": "structured_controller_state.json",
+    "last_evidence": "results/structured_reference_dev.json",
+    "remaining": "Resolve contact-plan versus geometric-event compatibility with independent loading and feasible controls before further generator changes."
+  }
 }

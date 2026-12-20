@@ -1,0 +1,371 @@
+{
+  "summary": {
+    "recorded": {
+      "event_error_s": {
+        "n": 21,
+        "mean": 0.4007033527696792,
+        "ci95": [
+          0.34550961694201493,
+          0.4496036706349206
+        ]
+      },
+      "event_f1": {
+        "n": 21,
+        "mean": 0.22456954073495425,
+        "ci95": [
+          0.1151884143425497,
+          0.34208924638435917
+        ]
+      },
+      "frame_agreement": {
+        "n": 24,
+        "mean": 0.849533829735198,
+        "ci95": [
+          0.7971604124086025,
+          0.8982157657950867
+        ]
+      }
+    },
+    "ae": {
+      "event_error_s": {
+        "n": 21,
+        "mean": 0.41119358854652976,
+        "ci95": [
+          0.35827157251789604,
+          0.459343078898226
+        ]
+      },
+      "event_f1": {
+        "n": 21,
+        "mean": 0.2065620104105063,
+        "ci95": [
+          0.09785992657932738,
+          0.3253676768614046
+        ]
+      },
+      "frame_agreement": {
+        "n": 24,
+        "mean": 0.8265487881644731,
+        "ci95": [
+          0.7632759345061583,
+          0.8863590538205298
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "001426",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9005102040816326
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9005102040816326
+      }
+    },
+    {
+      "id": "003511",
+      "recorded": {
+        "event_error_s": 0.19166666666666668,
+        "event_f1": 0.49230769230769234,
+        "frame_agreement": 0.7933673469387755
+      },
+      "ae": {
+        "event_error_s": 0.19166666666666665,
+        "event_f1": 0.49230769230769234,
+        "frame_agreement": 0.7933673469387755
+      }
+    },
+    {
+      "id": "001077",
+      "recorded": {
+        "event_error_s": 0.1510204081632653,
+        "event_f1": 0.7727272727272727,
+        "frame_agreement": 0.8903061224489796
+      },
+      "ae": {
+        "event_error_s": 0.16470588235294117,
+        "event_f1": 0.7555555555555555,
+        "frame_agreement": 0.8877551020408163
+      }
+    },
+    {
+      "id": "012059",
+      "recorded": {
+        "event_error_s": 0.36875,
+        "event_f1": 0.3076923076923077,
+        "frame_agreement": 0.8852040816326531
+      },
+      "ae": {
+        "event_error_s": 0.3764705882352941,
+        "event_f1": 0.2962962962962963,
+        "frame_agreement": 0.8877551020408163
+      }
+    },
+    {
+      "id": "006634",
+      "recorded": {
+        "event_error_s": 0.355,
+        "event_f1": 0.2857142857142857,
+        "frame_agreement": 0.8830645161290323
+      },
+      "ae": {
+        "event_error_s": 0.35,
+        "event_f1": 0.2857142857142857,
+        "frame_agreement": 0.8870967741935484
+      }
+    },
+    {
+      "id": "009125",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9617346938775511
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9617346938775511
+      }
+    },
+    {
+      "id": "009225",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9795918367346939
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9872448979591837
+      }
+    },
+    {
+      "id": "011821",
+      "recorded": {
+        "event_error_s": null,
+        "event_f1": null,
+        "frame_agreement": 1.0
+      },
+      "ae": {
+        "event_error_s": null,
+        "event_f1": null,
+        "frame_agreement": 1.0
+      }
+    },
+    {
+      "id": "002923",
+      "recorded": {
+        "event_error_s": 0.37,
+        "event_f1": 0.42857142857142855,
+        "frame_agreement": 0.8489583333333334
+      },
+      "ae": {
+        "event_error_s": 0.41,
+        "event_f1": 0.3333333333333333,
+        "frame_agreement": 0.8463541666666666
+      }
+    },
+    {
+      "id": "010464",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9765625
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.98046875
+      }
+    },
+    {
+      "id": "001297",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.8954081632653061
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.8494897959183674
+      }
+    },
+    {
+      "id": "007136",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9974489795918368
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9974489795918368
+      }
+    },
+    {
+      "id": "011396",
+      "recorded": {
+        "event_error_s": null,
+        "event_f1": null,
+        "frame_agreement": 0.5
+      },
+      "ae": {
+        "event_error_s": null,
+        "event_f1": null,
+        "frame_agreement": 0.5
+      }
+    },
+    {
+      "id": "001178",
+      "recorded": {
+        "event_error_s": 0.39166666666666666,
+        "event_f1": 0.25,
+        "frame_agreement": 0.9719387755102041
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.9770408163265306
+      }
+    },
+    {
+      "id": "010404",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.8618421052631579
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.7697368421052632
+      }
+    },
+    {
+      "id": "011592",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.6284722222222222
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.5034722222222222
+      }
+    },
+    {
+      "id": "005176",
+      "recorded": {
+        "event_error_s": null,
+        "event_f1": null,
+        "frame_agreement": 1.0
+      },
+      "ae": {
+        "event_error_s": null,
+        "event_f1": null,
+        "frame_agreement": 1.0
+      }
+    },
+    {
+      "id": "000897",
+      "recorded": {
+        "event_error_s": 0.195,
+        "event_f1": 0.5789473684210527,
+        "frame_agreement": 0.9186046511627907
+      },
+      "ae": {
+        "event_error_s": 0.2325,
+        "event_f1": 0.6470588235294118,
+        "frame_agreement": 0.9127906976744186
+      }
+    },
+    {
+      "id": "002359",
+      "recorded": {
+        "event_error_s": 0.25,
+        "event_f1": 0.6666666666666666,
+        "frame_agreement": 0.7008928571428571
+      },
+      "ae": {
+        "event_error_s": 0.2625,
+        "event_f1": 0.6666666666666666,
+        "frame_agreement": 0.6964285714285714
+      }
+    },
+    {
+      "id": "011962",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.63125
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.53125
+      }
+    },
+    {
+      "id": "011611",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.6838235294117647
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.5588235294117647
+      }
+    },
+    {
+      "id": "006411",
+      "recorded": {
+        "event_error_s": 0.4,
+        "event_f1": 0.3333333333333333,
+        "frame_agreement": 0.9311224489795918
+      },
+      "ae": {
+        "event_error_s": 0.4055555555555556,
+        "event_f1": 0.2608695652173913,
+        "frame_agreement": 0.9260204081632653
+      }
+    },
+    {
+      "id": "013910",
+      "recorded": {
+        "event_error_s": 0.24166666666666664,
+        "event_f1": 0.6,
+        "frame_agreement": 0.82421875
+      },
+      "ae": {
+        "event_error_s": 0.24166666666666664,
+        "event_f1": 0.6,
+        "frame_agreement": 0.82421875
+      }
+    },
+    {
+      "id": "006883",
+      "recorded": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.7244897959183674
+      },
+      "ae": {
+        "event_error_s": 0.5,
+        "event_f1": 0.0,
+        "frame_agreement": 0.6581632653061225
+      }
+    }
+  ],
+  "scope": "Previously exposed 24-source development panel. Proxy agreement only."
+}

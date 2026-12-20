@@ -131,6 +131,12 @@
       "results/structured_posterior_native_development.json",
       "results/structured_speed_native_development.json",
       "results/structured_clearance_native_development.json"
-    ]
+    ],
+    "reference_timing_evidence": [
+      "results/structured_reference_dev.json",
+      "results/structured_reference_gap.json",
+      "results/structured_proxy_chatter.json"
+    ],
+    "remaining_failure": "Sampled posterior plans disagree with recorded geometric events, while native output timing remains above gate. Neither proxy establishes independent contact truth."
   }
 }

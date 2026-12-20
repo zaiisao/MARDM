@@ -101,3 +101,5 @@ Reject the posterior-plan readout at development for speed. Direct speed minimiz
 The direct event-margin readout passed speed but failed event timing at 243 ms. Reject it. A fixed nonlinear expansion is the next capacity test, with unchanged gates.
 
 Reject the nonlinear expansion. Its timing error was 244 ms versus 243 ms for the linear margin, despite speed passing. On training sources, short reference runs were substantially harder to match than long runs. Compare the posterior plan directly with the recorded and reconstructed motions before attributing this to generator capacity.
+
+Reference controls show that the sampled posterior path itself has 401 ms event error against recorded development motion. AE reconstruction is similar. Median filtering did not resolve the training discrepancy. Preserve the original gates and avoid interpreting their absolute value as independent physical contact truth.

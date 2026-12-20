@@ -1,0 +1,59 @@
+{
+  "started": 1797732038.3822048,
+  "deadline": 1797760838.3822048,
+  "stages": {
+    "structured_posterior_fit": {
+      "status": "pass",
+      "reused": true,
+      "marker": "results/structured_posterior_fit.json"
+    },
+    "structured_posterior_development": {
+      "status": "fail",
+      "reused": true,
+      "marker": "results/structured_posterior_native_development.json"
+    },
+    "structured_speed_fit": {
+      "status": "pass",
+      "reused": true,
+      "marker": "results/structured_speed_fit.json"
+    },
+    "structured_speed_development": {
+      "status": "fail",
+      "reused": true,
+      "marker": "results/structured_speed_native_development.json"
+    },
+    "structured_clearance_fit": {
+      "status": "pass",
+      "reused": true,
+      "marker": "results/structured_clearance_fit.json"
+    },
+    "structured_clearance_development": {
+      "status": "fail",
+      "reused": true,
+      "marker": "results/structured_clearance_native_development.json"
+    },
+    "structured_margin_fit": {
+      "status": "pass",
+      "reused": true,
+      "marker": "results/structured_margin_fit.json"
+    },
+    "structured_margin_development": {
+      "status": "fail",
+      "reused": true,
+      "marker": "results/structured_margin_native_development.json"
+    },
+    "structured_nonlinear_fit": {
+      "status": "pass",
+      "reused": true,
+      "marker": "results/structured_nonlinear_fit.json"
+    },
+    "structured_nonlinear_development": {
+      "status": "fail",
+      "reused": true,
+      "marker": "results/structured_nonlinear_native_development.json"
+    }
+  },
+  "updated": 1797760504.5780828,
+  "remaining_seconds": 333,
+  "status": "screened_or_blocked"
+}
