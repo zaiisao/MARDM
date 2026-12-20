@@ -1,0 +1,52 @@
+{
+  "split": "development",
+  "sequences": 22,
+  "subjects": [
+    "S7"
+  ],
+  "paired": {
+    "delta_f1": {
+      "n": 22,
+      "mean": 0.02137811093031037,
+      "ci95": [
+        -0.01785568098381109,
+        0.06868804344126633
+      ]
+    },
+    "delta_brier": {
+      "n": 22,
+      "mean": -0.022471766256316653,
+      "ci95": [
+        -0.056292884862734364,
+        0.0062376220328976585
+      ]
+    },
+    "delta_log_loss": {
+      "n": 22,
+      "mean": -0.9390898296929785,
+      "ci95": [
+        -1.7801807694900058,
+        -0.24236375392394707
+      ]
+    },
+    "sequence_vs_base": {
+      "n": 22,
+      "mean": -236.29652141563474,
+      "ci95": [
+        -473.65334520518286,
+        -57.05869862793773
+      ]
+    },
+    "sequence_vs_independent": {
+      "n": 22,
+      "mean": 5.291309069978418,
+      "ci95": [
+        0.883580151381523,
+        12.925232272821166
+      ]
+    }
+  },
+  "max_marginal_error": 0.883629579209122,
+  "gate_pass": false,
+  "scope": "Binary loading projection. Joint sequence score evaluates temporal usefulness beyond matched frame marginals. Subjects historically exposed; no seven-state truth."
+}

@@ -28,7 +28,12 @@
     "status": "rejected_development",
     "accepted": "P3 frozen",
     "reason": "Sliding and roll semantics ambiguous; independent binary loading only.",
-    "evidence": "results/sensor_development.json"
+    "evidence": "results/sensor_development.json",
+    "binary_loading_temporal": {
+      "status": "accepted_scoped",
+      "artifact": "repairs/contact_loading_temporal_v1.json",
+      "limitation": "Binary loading sequence readout only. Fine-state lift failed physical frame regression."
+    }
   },
   "contact_prior": {
     "gate": "G4 PARTIAL",

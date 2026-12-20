@@ -295,3 +295,7 @@ The historical contact-likelihood-recovery README and report explicitly scope ge
 ### Exact temporal inference contract
 
 An exhaustive three-state, four-frame synthetic comparison with unequal valid lengths passed for both partition implementations, node and edge marginals, path scores, and partition gradients. Together with the generated-measurement boundary and 49 transition-pair checks, four tests passed. This validates the tested mathematical contract, not the physical interpretation of the states.
+
+### Binary loading sequence calibration
+
+The original temporal odds degraded calibrated binary sequence NLL by 0.269 [0.050,0.503] nats/frame on S7. A train-only constant log odds ratio of 4.860 preserved the calibrated unary marginals exactly and improved sequence NLL by 0.104 [0.043,0.175] on S7 and 0.123 [0.081,0.177] on 66 historically exposed official test sequences from S8–S10. Accept only the binary loading sequence readout. Lifting through the original fine-state conditional worsened frame likelihood by 222 [53,437] nats/frame on S7 and failed the physical-score gate. Loading and geometric contact are not interchangeable. The original seven-state posterior remains the integrated baseline. A nonconverged dual projection and a scaled-original-odds candidate are retained as failed attempts.

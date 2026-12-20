@@ -1,0 +1,40 @@
+{
+  "split": "confirmation",
+  "temporal_weight": 4.859589289754998,
+  "sequences": 66,
+  "subjects": [
+    "S10",
+    "S8",
+    "S9"
+  ],
+  "stats": {
+    "vs_base": {
+      "n": 66,
+      "mean": -244.60715349982533,
+      "ci95": [
+        -374.0595622881485,
+        -128.1126391879693
+      ]
+    },
+    "vs_independent": {
+      "n": 66,
+      "mean": -0.12344889769760217,
+      "ci95": [
+        -0.17650800910018197,
+        -0.0805763521098427
+      ]
+    },
+    "nll": {
+      "n": 66,
+      "mean": 0.21777495502536953,
+      "ci95": [
+        0.2005291805799361,
+        0.23426913399329666
+      ]
+    }
+  },
+  "marginal_error": 1.1102230246251565e-16,
+  "odds_clipped_fraction": 0.009116809116809116,
+  "gate_pass": true,
+  "scope": "Binary loading Markov approximation with calibrated unary marginals and original adjacent odds. Does not define seven-state truth."
+}

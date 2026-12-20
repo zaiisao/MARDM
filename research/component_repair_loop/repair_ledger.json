@@ -695,5 +695,47 @@
       "results/native_oracle_task_calibration.json"
     ],
     "decision_reason": "Decoded task optimization retained training F1 0.952 and speed ratio 0.930, but calibration F1 0.890, speed ratio 1.152 and root RMS 14.7 mm. No promotion."
+  },
+  {
+    "repair": "contact_loading_projection",
+    "decision": "numerically_inconclusive",
+    "evidence": [
+      "results/contact_loading_projection_development.json"
+    ],
+    "decision_reason": "Dual solver did not match requested marginals, max error 0.884. Scores are invalid for a projected posterior."
+  },
+  {
+    "repair": "contact_loading_original_odds",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/contact_loading_markov_development.json"
+    ],
+    "decision_reason": "Normalized binary chain using original adjacent odds worsened sequence NLL by 0.269 [0.050,0.503] nats/frame versus independent calibrated marginals."
+  },
+  {
+    "repair": "contact_loading_temporal_scaled",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/contact_loading_temporal_fit.json",
+      "results/contact_loading_temporal_calibrated_development.json"
+    ],
+    "decision_reason": "Train-fitted scale 0.134 did not establish a sequence-score gain over independent marginals."
+  },
+  {
+    "repair": "contact_loading_temporal_v1",
+    "decision": "accepted_scoped",
+    "evidence": [
+      "repairs/contact_loading_temporal_v1.json",
+      "results/contact_loading_constant_calibrated_confirmation.json"
+    ],
+    "decision_reason": "Constant binary log odds ratio 4.860 preserved marginals and improved sequence NLL by 0.123 [0.081,0.177] nats/frame vs independence on 66 sequences from historically exposed official test subjects. Binary loading only."
+  },
+  {
+    "repair": "contact_loading_fine_lift",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/contact_loading_lift_development.json"
+    ],
+    "decision_reason": "Lifting through original fine-state conditional worsened physical frame score by 222 [53,437] nats/frame on S7. No seven-state posterior promotion."
   }
 ]

@@ -17,7 +17,7 @@ def process_running(script,args):
  for p in Path('/proc').glob('[0-9]*/cmdline'):
   try:
    a=p.read_bytes().decode().strip('\0').split('\0')
-   if not a or 'python' not in Path(a[0]).name:continue
+   if not a or not any(x in Path(a[0]).name for x in ('python','sh')):continue
    for i,v in enumerate(a):
     if Path(v).name==target and a[i+1:i+1+len(args)]==args:return True
   except (OSError,UnicodeError):pass
@@ -55,7 +55,8 @@ def main():
   log=STORE/f'controller_{name}.log'
   state['stages'][name]=dict(status='running',command=[script.name,*args],log=str(log));save()
   with log.open('a') as f:
-   child=subprocess.Popen([sys.executable,'-u',str(script),*args],cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+   command=(['sh',str(script),*args] if script.suffix=='.sh' else [sys.executable,'-u',str(script),*args])
+   child=subprocess.Popen(command,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
    try:code=child.wait(timeout=min(cap,left))
    except subprocess.TimeoutExpired:
     os.killpg(child.pid,signal.SIGTERM);child.wait();code=-1
@@ -151,6 +152,17 @@ def main():
   cal=run('native_oracle_task_calibration','native_oracle_task_fit.py',['calibration'],file('native_oracle_task_calibration.json'),gate=gate('native_oracle_task_calibration.json'))
   if cal=='pass':
    dev=run('native_oracle_task_development','native_oracle_task_fit.py',['development'],file('native_oracle_task_development.json'),gate=gate('native_oracle_task_development.json'))
+ scale_result=HERE/'results/native_oracle_scale_calibration.json'
+ scale_script=HERE/'native_oracle_scale.py'
+ active=any(process_running(scale_script,[stage]) for stage in ('cache','prepare','oracle','fit','calibration','development'))
+ if active and not scale_result.exists():
+  state['stages']['native_oracle_scale']=dict(status='running_external',command=['sh','run_native_oracle_scale.sh']);save()
+ else:
+  scale=run('native_oracle_scale','run_native_oracle_scale.sh',[],file('native_oracle_scale_calibration.json'),cap=5400,
+   gate=gate('native_oracle_scale_calibration.json'))
+  if scale=='pass':
+   run('native_oracle_scale_development','native_oracle_scale.py',['development'],file('native_oracle_scale_development.json'),
+    gate=gate('native_oracle_scale_development.json'))
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

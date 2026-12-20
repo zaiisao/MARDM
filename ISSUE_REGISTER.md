@@ -449,3 +449,5 @@ Fresh N confirms partial event response (F1 0.660) but 218 ms penalized error mi
 Geometry canonicalization removed rigid nuisance sensitivity but worsened synthetic and physical scores. P3 gradient-path audit found measurement gradients in current source, with historical stop-gradient metadata unresolved. A duplicated event readout in an offline cache was corrected with native parity verification. No issue closure.
 
 Shared oracle-readout candidates failed calibration despite training improvement. CC-03, PE and generation issues remain open. See component repair report.
+
+A scoped binary loading sequence readout improves official-test sequence NLL, but its fine-state lift fails physical frame-score preservation. Contact posterior G3 and CC issues remain open.

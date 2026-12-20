@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "scope": "Binary loading posterior readout only",
+  "log_odds_ratio": 4.859589289754998,
+  "unary_readout": "repairs/contact_loading_v1.json",
+  "implementation": "contact_loading_constant.py and contact_loading_markov.py",
+  "training": "Official UnderPressure training subjects only",
+  "construction": "2x2 adjacent tables with calibrated unary marginals and constant log odds ratio",
+  "validation": [
+    "results/contact_loading_constant_calibrated_development.json",
+    "results/contact_loading_constant_calibrated_confirmation.json"
+  ],
+  "limitations": "Previously exposed official test subjects; binary loading only. Full fine-state lift failed physical-score regression."
+}

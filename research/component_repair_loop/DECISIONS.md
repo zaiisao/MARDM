@@ -69,3 +69,5 @@ Reject shared ridge and decoded task-fit readouts at calibration. Their local or
 Run one fixed 128-source expansion after the nested source-held-out curve improved speed and root error with size. Preserve the failed calibration decisions and exclude calibration sources from fitting.
 
 Resolve the P3 gradient-boundary question using the historical source and report. Detachment applies to generated-motion B, while recorded-motion C remains connected. Correct the diagnostic test and retain the original measured gradient evidence.
+
+Accept the constant-odds binary loading sequence readout only. Reject the fine-state lift after a large frame-likelihood regression. Do not replace geometric contact states with sensor loading labels. Investigate the frame-versus-loading discrepancy before further integration.

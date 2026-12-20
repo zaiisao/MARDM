@@ -1,0 +1,40 @@
+{
+  "split": "development",
+  "sequences": 22,
+  "stats": {
+    "frame_score_change": {
+      "n": 22,
+      "mean": -221.77102535725146,
+      "ci95": [
+        -436.93481779738704,
+        -52.70141477572182
+      ]
+    },
+    "velocity_score_change": {
+      "n": 22,
+      "mean": -0.14553136681586437,
+      "ci95": [
+        -0.2378949588402041,
+        -0.01562285104349678
+      ]
+    },
+    "switch_rate_change": {
+      "n": 22,
+      "mean": 0.06016899766899768,
+      "ci95": [
+        0.029475038850038854,
+        0.09509154040404036
+      ]
+    },
+    "sliding_state_fraction": {
+      "n": 22,
+      "mean": 0.15894886363636365,
+      "ci95": [
+        0.13664417613636368,
+        0.18196022727272726
+      ]
+    }
+  },
+  "gate_pass": false,
+  "scope": "Exact conditional lift of calibrated binary loading paths through frozen fine-state chain. Four paired draws. Physical log-score changes are model-relative, not independent seven-state accuracy."
+}

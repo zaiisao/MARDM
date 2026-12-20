@@ -1,0 +1,7 @@
+{
+  "weight": 0.133557822987848,
+  "loss": 0.8059394493241796,
+  "converged": true,
+  "message": "Optimization terminated successfully.",
+  "scope": "Official train only, fixed calibrated unary marginals."
+}

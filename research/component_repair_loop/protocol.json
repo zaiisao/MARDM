@@ -96,5 +96,14 @@
     "mechanism": "Nested 8/16/24-source fits test whether transfer improves with source coverage. The held-out speed ratio fell from 1.79 to 1.48, still failing.",
     "method": "One fixed 128-source ridge fit with the same features, unit ridge and trust bound. Add train sources 208:304 to original 160:192; exclude calibration 192:208. Generate per-example feasible targets in resumable shards.",
     "gate": "Unchanged calibration and development gates. Native and fresh caption checks required before promotion. No further size or coefficient search if this fails."
+  },
+  "contact_loading_temporal": {
+    "mechanism": "The frozen chain temporal odds degrade calibrated binary loading sequence score relative to independent marginals.",
+    "method": "Construct normalized binary Markov tables with calibrated unary marginals, fitting one scale to original log odds on official train. If this fails, test one constant binary log odds ratio to distinguish miscalibrated varying odds from useful persistence.",
+    "gate": "Development sequence NLL upper paired CI < 0 versus independent and original chain; marginal error < 1e-8. Only then evaluate previously exposed official test subjects as scoped confirmation. No change to seven-state production semantics."
+  },
+  "contact_loading_lift": {
+    "method": "Lift calibrated binary paths via the original fine-state chain conditional on binary state > 0. Compare four paired samples per window.",
+    "gate": "Development frame and velocity log-score lower CI >= -1 nat/frame relative to original; only then evaluate confirmation. This is a model-relative physical score, not independent seven-state truth."
   }
 }
