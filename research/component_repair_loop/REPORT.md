@@ -299,3 +299,9 @@ An exhaustive three-state, four-frame synthetic comparison with unequal valid le
 ### Binary loading sequence calibration
 
 The original temporal odds degraded calibrated binary sequence NLL by 0.269 [0.050,0.503] nats/frame on S7. A train-only constant log odds ratio of 4.860 preserved the calibrated unary marginals exactly and improved sequence NLL by 0.104 [0.043,0.175] on S7 and 0.123 [0.081,0.177] on 66 historically exposed official test sequences from S8–S10. Accept only the binary loading sequence readout. Lifting through the original fine-state conditional worsened frame likelihood by 222 [53,437] nats/frame on S7 and failed the physical-score gate. Loading and geometric contact are not interchangeable. The original seven-state posterior remains the integrated baseline. A nonconverged dual projection and a scaled-original-odds candidate are retained as failed attempts.
+
+### Expanded readout and sensor ground controls
+
+A 128-source readout passed calibration and reached development event F1 0.920, but root RMS was 9.15 mm against 5 mm. One source had 124 mm root error; its feature leverage was ordinary. Copying decoded root channels removed horizontal drift, while bone error remained 3.64 mm against 3 mm. Copying root height too increased bone error to 4.06 mm. Neither candidate passed.
+
+On sensor windows the frame mismatch was height dominated. A train-only motion-based ground estimator improved test F1 from 0.827 to 0.898 and Brier from 0.146 to 0.093. Its confirmation Brier difference versus the q05 control had upper CI +0.000021, narrowly failing the prespecified gate. This sensor-domain result does not establish a better ground estimate for HumanML3D. The candidate remains unpromoted.

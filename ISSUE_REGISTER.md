@@ -451,3 +451,5 @@ Geometry canonicalization removed rigid nuisance sensitivity but worsened synthe
 Shared oracle-readout candidates failed calibration despite training improvement. CC-03, PE and generation issues remain open. See component repair report.
 
 A scoped binary loading sequence readout improves official-test sequence NLL, but its fine-state lift fails physical frame-score preservation. Contact posterior G3 and CC issues remain open.
+
+Ground-reference calibration improved sensor loading but missed its control-relative confirmation bound. Expanded native readout failed root/bone preservation. G3, G6, G8 and existing issue closure criteria remain open.

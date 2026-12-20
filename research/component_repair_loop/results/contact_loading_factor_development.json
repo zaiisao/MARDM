@@ -1,0 +1,104 @@
+{
+  "split": "development",
+  "sequences": 22,
+  "max_frame_cache_error": 0.001953125,
+  "stats": {
+    "height_margin_loaded": {
+      "n": 22,
+      "mean": -379.84560268936735,
+      "ci95": [
+        -760.8902646160036,
+        -90.59774153706702
+      ]
+    },
+    "height_margin_unloaded": {
+      "n": 22,
+      "mean": -408.5284345551874,
+      "ci95": [
+        -812.9998005048401,
+        -99.39050281337381
+      ]
+    },
+    "pitch_margin_loaded": {
+      "n": 22,
+      "mean": 0.3538893274962902,
+      "ci95": [
+        0.28009477835995233,
+        0.4360567463307895
+      ]
+    },
+    "pitch_margin_unloaded": {
+      "n": 22,
+      "mean": 0.11799468989060684,
+      "ci95": [
+        0.07653957916014462,
+        0.1684151054141253
+      ]
+    },
+    "best_contact_height_m_loaded": {
+      "n": 22,
+      "mean": 0.20333730554292825,
+      "ci95": [
+        0.057110585113564,
+        0.39475615933805586
+      ]
+    },
+    "best_contact_height_m_unloaded": {
+      "n": 22,
+      "mean": 0.23830358008148542,
+      "ci95": [
+        0.07723179059985066,
+        0.4417854152845614
+      ]
+    },
+    "air_height_m_loaded": {
+      "n": 22,
+      "mean": 0.20711066499775785,
+      "ci95": [
+        0.06377858075200382,
+        0.39493259730921687
+      ]
+    },
+    "air_height_m_unloaded": {
+      "n": 22,
+      "mean": 0.2772459591259107,
+      "ci95": [
+        0.11968568899372424,
+        0.47386953475828636
+      ]
+    },
+    "pitch_rad_loaded": {
+      "n": 22,
+      "mean": -0.5372566192439108,
+      "ci95": [
+        -0.5606983068991791,
+        -0.5128974187893399
+      ]
+    },
+    "pitch_rad_unloaded": {
+      "n": 22,
+      "mean": -0.8449069500872582,
+      "ci95": [
+        -0.9063093916371916,
+        -0.7822108650749381
+      ]
+    },
+    "height_dominates_loaded": {
+      "n": 22,
+      "mean": 0.9883140740972578,
+      "ci95": [
+        0.9821103154258295,
+        0.9942074651067908
+      ]
+    },
+    "height_dominates_unloaded": {
+      "n": 22,
+      "mean": 0.9514235276164431,
+      "ci95": [
+        0.9244326975535263,
+        0.974318166212602
+      ]
+    }
+  },
+  "scope": "Height and pitch contributions to best non-air state minus air frame score, with independent loading labels. Effective P3 geometry, not anatomical truth."
+}

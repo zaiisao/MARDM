@@ -5,6 +5,7 @@ from event_plan import install as event_install,features as event_features
 from temporal_plan import ordered
 from event_plan_feasible import plans
 from native_oracle_distill_expanded import feat,predict
+from native_absolute_event_fit import prepare
 from native_joint_event_ladder import observe
 from physical_target_projected import decoder
 from physical_direct import NON

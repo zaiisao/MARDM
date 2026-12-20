@@ -737,5 +737,33 @@
       "results/contact_loading_lift_development.json"
     ],
     "decision_reason": "Lifting through original fine-state conditional worsened physical frame score by 222 [53,437] nats/frame on S7. No seven-state posterior promotion."
+  },
+  {
+    "repair": "native_oracle_scale",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_oracle_scale_calibration.json",
+      "results/native_oracle_scale_development.json",
+      "results/native_oracle_support.json"
+    ],
+    "decision_reason": "128-source fit passed calibration but development root RMS was 9.15 mm, driven by one 124 mm outlier. Feature leverage did not explain the outlier (0.332; rank correlation 0.15)."
+  },
+  {
+    "repair": "native_oracle_root_contract",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_oracle_root_contract_development.json",
+      "results/native_oracle_horizontal_contract_development.json"
+    ],
+    "decision_reason": "Copying all root channels removed root error but bone RMS reached 4.06 mm. Copying only horizontal and yaw channels reduced bone RMS to 3.64 mm, still above 3 mm."
+  },
+  {
+    "repair": "contact_ground_reference_v1",
+    "decision": "rejected_confirmation",
+    "evidence": [
+      "results/contact_ground_calibration_development.json",
+      "results/contact_ground_calibration_confirmation.json"
+    ],
+    "decision_reason": "Motion-only ground estimator improved F1 0.071 and Brier 0.053 vs original, but Brier upper CI vs q05 was +0.000021, missing the fixed strict gate. No production promotion."
   }
 ]

@@ -1,0 +1,8 @@
+{
+  "sources": 128,
+  "plans": 481,
+  "tokens": 17179,
+  "bound": 4.186312675476074,
+  "sha256": "8cbbc94ed6be67904d32f0bee5b60a0123500d775b212fa2a400a64d7c44ea08",
+  "scope": "Fixed unit ridge on feasible training edits; calibration excluded."
+}
