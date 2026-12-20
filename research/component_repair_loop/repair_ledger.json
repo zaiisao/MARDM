@@ -1040,5 +1040,14 @@
     "evidence": "results/native_two_source_caption.json",
     "decision_reason": "Recorded captions did not resolve shared fit: both sources missed movement or sticking gates. Test distillation from the independently fitted native teachers on their actual reverse states.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_distill",
+    "decision": "rejected_development",
+    "target": "Shared preservation of two native teachers",
+    "implementation": "native_teacher_distill.py",
+    "evidence": "results/native_teacher_distill.json",
+    "decision_reason": "Student preserved source 009240 but failed source 013673 despite low sampled training loss. Distillation covered only three diffusion timesteps. Diagnose teacher-forced discrepancy across the full reverse schedule before further fitting.",
+    "rollback": "No production promotion"
   }
 ]
