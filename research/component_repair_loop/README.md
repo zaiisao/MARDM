@@ -40,3 +40,21 @@ $P research/component_repair_loop/plot.py
 ```
 
 The recorded campaign stopped before the eight-hour ceiling after the justified candidates failed their gates. It retained the original integrated configuration and documented the missing independent labels and validated plan supervision. Further speculative objective or architecture searches were not performed.
+
+## Continued component validation
+
+The current goal remains active. See `continuation_state.json`, the appended
+sections of `REPORT.md`, and `repair_ledger.json` for scoped decisions. The
+continuation controller can resume status checks without duplicating jobs.
+
+```sh
+PYTHONPATH="$PWD" /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u \
+  research/component_repair_loop/continue_loop.py --resume --run-cpu
+```
+
+GPU evaluations are explicit commands and require an idle device check.
+The controller does not launch GPU work automatically. The event-local native
+confirmation uses cached per-batch results when resumed. The additional
+constructive laterality test remains pending until an idle GPU is available.
+The binary loading readout is an optional scoped readout and does not change
+the seven-state posterior or production generator.

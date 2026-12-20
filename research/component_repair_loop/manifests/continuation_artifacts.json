@@ -1,0 +1,81 @@
+{
+  "artifacts": {
+    "direct_plan_residual.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/direct_plan_residual.pt",
+      "bytes": 116390,
+      "sha256": "4241ef7dd5c1054cb41408288404a9a35519901a1974d7e7b822dc3497748a19"
+    },
+    "text_protected_plan.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/text_protected_plan.pt",
+      "bytes": 116384,
+      "sha256": "0e576a4bcb51481eb428a5e993fed95bd43aeeb64e5fa53bed223496d8529f4d"
+    },
+    "temporal_plan.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/temporal_plan.pt",
+      "bytes": 575996,
+      "sha256": "f683f4c672361accb199202ede7c4871dda8cfc17a2306ea3e9e21c1b02f3ba0"
+    },
+    "event_plan.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_plan.pt",
+      "bytes": 459947,
+      "sha256": "7b1778ed0783fb47425509bd81647bad684bd4fa9d10e9ef9301166e3fad1bf8"
+    },
+    "contextual_plan.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contextual_plan.pt",
+      "bytes": 2314192,
+      "sha256": "50ef08837a679e5af199584656a638da1ff57a14f539b9a2bb9444a3ceadfd77"
+    },
+    "contact_context_residual.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_context_residual.pt",
+      "bytes": 28786,
+      "sha256": "586fb091553f057fb25d547dcd91d6111a3f99c12b142eb604ad66fe96f06b82"
+    },
+    "contact_joint_residual.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_joint_residual.pt",
+      "bytes": 40990,
+      "sha256": "6dd13477e0cb83a32dae3587b3103821f37e5fbb479a2924fab8afb645a48108"
+    },
+    "contact_duration.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_duration.pt",
+      "bytes": 1678,
+      "sha256": "52db83b9a102a2842b10544a8eb7c541df3836277aac16c8d74c809d1bed07d9"
+    },
+    "contact_loading_readout.npz": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_loading_readout.npz",
+      "bytes": 1074,
+      "sha256": "566c75539800e3a4c498167bca35cb0ec043165d47956b267937106adb05b438"
+    },
+    "contact_loading_chain.npy": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_loading_chain.npy",
+      "bytes": 136,
+      "sha256": "2e175da7b44b21d38c53354a3fe32826726c9364c7eac12ac3925a25e52a822b"
+    },
+    "physical_target_projected.pt": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_projected.pt",
+      "bytes": 1467702,
+      "sha256": "829e7b36e5b2ea1ec2c28eb3528c16ff19559081e18ca5374efbefac05515723"
+    },
+    "paired_local_train.npz": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_train.npz",
+      "bytes": 46831240,
+      "sha256": "ede1c9f0f093aa89e3d298abf359ba2064e3f364c6f86a9cde74cf016d9939ef"
+    },
+    "paired_local_development.npz": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_development.npz",
+      "bytes": 11651327,
+      "sha256": "95bbcd1ef8d2267be1fb25f15b9fa1bcb1bfc6a8bf1ec57c568aa93961ff8e2b"
+    },
+    "contextual_native_train.npz": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contextual_native_train.npz",
+      "bytes": 16031564,
+      "sha256": "c5517565832a4d040af590eaa918f77e6183e4456dedd1b499d85168732e50fa"
+    },
+    "contextual_native_development.npz": {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contextual_native_development.npz",
+      "bytes": 4282053,
+      "sha256": "02e2278189c5f319c7357372d4057bbd656eb22b53604bf6f9b442d4909f6d72"
+    }
+  },
+  "base_checkpoints": "See manifests/checkpoints.json and previous provenance manifests.",
+  "devices": "Native plan generation: CUDA GPU 0. Small sensor and physical-target diagnostics: CPU, two threads."
+}
