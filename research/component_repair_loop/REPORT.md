@@ -343,3 +343,7 @@ The decoded one-source fit achieved 0.367 event F1 but missed timing. Replacing 
 Direct sticking and event-margin refinement improved F1 from 0.167 to 0.667 and speed from 20.1 to 11.0 cm/s on three fresh seeds of the same source. It failed the joint gate at 108 ms, with penetration increasing from 10.5 to 28.8 mm and swing falling from 1.31 to 1.09 m/s. Reject. A bounded follow-up explicitly penalizes these two regressions.
 
 The preservation fit achieved event F1 1.0 and 50 ms error on three fresh seeds for one training source. Sticking fell to 5.7 cm/s and penetration to 17.1 mm. Root travel fell from 0.699 to 0.584 m, below the 90% screen. Reject and test an explicit root-travel constraint.
+
+### Single-source native capacity achieved
+
+The root-preserving follow-up passed the bounded one-source screen on three unseen noise seeds. Event F1 was 1.0, timing error 0 ms, sticking 5.2 cm/s, root travel 0.722 m, swing 1.577 m/s and penetration 11.4 mm. The previous preservation fit was rejected for root travel. This establishes a limited native sampling capacity on one training source, with source-specific geometry and text fixed. It does not establish causal contact control or source generalization. A shifted-plan intervention tests that distinction.

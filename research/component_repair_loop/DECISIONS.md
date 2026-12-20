@@ -113,3 +113,5 @@ Reject the native reverse-state fit for speed regression and incomplete event re
 Reject the direct sticking refinement for penetration and swing regression. Test explicit preservation constraints on the same source before adding complexity.
 
 Reject the preservation fit on root travel. Test a root-travel floor using the original comparator, then increase source complexity only if the joint screen passes.
+
+Accept the root-preserving fit only as a single-source native capacity demonstration. Test contact-input dependence with matched native noise before increasing source complexity.
