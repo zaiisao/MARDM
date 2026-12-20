@@ -65,3 +65,5 @@ Reject the canonical geometry wrapper after synthetic and real score regressions
 Reject corrected absolute-height readout after the speed regression and failed scale screen. Test whether feasible per-example latent edits transfer through a shared bounded readout using an expanded training panel. Require native validation before promotion.
 
 Reject shared ridge and decoded task-fit readouts at calibration. Their local oracle feasibility does not establish transfer. Run a fixed nested source-held-out learning curve to assess whether additional training coverage is justified.
+
+Run one fixed 128-source expansion after the nested source-held-out curve improved speed and root error with size. Preserve the failed calibration decisions and exclude calibration sources from fitting.

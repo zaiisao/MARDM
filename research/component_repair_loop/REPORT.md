@@ -285,3 +285,5 @@ The corrected v2 development screen improved event F1 to 0.836 from 0.606, but s
 ### Shared oracle readout transfer
 
 All 128 independent training-plan edits met physical constraints; 120 also met event thresholds. A 32-source ridge readout failed 16-source calibration with speed ratio 1.148 [1.095,1.210] and 11.5 mm root displacement. A physically weighted 600-step fit achieved training F1 0.952 and speed ratio 0.930 [0.898,0.961], but calibration speed ratio was 1.152 [1.095,1.222] and root displacement 14.7 mm. Both are rejected. The initial unbounded Adam attempt was stopped for unstable training updates; the completed fit used bounded preconditioned updates. The training/calibration gap motivates a source-held-out learning curve.
+
+The fixed source-held-out learning curve gave speed ratios 1.795, 1.687 and 1.485 at 8, 16 and 24 training sources on the same eight sources. This supports a coverage contribution, although all sizes failed physical transfer. One 128-source expansion is running with unchanged ridge and acceptance criteria.

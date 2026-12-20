@@ -91,5 +91,10 @@
     "mechanism": "The expanded ridge fit recovers events but worsens speed and displacement. Latent MSE does not weight decoder-sensitive physical directions.",
     "method": "Initialize from ridge and fit the same readout on training sources for 600 updates using decoded height and temporal losses with per-example physical and preservation constraints. Precondition updates with the train feature Gram matrix, bound maximum train-token step to 0.02, and backtrack on each batch. An initial unbounded Adam attempt was stopped due to unstable training updates before evaluation.",
     "gate": "Use unchanged expanded-readout calibration and development gates. Only if both pass, run native and fresh caption confirmation. No promotion on cached results."
+  },
+  "native_oracle_scale": {
+    "mechanism": "Nested 8/16/24-source fits test whether transfer improves with source coverage. The held-out speed ratio fell from 1.79 to 1.48, still failing.",
+    "method": "One fixed 128-source ridge fit with the same features, unit ridge and trust bound. Add train sources 208:304 to original 160:192; exclude calibration 192:208. Generate per-example feasible targets in resumable shards.",
+    "gate": "Unchanged calibration and development gates. Native and fresh caption checks required before promotion. No further size or coefficient search if this fails."
   }
 }
