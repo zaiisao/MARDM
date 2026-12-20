@@ -1,0 +1,42 @@
+{
+  "rank": 16,
+  "train_tokens": 4843,
+  "text_energy_fraction": 0.8752195743245219,
+  "correction_energy_removed": 0.5358287089687858,
+  "development": {
+    "original": {
+      "n": 50,
+      "mean": 0.04942310941357093,
+      "ci95": [
+        0.03961888569438188,
+        0.05997725165403651
+      ]
+    },
+    "protected": {
+      "n": 50,
+      "mean": 0.05539392745873415,
+      "ci95": [
+        0.04558169194625086,
+        0.06549912096535102
+      ]
+    },
+    "baseline": {
+      "n": 50,
+      "mean": 0.057008961770989776,
+      "ci95": [
+        0.046768659434523845,
+        0.06772432447711096
+      ]
+    }
+  },
+  "delta": {
+    "n": 50,
+    "mean": -0.0016150343122556324,
+    "ci95": [
+      -0.0025610755682463127,
+      -0.0008766252142454375
+    ]
+  },
+  "sha256": "0e576a4bcb51481eb428a5e993fed95bd43aeeb64e5fa53bed223496d8529f4d",
+  "scope": "Train-only text-swap sensitivity subspace at t49; removes 16 leading uncentered directions from the plan residual. Does not guarantee semantic preservation."
+}

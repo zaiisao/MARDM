@@ -1,0 +1,6 @@
+{
+ "target": "Test whether a normalized nonlinear transition correction using previous bilateral state and relative phase resolves limitations of simple additive corrections.",
+ "fit": "512 training source paths, 800 AdamW steps, 1024 transitions per step, lr 0.001, seed 20261221; zero-initialized output.",
+ "development_gate": "Require paired source score gain lower 95% CI > 0, alternation discrepancy change upper CI < 0, and no other occupancy discrepancy increase above 0.05. Then evaluate on fresh source-disjoint confirmation before promotion.",
+ "scope": "Model-derived FFBS paths; no independent seven-state truth. Compare same frozen native prior and common random numbers."
+}

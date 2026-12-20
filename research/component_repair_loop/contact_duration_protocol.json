@@ -1,0 +1,7 @@
+{
+ "mechanism": "A first-order Markov state cannot represent elapsed-duration-dependent hazards beyond time and current state. Prior bilateral corrections did not reliably improve rollout statistics.",
+ "repair": "Add a normalized stay-logit offset indexed by current state and elapsed duration, leaving relative exit probabilities unchanged. Compare constant state-specific offset.",
+ "fit": "Regularized maximum likelihood on 512 frozen posterior training paths; fixed duration buckets 1,2,3-4,5-8,9-16,17-32,33+.",
+ "gate": "Require held-out paired score gain lower CI > 0 and episode-survival absolute discrepancy change upper CI < 0 versus both constant and native controls. Fresh confirmation required before promotion.",
+ "scope": "Model-derived path contract only. No contact semantics or physical tolerance changes."
+}

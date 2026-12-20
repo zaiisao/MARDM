@@ -1,0 +1,7 @@
+{
+ "mechanism": "Independent current-foot draws cannot express residual simultaneous bilateral dependence. Previous cross-lag corrections did not improve sampled alternation.",
+ "repair": "One centered normalized joint next-state interaction conditional on previous states, phase and native logits; frozen native prior.",
+ "fit": "512 training sources, 800 AdamW updates, batch 1024, lr .001, seed 20261222.",
+ "gate": "Require held-out source score gain lower CI > 0, sampled alternation discrepancy change upper CI < 0 and all occupancy discrepancy changes upper CI <= .05. Fresh confirmation before promotion.",
+ "scope": "Model-derived paths only, not independent contact truth."
+}

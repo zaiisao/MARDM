@@ -1,0 +1,36 @@
+{
+  "score_gain": {
+    "n": 128,
+    "mean": 0.00603563456570555,
+    "ci95": [
+      0.00427536674988005,
+      0.00790195717709139
+    ]
+  },
+  "native_score_gain": {
+    "n": 128,
+    "mean": 0.006772348722734023,
+    "ci95": [
+      0.004776992410779712,
+      0.008805434567693733
+    ]
+  },
+  "duration_discrepancy_change": {
+    "n": 128,
+    "mean": -0.00257353258595322,
+    "ci95": [
+      -0.016357743460646258,
+      0.011954382686717327
+    ]
+  },
+  "native_discrepancy_change": {
+    "n": 128,
+    "mean": -0.003042886685887455,
+    "ci95": [
+      -0.016021307779008058,
+      0.01045475392163821
+    ]
+  },
+  "scope": "Episode survival probabilities over six duration thresholds; eight paired draws per source. Model-derived paths.",
+  "gate_pass": false
+}

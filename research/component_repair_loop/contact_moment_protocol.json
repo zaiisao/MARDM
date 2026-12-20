@@ -1,0 +1,7 @@
+{
+ "mechanism": "Joint likelihood fitting improved path score but did not confirm sampled alternation. Fit a single explicit bilateral potential to the desired rollout statistic.",
+ "model": "P(c,d|a,b) proportional to P_left(c|a) P_right(d|b) exp(k XOR(ground(c),ground(d))); normalize separately for every previous pair.",
+ "fit": "One scalar k minimizes train-source squared error of exact expected alternation, bounds [-3,3]. No change to physical tolerances.",
+ "development_and_fresh_confirmation": "Alternation absolute error paired upper 95% CI < 0, sequence score gain lower CI >= -0.01 nats per transition, each other occupancy error change upper CI <= 0.05. Fresh confirmation separate from A/B/C.",
+ "scope": "Model-derived posterior paths, expected rather than individual sampled statistics."
+}

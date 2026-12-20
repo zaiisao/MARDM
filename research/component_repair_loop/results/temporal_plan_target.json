@@ -1,0 +1,12 @@
+{
+  "development_mse_change": {
+    "n": 50,
+    "mean": -0.0067346161309156174,
+    "ci95": [
+      -0.009896862216209877,
+      -0.0036240763316985956
+    ]
+  },
+  "sha256": "f683f4c672361accb199202ede7c4871dda8cfc17a2306ea3e9e21c1b02f3ba0",
+  "scope": "Same-input t49 native contrast residual, local state offsets -2 through +2 tokens. Development only."
+}

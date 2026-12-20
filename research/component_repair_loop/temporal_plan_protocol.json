@@ -1,0 +1,6 @@
+{
+ "mechanism": "The direct per-token plan residual improves timing but misses the text preservation gate. Contact events span token boundaries, motivating a local temporal kernel.",
+ "method": "One ridge fit to the same-input native contrast residual using ordered state offsets -2 through +2 tokens. Frozen native model; time gate sqrt(1-alpha_bar).",
+ "gate": "Same native paired-local gate: timing response gain lower CI > 0 (n >= 12), event-error upper CI < 0, stick upper CI <= 5 cm/s, penetration upper CI <= 0.01 m, text cosine lower CI >= -0.02 and root/swing 90% margin point >= 0. Confirmation C only after development.",
+ "scope": "Exploratory variant after direct residual failure; development reused. No production checkpoint modified."
+}
