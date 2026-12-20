@@ -1,0 +1,217 @@
+{
+  "references": [
+    {
+      "id": "013673",
+      "root_travel_m": 0.6418911814689636,
+      "swing_m_s": 1.5900077819824219,
+      "penetration_m": 0.03570610284805298
+    },
+    {
+      "id": "009240",
+      "root_travel_m": 1.1883102655410767,
+      "swing_m_s": 1.903108835220337,
+      "penetration_m": 0.0
+    }
+  ],
+  "before": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 2701,
+          "event_error_s": 0.35000000000000003,
+          "event_f1": 0.5,
+          "stick_cm_s": 24.054841995239258,
+          "root_travel_m": 1.0577068328857422,
+          "swing_m_s": 0.7134134769439697,
+          "penetration_m": 0.012867383658885956,
+          "motion_mse": 0.4705072045326233
+        },
+        {
+          "seed": 2702,
+          "event_error_s": 0.3666666666666667,
+          "event_f1": 0.5,
+          "stick_cm_s": 21.865753173828125,
+          "root_travel_m": 1.0345637798309326,
+          "swing_m_s": 0.7050265669822693,
+          "penetration_m": 0.01616647094488144,
+          "motion_mse": 0.4751942753791809
+        },
+        {
+          "seed": 2703,
+          "event_error_s": 0.35000000000000003,
+          "event_f1": 0.5,
+          "stick_cm_s": 23.100284576416016,
+          "root_travel_m": 1.0297563076019287,
+          "swing_m_s": 0.6248353719711304,
+          "penetration_m": 0.013350538909435272,
+          "motion_mse": 0.48414281010627747
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 2701,
+          "event_error_s": 0.10833333333333334,
+          "event_f1": 0.6666666666666666,
+          "stick_cm_s": 12.404940605163574,
+          "root_travel_m": 1.1827406883239746,
+          "swing_m_s": 1.4895761013031006,
+          "penetration_m": 0.007577359676361084,
+          "motion_mse": 0.04995869845151901
+        },
+        {
+          "seed": 2702,
+          "event_error_s": 0.025000000000000005,
+          "event_f1": 1.0,
+          "stick_cm_s": 4.77274751663208,
+          "root_travel_m": 1.217132329940796,
+          "swing_m_s": 1.9149792194366455,
+          "penetration_m": 0.006215840578079224,
+          "motion_mse": 0.0141243115067482
+        },
+        {
+          "seed": 2703,
+          "event_error_s": 0.025000000000000005,
+          "event_f1": 1.0,
+          "stick_cm_s": 6.081889629364014,
+          "root_travel_m": 1.206949234008789,
+          "swing_m_s": 1.893625020980835,
+          "penetration_m": 0.007502168416976929,
+          "motion_mse": 0.014838317409157753
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 2701,
+          "event_error_s": 0.075,
+          "event_f1": 0.5,
+          "stick_cm_s": 14.804601669311523,
+          "root_travel_m": 0.5178478360176086,
+          "swing_m_s": 1.467549443244934,
+          "penetration_m": 0.027935832738876343,
+          "motion_mse": 0.22778788208961487
+        },
+        {
+          "seed": 2702,
+          "event_error_s": 0.05,
+          "event_f1": 1.0,
+          "stick_cm_s": 13.185384750366211,
+          "root_travel_m": 0.5148710012435913,
+          "swing_m_s": 1.515150785446167,
+          "penetration_m": 0.031629979610443115,
+          "motion_mse": 0.15892481803894043
+        },
+        {
+          "seed": 2703,
+          "event_error_s": 0.075,
+          "event_f1": 0.5,
+          "stick_cm_s": 15.881340026855469,
+          "root_travel_m": 0.6122769117355347,
+          "swing_m_s": 1.3312040567398071,
+          "penetration_m": 0.02948419749736786,
+          "motion_mse": 0.17973457276821136
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 2701,
+          "event_error_s": 0.11666666666666665,
+          "event_f1": 0.5,
+          "stick_cm_s": 11.669974327087402,
+          "root_travel_m": 1.0492347478866577,
+          "swing_m_s": 1.4284870624542236,
+          "penetration_m": 0.0,
+          "motion_mse": 0.030508873984217644
+        },
+        {
+          "seed": 2702,
+          "event_error_s": 0.10000000000000002,
+          "event_f1": 0.6666666666666666,
+          "stick_cm_s": 14.374486923217773,
+          "root_travel_m": 1.108088493347168,
+          "swing_m_s": 1.3228155374526978,
+          "penetration_m": 0.0,
+          "motion_mse": 0.03475599363446236
+        },
+        {
+          "seed": 2703,
+          "event_error_s": 0.09999999999999999,
+          "event_f1": 0.6666666666666666,
+          "stick_cm_s": 10.132659912109375,
+          "root_travel_m": 1.018949031829834,
+          "swing_m_s": 1.506656289100647,
+          "penetration_m": 0.0,
+          "motion_mse": 0.027184125036001205
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "step": 100,
+      "source": 1,
+      "loss": 5.907601833343506,
+      "gradient": 690.0054321289062
+    },
+    {
+      "step": 200,
+      "source": 1,
+      "loss": 1.967621088027954,
+      "gradient": 109.4683837890625
+    },
+    {
+      "step": 300,
+      "source": 1,
+      "loss": 2.0767855644226074,
+      "gradient": 41.116607666015625
+    },
+    {
+      "step": 400,
+      "source": 1,
+      "loss": 0.7333190441131592,
+      "gradient": 27.414798736572266
+    },
+    {
+      "step": 500,
+      "source": 1,
+      "loss": 1.3253592252731323,
+      "gradient": 89.96778869628906
+    },
+    {
+      "step": 600,
+      "source": 1,
+      "loss": 0.5106474161148071,
+      "gradient": 73.46089172363281
+    },
+    {
+      "step": 700,
+      "source": 1,
+      "loss": 0.6321378350257874,
+      "gradient": 164.30421447753906
+    },
+    {
+      "step": 800,
+      "source": 1,
+      "loss": 2.209212064743042,
+      "gradient": 307.1596374511719
+    }
+  ],
+  "sha256": "023bdae1406126a0649b077d40d53542d0b01a42087096819f8832f3322659e8",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_caption.pt",
+  "captions": [
+    "a person steps over a rope, jumps over the rope a few times, pauses to move the rope behind them, and then jumps rope some more.",
+    "the man steps backwards as if afraid of someone."
+  ],
+  "scope": "Two training sources with recorded captions and three unseen noise seeds. Full native DDPM/MAR, no output correction."
+}

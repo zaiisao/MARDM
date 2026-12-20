@@ -387,3 +387,7 @@ Matched shifted plans elicited only 16–20 mm height response, with shifted F1 
 ### Shared boundary fit
 
 The shared fit preserved 009240 but failed 013673, with 125–313 ms timing, 0.49–1.07 m/s swing and 31–43 mm penetration. Both used one generic caption. Test recorded captions as a controlled source-disambiguation intervention. The result does not establish a fundamental shared-capacity limit.
+
+### Recorded-caption control
+
+Distinct recorded captions did not rescue the shared fit. Source 013673 had 13.2–15.9 cm/s sticking and 0.52–0.61 m root travel versus 0.64 m recorded. Source 009240 had 1.32–1.51 m/s swing versus 1.90 m/s. Reject. A teacher-preserving distillation test will distinguish target/optimization interference from loss of independently achievable behavior.

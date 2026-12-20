@@ -1031,5 +1031,14 @@
     "evidence": "results/native_two_source_boundary.json",
     "decision_reason": "Source 009240 retained physical behavior but 013673 failed timing, swing and penetration. Both had identical generic captions. Test recorded captions as a source-disambiguation control.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_two_source_caption",
+    "decision": "rejected_development",
+    "target": "Caption disambiguation in shared fitting",
+    "implementation": "native_two_source_caption.py",
+    "evidence": "results/native_two_source_caption.json",
+    "decision_reason": "Recorded captions did not resolve shared fit: both sources missed movement or sticking gates. Test distillation from the independently fitted native teachers on their actual reverse states.",
+    "rollback": "No production promotion"
   }
 ]
