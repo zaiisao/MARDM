@@ -959,5 +959,15 @@
     "configuration": "repairs/native_second_source_protocol.json",
     "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_second_source_fit.pt",
     "decision_reason": "F1 0.233, event error 406 ms, sticking 28.8 cm/s and swing 0.936 vs 1.903 m/s reference. Joint interference alone cannot explain failure."
+  },
+  {
+    "repair": "native_second_condition_fit",
+    "decision": "rejected_development",
+    "target": "Isolated native execution on source 009240",
+    "implementation": "native_second_condition_fit.py",
+    "evidence": "results/native_second_condition_fit.json",
+    "starting_point": "Single-source native physical capacity checkpoint",
+    "decision_reason": "Contact-facing adaptation failed timing, sticking and swing gates on three fresh noise seeds. No source generalization established.",
+    "rollback": "P0/P3 remains integrated baseline"
   }
 ]

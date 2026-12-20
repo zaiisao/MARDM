@@ -355,3 +355,7 @@ The matched shifted-plan intervention on the one-source fit produced a positive 
 The two-source continuation failed its per-source gates. Source 013673 regressed to 152 ms timing and 12.8 cm/s sticking. Source 009240 reached F1 0.524 but 34.3 cm/s sticking and 0.685 m/s swing against 1.903 m/s recorded. A matched isolated fit of 009240 tests whether the failure reflects interference or inaccessible physical targets.
 
 Source 009240 also failed in isolation with frozen contact-facing features. F1 was 0.233, error 406 ms, sticking 28.8 cm/s and swing 0.936 m/s versus 1.903 m/s recorded. Test adaptation of the contact-facing parameters before attributing failure to source interference.
+
+### Isolated contact-facing adaptation
+
+Source 009240 failed the fixed native screen after adapting contact-facing parameters. Across three noise seeds, event F1 was 0.17–0.25, error 292–417 ms, sticking 28.4–29.7 cm/s and swing 0.91–1.04 m/s versus 1.90 m/s recorded. Root travel and penetration passed. Reject the candidate. This is one training source, not a population estimate.

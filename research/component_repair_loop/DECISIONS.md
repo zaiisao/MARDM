@@ -121,3 +121,5 @@ The shifted-plan response establishes limited input dependence on the fitted sou
 Reject the two-source fit. Test the failing source in isolation with the same per-source update budget and initialization.
 
 Reject the isolated head fit on 009240. Test contact-facing adaptation with the same data and physical objective.
+
+Reject isolated contact-facing adaptation for source 009240. Timing, sticking and swing fail the preregistered screen.

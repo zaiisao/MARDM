@@ -1,0 +1,113 @@
+{
+  "references": [
+    {
+      "id": "009240",
+      "root_travel_m": 1.1883102655410767,
+      "swing_m_s": 1.903108835220337,
+      "penetration_m": 0.0
+    }
+  ],
+  "before": [
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.4083333333333334,
+          "event_f1": 0.25,
+          "stick_cm_s": 25.595897674560547,
+          "root_travel_m": 0.597740650177002,
+          "swing_m_s": 0.5002024173736572,
+          "penetration_m": 0.018132779747247696,
+          "motion_mse": 0.4759294390678406
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.30833333333333335,
+          "event_f1": 0.2,
+          "stick_cm_s": 24.78068733215332,
+          "root_travel_m": 0.6125532388687134,
+          "swing_m_s": 0.3577907085418701,
+          "penetration_m": 0.019085023552179337,
+          "motion_mse": 0.47338420152664185
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.3083333333333333,
+          "event_f1": 0.2,
+          "stick_cm_s": 27.6160831451416,
+          "root_travel_m": 0.613427996635437,
+          "swing_m_s": 0.3582751750946045,
+          "penetration_m": 0.020597126334905624,
+          "motion_mse": 0.4692557752132416
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 1501,
+          "event_error_s": 0.2916666666666667,
+          "event_f1": 0.16666666666666666,
+          "stick_cm_s": 29.731868743896484,
+          "root_travel_m": 1.3628723621368408,
+          "swing_m_s": 0.9089785814285278,
+          "penetration_m": 0.0,
+          "motion_mse": 0.13344445824623108
+        },
+        {
+          "seed": 1502,
+          "event_error_s": 0.3666666666666667,
+          "event_f1": 0.2,
+          "stick_cm_s": 29.208200454711914,
+          "root_travel_m": 1.4157098531723022,
+          "swing_m_s": 0.9923055768013,
+          "penetration_m": 0.0,
+          "motion_mse": 0.11868103593587875
+        },
+        {
+          "seed": 1503,
+          "event_error_s": 0.4166666666666667,
+          "event_f1": 0.25,
+          "stick_cm_s": 28.44191551208496,
+          "root_travel_m": 1.3779759407043457,
+          "swing_m_s": 1.0422253608703613,
+          "penetration_m": 0.0,
+          "motion_mse": 0.12282859534025192
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "step": 100,
+      "source": 0,
+      "loss": 33.91536331176758,
+      "gradient": 706.3915405273438
+    },
+    {
+      "step": 200,
+      "source": 0,
+      "loss": 19.431407928466797,
+      "gradient": 915.645751953125
+    },
+    {
+      "step": 300,
+      "source": 0,
+      "loss": 253.25350952148438,
+      "gradient": 3678.366455078125
+    },
+    {
+      "step": 400,
+      "source": 0,
+      "loss": 38.17604064941406,
+      "gradient": 741.9916381835938
+    }
+  ],
+  "sha256": "3dd89cda01275cad68e007f85d88addcffb4b2bc6c7bbe94fa66cffed75a859e",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_second_condition_fit.pt",
+  "scope": "One isolated source with contact-facing adaptation and three unseen noise seeds. Full native DDPM/MAR, no output correction."
+}
