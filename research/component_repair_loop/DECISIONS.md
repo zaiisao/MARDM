@@ -127,3 +127,5 @@ Reject isolated contact-facing adaptation for source 009240. Timing, sticking an
 Retain the original geometry deployment configuration. Matched generation and binary-loading comparisons show functional trade-offs, while anatomical divergence is substantial. Next test source 009240 under full-mask exact-target fitting before native reverse fitting.
 
 Reject the latent-only candidate for deployment. Six source-disjoint training motions showed substantial root suppression despite lower sticking. Preserve P0/P3 and all scoped prior repairs.
+
+Accept the loading-prior tilt only as an opt-in binary-loading model on the inspected sensor domain. Reject native generation integration because fixed-plan sticking worsens. Check sampled-plan feasibility on recorded motions.

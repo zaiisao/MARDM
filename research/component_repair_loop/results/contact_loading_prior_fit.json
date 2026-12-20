@@ -1,0 +1,22 @@
+{
+  "history": [
+    {
+      "step": 50,
+      "loss": 0.6106187105178833
+    },
+    {
+      "step": 100,
+      "loss": 0.6480897068977356
+    },
+    {
+      "step": 150,
+      "loss": 0.5991235971450806
+    },
+    {
+      "step": 200,
+      "loss": 0.6294429898262024
+    }
+  ],
+  "sha256": "59f357c4b7e2c66bc2c047557e226edbecb1a575dd8e81ef809113c4e92be0a6",
+  "scope": "Official UnderPressure training subjects only. Binary loading is a proxy for non-airborne state, not seven-state truth."
+}

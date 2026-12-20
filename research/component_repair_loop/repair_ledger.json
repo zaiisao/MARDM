@@ -1130,5 +1130,24 @@
     "evidence": "results/native_teacher_source_transfer.json",
     "decision_reason": "On six source-disjoint training motions, sticking decreased 45.5 cm/s but root travel fell 1.01 m, with no clear timing or F1 gain. Reject movement suppression. These sources are disjoint from the two fits only.",
     "rollback": "Original P0/P3 remains integrated baseline"
+  },
+  {
+    "repair": "contact_loading_prior_v1",
+    "decision": "accepted_scoped",
+    "target": "Independent binary loading prior",
+    "implementation": "repairs/contact_loading_prior.py",
+    "evidence": "results/contact_loading_prior_confirmation_matched.json",
+    "decision_reason": "Exact normalized bilateral loading tilt improved held-out-subject binary NLL and sampled coordination. Subjects previously inspected, geometry inferred from motion. Native generation downstream failed, so no production promotion.",
+    "rollback": "Opt-in research artifact only; default P3 retained",
+    "integration_evidence": "results/contact_loading_prior_native.json"
+  },
+  {
+    "repair": "contact_loading_prior_native",
+    "decision": "rejected_development",
+    "target": "Native generation integration",
+    "implementation": "contact_loading_prior_native.py",
+    "evidence": "results/contact_loading_prior_native.json",
+    "decision_reason": "Fixed-plan sticking increased 19.6 cm/s [6.1,36.9] on 18 eligible sources despite better supplied-plan timing. No integration promotion.",
+    "rollback": "Native P3 prior remains default"
   }
 ]

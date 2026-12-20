@@ -473,3 +473,7 @@ Single-source native capacity passed, but transfer to two additional sources fai
 ### Component repair loop native transfer update
 
 The two-source latent imitation candidate failed source-disjoint movement preservation. Six source-disjoint training motions showed −1.01 m root travel [−1.39, −0.72] despite lower sticking. No generator promotion or issue closure. Geometry comparisons retain SMPL as the anatomical reference and learned geometry as an effective observation variable. See research/component_repair_loop/REPORT.md.
+
+### Contact loading prior scoped validation
+
+Independent binary loading supervision improved sequence scoring on the inspected sensor subjects. Native integration worsened fixed-plan sticking by 19.6 cm/s on 18 eligible sources. Retain existing issue statuses and default prior. See component repair loop report.

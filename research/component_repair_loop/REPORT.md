@@ -427,3 +427,9 @@ Full-schedule imitation did not improve the joint screen. Source 009240 reached 
 ### Source-disjoint transfer of latent imitation
 
 On six other coherent training sources, with two matched noise seeds averaged per source, the candidate changed sticking by −45.47 [−99.88, −9.45] cm/s and root travel by −1.01 [−1.39, −0.72] m versus P0. Swing changed −0.26 [−0.89, 0.36] m/s and event F1 +0.061 [−0.136, 0.264]. The reduction in sticking fails the movement-preservation screen. These sources were excluded from the two-source fit, but are not an untouched validation set. No generator repair is promoted.
+
+### Independently supervised loading-prior tilt
+
+A normalized bilateral tilt trained on UnderPressure S1–S6 improved binary loading NLL on S7 by 0.112 and on previously inspected S8–S10 by 0.106 [0.089,0.124] nats/frame across 66 sequences. Alternation discrepancy decreased 0.369 [0.321,0.410]. Correct action beat a category-changing permutation by 0.114 [0.077,0.154] nats/frame. The initial adjacent-row shuffle was invalid for sorted categories, and the initial likelihood implementation double-counted the initial term. Both were corrected, with exhaustive likelihood and gradient parity tests. The scoped artifact is opt-in and assumes motion-inferred geometry, coarse action labels and binary loading as a proxy.
+
+Native generation on 19 eligible development sources failed integration. Fixed-plan sticking increased 19.6 [6.1,36.9] cm/s despite improved supplied-plan event timing. Sampled plan alternation discrepancy also worsened on this different motion domain. Retain default P3.
