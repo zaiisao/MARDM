@@ -1,0 +1,21 @@
+{
+  "base_commit": "39bb717f3a46f1802bde1fcc32426ed625b3b557",
+  "budget_hours": 8,
+  "reserve_minutes": 30,
+  "seed": 2026122001,
+  "geometry_mean": {
+    "mechanism": "Mean KL dominates prior/posterior mismatch; keep original covariance and fit a regularized mean residual in anatomical coordinates.",
+    "method": "One side-specific ridge fit on 2048 training sources, normalized frozen CLIP features and unpenalized intercept, ridge 1.",
+    "development": "Development results inspected during implementation. Treat development as exploratory.",
+    "confirmation": "Before opening confirmation_A: require paired KL 95% upper CI < 0; coverage mean gain >= 0.10 and lower CI > 0; invalid fraction upper CI <= 0.01; composite log partition per frame lower CI >= -0.10 nats. Scope is prior/posterior consistency, not anatomical accuracy.",
+    "regression": "Posterior and all production weights unchanged; matched prior draws and composite physical evidence on confirmation sources."
+  },
+  "contact_prior": {
+    "mechanism": "Independent feet cannot encode residual bilateral dependence. Test paired versus temporally shuffled paths, then fit a normalized pair-state potential only if held-out likelihood and coordination support it.",
+    "confirmation": "Use confirmation_B only after development; require paired sequence log-score gain lower CI > 0, alternation discrepancy decreases, no >0.05 absolute occupancy error increase, exact normalization test."
+  },
+  "generator": {
+    "confirmation": "Use confirmation_C only after development. Require improved feasible-plan timing and laterality with paired lower CI > 0, <=10% loss of root and swing movement, and no penetration increase >0.01 m. No joint training."
+  },
+  "uncertainty": "2000 paired source bootstrap resamples; no frame independence. Fixed panels and splits in manifests/splits.json."
+}
