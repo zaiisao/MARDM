@@ -75,5 +75,11 @@
     "purpose": "Distinguish inability to fit a fixed conditional difference from failure to generalize. The calibrated contrast candidate failed its held-out MSE/gain gate.",
     "method": "Four fixed training pairs, fixed midpoint noise at t49, 300 steps on difference MSE only with the same trainable subset and LR. Diagnostic only, no promotion.",
     "limits": "A successful fit establishes capacity for these pairs only. Failure remains optimizer/budget dependent."
+  },
+  "shared_noise_repair": {
+    "mechanism": "Fixed-midpoint positive control partially fit the contrast, while individually noised pair training did not. Shared noisy inputs isolate the effect of plan changes.",
+    "method": "Keep native common prediction at individually noised targets. Evaluate contrast at the same noised midpoint for both plans. Reuse the previous train-calibrated coefficient, optimizer, 300 updates and trainable subset without a search.",
+    "screen": "Same t49 development gain and contrast MSE gates as contrast_repair. If passed, require the paired-local native gate and historical and C confirmation. No promotion on teacher forcing alone.",
+    "limits": "A single bounded component repair. Positive control is four fixed pairs and cannot establish generalization."
   }
 }

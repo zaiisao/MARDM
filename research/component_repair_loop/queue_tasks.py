@@ -80,6 +80,7 @@ def run_queues(run,iteration,registry):
  run_retimed(run,iteration,registry)
  run_local(run,iteration,registry)
  run_contrast(run,iteration,registry)
+ run_shared(run,iteration,registry)
 
 def run_generator(run,iteration,registry):
  if not run('generator_train',['generator.py','extract','--split','train'],STORE/'generator_train.npz',7200):
@@ -206,3 +207,31 @@ def run_contrast(run,iteration,registry):
   iteration('contrast_adapter_v4','rejected_development','results/contrast_diagnostic_development.json')
   registry['generation'].update(status='rejected_development',accepted='P0',evidence='results/contrast_diagnostic_development.json')
  run('contrast_positive',['contrast_positive_control.py'],HERE/'results/contrast_positive_control.json',7200)
+
+def run_shared(run,iteration,registry):
+ stages=[('shared_fit',['shared_noise_fit.py'],STORE/'shared_noise_fit.json'),
+  ('shared_diag_dev',['shared_noise_diagnostic.py','development'],HERE/'results/shared_noise_diagnostic_development.json'),
+  ('shared_diag_train',['shared_noise_diagnostic.py','train'],HERE/'results/shared_noise_diagnostic_train.json')]
+ if not all(run(*s) for s in stages):return
+ p=read(HERE/'results/shared_noise_diagnostic_development.json')['paired']['49']
+ if not (p['mse']['ci95'][1]<0 and p['gain']['ci95'][0]>0):
+  iteration('shared_noise_adapter_v5','rejected_development','results/shared_noise_diagnostic_development.json')
+  registry['generation'].update(status='rejected_development',accepted='P0');return
+ if not run('shared_native',['shared_noise_eval.py','development'],HERE/'results/shared_noise_development.json',7200):return
+ def gate(v):
+  p=v['paired'];m=v['movement_margin']
+  return (p['timing_response']['n']>=12 and p['timing_response']['ci95'][0]>0 and
+   p['event_error_s']['ci95'][1]<0 and p['stick_cm_s']['ci95'][1]<=5 and
+   p['penetration_max_m']['ci95'][1]<=.01 and p['text_cosine']['ci95'][0]>=-.02 and
+   all(x['mean']>=0 for x in m.values()))
+ if not gate(read(HERE/'results/shared_noise_development.json')):
+  iteration('shared_noise_adapter_v5','rejected_development','results/shared_noise_development.json')
+  registry['generation'].update(status='rejected_development',accepted='P0',evidence='results/shared_noise_development.json');return
+ if not run('shared_hist',['shared_noise_eval.py','historical'],HERE/'results/shared_noise_historical.json',7200):return
+ if not gate(read(HERE/'results/shared_noise_historical.json')):
+  iteration('shared_noise_adapter_v5','rejected_regression','results/shared_noise_historical.json');return
+ if run('shared_confirm',['shared_noise_eval.py','confirmation_C'],HERE/'results/shared_noise_confirmation_C.json',14400):
+  accepted=gate(read(HERE/'results/shared_noise_confirmation_C.json'))
+  iteration('shared_noise_adapter_v5','accepted_scoped' if accepted else 'rejected','results/shared_noise_confirmation_C.json')
+  registry['generation'].update(status='accepted_scoped' if accepted else 'rejected',
+    accepted=str(STORE/'shared_noise_delta.pt') if accepted else 'P0')

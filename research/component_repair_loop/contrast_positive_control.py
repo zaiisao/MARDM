@@ -15,13 +15,14 @@ def main():
  valid=torch.arange(nt,device=d)[None]<l[:,None]//4
  caps=[rows[int(z['indices'][i])]['caption'] for i in ix]
  inp=torch.where(mask[...,None],model.mask_latent.expand_as(ctx),ctx).repeat_interleave(2,0)
- vm=valid.repeat_interleave(2,0);ct=model.contact_tokens(g.repeat_interleave(2,0).reshape(-1,12),st.reshape(-1,2,4*nt),~vm)
+ vm=valid.repeat_interleave(2,0)
  txt=model.encode_text([c for c in caps for _ in range(2)])
  y=target.permute(0,2,1,3)[mask];truth=y[:,1]-y[:,0]
  torch.manual_seed(2026122130);ts=torch.full((len(y),),49,device=d,dtype=torch.long)
  noisy=model.DiffMLPs.train_diffusion.q_sample(y.mean(1),ts,noise=torch.randn_like(y[:,0]))
  opt=torch.optim.AdamW(train,lr=1e-5,weight_decay=0.);log=[]
  for step in range(301):
+  ct=model.contact_tokens(g.repeat_interleave(2,0).reshape(-1,12),st.reshape(-1,2,4*nt),~vm)
   h=model.forward(inp,txt,~vm,contact=ct).reshape(4,2,nt,-1).permute(0,2,1,3)[mask]
   pred=torch.stack([model.DiffMLPs.net(noisy,ts,c=h[:,s]) for s in (0,1)],1)
   delta=pred[:,1]-pred[:,0];loss=(delta-truth).square().mean()

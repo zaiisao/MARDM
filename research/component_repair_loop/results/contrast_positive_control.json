@@ -1,0 +1,48 @@
+{
+  "metrics": [
+    {
+      "step": 0,
+      "mse": 0.04328139126300812,
+      "gain": 0.003839301411062479,
+      "cosine": 0.08157774806022644
+    },
+    {
+      "step": 50,
+      "mse": 0.042280662804841995,
+      "gain": 0.01631467230618,
+      "cosine": 0.25263136625289917
+    },
+    {
+      "step": 100,
+      "mse": 0.04019198939204216,
+      "gain": 0.046749748289585114,
+      "cosine": 0.3580680787563324
+    },
+    {
+      "step": 200,
+      "mse": 0.03490554913878441,
+      "gain": 0.1558457911014557,
+      "cosine": 0.46205270290374756
+    },
+    {
+      "step": 300,
+      "mse": 0.02976616844534874,
+      "gain": 0.27132657170295715,
+      "cosine": 0.5699441432952881
+    }
+  ],
+  "source_ids": [
+    "010772",
+    "013673",
+    "009240",
+    "004251"
+  ],
+  "config": {
+    "updates": 300,
+    "lr": 1e-05,
+    "timestep": 49,
+    "seed": 2026122130,
+    "trainable": "contact adapter and cross attention"
+  },
+  "scope": "Four fixed training pairs, fixed midpoint noise, direct difference objective. A memorization control only. No checkpoint promoted."
+}
