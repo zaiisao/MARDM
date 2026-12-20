@@ -255,3 +255,9 @@ The 24-source native CFG1 test passed its scoped development gate. Sticking spee
 ### Fresh native physical confirmation
 
 On 64 fresh L sources, event plus physical readout reduced sticking speed 25.35% [23.41,27.26] relative to event-only, or 2.61 [2.25,2.98] cm/s. Episode displacement decreased 0.737 [0.602,0.886] cm. Timing and laterality projection changes were -0.00014 and -0.00132, within the preregistered preservation margin. Maximum penetration decreased 0.62 mm, bone RMS change was 2.45 [2.18,2.74] mm, and root/swing margins passed. This confirms the constructive-plan CFG1 scope with neutral captions. The independent caption-conditioned M check is required for broader acceptance.
+
+### Caption regression and conservative calibration
+
+Fresh M (64 sources, recorded posterior paths and captions) reduced sticking 28.75% [27.16,30.24] versus event-only. Episode drift improved 1.63 [1.29,2.00] cm and motion margins passed. The combined candidate failed the preregistered bone upper bound, 5.45 mm versus 5 mm, and the text cosine lower bound versus P0, -0.0213 versus -0.02. The physical increment itself changed text cosine +0.0015 [-0.0009,0.0045]; event-only versus P0 was -0.0049 [-0.0246,0.0142]. No full promotion follows from L alone. Combined versus P0 increased maximum penetration 13.8 [11.1,16.6] mm and jerk 14.45 [11.07,17.97] in the metric's units.
+
+A cached constructive-plan training calibration found a 2.14 mm baseline bone floor and selected scale 1.0, so it did not resolve the native caption mismatch. A matched native training-caption calibration is running under a fixed scale selection rule. Fresh O remains untouched. An independent N test measures absolute event execution.

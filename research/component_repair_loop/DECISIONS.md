@@ -55,3 +55,5 @@ Shared physical-readout gradients show positive cross-source alignment. Do not a
 Native combined development passed. Confirm on L, then evaluate actual caption-conditioned generation on disjoint M before promoting the combined readout.
 
 Fresh L passed all native constructive-plan gates. Continue to caption-conditioned M before promoting the combined readout.
+
+Do not promote the combined candidate after M. Decompose the text difference and run the preregistered training-only scale screen with matched native captions. Keep M as a failed confirmation. N tests absolute event timing separately.

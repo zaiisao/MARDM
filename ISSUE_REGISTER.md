@@ -441,3 +441,5 @@ Geometry audit decision. Keep anatomical reference distinct from effective obser
 Native event readout passed fresh J for incremental timing and laterality only. Physical and full generation issues remain open. Geometry height-factor interventions support an effective-observation mismatch; simple ground and pitch offsets did not replace the learned prior.
 
 J3 geometry K confirmation found small fixed-plan speed gains with increased penetration for learned effective geometry. Native event/physical combination missed the 10% speed screen. PE and CC closure criteria remain unmet; native-specific physical refit is under validation. See component repair report.
+
+Native event/physical integration passed constructive L but failed caption M bone and text confidence bounds. Keep CC and PE open. A train-only matched calibration and independent absolute event test are underway.

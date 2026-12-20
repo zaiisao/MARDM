@@ -251,14 +251,15 @@
       "reused": true
     },
     "native_physical_text_confirmation_M": {
-      "status": "running",
+      "status": "fail",
       "command": [
         "native_physical_text.py"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_physical_text_confirmation_M.log"
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_physical_text_confirmation_M.log",
+      "exit_code": 0
     }
   },
-  "remaining_seconds": 9792,
-  "updated": 1797751045.7180357,
+  "remaining_seconds": 9593,
+  "updated": 1797751244.73239,
   "event_next": "Native event confirmation passed; test physical integration"
 }

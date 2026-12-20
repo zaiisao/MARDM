@@ -611,5 +611,15 @@
       "results/native_event_physical_terminal_confirmation_L.json"
     ],
     "decision_reason": "25.35% reduction with event and movement preservation on neutral-caption constructive plans. Caption-conditioned M remains required."
+  },
+  {
+    "repair": "native_event_physical_v1",
+    "decision": "rejected_caption_regression",
+    "evidence": [
+      "results/native_physical_text_M.json",
+      "results/native_physical_text_M_decomposition.json",
+      "results/native_physical_scale_screen.json"
+    ],
+    "decision_reason": "M failed bone RMS upper bound 5 mm and text lower bound -0.02 versus P0. Physical increment did not materially worsen text; event baseline has broad uncertainty."
   }
 ]

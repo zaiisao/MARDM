@@ -1,0 +1,40 @@
+{
+  "bone_rms_m": {
+    "0.0": {
+      "n": 32,
+      "mean": 0.002143495339623769,
+      "ci95": [
+        0.0019066220569129654,
+        0.002371020369355392
+      ]
+    },
+    "0.5": {
+      "n": 32,
+      "mean": 0.0021847284097020747,
+      "ci95": [
+        0.0019386298108656774,
+        0.002417994065535822
+      ]
+    },
+    "0.75": {
+      "n": 32,
+      "mean": 0.0022336995443765773,
+      "ci95": [
+        0.001975866665452486,
+        0.002477090052843778
+      ]
+    },
+    "1.0": {
+      "n": 32,
+      "mean": 0.0022963529372646008,
+      "ci95": [
+        0.0020208696489135035,
+        0.0025530270434956036
+      ]
+    }
+  },
+  "selected_scale": 1.0,
+  "rule": "Largest prespecified scale with upper 95% source-bootstrap bone RMS <=4.5mm on training calibration only.",
+  "scope": "Bone metric includes baseline temporal deviation from its median bone lengths. No text calibration or confirmation sources.",
+  "sha256": "226613fb69e0ba54dbdfc8b2b8064eedcf8c5bc29affc249f1c0388afc5898d7"
+}

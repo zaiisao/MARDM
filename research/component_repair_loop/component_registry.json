@@ -69,6 +69,11 @@
       "manifest": "repairs/native_event_v1.json",
       "evidence": "results/native_event_rollout_confirmation_J.json",
       "scope": "Constructive foot-plan timing and laterality increments at CFG1. Whole-body physical adherence remains unvalidated."
+    },
+    "native_physical_candidate": {
+      "status": "rejected_caption_regression",
+      "evidence": "results/native_physical_text_M.json",
+      "scope": "L constructive-plan success; M fails bone and text bounds. No full promotion."
     }
   },
   "physical_likelihood": {

@@ -1,0 +1,12 @@
+{
+  "question": "Do native event and physical readouts actually execute individual contact onset/release events?",
+  "panel": "32 fresh source-disjoint N test motions used only for lengths and posterior geometry; four constructive foot plans, neutral caption. Whole-body feasibility is not verified.",
+  "comparisons": [
+    "P0",
+    "native event",
+    "native event plus physical"
+  ],
+  "measurement": "Grounded iff absolute minimum support height <= 0.04 m. Match same-direction events one-to-one within 2 frames (100 ms). Missing or extra events incur 0.5 s in event error. Report contact-frame F1, event F1 and penalized event error per source, averaging plans.",
+  "screen": "Scoped event execution requires combined mean event F1 >=0.5 and mean penalized error <=0.1 s, with lower paired event F1 CI >0 vs P0 and movement margins >=0. These are provisional screening criteria.",
+  "scope": "Geometry proxy and constructive foot plans only. No independent force labels. No training."
+}

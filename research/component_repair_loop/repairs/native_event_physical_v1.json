@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "status": "candidate_pending_caption_regression",
+  "physical_checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_event_physical_calibrated.pt",
+  "physical_sha256": "b1b73358a9f85f76babd6ce95fe834e9130c2302dca681af95d6f69e0c7c33ec",
+  "event_manifest": "native_event_v1.json",
+  "scope": "Opt-in P0 CFG1 native event and terminal physical readouts. Native context unchanged. Whole-body plan execution and independent anatomy remain unverified.",
+  "evidence": [
+    "results/native_event_physical_terminal_confirmation_L.json",
+    "results/native_physical_text_M.json"
+  ]
+}

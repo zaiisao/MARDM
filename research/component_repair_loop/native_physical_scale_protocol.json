@@ -1,0 +1,7 @@
+{
+  "trigger": "Caption regression M failed bone RMS upper 5mm and text cosine lower -0.02 versus P0; original candidate remains unpromoted.",
+  "hypothesis": "A conservative physical readout scale can preserve speed gain with a bone safety margin. The bone metric has a baseline temporal-variance floor.",
+  "selection": "On disjoint training calibration cached event output only, evaluate fixed scales 0, .5, .75, 1. Choose largest nonzero with upper 95% bone RMS <=4.5mm. If none, reject this scaling approach.",
+  "confirmation": "Use previously inspected development for physical screen, then fresh source-disjoint caption panel O with original M criteria unchanged. No selection on M or O. Text remains uncalibrated.",
+  "scope": "One scalar output readout calibration. No changes to physical tolerances."
+}

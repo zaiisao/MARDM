@@ -1,0 +1,6 @@
+{
+  "trigger": "M missed bone upper bound and text lower bound. Train cached constructive-plan screen selected scale 1, so it did not resolve the mismatch on real caption/path conditions.",
+  "method": "On 32 fixed training sources generate native P0 and event outputs with matched text, posterior geometry and paths. Evaluate prespecified terminal physical scales 0, .5, .75, 1 on the same event latents. Select largest nonzero scale with bone upper 95% CI <=4.5mm, text lower CI >=-0.02 vs P0 and event, and mean sticking reduction >=10% with positive lower CI. No selection if none.",
+  "confirmation": "Fresh 128 source O with original M gates unchanged. No use of M or O for scale selection.",
+  "scope": "One conservative scale calibration, no training or tolerance modification."
+}
