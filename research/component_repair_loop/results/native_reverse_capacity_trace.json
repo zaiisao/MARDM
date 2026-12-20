@@ -1,0 +1,439 @@
+{
+  "source": "013673",
+  "steps": 50,
+  "rows": [
+    {
+      "commit": 0,
+      "t": 49,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014185698702931404,
+      "visible_mse": null
+    },
+    {
+      "commit": 0,
+      "t": 25,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014010891318321228,
+      "visible_mse": null
+    },
+    {
+      "commit": 0,
+      "t": 0,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014737376943230629,
+      "visible_mse": null,
+      "hybrid_event_error": 0.025,
+      "hybrid_event_f1": 1.0,
+      "hybrid_stick_cm_s": 5.134757995605469
+    },
+    {
+      "commit": 1,
+      "t": 49,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014132756739854813,
+      "visible_mse": null
+    },
+    {
+      "commit": 1,
+      "t": 25,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014077112078666687,
+      "visible_mse": null
+    },
+    {
+      "commit": 1,
+      "t": 0,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014757330529391766,
+      "visible_mse": null,
+      "hybrid_event_error": 0.05,
+      "hybrid_event_f1": 1.0,
+      "hybrid_stick_cm_s": 4.988564968109131
+    },
+    {
+      "commit": 2,
+      "t": 49,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.014126276597380638,
+      "visible_mse": null
+    },
+    {
+      "commit": 2,
+      "t": 25,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.013970322906970978,
+      "visible_mse": null
+    },
+    {
+      "commit": 2,
+      "t": 0,
+      "masked_tokens": 16,
+      "masked_xstart_mse": 0.01470903493463993,
+      "visible_mse": null,
+      "hybrid_event_error": 0.025,
+      "hybrid_event_f1": 1.0,
+      "hybrid_stick_cm_s": 4.8898725509643555
+    },
+    {
+      "commit": 3,
+      "t": 49,
+      "masked_tokens": 15,
+      "masked_xstart_mse": 0.023312313482165337,
+      "visible_mse": 0.02622821182012558
+    },
+    {
+      "commit": 3,
+      "t": 25,
+      "masked_tokens": 15,
+      "masked_xstart_mse": 0.02284671925008297,
+      "visible_mse": 0.02622821182012558
+    },
+    {
+      "commit": 3,
+      "t": 0,
+      "masked_tokens": 15,
+      "masked_xstart_mse": 0.020535016432404518,
+      "visible_mse": 0.02622821182012558,
+      "hybrid_event_error": 0.15000000000000002,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 12.786698341369629
+    },
+    {
+      "commit": 4,
+      "t": 49,
+      "masked_tokens": 15,
+      "masked_xstart_mse": 0.023769352585077286,
+      "visible_mse": 0.02622821182012558
+    },
+    {
+      "commit": 4,
+      "t": 25,
+      "masked_tokens": 15,
+      "masked_xstart_mse": 0.024027634412050247,
+      "visible_mse": 0.02622821182012558
+    },
+    {
+      "commit": 4,
+      "t": 0,
+      "masked_tokens": 15,
+      "masked_xstart_mse": 0.019745731726288795,
+      "visible_mse": 0.02622821182012558,
+      "hybrid_event_error": 0.3125,
+      "hybrid_event_f1": 0.3333333333333333,
+      "hybrid_stick_cm_s": 12.252519607543945
+    },
+    {
+      "commit": 5,
+      "t": 49,
+      "masked_tokens": 14,
+      "masked_xstart_mse": 0.030198920518159866,
+      "visible_mse": 0.018509894609451294
+    },
+    {
+      "commit": 5,
+      "t": 25,
+      "masked_tokens": 14,
+      "masked_xstart_mse": 0.027703607454895973,
+      "visible_mse": 0.018509894609451294
+    },
+    {
+      "commit": 5,
+      "t": 0,
+      "masked_tokens": 14,
+      "masked_xstart_mse": 0.02247750572860241,
+      "visible_mse": 0.018509894609451294,
+      "hybrid_event_error": 0.125,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 17.92963981628418
+    },
+    {
+      "commit": 6,
+      "t": 49,
+      "masked_tokens": 14,
+      "masked_xstart_mse": 0.02907823584973812,
+      "visible_mse": 0.018509894609451294
+    },
+    {
+      "commit": 6,
+      "t": 25,
+      "masked_tokens": 14,
+      "masked_xstart_mse": 0.029001101851463318,
+      "visible_mse": 0.018509894609451294
+    },
+    {
+      "commit": 6,
+      "t": 0,
+      "masked_tokens": 14,
+      "masked_xstart_mse": 0.02309350296854973,
+      "visible_mse": 0.018509894609451294,
+      "hybrid_event_error": 0.07500000000000001,
+      "hybrid_event_f1": 1.0,
+      "hybrid_stick_cm_s": 17.396644592285156
+    },
+    {
+      "commit": 7,
+      "t": 49,
+      "masked_tokens": 13,
+      "masked_xstart_mse": 0.028588254004716873,
+      "visible_mse": 0.015447630546987057
+    },
+    {
+      "commit": 7,
+      "t": 25,
+      "masked_tokens": 13,
+      "masked_xstart_mse": 0.027836324647068977,
+      "visible_mse": 0.015447630546987057
+    },
+    {
+      "commit": 7,
+      "t": 0,
+      "masked_tokens": 13,
+      "masked_xstart_mse": 0.023532487452030182,
+      "visible_mse": 0.015447630546987057,
+      "hybrid_event_error": 0.3125,
+      "hybrid_event_f1": 0.3333333333333333,
+      "hybrid_stick_cm_s": 17.169876098632812
+    },
+    {
+      "commit": 8,
+      "t": 49,
+      "masked_tokens": 12,
+      "masked_xstart_mse": 0.02687232755124569,
+      "visible_mse": 0.014920396730303764
+    },
+    {
+      "commit": 8,
+      "t": 25,
+      "masked_tokens": 12,
+      "masked_xstart_mse": 0.026063669472932816,
+      "visible_mse": 0.014920396730303764
+    },
+    {
+      "commit": 8,
+      "t": 0,
+      "masked_tokens": 12,
+      "masked_xstart_mse": 0.020057257264852524,
+      "visible_mse": 0.014920396730303764,
+      "hybrid_event_error": 0.275,
+      "hybrid_event_f1": 0.6666666666666666,
+      "hybrid_stick_cm_s": 12.192192077636719
+    },
+    {
+      "commit": 9,
+      "t": 49,
+      "masked_tokens": 11,
+      "masked_xstart_mse": 0.026189859956502914,
+      "visible_mse": 0.015137845650315285
+    },
+    {
+      "commit": 9,
+      "t": 25,
+      "masked_tokens": 11,
+      "masked_xstart_mse": 0.025058280676603317,
+      "visible_mse": 0.015137845650315285
+    },
+    {
+      "commit": 9,
+      "t": 0,
+      "masked_tokens": 11,
+      "masked_xstart_mse": 0.020123491063714027,
+      "visible_mse": 0.015137845650315285,
+      "hybrid_event_error": 0.2875,
+      "hybrid_event_f1": 0.6666666666666666,
+      "hybrid_stick_cm_s": 12.082009315490723
+    },
+    {
+      "commit": 10,
+      "t": 49,
+      "masked_tokens": 10,
+      "masked_xstart_mse": 0.026224976405501366,
+      "visible_mse": 0.016836462542414665
+    },
+    {
+      "commit": 10,
+      "t": 25,
+      "masked_tokens": 10,
+      "masked_xstart_mse": 0.025418097153306007,
+      "visible_mse": 0.016836462542414665
+    },
+    {
+      "commit": 10,
+      "t": 0,
+      "masked_tokens": 10,
+      "masked_xstart_mse": 0.019024593755602837,
+      "visible_mse": 0.016836462542414665,
+      "hybrid_event_error": 0.2875,
+      "hybrid_event_f1": 0.6666666666666666,
+      "hybrid_stick_cm_s": 12.076799392700195
+    },
+    {
+      "commit": 11,
+      "t": 49,
+      "masked_tokens": 8,
+      "masked_xstart_mse": 0.028247520327568054,
+      "visible_mse": 0.01647251844406128
+    },
+    {
+      "commit": 11,
+      "t": 25,
+      "masked_tokens": 8,
+      "masked_xstart_mse": 0.027514711022377014,
+      "visible_mse": 0.01647251844406128
+    },
+    {
+      "commit": 11,
+      "t": 0,
+      "masked_tokens": 8,
+      "masked_xstart_mse": 0.020893316715955734,
+      "visible_mse": 0.01647251844406128,
+      "hybrid_event_error": 0.2875,
+      "hybrid_event_f1": 0.6666666666666666,
+      "hybrid_stick_cm_s": 12.355819702148438
+    },
+    {
+      "commit": 12,
+      "t": 49,
+      "masked_tokens": 7,
+      "masked_xstart_mse": 0.02874463051557541,
+      "visible_mse": 0.0162406824529171
+    },
+    {
+      "commit": 12,
+      "t": 25,
+      "masked_tokens": 7,
+      "masked_xstart_mse": 0.02830648049712181,
+      "visible_mse": 0.0162406824529171
+    },
+    {
+      "commit": 12,
+      "t": 0,
+      "masked_tokens": 7,
+      "masked_xstart_mse": 0.021488407626748085,
+      "visible_mse": 0.0162406824529171,
+      "hybrid_event_error": 0.3583333333333334,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 12.393633842468262
+    },
+    {
+      "commit": 13,
+      "t": 49,
+      "masked_tokens": 6,
+      "masked_xstart_mse": 0.026244526728987694,
+      "visible_mse": 0.016248157247900963
+    },
+    {
+      "commit": 13,
+      "t": 25,
+      "masked_tokens": 6,
+      "masked_xstart_mse": 0.026279425248503685,
+      "visible_mse": 0.016248157247900963
+    },
+    {
+      "commit": 13,
+      "t": 0,
+      "masked_tokens": 6,
+      "masked_xstart_mse": 0.021323468536138535,
+      "visible_mse": 0.016248157247900963,
+      "hybrid_event_error": 0.3583333333333334,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 12.246639251708984
+    },
+    {
+      "commit": 14,
+      "t": 49,
+      "masked_tokens": 4,
+      "masked_xstart_mse": 0.0273972749710083,
+      "visible_mse": 0.016245489940047264
+    },
+    {
+      "commit": 14,
+      "t": 25,
+      "masked_tokens": 4,
+      "masked_xstart_mse": 0.026775844395160675,
+      "visible_mse": 0.016245489940047264
+    },
+    {
+      "commit": 14,
+      "t": 0,
+      "masked_tokens": 4,
+      "masked_xstart_mse": 0.02270611748099327,
+      "visible_mse": 0.016245489940047264,
+      "hybrid_event_error": 0.3583333333333334,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 11.710349082946777
+    },
+    {
+      "commit": 15,
+      "t": 49,
+      "masked_tokens": 3,
+      "masked_xstart_mse": 0.02991722896695137,
+      "visible_mse": 0.0159376859664917
+    },
+    {
+      "commit": 15,
+      "t": 25,
+      "masked_tokens": 3,
+      "masked_xstart_mse": 0.02963477000594139,
+      "visible_mse": 0.0159376859664917
+    },
+    {
+      "commit": 15,
+      "t": 0,
+      "masked_tokens": 3,
+      "masked_xstart_mse": 0.025438649579882622,
+      "visible_mse": 0.0159376859664917,
+      "hybrid_event_error": 0.3583333333333334,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 11.690357208251953
+    },
+    {
+      "commit": 16,
+      "t": 49,
+      "masked_tokens": 1,
+      "masked_xstart_mse": 0.011676930822432041,
+      "visible_mse": 0.018039824441075325
+    },
+    {
+      "commit": 16,
+      "t": 25,
+      "masked_tokens": 1,
+      "masked_xstart_mse": 0.012770787812769413,
+      "visible_mse": 0.018039824441075325
+    },
+    {
+      "commit": 16,
+      "t": 0,
+      "masked_tokens": 1,
+      "masked_xstart_mse": 0.013076230883598328,
+      "visible_mse": 0.018039824441075325,
+      "hybrid_event_error": 0.3583333333333334,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 11.741575241088867
+    },
+    {
+      "commit": 17,
+      "t": 49,
+      "masked_tokens": 1,
+      "masked_xstart_mse": 0.011820487678050995,
+      "visible_mse": 0.018039824441075325
+    },
+    {
+      "commit": 17,
+      "t": 25,
+      "masked_tokens": 1,
+      "masked_xstart_mse": 0.012678519822657108,
+      "visible_mse": 0.018039824441075325
+    },
+    {
+      "commit": 17,
+      "t": 0,
+      "masked_tokens": 1,
+      "masked_xstart_mse": 0.013178751803934574,
+      "visible_mse": 0.018039824441075325,
+      "hybrid_event_error": 0.3583333333333334,
+      "hybrid_event_f1": 0.5,
+      "hybrid_stick_cm_s": 11.704808235168457
+    }
+  ],
+  "scope": "Actual native reverse predictions on one training source. Intermediate decoded hybrids retain native committed tokens and use current predicted xstart for masked tokens."
+}

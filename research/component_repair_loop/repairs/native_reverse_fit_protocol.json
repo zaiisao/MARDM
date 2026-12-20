@@ -1,0 +1,7 @@
+{
+ "motivation": "The one-source decoded fit produced a good first native clean prediction but later MAR commitments degraded it. Oracle visible context improved motion MSE without rescuing event timing.",
+ "intervention": "Fit only the diffusion MLP on detached actual native reverse inputs at early, middle and final steps, with decoded hybrid motion, velocity, contact height and latent targets from the same training source. Retain sampled committed tokens when computing physical loss.",
+ "budget": "12 native seed trajectories, 400 updates, AdamW 1e-5, frozen transformer and AE.",
+ "evaluation": "Three new noise seeds, complete native DDPM and 18 MAR passes. Require event error <= 0.1 s, F1 >= 0.5, no speed or penetration regression, and at least 90% root travel and swing relative to starting fit.",
+ "scope": "Single-source capacity only. No held-out source claim or production promotion."
+}

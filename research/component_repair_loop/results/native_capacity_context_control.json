@@ -1,0 +1,69 @@
+{
+  "source": "013673",
+  "cases": [
+    {
+      "seed": 301,
+      "native": {
+        "event_error_s": 0.3583333333333334,
+        "event_f1": 0.5,
+        "stick_cm_s": 11.704808235168457,
+        "root_travel_m": 0.5832490921020508,
+        "swing_m_s": 1.3798768520355225,
+        "penetration_m": 0.04234375059604645,
+        "motion_mse": 0.06278657168149948
+      },
+      "reference_visible": {
+        "event_error_s": 0.3583333333333334,
+        "event_f1": 0.5,
+        "stick_cm_s": 7.312417030334473,
+        "root_travel_m": 0.5773802995681763,
+        "swing_m_s": 1.4101866483688354,
+        "penetration_m": 0.055695995688438416,
+        "motion_mse": 0.0170286912471056
+      }
+    },
+    {
+      "seed": 302,
+      "native": {
+        "event_error_s": 0.4,
+        "event_f1": 0.2,
+        "stick_cm_s": 10.571495056152344,
+        "root_travel_m": 0.5676876902580261,
+        "swing_m_s": 1.4830825328826904,
+        "penetration_m": 0.047925710678100586,
+        "motion_mse": 0.03283391520380974
+      },
+      "reference_visible": {
+        "event_error_s": 0.39375000000000004,
+        "event_f1": 0.4,
+        "stick_cm_s": 8.1944580078125,
+        "root_travel_m": 0.573864758014679,
+        "swing_m_s": 1.5219544172286987,
+        "penetration_m": 0.051601067185401917,
+        "motion_mse": 0.015343514271080494
+      }
+    },
+    {
+      "seed": 303,
+      "native": {
+        "event_error_s": 0.39375000000000004,
+        "event_f1": 0.4,
+        "stick_cm_s": 10.7100248336792,
+        "root_travel_m": 0.5228772759437561,
+        "swing_m_s": 1.2797818183898926,
+        "penetration_m": 0.049733445048332214,
+        "motion_mse": 0.07905705273151398
+      },
+      "reference_visible": {
+        "event_error_s": 0.39375000000000004,
+        "event_f1": 0.4,
+        "stick_cm_s": 7.2961626052856445,
+        "root_travel_m": 0.5535054802894592,
+        "swing_m_s": 1.4824858903884888,
+        "penetration_m": 0.05326508730649948,
+        "motion_mse": 0.01714744232594967
+      }
+    }
+  ],
+  "scope": "Oracle reference visible tokens are supplied only to the transformer; committed output tokens remain sampled. This is a causal diagnostic, not native generation."
+}
