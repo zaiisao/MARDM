@@ -1121,5 +1121,14 @@
     "evidence": "results/native_teacher_full_schedule.json",
     "decision_reason": "Source 009240 reached 12\u201321 cm/s sticking and 8\u2013150 ms timing. Retain latent-only candidate for scoped source-disjoint diagnostic only.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_teacher_source_transfer",
+    "decision": "rejected_development",
+    "target": "Source-disjoint transfer of latent-only native fit",
+    "implementation": "native_teacher_source_transfer.py",
+    "evidence": "results/native_teacher_source_transfer.json",
+    "decision_reason": "On six source-disjoint training motions, sticking decreased 45.5 cm/s but root travel fell 1.01 m, with no clear timing or F1 gain. Reject movement suppression. These sources are disjoint from the two fits only.",
+    "rollback": "Original P0/P3 remains integrated baseline"
   }
 ]

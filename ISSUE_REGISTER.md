@@ -469,3 +469,7 @@ A native one/two-source capacity ladder improved reconstruction but failed conta
 A single-source native capacity screen passed after explicit root preservation, on three noise seeds. This does not close CC-03, PE-01–04 or TE-01. No production promotion.
 
 Single-source native capacity passed, but transfer to two additional sources failed event and root preservation checks. Existing issue closure criteria remain unmet.
+
+### Component repair loop native transfer update
+
+The two-source latent imitation candidate failed source-disjoint movement preservation. Six source-disjoint training motions showed −1.01 m root travel [−1.39, −0.72] despite lower sticking. No generator promotion or issue closure. Geometry comparisons retain SMPL as the anatomical reference and learned geometry as an effective observation variable. See research/component_repair_loop/REPORT.md.

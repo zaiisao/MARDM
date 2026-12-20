@@ -423,3 +423,7 @@ Direct latent imitation improved both training sources under native generation. 
 ### Full schedule control
 
 Full-schedule imitation did not improve the joint screen. Source 009240 reached 12–21 cm/s sticking and 8–150 ms timing. Reject. Evaluate the earlier latent-only candidate on six other coherent training sources as a source-disjoint diagnostic, with matched P0 and no training.
+
+### Source-disjoint transfer of latent imitation
+
+On six other coherent training sources, with two matched noise seeds averaged per source, the candidate changed sticking by −45.47 [−99.88, −9.45] cm/s and root travel by −1.01 [−1.39, −0.72] m versus P0. Swing changed −0.26 [−0.89, 0.36] m/s and event F1 +0.061 [−0.136, 0.264]. The reduction in sticking fails the movement-preservation screen. These sources were excluded from the two-source fit, but are not an untouched validation set. No generator repair is promoted.

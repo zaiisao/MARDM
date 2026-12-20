@@ -125,3 +125,5 @@ Reject the isolated head fit on 009240. Test contact-facing adaptation with the 
 Reject isolated contact-facing adaptation for source 009240. Timing, sticking and swing fail the preregistered screen.
 
 Retain the original geometry deployment configuration. Matched generation and binary-loading comparisons show functional trade-offs, while anatomical divergence is substantial. Next test source 009240 under full-mask exact-target fitting before native reverse fitting.
+
+Reject the latent-only candidate for deployment. Six source-disjoint training motions showed substantial root suppression despite lower sticking. Preserve P0/P3 and all scoped prior repairs.
