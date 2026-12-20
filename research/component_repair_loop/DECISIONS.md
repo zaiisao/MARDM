@@ -129,3 +129,5 @@ Retain the original geometry deployment configuration. Matched generation and bi
 Reject the latent-only candidate for deployment. Six source-disjoint training motions showed substantial root suppression despite lower sticking. Preserve P0/P3 and all scoped prior repairs.
 
 Accept the loading-prior tilt only as an opt-in binary-loading model on the inspected sensor domain. Reject native generation integration because fixed-plan sticking worsens. Check sampled-plan feasibility on recorded motions.
+
+The shared diffusion-head adaptation improves native paired timing response on 24 development sources by 0.078 [0.037,0.125], but absolute response remains low and root noninferiority is uncertain. Penetration increases 3.1 [0.6,5.9] mm. Do not promote. Expand the identical evaluation to 128 development sources without changing the candidate or thresholds.
