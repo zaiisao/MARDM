@@ -819,5 +819,15 @@
       "results/native_structured_root_contract_development.json"
     ],
     "decision_reason": "Copying horizontal root channels reduced development root error to 3.77 mm and non-contact error to 3.12 mm. Bone error remained 3.64 mm above 3 mm. A fixed bone-length contract is tested separately."
+  },
+  {
+    "repair": "native_structured_bone_contract",
+    "decision": "native_confirmation_pass_scoped_pending_caption",
+    "evidence": [
+      "results/native_structured_bone_contract_development.json",
+      "results/native_structured_bone_native_development.json",
+      "results/native_structured_bone_native_confirmation_P.json"
+    ],
+    "decision_reason": "Fresh P native constructive plans: F1 +0.282, event error -0.172 s, speed ratio 1.032 [1.011,1.057], root 4.39 mm, bone roundoff. Caption and prior checks remain required."
   }
 ]

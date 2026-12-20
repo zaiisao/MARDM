@@ -455,3 +455,5 @@ A scoped binary loading sequence readout improves official-test sequence NLL, bu
 Ground-reference calibration improved sensor loading but missed its control-relative confirmation bound. Expanded native readout failed root/bone preservation. G3, G6, G8 and existing issue closure criteria remain open.
 
 Native-head calibration failed after a decoded physical fit despite an in-sample pass. The source-transfer gap leaves CC-03, PE-01–04 and TE-01 open. Fixed-path posterior and generated physical factors agree numerically on the synthetic parity contract, which does not establish real-data calibration. A single expanded training-panel check is in progress.
+
+A decoded structured readout with horizontal-root and bone-length contracts improved constructive-plan native timing on P. The speed ratio was 1.032 with upper CI 1.057. This is scoped output behavior, not intrinsic denoiser learning. CC-03, PE-01–04 and TE-01 remain open pending caption and text-prior checks.

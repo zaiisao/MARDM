@@ -1,0 +1,692 @@
+{
+  "artifacts": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_structured_expanded_fit.pt",
+      "bytes": 1566517,
+      "sha256": "b40d0dce1eda00d102669cf7e2a4fc8cb190cd52d8e1d6815436f13cda00e7bf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_physical_fit.pt",
+      "bytes": 3688331,
+      "sha256": "62cb41789f729b0312cbdce396d989703a1a2f49a31b68ab143bc928621bbaf9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_fit.pt",
+      "bytes": 3688204,
+      "sha256": "c94812533798918a600259f15c456f5e72a7fd6bbfcd35c69f0891c7e9d55484"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_scale_prepared.pt",
+      "bytes": 78688973,
+      "sha256": "d69cd93f30c99681a6c400fdde41cee4d1ed81c37fbd66f36afbbcc3ab29d57f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_oracle_scale_fit.pt",
+      "bytes": 1566468,
+      "sha256": "8cbbc94ed6be67904d32f0bee5b60a0123500d775b212fa2a400a64d7c44ea08"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0000.pt",
+      "bytes": 8005731,
+      "sha256": "2f5d1ecdbc305924e21e21073ebc9dc7621257b110a21014f73d421f962fa642"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0004.pt",
+      "bytes": 8005731,
+      "sha256": "c793f85b5908ff0abc8f1bef350aae0c4d646e0d256d4df8ba184dcb391709e0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0008.pt",
+      "bytes": 8005731,
+      "sha256": "ef5d6a32bb33a79fcc7514197a21fbfeed37b1cdcc266b5fe7a30d86ab8c4442"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0012.pt",
+      "bytes": 8005731,
+      "sha256": "021fcec2b365f9a4fdae16f4be5c215790c09cfd3263962a4b6b1e06a520c138"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0016.pt",
+      "bytes": 8005731,
+      "sha256": "3c2e9a7f567d581e0b9fe664d8527db2659c11ba78a4d4fd8264c3c1e32b38ed"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0020.pt",
+      "bytes": 8005731,
+      "sha256": "d858a6d3711ebd3fdda65a18de89bfb1a0333b95d036508ff2ac84f63f2a3e05"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0024.pt",
+      "bytes": 8005731,
+      "sha256": "2f5d5fcd555877f58b9e1d83d5b6a5a7ae8820951b8a2ae679214f46e07e79e3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0028.pt",
+      "bytes": 8005731,
+      "sha256": "852bb4a31b02bdc5c70f94c7e4a1156bc25394f8f1989b5da978f14d19a0177a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0032.pt",
+      "bytes": 8005731,
+      "sha256": "1fff36f584314922b67d0cc96aa459259fb179245d129833032b5e29a8d05568"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0036.pt",
+      "bytes": 8005731,
+      "sha256": "43b98f740960efe3537d865e6e1a7a0639b7b5a5cfd1264e02ff4e2e250fd4ab"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0040.pt",
+      "bytes": 8005731,
+      "sha256": "135c73b1c7070438f3c712e319118039c3966df5659afa1a9162f6a75852cbcf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0044.pt",
+      "bytes": 8005731,
+      "sha256": "fad68a2bf3fce80dab2a961359e6428999933a27d5cb0fd60cb51f619096dac3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0048.pt",
+      "bytes": 8005731,
+      "sha256": "2f36eb45c5139406da5271f42c37ea29a84ecbbc842a03179353fb4c4817f06a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0052.pt",
+      "bytes": 8005731,
+      "sha256": "f38315fc85e421d682b908f646dafbbbf800fd6819a84ca5e78ca5d8655e01b4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0056.pt",
+      "bytes": 8005731,
+      "sha256": "a153c1f519604af8a9e7fbe899b52ec0f5dc0b96ad90db8fa41934127fc456ea"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0060.pt",
+      "bytes": 8005731,
+      "sha256": "3febc249844a696fc8f808f9a9b7c086e04f0ca0829aea36ad6af28c97f796d7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0064.pt",
+      "bytes": 8005731,
+      "sha256": "376a0996b198b10a4057e7d093ea8f65fd9877a8d6a82db3c7fec309a8594428"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0068.pt",
+      "bytes": 8005731,
+      "sha256": "092ff21f302d653d676a85bd069934d3b0b357606b553e6125bf5a16f6f2d7f8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0072.pt",
+      "bytes": 8005731,
+      "sha256": "6028bbac9a7e3316adad203e8bffe8a5665e7093d8a9f471e8cb6fdff7c1e406"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0076.pt",
+      "bytes": 8005731,
+      "sha256": "fa6a880f07ec3cf899aeac2a1c8650f9c6bdf5a619448e1da96551601e6a34c4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0080.pt",
+      "bytes": 8005731,
+      "sha256": "e2aa3eb65f462f13eb0fb9d858e3749c1ea9cae01b9ad769b6b2cf6dab125264"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0084.pt",
+      "bytes": 8005731,
+      "sha256": "390afab04b6afc7d672aeadd376d8f25ffacfc4da5e812919576b013577e9aab"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0088.pt",
+      "bytes": 8005731,
+      "sha256": "64012d11b50eee447275f78e684e2bd72c59c623a7d0db4957d18f510e90bc6f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0092.pt",
+      "bytes": 8005731,
+      "sha256": "ccfa1255f9ca5f51c95005fd4b97cee0dda5966aae4794c5fedb0e4ee637e73b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0096.pt",
+      "bytes": 8005731,
+      "sha256": "1a49d65fcd246c856d400ab67eefafc6fc0c06cc99bfb62b3a6ce4d732c3db51"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0100.pt",
+      "bytes": 8005731,
+      "sha256": "9897f5f122256fd48bdf3b35d9654a50b7f940274d7ac9277f49d297b6d39a23"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0104.pt",
+      "bytes": 8005731,
+      "sha256": "2404d851067b9acf002425e0e1d37cd9806db6ca58d53f1fa90777db7558ca54"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0108.pt",
+      "bytes": 8005731,
+      "sha256": "9fbdc9a910bcef39a057a89b09293355a0c82134e3157a0e517f4c463f5027fb"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0112.pt",
+      "bytes": 8005731,
+      "sha256": "0b9f86c27cf0b1d2dfc2077d352a3ba13680ee6e22502c0a737762ed54b6d7a6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0116.pt",
+      "bytes": 8005731,
+      "sha256": "0d1e9c41aa4589056e0305866482a76b5a70384d9ffff388e3ee0d5aa2f5994d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0120.pt",
+      "bytes": 8005731,
+      "sha256": "50693fd78c150e1ad8b3ffaa4d9a8ee2a14b99d11966d495a8a6f29c7ce18493"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0124.pt",
+      "bytes": 8005731,
+      "sha256": "a36eb9047e7d09114a767fbcdeb3eae52983c9ef666595a9acda65d813abeebc"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0128.pt",
+      "bytes": 8005731,
+      "sha256": "b31f35e5633db91d22153ac5c68ef3171b748b0ea7030ed699d90ef11ae720ac"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0132.pt",
+      "bytes": 8005731,
+      "sha256": "5fa5935e5b90ddbc38550c515268cdda011c6307d1932deab58727639dba6ef9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0136.pt",
+      "bytes": 8005731,
+      "sha256": "0638b17c26a7d6ef8330901614366467c0c00edfd9f6f1b0f8251b74b6d4494c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0140.pt",
+      "bytes": 8005731,
+      "sha256": "4bca644cd5d49384363d2e9ae38fb8d0045541e0dc1078da5832e1e10f1f2f6e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0144.pt",
+      "bytes": 8005731,
+      "sha256": "98866d2c109190ad8b9ba3b35d7ed044fca2f6ffcf68d34bcbf70acd8c2d3875"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0148.pt",
+      "bytes": 8005731,
+      "sha256": "8be82916e59bc42e941ec2f03cb1becb1df30001e5d140f4c888725007725e5e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0152.pt",
+      "bytes": 8005731,
+      "sha256": "170b995eb8e4cae9ddc19a9b3173a2ebbd1768fe76e2438fe03a1e79ac3c2ae7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0156.pt",
+      "bytes": 8005731,
+      "sha256": "3e5fae13bc53b9dbf61b2b42ef032934aafff80bd2f55033c4b1c9f77b188ea6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0160.pt",
+      "bytes": 8005731,
+      "sha256": "323e41a9eb6faf0e0040b0cdd9a28f2a202a414d0c3814b21c2c57c8873948ac"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0164.pt",
+      "bytes": 8005731,
+      "sha256": "e6308fb2879110feced16a8c210d14ba1d41726181c1f901517a47cf3f3ea765"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0168.pt",
+      "bytes": 8005731,
+      "sha256": "625d266a935a10dba018d828c65b07f80e8e29b04e60a08950e47cfc7eb2930d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0172.pt",
+      "bytes": 8005731,
+      "sha256": "56efdeccb579f8cf58fd9f40cfed56465d955ca4b6531116c1e44ec6cc560ad3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0176.pt",
+      "bytes": 8005731,
+      "sha256": "b23e38c921b648eec00d485fab3e10802815bf10ed35906102039e211d34ec7a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0180.pt",
+      "bytes": 8005731,
+      "sha256": "b7af47a0388b4eb34d1f771ce490339a9b4b818fbc2c0a24c2e901755c0f6ee3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0184.pt",
+      "bytes": 8005731,
+      "sha256": "83a5b5c7b6526971f94a8fceb401063a9872ed1c1164f5597c665ae89bf91c14"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0188.pt",
+      "bytes": 8005731,
+      "sha256": "46bb5fa163eeb50d8c91fa2c5767154e383d7235e4762bc8459db103947bb8c1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0192.pt",
+      "bytes": 8005731,
+      "sha256": "dd029decbe2d1248f1b80128990f86e32c5135333877cfe1e6026a39d28490c5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0196.pt",
+      "bytes": 8005731,
+      "sha256": "d6755c5bf8e91e4bb0187ba29882746f4a3f7b80e67549d5e71a425cb2dc40fd"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0200.pt",
+      "bytes": 8005731,
+      "sha256": "79da3afb88a258210267861210ed6d1d3224f7c234f44d99854be39da22b0c5c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0204.pt",
+      "bytes": 8005731,
+      "sha256": "fd2ca832d0d60eb07a94ca9c2ca893fe2e1bb77a299d4312ef5e3d749ae601e0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0208.pt",
+      "bytes": 8005731,
+      "sha256": "04751dce5431b729aa59e8d4c31a5f0850fcc5d436b833a3260955511f70555c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0212.pt",
+      "bytes": 8005731,
+      "sha256": "3c8b6956b82811a53091348064790688f72aca46384c5e84f2ebedba929368c2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0216.pt",
+      "bytes": 8005731,
+      "sha256": "81f907ff17191815c011a89fc4ea05231f0689b6612460ef95ddce4a07ca4a06"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0220.pt",
+      "bytes": 8005731,
+      "sha256": "992577e849ca69523302536592f5b63334566c82790dc723ed731340f6d7cab0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0224.pt",
+      "bytes": 8005731,
+      "sha256": "31457f13d7a5f73e22997e6ccdf452051f50822875bdd329c68bb2c231927fb4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0228.pt",
+      "bytes": 8005731,
+      "sha256": "ad9ee4e2bf102ae0afb87489f33dea5c8842830cc7f04062052d75a0debe291e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0232.pt",
+      "bytes": 8005731,
+      "sha256": "3e25f09faef234f8b80f86d57b3288ebbd385a3338084eb7dfb3ec7310fddb22"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0236.pt",
+      "bytes": 8005731,
+      "sha256": "865bbc603eb416f05a931703d873f4c93107d0410f64936a3cde6fe7b943ed0b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0240.pt",
+      "bytes": 8005731,
+      "sha256": "3b50f3a2d2fa238e4e961653677182d9bea9894577b414fb58a979ee910ea905"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0244.pt",
+      "bytes": 8005731,
+      "sha256": "2d75217229841ffa1911f03e941008228590fcbeebdcc633ab51fd50ab3252f7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0248.pt",
+      "bytes": 8005731,
+      "sha256": "85abad7d5e79718836a9591032c61e3e88bf9ceb01936efd7574e81353b70177"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0252.pt",
+      "bytes": 8005731,
+      "sha256": "30b5075467be9a0b045d8a7b7f84e6f58400d4173845fe19ad67eb678a310cb1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0256.pt",
+      "bytes": 8005731,
+      "sha256": "19bccb3ae7ef07118602498e3b23ddb3f378db92bdd3ffad3838e8cc103e2c9d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0260.pt",
+      "bytes": 8005731,
+      "sha256": "edfe54a5491566b03ab00b637b8b3f43bc5c5092f1df6b909793f5fe1612255c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0264.pt",
+      "bytes": 8005731,
+      "sha256": "911f62e02027b2278877559c7ff6496491ade873f0195d0ff44c9f13472dade5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0268.pt",
+      "bytes": 8005731,
+      "sha256": "29a4ca7da5c22e3a336acd90e0d4454dab70ffcc4c21b1a00cb259a93f66928b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0272.pt",
+      "bytes": 8005731,
+      "sha256": "a741103a2977cb322b50a68ce7ab917cdb815ac3ea2def2012fed08dca02edf1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0276.pt",
+      "bytes": 8005731,
+      "sha256": "f9d6f32ce4418cbbb8ad620e8c2d7740c7dc804bea5d946255854c164689e4b1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0280.pt",
+      "bytes": 8005731,
+      "sha256": "8fea3001a3647783baecac2d2a09859c48adda4358a49bda7e4490ead8a6bc4e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0284.pt",
+      "bytes": 8005731,
+      "sha256": "35b92498721b09b98389f774da163bdd19c74373b0d39ba316a98e951a82e6a3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0288.pt",
+      "bytes": 8005731,
+      "sha256": "a47b4a09bcec72379563054b68881c92fdc31fc1d9c31d5161b4db88db8b22b6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0292.pt",
+      "bytes": 8005731,
+      "sha256": "6a66317b88837a9e44cfe3b7400f31940827e7fcec6c5a0f86d82401aff367a1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0296.pt",
+      "bytes": 8005731,
+      "sha256": "2ce18ee9b9c2ab66cac792730b17dae59d7da405a3a434f40f64c68755b82a42"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0300.pt",
+      "bytes": 8005731,
+      "sha256": "df9e9c2472b920b501445786466b79440d26ee51b901cf785034dbec7dcfdbd0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0304.pt",
+      "bytes": 8005731,
+      "sha256": "e1dd1da2fd3ddd5c5e3f664ce28af842f62bf17225f26ae16aebcde821e71bd6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0308.pt",
+      "bytes": 8005731,
+      "sha256": "ec3a3aebd06f00d33b1749841ab0c313aaf85a4abb2d52f9977e97f40f82f9a6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0312.pt",
+      "bytes": 8005731,
+      "sha256": "7b4217574b8be61d5f3fe7a850f71f80ab333f0f940a3107da9fb0f52717f198"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0316.pt",
+      "bytes": 8005731,
+      "sha256": "0057712e7a7a03c3a85b4090cb8a800b7bd606414b681b0e8f8be73c5653339c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0320.pt",
+      "bytes": 8005731,
+      "sha256": "0e26aca34c5ac0c7def2e8d1509aea874452d8a620e31e9d437a7153a538d31d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0324.pt",
+      "bytes": 8005731,
+      "sha256": "38c02852d00695d919bf39b9e54065926c25fc799cecff3a0cc8ed00137bdbfe"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0328.pt",
+      "bytes": 8005731,
+      "sha256": "30488ab338cb88cde1e3ac9b93911b0503362847013707a9cb64c630b10575ab"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0332.pt",
+      "bytes": 8005731,
+      "sha256": "bb20623ab6957d8bcad02bf9c4b161fc552378e191747539bbdf80a89e4bac7b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0336.pt",
+      "bytes": 8005731,
+      "sha256": "1606e68bff189fd6044884cafbc07090f4b03b78d613ffd33e05b0ad68cf1abd"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0340.pt",
+      "bytes": 8005731,
+      "sha256": "5159f15a121785d140f3fd954dc8c4831972e7c0aedce7ef1a284d66ca7dbb62"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0344.pt",
+      "bytes": 8005731,
+      "sha256": "1aa35e3bf22df6e25117159e4af17a52de5518b4cc4388cb33fc4c47e6bcea07"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0348.pt",
+      "bytes": 8005731,
+      "sha256": "0877649e8fb7c950bbed540441ad7be3d2ce9855bbad42f23ef3ab4ee71d091b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0352.pt",
+      "bytes": 8005731,
+      "sha256": "549ec66928b679f19dccc35d5a09780ed58b3b642597850d3fb959cfade932f5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0356.pt",
+      "bytes": 8005731,
+      "sha256": "06f17a4b6397eec785279c10e4a669b27fe5e09628d5db4b890d3fbfc724c402"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0360.pt",
+      "bytes": 8005731,
+      "sha256": "526ec66c159adfad3b08860978bda2a573fdad4b80a0c3c30362b7e5437cf5d1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0364.pt",
+      "bytes": 8005731,
+      "sha256": "fbbec9af2054ea8947c0228b41d150a29266c7bfec049cf25b563349ad110397"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0368.pt",
+      "bytes": 8005731,
+      "sha256": "0fe22c51cb55f84cf980c7c5810bf7ea2d88861283916030bb0f473e02cd4db1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0372.pt",
+      "bytes": 8005731,
+      "sha256": "e0659721a3a28de48f201b1b263bdcc219f8b9a5183770a2dd9ca5bda33264ec"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0376.pt",
+      "bytes": 8005731,
+      "sha256": "3bdd6f1026dfa848995d4686376e94460fdbb827e40413d10ce5545eed657454"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_extra/0380.pt",
+      "bytes": 8005731,
+      "sha256": "3a4914b1e69d7c725260ec23c9a35c3806da50d7ec5995fa9c63547e716ff498"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0000.pt",
+      "bytes": 5620941,
+      "sha256": "546065e25e3f8e7ed5d79292af3c6eeed462904130d9e71581f930e4fd432df2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0004.pt",
+      "bytes": 5620941,
+      "sha256": "7524d3b39f7ca8eb2b7714f6747602e39ad4f60a93a873c87e1a0b01035382af"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0008.pt",
+      "bytes": 5620941,
+      "sha256": "0bbf4c680364eaa14f6a08f4abc5bb5827b2664847737096db420dccb871bb15"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0012.pt",
+      "bytes": 5620941,
+      "sha256": "2d6334f9094e6bed2ed9e16a51b84a3f129c9738a62a8c90d2f55f3965b75565"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0016.pt",
+      "bytes": 5620941,
+      "sha256": "c77a5567619d29b51203d93451fdb7c334bcd247ea18a554d9bad57e7a8193ba"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0020.pt",
+      "bytes": 5620941,
+      "sha256": "94f51a08c015ad1d7f9a881d72166a4faf5b112a8e7f5ae84a9b37bbd4623053"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0024.pt",
+      "bytes": 5620941,
+      "sha256": "47ad2c28bb0856d6b20cb1a1512713742411e5b1edf71e1a9f810d2ec63345c9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0028.pt",
+      "bytes": 5620941,
+      "sha256": "e4bc1b4b9baa4e8ff9b8a348412c82cf2d6598bd8a9b91e95575b74a4018aa49"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0032.pt",
+      "bytes": 5620941,
+      "sha256": "d75c8e1687f0652049e186b52f41be1e81f1de1aebe754eeb8d09a2bf321821a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0036.pt",
+      "bytes": 5620941,
+      "sha256": "8a8005b8753a65454a559604b1239d0159de21079d6fea2efe273241b6287ef4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0040.pt",
+      "bytes": 5620941,
+      "sha256": "10da29c576c9206af912daf7d616adfd72cfd43ad1be795f930ca432de23b380"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0044.pt",
+      "bytes": 5620941,
+      "sha256": "400aba8ed451ac624cd5ec253b31b9f8ad6f4592f5f37526f92df9da33dab423"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0048.pt",
+      "bytes": 5620941,
+      "sha256": "48785524e1d86e3987b37a79b238d3e4790cbd8e1d96879db75b669c39cfa146"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0052.pt",
+      "bytes": 5620941,
+      "sha256": "b596f707eaaac3bd370c2ca69e5e70cd2d463f33db0de5911dd349bb604cc967"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0056.pt",
+      "bytes": 5620941,
+      "sha256": "e0ea08546368ae50bef3c40a95f957e10fc9808f72dee0c65d2b3c4ad1f5d1f0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0060.pt",
+      "bytes": 5620941,
+      "sha256": "ac1c080b2415e8e9de845d94f174766463ebf110751d5101efc69d132f841bde"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0064.pt",
+      "bytes": 5620941,
+      "sha256": "07c420e4119fa33cd521766d272cba3e821a0f3bdb3fcfe091cca2f14e085bb8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0068.pt",
+      "bytes": 5620941,
+      "sha256": "bd8d2d85dc15af3416fb90fc2a61a3a29f24d66c8669e91a91df0c9297856e47"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0072.pt",
+      "bytes": 5620941,
+      "sha256": "7e6428c5c620eecaa162523f08c3eb10ae5b541cfae6d16934540d0a711142df"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0076.pt",
+      "bytes": 5620941,
+      "sha256": "14e30d122e9b7dee42ab82d4084efa3712595dc6ade706b9d553f09eece1778d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0080.pt",
+      "bytes": 5620941,
+      "sha256": "bb24db898a9b50831db414bec091baf20ed49693894c909014929e29ea4588fd"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0084.pt",
+      "bytes": 5620941,
+      "sha256": "e36786416e4e6cc9461a0ca7b34231870e4c64a25497deab029637b0a02bab75"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0088.pt",
+      "bytes": 5620941,
+      "sha256": "581331af73627a98a8e243145e3b8b3d97ece76962ca0e335b038444955de52d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0092.pt",
+      "bytes": 5620941,
+      "sha256": "6d102fd8c77f85b48940df50a3290039cd9645d86cabaa51ce6bfd8c7dede296"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0096.pt",
+      "bytes": 5620941,
+      "sha256": "90115ec82706087925f565d3f4cbd3df5c7dbdc396220b633714f2e05ede1bd7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0100.pt",
+      "bytes": 5620941,
+      "sha256": "504e795fc947a69cc1c326ea5d72eea002891eb408ae214635100aa609d5575f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0104.pt",
+      "bytes": 5620941,
+      "sha256": "aac5ceec5f0c3cc59e2a0e445e4dd2bc4d73c8c6abd1c249ae9f811252eb6ff9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0108.pt",
+      "bytes": 5620941,
+      "sha256": "dc4e98a637c7804fd447db991be8a9425bbfa9fc9bf404b307cee437f2e207d7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0112.pt",
+      "bytes": 5620941,
+      "sha256": "4da2afd8b903db70e89c72f58111b9f10f8b42450ec9ca0616d4e59fb1f5fa8d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0116.pt",
+      "bytes": 5620941,
+      "sha256": "13a89047268d3572d7dbeddf53db39d9be5c0a64854c72f5de2047f462832c92"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0120.pt",
+      "bytes": 5620941,
+      "sha256": "46344f53d63e9058b475e87bf0564dd2e44dfa116a97c239691671d832c975f5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_train/0124.pt",
+      "bytes": 5620941,
+      "sha256": "70aaa34e3eaf87c4506b3fc1b2a11a0dae46f392fe5e10cc91ebf462e4929930"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_calibration/0000.pt",
+      "bytes": 5620941,
+      "sha256": "b20a6dfaf3bdbe8ca6b1f4d3d09ed433732803e747407ec5b7fbe79717968c07"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_calibration/0004.pt",
+      "bytes": 5620941,
+      "sha256": "d0f86bd11c6c311cc70e066be6577639f903b68859fe17f849e4e32d0ec5a139"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_calibration/0008.pt",
+      "bytes": 5620941,
+      "sha256": "826956b7f1311688e718cf812c7be5462e987afdcb23fae7a391ca2318033f5b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_head_capture_calibration/0012.pt",
+      "bytes": 5620941,
+      "sha256": "225b19ec89f29237cd0c9d2d7ad1269d9fac36b2243de6ef5fdfbfa596e8eb39"
+    }
+  ],
+  "source_manifest": "manifests/splits.json, train indices 304:688 plus 160:192 and 208:304",
+  "base_checkpoints": "See component_validation_pipeline/manifests/checkpoints.json",
+  "scope": "Cache and rejected/experimental readout artifacts. No checkpoint binaries are committed."
+}

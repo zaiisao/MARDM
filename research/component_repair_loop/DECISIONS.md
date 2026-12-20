@@ -89,3 +89,5 @@ The scoped binary loading sequence gain occurs on each of the three exposed test
 A fixed 96/32 training-source diagnostic favored structured features over native hidden features. Cosine 0.689 vs 0.433 and speed ratio 1.034 vs 1.282 support redirecting the expanded cache to one structured physical fit. The expanded head fit was not run. This comparison is exploratory and does not establish native generation benefit.
 
 The expanded structured fit passed cached calibration for timing and speed but failed displacement gates. On 24 development sources, copying horizontal root channels reduced root RMS from 9.87 to 3.77 mm and non-contact RMS from 9.57 to 3.12 mm. Bone RMS remained 3.64 mm. A deterministic bone-length contract passed the cached development screen; native validation is underway.
+
+The decoded root and bone contract passed native constructive-plan confirmation P on 64 sources. F1 improved 0.282 [0.221,0.349] and event error fell 0.172 s. Speed ratio was 1.032 [1.011,1.057]; the point gate passed, with uncertainty extending above 1.05. This is an output contract, and caption and prior checks remain pending.
