@@ -429,3 +429,7 @@ PE-01–04 and CC-03 remain open. The opt-in output readout reduced fixed-plan s
 ### Component repair loop — decoded event confirmation
 
 CC and PE remain open. Fresh G confirms incremental event timing and laterality response, while physical speed and full contact execution remain unresolved. See `research/component_repair_loop/results/decoded_event_native_confirmation_G.json`.
+
+### Component repair loop — anatomical reference audit
+
+Geometry issues remain open. P3 anatomical buffers match the original SMPL cache, while learned geometry is strongly displaced and the posterior is sensitive to rigid transformations. Fixed-anatomy generation comparisons are pending. See `research/component_repair_loop/results/geometry_anatomical_audit.json` and related nuisance and fixture results.

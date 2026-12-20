@@ -39,3 +39,5 @@ Development gates prevented further confirmation for rejected candidates. Scoped
 | event_physical_mean | rejected_development | results/event_physical_mean_development.json |
 
 Accept decoded-event readout only for the confirmed incremental event response on G. Reject pose-conditioned physical fit at the fixed development threshold.
+
+Use fixed SMPL anatomy as the anatomical reference. Retain prior posterior-agreement results as scoped historical evidence. Do not refit toward the learned posterior before evaluating functional effects.

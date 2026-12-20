@@ -79,6 +79,24 @@ def main():
      if dev=='pass':
       run('integrated_eventfit_confirmation','integrated_native.py',['confirmation_E','--candidate','eventfit'],
        file('integrated_native_eventfit_confirmation_E.json'),gate=gate('integrated_native_eventfit_confirmation_E.json'))
+ # The native-event candidate is independent of the rejected physical fits.
+ ready=True
+ for split,n in [('train',8),('calibration',4),('development',6)]:
+  status=run('native_event_cache_'+split,'native_event_train_cache.py',[split],
+   lambda s=split,k=n:len(list((STORE/f'native_event_fit_cache_{s}').glob('*.pt')))==k)
+  if status!='pass':ready=False;break
+ if ready:
+  fit=run('native_event_fit','native_event_fit.py',['fit','--steps','300'],file('native_event_fit_train.json'))
+  if fit=='pass':
+   cal=run('native_event_calibration','native_event_fit.py',['calibrate'],file('native_event_calibration.json'))
+   if cal=='pass':
+    screen=run('native_event_offline','native_event_fit.py',['evaluate'],file('native_event_development.json'),gate=gate('native_event_development.json'))
+    if screen=='pass':
+     native=run('native_event_rollout_development','native_event_rollout.py',['development'],
+      file('native_event_rollout_development.json'),gate=gate('native_event_rollout_development.json'))
+     if native=='pass':
+      run('native_event_rollout_confirmation','native_event_rollout.py',['confirmation_J'],
+       file('native_event_rollout_confirmation_J.json'),gate=gate('native_event_rollout_confirmation_J.json'))
  state['next_action']='Review stage gates, preserve failed candidates and validate any new causal repair before promotion'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

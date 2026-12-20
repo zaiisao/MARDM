@@ -1,0 +1,7 @@
+{
+ "question": "Compare fixed SMPL anatomy with learned prior and posterior without modifying geometry models.",
+ "reference": "Original extracted 1000-shape JSON at d73fa6f8a5e02d381a1ba758a462132763aace31, plus the implemented 1e-6 covariance diagonal regularizer.",
+ "distribution": "Per-side means, SDs, correlations, full KL and mean/covariance terms, bidirectional 95% ellipsoid coverage, finite/order/vertical-range screens. 128 shared Gaussian draws per foot.",
+ "functional": "Matched native generation with fixed recorded-motion FFBS paths and separately with prior paths sampled conditional on each geometry. Common seeds and generator; evaluate fixed SMPL geometry and own geometry separately.",
+ "interpretation": "Posterior agreement is not anatomical accuracy. Analyze encoder responses to rigid translations, vertical offsets and AE reconstruction; no independent anatomical labels are assumed."
+}

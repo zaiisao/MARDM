@@ -205,3 +205,11 @@ The native contact prior covered 61.7% of switch rates and 73.4% of alternation 
 ### Fresh event confirmation and pose readout
 
 On 64 fresh G sources, decoded-event timing projection improved 0.1482 [0.1393,0.1573] and laterality 0.1323 [0.1250,0.1406]. This is scoped incremental response, well short of unit target execution. Sticking speed increased 0.119 cm/s. The pose-conditioned physical readout failed development at 8.38% [7.05%,9.96%] versus the fixed 10% screen. Neither finding establishes complete physical control.
+
+### Anatomical reference audit
+
+The original 1,000-shape SMPL cache at the reference commit is byte-identical to the extracted JSON. Both P3 anatomical buffers match the means exactly and covariance plus 1e-6 I to 5.8e-11. The learned prior and posterior are distinct from this reference. Across 128 development sources the prior has mean KL to anatomy of 674 and 1,140 nats per left and right foot. The posterior has 826 and 1,282. The proportion of learned draws inside the anatomical 95% ellipsoid is near zero for both. Simple point-order and vertical-range screens flag 8.9%/10.3% of prior samples and 5.5%/4.5% of posterior samples. These screens are not anatomical ground truth.
+
+Correct text improved posterior agreement over shuffled text by 4.33 [1.32,8.30] nats per foot but did not clearly beat a training-only pooled prior, 0.70 [-1.69,3.56]. Both differ sharply from anatomy. The earlier mean adapter was accepted for posterior agreement only. It has no anatomical validation.
+
+On 64 synthetic planted sources, identifiable mean errors were 0.0204 for the anatomical mean, 0.166 for the learned prior and 0.144 for the posterior, in foot-length units. Each fixture identifies two of six dimensions. On recorded motions, rigid translation and yaw changed the posterior mean by 12.48 [10.68,14.43] and 5.88 [4.97,7.21] anatomical covariance units, respectively. A 2 cm vertical shift changed it by 7.72 [6.91,8.55]. These interventions support sensitivity to representation and ground reference. They do not identify the true anatomy of recorded people. Matched native generation is running.

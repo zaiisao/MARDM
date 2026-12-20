@@ -1,0 +1,106 @@
+{
+  "n": 64,
+  "metrics": {
+    "anatomy_mean": {
+      "full": {
+        "n": 64,
+        "mean": 0.033833470137324184,
+        "ci95": [
+          0.03156055080908118,
+          0.03593288446572842
+        ]
+      },
+      "identifiable": {
+        "n": 64,
+        "mean": 0.020438523424672894,
+        "ci95": [
+          0.01819140218576649,
+          0.022883591502250052
+        ]
+      }
+    },
+    "text_prior_mean": {
+      "full": {
+        "n": 64,
+        "mean": 0.3952743769623339,
+        "ci95": [
+          0.3803255338803865,
+          0.4097348862909712
+        ]
+      },
+      "identifiable": {
+        "n": 64,
+        "mean": 0.16553563252091408,
+        "ci95": [
+          0.1475315115560079,
+          0.18443684212979858
+        ]
+      }
+    },
+    "posterior_mean": {
+      "full": {
+        "n": 64,
+        "mean": 0.2920103643555194,
+        "ci95": [
+          0.28151124940486627,
+          0.3019038513186388
+        ]
+      },
+      "identifiable": {
+        "n": 64,
+        "mean": 0.14352646673796698,
+        "ci95": [
+          0.1323296300455695,
+          0.1535392452526139
+        ]
+      }
+    }
+  },
+  "paired": {
+    "text_prior_mean": {
+      "full": {
+        "n": 64,
+        "mean": 0.36144090682500973,
+        "ci95": [
+          0.3468042258900823,
+          0.37575176185200687
+        ]
+      },
+      "identifiable": {
+        "n": 64,
+        "mean": 0.14509710909624118,
+        "ci95": [
+          0.12728326818287314,
+          0.1643315104422072
+        ]
+      }
+    },
+    "posterior_mean": {
+      "full": {
+        "n": 64,
+        "mean": 0.25817689421819523,
+        "ci95": [
+          0.2475154437495803,
+          0.26835684459874753
+        ]
+      },
+      "identifiable": {
+        "n": 64,
+        "mean": 0.12308794331329409,
+        "ci95": [
+          0.11254861127454205,
+          0.13301482105598553
+        ]
+      }
+    }
+  },
+  "rank": {
+    "n": 64,
+    "mean": 2.0,
+    "ci95": [
+      2.0,
+      2.0
+    ]
+  },
+  "scope": "Known SMPL Gaussian geometry, synthetic planted supports, variable foot orientation and 2 mm common position noise. Each fixture observes one support point. Identifiable error projects onto the velocity design row space. Synthetic distribution differs from recorded motion; this does not measure anatomical error on people."
+}

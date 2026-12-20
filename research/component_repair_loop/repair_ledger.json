@@ -506,5 +506,26 @@
       "results/pose_physical_calibration.json"
     ],
     "decision_reason": "Pose-conditioned readout reached 8.38% mean speed reduction [7.05%,9.96%], below the fixed 10% gate. No promotion."
+  },
+  {
+    "repair": "geometry_anatomical_reference_audit",
+    "decision": "diagnostic_supported",
+    "evidence": [
+      "results/geometry_anatomical_audit.json",
+      "results/geometry_nuisance_audit.json",
+      "results/geometry_anatomy_fixtures.json",
+      "results/geometry_text_audit.json"
+    ],
+    "decision_reason": "Original SMPL cache and regularized P3 buffers match. Both learned distributions diverge greatly from anatomy. Posterior changes under rigid translation and yaw; synthetic identifiable errors exceed the anatomical-mean comparator. No geometry repair promoted."
+  },
+  {
+    "repair": "native_event_readout",
+    "decision": "confirmation_running",
+    "evidence": [
+      "results/native_event_development.json",
+      "results/native_event_rollout_development.json",
+      "results/native_event_calibration.json"
+    ],
+    "decision_reason": "Native development timing and laterality improve 0.273 and 0.198 over decoded-event baseline, with small speed and penetration costs. Fresh J confirmation is running."
   }
 ]

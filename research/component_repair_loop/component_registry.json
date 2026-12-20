@@ -3,7 +3,8 @@
     "gate": "G1 PARTIAL",
     "status": "blocked",
     "accepted": "P3 frozen",
-    "reason": "No independent real anatomical geometry or identifiable support identities."
+    "reason": "No independent real anatomical geometry or identifiable support identities.",
+    "anatomical_audit": "Synthetic known-geometry and rigid-transform tests expose estimation sensitivity. See geometry_anatomy_fixtures.json and geometry_nuisance_audit.json."
   },
   "geometry_prior": {
     "gate": "G2 FAIL",
@@ -17,7 +18,8 @@
     "scoped_acceptance": {
       "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
       "scope": "Prior/posterior consistency only"
-    }
+    },
+    "anatomical_audit": "Fixed SMPL anatomy is the anatomical reference. Earlier scoped mean adapter acceptance measures posterior agreement only. No anatomical promotion."
   },
   "contact_posterior": {
     "gate": "G3 PARTIAL",

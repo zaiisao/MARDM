@@ -91,7 +91,7 @@ def fit(steps):
 @torch.no_grad()
 def evaluate(split,scale=1.,save=False):
  torch.set_num_threads(2);dev=device();ae=decoder().to(dev);d=load(split,dev,ae)
- w=torch.load(STORE/'native_event_fit.pt',map_location=dev,weights_only=True)['w']*scale
+ w=torch.load(STORE/'native_event_calibrated.pt',map_location=dev,weights_only=True)['w']*scale
  rows=[]
  for i in range(0,len(d['x']),2):
   ix=np.arange(i,min(i+2,len(d['x'])))
