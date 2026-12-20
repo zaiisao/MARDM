@@ -247,3 +247,7 @@ Combining native event and previously accepted physical streams reduced developm
 On 32 training and 24 development sources, mean pairwise gradient cosine was 0.359 and 0.365, respectively. The training mean direction had mean cosine 0.579 [0.539,0.617] with development gradients; the train and development mean gradients had cosine 0.924. This argues against completely conflicting local directions in this feature family. It does not establish finite-step feasibility or native transfer. The fitted direction's first-order predicted development speed-ratio change was -0.309 [-0.338,-0.280].
 
 Float32 centered finite differences were dominated by cancellation at small steps. A separate double-precision check on four training sources matched analytic derivatives to within 4e-6 at a step of 1e-5. The original float32 results are retained for numerical provenance. This diagnostic makes no parameter updates.
+
+### Native event and physical readout development
+
+The 24-source native CFG1 test passed its scoped development gate. Sticking speed fell 21.6% [18.9,24.4], or 2.36 [1.96,2.78] cm/s. Episode drift fell 0.84 [0.49,1.29] cm. Timing and laterality projection changes were -0.0013 and -0.0026, within the preregistered 0.02 noninferiority margin. Maximum penetration decreased 0.71 mm and bone RMS change was 2.51 [2.05,3.03] mm. Root and swing movement margins passed. This used constructive foot plans and neutral captions. Fresh L confirmation is running, followed by a separately preregistered text-conditioned M check if L passes.

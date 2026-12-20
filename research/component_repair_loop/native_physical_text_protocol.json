@@ -1,0 +1,14 @@
+{
+  "question": "Does the native event plus terminal physical readout retain text-conditioned motion with recorded-motion posterior plans?",
+  "data": "Fresh source-disjoint M, 64 held-out test sources; fixed posterior geometry and FFBS contact path. These are model-derived controls.",
+  "comparator": "Native P0, event-only, and event plus physical with matched text, geometry, paths and random streams; native DDPM MAR18 CFG1.",
+  "criteria": {
+    "stick": "mean paired reduction >=10%, lower 95% CI >0 vs event-only",
+    "episode": "upper paired CI <=0",
+    "movement": "mean root travel and swing >=90% of event-only and P0 where defined",
+    "text": "lower paired cosine CI >= -0.02 vs event-only and P0",
+    "penetration": "upper paired increase <=10 mm",
+    "bone": "upper 95% CI RMS <=5 mm"
+  },
+  "scope": "Run only after L native confirmation passes. No claim of independent contact truth. Source bootstrap."
+}

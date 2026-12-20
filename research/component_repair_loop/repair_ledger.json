@@ -594,5 +594,14 @@
       "results/native_gradient_precision_check.json"
     ],
     "decision_reason": "Positive local cross-source alignment; float32 finite differences unreliable, double-precision check agrees. No repair promoted."
+  },
+  {
+    "repair": "native_event_physical_v1",
+    "decision": "confirmation_running",
+    "evidence": [
+      "results/native_event_physical_terminal_development.json",
+      "native_physical_text_protocol.json"
+    ],
+    "decision_reason": "Native development passed all scoped gates. Fresh L and caption-conditioned M required."
   }
 ]

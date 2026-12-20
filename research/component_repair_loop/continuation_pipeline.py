@@ -123,6 +123,10 @@ def main():
       if dev=='pass':
        run('native_event_physical_terminal_confirmation','native_event_physical_terminal.py',['confirmation_L'],
         file('native_event_physical_terminal_confirmation_L.json'),gate=gate('native_event_physical_terminal_confirmation_L.json'))
+  terminal=HERE/'results/native_event_physical_terminal_confirmation_L.json'
+  if terminal.exists() and read(terminal)['gate_pass']:
+   run('native_physical_text_confirmation_M','native_physical_text.py',[],
+    file('native_physical_text_M.json'),gate=gate('native_physical_text_M.json'))
   state['next_action']='Review stage gates, preserve failed candidates and validate any new causal repair before promotion'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

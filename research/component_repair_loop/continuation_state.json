@@ -238,15 +238,24 @@
       "exit_code": 0
     },
     "native_event_physical_terminal_development": {
-      "status": "running",
+      "status": "pass",
       "command": [
         "native_event_physical_terminal.py",
         "development"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_terminal_development.log"
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_terminal_development.log",
+      "exit_code": 0
+    },
+    "native_event_physical_terminal_confirmation": {
+      "status": "running",
+      "command": [
+        "native_event_physical_terminal.py",
+        "confirmation_L"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_terminal_confirmation.log"
     }
   },
-  "remaining_seconds": 10870,
-  "updated": 1797749967.6728919,
+  "remaining_seconds": 10565,
+  "updated": 1797750273.236209,
   "event_next": "Native event confirmation passed; test physical integration"
 }

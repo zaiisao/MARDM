@@ -51,3 +51,5 @@ Accept native event response only in the scoped J comparison. Reject scalar and 
 J3 K confirms geometry effects are small on speed and worsen penetration. Retain effective geometry only as a scoped conditioning choice. Reject unrefitted event/physical combination at 6.22% versus 10% required. Test native-event-specific bounded physical readout after a cached screen; no promotion before native and fresh confirmation.
 
 Shared physical-readout gradients show positive cross-source alignment. Do not assume gradient conflict explains native failure. Check the actual native physical and preservation gates before considering a repair.
+
+Native combined development passed. Confirm on L, then evaluate actual caption-conditioned generation on disjoint M before promoting the combined readout.
