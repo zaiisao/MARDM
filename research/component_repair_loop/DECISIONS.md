@@ -26,3 +26,6 @@ Development gates prevented further confirmation for rejected candidates. Scoped
 
 | contact_action_phase_v1 | rejected_development | results/contact_action_phase_development.json |
 | physical_output_stream_v1 | confirmation_pass_scoped_pending_integration | results/physical_native_output_stream_confirmation_D.json |
+
+| physical_output_stream_v1 | accepted_scoped | results/physical_native_output_stream_confirmation_D.json, results/text_prior_native_F.json |
+| physical_event_combination_v1 | rejected_development | results/integrated_native_development.json |

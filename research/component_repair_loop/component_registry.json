@@ -78,5 +78,18 @@
       "results/contact_loading_subjects.json"
     ],
     "scope": "Binary loading probability readout only; frozen P3 chain unchanged"
+  },
+  "physical_output_stream": {
+    "status": "accepted_scoped",
+    "gate": "G7 PARTIAL",
+    "accepted": "repairs/physical_output_stream_v1.json",
+    "scope": "Opt-in CFG1 physical readout with unchanged native context, validated on fixed inferred and text-sampled plans.",
+    "evidence": [
+      "results/physical_native_output_stream_confirmation_D.json",
+      "results/text_prior_native_F.json"
+    ],
+    "integration_status": "rejected_original_combination_development",
+    "integration_evidence": "results/integrated_native_development.json",
+    "reason": "Combined event plus original physical readout improved sticking only 6.41%, below 10% gate. No default change."
   }
 }

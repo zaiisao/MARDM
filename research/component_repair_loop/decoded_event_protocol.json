@@ -1,0 +1,8 @@
+{
+ "hypothesis": "The existing event readout fits latent differences weakly; optimizing the same ordered-state feature family against decoded support-height contrasts may improve semantic transfer.",
+ "training": "Frozen AE and synthetic coherent paired retimings, 199 training sources. Linear event-local readout, 300 Adam updates on four pairs per batch. Preserve root, unrelated joints and bone lengths relative to the paired latent mean.",
+ "control": "Zero readout and existing latent-regression event readout on the same paired targets.",
+ "screen": "50 development pairs. Require at least 20% lower decoded contrast MSE than existing event readout with positive paired source-bootstrap lower bound, mean root and noncontact RMS <=5 mm and mean max bone change <=10 mm.",
+ "next": "Only if offline screen passes, test native generation with unchanged parameters on 24 development sources. Native timing, laterality, physical and movement gates govern any promotion.",
+ "scope": "Synthetic paired target capacity, not native generation. No production weights changed."
+}

@@ -1,0 +1,6 @@
+{
+ "comparison": "Event-adapted native P0 versus the same model with the frozen decoded-event output readout added to committed latents. Native context remains unchanged.",
+ "screen": "24 development sources, same constructive plans and matched seeds as integrated_native.py. Require timing and laterality projection gains each mean >=0.05 and lower 95% CI >0, sticking speed change upper CI <=5 cm/s, penetration upper CI <=0.01 m, bone RMS upper CI <=0.005 m, and 90% movement margins >=0.",
+ "confirmation": "Only if development passes, reserve new source-disjoint confirmation. No development-based tuning.",
+ "scope": "Decoded-event readout was fitted on coherent paired retimings, not native generated samples. Whole-body plan feasibility unverified."
+}

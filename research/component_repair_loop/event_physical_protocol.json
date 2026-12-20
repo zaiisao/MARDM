@@ -1,0 +1,8 @@
+{
+ "hypothesis": "The physical readout fitted to ordinary P0 outputs transfers weakly to event-adapted constructive plans. Fit the same physical feature family to those native outputs.",
+ "data": "128 training sources with balanced early/late/left/right plans; 32 disjoint training calibration sources; 24 development sources. Neutral caption, frozen P0 and event adapter.",
+ "fit": "300 Adam updates on the physical velocity readout only, initialized from the previous calibrated direction. Root-projected updates. Constrain root and unrelated RMS to 5mm, max bone change to 10mm, foot-height RMS to 5mm, and 90% movement margins.",
+ "calibration": "Select largest scale in [0,1] of the fitted direction using one-sided 95% source-bootstrap preservation bounds on the disjoint training calibration panel.",
+ "screen": "Require feedback-free mean speed reduction >=10%, lower 95% CI >0, and the same mean preservation constraints. Then test the full native combined gate in integrated_native_protocol.json. No development retuning.",
+ "scope": "The readout changes only the output stream. The native context and event adapter remain fixed."
+}

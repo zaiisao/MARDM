@@ -1,0 +1,84 @@
+"""Resume the currently justified repair iteration and branch on frozen gates.
+
+Run with the MARDM Python environment. Existing external jobs are observed
+without terminating them. Only subprocesses launched here are subject to caps.
+"""
+from common import *
+import argparse,subprocess,time,signal
+
+STATE=HERE/'continuation_state.json'
+P=HERE/'pipeline_state.json'
+def complete(path):
+ return path.exists() if isinstance(path,Path) else False
+def cache_done(split,n):
+ return len(list((STORE/f'event_commit_features_{split}').glob('*.pt')))==n
+def process_running(script,args):
+ target=script.name
+ for p in Path('/proc').glob('[0-9]*/cmdline'):
+  try:
+   a=p.read_bytes().decode().strip('\0').split('\0')
+   if not a or 'python' not in Path(a[0]).name:continue
+   for i,v in enumerate(a):
+    if Path(v).name==target and a[i+1:i+1+len(args)]==args:return True
+  except (OSError,UnicodeError):pass
+ return False
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--resume',action='store_true');p.add_argument('--budget-hours',type=float,default=8)
+ p.add_argument('--visible-gpu',default='1');p.add_argument('--status',action='store_true');a=p.parse_args()
+ state=read(STATE) if a.resume and STATE.exists() else {}
+ start=state.get('started',read(P)['started'])
+ deadline=start+a.budget_hours*3600
+ env=dict(os.environ,PYTHONPATH=str(ROOT),CUDA_VISIBLE_DEVICES=a.visible_gpu,REPAIR_DEVICE='cuda:0',
+  OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
+ state.update(started=start,deadline=deadline,goal_complete=False,status='active',stages=state.get('stages',{}))
+ def save():
+  state['remaining_seconds']=max(0,int(deadline-time.time()));state['updated']=time.time();dump(STATE,state)
+ def run(name,script,args,done,cap=3600,gate=None):
+  script=HERE/script
+  if done():
+   result='pass' if gate is None or gate() else 'fail'
+   state['stages'][name]=dict(status=result,command=[script.name,*args],reused=True);save();return result
+  if process_running(script,args):
+   state['stages'][name]=dict(status='running_external',command=[script.name,*args]);save();return 'running'
+  if a.status:return 'pending'
+  left=deadline-time.time()-1800
+  if left<=0:
+   state['stages'][name]=dict(status='budget_blocked');save();return 'blocked'
+  subprocess.run(['nvidia-smi','-L'],check=True,stdout=subprocess.DEVNULL)
+  subprocess.run([sys.executable,'-c','import torch; assert torch.cuda.is_available()'],env=env,check=True)
+  log=STORE/f'controller_{name}.log'
+  state['stages'][name]=dict(status='running',command=[script.name,*args],log=str(log));save()
+  with log.open('a') as f:
+   child=subprocess.Popen([sys.executable,'-u',str(script),*args],cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+   try:code=child.wait(timeout=min(cap,left))
+   except subprocess.TimeoutExpired:
+    os.killpg(child.pid,signal.SIGTERM);child.wait();code=-1
+  status=('pass' if gate is None or gate() else 'fail') if code==0 and done() else 'failed'
+  state['stages'][name].update(status=status,exit_code=code);save();return status
+ def file(name):return lambda:(HERE/'results'/name).exists()
+ def gate(name):return lambda:read(HERE/'results'/name)['gate_pass']
+ # Independent semantic and physical iterations may progress separately.
+ event=run('decoded_event_native','decoded_event_native.py',['development'],file('decoded_event_native_development.json'),gate=gate('decoded_event_native_development.json'))
+ if event=='pass':
+  state['event_next']='Reserve fresh confirmation and validate before promotion'
+ else:state['event_next']='Retain accepted event adapter; investigate measured native failure' if event=='fail' else 'Await native event screen'
+ ok=True
+ for split,n in [('train',32),('calibration',8),('development',6)]:
+  status=run('event_cache_'+split,'event_commit_cache.py',[split],lambda s=split,k=n:cache_done(s,k))
+  if status!='pass':ok=False;break
+ if ok:
+  fit=run('event_physical_fit','event_physical_fit.py',['fit','--steps','300'],
+   lambda:(HERE/'results/event_physical_fit_train.json').exists())
+  if fit=='pass':
+   cal=run('event_physical_calibration','event_physical_fit.py',['calibrate'],file('event_physical_calibration.json'))
+   if cal=='pass':
+    screen=run('event_physical_screen','event_physical_fit.py',['evaluate'],file('event_physical_development.json'),gate=gate('event_physical_development.json'))
+    if screen=='pass':
+     dev=run('integrated_eventfit_development','integrated_native.py',['development','--candidate','eventfit'],
+      file('integrated_native_eventfit_development.json'),gate=gate('integrated_native_eventfit_development.json'))
+     if dev=='pass':
+      run('integrated_eventfit_confirmation','integrated_native.py',['confirmation_E','--candidate','eventfit'],
+       file('integrated_native_eventfit_confirmation_E.json'),gate=gate('integrated_native_eventfit_confirmation_E.json'))
+ state['next_action']='Review stage gates, preserve failed candidates and validate any new causal repair before promotion'
+ save();print(json.dumps(state,indent=2),flush=True)
+if __name__=='__main__':main()

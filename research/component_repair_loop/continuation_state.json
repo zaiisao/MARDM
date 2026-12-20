@@ -62,5 +62,43 @@
   "physical_native_development": "pending",
   "physical_native_confirmation_D": "pending",
   "event_adapter": "accepted_scoped",
-  "next_action": "Run native physical development screen with authorized GPU capacity"
+  "next_action": "Review stage gates, preserve failed candidates and validate any new causal repair before promotion",
+  "started": 1797732038.3822048,
+  "deadline": 1797760838.3822048,
+  "stages": {
+    "decoded_event_native": {
+      "status": "running_external",
+      "command": [
+        "decoded_event_native.py",
+        "development"
+      ]
+    },
+    "event_cache_train": {
+      "status": "pass",
+      "command": [
+        "event_commit_cache.py",
+        "train"
+      ],
+      "reused": true
+    },
+    "event_cache_calibration": {
+      "status": "pass",
+      "command": [
+        "event_commit_cache.py",
+        "calibration"
+      ],
+      "reused": true
+    },
+    "event_cache_development": {
+      "status": "running",
+      "command": [
+        "event_commit_cache.py",
+        "development"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_event_cache_development.log"
+    }
+  },
+  "remaining_seconds": 14247,
+  "updated": 1797746590.8122082,
+  "event_next": "Await native event screen"
 }

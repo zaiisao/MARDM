@@ -1,0 +1,7 @@
+{
+ "question": "Does the confirmed physical output readout retain its benefit when geometry and contact paths are sampled from text?",
+ "panel": "64 source-disjoint F motions, reserved after D and E before evaluation.",
+ "comparison": "Native P0 versus fixed output stream, matched text, sampled geometry and paths, noise, CFG1, MAR18 and DDPM50.",
+ "screen": "Same physical, movement, text and bone gates as physical_native_protocol.json. Also report true-minus-shuffled text cosine. Sampled states are prescribed plans and do not constitute independent truth.",
+ "scope": "This tests physical output with the native text prior. It does not validate prior anatomical or contact accuracy."
+}

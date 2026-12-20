@@ -1,6 +1,6 @@
 {
   "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_calibrated.pt",
   "sha256": "3b01d5a667e61d259c3121b9730b2cd74a39e04f42dd91741d54da97fd4c1b48",
-  "scope": "Candidate feed-forward output readout, CFG1. Native context remains unmodified. Promotion requires integrated regression.",
+  "scope": "Scoped opt-in CFG1 output readout. Native context unchanged. Fixed inferred and text-sampled plan physical screens passed. Combined event regression failed the speed gate.",
   "protocol": "output_stream_protocol.json"
 }

@@ -13,14 +13,15 @@ from contextlib import nullcontext
 import argparse
 
 @torch.inference_mode()
-def main(split):
+def main(split,candidate):
  torch.set_num_threads(2);d,model,post,ae=setup()
  ew=torch.load(STORE/'event_plan.pt',map_location=d,weights_only=True)
- pw=torch.load(STORE/'native_commit_calibrated.pt',map_location=d,weights_only=True)
+ pw=torch.load(STORE/('event_physical_calibrated.pt' if candidate=='eventfit' else 'native_commit_calibrated.pt'),map_location=d,weights_only=True)
  rows=(read(HERE/'manifests/physical_confirmation_E.json')['rows'] if split=='confirmation_E'
        else read(HERE/'manifests/splits.json')['splits']['development'][:24])
  sc=read(baseline.STORE/'scales_64.json')
- folder=STORE/f'integrated_native_{split}';folder.mkdir(exist_ok=True)
+ tag='eventfit_' if candidate=='eventfit' else ''
+ folder=STORE/f'integrated_native_{tag}{split}';folder.mkdir(exist_ok=True)
  records=[]
  for start in range(0,len(rows),4):
   path=folder/f'{start:04d}.json'
@@ -73,6 +74,6 @@ def main(split):
  out['gate_pass']=bool(paired['timing']['ci95'][0]>=-.02 and paired['laterality']['ci95'][0]>=-.02 and
   red['mean']>=.1 and red['ci95'][0]>0 and paired['episode_cm']['ci95'][1]<=0 and
   paired['penetration_max_m']['ci95'][1]<=.01 and bone['ci95'][1]<=.005 and all(v['mean']>=0 for v in margins.values()))
- dump(HERE/f'results/integrated_native_{split}.json',out);print(json.dumps(out),flush=True)
+ dump(HERE/f'results/integrated_native_{tag}{split}.json',out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_E']);main(p.parse_args().split)
+ p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_E']);p.add_argument('--candidate',choices=['original','eventfit'],default='original');a=p.parse_args();main(a.split,a.candidate)

@@ -421,12 +421,33 @@
   },
   {
     "repair": "physical_output_stream_v1",
-    "decision": "confirmation_pass_scoped_pending_integration",
+    "decision": "accepted_scoped",
     "evidence": [
       "results/physical_native_output_stream_development.json",
       "results/physical_native_output_stream_confirmation_D.json",
       "results/native_probability_output_stream_confirmation_D.json"
     ],
     "decision_reason": "Separate output stream avoids context feedback. Reserved D: 12.54% [10.92%,14.09%] sticking reduction, episode -1.99 cm, root and swing preserved. Jerk +6.38 [4.55,8.45]; fixed inferred plans only. Await combined regression."
+  },
+  {
+    "repair": "physical_event_combination_v1",
+    "decision": "rejected_development",
+    "evidence": "results/integrated_native_development.json",
+    "decision_reason": "Combined event and physical readout improved sticking by 6.41% [5.03%,7.80%], below 10% gate. Timing and laterality differences were -0.0003 and -0.0063. Refit on event-conditioned native commitments."
+  },
+  {
+    "repair": "decoded_event_control",
+    "decision": "development_native_pending",
+    "evidence": [
+      "results/decoded_event_control_train.json",
+      "results/decoded_event_fit_development.json"
+    ],
+    "decision_reason": "Decoded event contrast MSE improved 59.1% over the prior terminal readout on 50 synthetic paired sources. Mean bone change 9.90 mm, upper CI above 10mm. Native execution test is required."
+  },
+  {
+    "repair": "physical_event_fit",
+    "decision": "running",
+    "evidence": "event_physical_protocol.json",
+    "decision_reason": "Train only on event-conditioned native committed outputs, with disjoint training calibration."
   }
 ]
