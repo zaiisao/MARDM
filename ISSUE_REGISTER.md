@@ -415,3 +415,9 @@ The original P0/P3 configuration remains the integrated baseline. The geometry m
 CC-02, CC-03 and TE-01 gain scoped evidence from the event-local native kernel in [the repair report](research/component_repair_loop/REPORT.md). Development and historical timing improve. Historical text noninferiority remains inconclusive and native confirmation is pending. PE-01–04 retain physical distribution and movement gates. CP-01–03 retain the original prior after failed bilateral, duration and gait-phase screens. G1 remains limited by ground-reference confounding. No existing issue is closed by these scoped tests.
 
 Binary loading readout v1 passes the official UnderPressure subject screen (66 sequences, three subjects). This is scoped to binary loading probabilities and does not establish seven-state posterior correctness. CP-01–03 remain open.
+
+### 2026-12-20 — Component repair loop, scoped native event evidence
+
+CC-02, CC-03 and TE-01 remain open. The opt-in event-local P0 adapter passed the reserved 128-source retiming screen and the 24-source constructive-plan screen at CFG=1. Timing response improved 0.235 [0.200, 0.271] on 79 eligible sources. Constructive laterality response improved 0.101 [0.049, 0.178]. The latter also increased sticking speed by 0.86 cm/s and penetration by 4.15 mm. These are geometric response proxies with unverified whole-body feasibility. They do not establish general contact execution or physical consistency. See research/component_repair_loop/repairs/event_plan_v1.json and REPORT.md.
+
+PE-01–04 remain open. Constrained physical target construction and a decoder-fitted velocity-feature readout passed an offline screen, while unconstrained and latent-only fits failed their preservation or recovery gates. Native generation and independent confirmation are required before any physical repair is promoted. Existing issue IDs and closure criteria remain unchanged.
