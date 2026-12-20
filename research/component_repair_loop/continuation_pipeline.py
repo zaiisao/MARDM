@@ -206,8 +206,11 @@ def main():
     conf=run('structured_bone_native_confirmation','native_structured_bone_native.py',['confirmation_P'],
      file('native_structured_bone_native_confirmation_P.json'),gate=gate('native_structured_bone_native_confirmation_P.json'))
     if conf=='pass':
-     run('structured_bone_caption','native_structured_bone_caption.py',[],
+     caption=run('structured_bone_caption','native_structured_bone_caption.py',[],
       file('native_structured_bone_caption_Q.json'),gate=gate('native_structured_bone_caption_Q.json'))
+     if caption=='pass':
+      run('structured_bone_text_prior','native_structured_bone_text.py',[],
+       file('native_structured_bone_text_R.json'),gate=gate('native_structured_bone_text_R.json'))
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()
