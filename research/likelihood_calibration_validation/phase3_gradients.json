@@ -1,0 +1,67 @@
+{
+  "frozen_orig": {
+    "unchanged_terms_max_diff": 0.0,
+    "total_path_nll": -6.365039825439453,
+    "air_height_nll": -0.3319539427757263,
+    "free_vel_nll": 4.94846773147583,
+    "stick_vel_nll": -4.663544178009033,
+    "grad_norm_total": 3.8929524421691895,
+    "grad_cos_vs_orig": 1.0,
+    "air_vert_grad_rms": 0.0025302122812718153,
+    "gr_vert_grad_rms": 0.006231607403606176,
+    "free_horiz_grad_rms": 0.002925104694440961,
+    "stick_horiz_grad_rms": 0.00546670937910676
+  },
+  "gauss_both": {
+    "unchanged_terms_max_diff": 0.0,
+    "total_path_nll": -6.5646891593933105,
+    "air_height_nll": -0.23189212381839752,
+    "free_vel_nll": 3.3284003734588623,
+    "stick_vel_nll": -4.663544178009033,
+    "grad_norm_total": 3.893327474594116,
+    "grad_cos_vs_orig": 0.9996561408042908,
+    "air_vert_grad_rms": 0.0024158356245607138,
+    "gr_vert_grad_rms": 0.006228848360478878,
+    "free_horiz_grad_rms": 0.002806208562105894,
+    "stick_horiz_grad_rms": 0.005466942209750414
+  },
+  "robust_height_only": {
+    "unchanged_terms_max_diff": 0.0,
+    "total_path_nll": -6.395308017730713,
+    "air_height_nll": -0.7619472742080688,
+    "free_vel_nll": 4.94846773147583,
+    "stick_vel_nll": -4.663544178009033,
+    "grad_norm_total": 3.8924832344055176,
+    "grad_cos_vs_orig": 0.9999567866325378,
+    "air_vert_grad_rms": 0.002594167832285166,
+    "gr_vert_grad_rms": 0.006231607403606176,
+    "free_horiz_grad_rms": 0.0029071515891700983,
+    "stick_horiz_grad_rms": 0.00546670937910676
+  },
+  "robust_free_only": {
+    "unchanged_terms_max_diff": 0.0,
+    "total_path_nll": -6.604005813598633,
+    "air_height_nll": -0.3319539427757263,
+    "free_vel_nll": 3.075441837310791,
+    "stick_vel_nll": -4.663544178009033,
+    "grad_norm_total": 3.8923184871673584,
+    "grad_cos_vs_orig": 0.9996702671051025,
+    "air_vert_grad_rms": 0.0023580023553222418,
+    "gr_vert_grad_rms": 0.0062299976125359535,
+    "free_horiz_grad_rms": 0.002845613518729806,
+    "stick_horiz_grad_rms": 0.005466349422931671
+  },
+  "robust_both": {
+    "unchanged_terms_max_diff": 0.0,
+    "total_path_nll": -6.634273052215576,
+    "air_height_nll": -0.7619472742080688,
+    "free_vel_nll": 3.075441837310791,
+    "stick_vel_nll": -4.663544178009033,
+    "grad_norm_total": 3.8918490409851074,
+    "grad_cos_vs_orig": 0.9996272325515747,
+    "air_vert_grad_rms": 0.0024214882869273424,
+    "gr_vert_grad_rms": 0.0062299976125359535,
+    "free_horiz_grad_rms": 0.002828341443091631,
+    "stick_horiz_grad_rms": 0.005466349422931671
+  }
+}

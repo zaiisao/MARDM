@@ -1,0 +1,190 @@
+{
+  "checkpoint_sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a",
+  "method": "train-only weighted MLE; official val evaluation; no test or pressure data; teacher/withheld weights reported separately",
+  "splits": {
+    "train": {
+      "motion_entries": 18810,
+      "sources": 9405,
+      "foot_entries": 37620,
+      "sum_weights": {
+        "height_teacher": 300164.1177052071,
+        "height_withheld": 230800.2164618298,
+        "free_teacher": 476423.9939620243,
+        "free_withheld": 376394.85685270943
+      }
+    },
+    "val": {
+      "motion_entries": 1134,
+      "sources": 567,
+      "foot_entries": 2268,
+      "sum_weights": {
+        "height_teacher": 18488.46216032993,
+        "height_withheld": 13048.345996396563,
+        "free_teacher": 27866.753702626447,
+        "free_withheld": 22723.173622690807
+      }
+    }
+  },
+  "fit": {
+    "height": {
+      "teacher": {
+        "gaussian": {
+          "mu": 0.22081973121070408,
+          "sd": 0.2594998420155467
+        },
+        "robust": {
+          "mu": 0.12672114372253418,
+          "left_sd": 0.07805517315864563,
+          "right_local_sd": 0.13538116642582032,
+          "df": 3.0
+        }
+      },
+      "withheld": {
+        "gaussian": {
+          "mu": 0.1382422666599635,
+          "sd": 0.20687445143284555
+        },
+        "robust": {
+          "mu": 0.12672114372253418,
+          "left_sd": 0.07805517315864563,
+          "right_local_sd": 0.06424979030431346,
+          "df": 3.0
+        }
+      }
+    },
+    "free": {
+      "teacher": {
+        "gaussian": {
+          "sd": 1.2572460999815895
+        },
+        "robust": {
+          "local_sd": 0.5655377321416803,
+          "df": 3.0
+        }
+      },
+      "withheld": {
+        "gaussian": {
+          "sd": 1.1767318801720956
+        },
+        "robust": {
+          "local_sd": 0.3324035343619481,
+          "df": 3.0
+        }
+      }
+    }
+  },
+  "validation": {
+    "height": {
+      "teacher": {
+        "frozen": {
+          "nll": 6.654193872133846,
+          "coverage95_45": 0.7185148453679869,
+          "mean_observed": 0.256968051678997
+        },
+        "teacher_gaussian": {
+          "nll": 0.2033223768623525,
+          "coverage95_45": 0.8751466067241286,
+          "mean_observed": 0.256968051678997
+        },
+        "teacher_robust": {
+          "nll": -0.1328159937256967,
+          "coverage95_45": 0.8720194011704997,
+          "mean_observed": 0.256968051678997
+        },
+        "withheld_gaussian": {
+          "nll": 0.4893249944698663,
+          "coverage95_45": 0.8251459983824532,
+          "mean_observed": 0.256968051678997
+        },
+        "withheld_robust": {
+          "nll": 0.16559384508762293,
+          "coverage95_45": 0.7535628441999059,
+          "mean_observed": 0.256968051678997
+        }
+      },
+      "withheld": {
+        "frozen": {
+          "nll": 3.0064108797606437,
+          "coverage95_45": 0.8518708695102093,
+          "mean_observed": 0.16019301746432868
+        },
+        "teacher_gaussian": {
+          "nll": 0.008518507059923613,
+          "coverage95_45": 0.9507911613109805,
+          "mean_observed": 0.16019301746432868
+        },
+        "teacher_robust": {
+          "nll": -0.39135158296281547,
+          "coverage95_45": 0.9466742269015683,
+          "mean_observed": 0.16019301746432868
+        },
+        "withheld_gaussian": {
+          "nll": -0.0039232054312012266,
+          "coverage95_45": 0.9190284574456188,
+          "mean_observed": 0.16019301746432868
+        },
+        "withheld_robust": {
+          "nll": -0.44277891359409927,
+          "coverage95_45": 0.8766712790407782,
+          "mean_observed": 0.16019301746432868
+        }
+      }
+    },
+    "free": {
+      "teacher": {
+        "frozen": {
+          "nll": 4.727131850248355,
+          "coverage95_45": 0.6783250225491365,
+          "mean_observed": 1.2504605897529804
+        },
+        "teacher_gaussian": {
+          "nll": 3.2713894198394415,
+          "coverage95_45": 0.9199243992457261,
+          "mean_observed": 1.2504605897529804
+        },
+        "teacher_robust": {
+          "nll": 2.969692918540922,
+          "coverage95_45": 0.9340343693111407,
+          "mean_observed": 1.2504605897529804
+        },
+        "withheld_gaussian": {
+          "nll": 3.277105349787107,
+          "coverage95_45": 0.9006120731982058,
+          "mean_observed": 1.2504605897529804
+        },
+        "withheld_robust": {
+          "nll": 3.1058261370574116,
+          "coverage95_45": 0.75424560219324,
+          "mean_observed": 1.2504605897529804
+        }
+      },
+      "withheld": {
+        "frozen": {
+          "nll": 4.2830970115861,
+          "coverage95_45": 0.7430618758447123,
+          "mean_observed": 1.0105666154201045
+        },
+        "teacher_gaussian": {
+          "nll": 3.1570157040768305,
+          "coverage95_45": 0.92076565945888,
+          "mean_observed": 1.0105666154201045
+        },
+        "teacher_robust": {
+          "nll": 2.6124429636489035,
+          "coverage95_45": 0.932920260663832,
+          "mean_observed": 1.0105666154201045
+        },
+        "withheld_gaussian": {
+          "nll": 3.1465448554692665,
+          "coverage95_45": 0.9040977177565782,
+          "mean_observed": 1.0105666154201045
+        },
+        "withheld_robust": {
+          "nll": 2.456471663510326,
+          "coverage95_45": 0.7943934354152489,
+          "mean_observed": 1.0105666154201045
+        }
+      }
+    }
+  }
+}

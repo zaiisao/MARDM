@@ -1,0 +1,66 @@
+{
+  "checkpoint_sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a",
+  "method": "train-only weighted MLE; official val evaluation; no test or pressure data; teacher/withheld weights reported separately",
+  "splits": {
+    "train": {
+      "motion_entries": 18810,
+      "sources": 9405,
+      "foot_entries": 37620,
+      "sum_weights": {
+        "height_teacher": 300164.1177052071,
+        "height_withheld": 230800.2164618298,
+        "free_teacher": 476423.9939620243,
+        "free_withheld": 376394.85685270943
+      }
+    }
+  },
+  "fit": {
+    "height": {
+      "teacher": {
+        "gaussian": {
+          "mu": 0.22081973121070408,
+          "sd": 0.2594998420155467
+        },
+        "robust": {
+          "mu": 0.12672114372253418,
+          "left_sd": 0.07805517315864563,
+          "right_local_sd": 0.13538116642582032,
+          "df": 3.0
+        }
+      },
+      "withheld": {
+        "gaussian": {
+          "mu": 0.1382422666599635,
+          "sd": 0.20687445143284555
+        },
+        "robust": {
+          "mu": 0.12672114372253418,
+          "left_sd": 0.07805517315864563,
+          "right_local_sd": 0.06424979030431346,
+          "df": 3.0
+        }
+      }
+    },
+    "free": {
+      "teacher": {
+        "gaussian": {
+          "sd": 1.2572460999815895
+        },
+        "robust": {
+          "local_sd": 0.5655377321416803,
+          "df": 3.0
+        }
+      },
+      "withheld": {
+        "gaussian": {
+          "sd": 1.1767318801720956
+        },
+        "robust": {
+          "local_sd": 0.3324035343619481,
+          "df": 3.0
+        }
+      }
+    }
+  },
+  "validation": {}
+}
