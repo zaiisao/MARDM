@@ -793,5 +793,13 @@
       "results/native_head_physical_calibration.json"
     ],
     "decision_reason": "Training speed ratio 0.952 and event F1 0.886; calibration speed ratio 1.110 and root 7.38 mm. The held-out transfer gate failed."
+  },
+  {
+    "repair": "native_head_expanded",
+    "decision": "not_fitted_evidence_redirect",
+    "evidence": [
+      "results/oracle_feature_transfer.json"
+    ],
+    "decision_reason": "A matched 96/32 training-source split favored explicit structured features over native hidden features. Head cosine 0.433 vs 0.689 and speed ratio 1.282 vs 1.034. Reuse the expanded native cache for one structured physical fit; no expanded head was fitted."
   }
 ]

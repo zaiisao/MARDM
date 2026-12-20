@@ -85,3 +85,5 @@ Reject native-head latent ridge at calibration. Its 1.112 speed ratio, 5.94 mm r
 Reject the decoded native-head fit at calibration. Training speed ratio 0.952 and event F1 0.886 contrast with calibration 1.110 and 0.761. One fixed expansion to 512 training sources tests the contribution of source coverage.
 
 The scoped binary loading sequence gain occurs on each of the three exposed test subjects, ranging from 0.099 to 0.147 nats/frame versus independent marginals. Leave-one-subject-out means remain favorable. Three subjects cannot support a precise population-level uncertainty estimate.
+
+A fixed 96/32 training-source diagnostic favored structured features over native hidden features. Cosine 0.689 vs 0.433 and speed ratio 1.034 vs 1.282 support redirecting the expanded cache to one structured physical fit. The expanded head fit was not run. This comparison is exploratory and does not establish native generation benefit.

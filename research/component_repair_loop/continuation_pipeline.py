@@ -176,21 +176,21 @@ def main():
   run('native_head_physical_calibration','native_head_physical_fit.py',['calibration'],
    file('native_head_physical_calibration.json'),gate=gate('native_head_physical_calibration.json'))
  def expanded_done():
-  for name in ('native_head_expanded_calibration.json','native_head_expanded_development.json',
-               'native_head_expanded_rollout_development.json','native_head_expanded_rollout_confirmation_P.json',
-               'native_head_expanded_caption_Q.json'):
+  for name in ('native_structured_expanded_calibration.json','native_structured_expanded_development.json',
+               'native_structured_native_development.json','native_structured_native_confirmation_P.json',
+               'native_structured_caption_Q.json'):
    path=HERE/'results'/name
    if not path.exists():return False
    if not read(path)['gate_pass']:return True
   return True
  def expanded_pass():
-  path=HERE/'results/native_head_expanded_caption_Q.json'
+  path=HERE/'results/native_structured_caption_Q.json'
   return path.exists() and read(path)['gate_pass']
  expanding=any(process_running(HERE/'native_head_expand.py',['--shard',str(i)]) for i in (0,1))
  if expanding:
-  state['stages']['native_head_expanded']=dict(status='running_external',command=['sh','run_native_head_expanded.sh']);save()
+  state['stages']['native_structured_expanded']=dict(status='running_external',command=['sh','run_native_structured_expanded.sh']);save()
  else:
-  run('native_head_expanded','run_native_head_expanded.sh',[],expanded_done,cap=5400,gate=expanded_pass)
+  run('native_structured_expanded','run_native_structured_expanded.sh',[],expanded_done,cap=5400,gate=expanded_pass)
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

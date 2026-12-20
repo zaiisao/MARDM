@@ -1,0 +1,9 @@
+{
+  "scope": "One bounded structured physical-feature readout, applied after native generation",
+  "causal_evidence": "On a fixed 96/32 training-source split, structured features outperform native hidden features in oracle-edit cosine by 0.256 and speed ratio by 0.248. This is exploratory evidence about linear transfer, not a native rollout result.",
+  "decision": "Do not fit the planned expanded native head. Reuse its cached training trajectories for the better-supported structured feature contract.",
+  "initialization": "128-source structured ridge",
+  "training": "512 official training sources, 800 bounded decoded physical updates, seed 2026123301, regularized RMS token step 0.003",
+  "gate": "Unchanged calibration, development, native rollout and fresh caption criteria from native-head protocol. No base checkpoint modification.",
+  "limitations": "A terminal readout cannot establish internal DDPM execution. Native rollout and caption tests are required for scoped adoption."
+}
