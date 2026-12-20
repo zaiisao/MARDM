@@ -1,0 +1,287 @@
+{
+  "teacher": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 3601,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 6.106289863586426,
+          "root_travel_m": 0.7205229997634888,
+          "swing_m_s": 1.435279130935669,
+          "penetration_m": 0.010874982923269272,
+          "motion_mse": 0.015781279653310776
+        },
+        {
+          "seed": 3602,
+          "event_error_s": 0.0,
+          "event_f1": 1.0,
+          "stick_cm_s": 5.112888336181641,
+          "root_travel_m": 0.7401516437530518,
+          "swing_m_s": 1.574701189994812,
+          "penetration_m": 0.01227625459432602,
+          "motion_mse": 0.015932686626911163
+        },
+        {
+          "seed": 3603,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 6.799556255340576,
+          "root_travel_m": 0.7349700331687927,
+          "swing_m_s": 1.3334150314331055,
+          "penetration_m": 0.010320525616407394,
+          "motion_mse": 0.018191484734416008
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 3601,
+          "event_error_s": 0.15000000000000002,
+          "event_f1": 0.8571428571428571,
+          "stick_cm_s": 5.552762985229492,
+          "root_travel_m": 1.197873592376709,
+          "swing_m_s": 1.8948711156845093,
+          "penetration_m": 0.00584903359413147,
+          "motion_mse": 0.015073399059474468
+        },
+        {
+          "seed": 3602,
+          "event_error_s": 0.025000000000000005,
+          "event_f1": 1.0,
+          "stick_cm_s": 4.687485694885254,
+          "root_travel_m": 1.222192406654358,
+          "swing_m_s": 1.9189212322235107,
+          "penetration_m": 0.004277735948562622,
+          "motion_mse": 0.013413154520094395
+        },
+        {
+          "seed": 3603,
+          "event_error_s": 0.025000000000000005,
+          "event_f1": 1.0,
+          "stick_cm_s": 5.370240688323975,
+          "root_travel_m": 1.1973204612731934,
+          "swing_m_s": 1.8945848941802979,
+          "penetration_m": 0.006364881992340088,
+          "motion_mse": 0.014552460983395576
+        }
+      ]
+    }
+  ],
+  "before": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 3601,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 6.106289863586426,
+          "root_travel_m": 0.7205229997634888,
+          "swing_m_s": 1.435279130935669,
+          "penetration_m": 0.010874982923269272,
+          "motion_mse": 0.015781279653310776
+        },
+        {
+          "seed": 3602,
+          "event_error_s": 0.0,
+          "event_f1": 1.0,
+          "stick_cm_s": 5.112888336181641,
+          "root_travel_m": 0.7401516437530518,
+          "swing_m_s": 1.574701189994812,
+          "penetration_m": 0.01227625459432602,
+          "motion_mse": 0.015932686626911163
+        },
+        {
+          "seed": 3603,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 6.799556255340576,
+          "root_travel_m": 0.7349700331687927,
+          "swing_m_s": 1.3334150314331055,
+          "penetration_m": 0.010320525616407394,
+          "motion_mse": 0.018191484734416008
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 3601,
+          "event_error_s": 0.2916666666666667,
+          "event_f1": 0.2,
+          "stick_cm_s": 24.430173873901367,
+          "root_travel_m": 0.6066058278083801,
+          "swing_m_s": 0.401421457529068,
+          "penetration_m": 0.018407337367534637,
+          "motion_mse": 0.471890926361084
+        },
+        {
+          "seed": 3602,
+          "event_error_s": 0.225,
+          "event_f1": 0.6,
+          "stick_cm_s": 27.844545364379883,
+          "root_travel_m": 0.5742325186729431,
+          "swing_m_s": 0.6635417938232422,
+          "penetration_m": 0.019330505281686783,
+          "motion_mse": 0.4828059673309326
+        },
+        {
+          "seed": 3603,
+          "event_error_s": 0.325,
+          "event_f1": 0.2,
+          "stick_cm_s": 31.14560317993164,
+          "root_travel_m": 0.639053463935852,
+          "swing_m_s": 0.27353379130363464,
+          "penetration_m": 0.01993194967508316,
+          "motion_mse": 0.4708329439163208
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 3601,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 8.360315322875977,
+          "root_travel_m": 0.673511266708374,
+          "swing_m_s": 1.1526354551315308,
+          "penetration_m": 0.012461286038160324,
+          "motion_mse": 0.024538829922676086
+        },
+        {
+          "seed": 3602,
+          "event_error_s": 0.0,
+          "event_f1": 1.0,
+          "stick_cm_s": 7.882898330688477,
+          "root_travel_m": 0.7311281561851501,
+          "swing_m_s": 1.5619221925735474,
+          "penetration_m": 0.013109259307384491,
+          "motion_mse": 0.025457365438342094
+        },
+        {
+          "seed": 3603,
+          "event_error_s": 0.025,
+          "event_f1": 1.0,
+          "stick_cm_s": 8.269749641418457,
+          "root_travel_m": 0.689103364944458,
+          "swing_m_s": 1.15363609790802,
+          "penetration_m": 0.01311345025897026,
+          "motion_mse": 0.021644800901412964
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 3601,
+          "event_error_s": 0.17500000000000002,
+          "event_f1": 0.5714285714285714,
+          "stick_cm_s": 22.981666564941406,
+          "root_travel_m": 1.0155839920043945,
+          "swing_m_s": 1.3050305843353271,
+          "penetration_m": 0.010844133794307709,
+          "motion_mse": 0.08532513678073883
+        },
+        {
+          "seed": 3602,
+          "event_error_s": 0.2625,
+          "event_f1": 0.42857142857142855,
+          "stick_cm_s": 28.771841049194336,
+          "root_travel_m": 1.0409696102142334,
+          "swing_m_s": 0.8304511308670044,
+          "penetration_m": 0.005364883691072464,
+          "motion_mse": 0.1407593935728073
+        },
+        {
+          "seed": 3603,
+          "event_error_s": 0.10833333333333334,
+          "event_f1": 0.5,
+          "stick_cm_s": 24.396846771240234,
+          "root_travel_m": 1.0417174100875854,
+          "swing_m_s": 1.4014551639556885,
+          "penetration_m": 0.00683983787894249,
+          "motion_mse": 0.08879658579826355
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "step": 50,
+      "source_losses": [
+        8.75777816772461,
+        179.74183654785156
+      ],
+      "gradient": 1200.176513671875
+    },
+    {
+      "step": 100,
+      "source_losses": [
+        0.6019915342330933,
+        2.914736747741699
+      ],
+      "gradient": 119.47005462646484
+    },
+    {
+      "step": 150,
+      "source_losses": [
+        0.36993691325187683,
+        1.0333397388458252
+      ],
+      "gradient": 40.34946823120117
+    },
+    {
+      "step": 200,
+      "source_losses": [
+        1.8141746520996094,
+        1.2877213954925537
+      ],
+      "gradient": 164.1661834716797
+    },
+    {
+      "step": 250,
+      "source_losses": [
+        1.1051877737045288,
+        0.35853105783462524
+      ],
+      "gradient": 112.4622802734375
+    },
+    {
+      "step": 300,
+      "source_losses": [
+        0.025264980271458626,
+        0.04021072760224342
+      ],
+      "gradient": 2.319465398788452
+    },
+    {
+      "step": 350,
+      "source_losses": [
+        0.5355841517448425,
+        1.1644152402877808
+      ],
+      "gradient": 115.24258422851562
+    },
+    {
+      "step": 400,
+      "source_losses": [
+        0.31303080916404724,
+        0.08163818717002869
+      ],
+      "gradient": 32.72214889526367
+    }
+  ],
+  "sha256": "cbba470cb4e317265564baf21f99493717ea9d116c3100f63cd0fe2c0b48eb04",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_teacher_reverse_init.pt",
+  "scope": "Two fitted training-source teachers, native reverse-state distillation. Fresh noise seeds, not held-out sources. No output correction."
+}

@@ -1076,5 +1076,14 @@
     "evidence": "results/native_teacher_gradient.json",
     "decision_reason": "Nine teacher states per source gave near-orthogonal total gradients and larger source 013673 norm. Reverse initialization tests path dependence.",
     "rollback": "Diagnostic only"
+  },
+  {
+    "repair": "native_teacher_reverse_init",
+    "decision": "rejected_development",
+    "target": "Reverse initialization of shared teacher fit",
+    "implementation": "native_teacher_reverse_init.py",
+    "evidence": "results/native_teacher_reverse_init.json",
+    "decision_reason": "Source 013673 retained F1 1.0, but 009240 failed with 23\u201329 cm/s sticking and 0.11\u20130.26 s timing. Initialization changes which source is retained. Test whether conditioning-facing parameters alone can preserve both with the first head frozen.",
+    "rollback": "No production promotion"
   }
 ]

@@ -403,3 +403,7 @@ On matched teacher states, source 013673 xstart MSE was 0.0099 at t=0, 0.0174 at
 ### Paired distillation and gradient control
 
 Paired updates did not preserve source 013673. Its local mean gradient norm was 89.6 versus 37.5 for 009240, with cosine +0.064 across nine native states per source. Diffusion-only cosine was +0.027 and contact-only +0.659. This does not establish opposing objectives. Test the same paired protocol initialized from the other teacher.
+
+### Reverse initialization control
+
+Reversing the starting teacher reversed the failure. Source 013673 retained F1 1.0 and 7.9–8.4 cm/s sticking, though swing fell to 1.15 m/s on two seeds. Source 009240 failed at 23–29 cm/s and 108–263 ms. This supports optimization path dependence, not impossibility. Test a frozen diffusion head with adaptation limited to contact-facing parameters.
