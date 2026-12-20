@@ -1,0 +1,8 @@
+{
+  "motivation": "The shared linear readout missed the timing gate at 243 ms. Individual edits achieved 111 ms on four event-bearing training sources and much lower speed, indicating a potential shared mapping limitation.",
+  "intervention": "Add 128 fixed seeded ReLU projections of standardized existing features to the linear readout. Initialize their output weights to zero, preserving the starting function. Retain the exact margin objective, constraints and data.",
+  "initialization": "structured_margin_fit.pt, unpromoted",
+  "training": "800 updates, seed 2026124502, projection seed 2026124603.",
+  "criteria": "Unchanged development and fresh S/R gates. No confirmation-based tuning.",
+  "limitations": "A terminal readout with a nonlinear feature expansion. It does not demonstrate learning in the native diffusion process."
+}
