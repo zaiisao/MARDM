@@ -1,0 +1,37 @@
+{
+  "analytic": {
+    "max_marginal_error": 1.0950979641988212e-06,
+    "max_state_error": 1.0950979639767766e-06
+  },
+  "synthetic": {
+    "planted": {
+      "baseline_accuracy": 1.0,
+      "projected_accuracy": 1.0,
+      "max_loading_error": 6.279311584034275e-07
+    },
+    "airborne": {
+      "baseline_accuracy": 1.0,
+      "projected_accuracy": 0.05000000074505806,
+      "max_loading_error": 1.2023135473882007e-06
+    },
+    "sliding": {
+      "baseline_accuracy": 1.0,
+      "projected_accuracy": 0.0,
+      "max_loading_error": 3.716286794963608e-07
+    }
+  },
+  "sensor": {
+    "max_loading_error": 0.7953914059100742,
+    "physical_score_change": {
+      "n": 60,
+      "mean": -378.31571195820965,
+      "ci95": [
+        -642.0937978945424,
+        -137.62011221858367
+      ]
+    },
+    "scope": "S7 frozen loading targets; physical factor expectation only, n counts feet/windows."
+  },
+  "scope": "Minimum-KL path projection preserves relative path probabilities conditional on the complete binary path. Synthetic semantics and physical-factor checks required before integration.",
+  "gate_pass": false
+}

@@ -1,0 +1,7 @@
+{
+ "mechanism": "The accepted binary readout improves independent loading calibration but does not define coherent contact paths.",
+ "repair": "Minimum-KL exponential tilt of the frozen chain by unary binary contact potentials, constrained to readout marginals. Preserve relative path weights within each binary path.",
+ "development": "Exact synthetic chain identity/target checks, planted/airborne/sliding fixtures and S7 expected original physical-factor score.",
+ "gate": "Maximum marginal error < 0.0002; synthetic state accuracy drop <= 0.02 per case; S7 physical score change lower CI >= -0.1 nats/frame. Independent confirmation required before integration.",
+ "scope": "No new physical tolerance, no claim of seven-state ground truth. Projection changes posterior inference and must pass regression."
+}

@@ -115,3 +115,11 @@ Matched archived physical observations show P0 teacher t25 already loses central
 A binary loading readout fitted on S1–S6 improved S7 F1 by 0.041 [−0.007,0.097], Brier by −0.043 [−0.082,−0.009], and log loss by −1.024 [−1.882,−0.319]. It is a separate binary readout, not a replacement seven-state chain. Official S8–S10 confirmation is pending. The small sensor extraction runs explicitly on CPU while GPUs are occupied.
 
 The binary readout passed the predeclared official S8–S10 screen: 66 sequences, F1 +0.0351 [0.0059,0.0668], Brier −0.0393 [−0.0593,−0.0210], log loss −0.899 [−1.321,−0.506]. All three subjects improved in each metric. Subject-bootstrap intervals are descriptive with only three subjects, and these subjects were previously inspected for a different temperature candidate. The exported readout matches the fitted implementation to 9e-19. Accept it for binary loading readout only. It does not replace the seven-state posterior, sample paths, or change integrated P3.
+
+### Coherent loading and constrained physical targets
+
+A minimum-KL chain projection of calibrated binary marginals passed a small analytic chain contract but failed physical regressions. Synthetic airborne accuracy fell from 1.00 to 0.05 and sliding accuracy from 1.00 to 0.00; the S7 original physical score deteriorated substantially. The optimizer also missed some real marginal targets. The binary loading readout cannot be substituted for the geometric contact posterior.
+
+A normalized binary loading chain increased S7 F1 by 0.017 [0.007,0.030], but failed Brier and log-loss gates relative to the accepted readout. It was rejected.
+
+A direct constrained latent gradient screen on 16 training sources accepted no steps under the historical motion bounds. A step probe found that global root integration can move the root by centimeters even for small latent steps. A damped Jacobian projection is being screened against the same constraints. This is for training-target construction only.

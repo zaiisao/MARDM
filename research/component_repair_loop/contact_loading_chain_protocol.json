@@ -1,0 +1,7 @@
+{
+ "mechanism": "The accepted binary readout provides marginal loading scores but no normalized joint loading path. Test whether an explicit transition interaction improves temporal predictions.",
+ "model": "Binary chain with fixed readout unary logits and one centered same-state transition potential. Exact partition and marginals.",
+ "fit": "S1-S6 only, sequence conditional NLL with fixed 0.001 L2 penalty.",
+ "gate": "S7 F1 paired lower CI >= -0.02, Brier and log loss paired upper CIs < 0 relative to the readout. If passed, evaluate S8-S10 with historical exposure disclosed.",
+ "scope": "Independent binary loading, no change to seven-state model or physical tolerances."
+}

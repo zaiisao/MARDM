@@ -1,0 +1,13 @@
+{
+  "sources": 16,
+  "speed_reduction_fraction": {
+    "n": 16,
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "sha256": "14f6bcbdbf37654f5f4a983133c913f814caf1deef5a3f91abfe5baae5587aa9",
+  "scope": "Training-only native shared-input t49 predictions. Four constrained latent steps; root/noncontact RMSE <=5 mm, bone delta <=10 mm, root/swing >=90%. This is target feasibility, not generation."
+}

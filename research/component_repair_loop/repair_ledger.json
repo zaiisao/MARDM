@@ -279,5 +279,26 @@
     "decision_reason": "Official test subjects improved binary F1, Brier and log loss. Historical subject exposure and binary-only scope remain.",
     "rollback": "Original integrated P0/P3 retained",
     "confirmation": "results/contact_loading_confirmation.json"
+  },
+  {
+    "repair": "contact_projection",
+    "decision": "rejected_development",
+    "evidence": "results/contact_projection.json",
+    "decision_reason": "Synthetic airborne/sliding and physical scores failed; real marginal optimizer also missed targets.",
+    "rollback": "Original P3/P0 retained"
+  },
+  {
+    "repair": "contact_loading_chain",
+    "decision": "rejected_development",
+    "evidence": "results/contact_loading_chain_development.json",
+    "decision_reason": "F1 improved, but Brier and log-loss gates failed.",
+    "rollback": "Original P3/P0 retained"
+  },
+  {
+    "repair": "physical_target_unprojected",
+    "decision": "rejected_development",
+    "evidence": "results/physical_target_screen.json",
+    "decision_reason": "No feasible steps under the root/noncontact constraints.",
+    "rollback": "Original P3/P0 retained"
   }
 ]

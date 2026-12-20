@@ -1,0 +1,32 @@
+{
+  "split": "development",
+  "paired_vs_binary_readout": {
+    "f1": {
+      "n": 22,
+      "mean": 0.01694466736664232,
+      "ci95": [
+        0.006637510031889985,
+        0.029742684787784853
+      ]
+    },
+    "brier": {
+      "n": 22,
+      "mean": -0.0002643349127903798,
+      "ci95": [
+        -0.011192465817835427,
+        0.0122226796096891
+      ]
+    },
+    "log_loss": {
+      "n": 22,
+      "mean": 0.03127039458857644,
+      "ci95": [
+        -0.039718109085662444,
+        0.12149347244114521
+      ]
+    }
+  },
+  "transition_weight": 0.9340427463550501,
+  "gate_pass": false,
+  "scope": "Binary loading sequence model only, not seven-state contact. Readout features already include temporal evidence; compare to frozen independent readout."
+}

@@ -1,0 +1,7 @@
+{
+ "mechanism": "Unconstrained speed gradients changed integrated root positions by centimeters even at small latent steps. The trust constraints rejected every step.",
+ "repair": "Damped Jacobian projection against root and unrelated joints using 12 conjugate-gradient iterations, then the same physical line search and bounds.",
+ "screen": "Same first 16 training pairs, four steps. Root/noncontact <=5mm, bone <=10mm, root/swing >=90%. Additional smaller line-search steps preserve the same bounds.",
+ "gate": "Mean source speed reduction >=10% and lower CI >0. No inference-time optimization.",
+ "scope": "Training target feasibility only; repeated training sources are exploratory."
+}

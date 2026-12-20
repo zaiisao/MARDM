@@ -1,0 +1,6 @@
+{
+ "mechanism": "Native predictions retain excessive sticking velocity even after event timing improves. Test whether a constrained local latent target can reduce it without suppressing other movement.",
+ "screen": "First 16 training source pairs only, native shared-noise t49 cached predictions. Four normalized latent-gradient steps with backtracking; historical 5 mm root/noncontact, 10 mm bone, 90% root/swing bounds.",
+ "next_gate": "Proceed to a held-out residual fit only if mean training-source speed reduction >= 10% with lower CI > 0. No inference-time optimization or production changes.",
+ "scope": "Bounded CPU decoder diagnostic while GPUs are occupied. No claim of native generation improvement."
+}
