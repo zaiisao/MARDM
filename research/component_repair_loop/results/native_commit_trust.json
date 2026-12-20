@@ -1,0 +1,32 @@
+{
+  "alpha": 1.0,
+  "train_unprojected": [
+    0.8270474672317505,
+    0.002256647916510701,
+    0.002390180015936494,
+    0.007223875727504492,
+    0.15430647134780884,
+    0.06866432726383209,
+    1.0
+  ],
+  "train_projected": [
+    0.8270474672317505,
+    0.002256647916510701,
+    0.002390180015936494,
+    0.007223875727504492,
+    0.15430647134780884,
+    0.06866432726383209,
+    1.0
+  ],
+  "order": [
+    "speed_ratio",
+    "root_rms_m",
+    "noncontact_rms_m",
+    "bone_max_m",
+    "travel_margin",
+    "swing_margin",
+    "has_stick"
+  ],
+  "sha256": "ffac3507a317034ebad9e9994c9709d828dc3686be5a18411de74e0db35c6314",
+  "scope": "One-dimensional train-only trust projection of the fixed fitted direction. Constraints use the original source-mean bounds. No development selection."
+}

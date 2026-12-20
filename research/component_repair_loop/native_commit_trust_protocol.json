@@ -1,0 +1,6 @@
+{
+ "hypothesis": "The native-commit fit improved development speed but exceeded the mean bone-change gate (10.33 mm versus 10 mm). A scalar trust projection of the fixed learned direction can enforce the original training preservation bounds.",
+ "method": "On training sources only, evaluate the fixed fitted readout. If its mean preservation constraints fail, bisect its scalar magnitude on [0,1] for the largest feasible value to 1/4096 precision. No direction refitting or development scale selection.",
+ "constraints": "Mean root/noncontact RMS <=5mm, mean maximum bone change <=10mm, root and swing margins >=0. Report train constraint values. The projection is an approximation to a local monotone trust region.",
+ "gate": "Repeat the unchanged development offline gate once for this train-projected candidate. Only a pass warrants full native evaluation. No tolerance changes."
+}

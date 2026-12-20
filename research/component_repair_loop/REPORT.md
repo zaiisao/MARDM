@@ -165,3 +165,5 @@ Under a deliberately simplified shared-support observation model, the exact cont
 Native t49-only application failed: sticking reduction was 0.010% [−0.002%,0.028%] on 24 sources, despite the 29.6% offline gain. The same readout is being tested at t0 to separate early-step attenuation from native-input mismatch.
 
 Terminal-step application of the frozen physical readout failed. Sticking reduction was −21.3% [−50.0%,2.1%], episode drift increased 8.06 cm [0.15,18.17], and text noninferiority failed. The early-step null result alone therefore cannot explain the transfer failure. Native-context offline diagnostics are in progress.
+
+Native commit diagnostics found that correcting all first-pass tokens yields 47.8% offline speed reduction, while the first pass commits no tokens. Subsequent committed-only effects were 1–3%. A 128-source native-commit fit improved feedback-free development speed 15.05% [9.54%,19.56%], but mean maximum bone change was 10.33 mm, exceeding the 10 mm gate. This unscaled fit is rejected. A disjoint training calibration panel is being used to constrain the fixed direction with source-bootstrap bounds.

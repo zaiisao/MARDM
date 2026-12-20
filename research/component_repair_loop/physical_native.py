@@ -18,11 +18,13 @@ def bone_error(x,ref,l,m,sd):
 import argparse
 
 @torch.inference_mode()
-def main(split):
- marker=HERE/f'results/physical_native_{split}.json'
+def main(split,candidate="legacy"):
+ tag='' if candidate=='legacy' else candidate+'_'
+ marker=HERE/f'results/physical_native_{tag}{split}.json'
  if marker.exists():return
  d,model,post,ae=setup()
- w=torch.load(STORE/'physical_velocity_features_constrained.pt',map_location=d,weights_only=True)
+ weight_file='physical_velocity_features_constrained.pt' if candidate=='legacy' else 'native_commit_fit_fit.pt'
+ w=torch.load(STORE/weight_file,map_location=d,weights_only=True)
  clip=MotionCLIP(67)
  clip.load_state_dict(torch.load('/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar',map_location='cpu',weights_only=False)['contrast_model'])
  clip.to(d).eval().requires_grad_(False)
@@ -30,7 +32,7 @@ def main(split):
  em=torch.tensor(read(bp/'eval_mean.json'),device=d).float();es=torch.tensor(read(bp/'eval_std.json'),device=d).float()
  sc=read(baseline.STORE/'scales_64.json')
  rows=(read(HERE/'manifests/physical_confirmation_D.json')['rows'] if split=='confirmation_D' else read(HERE/'manifests/splits.json')['splits']['development' if split=='development_last' else split][:24])
- cache=STORE/f'physical_native_{split}_batches';cache.mkdir(exist_ok=True)
+ cache=STORE/f'physical_native_{tag}{split}_batches';cache.mkdir(exist_ok=True)
  records=[]
  for start in range(0,len(rows),4):
   path=cache/f'{start:04d}.json'
@@ -44,7 +46,7 @@ def main(split):
   results={}
   for label in ('baseline','repair'):
    torch.manual_seed(2026122300+start)
-   with (install(model,st,g,ae,m,sd,w,timestep=0 if split in ('development_last','confirmation_D') else 49) if label=='repair' else nullcontext()):
+   with (install(model,st,g,ae,m,sd,w,timestep=0 if candidate!='legacy' or split in ('development_last','confirmation_D') else 49) if label=='repair' else nullcontext()):
     lat=model.generate(caps,l//4,18,1,geometry=g.reshape(-1,12),contact_states=st[:,:,:4*int((l//4).max())])
    yy=ae.decode_for_valid_lengths(lat,l//4)
    yy=torch.nn.functional.pad(yy,(0,0,0,196-yy.shape[1]))
@@ -62,12 +64,12 @@ def main(split):
  reduction=ci([1-r['repair']['stick_cm_s']/r['baseline']['stick_cm_s'] for r in records if r['baseline']['stick_cm_s'] is not None and r['baseline']['stick_cm_s']>1e-6 and r['repair']['stick_cm_s'] is not None])
  margins={k:ci([r['repair'][k]-.9*r['baseline'][k] for r in records if r['repair'][k] is not None and r['baseline'][k] is not None]) for k in ('root_travel_m','swing_speed')}
  out=dict(split=split,n=len(records),paired=paired,stick_reduction=reduction,movement_margin=margins,
-  scope='Native DDPM 50 steps, MAR18, CFG1. Fixed P3 geometry and posterior paths, matched random streams. Source bootstrap. No independent physical contact truth.',readout_timestep=0 if split in ('development_last','confirmation_D') else 49)
+  scope='Native DDPM 50 steps, MAR18, CFG1. Fixed P3 geometry and posterior paths, matched random streams. Source bootstrap. No independent physical contact truth.',readout_timestep=0 if candidate!='legacy' or split in ('development_last','confirmation_D') else 49)
  out['gate_pass']=bool(reduction['mean']>=.1 and reduction['ci95'][0]>0 and
   paired['episode_cm']['ci95'][1]<=0 and paired['penetration_max_m']['ci95'][1]<=.01 and
   paired['text_cosine']['ci95'][0]>=-.02 and paired['event_error_s']['ci95'][1]<=.05 and
   paired['bone_rms_m']['ci95'][1]<=.005 and
   all(v['mean']>=0 for v in margins.values()))
- dump(STORE/f'physical_native_{split}_cases.json',records);dump(marker,out);print(json.dumps(out),flush=True)
+ dump(STORE/f'physical_native_{tag}{split}_cases.json',records);dump(marker,out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('split',choices=['development','development_last','confirmation_D']);main(p.parse_args().split)
+ p=argparse.ArgumentParser();p.add_argument('split',choices=['development','development_last','confirmation_D']);p.add_argument('--candidate',choices=['legacy','native_commit'],default='legacy');a=p.parse_args();main(a.split,a.candidate)

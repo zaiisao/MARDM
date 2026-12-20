@@ -34,15 +34,16 @@ def observe(ae,x,lens,st,g,m,sd):
  pts=support_point_positions(a.reshape(-1,196,3),t.reshape(-1,196,3),g.reshape(-1,6)).reshape(-1,2,196,3,3)
  dest=support_indices(st[:,:,1:])[...,None,None].expand(-1,-1,-1,1,3)
  vel=(pts[:,:,1:].gather(3,dest)-pts[:,:,:-1].gather(3,dest)).squeeze(3)*20
- valid=torch.arange(195)[None,None,:]+1<lens[:,None,None]
+ valid=torch.arange(195,device=x.device)[None,None,:]+1<lens[:,None,None]
  stick=(classify_contact_transitions(st[:,:,:-1],st[:,:,1:])==0)&valid
  air=(st[:,:,:-1]==0)&(st[:,:,1:]==0)&valid
  speed2=vel[...,[0,2]].square().sum(-1)
  def mean(v,mask):return (v*mask).sum((1,2))/mask.sum((1,2)).clamp_min(1)
  root=j[:,:,0][:,:,[0,2]]
- travel=(torch.diff(root,dim=1).square().sum(-1).clamp_min(1e-12).sqrt()*(torch.arange(195)[None]<lens[:,None]-1)).sum(-1)
+ travel=(torch.diff(root,dim=1).square().sum(-1).clamp_min(1e-12).sqrt()*(torch.arange(195,device=x.device)[None]<lens[:,None]-1)).sum(-1)
  swing=mean((speed2+1e-10).sqrt(),air)
- bone=(j[:,:,BONES[:,0]]-j[:,:,BONES[:,1]]).norm(dim=-1)
+ bi=BONES.to(x.device)
+ bone=(j[:,:,bi[:,0]]-j[:,:,bi[:,1]]).norm(dim=-1)
  return mean(speed2,stick),j,travel,swing,stick.any((1,2)),bone
 
 def load(split):

@@ -1,0 +1,8 @@
+{
+ "hypothesis": "Only newly committed tokens survive each MAR pass. The earlier offline readout corrected all masked tokens together, overestimating the effect of its native intervention.",
+ "method": "Capture unmodified native training rollouts. At each pass compute physical features only for tokens committed before the next pass. Assemble those features with the final native latent. Fit the same linear readout through the frozen decoder to final sticking speed under fixed root, unrelated-joint, bone, travel and swing constraints. Freeze the P0 generator and AE.",
+ "training": "128 train sources, one native CFG1 DDPM50 MAR18 draw per source. Initialize from the prior readout, reuse the train-only root projector. Fixed four-source control for 50 steps then 300 source-batch updates if learnable.",
+ "development": "24 development sources. Same offline physical gates on assembled committed features, followed by full native generation with the readout at t0 if passed. Rollout feedback is absent in the fit and must be tested in native generation.",
+ "gate": "At least 10% mean speed reduction with positive lower CI, root and noncontact RMS <=5mm, mean maximum bone change <=10mm, root and swing >=90%. Native gate remains unchanged, including text, episode drift, penetration, timing and bone.",
+ "scope": "Exploratory component fit. No generator updates or inference optimization. D remains reserved."
+}

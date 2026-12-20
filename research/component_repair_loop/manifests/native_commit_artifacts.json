@@ -1,0 +1,205 @@
+{
+  "scope": "Native committed-token feature caches and isolated readouts",
+  "files": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_development/0000.pt",
+      "bytes": 429162,
+      "sha256": "f73d1f8096015b3b10366b0317436ea1f6f37afb9882781bc481e5e0408dcfbe"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_development/0004.pt",
+      "bytes": 429162,
+      "sha256": "1790050d0a9200625d4f9588ddcdcb237398ec47111232f7a4082f1a7c2a48c4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_development/0008.pt",
+      "bytes": 429162,
+      "sha256": "b552a9e029e3732c2d8e5c42bdb8439b4417b5273066fb177eceb990c4ad1e60"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_development/0012.pt",
+      "bytes": 429162,
+      "sha256": "1a63a675e42d94fb6ee17a9e0fdf849ea8633113d98937208febf170b67d6a91"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_development/0016.pt",
+      "bytes": 429162,
+      "sha256": "b01f3c2dee9789db5a953c92286ba9305e0baa8372a5fb10b46c57726afdf07b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_development/0020.pt",
+      "bytes": 429162,
+      "sha256": "350ed48909e8071e4677f37bd7816c2041d016e56ff92f98dddb048d2ef120f4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0000.pt",
+      "bytes": 429162,
+      "sha256": "3fb53da9884c0dd1efb03b8fbc7240b6ba61f3602d55274035f38afbe14e25c3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0004.pt",
+      "bytes": 429162,
+      "sha256": "f6649758686c27fe40210d562af8f3e93168475199156ca09fd32ecdd43cdd8c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0008.pt",
+      "bytes": 429162,
+      "sha256": "9eb540ceb1e8218e75ad4b9b8950247bec24b7062fc9a0fea5f3c0e4e8c16b85"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0012.pt",
+      "bytes": 429162,
+      "sha256": "183c26b2dd407446f9ab271b21d94a549fcaf37d3f131d71d789a44d1b72ccb3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0016.pt",
+      "bytes": 429162,
+      "sha256": "0330ff4f396b365d92178cf78bdf14f641445c890a3a956ee67357977c7c694f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0020.pt",
+      "bytes": 429162,
+      "sha256": "303fcdbc0c8bbdb51c2cbf69c3bf0e49dfde1bcad2c1dd4a2053bbc3b1c64177"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0024.pt",
+      "bytes": 429162,
+      "sha256": "bf74c7c449a2dcb923bf10f6771fa0270ab7f7c542dd1662c830617716c200d6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0028.pt",
+      "bytes": 429162,
+      "sha256": "baf0b752a4f8a994341df9b56ca7fd3a01e6ac58121d6427af76fafbdbf5e574"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0032.pt",
+      "bytes": 429162,
+      "sha256": "21c75433792d88555581332077b9f2ddc0e7593bfaa39e09c9933eae3383b1a0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0036.pt",
+      "bytes": 429162,
+      "sha256": "1ac654978b5823cd5d3f5795e723b3ef5c48bceee28478f024258ffcef6632a2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0040.pt",
+      "bytes": 429162,
+      "sha256": "5de9458c1116283eea848a0c217003b92917e41b7f2d02f9845e942d156a39eb"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0044.pt",
+      "bytes": 429162,
+      "sha256": "0a6bcca550efbaed5d645203496a39b0ff8103cf4dae07550dbf95b5f9f0023b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0048.pt",
+      "bytes": 429162,
+      "sha256": "972950c4a9ea1dbc406d2992e950f6727595070335cca19e61312bfff6fef995"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0052.pt",
+      "bytes": 429162,
+      "sha256": "8b9fd9c556a8619abc4022d939c7e82d8f57547047293060e55cafc3f512599c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0056.pt",
+      "bytes": 429162,
+      "sha256": "f4e4d9e725518f4622232e1eaa82c31d678988980bd801492421f109a911087a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0060.pt",
+      "bytes": 429162,
+      "sha256": "afccdfe0070ce2ab9e46ab9f9934f7c7c959e33f4de8f2454357198511f526e3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0064.pt",
+      "bytes": 429162,
+      "sha256": "f102bdd792dab35119caa45d768cf6399472d15971c15be2c746769cfecae7ab"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0068.pt",
+      "bytes": 429162,
+      "sha256": "a1433560d8c47b6e4c19aca925dd1c61780e020ff23c2e3836ce92c15b31f058"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0072.pt",
+      "bytes": 429162,
+      "sha256": "77c251942d04b95b969f058837527919aee364ce7181397e13517a69a4df49ca"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0076.pt",
+      "bytes": 429162,
+      "sha256": "21230911a936482e6e9ae36106976224a25a2e24999cb548a42d9611760a9d79"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0080.pt",
+      "bytes": 429162,
+      "sha256": "cd34bee58f14a0f2615fa3ebe0bb9620a4541b4282a34d63dec30d6e1a1268c8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0084.pt",
+      "bytes": 429162,
+      "sha256": "7c925e0ab4bedc6a6ae0a82bcd26ceeb7219114536e02f17637247d7d4033466"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0088.pt",
+      "bytes": 429162,
+      "sha256": "5b9f340f0181f5759be7c759caefc9cddfd1b37b07d5e7b14b0b5baf82db75ea"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0092.pt",
+      "bytes": 429162,
+      "sha256": "67445ba7b3aea8ee4a8697cc972345606e602d3ae67471935977c82b5853f129"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0096.pt",
+      "bytes": 429162,
+      "sha256": "b70be08d79bed0bd6b0c45186fae97fc3f33e93fc706579503d79c7b6c54d5a5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0100.pt",
+      "bytes": 429162,
+      "sha256": "1d88d492fe495e7dd8d8d058379891ac695bfbb5f6e732b10b196f0c8a8516ff"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0104.pt",
+      "bytes": 429162,
+      "sha256": "182114d0f9d9c447bb2f11b76f751fa6294a091428457449d1b6bba5d20b9b06"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0108.pt",
+      "bytes": 429162,
+      "sha256": "7f9e9bfaf1940e2db5f948fb09fbf27c6a1b1b8df6235747d3696fa094be20c3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0112.pt",
+      "bytes": 429162,
+      "sha256": "c1cd259ebf414f5114a64c275e316fde189bb9b5ea836c3faed48f77f3f3092f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0116.pt",
+      "bytes": 429162,
+      "sha256": "6cb1880e5f7ee23ddc615b1e0b89418ac576249bcf5e96db132ad540a38ee483"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0120.pt",
+      "bytes": 429162,
+      "sha256": "b2b68caa18a151e97c7bda4ed027e328d2f3205e5d03cd65c535127c9ee94ac7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_features_train/0124.pt",
+      "bytes": 429162,
+      "sha256": "162a61922b3e9a1a5b1d5c9687d2de765014256b23f30351b1e637adb887a86a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_fit_control.pt",
+      "bytes": 34102,
+      "sha256": "adf7ea2eb2104d02141167055130c61b903104ea9a7f80275382d7d8a2086b70"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/native_commit_fit_fit.pt",
+      "bytes": 34018,
+      "sha256": "0604abcc2e9469938698f547adb9d6094ee879e2991786c305a6ea445652cfc4"
+    }
+  ]
+}

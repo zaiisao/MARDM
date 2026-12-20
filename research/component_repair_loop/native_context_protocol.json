@@ -1,0 +1,6 @@
+{
+ "hypothesis": "The physical readout learned on shared-noise reference contexts fails on actual generated MAR contexts, even at the terminal DDPM step.",
+ "method": "Capture unmodified native outputs at MAR passes 0,4,8,12,16,17 on 24 development sources. Apply the frozen readout offline to exactly the masked tokens and measure speed and root/movement changes. No feedback into sampling.",
+ "interpretation": "Failure on these native outputs supports an input-distribution mismatch. Success offline with failed integrated generation instead supports interaction across MAR commitments. Neither uniquely identifies the cause.",
+ "next": "If native-input performance fails, fit only the same readout on 128 train-source native contexts with frozen generator and decoder, then test native generation against the unchanged gate. No confirmation-source fitting."
+}

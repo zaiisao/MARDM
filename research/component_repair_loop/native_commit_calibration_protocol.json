@@ -1,0 +1,6 @@
+{
+ "motivation": "The native-commit fit passed speed screening but its development mean bone change was 10.33mm, above 10mm. Training mean was 7.22mm. Use independent training calibration sources to account for uncertainty in preservation.",
+ "method": "Freeze the learned direction. Collect native rollouts from training sources 128:160, disjoint from fit sources 0:128. Choose the largest scalar in [0,1] whose one-sided 95% source-bootstrap root and unrelated RMS upper bounds are <=5mm, bone maximum upper bound <=10mm, and root/swing lower margins >=0. Bisection uses 12 steps. No development scale selection.",
+ "evaluation": "Repeat the unchanged development offline gate once. If passed, test native generation with original gate, then use reserved D if native passes.",
+ "scope": "Calibration sources are training split only. Source bootstrap is approximate and does not establish a distribution-free guarantee."
+}
