@@ -1,8 +1,9 @@
 """Per-source matched held-out reconstruction advantage by noise and masking."""
-import argparse,json
+import argparse,json,re
 import torch
 from research.full_dataset_contact_diffusion_recovery.common import *
 from utils.train_utils import lengths_to_mask
+from research.full_dataset_contact_diffusion_recovery.evaluate import caption_for,PAT
 
 @torch.no_grad()
 def main():
@@ -24,7 +25,7 @@ def main():
             priority=torch.rand(B,T,device=d).masked_fill(~valid,2.)
             mask=(priority.argsort(1).argsort(1)<torch.ceil(l*ratio)[:,None])&valid
             inp=torch.where(mask[...,None],m.mask_latent.expand(B,T,-1),z)
-            shuffled=st[:,:,torch.randperm(T,device=d)]
+            shuffled=st[:,:,torch.randperm(st.shape[-1],device=d)]
             ctx={}
             for name,s in [('correct',st),('shifted',st.roll(12,-1)),('shuffled',shuffled),('absent',st)]:
                 c=m.contact_tokens(g,s,~valid)
@@ -40,7 +41,9 @@ def main():
                     err=(pred-target).square().mean(-1)
                     errors[name]=[float(err[owner==j].mean()) for j in range(B)]
                 for j,item in enumerate(items[start:start+B]):
-                    rows.append(dict(source=va['motions'][item[0]]['src'],index=start+j,ratio=ratio,t=t,
+                    cap=caption_for(va,item)
+                    category=next((name for name,pat in zip(('walk','run','jump','stand','turn','slide'),PAT) if re.search(pat,cap,re.I)),'other')
+                    rows.append(dict(source=va['motions'][item[0]]['src'],index=start+j,ratio=ratio,t=t,category=category,
                                      **{k:v[j] for k,v in errors.items()}))
     (OUT/f'teacher_{a.step:05d}.json').write_text(json.dumps(rows,indent=2)+'\n')
 if __name__=='__main__':main()
