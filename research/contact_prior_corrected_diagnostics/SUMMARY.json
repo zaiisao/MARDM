@@ -1,0 +1,95 @@
+{
+  "A_512": {
+    "verified_deranged_text_adv_per_seq": 9.059346545325015,
+    "node_marginal_tv": 0.4696016297668055,
+    "exact_prior_transition_occ": {
+      "STICK": 0.7532263036247094,
+      "SLIDE": 0.09225183589930937,
+      "FREE": 0.15452186047598127
+    },
+    "exact_posterior_transition_occ": {
+      "STICK": 0.7432918903571298,
+      "SLIDE": 0.07762931882422369,
+      "FREE": 0.17907879081864647
+    },
+    "bilateral_exact_paired": {
+      "prior_alt": 0.16549816387404784,
+      "prior_sync": 0.8345018361259523,
+      "post_alt": 0.14936019092921432,
+      "post_sync": 0.8506398090707856
+    }
+  },
+  "B_full_learned": {
+    "verified_deranged_text_adv_per_seq": 24.858376684318895,
+    "node_marginal_tv": 0.6602520083917589,
+    "exact_prior_transition_occ": {
+      "STICK": 0.3884510716344683,
+      "SLIDE": 0.37855375549491954,
+      "FREE": 0.23299517287061217
+    },
+    "exact_posterior_transition_occ": {
+      "STICK": 0.3968328601573802,
+      "SLIDE": 0.38149021640986186,
+      "FREE": 0.22167692343275797
+    },
+    "bilateral_exact_paired": {
+      "prior_alt": 0.20118536246018912,
+      "prior_sync": 0.798814637539811,
+      "post_alt": 0.19575857110531159,
+      "post_sync": 0.8042414288946884
+    }
+  },
+  "C_full_frozen": {
+    "verified_deranged_text_adv_per_seq": 12.313981887608826,
+    "node_marginal_tv": 0.47561048119980476,
+    "exact_prior_transition_occ": {
+      "STICK": 0.7678072658349818,
+      "SLIDE": 0.0542341836434027,
+      "FREE": 0.17795855052161547
+    },
+    "exact_posterior_transition_occ": {
+      "STICK": 0.7586300460065812,
+      "SLIDE": 0.06485671681154585,
+      "FREE": 0.176513237181873
+    },
+    "bilateral_exact_paired": {
+      "prior_alt": 0.15732723510628036,
+      "prior_sync": 0.8426727648937197,
+      "post_alt": 0.14620678333161302,
+      "post_sync": 0.8537932166683869
+    }
+  },
+  "paired_bootstrap_src": {
+    "C_minus_A_text_adv": {
+      "n_sources": 567,
+      "mean_diff": 3.2546353422838132,
+      "ci95_lo": 1.9113096839941148,
+      "ci95_hi": 4.463532835884158
+    },
+    "C_minus_B_text_adv": {
+      "n_sources": 567,
+      "mean_diff": -12.544394796710067,
+      "ci95_lo": -14.742745471880795,
+      "ci95_hi": -10.401020848815282
+    },
+    "C_minus_A_tv": {
+      "n_sources": 567,
+      "mean_diff": 0.006008851432999297,
+      "ci95_lo": -0.0023132993479243287,
+      "ci95_hi": 0.01463013085258904
+    },
+    "C_minus_B_tv": {
+      "n_sources": 567,
+      "mean_diff": -0.1846415271919541,
+      "ci95_lo": -0.19876060533479084,
+      "ci95_hi": -0.1713139523391891
+    }
+  },
+  "previous_roll2_contamination": {
+    "n_pairs": 2268,
+    "same_canonical_source_count": 84,
+    "same_canonical_source_frac": 0.037037037037037035,
+    "same_caption_id_count": 63,
+    "same_caption_id_frac": 0.027777777777777776
+  }
+}

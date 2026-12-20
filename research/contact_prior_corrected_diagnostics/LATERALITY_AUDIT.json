@@ -1,0 +1,126 @@
+{
+  "full_dataset_caption_counts": {
+    "train": {
+      "ambiguous_other": 1252,
+      "kick": 682,
+      "step": 519,
+      "raise_leg": 201,
+      "hop": 122,
+      "single_leg_balance": 12,
+      "supporting_leg": 2
+    },
+    "val": {
+      "step": 28,
+      "kick": 24,
+      "ambiguous_other": 72,
+      "supporting_leg": 2,
+      "raise_leg": 10
+    }
+  },
+  "posterior_target_responsiveness": {
+    "kick": {
+      "n_val_checked": 12,
+      "instructed_grounded_mean": 0.5584001708775759,
+      "contralateral_grounded_mean": 0.9118013083934784,
+      "signed_instructed_minus_contra": -0.3534011375159025
+    },
+    "ambiguous_other": {
+      "n_val_checked": 16,
+      "instructed_grounded_mean": 0.8319699633866549,
+      "contralateral_grounded_mean": 0.9216204918920994,
+      "signed_instructed_minus_contra": -0.08965052850544453
+    },
+    "step": {
+      "n_val_checked": 8,
+      "instructed_grounded_mean": 0.5438414849340916,
+      "contralateral_grounded_mean": 0.545924574136734,
+      "signed_instructed_minus_contra": -0.002083089202642441
+    }
+  },
+  "layer_trace_and_swaps": {
+    "balance": {
+      "clip_cos": 0.9920765161514282,
+      "rel_l2_text_swap": {
+        "clip": 0.1273119172474684,
+        "text_proj": 0.07021897462341196,
+        "transformer_h": 0.07134341370898949,
+        "init_logits": 0.06615223483827769,
+        "edge_logits": 0.03239191773323518,
+        "grounded_diff_abs": 0.004054325965708018
+      },
+      "rel_l2_side_emb_swap": {
+        "transformer_h": 0.16275205574649257,
+        "init_logits": 0.08988581251957846,
+        "edge_logits": 0.08865249197613254,
+        "grounded_diff_abs": 0.032695291101754245
+      },
+      "rel_l2_geom_side_swap": {
+        "transformer_h": 0.013093598110158896,
+        "grounded_diff_abs": 0.002075866832710245
+      }
+    },
+    "stand_one": {
+      "clip_cos": 0.9654324650764465,
+      "rel_l2_text_swap": {
+        "clip": 0.2769497853575082,
+        "text_proj": 0.1630085320587783,
+        "transformer_h": 0.2038144883919684,
+        "init_logits": 0.1926612452286804,
+        "edge_logits": 0.07937712602765495,
+        "grounded_diff_abs": 0.06021245222742439
+      },
+      "rel_l2_side_emb_swap": {
+        "transformer_h": 0.16920580397636462,
+        "init_logits": 0.09914217570996914,
+        "edge_logits": 0.07547503193344812,
+        "grounded_diff_abs": 0.03416949239595425
+      },
+      "rel_l2_geom_side_swap": {
+        "transformer_h": 0.013795842363647764,
+        "grounded_diff_abs": 0.0024060637739273137
+      }
+    },
+    "lift": {
+      "clip_cos": 0.9790088534355164,
+      "rel_l2_text_swap": {
+        "clip": 0.2129013118588305,
+        "text_proj": 0.10039866802022387,
+        "transformer_h": 0.0970699568265768,
+        "init_logits": 0.04243666385760299,
+        "edge_logits": 0.04203905287196527,
+        "grounded_diff_abs": 0.030208478393102468
+      },
+      "rel_l2_side_emb_swap": {
+        "transformer_h": 0.17394171146501838,
+        "init_logits": 0.13103741731082205,
+        "edge_logits": 0.10006431944736528,
+        "grounded_diff_abs": 0.02127341244943805
+      },
+      "rel_l2_geom_side_swap": {
+        "transformer_h": 0.013771346728797013,
+        "grounded_diff_abs": 0.001329851653782762
+      }
+    },
+    "kick": {
+      "clip_cos": 0.9868932962417603,
+      "rel_l2_text_swap": {
+        "clip": 0.16419813240580758,
+        "text_proj": 0.0955611216055945,
+        "transformer_h": 0.10382921240333853,
+        "init_logits": 0.07242225372312121,
+        "edge_logits": 0.03721709310367122,
+        "grounded_diff_abs": 0.014920284994709005
+      },
+      "rel_l2_side_emb_swap": {
+        "transformer_h": 0.1802354478476229,
+        "init_logits": 0.16285586998417795,
+        "edge_logits": 0.10151297647501804,
+        "grounded_diff_abs": 0.020406116411178246
+      },
+      "rel_l2_geom_side_swap": {
+        "transformer_h": 0.01399137477802874,
+        "grounded_diff_abs": 0.0010780788736885981
+      }
+    }
+  }
+}
