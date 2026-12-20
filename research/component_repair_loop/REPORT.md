@@ -383,3 +383,7 @@ On source 009240, scaling the preservation penalty to the existing margin gave F
 ### Second-source counterfactual
 
 Matched shifted plans elicited only 16–20 mm height response, with shifted F1 0–0.17 and sticking 27–30 cm/s. This is partial response, not successful execution of the shifted plan. Test shared fitting on two sources using the same boundary and preservation constraints.
+
+### Shared boundary fit
+
+The shared fit preserved 009240 but failed 013673, with 125–313 ms timing, 0.49–1.07 m/s swing and 31–43 mm penetration. Both used one generic caption. Test recorded captions as a controlled source-disambiguation intervention. The result does not establish a fundamental shared-capacity limit.

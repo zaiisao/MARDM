@@ -1,0 +1,213 @@
+{
+  "references": [
+    {
+      "id": "013673",
+      "root_travel_m": 0.6418911814689636,
+      "swing_m_s": 1.5900077819824219,
+      "penetration_m": 0.03570610284805298
+    },
+    {
+      "id": "009240",
+      "root_travel_m": 1.1883102655410767,
+      "swing_m_s": 1.903108835220337,
+      "penetration_m": 0.0
+    }
+  ],
+  "before": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 2501,
+          "event_error_s": 0.33749999999999997,
+          "event_f1": 0.0,
+          "stick_cm_s": 29.553016662597656,
+          "root_travel_m": 1.1699419021606445,
+          "swing_m_s": 0.4164470434188843,
+          "penetration_m": 0.012969344854354858,
+          "motion_mse": 0.526347815990448
+        },
+        {
+          "seed": 2502,
+          "event_error_s": 0.32499999999999996,
+          "event_f1": 0.0,
+          "stick_cm_s": 27.80744171142578,
+          "root_travel_m": 1.146723985671997,
+          "swing_m_s": 0.4944232702255249,
+          "penetration_m": 0.014409273862838745,
+          "motion_mse": 0.5082022547721863
+        },
+        {
+          "seed": 2503,
+          "event_error_s": 0.3416666666666666,
+          "event_f1": 0.5,
+          "stick_cm_s": 21.9841365814209,
+          "root_travel_m": 1.1681126356124878,
+          "swing_m_s": 0.7620459198951721,
+          "penetration_m": 0.017594866454601288,
+          "motion_mse": 0.5104995369911194
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 2501,
+          "event_error_s": 0.041666666666666664,
+          "event_f1": 0.8333333333333334,
+          "stick_cm_s": 6.987379550933838,
+          "root_travel_m": 1.209977388381958,
+          "swing_m_s": 1.900294542312622,
+          "penetration_m": 0.006384246051311493,
+          "motion_mse": 0.015480831265449524
+        },
+        {
+          "seed": 2502,
+          "event_error_s": 0.03333333333333333,
+          "event_f1": 1.0,
+          "stick_cm_s": 5.085675239562988,
+          "root_travel_m": 1.1960691213607788,
+          "swing_m_s": 1.8776038885116577,
+          "penetration_m": 0.004250437021255493,
+          "motion_mse": 0.014986836351454258
+        },
+        {
+          "seed": 2503,
+          "event_error_s": 0.025000000000000005,
+          "event_f1": 1.0,
+          "stick_cm_s": 4.938223361968994,
+          "root_travel_m": 1.253879427909851,
+          "swing_m_s": 1.9777495861053467,
+          "penetration_m": 0.00661313533782959,
+          "motion_mse": 0.01413138397037983
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "013673",
+      "values": [
+        {
+          "seed": 2501,
+          "event_error_s": 0.15,
+          "event_f1": 0.5,
+          "stick_cm_s": 13.98473834991455,
+          "root_travel_m": 0.6000638008117676,
+          "swing_m_s": 1.0665560960769653,
+          "penetration_m": 0.030924886465072632,
+          "motion_mse": 0.268679141998291
+        },
+        {
+          "seed": 2502,
+          "event_error_s": 0.125,
+          "event_f1": 0.5,
+          "stick_cm_s": 17.214345932006836,
+          "root_travel_m": 0.5788401365280151,
+          "swing_m_s": 0.4902871251106262,
+          "penetration_m": 0.03542696684598923,
+          "motion_mse": 0.2658005952835083
+        },
+        {
+          "seed": 2503,
+          "event_error_s": 0.3125,
+          "event_f1": 0.3333333333333333,
+          "stick_cm_s": 18.903400421142578,
+          "root_travel_m": 0.6868366003036499,
+          "swing_m_s": 0.8341724276542664,
+          "penetration_m": 0.042700301855802536,
+          "motion_mse": 0.2649049460887909
+        }
+      ]
+    },
+    {
+      "id": "009240",
+      "values": [
+        {
+          "seed": 2501,
+          "event_error_s": 0.075,
+          "event_f1": 1.0,
+          "stick_cm_s": 8.901840209960938,
+          "root_travel_m": 1.2204515933990479,
+          "swing_m_s": 1.712916612625122,
+          "penetration_m": 0.001865774393081665,
+          "motion_mse": 0.01856664940714836
+        },
+        {
+          "seed": 2502,
+          "event_error_s": 0.06666666666666667,
+          "event_f1": 1.0,
+          "stick_cm_s": 7.018706798553467,
+          "root_travel_m": 1.1731797456741333,
+          "swing_m_s": 1.698541283607483,
+          "penetration_m": 0.0030162855982780457,
+          "motion_mse": 0.01797453872859478
+        },
+        {
+          "seed": 2503,
+          "event_error_s": 0.08333333333333333,
+          "event_f1": 0.6666666666666666,
+          "stick_cm_s": 7.520484924316406,
+          "root_travel_m": 1.2214157581329346,
+          "swing_m_s": 1.7687015533447266,
+          "penetration_m": 0.0020156875252723694,
+          "motion_mse": 0.02071331813931465
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "step": 100,
+      "source": 1,
+      "loss": 4.649846076965332,
+      "gradient": 549.4536743164062
+    },
+    {
+      "step": 200,
+      "source": 1,
+      "loss": 3.754178524017334,
+      "gradient": 383.44921875
+    },
+    {
+      "step": 300,
+      "source": 1,
+      "loss": 3.6846845149993896,
+      "gradient": 245.486083984375
+    },
+    {
+      "step": 400,
+      "source": 1,
+      "loss": 1.9092069864273071,
+      "gradient": 57.70509719848633
+    },
+    {
+      "step": 500,
+      "source": 1,
+      "loss": 2.755307197570801,
+      "gradient": 270.05047607421875
+    },
+    {
+      "step": 600,
+      "source": 1,
+      "loss": 2.020313262939453,
+      "gradient": 294.8634338378906
+    },
+    {
+      "step": 700,
+      "source": 1,
+      "loss": 1.2894163131713867,
+      "gradient": 130.6919403076172
+    },
+    {
+      "step": 800,
+      "source": 1,
+      "loss": 0.863403856754303,
+      "gradient": 26.52521324157715
+    }
+  ],
+  "sha256": "9331a89bb62932a63d6d34e187ecd21bb290c58f6fe07b3fe479cd2662cd3a35",
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_two_source_boundary.pt",
+  "scope": "Two training sources and three unseen noise seeds. Full native DDPM/MAR, no output correction."
+}

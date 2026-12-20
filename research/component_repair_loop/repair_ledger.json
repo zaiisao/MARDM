@@ -1022,5 +1022,14 @@
     "evidence": "results/native_second_counterfactual.json",
     "decision_reason": "Shifted-plan height response 16\u201320 mm with poor shifted adherence and swing. No full contact-control acceptance. Test shared physical fitting on two sources.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_two_source_boundary",
+    "decision": "rejected_development",
+    "target": "Shared physical execution on two sources",
+    "implementation": "native_two_source_boundary.py",
+    "evidence": "results/native_two_source_boundary.json",
+    "decision_reason": "Source 009240 retained physical behavior but 013673 failed timing, swing and penetration. Both had identical generic captions. Test recorded captions as a source-disambiguation control.",
+    "rollback": "No production promotion"
   }
 ]
