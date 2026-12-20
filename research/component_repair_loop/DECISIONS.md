@@ -75,3 +75,7 @@ Accept the constant-odds binary loading sequence readout only. Reject the fine-s
 Reject the scaled readout and decoded-root contracts at development. The single large root outlier was not high leverage, so do not adopt an unsupported out-of-domain guard. Reject ground calibration under its strict confirmation gate despite improvements versus the original. Test one physically weighted fit of the horizontal-root contract to address the measured bone regression.
 
 Reject the horizontal-root task fit at the unchanged bone threshold. Test a direct final-step denoiser head residual on native hidden activations, with native feedback required before promotion.
+
+### Physical factor implementation parity
+
+A deterministic float64 test matched fixed-path posterior frame and edge log densities to the generated-motion height, pitch, and velocity NLL, including gradients with respect to joints and geometry. The fixture covers both feet, all seven states, and unequal lengths. This verifies the unscaled, constant-variance factor contract only. It does not validate the likelihood against real observations.
