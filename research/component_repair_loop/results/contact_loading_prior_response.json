@@ -1,0 +1,668 @@
+{
+  "n_sources": 19,
+  "summary": {
+    "tilted": {
+      "changed_fraction": {
+        "n": 19,
+        "mean": 0.298684213506548,
+        "ci95": [
+          0.22171052739416297,
+          0.3704111885279416
+        ]
+      },
+      "response_m": {
+        "n": 17,
+        "mean": 0.007945553813924026,
+        "ci95": [
+          0.004338241320767659,
+          0.012265309156175455
+        ]
+      },
+      "unchanged_rms_m": {
+        "n": 19,
+        "mean": 0.011405357184182657,
+        "ci95": [
+          0.007745437922666927,
+          0.015561657425285756
+        ]
+      }
+    },
+    "binary_only": {
+      "changed_fraction": {
+        "n": 19,
+        "mean": 0.298684213506548,
+        "ci95": [
+          0.22171052739416297,
+          0.3704111885279416
+        ]
+      },
+      "response_m": {
+        "n": 17,
+        "mean": 0.007625103749245789,
+        "ci95": [
+          0.004174393954000313,
+          0.011745772634971856
+        ]
+      },
+      "unchanged_rms_m": {
+        "n": 19,
+        "mean": 0.010825362923481551,
+        "ci95": [
+          0.007368838453533642,
+          0.014682713424554093
+        ]
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "006634",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.36250001192092896,
+          "response_m": 0.009343842044472694,
+          "unchanged_rms_m": 0.007844521664083004
+        },
+        "binary_only": {
+          "changed_fraction": 0.36250001192092896,
+          "response_m": 0.008973415940999985,
+          "unchanged_rms_m": 0.007198790088295937
+        }
+      }
+    },
+    {
+      "id": "002011",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.15000000596046448,
+          "response_m": 0.002287575975060463,
+          "unchanged_rms_m": 0.0016027120873332024
+        },
+        "binary_only": {
+          "changed_fraction": 0.15000000596046448,
+          "response_m": 0.002483583986759186,
+          "unchanged_rms_m": 0.0018587213708087802
+        }
+      }
+    },
+    {
+      "id": "005441",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.006125590298324823,
+          "unchanged_rms_m": 0.005442693829536438
+        },
+        "binary_only": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.005266527179628611,
+          "unchanged_rms_m": 0.004388049244880676
+        }
+      }
+    },
+    {
+      "id": "008807",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.23749999701976776,
+          "response_m": 0.013688427396118641,
+          "unchanged_rms_m": 0.02457793615758419
+        },
+        "binary_only": {
+          "changed_fraction": 0.23749999701976776,
+          "response_m": 0.013303312472999096,
+          "unchanged_rms_m": 0.024724876508116722
+        }
+      }
+    },
+    {
+      "id": "006634",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.36250001192092896,
+          "response_m": 0.008881821297109127,
+          "unchanged_rms_m": 0.009483582340180874
+        },
+        "binary_only": {
+          "changed_fraction": 0.36250001192092896,
+          "response_m": 0.009832353331148624,
+          "unchanged_rms_m": 0.008885166607797146
+        }
+      }
+    },
+    {
+      "id": "002011",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.15000000596046448,
+          "response_m": 0.004939889069646597,
+          "unchanged_rms_m": 0.0022027469240128994
+        },
+        "binary_only": {
+          "changed_fraction": 0.15000000596046448,
+          "response_m": 0.004816410597413778,
+          "unchanged_rms_m": 0.003724680282175541
+        }
+      }
+    },
+    {
+      "id": "005441",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.0493755117058754,
+          "unchanged_rms_m": 0.023008381947875023
+        },
+        "binary_only": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.04637979716062546,
+          "unchanged_rms_m": 0.0215318463742733
+        }
+      }
+    },
+    {
+      "id": "008807",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.23749999701976776,
+          "response_m": 0.002101060003042221,
+          "unchanged_rms_m": 0.005418951157480478
+        },
+        "binary_only": {
+          "changed_fraction": 0.23749999701976776,
+          "response_m": 0.002400245051831007,
+          "unchanged_rms_m": 0.0050202165730297565
+        }
+      }
+    },
+    {
+      "id": "003300",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.22500000894069672,
+          "response_m": 0.002153184497728944,
+          "unchanged_rms_m": 0.002210203092545271
+        },
+        "binary_only": {
+          "changed_fraction": 0.22500000894069672,
+          "response_m": 0.0023737328592687845,
+          "unchanged_rms_m": 0.002734225941821933
+        }
+      }
+    },
+    {
+      "id": "009516",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.4375,
+          "response_m": 0.018758291378617287,
+          "unchanged_rms_m": 0.0387362577021122
+        },
+        "binary_only": {
+          "changed_fraction": 0.4375,
+          "response_m": 0.018867604434490204,
+          "unchanged_rms_m": 0.038732584565877914
+        }
+      }
+    },
+    {
+      "id": "013605",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.4124999940395355,
+          "response_m": 0.0079798037186265,
+          "unchanged_rms_m": 0.010630307719111443
+        },
+        "binary_only": {
+          "changed_fraction": 0.4124999940395355,
+          "response_m": 0.007086443714797497,
+          "unchanged_rms_m": 0.009584669955074787
+        }
+      }
+    },
+    {
+      "id": "010381",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.13750000298023224,
+          "response_m": 0.0039981030859053135,
+          "unchanged_rms_m": 0.012585978023707867
+        },
+        "binary_only": {
+          "changed_fraction": 0.13750000298023224,
+          "response_m": 0.003936370834708214,
+          "unchanged_rms_m": 0.012560236267745495
+        }
+      }
+    },
+    {
+      "id": "003300",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.22500000894069672,
+          "response_m": 0.015326268039643764,
+          "unchanged_rms_m": 0.03300459310412407
+        },
+        "binary_only": {
+          "changed_fraction": 0.22500000894069672,
+          "response_m": 0.010824675671756268,
+          "unchanged_rms_m": 0.028170542791485786
+        }
+      }
+    },
+    {
+      "id": "009516",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.4375,
+          "response_m": 0.017461983487010002,
+          "unchanged_rms_m": 0.02069965936243534
+        },
+        "binary_only": {
+          "changed_fraction": 0.4375,
+          "response_m": 0.01777804270386696,
+          "unchanged_rms_m": 0.020864658057689667
+        }
+      }
+    },
+    {
+      "id": "013605",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.4124999940395355,
+          "response_m": 0.0020221679005771875,
+          "unchanged_rms_m": 0.006044480949640274
+        },
+        "binary_only": {
+          "changed_fraction": 0.4124999940395355,
+          "response_m": 0.0019463892094790936,
+          "unchanged_rms_m": 0.0102144880220294
+        }
+      }
+    },
+    {
+      "id": "010381",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.13750000298023224,
+          "response_m": 0.014347206801176071,
+          "unchanged_rms_m": 0.009436036460101604
+        },
+        "binary_only": {
+          "changed_fraction": 0.13750000298023224,
+          "response_m": 0.013330832123756409,
+          "unchanged_rms_m": 0.008922670967876911
+        }
+      }
+    },
+    {
+      "id": "007849",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.574999988079071,
+          "response_m": -0.005765378475189209,
+          "unchanged_rms_m": 0.03606284409761429
+        },
+        "binary_only": {
+          "changed_fraction": 0.574999988079071,
+          "response_m": -0.00542784295976162,
+          "unchanged_rms_m": 0.034713514149188995
+        }
+      }
+    },
+    {
+      "id": "004420",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.2750000059604645,
+          "response_m": 0.00177960772998631,
+          "unchanged_rms_m": 0.0024088076315820217
+        },
+        "binary_only": {
+          "changed_fraction": 0.2750000059604645,
+          "response_m": 0.0018606048543006182,
+          "unchanged_rms_m": 0.0023641488514840603
+        }
+      }
+    },
+    {
+      "id": "005648",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.004843045957386494,
+          "unchanged_rms_m": 0.00835649948567152
+        },
+        "binary_only": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.005534852389246225,
+          "unchanged_rms_m": 0.005991651676595211
+        }
+      }
+    },
+    {
+      "id": "005361",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.5250000357627869,
+          "response_m": -0.0007294983370229602,
+          "unchanged_rms_m": 0.0037047159858047962
+        },
+        "binary_only": {
+          "changed_fraction": 0.5250000357627869,
+          "response_m": -0.0006064434419386089,
+          "unchanged_rms_m": 0.003946362528949976
+        }
+      }
+    },
+    {
+      "id": "007849",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.574999988079071,
+          "response_m": 0.004188216757029295,
+          "unchanged_rms_m": 0.007692808751016855
+        },
+        "binary_only": {
+          "changed_fraction": 0.574999988079071,
+          "response_m": 0.004201140720397234,
+          "unchanged_rms_m": 0.007748124655336142
+        }
+      }
+    },
+    {
+      "id": "004420",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.2750000059604645,
+          "response_m": 0.0031164465472102165,
+          "unchanged_rms_m": 0.003647319506853819
+        },
+        "binary_only": {
+          "changed_fraction": 0.2750000059604645,
+          "response_m": 0.003274899907410145,
+          "unchanged_rms_m": 0.003847584594041109
+        }
+      }
+    },
+    {
+      "id": "005648",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": -0.0005228752852417529,
+          "unchanged_rms_m": 0.015510129742324352
+        },
+        "binary_only": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.0007161080138757825,
+          "unchanged_rms_m": 0.015824299305677414
+        }
+      }
+    },
+    {
+      "id": "005361",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.5250000357627869,
+          "response_m": 0.00216529774479568,
+          "unchanged_rms_m": 0.008339240215718746
+        },
+        "binary_only": {
+          "changed_fraction": 0.5250000357627869,
+          "response_m": 0.0017800068017095327,
+          "unchanged_rms_m": 0.0070024654269218445
+        }
+      }
+    },
+    {
+      "id": "004809",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.0011143217561766505,
+          "unchanged_rms_m": 0.005681908689439297
+        },
+        "binary_only": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.0013608888257294893,
+          "unchanged_rms_m": 0.005201306194067001
+        }
+      }
+    },
+    {
+      "id": "013592",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.5,
+          "response_m": 0.025531774386763573,
+          "unchanged_rms_m": 0.03494826704263687
+        },
+        "binary_only": {
+          "changed_fraction": 0.5,
+          "response_m": 0.025689583271741867,
+          "unchanged_rms_m": 0.026974525302648544
+        }
+      }
+    },
+    {
+      "id": "001522",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        },
+        "binary_only": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        }
+      }
+    },
+    {
+      "id": "007025",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.3375000059604645,
+          "response_m": 0.003319071140140295,
+          "unchanged_rms_m": 0.018640896305441856
+        },
+        "binary_only": {
+          "changed_fraction": 0.3375000059604645,
+          "response_m": 0.0031761941500008106,
+          "unchanged_rms_m": 0.018475694581866264
+        }
+      }
+    },
+    {
+      "id": "004809",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.0007320597651414573,
+          "unchanged_rms_m": 0.002682506339624524
+        },
+        "binary_only": {
+          "changed_fraction": 0.1875,
+          "response_m": 0.0009630076820030808,
+          "unchanged_rms_m": 0.002448585582897067
+        }
+      }
+    },
+    {
+      "id": "013592",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.5,
+          "response_m": 0.027704602107405663,
+          "unchanged_rms_m": 0.027963072061538696
+        },
+        "binary_only": {
+          "changed_fraction": 0.5,
+          "response_m": 0.025957558304071426,
+          "unchanged_rms_m": 0.02760441228747368
+        }
+      }
+    },
+    {
+      "id": "001522",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        },
+        "binary_only": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        }
+      }
+    },
+    {
+      "id": "007025",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.3375000059604645,
+          "response_m": 0.007231632713228464,
+          "unchanged_rms_m": 0.010178586468100548
+        },
+        "binary_only": {
+          "changed_fraction": 0.3375000059604645,
+          "response_m": 0.006567269563674927,
+          "unchanged_rms_m": 0.010177879594266415
+        }
+      }
+    },
+    {
+      "id": "008657",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.550000011920929,
+          "response_m": 0.0006800882401876152,
+          "unchanged_rms_m": 0.0029901175294071436
+        },
+        "binary_only": {
+          "changed_fraction": 0.550000011920929,
+          "response_m": 0.0006236184271983802,
+          "unchanged_rms_m": 0.0013589984737336636
+        }
+      }
+    },
+    {
+      "id": "009052",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        },
+        "binary_only": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        }
+      }
+    },
+    {
+      "id": "005309",
+      "seed": 2026126802,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.0069498042576014996,
+          "unchanged_rms_m": 0.017029808834195137
+        },
+        "binary_only": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.0059142825193703175,
+          "unchanged_rms_m": 0.015590745024383068
+        }
+      }
+    },
+    {
+      "id": "008657",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.550000011920929,
+          "response_m": 0.00060722028138116,
+          "unchanged_rms_m": 0.005823511630296707
+        },
+        "binary_only": {
+          "changed_fraction": 0.550000011920929,
+          "response_m": -0.0004396478470880538,
+          "unchanged_rms_m": 0.0042742155492305756
+        }
+      }
+    },
+    {
+      "id": "009052",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        },
+        "binary_only": {
+          "changed_fraction": 0.0,
+          "response_m": null,
+          "unchanged_rms_m": 0.0
+        }
+      }
+    },
+    {
+      "id": "005309",
+      "seed": 2026126803,
+      "contrasts": {
+        "tilted": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.00841266568750143,
+          "unchanged_rms_m": 0.00881349015980959
+        },
+        "binary_only": {
+          "changed_fraction": 0.2874999940395355,
+          "response_m": 0.00850770901888609,
+          "unchanged_rms_m": 0.008702853694558144
+        }
+      }
+    }
+  ],
+  "scope": "Matched native DDPM/MAR noise, common geometry and text. Height is the minimum of three support points. Positive response means movement in the requested airborne direction. Hybrid isolates binary changes but may produce atypical fine-state transitions."
+}

@@ -1149,5 +1149,14 @@
     "evidence": "results/contact_loading_prior_native.json",
     "decision_reason": "Fixed-plan sticking increased 19.6 cm/s [6.1,36.9] on 18 eligible sources despite better supplied-plan timing. No integration promotion.",
     "rollback": "Native P3 prior remains default"
+  },
+  {
+    "repair": "contact_loading_prior_response",
+    "decision": "accepted_scoped",
+    "target": "Localize native response to prior changes",
+    "implementation": "contact_loading_prior_response.py",
+    "evidence": "results/contact_loading_prior_response.json",
+    "decision_reason": "Full plan changes elicited only 7.9 mm [4.3,12.3] directional height response, with 11.4 mm unchanged-region RMS. Binary-only changes were similar. Recorded-motion plan feasibility did not clearly worsen. Test conditioning-facing plus diffusion-head adaptation on existing coherent paired targets.",
+    "rollback": "Diagnostic only"
   }
 ]
