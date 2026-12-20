@@ -1,0 +1,6 @@
+{
+ "mechanism": "Per-token physical target distillation recovered only 1.5% speed and exceeded root preservation. Physical velocity depends on adjacent tokens and root integration.",
+ "method": "Reuse the same constrained train targets. Add four neighboring 32-dimensional xstart PCA summaries and a prefix mean to the linear residual. Fit PCA and ridge only on training tokens.",
+ "gate": "Same held-out t49 gate as physical_target_distill_protocol.json: speed reduction >=10%, lower CI >0, root/swing margin means >=0 and root/noncontact RMSE <=5mm. Report bone change. Native testing only if passed.",
+ "scope": "Exploratory reuse of development after per-token failure. No inference optimization."
+}
