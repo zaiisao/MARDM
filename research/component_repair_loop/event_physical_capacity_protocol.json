@@ -1,0 +1,6 @@
+{
+ "question": "How much additional native mean-speed improvement is accessible with per-example readout weights under the same preservation constraints?",
+ "method": "On 16 training sources, optimize independent copies of the existing 16-by-512 readout for 100 Adam updates from the shared metric-aligned fit. Keep decoder, root projection and constraints fixed.",
+ "interpretation": "A large gain with preserved constraints motivates input-dependent readouts. A weak gain leaves optimizer and feature limits unresolved. This is a capacity diagnostic, not a persistent model.",
+ "scope": "Training sources only. No candidate is promoted from this test."
+}

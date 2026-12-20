@@ -1,0 +1,7 @@
+{
+ "mechanism": "The global style mixture improved switch coverage but failed confirmation text discrimination. Test whether style propensity can be predicted from text and native geometry-conditioned prior statistics.",
+ "model": "Keep both fitted style offsets frozen. Fit a logistic mixing weight using native expected sequence statistics and caption TF-IDF. Compare a native-statistics-only gate and the fixed global mixture.",
+ "fit": "512 training sources, exact marginal sequence likelihood, fixed unit L2 penalty. No new contact labels or tolerance changes.",
+ "screen": "On 128 development sources require source-bootstrap score gains over global mixture and statistics-only gate with lower 95% CI >0. Then test fresh source-disjoint J with text discrimination and coverage gates.",
+ "scope": "A new candidate after failed I. Text features are lexical and may not generalize to paraphrases. Model-derived paths are not independent truth."
+}

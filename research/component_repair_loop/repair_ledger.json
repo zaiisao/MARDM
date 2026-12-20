@@ -446,11 +446,65 @@
   },
   {
     "repair": "physical_event_fit",
-    "decision": "native_integration_running",
+    "decision": "rejected_native_development",
     "evidence": [
-      "results/event_physical_development.json",
-      "results/event_physical_calibration.json"
+      "results/integrated_native_eventfit_development.json",
+      "results/event_physical_metric_audit.json"
     ],
-    "decision_reason": "Event-conditioned offline speed reduction 15.82% [10.69%,20.70%]; root RMS 2.76 mm. Native integration pending."
+    "decision_reason": "Native sticking reduction 7.69% [6.11%,9.14%] missed the 10% gate. Cached RMS speed improved 15.82%, but mean speed only 7.57%."
+  },
+  {
+    "repair": "contact_style_mixture",
+    "decision": "rejected_confirmation",
+    "evidence": [
+      "results/contact_prior_dispersion.json",
+      "results/contact_style_development.json",
+      "results/contact_style_confirmation_I.json"
+    ],
+    "decision_reason": "A persistent two-style mixture improved switching coverage but fresh I score intervals crossed zero and text advantage fell 0.00709 [-0.01036,-0.00387] nats per foot-frame."
+  },
+  {
+    "repair": "contact_style_text_gate",
+    "decision": "rejected_development",
+    "evidence": "results/contact_style_gate_development.json",
+    "decision_reason": "Text-gated mixture did not establish score gains over global mixture or shuffled gate."
+  },
+  {
+    "repair": "event_physical_mean",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/event_physical_mean_development.json",
+      "results/event_physical_mean_calibration.json"
+    ],
+    "decision_reason": "Metric-aligned fit achieved 9.81% [8.02%,11.94%] mean-speed reduction, below the fixed 10% screen. No native confirmation."
+  },
+  {
+    "repair": "event_physical_capacity",
+    "decision": "diagnostic_supported",
+    "evidence": "results/event_physical_capacity.json",
+    "decision_reason": "On 16 training sources per-example readouts achieved 41.1% versus 11.9% shared mean-speed reduction under approximate preservation constraints. This is a bounded optimizer result."
+  },
+  {
+    "repair": "pose_physical",
+    "decision": "running",
+    "evidence": "pose_physical_protocol.json",
+    "decision_reason": "Test pose-conditioned velocity features based on the per-example capacity gap."
+  },
+  {
+    "repair": "decoded_event_v1",
+    "decision": "accepted_scoped",
+    "evidence": [
+      "results/decoded_event_native_confirmation_G.json"
+    ],
+    "decision_reason": "Fresh G native paired constructive plans improved timing projection 0.1482 [0.1393,0.1573] and laterality 0.1323 [0.1250,0.1406] over the previous event adapter. Absolute execution remains partial."
+  },
+  {
+    "repair": "pose_physical",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/pose_physical_development.json",
+      "results/pose_physical_calibration.json"
+    ],
+    "decision_reason": "Pose-conditioned readout reached 8.38% mean speed reduction [7.05%,9.96%], below the fixed 10% gate. No promotion."
   }
 ]

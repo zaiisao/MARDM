@@ -1,0 +1,7 @@
+{
+ "mechanism": "A single first-order transition style undercovers source-level switching and alternation variation. Add one persistent two-component switching propensity shared across feet.",
+ "model": "For each sequence draw k from a global categorical mixture. At every transition add b_k to off-diagonal native logits and renormalize. The original text/geometry-conditioned logits and state semantics remain unchanged.",
+ "fit": "512 training posterior paths, exact sequence marginal likelihood with two offsets and a mixing logit. Compare native and a single shared switching offset. Synthetic recovery first.",
+ "gate": "On 128 development sources require paired log-score gain lower CI >0 against both native and single style, improved central-90% coverage error for switching and alternation, and no mean occupancy/phase error increase >0.05. Fresh confirmation required before promotion.",
+ "scope": "Model-derived posterior paths. Undercoverage may reflect conditioning on recorded motion, not solely prior defect. No anatomical or independent seven-state truth."
+}

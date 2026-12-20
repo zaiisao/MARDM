@@ -193,3 +193,15 @@ A decoded-height event readout trained on coherent synthetic retimings reduced c
 The decoded-event output readout passed native development on 24 sources. Timing projection increased 0.1396 [0.1258,0.1545] and laterality 0.1338 [0.1204,0.1478]. Sticking speed changed +0.082 cm/s, maximum penetration +3.63 mm, bone RMS +2.20 mm. The readout is being confirmed on fresh G sources. Projection 1 denotes the prescribed height contrast, so this is still partial plan execution.
 
 The event-conditioned physical refit passed its offline development screen with 15.82% [10.69%,20.70%] speed reduction, 2.76 mm root RMS, 2.87 mm unrelated RMS, 8.16 mm mean maximum bone change and 1.46 mm foot-height RMS. Training calibration selected scale 1.0. Full native integration is running. The combined decoded-event and physical output candidate has a separately preregistered screen and H confirmation panel.
+
+### Metric alignment and prior dispersion
+
+The event-conditioned physical fit failed native development at 7.69% [6.11%,9.14%]. An audit on the same cached outputs found 15.82% improvement under full-padded RMS speed and 7.57% [5.72%,9.37%] under valid-length mean speed. A metric-aligned refit reached 9.81% [8.02%,11.94%] and failed the unchanged 10% screen.
+
+On 16 training sources, independent readout fits achieved 41.1% [32.3%,50.2%] versus 11.9% [9.6%,14.6%] for shared weights. Mean root displacement reached the 5 mm boundary. This suggests a shared mapping limitation under the tested optimizer, without proving a rank bound. A pose-conditioned velocity readout is being tested.
+
+The native contact prior covered 61.7% of switch rates and 73.4% of alternation statistics with nominal 90% intervals on 128 development sources. A two-style mixture passed development, but failed fresh I confirmation. Switch coverage improved to 79.7% while score gain over native was 0.00185 [-0.000014,0.00380] nats/foot-frame and text advantage declined by 0.00709 [-0.01036,-0.00387]. A text-conditioned mixing gate also failed development. Neither candidate is promoted. These comparisons use model-derived paths.
+
+### Fresh event confirmation and pose readout
+
+On 64 fresh G sources, decoded-event timing projection improved 0.1482 [0.1393,0.1573] and laterality 0.1323 [0.1250,0.1406]. This is scoped incremental response, well short of unit target execution. Sticking speed increased 0.119 cm/s. The pose-conditioned physical readout failed development at 8.38% [7.05%,9.96%] versus the fixed 10% screen. Neither finding establishes complete physical control.

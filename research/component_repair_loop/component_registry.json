@@ -54,7 +54,12 @@
       "results/event_plan_confirmation_C.json",
       "results/event_feasible_confirmation_C.json"
     ],
-    "scope": "Timing and constructive laterality proxy response only. G6/G8 remain incomplete."
+    "scope": "Timing and constructive laterality proxy response only. G6/G8 remain incomplete.",
+    "decoded_event_scoped": {
+      "status": "accepted_scoped",
+      "evidence": "results/decoded_event_native_confirmation_G.json",
+      "scope": "Native CFG1 constructive event timing and laterality increments over the existing event adapter; full execution remains unvalidated."
+    }
   },
   "physical_likelihood": {
     "gate": "G7 PARTIAL",

@@ -1,0 +1,6 @@
+{
+ "question": "Does the independent Markov prior underrepresent source-level variation in contact sequence statistics?",
+ "method": "Draw 64 native prior paths per held-out development source using cached text/geometry transition logits. Compare source posterior paths with each conditional predictive distribution for occupancy, alternation, switches and phase contrasts.",
+ "decision": "A mixture over persistent transition styles is justified for further testing only if the central 90% intervals systematically under-cover multiple statistics and the discrepancy exceeds Monte Carlo uncertainty.",
+ "scope": "One model-derived posterior path per source. Undercoverage can reflect posterior conditioning on recorded motion, prior misspecification or source heterogeneity. This diagnostic cannot distinguish them alone."
+}

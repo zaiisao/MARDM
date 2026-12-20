@@ -1,0 +1,8 @@
+{
+ "mechanism": "The synthetic decoded-event readout improved native response, but the confirmed gain was only about 0.14 of the target contrast. Fit the residual on matched native rollouts instead of synthetic latent means.",
+ "data": "32 training sources (indices 160:192), 16 disjoint training calibration sources (192:208), 24 development sources. Four constructive plans per source, common native sampling seed.",
+ "model": "The same linear ordered-event output readout, initialized at zero on top of the frozen event adapter and decoded-event readout. Native context is unchanged.",
+ "fit": "300 Adam steps through the frozen decoder. Minimize early/late and left/right support-height contrast error, constrained by 5mm root and unrelated RMS and 10mm maximum bone change.",
+ "gate": "Development requires >=20% relative contrast MSE gain with positive lower 95% CI, root and unrelated mean RMS <=5mm and bone max <=10mm. Native timing and laterality gains >=0.05 with positive lower CI, stick increase upper CI <=5cm/s, penetration upper <=0.01m, bone RMS upper <=0.005m and movement margins >=0. Fresh confirmation after development.",
+ "scope": "No inference optimization. Native reference geometry and constructive foot plans do not prove whole-body feasibility."
+}

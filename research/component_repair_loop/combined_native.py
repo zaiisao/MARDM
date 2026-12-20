@@ -3,7 +3,7 @@ from common import *
 from generator import setup
 from event_plan import install as event_install
 from temporal_plan import ordered
-from physical_output_stream import install as physical_install
+from pose_output_stream import install as pose_install
 from event_plan import features as plan_features
 from event_plan_feasible import plans
 from physical_native import bone_error
@@ -18,7 +18,8 @@ import argparse
 def main(split):
  torch.set_num_threads(2);d,model,post,ae=setup()
  ew=torch.load(STORE/'event_plan.pt',map_location=d,weights_only=True)
- phys=torch.load(STORE/'event_physical_calibrated.pt',map_location=d,weights_only=True)
+ phys=torch.load(STORE/'pose_physical_calibrated.pt',map_location=d,weights_only=True)
+ stats=torch.load(STORE/'pose_physical_stats.pt',map_location=d,weights_only=True)
  pw=torch.load(STORE/'decoded_event_fit.pt',map_location=d,weights_only=True)['w']
  rows=(read(HERE/'manifests/physical_confirmation_H.json')['rows'] if split=='confirmation_H'
        else read(HERE/'manifests/splits.json')['splits']['development'][:24])
@@ -36,7 +37,7 @@ def main(split):
    for mode,st in states.items():
     torch.manual_seed(2026122800+start)
     with event_install(model,st,ew):
-     with (physical_install(model,st,g,ae,m,sd,phys) if label=='combined' else nullcontext()) as finish:
+     with (pose_install(model,st,g,ae,m,sd,phys,stats) if label=='combined' else nullcontext()) as finish:
       lat=model.generate(['A person is on a level floor.']*len(rr),l//4,18,1,
        geometry=g.reshape(-1,12),contact_states=st[:,:,:4*int((l//4).max())])
       if label=='combined':

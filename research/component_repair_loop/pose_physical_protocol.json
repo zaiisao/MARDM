@@ -1,0 +1,7 @@
+{
+ "hypothesis": "Per-example fits of the existing velocity readout recovered 41% versus 12% for shared weights on 16 training sources. Decoder sensitivity varies with pose, so a fixed linear velocity map may be insufficient.",
+ "repair": "Condition the same velocity readout on four decoded pose cues per token: root height, ankle height, horizontal root-to-ankle distance, and root horizontal speed. Multiply standardized cues by velocity features. Retain the native output stream and frozen generator.",
+ "fit": "128 event-conditioned training outputs, 300 Adam steps. Initialize from the metric-aligned shared fit. Same root projection and preservation constraints, with 32 disjoint training calibration sources.",
+ "screen": "Native mean-speed metric with valid-length decode. Require >=10% mean reduction and lower CI >0 with original preservation constraints on 24 development sources. Then native integrated development and fresh confirmation.",
+ "scope": "No new sampling optimization or generator training. Cue scaling is fit on training only. The per-example diagnostic does not prove the pose cues are sufficient."
+}

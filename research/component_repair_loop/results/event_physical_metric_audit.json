@@ -1,0 +1,27 @@
+{
+  "rms_reduction": {
+    "n": 24,
+    "mean": 0.1582099845012029,
+    "ci95": [
+      0.10686355189730724,
+      0.20697160431494316
+    ]
+  },
+  "mean_speed_reduction": {
+    "n": 24,
+    "mean": 0.07569498848828655,
+    "ci95": [
+      0.0572161007622021,
+      0.0937192318467137
+    ]
+  },
+  "episode_change": {
+    "n": 24,
+    "mean": -0.5841050460326688,
+    "ci95": [
+      -0.9990391955984188,
+      -0.22072842096450768
+    ]
+  },
+  "scope": "Same cached native event-conditioned commitments. RMS speed uses full-padded decode; mean speed uses valid-length decode, matching native evaluation. One balanced plan per source versus four in native integration."
+}

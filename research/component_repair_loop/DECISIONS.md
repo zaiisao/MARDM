@@ -32,3 +32,10 @@ Development gates prevented further confirmation for rejected candidates. Scoped
 
 | decoded_event_v1 | confirmation_running | results/decoded_event_native_development.json |
 | physical_event_fit | native_integration_running | results/event_physical_development.json |
+
+| physical_event_fit | rejected_native_development | results/integrated_native_eventfit_development.json |
+| contact_style_mixture | rejected_confirmation | results/contact_style_confirmation_I.json |
+| contact_style_text_gate | rejected_development | results/contact_style_gate_development.json |
+| event_physical_mean | rejected_development | results/event_physical_mean_development.json |
+
+Accept decoded-event readout only for the confirmed incremental event response on G. Reject pose-conditioned physical fit at the fixed development threshold.

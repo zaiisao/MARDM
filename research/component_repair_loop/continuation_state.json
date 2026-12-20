@@ -90,15 +90,56 @@
       "reused": true
     },
     "event_cache_development": {
-      "status": "running",
+      "status": "pass",
       "command": [
         "event_commit_cache.py",
         "development"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_event_cache_development.log"
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_event_cache_development.log",
+      "exit_code": 0
+    },
+    "event_physical_fit": {
+      "status": "pass",
+      "command": [
+        "event_physical_fit.py",
+        "fit",
+        "--steps",
+        "300"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_event_physical_fit.log",
+      "exit_code": 0
+    },
+    "event_physical_calibration": {
+      "status": "pass",
+      "command": [
+        "event_physical_fit.py",
+        "calibrate"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_event_physical_calibration.log",
+      "exit_code": 0
+    },
+    "event_physical_screen": {
+      "status": "pass",
+      "command": [
+        "event_physical_fit.py",
+        "evaluate"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_event_physical_screen.log",
+      "exit_code": 0
+    },
+    "integrated_eventfit_development": {
+      "status": "fail",
+      "command": [
+        "integrated_native.py",
+        "development",
+        "--candidate",
+        "eventfit"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_integrated_eventfit_development.log",
+      "exit_code": 0
     }
   },
-  "remaining_seconds": 14247,
-  "updated": 1797746590.8122082,
+  "remaining_seconds": 13892,
+  "updated": 1797746946.2501662,
   "event_next": "Await native event screen"
 }

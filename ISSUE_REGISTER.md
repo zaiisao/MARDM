@@ -425,3 +425,7 @@ PE-01–04 remain open. Constrained physical target construction and a decoder-f
 ### Component repair loop scoped physical evidence
 
 PE-01–04 and CC-03 remain open. The opt-in output readout reduced fixed-plan sticking 12.54% on D and 10.90% on text-sampled F, with increased jerk. The event-adapter combination improved sticking only 6.41% on development and failed its gate. The output readout is scoped to CFG1 and does not establish general plan execution. See [repair report](research/component_repair_loop/REPORT.md). Existing closure criteria remain unchanged.
+
+### Component repair loop — decoded event confirmation
+
+CC and PE remain open. Fresh G confirms incremental event timing and laterality response, while physical speed and full contact execution remain unresolved. See `research/component_repair_loop/results/decoded_event_native_confirmation_G.json`.

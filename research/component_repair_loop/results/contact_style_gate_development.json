@@ -1,0 +1,31 @@
+{
+  "n": 128,
+  "score_gain": {
+    "global": {
+      "n": 128,
+      "mean": 0.00016929590099370306,
+      "ci95": [
+        -9.664853188436442e-05,
+        0.00041696430297330354
+      ]
+    },
+    "stats": {
+      "n": 128,
+      "mean": 0.0002042563936005215,
+      "ci95": [
+        3.979948008675291e-05,
+        0.00036959649711771345
+      ]
+    },
+    "shuffled_text": {
+      "n": 128,
+      "mean": 0.00018436825472905886,
+      "ci95": [
+        -7.99807090317265e-05,
+        0.00043973370318204453
+      ]
+    }
+  },
+  "scope": "Source-level conditional path score. Shuffling changes only the extra text gate, preserving native logits.",
+  "gate_pass": false
+}

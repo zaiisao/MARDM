@@ -1,0 +1,8 @@
+{
+ "mechanism": "The prior physical fit optimized RMS speed on full-padded decoding. Its 15.82% offline gain became 7.57% under native mean-speed, valid-length decoding, consistent with the 7.69% native integration result.",
+ "repair": "Fit the same output readout with differentiable valid-length mean speed, preserving the existing geometry, root, unrelated, bone, foot-height and movement constraints.",
+ "initialization": "Warm start the rejected event-conditioned direction only as an optimizer initial state. The baseline remains event-only.",
+ "budget": "300 Adam steps, same training cache, independent training calibration and development screen. No threshold changes.",
+ "gate": "Mean speed reduction >=10% with lower 95% CI >0 and original preservation limits; then native combined development and fresh confirmation if passed.",
+ "scope": "No changes to production weights or physical tolerances."
+}

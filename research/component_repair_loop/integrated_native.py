@@ -3,6 +3,7 @@ from common import *
 from generator import setup
 from event_plan import install as event_install
 from physical_output_stream import install as stream_install
+from pose_output_stream import install as pose_install
 from event_plan_feasible import plans
 from physical_native import bone_error
 from physical import observations
@@ -16,11 +17,12 @@ import argparse
 def main(split,candidate):
  torch.set_num_threads(2);d,model,post,ae=setup()
  ew=torch.load(STORE/'event_plan.pt',map_location=d,weights_only=True)
- pw=torch.load(STORE/('event_physical_calibrated.pt' if candidate=='eventfit' else 'native_commit_calibrated.pt'),map_location=d,weights_only=True)
+ pw=torch.load(STORE/{'original':'native_commit_calibrated.pt','eventfit':'event_physical_calibrated.pt','meanfit':'event_physical_mean_calibrated.pt','posefit':'pose_physical_calibrated.pt'}[candidate],map_location=d,weights_only=True)
  rows=(read(HERE/'manifests/physical_confirmation_E.json')['rows'] if split=='confirmation_E'
        else read(HERE/'manifests/splits.json')['splits']['development'][:24])
  sc=read(baseline.STORE/'scales_64.json')
- tag='eventfit_' if candidate=='eventfit' else ''
+ stats=torch.load(STORE/'pose_physical_stats.pt',map_location=d,weights_only=True) if candidate=='posefit' else None
+ tag=candidate+'_' if candidate!='original' else ''
  folder=STORE/f'integrated_native_{tag}{split}';folder.mkdir(exist_ok=True)
  records=[]
  for start in range(0,len(rows),4):
@@ -34,7 +36,8 @@ def main(split,candidate):
    for mode,st in states.items():
     torch.manual_seed(2026122800+start)
     with event_install(model,st,ew):
-     with (stream_install(model,st,g,ae,m,sd,pw) if label=='combined' else nullcontext()) as finish:
+     ctx=(pose_install(model,st,g,ae,m,sd,pw,stats) if candidate=='posefit' else stream_install(model,st,g,ae,m,sd,pw)) if label=='combined' else nullcontext()
+     with ctx as finish:
       lat=model.generate(['A person is on a level floor.']*len(rr),l//4,18,1,
        geometry=g.reshape(-1,12),contact_states=st[:,:,:4*int((l//4).max())])
       if label=='combined':lat=finish(lat)
@@ -76,4 +79,4 @@ def main(split,candidate):
   paired['penetration_max_m']['ci95'][1]<=.01 and bone['ci95'][1]<=.005 and all(v['mean']>=0 for v in margins.values()))
  dump(HERE/f'results/integrated_native_{tag}{split}.json',out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_E']);p.add_argument('--candidate',choices=['original','eventfit'],default='original');a=p.parse_args();main(a.split,a.candidate)
+ p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_E']);p.add_argument('--candidate',choices=['original','eventfit','meanfit','posefit'],default='original');a=p.parse_args();main(a.split,a.candidate)
