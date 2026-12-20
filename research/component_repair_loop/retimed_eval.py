@@ -60,7 +60,7 @@ def main(split):
     ms[sign]=[dict(**m0,penetration_max_m=e['penetration_max_m'],event_error_s=e['event_error_s'],text_cosine=float(c)) for m0,e,c in zip(mov,extra,sim.cpu())]
    arr=[]
    for i,n in enumerate(l.tolist()):
-    delta=(plans[1][i,:,:n]!=0).float()-(plans[-1][i,:,:n]!=0).float()
+    delta=((plans[1][i,:,:n]!=0).float()-(plans[-1][i,:,:n]!=0).float()).cpu()
     response=preds[1][i,:,:n]-preds[-1][i,:,:n];den=float(delta.square().sum())
     v={'timing_response':float((response*delta).sum()/den) if den>=4 else None}
     for k in ('stick_cm_s','root_travel_m','swing_speed','penetration_max_m','event_error_s','text_cosine'):

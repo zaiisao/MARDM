@@ -75,6 +75,7 @@ def run_queues(run,iteration,registry):
     iteration('geometry_mean_integration','accepted_scoped' if accept else 'rejected','results/geometry_downstream_confirmation_B.json')
     registry['geometry_prior']['integration_status']='accepted_scoped' if accept else 'rejected'
   else:iteration('geometry_mean_integration','rejected_development','results/geometry_downstream_development.json')
+ run_phase(run,iteration,registry)
  run_generator(run,iteration,registry)
  run_retimed(run,iteration,registry)
 
@@ -140,3 +141,16 @@ def run_retimed(run,iteration,registry):
   accept=gate(read(HERE/'results/retimed_confirmation_C.json'))
   iteration('retimed_adapter_v2','accepted_scoped' if accept else 'rejected','results/retimed_confirmation_C.json')
   registry['generation'].update(status='accepted_scoped' if accept else 'rejected',accepted=str(STORE/'retimed_contact_delta.pt') if accept else 'P0')
+
+def run_phase(run,iteration,registry):
+ if not run('phase_fit',['contact_phase.py','fit'],STORE/'contact_phase_fit.json'):return
+ if not run('phase_dev',['contact_phase.py','evaluate'],HERE/'results/contact_phase_development.json'):return
+ def gate(v):return v['paired_score']['ci95'][0]>0 and v['paired_phase_error']['ci95'][1]<0
+ if not gate(read(HERE/'results/contact_phase_development.json')):
+  iteration('relative_phase_prior_v1','rejected_development','results/contact_phase_development.json')
+  registry['contact_prior']['phase_status']='rejected_development';return
+ ok=run('phase_confirm_extract',['contact_prior.py','extract','--split','confirmation_B'],STORE/'contact_confirmation_B.npz')
+ if ok and run('phase_confirm',['contact_phase.py','evaluate','--split','confirmation_B'],HERE/'results/contact_phase_confirmation_B.json'):
+  accept=gate(read(HERE/'results/contact_phase_confirmation_B.json'))
+  iteration('relative_phase_prior_v1','accepted_scoped' if accept else 'rejected','results/contact_phase_confirmation_B.json')
+  registry['contact_prior']['phase_status']='accepted_scoped' if accept else 'rejected'

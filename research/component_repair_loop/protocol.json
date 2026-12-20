@@ -53,5 +53,10 @@
     "mechanism": "Context-only augmentation improved masked MSE slightly but worsened native timing/physics. Time-warped recorded motions and matched paths supply genuine within-source variation in event timing.",
     "method": "One fixed +/-0.12 sinusoidal monotone warp of native RIC, reconstructed root increments, resampled temporal posterior states. Screen world joint interpolation <= 1 cm, stick increase <= max(5 cm/s,10%), root travel >=90%, penetration <= +1 cm. Fit only contact adapter/cross-attention, 300 native MSE updates at 1e-5.",
     "development": "Before results: evaluate paired native generation with +/- retimed posterior paths, same caption and noise. Require event error improvement and greater signed contact-timing response with lower paired CI > 0; stick change upper CI <=5 cm/s, penetration upper CI <=0.01m, text cosine lower CI >=-0.02 and root/swing 90% margin point >=0. Confirmation C only if development passes. Scope synthetic retiming of inferred paths."
+  },
+  "contact_phase": {
+    "mechanism": "Prior has absolute positions but no per-sequence length input. A length-relative residual can align transitions to the requested endpoint.",
+    "method": "Fit one normalized three-knot transition-logit residual on training FFBS paths; compare constant calibration with identical baseline and regularization.",
+    "gate": "Development then B confirmation only if paired score lower CI > 0, phase occupancy absolute-error change upper CI < 0. No change to state semantics. Scope model-relative only."
   }
 }

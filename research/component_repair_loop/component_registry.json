@@ -29,7 +29,9 @@
     "reason": "No demonstrated gain over independent calibration or alternation improvement; retain original prior.",
     "evidence": "results/contact_development.json",
     "lag_status": "rejected_development",
-    "lag_evidence": "results/contact_lag_development.json"
+    "lag_evidence": "results/contact_lag_development.json",
+    "phase_status": "rejected_development",
+    "phase_evidence": "results/contact_phase_development.json"
   },
   "diffusion": {
     "gate": "G5 PARTIAL",
@@ -43,8 +45,8 @@
     "gate": "G6 FAIL",
     "status": "rejected_development",
     "accepted": "P0",
-    "reason": "Context-only adapter failed native timing, sticking and text screens.",
-    "evidence": "results/generator_development.json"
+    "reason": "Retimed adaptation failed native timing, event and movement screens.",
+    "evidence": "results/retimed_development.json"
   },
   "physical_likelihood": {
     "gate": "G7 PARTIAL",
