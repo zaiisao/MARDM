@@ -1,0 +1,741 @@
+{
+  "configs": {
+    "A_learned": {
+      "seed3407": {
+        "seed": 3407,
+        "trainable_params": 6622870,
+        "train_time_s": 114.61238813400269,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/A_learned_seed3407.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -77.02647399902344,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -524.01318359375,
+            "kl": 7.4777679443359375
+          },
+          {
+            "step": 200,
+            "loss": -309.64520263671875,
+            "kl": 25.75975799560547
+          },
+          {
+            "step": 400,
+            "loss": -481.25799560546875,
+            "kl": 7.490872859954834
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -3.770781332759534,
+          "kl_per_foot": 16.883426547050476,
+          "entropy_per_frame": 0.10420721668308064,
+          "prior_ce_correct_per_frame": 0.32315691069694563,
+          "prior_ce_shuffled_per_frame": 0.35599490451273946,
+          "prior_text_advantage": 0.03283799381579383,
+          "state_occ_pct": [
+            16.712570621468927,
+            58.679378531073446,
+            4.533898305084746,
+            2.1610169491525424,
+            1.8926553672316386,
+            11.091101694915254,
+            4.929378531073446
+          ],
+          "STICK_pct": 68.73931014823262,
+          "SLIDE_pct": 8.804874572405929,
+          "FREE_pct": 22.45581527936146,
+          "map_stick_speed_cm_s_mean": 2.092111587524414,
+          "map_stick_speed_cm_s_sd": 2.3213694095611572,
+          "map_contact_height_m_mean": 0.004565786104649305,
+          "map_contact_height_m_sd": 0.019967108964920044,
+          "fitted_scales": {
+            "air_height_mean": 0.11482781916856766,
+            "air_height_sd": 0.070421002805233,
+            "contact_height_sd": 0.020854219794273376,
+            "flat_pitch_sd": 0.08655109256505966,
+            "other_pitch_mean": -0.5308955907821655,
+            "other_pitch_sd": 0.317141056060791,
+            "stick_speed_sd": 0.033338166773319244,
+            "slide_speed_sd": 0.20846514403820038,
+            "free_speed_sd": 0.6271410584449768
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 0.14456243999933793,
+        "invariance_yaw90_nlz_diff": 0.10772261969787289,
+        "y_plus_2cm_stick_pct": 67.79503990877993,
+        "y_minus_2cm_stick_pct": 69.45909350057012
+      },
+      "seed3408": {
+        "seed": 3408,
+        "trainable_params": 6622870,
+        "train_time_s": 120.87069964408875,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/A_learned_seed3408.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -280.9998779296875,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -454.1041259765625,
+            "kl": 25.014537811279297
+          },
+          {
+            "step": 200,
+            "loss": -552.193359375,
+            "kl": 9.116447448730469
+          },
+          {
+            "step": 400,
+            "loss": -467.9866943359375,
+            "kl": 9.515645980834961
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -3.8766071729067355,
+          "kl_per_foot": 14.297563791275024,
+          "entropy_per_frame": 0.10667587000097932,
+          "prior_ce_correct_per_frame": 0.3374535641427768,
+          "prior_ce_shuffled_per_frame": 0.3725466259455277,
+          "prior_text_advantage": 0.03509306180275093,
+          "state_occ_pct": [
+            16.260593220338983,
+            60.105932203389834,
+            4.770480225988701,
+            1.8290960451977403,
+            2.0903954802259888,
+            9.593926553672317,
+            5.349576271186441
+          ],
+          "STICK_pct": 68.47919042189282,
+          "SLIDE_pct": 9.186145952109465,
+          "FREE_pct": 22.33466362599772,
+          "map_stick_speed_cm_s_mean": 2.0785515308380127,
+          "map_stick_speed_cm_s_sd": 2.306117057800293,
+          "map_contact_height_m_mean": 0.0036507861223071814,
+          "map_contact_height_m_sd": 0.017659788951277733,
+          "fitted_scales": {
+            "air_height_mean": 0.11535435169935226,
+            "air_height_sd": 0.0715184286236763,
+            "contact_height_sd": 0.02103649638593197,
+            "flat_pitch_sd": 0.08703313022851944,
+            "other_pitch_mean": -0.5318692922592163,
+            "other_pitch_sd": 0.318790078163147,
+            "stick_speed_sd": 0.03337704762816429,
+            "slide_speed_sd": 0.20707571506500244,
+            "free_speed_sd": 0.622636616230011
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 0.07925058138572583,
+        "invariance_yaw90_nlz_diff": 0.07352227679753698,
+        "y_plus_2cm_stick_pct": 67.61687571265679,
+        "y_minus_2cm_stick_pct": 69.00299315849487
+      },
+      "seed3409": {
+        "seed": 3409,
+        "trainable_params": 6622870,
+        "train_time_s": 167.29933309555054,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/A_learned_seed3409.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -29.65545654296875,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -577.1253662109375,
+            "kl": 3.9963390827178955
+          },
+          {
+            "step": 200,
+            "loss": -343.338623046875,
+            "kl": 15.850320816040039
+          },
+          {
+            "step": 400,
+            "loss": -427.3391418457031,
+            "kl": 6.449026584625244
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -3.8623226532154837,
+          "kl_per_foot": 11.61037266254425,
+          "entropy_per_frame": 0.10808854507187665,
+          "prior_ce_correct_per_frame": 0.3247059752038643,
+          "prior_ce_shuffled_per_frame": 0.3571741244213729,
+          "prior_text_advantage": 0.03246814921750861,
+          "state_occ_pct": [
+            15.504943502824858,
+            59.074858757062145,
+            4.766949152542373,
+            2.083333333333333,
+            2.199858757062147,
+            11.031073446327683,
+            5.338983050847458
+          ],
+          "STICK_pct": 69.11345496009122,
+          "SLIDE_pct": 9.271664766248575,
+          "FREE_pct": 21.614880273660205,
+          "map_stick_speed_cm_s_mean": 2.1047463417053223,
+          "map_stick_speed_cm_s_sd": 2.340956687927246,
+          "map_contact_height_m_mean": 0.0014615337131544948,
+          "map_contact_height_m_sd": 0.019019566476345062,
+          "fitted_scales": {
+            "air_height_mean": 0.11583420634269714,
+            "air_height_sd": 0.07113492488861084,
+            "contact_height_sd": 0.021090134978294373,
+            "flat_pitch_sd": 0.08753672987222672,
+            "other_pitch_mean": -0.529469907283783,
+            "other_pitch_sd": 0.3184022903442383,
+            "stick_speed_sd": 0.03361700102686882,
+            "slide_speed_sd": 0.2085544914007187,
+            "free_speed_sd": 0.6262610554695129
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 0.24538969050692971,
+        "invariance_yaw90_nlz_diff": 0.21521504720052098,
+        "y_plus_2cm_stick_pct": 68.28320980615736,
+        "y_minus_2cm_stick_pct": 69.52679589509692
+      }
+    },
+    "B_fixed_smpl_prior": {
+      "seed3407": {
+        "seed": 3407,
+        "trainable_params": 6477664,
+        "train_time_s": 135.3889422416687,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/B_fixed_smpl_prior_seed3407.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -73.41415405273438,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -516.631591796875,
+            "kl": 3.8218770027160645
+          },
+          {
+            "step": 200,
+            "loss": -94.72941589355469,
+            "kl": 5.472375869750977
+          },
+          {
+            "step": 400,
+            "loss": -460.7714538574219,
+            "kl": 8.695779800415039
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -2.9108904649982343,
+          "kl_per_foot": 8.966095387935638,
+          "entropy_per_frame": 0.10838865075407729,
+          "prior_ce_correct_per_frame": 0.31536284624519995,
+          "prior_ce_shuffled_per_frame": 0.36906604012527033,
+          "prior_text_advantage": 0.0537031938800704,
+          "state_occ_pct": [
+            16.634887005649716,
+            61.86440677966102,
+            3.8912429378531073,
+            5.872175141242938,
+            3.449858757062147,
+            4.081920903954802,
+            4.205508474576272
+          ],
+          "STICK_pct": 68.52194982896236,
+          "SLIDE_pct": 7.849914481185862,
+          "FREE_pct": 23.628135689851767,
+          "map_stick_speed_cm_s_mean": 2.0864717960357666,
+          "map_stick_speed_cm_s_sd": 2.351551055908203,
+          "map_contact_height_m_mean": -3.329478204250336e-05,
+          "map_contact_height_m_sd": 0.015706581994891167,
+          "fitted_scales": {
+            "air_height_mean": 0.1272619217634201,
+            "air_height_sd": 0.07776117324829102,
+            "contact_height_sd": 0.020173031836748123,
+            "flat_pitch_sd": 0.08566513657569885,
+            "other_pitch_mean": -0.5738488435745239,
+            "other_pitch_sd": 0.3209253251552582,
+            "stick_speed_sd": 0.03266114369034767,
+            "slide_speed_sd": 0.21087215840816498,
+            "free_speed_sd": 0.6370776891708374
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 0.010775187864141778,
+        "invariance_yaw90_nlz_diff": 0.024552788168696882,
+        "y_plus_2cm_stick_pct": 66.96835803876853,
+        "y_minus_2cm_stick_pct": 69.39139110604333
+      },
+      "seed3408": {
+        "seed": 3408,
+        "trainable_params": 6477664,
+        "train_time_s": 113.44870901107788,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/B_fixed_smpl_prior_seed3408.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -289.747802734375,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -413.0832214355469,
+            "kl": 3.6289467811584473
+          },
+          {
+            "step": 200,
+            "loss": -310.046630859375,
+            "kl": 10.367435455322266
+          },
+          {
+            "step": 400,
+            "loss": -414.8132019042969,
+            "kl": 8.564090728759766
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -2.9001633293884623,
+          "kl_per_foot": 9.001282930374146,
+          "entropy_per_frame": 0.11107003917801851,
+          "prior_ce_correct_per_frame": 0.3184253584867143,
+          "prior_ce_shuffled_per_frame": 0.35717427959549897,
+          "prior_text_advantage": 0.03874892110878465,
+          "state_occ_pct": [
+            16.29943502824859,
+            62.62358757062147,
+            4.265536723163842,
+            2.3728813559322033,
+            3.3721751412429377,
+            6.398305084745763,
+            4.668079096045197
+          ],
+          "STICK_pct": 65.7105188141391,
+          "SLIDE_pct": 11.438141391106043,
+          "FREE_pct": 22.851339794754846,
+          "map_stick_speed_cm_s_mean": 2.005173921585083,
+          "map_stick_speed_cm_s_sd": 4.260263919830322,
+          "map_contact_height_m_mean": -0.001093245460651815,
+          "map_contact_height_m_sd": 0.015809234231710434,
+          "fitted_scales": {
+            "air_height_mean": 0.1296534389257431,
+            "air_height_sd": 0.0791124701499939,
+            "contact_height_sd": 0.020454134792089462,
+            "flat_pitch_sd": 0.08688785880804062,
+            "other_pitch_mean": -0.577084481716156,
+            "other_pitch_sd": 0.32329705357551575,
+            "stick_speed_sd": 0.0327955037355423,
+            "slide_speed_sd": 0.2061028927564621,
+            "free_speed_sd": 0.6268641352653503
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 0.048350809388241434,
+        "invariance_yaw90_nlz_diff": 8.957857466018737e-05,
+        "y_plus_2cm_stick_pct": 65.60362029646522,
+        "y_minus_2cm_stick_pct": 64.91946978335234
+      },
+      "seed3409": {
+        "seed": 3409,
+        "trainable_params": 6477664,
+        "train_time_s": 113.02898979187012,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/B_fixed_smpl_prior_seed3409.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": 21.307228088378906,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -560.45947265625,
+            "kl": 3.061938762664795
+          },
+          {
+            "step": 200,
+            "loss": -171.4093780517578,
+            "kl": 12.973495483398438
+          },
+          {
+            "step": 400,
+            "loss": -327.4414367675781,
+            "kl": 6.5540008544921875
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -2.895554114735059,
+          "kl_per_foot": 6.5811468958854675,
+          "entropy_per_frame": 0.11212113590563758,
+          "prior_ce_correct_per_frame": 0.30299050713663045,
+          "prior_ce_shuffled_per_frame": 0.3425937415516309,
+          "prior_text_advantage": 0.039603234415000445,
+          "state_occ_pct": [
+            16.412429378531073,
+            62.05861581920904,
+            4.145480225988701,
+            2.510593220338983,
+            3.8771186440677967,
+            6.786723163841808,
+            4.209039548022599
+          ],
+          "STICK_pct": 65.54304446978335,
+          "SLIDE_pct": 11.267103762827823,
+          "FREE_pct": 23.189851767388824,
+          "map_stick_speed_cm_s_mean": 2.0543394088745117,
+          "map_stick_speed_cm_s_sd": 5.3952226638793945,
+          "map_contact_height_m_mean": -0.0010555550688877702,
+          "map_contact_height_m_sd": 0.01589399389922619,
+          "fitted_scales": {
+            "air_height_mean": 0.12801121175289154,
+            "air_height_sd": 0.07899767905473709,
+            "contact_height_sd": 0.02021649293601513,
+            "flat_pitch_sd": 0.08760102838277817,
+            "other_pitch_mean": -0.5768305659294128,
+            "other_pitch_sd": 0.3218439519405365,
+            "stick_speed_sd": 0.03274200111627579,
+            "slide_speed_sd": 0.2094765156507492,
+            "free_speed_sd": 0.6375255584716797
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 0.0324292457709876,
+        "invariance_yaw90_nlz_diff": 0.01891954497428916,
+        "y_plus_2cm_stick_pct": 66.00627137970353,
+        "y_minus_2cm_stick_pct": 64.77337514253135
+      }
+    },
+    "C_det_smpl_mean": {
+      "seed3407": {
+        "seed": 3407,
+        "trainable_params": 3307073,
+        "train_time_s": 28.896238327026367,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/C_det_smpl_mean_seed3407.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -57.404510498046875,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -500.30230712890625,
+            "kl": 0.0
+          },
+          {
+            "step": 200,
+            "loss": -84.28718566894531,
+            "kl": 0.0
+          },
+          {
+            "step": 400,
+            "loss": -434.9580078125,
+            "kl": 0.0
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -2.6036494885460804,
+          "kl_per_foot": 0.0,
+          "entropy_per_frame": 0.11090836174743997,
+          "prior_ce_correct_per_frame": 0.29678378347623147,
+          "prior_ce_shuffled_per_frame": 0.3449377846583135,
+          "prior_text_advantage": 0.04815400118208201,
+          "state_occ_pct": [
+            17.143361581920903,
+            60.62499999999999,
+            3.686440677966102,
+            2.298728813559322,
+            4.290254237288135,
+            6.765536723163843,
+            5.190677966101695
+          ],
+          "STICK_pct": 64.87671037628279,
+          "SLIDE_pct": 11.466647662485748,
+          "FREE_pct": 23.65664196123147,
+          "map_stick_speed_cm_s_mean": 2.0583322048187256,
+          "map_stick_speed_cm_s_sd": 5.9271392822265625,
+          "map_contact_height_m_mean": -0.0015167893143370748,
+          "map_contact_height_m_sd": 0.01565534807741642,
+          "fitted_scales": {
+            "air_height_mean": 0.12645746767520905,
+            "air_height_sd": 0.07801105827093124,
+            "contact_height_sd": 0.02025347203016281,
+            "flat_pitch_sd": 0.09393120557069778,
+            "other_pitch_mean": -0.5644066333770752,
+            "other_pitch_sd": 0.32221314311027527,
+            "stick_speed_sd": 0.03259773179888725,
+            "slide_speed_sd": 0.20932258665561676,
+            "free_speed_sd": 0.6384090185165405
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 1.3793255648764102e-07,
+        "invariance_yaw90_nlz_diff": 0.0,
+        "y_plus_2cm_stick_pct": 65.31499429874572,
+        "y_minus_2cm_stick_pct": 64.33509122006842
+      },
+      "seed3408": {
+        "seed": 3408,
+        "trainable_params": 3307073,
+        "train_time_s": 28.480933666229248,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/C_det_smpl_mean_seed3408.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -315.86785888671875,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -419.9539794921875,
+            "kl": 0.0
+          },
+          {
+            "step": 200,
+            "loss": -307.6258850097656,
+            "kl": 0.0
+          },
+          {
+            "step": 400,
+            "loss": -407.4320373535156,
+            "kl": 0.0
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -2.7309443414548022,
+          "kl_per_foot": 0.0,
+          "entropy_per_frame": 0.12482831276069253,
+          "prior_ce_correct_per_frame": 0.3339141285352114,
+          "prior_ce_shuffled_per_frame": 0.37725305072331833,
+          "prior_text_advantage": 0.0433389221881069,
+          "state_occ_pct": [
+            16.818502824858758,
+            59.63983050847458,
+            3.9936440677966103,
+            8.072033898305085,
+            3.5628531073446332,
+            3.5204802259887007,
+            4.392655367231638
+          ],
+          "STICK_pct": 67.84136259977195,
+          "SLIDE_pct": 8.787058152793614,
+          "FREE_pct": 23.371579247434436,
+          "map_stick_speed_cm_s_mean": 2.0341150760650635,
+          "map_stick_speed_cm_s_sd": 2.2719407081604004,
+          "map_contact_height_m_mean": -0.0005082240677438676,
+          "map_contact_height_m_sd": 0.01576302945613861,
+          "fitted_scales": {
+            "air_height_mean": 0.12900760769844055,
+            "air_height_sd": 0.07927655428647995,
+            "contact_height_sd": 0.02036031149327755,
+            "flat_pitch_sd": 0.09276861697435379,
+            "other_pitch_mean": -0.5571367740631104,
+            "other_pitch_sd": 0.32655149698257446,
+            "stick_speed_sd": 0.03278299421072006,
+            "slide_speed_sd": 0.20974664390087128,
+            "free_speed_sd": 0.6335105299949646
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 1.0344941747675307e-07,
+        "invariance_yaw90_nlz_diff": 0.0,
+        "y_plus_2cm_stick_pct": 66.40892246294185,
+        "y_minus_2cm_stick_pct": 68.79988597491447
+      },
+      "seed3409": {
+        "seed": 3409,
+        "trainable_params": 3307073,
+        "train_time_s": 28.67481279373169,
+        "ckpt_path": "/disk3/jaehoon/fixed_geometry_contact_20261220/C_det_smpl_mean_seed3409.pt",
+        "curve": [
+          {
+            "step": 1,
+            "loss": -64.49787902832031,
+            "kl": 0.0
+          },
+          {
+            "step": 100,
+            "loss": -569.40283203125,
+            "kl": 0.0
+          },
+          {
+            "step": 200,
+            "loss": -158.7281951904297,
+            "kl": 0.0
+          },
+          {
+            "step": 400,
+            "loss": -311.6339111328125,
+            "kl": 0.0
+          }
+        ],
+        "val": {
+          "neg_logz_per_frame": -2.6476673708123677,
+          "kl_per_foot": 0.0,
+          "entropy_per_frame": 0.10896533276401671,
+          "prior_ce_correct_per_frame": 0.31008116511975303,
+          "prior_ce_shuffled_per_frame": 0.35608053692316605,
+          "prior_text_advantage": 0.045999371803413,
+          "state_occ_pct": [
+            17.694209039548024,
+            59.91172316384181,
+            3.6546610169491527,
+            8.48870056497175,
+            2.821327683615819,
+            0.7203389830508474,
+            6.7090395480225995
+          ],
+          "STICK_pct": 66.17730900798176,
+          "SLIDE_pct": 10.746864310148233,
+          "FREE_pct": 23.075826681870012,
+          "map_stick_speed_cm_s_mean": 1.9676638841629028,
+          "map_stick_speed_cm_s_sd": 2.353635787963867,
+          "map_contact_height_m_mean": -0.00063278031302616,
+          "map_contact_height_m_sd": 0.015648240223526955,
+          "fitted_scales": {
+            "air_height_mean": 0.12650957703590393,
+            "air_height_sd": 0.07867715507745743,
+            "contact_height_sd": 0.02044868841767311,
+            "flat_pitch_sd": 0.09566863626241684,
+            "other_pitch_mean": -0.5547811985015869,
+            "other_pitch_sd": 0.32337716221809387,
+            "stick_speed_sd": 0.032980553805828094,
+            "slide_speed_sd": 0.2105807512998581,
+            "free_speed_sd": 0.6372992396354675
+          }
+        },
+        "invariance_translate_x2_nlz_diff": 1.7241569549852898e-07,
+        "invariance_yaw90_nlz_diff": 0.0,
+        "y_plus_2cm_stick_pct": 64.54888825541619,
+        "y_minus_2cm_stick_pct": 67.60974914481186
+      }
+    }
+  },
+  "summary": {
+    "A_learned": {
+      "trainable_params": 6622870,
+      "mean_train_time_s": 134.26080695788065,
+      "neg_logz_per_frame_mean_sd": [
+        -3.836570386293918,
+        0.04688398126876558
+      ],
+      "kl_per_foot_mean_sd": [
+        14.263787666956583,
+        2.1528477167319617
+      ],
+      "prior_ce_correct_mean_sd": [
+        0.32843881668119557,
+        0.006405682584430401
+      ],
+      "prior_text_adv_mean_sd": [
+        0.03346640161201779,
+        0.001160090165693216
+      ],
+      "STICK_pct_mean_sd": [
+        68.77731851007222,
+        0.2603284499515988
+      ],
+      "FREE_pct_mean_sd": [
+        22.135119726339795,
+        0.371174933485063
+      ],
+      "map_stick_speed_cm_s_mean_sd": [
+        2.0918031533559165,
+        0.010696210476012913
+      ],
+      "map_contact_height_m_mean_sd": [
+        0.003226035313370327,
+        0.001302409476008396
+      ],
+      "stick_speed_sd_fitted_mean": 0.03344407180945078,
+      "contact_height_sd_fitted_mean": 0.02099361705283324,
+      "invariance_translate_x2_mean": 0.15640090396399783,
+      "invariance_yaw90_mean": 0.1321533145653103,
+      "y_plus_2cm_stick_pct_mean": 67.89837514253135,
+      "y_minus_2cm_stick_pct_mean": 69.32962751805398
+    },
+    "B_fixed_smpl_prior": {
+      "trainable_params": 6477664,
+      "mean_train_time_s": 120.6222136815389,
+      "neg_logz_per_frame_mean_sd": [
+        -2.9022026363739184,
+        0.006424950821311019
+      ],
+      "kl_per_foot_mean_sd": [
+        8.182841738065084,
+        1.1326603834584326
+      ],
+      "prior_ce_correct_mean_sd": [
+        0.31225957062284826,
+        0.006672400804358618
+      ],
+      "prior_text_adv_mean_sd": [
+        0.044018449801285164,
+        0.006857023830106306
+      ],
+      "STICK_pct_mean_sd": [
+        66.59183770429495,
+        1.366506866514152
+      ],
+      "FREE_pct_mean_sd": [
+        23.22310908399848,
+        0.3179963338267836
+      ],
+      "map_stick_speed_cm_s_mean_sd": [
+        2.048661708831787,
+        0.03343165471905476
+      ],
+      "map_contact_height_m_mean_sd": [
+        -0.0007273651038606962,
+        0.0004910229798624087
+      ],
+      "stick_speed_sd_fitted_mean": 0.03273288284738859,
+      "contact_height_sd_fitted_mean": 0.020281219854950905,
+      "invariance_translate_x2_mean": 0.030518414341123606,
+      "invariance_yaw90_mean": 0.014520637239215409,
+      "y_plus_2cm_stick_pct_mean": 66.1927499049791,
+      "y_minus_2cm_stick_pct_mean": 66.36141201064233
+    },
+    "C_det_smpl_mean": {
+      "trainable_params": 3307073,
+      "mean_train_time_s": 28.68399492899577,
+      "neg_logz_per_frame_mean_sd": [
+        -2.6607537336044165,
+        0.052785317166848145
+      ],
+      "kl_per_foot_mean_sd": [
+        0.0,
+        0.0
+      ],
+      "prior_ce_correct_mean_sd": [
+        0.31359302571039865,
+        0.01536045799351539
+      ],
+      "prior_text_adv_mean_sd": [
+        0.0458307650578673,
+        0.0019693598969441357
+      ],
+      "STICK_pct_mean_sd": [
+        66.2984606613455,
+        1.2133422144073485
+      ],
+      "FREE_pct_mean_sd": [
+        23.368015963511976,
+        0.23713023134860672
+      ],
+      "map_stick_speed_cm_s_mean_sd": [
+        2.020037055015564,
+        0.03833039785983084
+      ],
+      "map_contact_height_m_mean_sd": [
+        -0.0008859312317023674,
+        0.00044897290555137066
+      ],
+      "stick_speed_sd_fitted_mean": 0.032787093271811805,
+      "contact_height_sd_fitted_mean": 0.02035415731370449,
+      "invariance_translate_x2_mean": 1.3793255648764102e-07,
+      "invariance_yaw90_mean": 0.0,
+      "y_plus_2cm_stick_pct_mean": 65.42426833903458,
+      "y_minus_2cm_stick_pct_mean": 66.91490877993158
+    }
+  }
+}

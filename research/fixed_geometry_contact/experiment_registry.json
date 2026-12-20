@@ -1,0 +1,16 @@
+{
+  "campaign": "fixed_geometry_contact",
+  "branch": "research/fixed-geometry-contact",
+  "base_commit": "ec3700b",
+  "device": "NVIDIA RTX A6000 (GPU 3)",
+  "seeds": [3407, 3408, 3409],
+  "modes": ["A_learned", "B_fixed_smpl_prior", "C_det_smpl_mean"],
+  "checkpoint_dir": "/disk3/jaehoon/fixed_geometry_contact_20261220",
+  "train_feet": 1024,
+  "val_feet": 256,
+  "steps_per_run": 400,
+  "batch_size": 16,
+  "lr": 0.001,
+  "unit_tests": "6 passed (tests/ + research/fixed_geometry_contact/test_configs.py)",
+  "recommendation": "C_det_smpl_mean"
+}
