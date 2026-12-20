@@ -45,6 +45,8 @@ def main():
     examples,m,sd=prepare(d,model,post,ae)
     if len(examples)<1:raise RuntimeError('No training example met predeclared feasibility screen')
     model.eval().requires_grad_(False)
+    model.conditioning_demanding_probability=1.
+    model.diffusion_objective='native'
     names=[]
     for n,v in model.named_parameters():
         if n.startswith('DiffMLPs.') or n.startswith('contact_adapter.') or '.contact_cross_attn.' in n:
@@ -80,8 +82,7 @@ def main():
             z=torch.cat([examples[i]['z'] for i in ids])
             g=torch.cat([examples[i]['g'] for i in ids]).reshape(-1,12)
             st=torch.cat([examples[i]['st'] for i in ids]);lens=torch.full((4,),16,device=d,dtype=torch.long)
-            loss=model.forward_loss(z,[caption]*4,lens,geometry=g,contact_states=st[:,:,:64],
-                conditioning_demanding_probability=1.,diffusion_objective='native')
+            loss,_=model.forward_loss(z,[caption]*4,lens,geometry=g,contact_states=st[:,:,:64])
             opt.zero_grad();loss.backward();gn=torch.nn.utils.clip_grad_norm_(train,1.)
             if not torch.isfinite(gn):raise RuntimeError('Nonfinite gradient')
             opt.step()

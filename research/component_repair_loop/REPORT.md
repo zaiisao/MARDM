@@ -331,3 +331,7 @@ The maximum-probability temporal path did not resolve the discrepancy on develop
 No new generator repair passed the fixed native gates. The original integrated P0/P3 remains the default. Previously scoped readouts remain opt-in under their existing limitations. In particular, native learned contact execution and all eight full validation gates remain unestablished.
 
 The next discriminating task is to compare posterior frame and transition factors against independently measured binary loading and separately against feasible, geometry-controlled plans. Preserve the seven-state semantics and existing acceptance gates. Then evaluate native conditional generation against the validated subset. The present data cannot establish anatomical or seven-state ground truth. The bounded feature and output experiments cannot establish a fundamental capacity limit.
+
+### Native capacity ladder
+
+A bounded native xstart/MSE continuation on one coherent training target reduced sampled motion MSE from 0.343 to 0.038 across three seeds. Contact-event F1 remained zero and error rose to the 0.5 s penalty. At two sources, sampled MSE was 0.114 and 0.154, with event F1 0.095 and 0.186. The all-masked training protocol differs from iterative MAR visible context. No candidate is promoted. This is a training-capacity test, with source-specific geometry and no causal contact-use or generalization claim. A matched one-versus-18 MAR and timestep trace tests the discrepancy.

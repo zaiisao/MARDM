@@ -1,0 +1,431 @@
+{
+  "examples": [
+    {
+      "id": "010772",
+      "agreement": 0.921875,
+      "speed": 0.011599037796258926,
+      "switches": 3
+    },
+    {
+      "id": "013673",
+      "agreement": 0.9921875,
+      "speed": 0.029358571395277977,
+      "switches": 2
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "before": [
+        [
+          {
+            "mse": 0.7282377481460571,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 24.280345916748047,
+            "root_travel_m": 0.5607941746711731,
+            "swing_m_s": 0.07883397489786148,
+            "penetration_m": 0.039671383798122406
+          },
+          {
+            "mse": 0.12030359357595444,
+            "event_error_s": 0.32499999999999996,
+            "event_f1": 0.0,
+            "stick_cm_s": 8.633371353149414,
+            "root_travel_m": 0.26964467763900757,
+            "swing_m_s": 0.11843938380479813,
+            "penetration_m": 0.04519450664520264
+          },
+          {
+            "mse": 0.1806746870279312,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 26.305315017700195,
+            "root_travel_m": 0.7517169713973999,
+            "swing_m_s": 0.08977505564689636,
+            "penetration_m": 0.02945183962583542
+          }
+        ]
+      ],
+      "after": [
+        [
+          {
+            "mse": 0.038331691175699234,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 5.357920169830322,
+            "root_travel_m": 0.33271706104278564,
+            "swing_m_s": 0.9441331028938293,
+            "penetration_m": 0.03869840130209923
+          },
+          {
+            "mse": 0.03724435344338417,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 6.301944732666016,
+            "root_travel_m": 0.3401680886745453,
+            "swing_m_s": 0.9571800231933594,
+            "penetration_m": 0.03675203025341034
+          },
+          {
+            "mse": 0.03891877457499504,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 5.336545467376709,
+            "root_travel_m": 0.3044847249984741,
+            "swing_m_s": 0.8134875893592834,
+            "penetration_m": 0.03707081079483032
+          }
+        ]
+      ],
+      "history": [
+        {
+          "step": 50,
+          "loss": 6.915672565810382e-05,
+          "gradient": 0.00150025833863765
+        },
+        {
+          "step": 100,
+          "loss": 1.0612200640025549e-05,
+          "gradient": 0.0004255168605595827
+        },
+        {
+          "step": 150,
+          "loss": 6.260697773541324e-06,
+          "gradient": 0.0005364136304706335
+        },
+        {
+          "step": 200,
+          "loss": 4.377337972982787e-06,
+          "gradient": 0.000261322216829285
+        },
+        {
+          "step": 250,
+          "loss": 3.7107527077751e-06,
+          "gradient": 0.00037613039603456855
+        },
+        {
+          "step": 300,
+          "loss": 3.082694092881866e-06,
+          "gradient": 0.0003798356046900153
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "before": [
+        [
+          {
+            "mse": 0.038331691175699234,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 5.357920169830322,
+            "root_travel_m": 0.33271706104278564,
+            "swing_m_s": 0.9441331028938293,
+            "penetration_m": 0.03869840130209923
+          },
+          {
+            "mse": 0.03724435344338417,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 6.301944732666016,
+            "root_travel_m": 0.3401680886745453,
+            "swing_m_s": 0.9571800231933594,
+            "penetration_m": 0.03675203025341034
+          },
+          {
+            "mse": 0.03891877457499504,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 5.336545467376709,
+            "root_travel_m": 0.3044847249984741,
+            "swing_m_s": 0.8134875893592834,
+            "penetration_m": 0.03707081079483032
+          }
+        ],
+        [
+          {
+            "mse": 0.384457528591156,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 18.182788848876953,
+            "root_travel_m": 0.34726083278656006,
+            "swing_m_s": 0.06572962552309036,
+            "penetration_m": 0.03308744728565216
+          },
+          {
+            "mse": 0.37908735871315,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 17.502824783325195,
+            "root_travel_m": 0.33406776189804077,
+            "swing_m_s": 0.12779021263122559,
+            "penetration_m": 0.03240426257252693
+          },
+          {
+            "mse": 0.37894749641418457,
+            "event_error_s": 0.5,
+            "event_f1": 0.0,
+            "stick_cm_s": 16.030534744262695,
+            "root_travel_m": 0.3058364987373352,
+            "swing_m_s": 0.06656566262245178,
+            "penetration_m": 0.03105655312538147
+          }
+        ]
+      ],
+      "after": [
+        [
+          {
+            "mse": 0.11538004130125046,
+            "event_error_s": 0.425,
+            "event_f1": 0.2857142857142857,
+            "stick_cm_s": 10.37728214263916,
+            "root_travel_m": 0.21444430947303772,
+            "swing_m_s": 0.3538457453250885,
+            "penetration_m": 0.05425787717103958
+          },
+          {
+            "mse": 0.11151784658432007,
+            "event_error_s": 0.45625,
+            "event_f1": 0.0,
+            "stick_cm_s": 10.636528015136719,
+            "root_travel_m": 0.21542754769325256,
+            "swing_m_s": 0.37481674551963806,
+            "penetration_m": 0.056912824511528015
+          },
+          {
+            "mse": 0.11412739753723145,
+            "event_error_s": 0.465,
+            "event_f1": 0.0,
+            "stick_cm_s": 10.84571361541748,
+            "root_travel_m": 0.22165407240390778,
+            "swing_m_s": 0.4250795543193817,
+            "penetration_m": 0.05582717806100845
+          }
+        ],
+        [
+          {
+            "mse": 0.1577317863702774,
+            "event_error_s": 0.4454545454545454,
+            "event_f1": 0.15384615384615385,
+            "stick_cm_s": 14.734495162963867,
+            "root_travel_m": 0.32313093543052673,
+            "swing_m_s": 0.29575303196907043,
+            "penetration_m": 0.04984506219625473
+          },
+          {
+            "mse": 0.14255651831626892,
+            "event_error_s": 0.42142857142857143,
+            "event_f1": 0.2222222222222222,
+            "stick_cm_s": 13.559224128723145,
+            "root_travel_m": 0.2901250422000885,
+            "swing_m_s": 0.22376896440982819,
+            "penetration_m": 0.052299827337265015
+          },
+          {
+            "mse": 0.16165940463542938,
+            "event_error_s": 0.43333333333333335,
+            "event_f1": 0.18181818181818182,
+            "stick_cm_s": 13.568819046020508,
+            "root_travel_m": 0.3032817840576172,
+            "swing_m_s": 0.288706511259079,
+            "penetration_m": 0.05262534320354462
+          }
+        ]
+      ],
+      "history": [
+        {
+          "step": 50,
+          "loss": 0.0001613433996681124,
+          "gradient": 0.0043403953313827515
+        },
+        {
+          "step": 100,
+          "loss": 1.7665335690253414e-05,
+          "gradient": 0.0010880728950724006
+        },
+        {
+          "step": 150,
+          "loss": 9.827037501963787e-06,
+          "gradient": 0.0006395044038072228
+        },
+        {
+          "step": 200,
+          "loss": 7.412063496303745e-06,
+          "gradient": 0.00045648563536815345
+        },
+        {
+          "step": 250,
+          "loss": 6.409662546502659e-06,
+          "gradient": 0.0005179446307010949
+        },
+        {
+          "step": 300,
+          "loss": 5.2465447879512794e-06,
+          "gradient": 0.00045789891737513244
+        }
+      ]
+    }
+  ],
+  "trainable": [
+    "MARTransformer.0.contact_cross_attn.norm.weight",
+    "MARTransformer.0.contact_cross_attn.norm.bias",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+    "MARTransformer.0.contact_cross_attn.output.weight",
+    "MARTransformer.0.contact_cross_attn.output.bias",
+    "contact_adapter.geometry_side.weight",
+    "contact_adapter.geometry_projection.weight",
+    "contact_adapter.geometry_projection.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_position_side.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias",
+    "contact_adapter.ordered_state_projection.weight",
+    "contact_adapter.ordered_state_projection.bias",
+    "DiffMLPs.net.time_embed.mlp.0.weight",
+    "DiffMLPs.net.time_embed.mlp.0.bias",
+    "DiffMLPs.net.time_embed.mlp.2.weight",
+    "DiffMLPs.net.time_embed.mlp.2.bias",
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.input_proj.weight",
+    "DiffMLPs.net.input_proj.bias",
+    "DiffMLPs.net.res_blocks.0.in_ln.weight",
+    "DiffMLPs.net.res_blocks.0.in_ln.bias",
+    "DiffMLPs.net.res_blocks.0.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.0.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.0.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.0.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.0.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.0.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.1.in_ln.weight",
+    "DiffMLPs.net.res_blocks.1.in_ln.bias",
+    "DiffMLPs.net.res_blocks.1.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.1.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.1.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.1.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.1.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.1.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.2.in_ln.weight",
+    "DiffMLPs.net.res_blocks.2.in_ln.bias",
+    "DiffMLPs.net.res_blocks.2.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.2.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.2.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.2.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.2.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.2.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.3.in_ln.weight",
+    "DiffMLPs.net.res_blocks.3.in_ln.bias",
+    "DiffMLPs.net.res_blocks.3.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.3.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.3.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.3.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.3.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.3.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.4.in_ln.weight",
+    "DiffMLPs.net.res_blocks.4.in_ln.bias",
+    "DiffMLPs.net.res_blocks.4.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.4.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.4.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.4.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.4.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.4.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.5.in_ln.weight",
+    "DiffMLPs.net.res_blocks.5.in_ln.bias",
+    "DiffMLPs.net.res_blocks.5.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.5.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.5.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.5.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.5.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.5.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.6.in_ln.weight",
+    "DiffMLPs.net.res_blocks.6.in_ln.bias",
+    "DiffMLPs.net.res_blocks.6.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.6.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.6.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.6.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.6.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.6.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.7.in_ln.weight",
+    "DiffMLPs.net.res_blocks.7.in_ln.bias",
+    "DiffMLPs.net.res_blocks.7.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.7.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.7.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.7.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.7.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.7.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.8.in_ln.weight",
+    "DiffMLPs.net.res_blocks.8.in_ln.bias",
+    "DiffMLPs.net.res_blocks.8.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.8.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.8.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.8.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.8.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.8.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.9.in_ln.weight",
+    "DiffMLPs.net.res_blocks.9.in_ln.bias",
+    "DiffMLPs.net.res_blocks.9.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.9.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.9.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.9.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.9.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.9.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.10.in_ln.weight",
+    "DiffMLPs.net.res_blocks.10.in_ln.bias",
+    "DiffMLPs.net.res_blocks.10.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.10.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.10.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.10.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.10.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.10.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.11.in_ln.weight",
+    "DiffMLPs.net.res_blocks.11.in_ln.bias",
+    "DiffMLPs.net.res_blocks.11.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.11.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.11.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.11.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.11.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.11.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.12.in_ln.weight",
+    "DiffMLPs.net.res_blocks.12.in_ln.bias",
+    "DiffMLPs.net.res_blocks.12.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.12.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.12.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.12.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.12.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.12.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.13.in_ln.weight",
+    "DiffMLPs.net.res_blocks.13.in_ln.bias",
+    "DiffMLPs.net.res_blocks.13.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.13.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.13.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.13.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.13.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.13.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.14.in_ln.weight",
+    "DiffMLPs.net.res_blocks.14.in_ln.bias",
+    "DiffMLPs.net.res_blocks.14.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.14.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.14.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.14.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.14.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.14.adaLN_modulation.1.bias",
+    "DiffMLPs.net.res_blocks.15.in_ln.weight",
+    "DiffMLPs.net.res_blocks.15.in_ln.bias",
+    "DiffMLPs.net.res_blocks.15.mlp.0.weight",
+    "DiffMLPs.net.res_blocks.15.mlp.0.bias",
+    "DiffMLPs.net.res_blocks.15.mlp.2.weight",
+    "DiffMLPs.net.res_blocks.15.mlp.2.bias",
+    "DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+    "DiffMLPs.net.res_blocks.15.adaLN_modulation.1.bias",
+    "DiffMLPs.net.final_layer.linear.weight",
+    "DiffMLPs.net.final_layer.linear.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "steps_per_stage": 300,
+  "scope": "Training-only native sampling, fixed text, geometry and plans. No output corrections."
+}

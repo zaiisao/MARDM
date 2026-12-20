@@ -463,3 +463,5 @@ Structured posterior-plan, speed and clearance readouts failed native developmen
 The nonlinear structured readout remains rejected on native timing (244 ms). Its speed screen passed, but CC-03, PE-01–04 and TE-01 retain their existing closure criteria.
 
 Reference-plan controls found 401 ms recorded-motion and 411 ms AE event error on exposed development data. This is a latent-plan versus geometric-proxy discrepancy. No issue closure or generator promotion follows.
+
+A native one/two-source capacity ladder improved reconstruction but failed contact timing and movement checks. CC-03, PE-01–04 and TE-01 remain open.

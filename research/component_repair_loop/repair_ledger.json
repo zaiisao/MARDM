@@ -886,5 +886,15 @@
     "evidence": "results/structured_nonlinear_native_development.json",
     "configuration": "repairs/structured_nonlinear_protocol.json",
     "decision_reason": "Speed ratio 0.945 [0.867,1.035] passed, but event error 0.244 s missed 0.1 s. Fixed nonlinear expansion did not materially improve timing over linear margin. No promotion."
+  },
+  {
+    "repair": "native_capacity_ladder",
+    "decision": "rejected_training_capacity",
+    "target": "Native contact-plan execution on coherent single/two-source training targets",
+    "evidence": "results/native_capacity_ladder.json",
+    "configuration": "repairs/native_capacity_ladder_protocol.json",
+    "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/native_capacity_ladder.pt",
+    "sha256": "57c1d28920980e5af281f40de73ef58eda2ff878ee7ec0ba103bc7f6f07b6322",
+    "decision_reason": "One-source native motion MSE improved 89%, but event F1 stayed zero and movement changed. Two-source stage also failed timing. Training-only capacity test, no promotion."
   }
 ]
