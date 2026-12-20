@@ -1,0 +1,53 @@
+{
+  "subjects": [
+    "S10",
+    "S8",
+    "S9"
+  ],
+  "subject_mean_effects": {
+    "f1": {
+      "S10": 0.03757215441914551,
+      "S8": 0.033443981863073624,
+      "S9": 0.03424398332717254
+    },
+    "brier": {
+      "S10": -0.03778731611701178,
+      "S8": -0.04000009225624063,
+      "S9": -0.040114070249693747
+    },
+    "log_loss": {
+      "S10": -0.9470815374318703,
+      "S8": -0.7691268064058232,
+      "S9": -0.9806414478324595
+    }
+  },
+  "equal_subject_bootstrap": {
+    "f1": {
+      "n": 3,
+      "mean": 0.035086706536463896,
+      "ci95": [
+        0.033443981863073624,
+        0.03757215441914551
+      ]
+    },
+    "brier": {
+      "n": 3,
+      "mean": -0.03930049287431538,
+      "ci95": [
+        -0.040114070249693747,
+        -0.03778731611701178
+      ]
+    },
+    "log_loss": {
+      "n": 3,
+      "mean": -0.8989499305567176,
+      "ci95": [
+        -0.9806414478324595,
+        -0.7691268064058233
+      ]
+    }
+  },
+  "implementation_max_error": 8.673617379884035e-19,
+  "sha256": "566c75539800e3a4c498167bca35cb0ec043165d47956b267937106adb05b438",
+  "scope": "Only three test subjects; bootstrap across these subjects is descriptive. Test subjects were historically inspected for a different temperature model. Binary readout only."
+}

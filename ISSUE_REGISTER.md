@@ -413,3 +413,5 @@ The original P0/P3 configuration remains the integrated baseline. The geometry m
 ### Continued component repair evidence
 
 CC-02, CC-03 and TE-01 gain scoped evidence from the event-local native kernel in [the repair report](research/component_repair_loop/REPORT.md). Development and historical timing improve. Historical text noninferiority remains inconclusive and native confirmation is pending. PE-01–04 retain physical distribution and movement gates. CP-01–03 retain the original prior after failed bilateral, duration and gait-phase screens. G1 remains limited by ground-reference confounding. No existing issue is closed by these scoped tests.
+
+Binary loading readout v1 passes the official UnderPressure subject screen (66 sequences, three subjects). This is scoped to binary loading probabilities and does not establish seven-state posterior correctness. CP-01–03 remain open.

@@ -63,5 +63,16 @@
     "status": "no_promoted_generator",
     "accepted": "P0",
     "reason": "Movement preservation required for generator promotion."
+  },
+  "contact_loading_readout": {
+    "status": "accepted_scoped",
+    "gate": "G3 PARTIAL",
+    "accepted": "repairs/contact_loading_v1.json",
+    "implementation": "repairs/contact_loading.py",
+    "evidence": [
+      "results/contact_loading_confirmation.json",
+      "results/contact_loading_subjects.json"
+    ],
+    "scope": "Binary loading probability readout only; frozen P3 chain unchanged"
   }
 }

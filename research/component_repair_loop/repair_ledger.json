@@ -274,9 +274,10 @@
   },
   {
     "repair": "contact_loading_readout",
-    "decision": "confirmation_pending",
+    "decision": "accepted_scoped",
     "evidence": "results/contact_loading_development.json",
-    "decision_reason": "S7 binary readout passed; independent test pending.",
-    "rollback": "Original integrated P0/P3 retained"
+    "decision_reason": "Official test subjects improved binary F1, Brier and log loss. Historical subject exposure and binary-only scope remain.",
+    "rollback": "Original integrated P0/P3 retained",
+    "confirmation": "results/contact_loading_confirmation.json"
   }
 ]

@@ -21,7 +21,8 @@
     "contact_gait_synthetic",
     "contact_gait_phase_development",
     "contact_loading_development",
-    "contextual_plan_target"
+    "contextual_plan_target",
+    "contact_loading_confirmation"
   ],
   "rejected": [
     "direct_plan_residual: development text noninferiority interval failed",
@@ -43,7 +44,9 @@
   "confirmation_B": "consumed by contact_joint; rejected",
   "pending": [
     "event_plan confirmation_C on GPU 0",
-    "event_plan feasible laterality (GPU 1 denied by automatic review due VLLM occupancy; wait for idle GPU)",
-    "contact_loading independent CPU confirmation"
+    "event_plan feasible laterality (GPU 1 denied by automatic review due VLLM occupancy; wait for idle GPU)"
+  ],
+  "accepted_scoped": [
+    "contact_loading_v1 binary readout only"
   ]
 }
