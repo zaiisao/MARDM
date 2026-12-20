@@ -143,3 +143,9 @@ Direct physical fitting learned a four-example fixed control (speed-squared rati
 A local decoded-velocity feature readout improved held-out speed by 3.70% [3.47%,3.95%], but root displacement was 7.29 mm. This fails both the 10% speed and 5 mm preservation screens. The explicit physical signal helps relative to latent-only regression, without establishing an integrated repair.
 
 The train-only shared root-Jacobian projection reduced velocity-readout root RMS to 2.26 mm, but speed improved only 2.87% [2.61%,3.15%]. This fixed projection failed the speed screen. A bounded decoder-constrained fit within the same physical-feature subspace passed a four-example control and is being screened on held-out sources.
+
+### Scoped event adapter acceptance
+
+On 24 reserved C sources, constructive laterality response improved by 0.101 [0.049,0.178] and timing by 0.100 [0.075,0.127]. Sticking speed increased 0.86 cm/s [0.15,1.66], penetration 4.15 mm [2.86,5.57]. Movement margins passed. Together with the 128-source retiming confirmation, accept the versioned opt-in event-local adapter for these CFG1 P0 plan-response tests only. Whole-body feasibility and general physical consistency remain unverified. Integrated defaults remain unchanged.
+
+The constrained physical-feature fit passed the offline screen at t49, improving sticking speed 29.59% [27.13%,32.19%] with root RMS 2.98 mm, unrelated RMS 3.11 mm, and mean maximum bone change 9.45 mm. The bone interval extends above 10 mm. Native generation is required before promotion.

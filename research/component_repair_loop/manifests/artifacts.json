@@ -605,6 +605,56 @@
       "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_fit.json",
       "bytes": 21680,
       "sha256": "82a3544b55eb5f443e6a5e969173b313300d2834a7d981646484ff0ad9979c81"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/event_plan.pt",
+      "bytes": 459947,
+      "sha256": "7b1778ed0783fb47425509bd81647bad684bd4fa9d10e9ef9301166e3fad1bf8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_projected.pt",
+      "bytes": 1467702,
+      "sha256": "829e7b36e5b2ea1ec2c28eb3528c16ff19559081e18ca5374efbefac05515723"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_residual.pt",
+      "bytes": 1625662,
+      "sha256": "ba75fc77a4665802378965037ba74e14827c8109d41fa43266737e563bf1a58d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_target_temporal.pt",
+      "bytes": 2019147,
+      "sha256": "aa8fb0c6c43ab21ae08f09b8af44eeb3edc1f7ed0f0cf9394306e8960626ffee"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_direct_control.pt",
+      "bytes": 1504104,
+      "sha256": "837a228e1df22a6cdf17e8dc0f5dceeca9e04c3a48cc720501617dcba760a4a0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_direct_fit.pt",
+      "bytes": 1504000,
+      "sha256": "702b68a4b7534a610534b9e721b4eaff787dc87ba9f591dd187fde1a6bb60d11"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_velocity_features.pt",
+      "bytes": 34107,
+      "sha256": "4207fbc1f0ab47661e5070b5603540f6add91ec71acc57098c1e62e3428cb384"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_velocity_features_root.pt",
+      "bytes": 34196,
+      "sha256": "d962a4d527106fc78fbf3513d54aa8ed76770a8252ff449bf02ddcb66ea2799a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_root_projector.pt",
+      "bytes": 1049900,
+      "sha256": "f362a543aff4d34429e4b274968dc905c6efee87969635b48f39187135379325"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/physical_velocity_features_constrained.pt",
+      "bytes": 34231,
+      "sha256": "f7a105570b255ff0f59d6dc4ef77ee982da49b23370803c7294e123485fe5652"
     }
   ],
   "inherited_checkpoint_manifest": {

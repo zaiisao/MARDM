@@ -267,10 +267,13 @@
   },
   {
     "repair": "event_plan",
-    "decision": "confirmation_pending",
+    "decision": "accepted_scoped",
     "evidence": "results/event_plan_development.json",
-    "decision_reason": "Development passes; historical text confidence inconclusive. Native C and feasible laterality required.",
-    "rollback": "Original integrated P0/P3 retained"
+    "decision_reason": "Reserved C retiming and constructive laterality screens passed. Laterality +0.101 [0.049,0.178] on 24, with +0.86 cm/s sticking and +4.15 mm penetration. Scope is opt-in P0 CFG1, proxy contact execution; whole-body feasibility unverified.",
+    "rollback": "Original integrated P0/P3 retained",
+    "confirmation": "results/event_feasible_confirmation_C.json",
+    "implementation": "repairs/event_plan_v1.py",
+    "artifact": "repairs/event_plan_v1.json"
   },
   {
     "repair": "contact_loading_readout",
@@ -327,9 +330,12 @@
   },
   {
     "repair": "event_plan",
-    "decision": "confirmation_pass_pending_feasible",
+    "decision": "accepted_scoped",
     "evidence": "results/event_plan_confirmation_C.json",
-    "decision_reason": "Reserved C: timing response +0.235 [0.200,0.271], event error -77 ms [-92,-62], stick -4.18 cm/s [-7.37,-1.14], penetration +4.40 mm [1.92,6.42], text +0.0135 [-0.0042,0.0322]. All C gates pass. Constructive laterality check remains required."
+    "decision_reason": "Reserved C retiming and constructive laterality screens passed. Laterality +0.101 [0.049,0.178] on 24, with +0.86 cm/s sticking and +4.15 mm penetration. Scope is opt-in P0 CFG1, proxy contact execution; whole-body feasibility unverified.",
+    "confirmation": "results/event_feasible_confirmation_C.json",
+    "implementation": "repairs/event_plan_v1.py",
+    "artifact": "repairs/event_plan_v1.json"
   },
   {
     "repair": "physical_velocity_features",
@@ -342,5 +348,11 @@
     "decision": "rejected_development",
     "evidence": "results/physical_velocity_features_root.json",
     "decision_reason": "Root projection reduced root displacement to 2.26 mm but speed improvement was only 2.87% [2.61%,3.15%], below 10%."
+  },
+  {
+    "repair": "physical_constrained_fit",
+    "decision": "development_pass_pending_native",
+    "evidence": "results/physical_velocity_features_constrained.json",
+    "decision_reason": "Held-out speed reduction 29.59% [27.13%,32.19%], root 2.98 mm, noncontact 3.11 mm, mean bone maximum 9.45 mm. Native sampling not yet validated."
   }
 ]

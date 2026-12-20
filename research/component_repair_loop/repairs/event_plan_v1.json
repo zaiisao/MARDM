@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/event_plan.pt",
+  "sha256": "7b1778ed0783fb47425509bd81647bad684bd4fa9d10e9ef9301166e3fad1bf8",
+  "scope": "Opt-in P0 native CFG1 event-local response. Retimed and constructive plan screens passed. Not a general physical-motion guarantee.",
+  "implementation": "research/component_repair_loop/event_plan.py:install",
+  "evidence": [
+    "results/event_plan_confirmation_C.json",
+    "results/event_feasible_confirmation_C.json"
+  ]
+}

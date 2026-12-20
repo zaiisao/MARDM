@@ -47,10 +47,14 @@
   },
   "generation": {
     "gate": "G6 FAIL",
-    "status": "rejected_development",
-    "accepted": "P0",
+    "status": "accepted_scoped",
+    "accepted": "P0 with opt-in event_plan_v1 for CFG1 temporal plan interventions",
     "reason": "Neither context-only nor retimed adapter passed native generation gates.",
-    "evidence": "results/shared_noise_development.json"
+    "evidence": [
+      "results/event_plan_confirmation_C.json",
+      "results/event_feasible_confirmation_C.json"
+    ],
+    "scope": "Timing and constructive laterality proxy response only. G6/G8 remain incomplete."
   },
   "physical_likelihood": {
     "gate": "G7 PARTIAL",
