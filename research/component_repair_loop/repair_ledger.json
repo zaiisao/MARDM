@@ -854,5 +854,13 @@
     "evidence": "results/structured_posterior_native_development.json",
     "configuration": "repairs/structured_posterior_protocol.json",
     "decision_reason": "24-source speed ratio 1.096 [1.031,1.183] exceeded 1.05 upper bound; event error improved 54 ms on 16 paired sources. No promotion."
+  },
+  {
+    "repair": "structured_speed_v1",
+    "decision": "rejected_development",
+    "target": "Direct fixed-plan sticking speed",
+    "evidence": "results/structured_speed_native_development.json",
+    "configuration": "repairs/structured_speed_protocol.json",
+    "decision_reason": "Mean speed ratio 0.989 [0.918,1.073] misses upper 1.05; event error 0.275 s misses 0.1 s. No promotion."
   }
 ]

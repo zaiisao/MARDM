@@ -1,0 +1,29 @@
+{
+  "sources": 24,
+  "batches": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_native_development/0000.json",
+      "sha256": "d6d6dfd2eba48aa92808933e11f0c5ea0ae1a17dc166ae9f35c1eec9a8c6b674"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_native_development/0004.json",
+      "sha256": "0b055280340ba7c3bfa85e2f8cbc30eb2987d48ba5af1cec0319c274f5192e49"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_native_development/0008.json",
+      "sha256": "11c64b30846576588614aab407e8f48015193e3fd64f619d348a2405015d947a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_native_development/0012.json",
+      "sha256": "40f956ab8c4514c2f4f9e69c5d37bbaf3f6653cf58e22606530e1021f2726e79"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_native_development/0016.json",
+      "sha256": "b3128dc9adcb274d9b04f4bb22810f879e9bc661f7b3b9b3feafa468102767a1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_speed_native_development/0020.json",
+      "sha256": "d78bb4887299f965bfb5bf48462b62e76393e8eed0610e7ed8511fccc0d03f13"
+    }
+  ]
+}
