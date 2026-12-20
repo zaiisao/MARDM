@@ -1,0 +1,6 @@
+{
+ "hypothesis": "A shared root-sensitive subspace explains the velocity-readout root regression. Direct decoder fitting inside its projected parameter space can improve the remaining speed deficit.",
+ "method": "Initialize from the train-only root-projected velocity map. Fit its 16-by-512 coefficients through the frozen decoder, with the fixed root projector and per-example preservation constraints. Fixed four-example positive control first, then 200 train-only updates if learnable.",
+ "gate": "Unchanged 10% held-out speed reduction with positive lower CI, <=5 mm root/noncontact RMS, <=10 mm bone change and >=90% root travel and swing. Native generation required before promotion.",
+ "scope": "Offline cached t49 predictions, no production parameter changes or inference optimization. The train-only dual enforces the preexisting physical bounds."
+}

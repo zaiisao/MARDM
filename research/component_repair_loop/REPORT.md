@@ -141,3 +141,5 @@ Event-local kernel passed reserved C on 128 sources. Timing response +0.235 [0.2
 Direct physical fitting learned a four-example fixed control (speed-squared ratio 0.767 at step 50). On 50 held-out sources the 200-step temporal head reduced speed only 0.13% [0.09%,0.17%], with root RMS 2.97 mm. It failed the 10% gate and was rejected. All fitting used cached predictions and a frozen decoder on CPU. No production checkpoint changed.
 
 A local decoded-velocity feature readout improved held-out speed by 3.70% [3.47%,3.95%], but root displacement was 7.29 mm. This fails both the 10% speed and 5 mm preservation screens. The explicit physical signal helps relative to latent-only regression, without establishing an integrated repair.
+
+The train-only shared root-Jacobian projection reduced velocity-readout root RMS to 2.26 mm, but speed improved only 2.87% [2.61%,3.15%]. This fixed projection failed the speed screen. A bounded decoder-constrained fit within the same physical-feature subspace passed a four-example control and is being screened on held-out sources.

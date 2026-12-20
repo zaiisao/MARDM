@@ -1,0 +1,7 @@
+{
+  "sha256": "d962a4d527106fc78fbf3513d54aa8ed76770a8252ff449bf02ddcb66ea2799a",
+  "lambda_value": 0.0012355500049297669,
+  "estimated_root_energy_ratio": 0.09999999999999995,
+  "training_sequences": 32,
+  "probes_per_sequence_batch": 4
+}

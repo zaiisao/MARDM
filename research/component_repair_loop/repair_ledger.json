@@ -336,5 +336,11 @@
     "decision": "rejected_development",
     "evidence": "results/physical_velocity_features.json",
     "decision_reason": "Decoded velocity readout improved speed by 3.70% but moved roots 7.29 mm; both gates failed."
+  },
+  {
+    "repair": "physical_root_projection",
+    "decision": "rejected_development",
+    "evidence": "results/physical_velocity_features_root.json",
+    "decision_reason": "Root projection reduced root displacement to 2.26 mm but speed improvement was only 2.87% [2.61%,3.15%], below 10%."
   }
 ]

@@ -57,10 +57,10 @@ def fit():
  print('fit',len(f),sha(STORE/'physical_velocity_features.pt'),flush=True)
 
 @torch.no_grad()
-def evaluate():
+def evaluate(tag=""):
  torch.set_num_threads(2);ae=decoder();d=load('development')
  z,x,mask,st,g,lens,m,sd=d
- w=torch.load(STORE/'physical_velocity_features.pt',weights_only=True)['w']
+ w=torch.load(STORE/('physical_velocity_features'+tag+'.pt'),weights_only=True)['w']
  delta=feat_batches(ae,d)@w;candidate=x.clone();candidate[mask]+=delta;rows=[]
  for i in range(0,len(x),4):
   sl=slice(i,i+4)
@@ -82,8 +82,8 @@ def evaluate():
   scope='Held-out t49 offline physical-feature readout; no native generation claim.')
  out['gate_pass']=bool(out['speed_reduction']['mean']>=.1 and out['speed_reduction']['ci95'][0]>0 and
   out['root_margin']['mean']>=0 and out['swing_margin']['mean']>=0 and out['root_rmse']['mean']<=.005 and out['noncontact_rmse']['mean']<=.005 and out['bone_max']['mean']<=.01)
- dump(STORE/'physical_velocity_features_dev_cases.json',rows)
- dump(HERE/'results/physical_velocity_features.json',out);print(json.dumps(out),flush=True)
+ dump(STORE/('physical_velocity_features'+tag+'_dev_cases.json'),rows)
+ dump(HERE/('results/physical_velocity_features'+tag+'.json'),out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('stage',choices=['fit','evaluate']);a=p.parse_args()
  fit() if a.stage=='fit' else evaluate()

@@ -1,0 +1,6 @@
+{
+ "hypothesis": "Decoded velocity features improve sticking but perturb root by 7.29 mm. A shared decoder-root Jacobian projection may reduce that regression.",
+ "method": "Estimate the root-output Jacobian Gram from 32 train sequences with four Gaussian probes per batch. Project the existing linear velocity map using a ridge operator chosen analytically to reduce estimated root sensitivity energy by 90%. No development data used for fitting.",
+ "gate": "Unchanged >=10% speed reduction, positive lower CI, root and unrelated RMS <=5 mm, bone <=10 mm, travel and swing >=90%. Native validation required before promotion.",
+ "scope": "Exploratory CPU offline screen on reused development. Approximate shared Jacobian may not preserve individual roots."
+}

@@ -1,0 +1,74 @@
+{
+  "split": "development",
+  "n": 24,
+  "paired": {
+    "timing": {
+      "n": 24,
+      "mean": 0.156437046728873,
+      "ci95": [
+        0.06649848451149107,
+        0.3042486797702926
+      ]
+    },
+    "laterality": {
+      "n": 24,
+      "mean": 0.0767887183133998,
+      "ci95": [
+        0.03656737289338838,
+        0.12835074178457567
+      ]
+    },
+    "stick_cm_s": {
+      "n": 24,
+      "mean": 0.9291688203811646,
+      "ci95": [
+        0.18807210108886163,
+        1.8289276599884032
+      ]
+    },
+    "root_travel_m": {
+      "n": 24,
+      "mean": 0.07128075824584812,
+      "ci95": [
+        0.020198339385873017,
+        0.129021370120851
+      ]
+    },
+    "swing_speed": {
+      "n": 24,
+      "mean": 0.18523004118469544,
+      "ci95": [
+        0.09384845347619072,
+        0.2735971596848685
+      ]
+    },
+    "penetration_max_m": {
+      "n": 24,
+      "mean": 0.0030884217703714967,
+      "ci95": [
+        0.0017265783933301767,
+        0.0047253012084790165
+      ]
+    }
+  },
+  "margins": {
+    "root_travel_m": {
+      "n": 24,
+      "mean": 0.15002406073811772,
+      "ci95": [
+        0.09388051318208453,
+        0.21106295496768618
+      ]
+    },
+    "swing_speed": {
+      "n": 24,
+      "mean": 0.20389943434371763,
+      "ci95": [
+        0.11142827727637875,
+        0.2952652804733951
+      ]
+    }
+  },
+  "scope": "Neutral caption and constructive planar foot plans. Projection of generated lowest support height difference onto ballistic target difference. Whole-body feasibility is unverified.",
+  "gate_pass": true
+}
