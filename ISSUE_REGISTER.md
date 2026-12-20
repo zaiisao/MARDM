@@ -19,3 +19,13 @@
 | **SCI-04** | Scientific | CAWD improves AE reconstruction and CFG stability, but does **not** improve slip-vs-motion-preservation under P3 likelihood in latent space | `research/cawd-physical-optimization-test` (`f5a1360`), `research/cawd-physics-informed-corrected` (`1583950`) | **OPEN / CONTRADICTED** | Do not assume CAWD solves physics-informed generation |
 | **SCI-05** | Scientific | Contact-prior sequence KL (`96.4%`), framewise marginal TV (`LL=0.559 -> LO=0.038`), and switch-freq 90% calibration (`75.4% -> 87.8%`) are dominated by transition matrices $M_{\eta,t}$; initial-state $\pi_\eta$ errors are 4× worse per step (`KL=0.959` vs `0.241`) and persist with half-life `1.15–1.40 s` | `research/fixed-geometry-contact` (`prior_component_diagnostic/`) | **OPEN** | Verified across 3 seeds × A/B/C with exact oracle reconstruction `<1e-12` |
 | **SCI-06** | Scientific | On 64 disjoint UnderPressure binary foot-loading motions, exact posterior reproduction (`OO`) **degrades** F1 vs. the learned prior (`LL`) across A/B/C (Config C: `0.9428` vs `0.9888`, Brier `0.1007` vs `0.0380`), exposing a posterior-supervision limitation | `research/fixed-geometry-contact` (`prior_component_diagnostic/`) | **OPEN** | Disclosed: cache is HumanML3D train-aligned (`test_partition_accessed: false`), 64 motions disjoint from 512 train IDs |
+
+### Region-balanced contact training
+
+The matched three-seed experiment found that region-uniform evaluation improves
+pressure-region classification, while balanced initialization and factorized
+training do not improve common-reference prior sequence KL. Caption advantage
+increased after distillation, but bilateral and temporal execution remain
+unverified. SCI-05 and SCI-06 retain their existing open status. See
+`research/region_balanced_contact_training/REPORT.md` for the separate
+uniform-prior and learned-prior results and retargeting limitations.
