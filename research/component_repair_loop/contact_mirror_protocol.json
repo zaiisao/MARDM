@@ -1,0 +1,6 @@
+{
+ "hypothesis": "A shared foot prior with separate side embeddings need not obey left-right reflection symmetry. An exact path mixture of original and reflected predictions enforces that contract.",
+ "method": "For explicit left/right captions without clockwise directions, swap left/right words, foot geometry and states. Average the two normalized complete-path distributions. No fitting or semantic relabeling.",
+ "screen": "On development require positive lower CI for path-score gain and correct-text advantage, with no increased mean alternation or per-foot occupancy discrepancy. Report source bootstrap and sampled statistics.",
+ "scope": "CPU-only frozen prior and text encoder, using inferred paths as proxies. Symmetry alone cannot create text discrimination. Any acceptance needs separate confirmation."
+}

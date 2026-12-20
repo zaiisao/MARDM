@@ -1,0 +1,71 @@
+{
+  "n": 46,
+  "metrics": {
+    "score_gain": {
+      "n": 46,
+      "mean": 2.4981857479914375e-05,
+      "ci95": [
+        -0.0005162991107562962,
+        0.0005926984058612066
+      ]
+    },
+    "original_text_advantage": {
+      "n": 46,
+      "mean": -0.0004352028076739415,
+      "ci95": [
+        -0.001167604936863822,
+        0.00022577454270187553
+      ]
+    },
+    "symmetric_text_advantage": {
+      "n": 46,
+      "mean": -0.0001778967840516049,
+      "ci95": [
+        -0.0004417742921403893,
+        0.00012223609905366006
+      ]
+    },
+    "alternation": {
+      "n": 46,
+      "mean": -0.0050453695889342755,
+      "ci95": [
+        -0.015365237104945561,
+        0.005798751122407045
+      ]
+    },
+    "both_ground": {
+      "n": 46,
+      "mean": -0.005424511061260532,
+      "ci95": [
+        -0.017579466294314356,
+        0.006060610288289232
+      ]
+    },
+    "left": {
+      "n": 46,
+      "mean": 0.013246562531368496,
+      "ci95": [
+        0.0040064085769664255,
+        0.02191879811050487
+      ]
+    },
+    "right": {
+      "n": 46,
+      "mean": -0.011121345778061122,
+      "ci95": [
+        -0.024217352302358525,
+        0.000957634840744156
+      ]
+    },
+    "switches": {
+      "n": 46,
+      "mean": 0.003988353976071794,
+      "ci95": [
+        -0.00046875003521754555,
+        0.008381827207239862
+      ]
+    }
+  },
+  "scope": "Explicit left/right captions excluding clockwise. Exact complete-path mixture of original and mirrored prior. Fixed inferred paths, eight prior draws per source. Negative discrepancy changes improve. No independent contact truth.",
+  "gate_pass": false
+}

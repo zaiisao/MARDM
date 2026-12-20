@@ -369,5 +369,11 @@
       "results/geometry_excitation.json"
     ],
     "decision_reason": "Broad synthetic pitch recovered identifiable geometry, but recorded orientations offer only 0.24 effective dimensions under 2 mm noise. Real held-out drift changed by 0.010 mm and height was unchanged. No anatomical repair promoted."
+  },
+  {
+    "repair": "contact_mirror_symmetry",
+    "decision": "rejected_development",
+    "evidence": "results/contact_mirror.json",
+    "decision_reason": "Exact mirrored-path mixture did not improve score (0.000025 nats/foot-frame, CI crosses zero), and left occupancy discrepancy increased. Text advantage remained inconclusive."
   }
 ]

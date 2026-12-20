@@ -155,3 +155,5 @@ The native zero-padding contract retains the offline improvement at 29.29% [26.8
 Ground-independent adjacent-frame geometry fitting failed. Synthetic identifiable error changed from 0.021667 to 0.021629, while real held-out height worsened 0.024 mm. Velocity improved only 0.000097 m/s. Differencing noisy positions has poor signal relative to the geometry displacement; the next test uses longer planted episodes.
 
 Centering planted positions across episodes improved synthetic geometry error from 0.0203 to 0.0116 with broad pitch excitation. On recorded orientations, synthetic known-geometry error improved only 0.0328 to 0.0310, with 0.24 effective dimensions of six. Real proxy drift changed by −0.010 mm and height by −0.003 mm. These small effects cannot establish anatomical recovery. The candidate remains unpromoted.
+
+The normalized mirror-symmetry contact prior failed its 46-source screen. Path score changed +0.000025 [−0.000516,0.000593] nats per foot-frame, and left occupancy discrepancy increased 0.0132 [0.0040,0.0219]. Enforcing reflection symmetry did not establish correct text discrimination. Retain the native prior.
