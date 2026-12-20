@@ -123,3 +123,9 @@ A minimum-KL chain projection of calibrated binary marginals passed a small anal
 A normalized binary loading chain increased S7 F1 by 0.017 [0.007,0.030], but failed Brier and log-loss gates relative to the accepted readout. It was rejected.
 
 A direct constrained latent gradient screen on 16 training sources accepted no steps under the historical motion bounds. A step probe found that global root integration can move the root by centimeters even for small latent steps. A damped Jacobian projection is being screened against the same constraints. This is for training-target construction only.
+
+### Physical target distillation in progress
+
+Full-covariance geometry KL matches the distribution library to 4.4e-16. Synthetic ordered Gaussian scale fitting recovered all three P3 scales within 0.8% and achieved held-out 95% coverage of 0.948–0.951. This checks the assumed statistical model, not its real-data truth.
+
+A damped Jacobian projection against root and unrelated joints made the constrained target feasible on 16 training sources, reducing sticking speed by 24.3% [13.5%,38.2%] under the existing 5 mm root/noncontact and 10 mm bone bounds and 90% movement margins. A resumable, CPU-only target construction and frozen-head regression is running on the training split. The fitted model must pass held-out decoder and native generation gates. No production model has changed.

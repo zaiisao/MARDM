@@ -1,0 +1,34 @@
+{
+  "target_sd": [
+    0.06040006875991821,
+    0.2212247997522354,
+    0.4994964897632599
+  ],
+  "initial_sd": [
+    0.12702801104297248,
+    0.44038969856119536,
+    1.1336368791211406
+  ],
+  "fitted_sd": [
+    0.05997723019914529,
+    0.22072248512049591,
+    0.5030221169833673
+  ],
+  "relative_error": [
+    -0.0070006304538103555,
+    -0.0022706072388903676,
+    0.007058362355616164
+  ],
+  "heldout_coverage": [
+    0.9481666666666667,
+    0.9478333333333333,
+    0.951
+  ],
+  "heldout_nll": {
+    "initial": 0.11187627899988704,
+    "fitted": -0.2504962070830215,
+    "oracle": -0.25053702238643316
+  },
+  "full_covariance_kl_error": 4.440892098500626e-16,
+  "scope": "Synthetic Gaussian observations with fixed P3 scales. Tests statistical recovery under the assumed factors, not real-motion calibration."
+}

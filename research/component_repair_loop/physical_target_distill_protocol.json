@@ -1,0 +1,7 @@
+{
+  "mechanism": "Projected training targets reduce physical speed under root and swing constraints; unprojected gradients were infeasible.",
+  "method": "Construct constrained targets on 199 training pairs only. Fit one RMS-scaled ridge residual from native xstart, ordered states and local event features to the physical delta. No test-time optimization.",
+  "development_gate": "On 50 held-out development pairs at t49 require mean speed reduction >=10%, lower CI >0, root and swing 90% margin means >=0, mean root/noncontact RMSE <=5mm. Native generation gates required separately.",
+  "limits": "This is a scoped component fit. Teacher predictions use a shared forward-noised midpoint, which is not the native sampling distribution. No physical tolerance changes.",
+  "regression_reporting": "Report maximum bone-length change as an additional descriptive regression check before native evaluation."
+}

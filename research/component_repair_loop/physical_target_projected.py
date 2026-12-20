@@ -65,14 +65,14 @@ def projected_direction(ae,cur,grad,mask,lens,m,sd,non):
   p=r+(new/rr.clamp_min(1e-20))*p;rr=new
  return -v
 
-def targets(z,pr,limit):
+def targets(z,pr,limit,start_at=0):
  ae=decoder();m=torch.tensor(np.load(DATA/'Mean.npy')).float();sd=torch.tensor(np.load(DATA/'Std.npy')).float()
  groups=dict(np.load(STORE/'hidden_plan_train.npz'))['groups'];pred=torch.tensor(pr['pred']);out=[];indices=[];records=[]
  non=[1,2,3,6,9,12,13,14,15,16,17,18,19,20,21]
  from utils.motion_process import t2m_kinematic_chain
  bones=sorted({tuple(sorted((a,b))) for chain in t2m_kinematic_chain for a,b in zip(chain[:-1],chain[1:])})
  bi=torch.tensor(bones)
- for start in range(0,min(limit,len(z['indices'])),2):
+ for start in range(start_at,min(limit,len(z['indices'])),2):
   ix=np.arange(start,min(start+2,limit,len(z['indices'])))
   lens,mask,ctx,st,g=batch(z,pr,ix);base=ctx.clone()
   # Stored native predictions are [masked token, variant, 512].
