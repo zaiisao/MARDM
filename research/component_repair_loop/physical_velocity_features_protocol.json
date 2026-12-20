@@ -1,0 +1,6 @@
+{
+ "hypothesis": "Latent-only regression cannot easily infer the physical gradient. A local support-velocity readout directly exposes the quantity differentiated in the constrained target construction.",
+ "method": "Decode native xstart once, rotate support velocities into the local root frame, retain sticking transitions and valid frames, and fit a ridge map to existing projected training deltas. No per-example optimization in the readout.",
+ "gate": "Same held-out t49 gate as physical_target_temporal_protocol.json: >=10% speed reduction with positive lower CI, root/noncontact RMS <=5 mm, >=90% travel/swing, bone <=10 mm. Native generation required before promotion.",
+ "scope": "Exploratory reused development panel. Physical features add a decoder pass. No production or checkpoint changes."
+}

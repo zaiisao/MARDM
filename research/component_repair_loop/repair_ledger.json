@@ -330,5 +330,11 @@
     "decision": "confirmation_pass_pending_feasible",
     "evidence": "results/event_plan_confirmation_C.json",
     "decision_reason": "Reserved C: timing response +0.235 [0.200,0.271], event error -77 ms [-92,-62], stick -4.18 cm/s [-7.37,-1.14], penetration +4.40 mm [1.92,6.42], text +0.0135 [-0.0042,0.0322]. All C gates pass. Constructive laterality check remains required."
+  },
+  {
+    "repair": "physical_velocity_features",
+    "decision": "rejected_development",
+    "evidence": "results/physical_velocity_features.json",
+    "decision_reason": "Decoded velocity readout improved speed by 3.70% but moved roots 7.29 mm; both gates failed."
   }
 ]

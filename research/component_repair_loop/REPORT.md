@@ -139,3 +139,5 @@ Projected targets were feasible, but their per-token and temporal linear fits fa
 Event-local kernel passed reserved C on 128 sources. Timing response +0.235 [0.200,0.271] on 79 eligible sources; event error −77 ms [−92,−62] on 109. Sticking speed −4.18 cm/s [−7.37,−1.14] on 126, penetration +4.40 mm [1.92,6.42], text cosine +0.0135 [−0.0042,0.0322]. Root and swing margins passed. This is a retimed-plan intervention, and constructive laterality remains unvalidated.
 
 Direct physical fitting learned a four-example fixed control (speed-squared ratio 0.767 at step 50). On 50 held-out sources the 200-step temporal head reduced speed only 0.13% [0.09%,0.17%], with root RMS 2.97 mm. It failed the 10% gate and was rejected. All fitting used cached predictions and a frozen decoder on CPU. No production checkpoint changed.
+
+A local decoded-velocity feature readout improved held-out speed by 3.70% [3.47%,3.95%], but root displacement was 7.29 mm. This fails both the 10% speed and 5 mm preservation screens. The explicit physical signal helps relative to latent-only regression, without establishing an integrated repair.
