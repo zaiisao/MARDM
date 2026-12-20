@@ -376,5 +376,11 @@
     "decision": "rejected_development",
     "evidence": "results/contact_mirror.json",
     "decision_reason": "Exact mirrored-path mixture did not improve score (0.000025 nats/foot-frame, CI crosses zero), and left occupancy discrepancy increased. Text advantage remained inconclusive."
+  },
+  {
+    "repair": "physical_constrained_terminal",
+    "decision": "rejected_native_t0",
+    "evidence": "results/physical_native_development_last.json",
+    "decision_reason": "Terminal-step application changed native motion but sticking reduction was -21.3% [-50.0%,2.1%], episode drift +8.06 cm [0.15,18.17] and text noninferiority failed."
   }
 ]
