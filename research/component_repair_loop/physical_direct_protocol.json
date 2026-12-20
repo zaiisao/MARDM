@@ -1,0 +1,8 @@
+{
+ "hypothesis": "Latent target regression averages away sequence-specific physical directions. Directly fitting a small temporal residual through the frozen decoder may recover those directions.",
+ "intervention": "One opt-in temporal residual head on native t49 predictions, ordered plan and geometry. Frozen production generator and decoder. Optimize sticking speed squared ratio with primal-dual preservation constraints.",
+ "screen": "First fit four fixed training variants for 50 steps to establish local learning capacity. If useful, fit on training sources for 200 steps and screen on development.",
+ "constraints": "Root and unrelated joint RMS <=5 mm, bone maximum <=10 mm, root travel and swing speed >=90% of native prediction. Normalize constraints by these preexisting bounds.",
+ "gate": "Development source-mean speed reduction >=10%, bootstrap lower bound >0, mean root and noncontact RMS <=5 mm, mean bone maximum <=10 mm, mean travel and swing margins >=0. Native complete-generation validation required before promotion.",
+ "scope": "Exploratory development reuse. No inference-time physical optimization or production parameter changes."
+}

@@ -133,3 +133,9 @@ A damped Jacobian projection against root and unrelated joints made the constrai
 ### Constrained-target transfer
 
 Projected targets were feasible, but their per-token and temporal linear fits failed the unchanged development gate. Temporal access recovered 1.91% [1.51%,2.24%] of speed with 8.17 mm root displacement. This rejects these fits, not the existence of useful nonlinear parameter directions.
+
+### Native confirmation and direct physical fit
+
+Event-local kernel passed reserved C on 128 sources. Timing response +0.235 [0.200,0.271] on 79 eligible sources; event error −77 ms [−92,−62] on 109. Sticking speed −4.18 cm/s [−7.37,−1.14] on 126, penetration +4.40 mm [1.92,6.42], text cosine +0.0135 [−0.0042,0.0322]. Root and swing margins passed. This is a retimed-plan intervention, and constructive laterality remains unvalidated.
+
+Direct physical fitting learned a four-example fixed control (speed-squared ratio 0.767 at step 50). On 50 held-out sources the 200-step temporal head reduced speed only 0.13% [0.09%,0.17%], with root RMS 2.97 mm. It failed the 10% gate and was rejected. All fitting used cached predictions and a frozen decoder on CPU. No production checkpoint changed.

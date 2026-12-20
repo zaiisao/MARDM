@@ -54,7 +54,8 @@
   "accepted_scoped": [
     "contact_loading_v1 binary readout only"
   ],
-  "event_feasible_status": "waiting_for_confirmation",
-  "native_confirmation_status": "running",
-  "idle_gpu": null
+  "event_feasible_status": "pending_idle_gpu",
+  "native_confirmation_status": "complete",
+  "idle_gpu": null,
+  "event_confirmation_gate": true
 }
