@@ -1,0 +1,29 @@
+{
+  "sources": 24,
+  "batches": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_native_development/0000.json",
+      "sha256": "b5e1cbac58fde2dcbf3ceedfbd0adaef87cf36650927c22ada2707d8adb8a278"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_native_development/0004.json",
+      "sha256": "24508ac4105da154b740a806effe9b17bf2f9a97abe07b91721c5aa9486a4e14"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_native_development/0008.json",
+      "sha256": "a752a801b6ba503bdd5bfaadb1edfda5d72dd7537a204c994e91e5497fe55121"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_native_development/0012.json",
+      "sha256": "eb96894a0446ec5b36e7448aa106f320495ff21d0634a7a6eaeb729b900d707d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_native_development/0016.json",
+      "sha256": "ab62f833bb574acdf77ae98c4bffade6daff5519ea40a38f88b320de90b23a0b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_clearance_native_development/0020.json",
+      "sha256": "3ed1d9cea3d5d55422341466dc0eab1c425a2d6c4fcb2267649a04fb28e9d881"
+    }
+  ]
+}

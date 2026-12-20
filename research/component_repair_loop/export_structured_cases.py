@@ -11,7 +11,7 @@ STORE = Path('/disk3/jaehoon/component_repair_loop_20261220')
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('stage', choices=['structured_posterior', 'structured_speed'])
+    parser.add_argument('stage', choices=['structured_posterior', 'structured_speed', 'structured_clearance', 'structured_margin', 'structured_nonlinear'])
     parser.add_argument('split', choices=['development', 'confirmation_S', 'prior_R'])
     args = parser.parse_args()
     folder = STORE / f'{args.stage}_native_{args.split}'

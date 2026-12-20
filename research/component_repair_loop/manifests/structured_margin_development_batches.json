@@ -1,0 +1,29 @@
+{
+  "sources": 24,
+  "batches": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_native_development/0000.json",
+      "sha256": "742a5c72e5bdb71261bbbdf86ac4cf5013face7eba6af3f1aba5932d74c65785"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_native_development/0004.json",
+      "sha256": "5e2f6337f4c11b5cc24495d50cbf892ebfb5f267b3fb6c782ee38a8133eb0b20"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_native_development/0008.json",
+      "sha256": "cdb4a826f3443749bf67613ddf691806626776abee34f02b5d2a4be40b18ebd2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_native_development/0012.json",
+      "sha256": "e51b79c61bf0363acf79366e53cb3e99addb8ce959194c82200c55b6236c7a82"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_native_development/0016.json",
+      "sha256": "c5af8265fd306908de4a96faead673a03c8feb80f8c36c878d7d84721cc4b4a0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_margin_native_development/0020.json",
+      "sha256": "e17ee35ad6ded74f81031c45c9652fee2bc4d3655b6383af2cb9bdff1171f4a4"
+    }
+  ]
+}
