@@ -157,3 +157,7 @@ Ground-independent adjacent-frame geometry fitting failed. Synthetic identifiabl
 Centering planted positions across episodes improved synthetic geometry error from 0.0203 to 0.0116 with broad pitch excitation. On recorded orientations, synthetic known-geometry error improved only 0.0328 to 0.0310, with 0.24 effective dimensions of six. Real proxy drift changed by −0.010 mm and height by −0.003 mm. These small effects cannot establish anatomical recovery. The candidate remains unpromoted.
 
 The normalized mirror-symmetry contact prior failed its 46-source screen. Path score changed +0.000025 [−0.000516,0.000593] nats per foot-frame, and left occupancy discrepancy increased 0.0132 [0.0040,0.0219]. Enforcing reflection symmetry did not establish correct text discrimination. Retain the native prior.
+
+### Simulation-based contact calibration
+
+Under a deliberately simplified shared-support observation model, the exact contact chain achieved 96.5% state accuracy and 0.099 nats/frame NLL on 48,128 simulated frames from 32 source templates. Frame-only NLL was 0.285 and prior-only 1.112. Top-label ECE was 0.020. This supports internal inference under the assumed factors. Shared synthetic supports remove the geometric coupling present in real motion, so the result does not establish real-data calibration.
