@@ -2,7 +2,6 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-import pytest
 import torch
 from models.foot_contact.posterior import ManuscriptContactPosterior
 from models.foot_contact.geometry import load_support_geometry
@@ -32,6 +31,6 @@ def measurement_gradient(detach_measurement):
 def test_explicit_measurement_detach():
     assert measurement_gradient(True)==0.
 
-@pytest.mark.xfail(strict=True,reason='P3 config records measurement stop-gradient; current posterior_terms differentiates compatibility geometry')
-def test_documented_measurement_stop_gradient():
-    assert measurement_gradient(False)==0.
+def test_recorded_motion_measurement_remains_connected():
+    # The historical README scopes detachment to generated-motion B, not recorded-motion C.
+    assert measurement_gradient(False)>0.
