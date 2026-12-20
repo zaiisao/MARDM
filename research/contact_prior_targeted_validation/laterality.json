@@ -1,0 +1,2684 @@
+{
+  "3407_stage1": {
+    "seed": 3407,
+    "rows": [
+      {
+        "action": "balance",
+        "prompts": [
+          "A person balances on the left leg.",
+          "A person balances on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.054879325607134676,
+            "swap_rms": 0.054879325607134676
+          },
+          {
+            "same_side_rms": 0.05349270128250529,
+            "swap_rms": 0.05349270128250529
+          },
+          {
+            "same_side_rms": 0.05349270234412709,
+            "swap_rms": 1.4963987575346835
+          },
+          {
+            "same_side_rms": 0.08112506401633707,
+            "swap_rms": 0.7856080728937606
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.012725920416414738,
+            "mirror_tv": 0.04454460903070867
+          },
+          {
+            "same_side_tv": 0.008946242605534805,
+            "mirror_tv": 0.05603833272109833
+          },
+          {
+            "same_side_tv": 0.01919865316128657,
+            "mirror_tv": 0.101421117386631
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0021745412771280903,
+        "sticking_instructed_minus_other": -0.0036073149211954614,
+        "sampled_grounding_contrast": 0.0033203125000000333
+      },
+      {
+        "action": "balance",
+        "prompts": [
+          "Someone stands on their left leg.",
+          "Someone stands on their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.05142311571849918,
+            "swap_rms": 0.05142311571849918
+          },
+          {
+            "same_side_rms": 0.04983942381026339,
+            "swap_rms": 0.04983942381026339
+          },
+          {
+            "same_side_rms": 0.04983942087641906,
+            "swap_rms": 1.496272623163154
+          },
+          {
+            "same_side_rms": 0.10068040353448432,
+            "swap_rms": 0.7801755886103636
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03346437236177735,
+            "mirror_tv": 0.06482796158525161
+          },
+          {
+            "same_side_tv": 0.011246063778606699,
+            "mirror_tv": 0.03998273479733391
+          },
+          {
+            "same_side_tv": 0.04304288348798071,
+            "mirror_tv": 0.059375752838751766
+          }
+        ],
+        "grounding_instructed_minus_other": 0.00112738146487372,
+        "sticking_instructed_minus_other": 0.001736446427412625,
+        "sampled_grounding_contrast": 0.0013671875000000333
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "A person raises their left foot.",
+          "A person raises their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10175729632002199,
+            "swap_rms": 0.10175729632002199
+          },
+          {
+            "same_side_rms": 0.11994481627340636,
+            "swap_rms": 0.11994481627340636
+          },
+          {
+            "same_side_rms": 0.11994481779621095,
+            "swap_rms": 1.5002448241056188
+          },
+          {
+            "same_side_rms": 0.25361454904651676,
+            "swap_rms": 0.8183606697733118
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.023178671253845096,
+            "mirror_tv": 0.029709804337471724
+          },
+          {
+            "same_side_tv": 0.03210186672719614,
+            "mirror_tv": 0.05298288353051881
+          },
+          {
+            "same_side_tv": 0.04522568156910009,
+            "mirror_tv": 0.0514518420924372
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0011018603576638196,
+        "sticking_instructed_minus_other": -0.00043227401663745353,
+        "sampled_grounding_contrast": 0.011783854166666607
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "Someone lifts their left foot off the floor.",
+          "Someone lifts their right foot off the floor."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.08096474356154319,
+            "swap_rms": 0.08096474356154319
+          },
+          {
+            "same_side_rms": 0.08287480903532848,
+            "swap_rms": 0.08287480903532848
+          },
+          {
+            "same_side_rms": 0.08287480758088943,
+            "swap_rms": 1.4977369605053314
+          },
+          {
+            "same_side_rms": 0.13301801361491297,
+            "swap_rms": 0.7838779968321399
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.01769012655131519,
+            "mirror_tv": 0.09262984129600227
+          },
+          {
+            "same_side_tv": 0.014809875527122308,
+            "mirror_tv": 0.039540222727472506
+          },
+          {
+            "same_side_tv": 0.02862145461482622,
+            "mirror_tv": 0.07411911132573137
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0015478491151590353,
+        "sticking_instructed_minus_other": 0.002289277925644139,
+        "sampled_grounding_contrast": 0.00045572916666669627
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "A person steps forward with the left foot.",
+          "A person steps forward with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.15222843407822922,
+            "swap_rms": 0.15222843407822922
+          },
+          {
+            "same_side_rms": 0.18269199746709727,
+            "swap_rms": 0.18269199746709727
+          },
+          {
+            "same_side_rms": 0.1826919942406643,
+            "swap_rms": 1.5065603641837089
+          },
+          {
+            "same_side_rms": 0.3106731650735892,
+            "swap_rms": 0.8299095751287067
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.015469019461306743,
+            "mirror_tv": 0.02033259106974583
+          },
+          {
+            "same_side_tv": 0.07361346279805246,
+            "mirror_tv": 0.11421474635791679
+          },
+          {
+            "same_side_tv": 0.025291392483805963,
+            "mirror_tv": 0.04996190449952665
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0011120514658144907,
+        "sticking_instructed_minus_other": 0.001595543920180364,
+        "sampled_grounding_contrast": -0.004166666666666707
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "Someone takes a step with their left foot.",
+          "Someone takes a step with their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10030941843923284,
+            "swap_rms": 0.10030941843923284
+          },
+          {
+            "same_side_rms": 0.09827401484548043,
+            "swap_rms": 0.09827401484548043
+          },
+          {
+            "same_side_rms": 0.09827401532995955,
+            "swap_rms": 1.4986679262790206
+          },
+          {
+            "same_side_rms": 0.19402095663804358,
+            "swap_rms": 0.7971938215924353
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.04380299191689119,
+            "mirror_tv": 0.061413853138219565
+          },
+          {
+            "same_side_tv": 0.029255684668146972,
+            "mirror_tv": 0.06799497494552438
+          },
+          {
+            "same_side_tv": 0.05100777293269864,
+            "mirror_tv": 0.07662931586242425
+          }
+        ],
+        "grounding_instructed_minus_other": -0.005424688063866653,
+        "sticking_instructed_minus_other": -0.001077367061268592,
+        "sampled_grounding_contrast": -0.05540364583333335
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "A person hops on the left leg.",
+          "A person hops on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06450840202588745,
+            "swap_rms": 0.06450840202588745
+          },
+          {
+            "same_side_rms": 0.06765376771497768,
+            "swap_rms": 0.06765376771497768
+          },
+          {
+            "same_side_rms": 0.06765376622751423,
+            "swap_rms": 1.4969718818039022
+          },
+          {
+            "same_side_rms": 0.12079612272816079,
+            "swap_rms": 0.7891497565240488
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.022653418593108654,
+            "mirror_tv": 0.07074091979302466
+          },
+          {
+            "same_side_tv": 0.015299029082477907,
+            "mirror_tv": 0.052621041235847134
+          },
+          {
+            "same_side_tv": 0.023989630982157405,
+            "mirror_tv": 0.133076090271643
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0018593880081494822,
+        "sticking_instructed_minus_other": -0.006699717947196532,
+        "sampled_grounding_contrast": 6.510416666666297e-05
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "Someone repeatedly hops on their left foot.",
+          "Someone repeatedly hops on their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06388223431839883,
+            "swap_rms": 0.06388223431839883
+          },
+          {
+            "same_side_rms": 0.05428910994458247,
+            "swap_rms": 0.05428910994458247
+          },
+          {
+            "same_side_rms": 0.054289109676877036,
+            "swap_rms": 1.496427439723011
+          },
+          {
+            "same_side_rms": 0.08102394093386873,
+            "swap_rms": 0.77499206574265
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.023024687310680747,
+            "mirror_tv": 0.1069699942599982
+          },
+          {
+            "same_side_tv": 0.00815188622089033,
+            "mirror_tv": 0.04455781724795741
+          },
+          {
+            "same_side_tv": 0.02453041060633343,
+            "mirror_tv": 0.128469235973503
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0016679664299831662,
+        "sticking_instructed_minus_other": -0.002112270936178016,
+        "sampled_grounding_contrast": 0.002604166666666685
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "A person kicks with the left foot.",
+          "A person kicks with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.0675758572214345,
+            "swap_rms": 0.0675758572214345
+          },
+          {
+            "same_side_rms": 0.06148592630513803,
+            "swap_rms": 0.06148592630513803
+          },
+          {
+            "same_side_rms": 0.06148592402180139,
+            "swap_rms": 1.49670581348059
+          },
+          {
+            "same_side_rms": 0.10960983686464204,
+            "swap_rms": 0.7936469928114676
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.004010726523119956,
+            "mirror_tv": 0.026142672344576567
+          },
+          {
+            "same_side_tv": 0.013585777126851953,
+            "mirror_tv": 0.08244956921070727
+          },
+          {
+            "same_side_tv": 0.013252055161989799,
+            "mirror_tv": 0.11184555464445677
+          }
+        ],
+        "grounding_instructed_minus_other": -0.004795267388970624,
+        "sticking_instructed_minus_other": -0.0060548473397098145,
+        "sampled_grounding_contrast": -0.01171875
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "Someone kicks forward with their left leg.",
+          "Someone kicks forward with their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.04776646838849059,
+            "swap_rms": 0.04776646838849059
+          },
+          {
+            "same_side_rms": 0.050056438394459175,
+            "swap_rms": 0.050056438394459175
+          },
+          {
+            "same_side_rms": 0.05005643934099594,
+            "swap_rms": 1.4962798635210732
+          },
+          {
+            "same_side_rms": 0.11266084709915597,
+            "swap_rms": 0.7821874538682704
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.06285974103957415,
+            "mirror_tv": 0.10806071665138006
+          },
+          {
+            "same_side_tv": 0.019975852628637557,
+            "mirror_tv": 0.053778435446745536
+          },
+          {
+            "same_side_tv": 0.058819704398745995,
+            "mirror_tv": 0.1380212197552567
+          }
+        ],
+        "grounding_instructed_minus_other": 0.004875016675794038,
+        "sticking_instructed_minus_other": 0.0063114547908373324,
+        "sampled_grounding_contrast": -0.010286458333333304
+      }
+    ],
+    "controls": {
+      "A person balances on both legs.": {
+        "ground": 0.8870869916645743,
+        "stick": 0.7481239755544951
+      },
+      "A person raises a foot.": {
+        "ground": 0.898703784063996,
+        "stick": 0.8586656825701532
+      },
+      "A person walks forward.": {
+        "ground": 0.7327233697519677,
+        "stick": 0.7069647960413333
+      },
+      "A person hops on both feet.": {
+        "ground": 0.8749516150364021,
+        "stick": 0.6666008136833231
+      },
+      "A person kicks forward.": {
+        "ground": 0.8032532779397433,
+        "stick": 0.7189061178747037
+      }
+    }
+  },
+  "3407_stage2": {
+    "seed": 3407,
+    "rows": [
+      {
+        "action": "balance",
+        "prompts": [
+          "A person balances on the left leg.",
+          "A person balances on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.054879325607134676,
+            "swap_rms": 0.054879325607134676
+          },
+          {
+            "same_side_rms": 0.057876349812629714,
+            "swap_rms": 0.057876349812629714
+          },
+          {
+            "same_side_rms": 0.057876351341082585,
+            "swap_rms": 1.4938536637499105
+          },
+          {
+            "same_side_rms": 0.10418026074444324,
+            "swap_rms": 0.5908324869913952
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.005920892872381955,
+            "mirror_tv": 0.06465932732680812
+          },
+          {
+            "same_side_tv": 0.015248951583104582,
+            "mirror_tv": 0.06202293290530478
+          },
+          {
+            "same_side_tv": 0.01499834118974139,
+            "mirror_tv": 0.16602648266857056
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0024956825577214267,
+        "sticking_instructed_minus_other": -0.002979462129748968,
+        "sampled_grounding_contrast": -0.005468749999999967
+      },
+      {
+        "action": "balance",
+        "prompts": [
+          "Someone stands on their left leg.",
+          "Someone stands on their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.05142311571849918,
+            "swap_rms": 0.05142311571849918
+          },
+          {
+            "same_side_rms": 0.05095067512311362,
+            "swap_rms": 0.05095067512311362
+          },
+          {
+            "same_side_rms": 0.05095067584524352,
+            "swap_rms": 1.4936013824042782
+          },
+          {
+            "same_side_rms": 0.10288309596045307,
+            "swap_rms": 0.5975821138069428
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.016876169276656583,
+            "mirror_tv": 0.05564530778792687
+          },
+          {
+            "same_side_tv": 0.013057894078187821,
+            "mirror_tv": 0.049919267879178914
+          },
+          {
+            "same_side_tv": 0.024632664681884738,
+            "mirror_tv": 0.1424210311841339
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0032652430763166563,
+        "sticking_instructed_minus_other": 0.005538796778783561,
+        "sampled_grounding_contrast": 0.008138020833333315
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "A person raises their left foot.",
+          "A person raises their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10175729632002199,
+            "swap_rms": 0.10175729632002199
+          },
+          {
+            "same_side_rms": 0.12189356862536677,
+            "swap_rms": 0.12189356862536677
+          },
+          {
+            "same_side_rms": 0.12189357294732107,
+            "swap_rms": 1.4977006151135575
+          },
+          {
+            "same_side_rms": 0.261069792344314,
+            "swap_rms": 0.6395635775356687
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.025819960312219337,
+            "mirror_tv": 0.032711011270293966
+          },
+          {
+            "same_side_tv": 0.042869604686285825,
+            "mirror_tv": 0.06784927303797329
+          },
+          {
+            "same_side_tv": 0.04366317559780284,
+            "mirror_tv": 0.1347540059754847
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0021258998875834712,
+        "sticking_instructed_minus_other": 0.0043647017348963785,
+        "sampled_grounding_contrast": -0.006966145833333326
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "Someone lifts their left foot off the floor.",
+          "Someone lifts their right foot off the floor."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.08096474356154319,
+            "swap_rms": 0.08096474356154319
+          },
+          {
+            "same_side_rms": 0.0893578157420656,
+            "swap_rms": 0.0893578157420656
+          },
+          {
+            "same_side_rms": 0.08935780894840181,
+            "swap_rms": 1.495404267764722
+          },
+          {
+            "same_side_rms": 0.17990098786452788,
+            "swap_rms": 0.6152827633920541
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.020185841945931315,
+            "mirror_tv": 0.12366660754196346
+          },
+          {
+            "same_side_tv": 0.031843388452382625,
+            "mirror_tv": 0.053491121679921726
+          },
+          {
+            "same_side_tv": 0.05128245665679023,
+            "mirror_tv": 0.1668921008154242
+          }
+        ],
+        "grounding_instructed_minus_other": -0.01488178096928996,
+        "sticking_instructed_minus_other": -0.019909454997102994,
+        "sampled_grounding_contrast": -0.013802083333333326
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "A person steps forward with the left foot.",
+          "A person steps forward with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.15222843407822922,
+            "swap_rms": 0.15222843407822922
+          },
+          {
+            "same_side_rms": 0.1871161613365256,
+            "swap_rms": 0.1871161613365256
+          },
+          {
+            "same_side_rms": 0.18711616044485657,
+            "swap_rms": 1.5044140247399944
+          },
+          {
+            "same_side_rms": 0.3489824088599403,
+            "swap_rms": 0.6533999262731405
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.014179241959936917,
+            "mirror_tv": 0.015975681715644896
+          },
+          {
+            "same_side_tv": 0.05587420701085917,
+            "mirror_tv": 0.0765347473178118
+          },
+          {
+            "same_side_tv": 0.04250259123490668,
+            "mirror_tv": 0.10090234237562079
+          }
+        ],
+        "grounding_instructed_minus_other": -0.012094012813696209,
+        "sticking_instructed_minus_other": -0.017385361899547168,
+        "sampled_grounding_contrast": -0.025065104166666685
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "Someone takes a step with their left foot.",
+          "Someone takes a step with their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10030941843923284,
+            "swap_rms": 0.10030941843923284
+          },
+          {
+            "same_side_rms": 0.09649907090916368,
+            "swap_rms": 0.09649907090916368
+          },
+          {
+            "same_side_rms": 0.09649906837094038,
+            "swap_rms": 1.4958479728919123
+          },
+          {
+            "same_side_rms": 0.1893087759455052,
+            "swap_rms": 0.5899533851189853
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.018917238572612405,
+            "mirror_tv": 0.030530604533851147
+          },
+          {
+            "same_side_tv": 0.03262912488255994,
+            "mirror_tv": 0.06957064392009286
+          },
+          {
+            "same_side_tv": 0.0594036030580715,
+            "mirror_tv": 0.17836850204916774
+          }
+        ],
+        "grounding_instructed_minus_other": -0.015240011417374843,
+        "sticking_instructed_minus_other": -0.01574668670090945,
+        "sampled_grounding_contrast": -0.03964843749999997
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "A person hops on the left leg.",
+          "A person hops on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06450840202588745,
+            "swap_rms": 0.06450840202588745
+          },
+          {
+            "same_side_rms": 0.06913974878054613,
+            "swap_rms": 0.06913974878054613
+          },
+          {
+            "same_side_rms": 0.06913974691042296,
+            "swap_rms": 1.4943324298864014
+          },
+          {
+            "same_side_rms": 0.13185739302057134,
+            "swap_rms": 0.5857418363231244
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.006995416362769902,
+            "mirror_tv": 0.07823096553329378
+          },
+          {
+            "same_side_tv": 0.021078213947492538,
+            "mirror_tv": 0.06969479401563108
+          },
+          {
+            "same_side_tv": 0.028186843924615183,
+            "mirror_tv": 0.19113361776139576
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0013808594922218884,
+        "sticking_instructed_minus_other": 0.0019032525809155047,
+        "sampled_grounding_contrast": 0.0003906250000000333
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "Someone repeatedly hops on their left foot.",
+          "Someone repeatedly hops on their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06388223431839883,
+            "swap_rms": 0.06388223431839883
+          },
+          {
+            "same_side_rms": 0.05646248837121498,
+            "swap_rms": 0.05646248837121498
+          },
+          {
+            "same_side_rms": 0.05646248902005386,
+            "swap_rms": 1.493799560268829
+          },
+          {
+            "same_side_rms": 0.10054006756394218,
+            "swap_rms": 0.5789396734948296
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.02884755562990904,
+            "mirror_tv": 0.10465781111270189
+          },
+          {
+            "same_side_tv": 0.015569642115752989,
+            "mirror_tv": 0.06688249359666358
+          },
+          {
+            "same_side_tv": 0.026616529766118745,
+            "mirror_tv": 0.24986750544723849
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0015537335747002302,
+        "sticking_instructed_minus_other": -0.002507589998308941,
+        "sampled_grounding_contrast": 0.017187499999999967
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "A person kicks with the left foot.",
+          "A person kicks with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.0675758572214345,
+            "swap_rms": 0.0675758572214345
+          },
+          {
+            "same_side_rms": 0.06521341346287485,
+            "swap_rms": 0.06521341346287485
+          },
+          {
+            "same_side_rms": 0.0652134122071448,
+            "swap_rms": 1.494155914343548
+          },
+          {
+            "same_side_rms": 0.13393535200844559,
+            "swap_rms": 0.5674000168589927
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.010341082292143255,
+            "mirror_tv": 0.02610224293312058
+          },
+          {
+            "same_side_tv": 0.025093120551993472,
+            "mirror_tv": 0.09525030526166034
+          },
+          {
+            "same_side_tv": 0.020059821312010815,
+            "mirror_tv": 0.15046679776445326
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0006640446920800694,
+        "sticking_instructed_minus_other": 0.00019090316862628158,
+        "sampled_grounding_contrast": 0.010286458333333304
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "Someone kicks forward with their left leg.",
+          "Someone kicks forward with their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.04776646838849059,
+            "swap_rms": 0.04776646838849059
+          },
+          {
+            "same_side_rms": 0.05408445389019067,
+            "swap_rms": 0.05408445389019067
+          },
+          {
+            "same_side_rms": 0.054084452627968835,
+            "swap_rms": 1.4937115583112515
+          },
+          {
+            "same_side_rms": 0.13211995407153773,
+            "swap_rms": 0.5765596877289235
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.044710525253321975,
+            "mirror_tv": 0.07889912970131263
+          },
+          {
+            "same_side_tv": 0.03442069743229857,
+            "mirror_tv": 0.0770330856505989
+          },
+          {
+            "same_side_tv": 0.032842327155994507,
+            "mirror_tv": 0.22121093153577015
+          }
+        ],
+        "grounding_instructed_minus_other": 0.001008079345033012,
+        "sticking_instructed_minus_other": 0.0027507139282107,
+        "sampled_grounding_contrast": 0.010937500000000044
+      }
+    ],
+    "controls": {
+      "A person balances on both legs.": {
+        "ground": 0.9324163466255763,
+        "stick": 0.7853119537247106
+      },
+      "A person raises a foot.": {
+        "ground": 0.9154737303836687,
+        "stick": 0.8672680674558111
+      },
+      "A person walks forward.": {
+        "ground": 0.7968566318258351,
+        "stick": 0.7488968590300935
+      },
+      "A person hops on both feet.": {
+        "ground": 0.8446820863594071,
+        "stick": 0.6262089346356554
+      },
+      "A person kicks forward.": {
+        "ground": 0.8858863553734023,
+        "stick": 0.7973984722117149
+      }
+    }
+  },
+  "3408_stage1": {
+    "seed": 3408,
+    "rows": [
+      {
+        "action": "balance",
+        "prompts": [
+          "A person balances on the left leg.",
+          "A person balances on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.054879325607134676,
+            "swap_rms": 0.054879325607134676
+          },
+          {
+            "same_side_rms": 0.04615404821805865,
+            "swap_rms": 0.04615404821805865
+          },
+          {
+            "same_side_rms": 0.04615404373452571,
+            "swap_rms": 1.3240241323069972
+          },
+          {
+            "same_side_rms": 0.0773129094183083,
+            "swap_rms": 0.7444722032567704
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.019519484325428493,
+            "mirror_tv": 0.15109131841745693
+          },
+          {
+            "same_side_tv": 0.017182081476268304,
+            "mirror_tv": 0.11406369875273313
+          },
+          {
+            "same_side_tv": 0.03220206586399055,
+            "mirror_tv": 0.1711167691573022
+          }
+        ],
+        "grounding_instructed_minus_other": -0.001674231161878811,
+        "sticking_instructed_minus_other": -0.0023015227930811297,
+        "sampled_grounding_contrast": -0.0016276041666666852
+      },
+      {
+        "action": "balance",
+        "prompts": [
+          "Someone stands on their left leg.",
+          "Someone stands on their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.05142311571849918,
+            "swap_rms": 0.05142311571849918
+          },
+          {
+            "same_side_rms": 0.05397890234980367,
+            "swap_rms": 0.05397890234980367
+          },
+          {
+            "same_side_rms": 0.05397890056909822,
+            "swap_rms": 1.3243199816074005
+          },
+          {
+            "same_side_rms": 0.09030935714230177,
+            "swap_rms": 0.7239492430322769
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03601838622125797,
+            "mirror_tv": 0.117867073364323
+          },
+          {
+            "same_side_tv": 0.0190072579923203,
+            "mirror_tv": 0.09193567180109247
+          },
+          {
+            "same_side_tv": 0.026350424368673155,
+            "mirror_tv": 0.09532956364047986
+          }
+        ],
+        "grounding_instructed_minus_other": 0.002890306959247482,
+        "sticking_instructed_minus_other": 0.002046226128683224,
+        "sampled_grounding_contrast": 0.003515625000000022
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "A person raises their left foot.",
+          "A person raises their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10175729632002199,
+            "swap_rms": 0.10175729632002199
+          },
+          {
+            "same_side_rms": 0.1250200859717278,
+            "swap_rms": 0.1250200859717278
+          },
+          {
+            "same_side_rms": 0.12502008853775812,
+            "swap_rms": 1.329112386596523
+          },
+          {
+            "same_side_rms": 0.20815535637617605,
+            "swap_rms": 0.7592681249095866
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.058993284110329114,
+            "mirror_tv": 0.08751181756088044
+          },
+          {
+            "same_side_tv": 0.033504735173925215,
+            "mirror_tv": 0.10677072591820412
+          },
+          {
+            "same_side_tv": 0.041588200474148324,
+            "mirror_tv": 0.136501374147106
+          }
+        ],
+        "grounding_instructed_minus_other": 0.005149891644716235,
+        "sticking_instructed_minus_other": -0.004975511138549949,
+        "sampled_grounding_contrast": -0.0026692708333332926
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "Someone lifts their left foot off the floor.",
+          "Someone lifts their right foot off the floor."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.08096474356154319,
+            "swap_rms": 0.08096474356154319
+          },
+          {
+            "same_side_rms": 0.0844256088264702,
+            "swap_rms": 0.0844256088264702
+          },
+          {
+            "same_side_rms": 0.08442560909389697,
+            "swap_rms": 1.3259100200350207
+          },
+          {
+            "same_side_rms": 0.14594594874972627,
+            "swap_rms": 0.7267288982632143
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.026527172136411536,
+            "mirror_tv": 0.18571242836333113
+          },
+          {
+            "same_side_tv": 0.03418489752748043,
+            "mirror_tv": 0.08722043555745285
+          },
+          {
+            "same_side_tv": 0.025861199861353084,
+            "mirror_tv": 0.10466984419160512
+          }
+        ],
+        "grounding_instructed_minus_other": -0.003509431735405474,
+        "sticking_instructed_minus_other": -0.007541872188112655,
+        "sampled_grounding_contrast": -0.007096354166666652
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "A person steps forward with the left foot.",
+          "A person steps forward with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.15222843407822922,
+            "swap_rms": 0.15222843407822922
+          },
+          {
+            "same_side_rms": 0.19227070687287623,
+            "swap_rms": 0.19227070687287623
+          },
+          {
+            "same_side_rms": 0.19227070274612976,
+            "swap_rms": 1.337115450345767
+          },
+          {
+            "same_side_rms": 0.2837107285817513,
+            "swap_rms": 0.7917910938527828
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.046560881775803864,
+            "mirror_tv": 0.0674375391099602
+          },
+          {
+            "same_side_tv": 0.0398378473572849,
+            "mirror_tv": 0.12340499445416318
+          },
+          {
+            "same_side_tv": 0.06436074145483896,
+            "mirror_tv": 0.15768492486854915
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0029654806860780693,
+        "sticking_instructed_minus_other": -0.0027362652275479543,
+        "sampled_grounding_contrast": -0.010156250000000033
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "Someone takes a step with their left foot.",
+          "Someone takes a step with their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10030941843923284,
+            "swap_rms": 0.10030941843923284
+          },
+          {
+            "same_side_rms": 0.10427038598853489,
+            "swap_rms": 0.10427038598853489
+          },
+          {
+            "same_side_rms": 0.10427039086296631,
+            "swap_rms": 1.327321367776355
+          },
+          {
+            "same_side_rms": 0.16070371678805626,
+            "swap_rms": 0.7458754808899909
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.05688886111602187,
+            "mirror_tv": 0.119858100079
+          },
+          {
+            "same_side_tv": 0.024453778345729347,
+            "mirror_tv": 0.09736545707669868
+          },
+          {
+            "same_side_tv": 0.03814248206013179,
+            "mirror_tv": 0.1440234425792239
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0015219267403054654,
+        "sticking_instructed_minus_other": -0.005153006133017181,
+        "sampled_grounding_contrast": -0.0005859375000000777
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "A person hops on the left leg.",
+          "A person hops on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06450840202588745,
+            "swap_rms": 0.06450840202588745
+          },
+          {
+            "same_side_rms": 0.06821207841871671,
+            "swap_rms": 0.06821207841871671
+          },
+          {
+            "same_side_rms": 0.06821207934139999,
+            "swap_rms": 1.324976450928946
+          },
+          {
+            "same_side_rms": 0.11255499980508392,
+            "swap_rms": 0.7380138732435402
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.01606731681386009,
+            "mirror_tv": 0.14111839403631166
+          },
+          {
+            "same_side_tv": 0.032247873282250795,
+            "mirror_tv": 0.10663627337694821
+          },
+          {
+            "same_side_tv": 0.03662496281734482,
+            "mirror_tv": 0.1674550920957331
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0009197671338079615,
+        "sticking_instructed_minus_other": -0.004709445587111646,
+        "sampled_grounding_contrast": -0.010611979166666674
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "Someone repeatedly hops on their left foot.",
+          "Someone repeatedly hops on their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06388223431839883,
+            "swap_rms": 0.06388223431839883
+          },
+          {
+            "same_side_rms": 0.0529923651649279,
+            "swap_rms": 0.0529923651649279
+          },
+          {
+            "same_side_rms": 0.05299236680388467,
+            "swap_rms": 1.3242801388525292
+          },
+          {
+            "same_side_rms": 0.07676178988500033,
+            "swap_rms": 0.7203085943037055
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.01838815797236748,
+            "mirror_tv": 0.13061667306465097
+          },
+          {
+            "same_side_tv": 0.01565312613169052,
+            "mirror_tv": 0.08136177861434513
+          },
+          {
+            "same_side_tv": 0.020643964889514515,
+            "mirror_tv": 0.12088864997225984
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0007710934531006875,
+        "sticking_instructed_minus_other": -0.008958501994364099,
+        "sampled_grounding_contrast": -0.015690104166666663
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "A person kicks with the left foot.",
+          "A person kicks with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.0675758572214345,
+            "swap_rms": 0.0675758572214345
+          },
+          {
+            "same_side_rms": 0.06226893623799226,
+            "swap_rms": 0.06226893623799226
+          },
+          {
+            "same_side_rms": 0.06226894263980988,
+            "swap_rms": 1.3246837793860855
+          },
+          {
+            "same_side_rms": 0.10472549928227659,
+            "swap_rms": 0.7609032093509969
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.023212447995319963,
+            "mirror_tv": 0.10162566148210317
+          },
+          {
+            "same_side_tv": 0.026554405465459858,
+            "mirror_tv": 0.12357723311283068
+          },
+          {
+            "same_side_tv": 0.03824777130973789,
+            "mirror_tv": 0.16410564352955107
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0007593613022095297,
+        "sticking_instructed_minus_other": -0.0034256263335899592,
+        "sampled_grounding_contrast": 0.007486979166666685
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "Someone kicks forward with their left leg.",
+          "Someone kicks forward with their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.04776646838849059,
+            "swap_rms": 0.04776646838849059
+          },
+          {
+            "same_side_rms": 0.05344056638255811,
+            "swap_rms": 0.05344056638255811
+          },
+          {
+            "same_side_rms": 0.05344056524501785,
+            "swap_rms": 1.3242981483327347
+          },
+          {
+            "same_side_rms": 0.0892232837383373,
+            "swap_rms": 0.7278341751206818
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.05569188325898722,
+            "mirror_tv": 0.16879623313434422
+          },
+          {
+            "same_side_tv": 0.010772131004145279,
+            "mirror_tv": 0.08807269663915253
+          },
+          {
+            "same_side_tv": 0.018758023219832064,
+            "mirror_tv": 0.11759694146838173
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0024678904414176858,
+        "sticking_instructed_minus_other": -0.0010857307670766453,
+        "sampled_grounding_contrast": 0.0029296875000000555
+      }
+    ],
+    "controls": {
+      "A person balances on both legs.": {
+        "ground": 0.933450732110595,
+        "stick": 0.7038179316814854
+      },
+      "A person raises a foot.": {
+        "ground": 0.9381665607545202,
+        "stick": 0.8071423276027067
+      },
+      "A person walks forward.": {
+        "ground": 0.7597814122585895,
+        "stick": 0.6067347470281833
+      },
+      "A person hops on both feet.": {
+        "ground": 0.9129427046355835,
+        "stick": 0.6716280042618038
+      },
+      "A person kicks forward.": {
+        "ground": 0.9061508400699995,
+        "stick": 0.6669987417123895
+      }
+    }
+  },
+  "3408_stage2": {
+    "seed": 3408,
+    "rows": [
+      {
+        "action": "balance",
+        "prompts": [
+          "A person balances on the left leg.",
+          "A person balances on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.054879325607134676,
+            "swap_rms": 0.054879325607134676
+          },
+          {
+            "same_side_rms": 0.04825866694060227,
+            "swap_rms": 0.04825866694060227
+          },
+          {
+            "same_side_rms": 0.048258667820909956,
+            "swap_rms": 1.321397283251703
+          },
+          {
+            "same_side_rms": 0.0816511460673367,
+            "swap_rms": 0.5593428939208033
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.015015685989055783,
+            "mirror_tv": 0.059965734486468136
+          },
+          {
+            "same_side_tv": 0.01465025276948014,
+            "mirror_tv": 0.0849251802364486
+          },
+          {
+            "same_side_tv": 0.007866126140256885,
+            "mirror_tv": 0.046025333890907114
+          }
+        ],
+        "grounding_instructed_minus_other": 0.00013404470706080234,
+        "sticking_instructed_minus_other": 0.00025429753678245747,
+        "sampled_grounding_contrast": -0.007226562499999978
+      },
+      {
+        "action": "balance",
+        "prompts": [
+          "Someone stands on their left leg.",
+          "Someone stands on their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.05142311571849918,
+            "swap_rms": 0.05142311571849918
+          },
+          {
+            "same_side_rms": 0.057504291740413285,
+            "swap_rms": 0.057504291740413285
+          },
+          {
+            "same_side_rms": 0.05750429102341376,
+            "swap_rms": 1.3217672378110759
+          },
+          {
+            "same_side_rms": 0.13916464423632077,
+            "swap_rms": 0.583452580844526
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03701802375144325,
+            "mirror_tv": 0.08972148419707082
+          },
+          {
+            "same_side_tv": 0.029410401003152,
+            "mirror_tv": 0.0901811547414067
+          },
+          {
+            "same_side_tv": 0.03760353154591942,
+            "mirror_tv": 0.08288892962034122
+          }
+        ],
+        "grounding_instructed_minus_other": -0.004166089153995868,
+        "sticking_instructed_minus_other": -0.0015743918096083563,
+        "sampled_grounding_contrast": -0.013020833333333315
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "A person raises their left foot.",
+          "A person raises their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10175729632002199,
+            "swap_rms": 0.10175729632002199
+          },
+          {
+            "same_side_rms": 0.1336026874890155,
+            "swap_rms": 0.1336026874890155
+          },
+          {
+            "same_side_rms": 0.13360268523206398,
+            "swap_rms": 1.3272571593336666
+          },
+          {
+            "same_side_rms": 0.25906954546641997,
+            "swap_rms": 0.6055131041236752
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.01746779406676069,
+            "mirror_tv": 0.044245881435927004
+          },
+          {
+            "same_side_tv": 0.04178260610303813,
+            "mirror_tv": 0.08469869481872948
+          },
+          {
+            "same_side_tv": 0.03220315638218916,
+            "mirror_tv": 0.04691252115219538
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0084216074261149,
+        "sticking_instructed_minus_other": -0.007587778596011576,
+        "sampled_grounding_contrast": -0.0023437500000000333
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "Someone lifts their left foot off the floor.",
+          "Someone lifts their right foot off the floor."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.08096474356154319,
+            "swap_rms": 0.08096474356154319
+          },
+          {
+            "same_side_rms": 0.09207391963965296,
+            "swap_rms": 0.09207391963965296
+          },
+          {
+            "same_side_rms": 0.09207392076728421,
+            "swap_rms": 1.3237218362778747
+          },
+          {
+            "same_side_rms": 0.17393615025892384,
+            "swap_rms": 0.5905451608422339
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03690548904705793,
+            "mirror_tv": 0.14299061347264796
+          },
+          {
+            "same_side_tv": 0.05579771526976638,
+            "mirror_tv": 0.09344267061572281
+          },
+          {
+            "same_side_tv": 0.048174593316785495,
+            "mirror_tv": 0.13336285103866008
+          }
+        ],
+        "grounding_instructed_minus_other": 0.004757562818252201,
+        "sticking_instructed_minus_other": -0.0008045333803169916,
+        "sampled_grounding_contrast": 0.01009114583333326
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "A person steps forward with the left foot.",
+          "A person steps forward with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.15222843407822922,
+            "swap_rms": 0.15222843407822922
+          },
+          {
+            "same_side_rms": 0.19337216150255898,
+            "swap_rms": 0.19337216150255898
+          },
+          {
+            "same_side_rms": 0.19337215772116256,
+            "swap_rms": 1.3345990705413615
+          },
+          {
+            "same_side_rms": 0.32595648050363546,
+            "swap_rms": 0.6432649141174722
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.018324986362131312,
+            "mirror_tv": 0.05006776624941267
+          },
+          {
+            "same_side_tv": 0.035400827178883015,
+            "mirror_tv": 0.07761977896364612
+          },
+          {
+            "same_side_tv": 0.05464110071373749,
+            "mirror_tv": 0.0786522009828105
+          }
+        ],
+        "grounding_instructed_minus_other": -0.012682528393303368,
+        "sticking_instructed_minus_other": -0.012230456121615267,
+        "sampled_grounding_contrast": -0.009375000000000022
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "Someone takes a step with their left foot.",
+          "Someone takes a step with their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10030941843923284,
+            "swap_rms": 0.10030941843923284
+          },
+          {
+            "same_side_rms": 0.10210339855480627,
+            "swap_rms": 0.10210339855480627
+          },
+          {
+            "same_side_rms": 0.10210339378388177,
+            "swap_rms": 1.3244572436589075
+          },
+          {
+            "same_side_rms": 0.1836121510736381,
+            "swap_rms": 0.577371426470331
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.030194514838512987,
+            "mirror_tv": 0.07625116658164188
+          },
+          {
+            "same_side_tv": 0.029396887140723183,
+            "mirror_tv": 0.07395856291130037
+          },
+          {
+            "same_side_tv": 0.035555706327824926,
+            "mirror_tv": 0.07967976944829121
+          }
+        ],
+        "grounding_instructed_minus_other": -0.009613144890330435,
+        "sticking_instructed_minus_other": -0.010580319352299784,
+        "sampled_grounding_contrast": 0.004361979166666641
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "A person hops on the left leg.",
+          "A person hops on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06450840202588745,
+            "swap_rms": 0.06450840202588745
+          },
+          {
+            "same_side_rms": 0.06927482170601822,
+            "swap_rms": 0.06927482170601822
+          },
+          {
+            "same_side_rms": 0.06927482253171498,
+            "swap_rms": 1.3223316079391907
+          },
+          {
+            "same_side_rms": 0.1278463375352013,
+            "swap_rms": 0.5748682118600895
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.01507533370750025,
+            "mirror_tv": 0.06293011392699555
+          },
+          {
+            "same_side_tv": 0.03355458876358263,
+            "mirror_tv": 0.09051289960359704
+          },
+          {
+            "same_side_tv": 0.03415287248048583,
+            "mirror_tv": 0.06213907430963904
+          }
+        ],
+        "grounding_instructed_minus_other": -0.006635327028214625,
+        "sticking_instructed_minus_other": -0.007706521645346561,
+        "sampled_grounding_contrast": -0.012825520833333326
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "Someone repeatedly hops on their left foot.",
+          "Someone repeatedly hops on their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06388223431839883,
+            "swap_rms": 0.06388223431839883
+          },
+          {
+            "same_side_rms": 0.05912345359600456,
+            "swap_rms": 0.05912345359600456
+          },
+          {
+            "same_side_rms": 0.05912345516794152,
+            "swap_rms": 1.321838670779955
+          },
+          {
+            "same_side_rms": 0.09608297498889289,
+            "swap_rms": 0.5642593563431115
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.04037644003983587,
+            "mirror_tv": 0.1024046306265518
+          },
+          {
+            "same_side_tv": 0.02442534028350341,
+            "mirror_tv": 0.0780273648525988
+          },
+          {
+            "same_side_tv": 0.03555186556602557,
+            "mirror_tv": 0.11470538332706906
+          }
+        ],
+        "grounding_instructed_minus_other": -0.005129669305322998,
+        "sticking_instructed_minus_other": -0.008618550292737035,
+        "sampled_grounding_contrast": -0.014518229166666674
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "A person kicks with the left foot.",
+          "A person kicks with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.0675758572214345,
+            "swap_rms": 0.0675758572214345
+          },
+          {
+            "same_side_rms": 0.06483062464108802,
+            "swap_rms": 0.06483062464108802
+          },
+          {
+            "same_side_rms": 0.06483062173737354,
+            "swap_rms": 1.3221062345429448
+          },
+          {
+            "same_side_rms": 0.11403653150124339,
+            "swap_rms": 0.5712368896479758
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.00957741608726792,
+            "mirror_tv": 0.03424461279064417
+          },
+          {
+            "same_side_tv": 0.018384544214039334,
+            "mirror_tv": 0.08703828327116496
+          },
+          {
+            "same_side_tv": 0.011921261271614,
+            "mirror_tv": 0.03348800642332928
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0033042459887537433,
+        "sticking_instructed_minus_other": -0.003888358514830827,
+        "sampled_grounding_contrast": 0.0007812499999999556
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "Someone kicks forward with their left leg.",
+          "Someone kicks forward with their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.04776646838849059,
+            "swap_rms": 0.04776646838849059
+          },
+          {
+            "same_side_rms": 0.05819219579599984,
+            "swap_rms": 0.05819219579599984
+          },
+          {
+            "same_side_rms": 0.058192200018901345,
+            "swap_rms": 1.321797343047415
+          },
+          {
+            "same_side_rms": 0.11702785139484152,
+            "swap_rms": 0.5664431748425919
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.0668634214089252,
+            "mirror_tv": 0.08609955705469474
+          },
+          {
+            "same_side_tv": 0.018044897370476334,
+            "mirror_tv": 0.08031269340491966
+          },
+          {
+            "same_side_tv": 0.03229840017808094,
+            "mirror_tv": 0.08546593342621578
+          }
+        ],
+        "grounding_instructed_minus_other": 0.001339688386119775,
+        "sticking_instructed_minus_other": 0.0025333927598977187,
+        "sampled_grounding_contrast": 0.002343749999999978
+      }
+    ],
+    "controls": {
+      "A person balances on both legs.": {
+        "ground": 0.8892261380587942,
+        "stick": 0.7612554885444429
+      },
+      "A person raises a foot.": {
+        "ground": 0.8530490126226453,
+        "stick": 0.8047607066134571
+      },
+      "A person walks forward.": {
+        "ground": 0.7444656997237401,
+        "stick": 0.6624332074432362
+      },
+      "A person hops on both feet.": {
+        "ground": 0.8058252779892534,
+        "stick": 0.6966896240254873
+      },
+      "A person kicks forward.": {
+        "ground": 0.8966409512356509,
+        "stick": 0.8334056418050089
+      }
+    }
+  },
+  "3409_stage1": {
+    "seed": 3409,
+    "rows": [
+      {
+        "action": "balance",
+        "prompts": [
+          "A person balances on the left leg.",
+          "A person balances on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.054879325607134676,
+            "swap_rms": 0.054879325607134676
+          },
+          {
+            "same_side_rms": 0.04453627964967592,
+            "swap_rms": 0.04453627964967592
+          },
+          {
+            "same_side_rms": 0.044536277332910795,
+            "swap_rms": 1.5131258004290522
+          },
+          {
+            "same_side_rms": 0.07079724456699982,
+            "swap_rms": 0.8828453138311346
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.0057637960417196155,
+            "mirror_tv": 0.08463366876821965
+          },
+          {
+            "same_side_tv": 0.01137938804822925,
+            "mirror_tv": 0.11283151929216952
+          },
+          {
+            "same_side_tv": 0.00672087008076479,
+            "mirror_tv": 0.13645233291822007
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0009926279862727322,
+        "sticking_instructed_minus_other": 0.0010209322200925616,
+        "sampled_grounding_contrast": -0.0007812500000000666
+      },
+      {
+        "action": "balance",
+        "prompts": [
+          "Someone stands on their left leg.",
+          "Someone stands on their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.05142311571849918,
+            "swap_rms": 0.05142311571849918
+          },
+          {
+            "same_side_rms": 0.054697901678070905,
+            "swap_rms": 0.054697901678070905
+          },
+          {
+            "same_side_rms": 0.054697902991799205,
+            "swap_rms": 1.5134589750206526
+          },
+          {
+            "same_side_rms": 0.11108529741822619,
+            "swap_rms": 0.881367576018291
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.052324894233606756,
+            "mirror_tv": 0.11580294382292777
+          },
+          {
+            "same_side_tv": 0.02119125346581725,
+            "mirror_tv": 0.10950218281410351
+          },
+          {
+            "same_side_tv": 0.0351925826968226,
+            "mirror_tv": 0.1332817155446943
+          }
+        ],
+        "grounding_instructed_minus_other": -0.00783967183676912,
+        "sticking_instructed_minus_other": -0.010338662961122963,
+        "sampled_grounding_contrast": -0.006119791666666652
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "A person raises their left foot.",
+          "A person raises their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10175729632002199,
+            "swap_rms": 0.10175729632002199
+          },
+          {
+            "same_side_rms": 0.12483722513818285,
+            "swap_rms": 0.12483722513818285
+          },
+          {
+            "same_side_rms": 0.12483722396667277,
+            "swap_rms": 1.5176134397666485
+          },
+          {
+            "same_side_rms": 0.23781172289642413,
+            "swap_rms": 0.8899434391985966
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03732602798845619,
+            "mirror_tv": 0.06531788024585694
+          },
+          {
+            "same_side_tv": 0.038361343008049865,
+            "mirror_tv": 0.10820782539439423
+          },
+          {
+            "same_side_tv": 0.0592511686638624,
+            "mirror_tv": 0.09039267382005016
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0022405539361158955,
+        "sticking_instructed_minus_other": -0.009924377477275422,
+        "sampled_grounding_contrast": -0.007942708333333326
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "Someone lifts their left foot off the floor.",
+          "Someone lifts their right foot off the floor."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.08096474356154319,
+            "swap_rms": 0.08096474356154319
+          },
+          {
+            "same_side_rms": 0.07146136097818212,
+            "swap_rms": 0.07146136097818212
+          },
+          {
+            "same_side_rms": 0.07146135618058148,
+            "swap_rms": 1.5141575009968276
+          },
+          {
+            "same_side_rms": 0.12384052029643534,
+            "swap_rms": 0.88664079416663
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.024122358532622457,
+            "mirror_tv": 0.14637133572250605
+          },
+          {
+            "same_side_tv": 0.025727638606608184,
+            "mirror_tv": 0.09379388800330847
+          },
+          {
+            "same_side_tv": 0.039721359730964155,
+            "mirror_tv": 0.19876433187139908
+          }
+        ],
+        "grounding_instructed_minus_other": 0.005136038432463769,
+        "sticking_instructed_minus_other": 0.005781528994064837,
+        "sampled_grounding_contrast": -0.0003906250000000333
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "A person steps forward with the left foot.",
+          "A person steps forward with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.15222843407822922,
+            "swap_rms": 0.15222843407822922
+          },
+          {
+            "same_side_rms": 0.19547580001720352,
+            "swap_rms": 0.19547580001720352
+          },
+          {
+            "same_side_rms": 0.19547579750282193,
+            "swap_rms": 1.525049837179765
+          },
+          {
+            "same_side_rms": 0.30058678509793835,
+            "swap_rms": 0.9239052179630941
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.05773634818615392,
+            "mirror_tv": 0.10892994125606492
+          },
+          {
+            "same_side_tv": 0.04250636150606533,
+            "mirror_tv": 0.10302118910149358
+          },
+          {
+            "same_side_tv": 0.027866036037735232,
+            "mirror_tv": 0.10514967581642574
+          }
+        ],
+        "grounding_instructed_minus_other": -0.011335124536445317,
+        "sticking_instructed_minus_other": -0.011632862137597818,
+        "sampled_grounding_contrast": -0.019596354166666607
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "Someone takes a step with their left foot.",
+          "Someone takes a step with their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10030941843923284,
+            "swap_rms": 0.10030941843923284
+          },
+          {
+            "same_side_rms": 0.08695870242502711,
+            "swap_rms": 0.08695870242502711
+          },
+          {
+            "same_side_rms": 0.08695870570646227,
+            "swap_rms": 1.5149679962079572
+          },
+          {
+            "same_side_rms": 0.1398891926602738,
+            "swap_rms": 0.9042532195662245
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03192661586217582,
+            "mirror_tv": 0.12905148253776133
+          },
+          {
+            "same_side_tv": 0.02407499355338817,
+            "mirror_tv": 0.13298598938191425
+          },
+          {
+            "same_side_tv": 0.02376063287616995,
+            "mirror_tv": 0.13617981045533015
+          }
+        ],
+        "grounding_instructed_minus_other": -0.004289276573727363,
+        "sticking_instructed_minus_other": -0.006742230663860715,
+        "sampled_grounding_contrast": 0.017317708333333348
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "A person hops on the left leg.",
+          "A person hops on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06450840202588745,
+            "swap_rms": 0.06450840202588745
+          },
+          {
+            "same_side_rms": 0.05670748280404612,
+            "swap_rms": 0.05670748280404612
+          },
+          {
+            "same_side_rms": 0.05670748698456613,
+            "swap_rms": 1.513532941301711
+          },
+          {
+            "same_side_rms": 0.0937851509907596,
+            "swap_rms": 0.8944254376912356
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.015220669913105667,
+            "mirror_tv": 0.11929526960011572
+          },
+          {
+            "same_side_tv": 0.01343882155373865,
+            "mirror_tv": 0.13202657440122095
+          },
+          {
+            "same_side_tv": 0.00964328490974159,
+            "mirror_tv": 0.14806470285446652
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0011179409313739985,
+        "sticking_instructed_minus_other": -0.0005134116851921768,
+        "sampled_grounding_contrast": -0.003255208333333315
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "Someone repeatedly hops on their left foot.",
+          "Someone repeatedly hops on their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06388223431839883,
+            "swap_rms": 0.06388223431839883
+          },
+          {
+            "same_side_rms": 0.04809980284047719,
+            "swap_rms": 0.04809980284047719
+          },
+          {
+            "same_side_rms": 0.04809980236799581,
+            "swap_rms": 1.513234884081402
+          },
+          {
+            "same_side_rms": 0.0795844509879802,
+            "swap_rms": 0.9052355714348805
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.02811996336095035,
+            "mirror_tv": 0.16210206714458764
+          },
+          {
+            "same_side_tv": 0.018102200839925565,
+            "mirror_tv": 0.1156694269445894
+          },
+          {
+            "same_side_tv": 0.0201699836573939,
+            "mirror_tv": 0.2274844911862008
+          }
+        ],
+        "grounding_instructed_minus_other": 0.007402172653778723,
+        "sticking_instructed_minus_other": 0.0025994126406685483,
+        "sampled_grounding_contrast": -0.026171874999999956
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "A person kicks with the left foot.",
+          "A person kicks with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.0675758572214345,
+            "swap_rms": 0.0675758572214345
+          },
+          {
+            "same_side_rms": 0.06071239625411436,
+            "swap_rms": 0.06071239625411436
+          },
+          {
+            "same_side_rms": 0.06071239723795857,
+            "swap_rms": 1.5136882770847315
+          },
+          {
+            "same_side_rms": 0.09306068885985289,
+            "swap_rms": 0.9091695087011378
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.015096985502168536,
+            "mirror_tv": 0.11201128014363348
+          },
+          {
+            "same_side_tv": 0.021461191701652532,
+            "mirror_tv": 0.15724639240111604
+          },
+          {
+            "same_side_tv": 0.01747956384049484,
+            "mirror_tv": 0.1564866901598458
+          }
+        ],
+        "grounding_instructed_minus_other": 0.006080205183953505,
+        "sticking_instructed_minus_other": 0.004906762441564646,
+        "sampled_grounding_contrast": 0.005208333333333315
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "Someone kicks forward with their left leg.",
+          "Someone kicks forward with their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.04776646838849059,
+            "swap_rms": 0.04776646838849059
+          },
+          {
+            "same_side_rms": 0.05124545144382291,
+            "swap_rms": 0.05124545144382291
+          },
+          {
+            "same_side_rms": 0.051245451245913884,
+            "swap_rms": 1.513338136198051
+          },
+          {
+            "same_side_rms": 0.10120684361030388,
+            "swap_rms": 0.9167444572953811
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.07996613858267665,
+            "mirror_tv": 0.1659475676715374
+          },
+          {
+            "same_side_tv": 0.02576158291694859,
+            "mirror_tv": 0.13957631500826845
+          },
+          {
+            "same_side_tv": 0.04152533677141871,
+            "mirror_tv": 0.21853350426335244
+          }
+        ],
+        "grounding_instructed_minus_other": -0.007432895410627012,
+        "sticking_instructed_minus_other": -0.010460711268580206,
+        "sampled_grounding_contrast": 0.00924479166666664
+      }
+    ],
+    "controls": {
+      "A person balances on both legs.": {
+        "ground": 0.8144903265818692,
+        "stick": 0.6698408050493592
+      },
+      "A person raises a foot.": {
+        "ground": 0.8123270253981114,
+        "stick": 0.7270264830232597
+      },
+      "A person walks forward.": {
+        "ground": 0.6730627020726734,
+        "stick": 0.5820997728402327
+      },
+      "A person hops on both feet.": {
+        "ground": 0.7297839813416637,
+        "stick": 0.5644416914008775
+      },
+      "A person kicks forward.": {
+        "ground": 0.7724205112829966,
+        "stick": 0.634396847153836
+      }
+    }
+  },
+  "3409_stage2": {
+    "seed": 3409,
+    "rows": [
+      {
+        "action": "balance",
+        "prompts": [
+          "A person balances on the left leg.",
+          "A person balances on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.054879325607134676,
+            "swap_rms": 0.054879325607134676
+          },
+          {
+            "same_side_rms": 0.04679604844878919,
+            "swap_rms": 0.04679604844878919
+          },
+          {
+            "same_side_rms": 0.04679604360319457,
+            "swap_rms": 1.5110190771346759
+          },
+          {
+            "same_side_rms": 0.08258671511313338,
+            "swap_rms": 0.6090245256597401
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.012024586030747741,
+            "mirror_tv": 0.03016968007432297
+          },
+          {
+            "same_side_tv": 0.015698196988610233,
+            "mirror_tv": 0.08869878738233411
+          },
+          {
+            "same_side_tv": 0.01139188148833012,
+            "mirror_tv": 0.03484636625618584
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0015524291720847567,
+        "sticking_instructed_minus_other": -0.0006748080686388519,
+        "sampled_grounding_contrast": -0.00013020833333332593
+      },
+      {
+        "action": "balance",
+        "prompts": [
+          "Someone stands on their left leg.",
+          "Someone stands on their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.05142311571849918,
+            "swap_rms": 0.05142311571849918
+          },
+          {
+            "same_side_rms": 0.05900105783256037,
+            "swap_rms": 0.05900105783256037
+          },
+          {
+            "same_side_rms": 0.05900105528789092,
+            "swap_rms": 1.511446295220967
+          },
+          {
+            "same_side_rms": 0.1402390119052073,
+            "swap_rms": 0.6350940249100009
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.02317119817598723,
+            "mirror_tv": 0.029500860342523083
+          },
+          {
+            "same_side_tv": 0.031829254819433585,
+            "mirror_tv": 0.10450526255971956
+          },
+          {
+            "same_side_tv": 0.03755001823736534,
+            "mirror_tv": 0.052046410515863846
+          }
+        ],
+        "grounding_instructed_minus_other": -0.002473775228387541,
+        "sticking_instructed_minus_other": -0.004724276019750547,
+        "sampled_grounding_contrast": 0.005273437500000033
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "A person raises their left foot.",
+          "A person raises their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10175729632002199,
+            "swap_rms": 0.10175729632002199
+          },
+          {
+            "same_side_rms": 0.12979574338319075,
+            "swap_rms": 0.12979574338319075
+          },
+          {
+            "same_side_rms": 0.12979574901117477,
+            "swap_rms": 1.5158613795299853
+          },
+          {
+            "same_side_rms": 0.28301448807732243,
+            "swap_rms": 0.659367159514105
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.03400978827266954,
+            "mirror_tv": 0.04524044002755545
+          },
+          {
+            "same_side_tv": 0.06389230380213104,
+            "mirror_tv": 0.0947965494908727
+          },
+          {
+            "same_side_tv": 0.039999491626093904,
+            "mirror_tv": 0.04817057263132725
+          }
+        ],
+        "grounding_instructed_minus_other": -0.004852435895974345,
+        "sticking_instructed_minus_other": -0.004642686205351748,
+        "sampled_grounding_contrast": -0.008658854166666674
+      },
+      {
+        "action": "raise",
+        "prompts": [
+          "Someone lifts their left foot off the floor.",
+          "Someone lifts their right foot off the floor."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.08096474356154319,
+            "swap_rms": 0.08096474356154319
+          },
+          {
+            "same_side_rms": 0.07726892274069254,
+            "swap_rms": 0.07726892274069254
+          },
+          {
+            "same_side_rms": 0.0772689224632417,
+            "swap_rms": 1.5122695802485104
+          },
+          {
+            "same_side_rms": 0.15352615096964953,
+            "swap_rms": 0.6430868894351689
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.02531255013309419,
+            "mirror_tv": 0.04484768956899643
+          },
+          {
+            "same_side_tv": 0.041857333036207,
+            "mirror_tv": 0.11056326166967644
+          },
+          {
+            "same_side_tv": 0.045549530382918375,
+            "mirror_tv": 0.06874162268476976
+          }
+        ],
+        "grounding_instructed_minus_other": 0.0007366581860170381,
+        "sticking_instructed_minus_other": 0.002681152068726998,
+        "sampled_grounding_contrast": -0.0001953125000000444
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "A person steps forward with the left foot.",
+          "A person steps forward with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.15222843407822922,
+            "swap_rms": 0.15222843407822922
+          },
+          {
+            "same_side_rms": 0.210045517890099,
+            "swap_rms": 0.210045517890099
+          },
+          {
+            "same_side_rms": 0.21004551730438165,
+            "swap_rms": 1.5248304495207803
+          },
+          {
+            "same_side_rms": 0.4063274657445681,
+            "swap_rms": 0.7273420075874933
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.0484566885716049,
+            "mirror_tv": 0.06028507211885881
+          },
+          {
+            "same_side_tv": 0.06051711855877245,
+            "mirror_tv": 0.0967717417140851
+          },
+          {
+            "same_side_tv": 0.035932367015580585,
+            "mirror_tv": 0.05726410886749193
+          }
+        ],
+        "grounding_instructed_minus_other": -0.006471490369152272,
+        "sticking_instructed_minus_other": -0.0037865075168892503,
+        "sampled_grounding_contrast": -0.0078124999999999445
+      },
+      {
+        "action": "step",
+        "prompts": [
+          "Someone takes a step with their left foot.",
+          "Someone takes a step with their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.10030941843923284,
+            "swap_rms": 0.10030941843923284
+          },
+          {
+            "same_side_rms": 0.08861729137418194,
+            "swap_rms": 0.08861729137418194
+          },
+          {
+            "same_side_rms": 0.08861729061591236,
+            "swap_rms": 1.5128918649106842
+          },
+          {
+            "same_side_rms": 0.1746383829800476,
+            "swap_rms": 0.6272846665206794
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.04264986439375207,
+            "mirror_tv": 0.06959258526330814
+          },
+          {
+            "same_side_tv": 0.03231637831258251,
+            "mirror_tv": 0.09362320290598827
+          },
+          {
+            "same_side_tv": 0.04370544428574659,
+            "mirror_tv": 0.06682592525118301
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0027113086445788945,
+        "sticking_instructed_minus_other": -0.0033265251190302083,
+        "sampled_grounding_contrast": 0.00748697916666663
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "A person hops on the left leg.",
+          "A person hops on the right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06450840202588745,
+            "swap_rms": 0.06450840202588745
+          },
+          {
+            "same_side_rms": 0.05937045596383896,
+            "swap_rms": 0.05937045596383896
+          },
+          {
+            "same_side_rms": 0.059370455237140206,
+            "swap_rms": 1.5114607610338517
+          },
+          {
+            "same_side_rms": 0.11680615969603761,
+            "swap_rms": 0.6235070082753891
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.008312428137287498,
+            "mirror_tv": 0.03727727255318314
+          },
+          {
+            "same_side_tv": 0.025359314514825194,
+            "mirror_tv": 0.10582212515981435
+          },
+          {
+            "same_side_tv": 0.02458985846649049,
+            "mirror_tv": 0.041563872501729625
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0012528667095278658,
+        "sticking_instructed_minus_other": -0.0016760620370449698,
+        "sampled_grounding_contrast": -0.0008463541666667296
+      },
+      {
+        "action": "hop",
+        "prompts": [
+          "Someone repeatedly hops on their left foot.",
+          "Someone repeatedly hops on their right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.06388223431839883,
+            "swap_rms": 0.06388223431839883
+          },
+          {
+            "same_side_rms": 0.05146199570256022,
+            "swap_rms": 0.05146199570256022
+          },
+          {
+            "same_side_rms": 0.051461999480493605,
+            "swap_rms": 1.511170774077835
+          },
+          {
+            "same_side_rms": 0.1063391720032429,
+            "swap_rms": 0.638380115909888
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.017526705632917583,
+            "mirror_tv": 0.04443823441397399
+          },
+          {
+            "same_side_tv": 0.027325610283184663,
+            "mirror_tv": 0.11993421548672589
+          },
+          {
+            "same_side_tv": 0.027995040545084948,
+            "mirror_tv": 0.06316974242427777
+          }
+        ],
+        "grounding_instructed_minus_other": 0.001761185856543238,
+        "sticking_instructed_minus_other": 0.003464290816068465,
+        "sampled_grounding_contrast": 0.0022786458333333703
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "A person kicks with the left foot.",
+          "A person kicks with the right foot."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.0675758572214345,
+            "swap_rms": 0.0675758572214345
+          },
+          {
+            "same_side_rms": 0.0658759638611695,
+            "swap_rms": 0.0658759638611695
+          },
+          {
+            "same_side_rms": 0.0658759602145462,
+            "swap_rms": 1.5117302777285198
+          },
+          {
+            "same_side_rms": 0.14421365660732863,
+            "swap_rms": 0.6331541303996134
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.0322699150419794,
+            "mirror_tv": 0.06008841277798638
+          },
+          {
+            "same_side_tv": 0.0359112323096357,
+            "mirror_tv": 0.11625294522921625
+          },
+          {
+            "same_side_tv": 0.026344408179093722,
+            "mirror_tv": 0.05177752556710328
+          }
+        ],
+        "grounding_instructed_minus_other": -0.003015969936275584,
+        "sticking_instructed_minus_other": -0.0033882760131230235,
+        "sampled_grounding_contrast": -0.0012369791666667074
+      },
+      {
+        "action": "kick",
+        "prompts": [
+          "Someone kicks forward with their left leg.",
+          "Someone kicks forward with their right leg."
+        ],
+        "representation": [
+          {
+            "same_side_rms": 0.04776646838849059,
+            "swap_rms": 0.04776646838849059
+          },
+          {
+            "same_side_rms": 0.05711996415539376,
+            "swap_rms": 0.05711996415539376
+          },
+          {
+            "same_side_rms": 0.057119959400029854,
+            "swap_rms": 1.5113740344504158
+          },
+          {
+            "same_side_rms": 0.13440577781898802,
+            "swap_rms": 0.6356326811178162
+          }
+        ],
+        "probability": [
+          {
+            "same_side_tv": 0.09688335983082652,
+            "mirror_tv": 0.11749802599661052
+          },
+          {
+            "same_side_tv": 0.03411760825199516,
+            "mirror_tv": 0.11729566724819647
+          },
+          {
+            "same_side_tv": 0.04982164049557306,
+            "mirror_tv": 0.0765438907806925
+          }
+        ],
+        "grounding_instructed_minus_other": -0.0032187893767308563,
+        "sticking_instructed_minus_other": -0.001962262698240343,
+        "sampled_grounding_contrast": -0.012500000000000011
+      }
+    ],
+    "controls": {
+      "A person balances on both legs.": {
+        "ground": 0.888023278990572,
+        "stick": 0.7517130475182477
+      },
+      "A person raises a foot.": {
+        "ground": 0.8899221847263544,
+        "stick": 0.8311784015450885
+      },
+      "A person walks forward.": {
+        "ground": 0.730077871644122,
+        "stick": 0.6444699770726883
+      },
+      "A person hops on both feet.": {
+        "ground": 0.8461931865596805,
+        "stick": 0.6817142047604037
+      },
+      "A person kicks forward.": {
+        "ground": 0.8434804358934703,
+        "stick": 0.7142380238164503
+      }
+    }
+  }
+}

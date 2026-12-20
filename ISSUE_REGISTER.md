@@ -29,3 +29,14 @@ increased after distillation, but bilateral and temporal execution remain
 unverified. SCI-05 and SCI-06 retain their existing open status. See
 `research/region_balanced_contact_training/REPORT.md` for the separate
 uniform-prior and learned-prior results and retargeting limitations.
+
+### Targeted contact-prior validation
+
+SCI-05 remains open. Config A Stage II has similar binary transition
+rates to its posterior but more short physical and grounding episodes.
+The paired grounding short-episode gap is +0.064 [0.050, 0.078].
+Matched laterality prompts produce mean exact-marginal TV 0.034 and
+negligible instructed-side grounding contrasts. Sparse support examples
+in the actual cached first captions limit causal attribution. No further
+training was justified by the fixed-teacher validation comparison.
+See `research/contact_prior_targeted_validation/REPORT.md`.

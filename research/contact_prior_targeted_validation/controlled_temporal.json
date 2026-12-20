@@ -1,0 +1,770 @@
+{
+  "3407_stage1": {
+    "A person stands still.": {
+      "ground": 0.9213541666666667,
+      "early_ground": 0.9541666666666667,
+      "late_ground": 0.9028645833333333,
+      "both_air": 0.007942708333333333,
+      "unilateral": 0.14140625,
+      "unilateral_switches_per_second": 0.06565126050420168,
+      "stick": 0.8947916666666667
+    },
+    "A person walks forward.": {
+      "ground": 0.7449869791666667,
+      "early_ground": 0.90703125,
+      "late_ground": 0.7471354166666667,
+      "both_air": 0.06484375,
+      "unilateral": 0.38033854166666664,
+      "unilateral_switches_per_second": 0.22584033613445378,
+      "stick": 0.7195963541666667
+    },
+    "A person walks then stops.": {
+      "ground": 0.7521484375,
+      "early_ground": 0.8953125,
+      "late_ground": 0.75078125,
+      "both_air": 0.06106770833333333,
+      "unilateral": 0.37356770833333336,
+      "unilateral_switches_per_second": 0.3019957983193277,
+      "stick": 0.71953125
+    },
+    "A person jumps once and lands.": {
+      "ground": 0.7233072916666666,
+      "early_ground": 0.7942708333333334,
+      "late_ground": 0.7638020833333333,
+      "both_air": 0.07786458333333333,
+      "unilateral": 0.39765625,
+      "unilateral_switches_per_second": 0.7851890756302521,
+      "stick": 0.5542317708333333
+    },
+    "A person jumps repeatedly.": {
+      "ground": 0.6353515625,
+      "early_ground": 0.7080729166666667,
+      "late_ground": 0.6838541666666667,
+      "both_air": 0.14127604166666666,
+      "unilateral": 0.44674479166666664,
+      "unilateral_switches_per_second": 0.6433823529411764,
+      "stick": 0.5106119791666667
+    },
+    "A person walks then runs.": {
+      "ground": 0.6935546875,
+      "early_ground": 0.8440104166666667,
+      "late_ground": 0.71484375,
+      "both_air": 0.11432291666666666,
+      "unilateral": 0.38424479166666664,
+      "unilateral_switches_per_second": 0.5383403361344539,
+      "stick": 0.6268229166666667
+    },
+    "A person balances on the left leg.": {
+      "ground": 0.8792317708333334,
+      "early_ground": 0.8932291666666666,
+      "late_ground": 0.8859375,
+      "both_air": 0.023567708333333333,
+      "unilateral": 0.19440104166666666,
+      "unilateral_switches_per_second": 0.18382352941176472,
+      "stick": 0.776953125
+    },
+    "A person balances on the right leg.": {
+      "ground": 0.8731770833333333,
+      "early_ground": 0.8942708333333333,
+      "late_ground": 0.8786458333333333,
+      "both_air": 0.029166666666666667,
+      "unilateral": 0.1953125,
+      "unilateral_switches_per_second": 0.1601890756302521,
+      "stick": 0.7686197916666667
+    },
+    "A person hops on the left leg.": {
+      "ground": 0.908203125,
+      "early_ground": 0.9080729166666667,
+      "late_ground": 0.9333333333333333,
+      "both_air": 0.008854166666666666,
+      "unilateral": 0.16588541666666667,
+      "unilateral_switches_per_second": 0.20483193277310924,
+      "stick": 0.7346354166666667
+    },
+    "A person hops on the right leg.": {
+      "ground": 0.8988932291666667,
+      "early_ground": 0.8971354166666666,
+      "late_ground": 0.9057291666666667,
+      "both_air": 0.016927083333333332,
+      "unilateral": 0.168359375,
+      "unilateral_switches_per_second": 0.2100840336134454,
+      "stick": 0.7340494791666666
+    },
+    "A person balances on both legs.": {
+      "ground": 0.8911458333333333,
+      "early_ground": 0.8763020833333334,
+      "late_ground": 0.9239583333333333,
+      "both_air": 0.013541666666666667,
+      "unilateral": 0.190625,
+      "unilateral_switches_per_second": 0.18644957983193278,
+      "stick": 0.7589192708333333
+    },
+    "A person raises a foot.": {
+      "ground": 0.8977864583333334,
+      "early_ground": 0.9380208333333333,
+      "late_ground": 0.8544270833333333,
+      "both_air": 0.010807291666666666,
+      "unilateral": 0.1828125,
+      "unilateral_switches_per_second": 0.06302521008403361,
+      "stick": 0.8559895833333333
+    },
+    "A person hops on both feet.": {
+      "ground": 0.8787760416666667,
+      "early_ground": 0.8669270833333333,
+      "late_ground": 0.8872395833333333,
+      "both_air": 0.018229166666666668,
+      "unilateral": 0.20598958333333334,
+      "unilateral_switches_per_second": 0.21271008403361347,
+      "stick": 0.6731770833333334
+    },
+    "A person kicks forward.": {
+      "ground": 0.7958984375,
+      "early_ground": 0.8651041666666667,
+      "late_ground": 0.7916666666666666,
+      "both_air": 0.051432291666666664,
+      "unilateral": 0.3053385416666667,
+      "unilateral_switches_per_second": 0.29936974789915966,
+      "stick": 0.7126302083333333
+    }
+  },
+  "3407_stage2": {
+    "A person stands still.": {
+      "ground": 0.9725911458333333,
+      "early_ground": 0.9955729166666667,
+      "late_ground": 0.9625,
+      "both_air": 0.0,
+      "unilateral": 0.05481770833333333,
+      "unilateral_switches_per_second": 0.05252100840336135,
+      "stick": 0.9598307291666667
+    },
+    "A person walks forward.": {
+      "ground": 0.7798177083333333,
+      "early_ground": 0.9106770833333333,
+      "late_ground": 0.8630208333333333,
+      "both_air": 0.07096354166666667,
+      "unilateral": 0.2984375,
+      "unilateral_switches_per_second": 0.41228991596638653,
+      "stick": 0.7291015625
+    },
+    "A person walks then stops.": {
+      "ground": 0.8076822916666667,
+      "early_ground": 0.9309895833333334,
+      "late_ground": 0.8869791666666667,
+      "both_air": 0.050130208333333336,
+      "unilateral": 0.284375,
+      "unilateral_switches_per_second": 0.43592436974789917,
+      "stick": 0.7571614583333334
+    },
+    "A person jumps once and lands.": {
+      "ground": 0.7651692708333333,
+      "early_ground": 0.7700520833333333,
+      "late_ground": 0.8494791666666667,
+      "both_air": 0.07083333333333333,
+      "unilateral": 0.3279947916666667,
+      "unilateral_switches_per_second": 1.1817226890756303,
+      "stick": 0.5710286458333333
+    },
+    "A person jumps repeatedly.": {
+      "ground": 0.6393880208333333,
+      "early_ground": 0.7145833333333333,
+      "late_ground": 0.7502604166666667,
+      "both_air": 0.16184895833333332,
+      "unilateral": 0.39752604166666666,
+      "unilateral_switches_per_second": 0.7746848739495799,
+      "stick": 0.48170572916666665
+    },
+    "A person walks then runs.": {
+      "ground": 0.7822916666666667,
+      "early_ground": 0.88984375,
+      "late_ground": 0.8463541666666666,
+      "both_air": 0.06067708333333333,
+      "unilateral": 0.3140625,
+      "unilateral_switches_per_second": 0.5777310924369748,
+      "stick": 0.7061848958333333
+    },
+    "A person balances on the left leg.": {
+      "ground": 0.9395182291666667,
+      "early_ground": 0.9322916666666666,
+      "late_ground": 0.9692708333333333,
+      "both_air": 0.002864583333333333,
+      "unilateral": 0.115234375,
+      "unilateral_switches_per_second": 0.23109243697478993,
+      "stick": 0.8349609375
+    },
+    "A person balances on the right leg.": {
+      "ground": 0.9499348958333333,
+      "early_ground": 0.94921875,
+      "late_ground": 0.9723958333333333,
+      "both_air": 0.0022135416666666666,
+      "unilateral": 0.095703125,
+      "unilateral_switches_per_second": 0.19432773109243698,
+      "stick": 0.8569661458333333
+    },
+    "A person hops on the left leg.": {
+      "ground": 0.8917317708333333,
+      "early_ground": 0.8768229166666667,
+      "late_ground": 0.94765625,
+      "both_air": 0.014453125,
+      "unilateral": 0.18763020833333333,
+      "unilateral_switches_per_second": 0.4884453781512605,
+      "stick": 0.6779947916666667
+    },
+    "A person hops on the right leg.": {
+      "ground": 0.8927734375,
+      "early_ground": 0.8888020833333333,
+      "late_ground": 0.92578125,
+      "both_air": 0.014192708333333333,
+      "unilateral": 0.18606770833333333,
+      "unilateral_switches_per_second": 0.47006302521008403,
+      "stick": 0.716015625
+    },
+    "A person balances on both legs.": {
+      "ground": 0.9264322916666666,
+      "early_ground": 0.9015625,
+      "late_ground": 0.9614583333333333,
+      "both_air": 0.004166666666666667,
+      "unilateral": 0.13880208333333333,
+      "unilateral_switches_per_second": 0.23109243697478993,
+      "stick": 0.7569661458333333
+    },
+    "A person raises a foot.": {
+      "ground": 0.9184895833333333,
+      "early_ground": 0.95234375,
+      "late_ground": 0.92109375,
+      "both_air": 0.002864583333333333,
+      "unilateral": 0.15729166666666666,
+      "unilateral_switches_per_second": 0.14968487394957983,
+      "stick": 0.8679036458333333
+    },
+    "A person hops on both feet.": {
+      "ground": 0.8318359375,
+      "early_ground": 0.8255208333333334,
+      "late_ground": 0.8994791666666667,
+      "both_air": 0.03528645833333333,
+      "unilateral": 0.2657552083333333,
+      "unilateral_switches_per_second": 0.4936974789915966,
+      "stick": 0.6016276041666667
+    },
+    "A person kicks forward.": {
+      "ground": 0.8822265625,
+      "early_ground": 0.9005208333333333,
+      "late_ground": 0.9236979166666667,
+      "both_air": 0.010546875,
+      "unilateral": 0.214453125,
+      "unilateral_switches_per_second": 0.3807773109243697,
+      "stick": 0.7916015625
+    }
+  },
+  "3408_stage1": {
+    "A person stands still.": {
+      "ground": 0.9735026041666667,
+      "early_ground": 0.9921875,
+      "late_ground": 0.9578125,
+      "both_air": 0.000390625,
+      "unilateral": 0.05221354166666667,
+      "unilateral_switches_per_second": 0.11292016806722689,
+      "stick": 0.8951822916666666
+    },
+    "A person walks forward.": {
+      "ground": 0.7403645833333333,
+      "early_ground": 0.8572916666666667,
+      "late_ground": 0.7356770833333334,
+      "both_air": 0.082421875,
+      "unilateral": 0.35442708333333334,
+      "unilateral_switches_per_second": 1.0399159663865547,
+      "stick": 0.5870442708333333
+    },
+    "A person walks then stops.": {
+      "ground": 0.8033854166666666,
+      "early_ground": 0.85546875,
+      "late_ground": 0.8125,
+      "both_air": 0.04505208333333333,
+      "unilateral": 0.303125,
+      "unilateral_switches_per_second": 1.0819327731092439,
+      "stick": 0.6109375
+    },
+    "A person jumps once and lands.": {
+      "ground": 0.8157552083333334,
+      "early_ground": 0.86875,
+      "late_ground": 0.8294270833333334,
+      "both_air": 0.035807291666666664,
+      "unilateral": 0.296875,
+      "unilateral_switches_per_second": 0.976890756302521,
+      "stick": 0.507421875
+    },
+    "A person jumps repeatedly.": {
+      "ground": 0.7514322916666667,
+      "early_ground": 0.7872395833333333,
+      "late_ground": 0.7981770833333334,
+      "both_air": 0.06236979166666667,
+      "unilateral": 0.3723958333333333,
+      "unilateral_switches_per_second": 1.2027310924369747,
+      "stick": 0.4396484375
+    },
+    "A person walks then runs.": {
+      "ground": 0.8005859375,
+      "early_ground": 0.8690104166666667,
+      "late_ground": 0.7989583333333333,
+      "both_air": 0.04088541666666667,
+      "unilateral": 0.3170572916666667,
+      "unilateral_switches_per_second": 1.173844537815126,
+      "stick": 0.5795572916666667
+    },
+    "A person balances on the left leg.": {
+      "ground": 0.9229817708333333,
+      "early_ground": 0.9317708333333333,
+      "late_ground": 0.9145833333333333,
+      "both_air": 0.005729166666666666,
+      "unilateral": 0.142578125,
+      "unilateral_switches_per_second": 0.3807773109243697,
+      "stick": 0.6783854166666666
+    },
+    "A person balances on the right leg.": {
+      "ground": 0.9382161458333333,
+      "early_ground": 0.9393229166666667,
+      "late_ground": 0.9377604166666667,
+      "both_air": 0.004036458333333334,
+      "unilateral": 0.11549479166666667,
+      "unilateral_switches_per_second": 0.2809873949579832,
+      "stick": 0.7244791666666667
+    },
+    "A person hops on the left leg.": {
+      "ground": 0.9119791666666667,
+      "early_ground": 0.9403645833333333,
+      "late_ground": 0.8994791666666667,
+      "both_air": 0.007291666666666667,
+      "unilateral": 0.16145833333333334,
+      "unilateral_switches_per_second": 0.3413865546218487,
+      "stick": 0.6313802083333333
+    },
+    "A person hops on the right leg.": {
+      "ground": 0.9195963541666666,
+      "early_ground": 0.9356770833333333,
+      "late_ground": 0.9236979166666667,
+      "both_air": 0.004557291666666667,
+      "unilateral": 0.15169270833333334,
+      "unilateral_switches_per_second": 0.27048319327731096,
+      "stick": 0.68046875
+    },
+    "A person balances on both legs.": {
+      "ground": 0.9389973958333333,
+      "early_ground": 0.9565104166666667,
+      "late_ground": 0.9260416666666667,
+      "both_air": 0.0033854166666666668,
+      "unilateral": 0.115234375,
+      "unilateral_switches_per_second": 0.2494747899159664,
+      "stick": 0.7145833333333333
+    },
+    "A person raises a foot.": {
+      "ground": 0.9418619791666667,
+      "early_ground": 0.9671875,
+      "late_ground": 0.9263020833333333,
+      "both_air": 0.0009114583333333333,
+      "unilateral": 0.114453125,
+      "unilateral_switches_per_second": 0.15231092436974789,
+      "stick": 0.8147135416666667
+    },
+    "A person hops on both feet.": {
+      "ground": 0.9209635416666667,
+      "early_ground": 0.9361979166666666,
+      "late_ground": 0.9317708333333333,
+      "both_air": 0.0078125,
+      "unilateral": 0.14244791666666667,
+      "unilateral_switches_per_second": 0.1995798319327731,
+      "stick": 0.6623046875
+    },
+    "A person kicks forward.": {
+      "ground": 0.89609375,
+      "early_ground": 0.92890625,
+      "late_ground": 0.9065104166666667,
+      "both_air": 0.008984375,
+      "unilateral": 0.18984375,
+      "unilateral_switches_per_second": 0.41754201680672265,
+      "stick": 0.6281901041666667
+    }
+  },
+  "3408_stage2": {
+    "A person stands still.": {
+      "ground": 0.9844401041666667,
+      "early_ground": 0.9763020833333333,
+      "late_ground": 0.9796875,
+      "both_air": 0.002994791666666667,
+      "unilateral": 0.025130208333333334,
+      "unilateral_switches_per_second": 0.023634453781512604,
+      "stick": 0.9718098958333333
+    },
+    "A person walks forward.": {
+      "ground": 0.7292317708333333,
+      "early_ground": 0.84140625,
+      "late_ground": 0.8510416666666667,
+      "both_air": 0.081640625,
+      "unilateral": 0.3782552083333333,
+      "unilateral_switches_per_second": 0.6801470588235293,
+      "stick": 0.6470052083333333
+    },
+    "A person walks then stops.": {
+      "ground": 0.7693359375,
+      "early_ground": 0.8455729166666667,
+      "late_ground": 0.8591145833333333,
+      "both_air": 0.06458333333333334,
+      "unilateral": 0.3321614583333333,
+      "unilateral_switches_per_second": 0.7983193277310924,
+      "stick": 0.6578125
+    },
+    "A person jumps once and lands.": {
+      "ground": 0.6422526041666666,
+      "early_ground": 0.7458333333333333,
+      "late_ground": 0.7359375,
+      "both_air": 0.146875,
+      "unilateral": 0.4217447916666667,
+      "unilateral_switches_per_second": 0.7011554621848739,
+      "stick": 0.5358072916666666
+    },
+    "A person jumps repeatedly.": {
+      "ground": 0.5890625,
+      "early_ground": 0.7361979166666667,
+      "late_ground": 0.6307291666666667,
+      "both_air": 0.184375,
+      "unilateral": 0.453125,
+      "unilateral_switches_per_second": 0.4385504201680672,
+      "stick": 0.5098307291666667
+    },
+    "A person walks then runs.": {
+      "ground": 0.7559895833333333,
+      "early_ground": 0.834375,
+      "late_ground": 0.8497395833333333,
+      "both_air": 0.06888020833333333,
+      "unilateral": 0.3502604166666667,
+      "unilateral_switches_per_second": 0.6696428571428571,
+      "stick": 0.6447265625
+    },
+    "A person balances on the left leg.": {
+      "ground": 0.8947916666666667,
+      "early_ground": 0.90078125,
+      "late_ground": 0.92578125,
+      "both_air": 0.018880208333333332,
+      "unilateral": 0.17265625,
+      "unilateral_switches_per_second": 0.14705882352941177,
+      "stick": 0.7805338541666667
+    },
+    "A person balances on the right leg.": {
+      "ground": 0.8850260416666667,
+      "early_ground": 0.8963541666666667,
+      "late_ground": 0.8994791666666667,
+      "both_air": 0.019921875,
+      "unilateral": 0.19010416666666666,
+      "unilateral_switches_per_second": 0.1365546218487395,
+      "stick": 0.7771484375
+    },
+    "A person hops on the left leg.": {
+      "ground": 0.873046875,
+      "early_ground": 0.8963541666666667,
+      "late_ground": 0.8934895833333333,
+      "both_air": 0.013932291666666667,
+      "unilateral": 0.22604166666666667,
+      "unilateral_switches_per_second": 0.16544117647058823,
+      "stick": 0.7662109375
+    },
+    "A person hops on the right leg.": {
+      "ground": 0.8263671875,
+      "early_ground": 0.8611979166666667,
+      "late_ground": 0.8794270833333333,
+      "both_air": 0.027083333333333334,
+      "unilateral": 0.2930989583333333,
+      "unilateral_switches_per_second": 0.17069327731092435,
+      "stick": 0.7259765625
+    },
+    "A person balances on both legs.": {
+      "ground": 0.8710286458333333,
+      "early_ground": 0.8747395833333333,
+      "late_ground": 0.9174479166666667,
+      "both_air": 0.025520833333333333,
+      "unilateral": 0.20690104166666667,
+      "unilateral_switches_per_second": 0.1759453781512605,
+      "stick": 0.7429036458333333
+    },
+    "A person raises a foot.": {
+      "ground": 0.8571614583333333,
+      "early_ground": 0.8692708333333333,
+      "late_ground": 0.8973958333333333,
+      "both_air": 0.022135416666666668,
+      "unilateral": 0.24140625,
+      "unilateral_switches_per_second": 0.08403361344537814,
+      "stick": 0.8076822916666667
+    },
+    "A person hops on both feet.": {
+      "ground": 0.7736979166666667,
+      "early_ground": 0.840625,
+      "late_ground": 0.78515625,
+      "both_air": 0.05377604166666667,
+      "unilateral": 0.3450520833333333,
+      "unilateral_switches_per_second": 0.1680672268907563,
+      "stick": 0.6666666666666666
+    },
+    "A person kicks forward.": {
+      "ground": 0.884375,
+      "early_ground": 0.8895833333333333,
+      "late_ground": 0.915625,
+      "both_air": 0.018359375,
+      "unilateral": 0.19453125,
+      "unilateral_switches_per_second": 0.1207983193277311,
+      "stick": 0.8211588541666667
+    }
+  },
+  "3409_stage1": {
+    "A person stands still.": {
+      "ground": 0.8589192708333333,
+      "early_ground": 0.8778645833333333,
+      "late_ground": 0.8447916666666667,
+      "both_air": 0.016145833333333335,
+      "unilateral": 0.24986979166666667,
+      "unilateral_switches_per_second": 0.13392857142857142,
+      "stick": 0.7764973958333333
+    },
+    "A person walks forward.": {
+      "ground": 0.6361328125,
+      "early_ground": 0.8075520833333333,
+      "late_ground": 0.6471354166666666,
+      "both_air": 0.15611979166666667,
+      "unilateral": 0.41549479166666664,
+      "unilateral_switches_per_second": 0.34663865546218486,
+      "stick": 0.5467447916666667
+    },
+    "A person walks then stops.": {
+      "ground": 0.7552734375,
+      "early_ground": 0.8145833333333333,
+      "late_ground": 0.778125,
+      "both_air": 0.06549479166666666,
+      "unilateral": 0.35846354166666666,
+      "unilateral_switches_per_second": 0.4884453781512605,
+      "stick": 0.6395182291666667
+    },
+    "A person jumps once and lands.": {
+      "ground": 0.7094401041666667,
+      "early_ground": 0.6833333333333333,
+      "late_ground": 0.7596354166666667,
+      "both_air": 0.0796875,
+      "unilateral": 0.4217447916666667,
+      "unilateral_switches_per_second": 0.9821428571428571,
+      "stick": 0.5015625
+    },
+    "A person jumps repeatedly.": {
+      "ground": 0.54921875,
+      "early_ground": 0.5919270833333333,
+      "late_ground": 0.5997395833333333,
+      "both_air": 0.19973958333333333,
+      "unilateral": 0.5020833333333333,
+      "unilateral_switches_per_second": 0.6039915966386554,
+      "stick": 0.36334635416666666
+    },
+    "A person walks then runs.": {
+      "ground": 0.6945963541666667,
+      "early_ground": 0.740625,
+      "late_ground": 0.7299479166666667,
+      "both_air": 0.10026041666666667,
+      "unilateral": 0.4102864583333333,
+      "unilateral_switches_per_second": 0.6460084033613446,
+      "stick": 0.540234375
+    },
+    "A person balances on the left leg.": {
+      "ground": 0.8223958333333333,
+      "early_ground": 0.83828125,
+      "late_ground": 0.8385416666666666,
+      "both_air": 0.03567708333333333,
+      "unilateral": 0.2838541666666667,
+      "unilateral_switches_per_second": 0.17331932773109243,
+      "stick": 0.7084635416666667
+    },
+    "A person balances on the right leg.": {
+      "ground": 0.8328776041666667,
+      "early_ground": 0.8450520833333334,
+      "late_ground": 0.846875,
+      "both_air": 0.029427083333333333,
+      "unilateral": 0.275390625,
+      "unilateral_switches_per_second": 0.16544117647058823,
+      "stick": 0.7201171875
+    },
+    "A person hops on the left leg.": {
+      "ground": 0.7778645833333333,
+      "early_ground": 0.7822916666666667,
+      "late_ground": 0.7809895833333333,
+      "both_air": 0.04895833333333333,
+      "unilateral": 0.3463541666666667,
+      "unilateral_switches_per_second": 0.2652310924369748,
+      "stick": 0.6491536458333333
+    },
+    "A person hops on the right leg.": {
+      "ground": 0.7647786458333333,
+      "early_ground": 0.78203125,
+      "late_ground": 0.7510416666666667,
+      "both_air": 0.052734375,
+      "unilateral": 0.36497395833333335,
+      "unilateral_switches_per_second": 0.2757352941176471,
+      "stick": 0.6283854166666667
+    },
+    "A person balances on both legs.": {
+      "ground": 0.7861328125,
+      "early_ground": 0.8153645833333333,
+      "late_ground": 0.7747395833333334,
+      "both_air": 0.05872395833333333,
+      "unilateral": 0.31028645833333335,
+      "unilateral_switches_per_second": 0.25210084033613445,
+      "stick": 0.6423177083333333
+    },
+    "A person raises a foot.": {
+      "ground": 0.8031901041666667,
+      "early_ground": 0.85546875,
+      "late_ground": 0.78203125,
+      "both_air": 0.033854166666666664,
+      "unilateral": 0.32591145833333335,
+      "unilateral_switches_per_second": 0.1207983193277311,
+      "stick": 0.721484375
+    },
+    "A person hops on both feet.": {
+      "ground": 0.7127604166666667,
+      "early_ground": 0.7059895833333333,
+      "late_ground": 0.7606770833333333,
+      "both_air": 0.0796875,
+      "unilateral": 0.41510416666666666,
+      "unilateral_switches_per_second": 0.28361344537815125,
+      "stick": 0.5412760416666667
+    },
+    "A person kicks forward.": {
+      "ground": 0.7381510416666667,
+      "early_ground": 0.7973958333333333,
+      "late_ground": 0.7583333333333333,
+      "both_air": 0.07174479166666667,
+      "unilateral": 0.3802083333333333,
+      "unilateral_switches_per_second": 0.33876050420168063,
+      "stick": 0.6049479166666667
+    }
+  },
+  "3409_stage2": {
+    "A person stands still.": {
+      "ground": 0.952734375,
+      "early_ground": 0.9869791666666666,
+      "late_ground": 0.9473958333333333,
+      "both_air": 0.001953125,
+      "unilateral": 0.090625,
+      "unilateral_switches_per_second": 0.04201680672268907,
+      "stick": 0.9177083333333333
+    },
+    "A person walks forward.": {
+      "ground": 0.6964192708333333,
+      "early_ground": 0.8283854166666667,
+      "late_ground": 0.7895833333333333,
+      "both_air": 0.098046875,
+      "unilateral": 0.41106770833333334,
+      "unilateral_switches_per_second": 0.47531512605042014,
+      "stick": 0.6104817708333333
+    },
+    "A person walks then stops.": {
+      "ground": 0.7914713541666667,
+      "early_ground": 0.86875,
+      "late_ground": 0.8567708333333334,
+      "both_air": 0.04921875,
+      "unilateral": 0.31861979166666665,
+      "unilateral_switches_per_second": 0.6512605042016807,
+      "stick": 0.6782552083333333
+    },
+    "A person jumps once and lands.": {
+      "ground": 0.7374348958333333,
+      "early_ground": 0.7802083333333333,
+      "late_ground": 0.8221354166666667,
+      "both_air": 0.074609375,
+      "unilateral": 0.37591145833333334,
+      "unilateral_switches_per_second": 0.7221638655462184,
+      "stick": 0.5827473958333333
+    },
+    "A person jumps repeatedly.": {
+      "ground": 0.6209635416666667,
+      "early_ground": 0.6580729166666667,
+      "late_ground": 0.72578125,
+      "both_air": 0.15716145833333334,
+      "unilateral": 0.44375,
+      "unilateral_switches_per_second": 0.6197478991596639,
+      "stick": 0.4951171875
+    },
+    "A person walks then runs.": {
+      "ground": 0.7739583333333333,
+      "early_ground": 0.8260416666666667,
+      "late_ground": 0.8520833333333333,
+      "both_air": 0.061197916666666664,
+      "unilateral": 0.3296875,
+      "unilateral_switches_per_second": 0.7011554621848739,
+      "stick": 0.6364583333333333
+    },
+    "A person balances on the left leg.": {
+      "ground": 0.8932942708333333,
+      "early_ground": 0.9057291666666667,
+      "late_ground": 0.8778645833333333,
+      "both_air": 0.008463541666666666,
+      "unilateral": 0.196484375,
+      "unilateral_switches_per_second": 0.1680672268907563,
+      "stick": 0.7725911458333333
+    },
+    "A person balances on the right leg.": {
+      "ground": 0.8840494791666667,
+      "early_ground": 0.8934895833333333,
+      "late_ground": 0.8734375,
+      "both_air": 0.012109375,
+      "unilateral": 0.20768229166666666,
+      "unilateral_switches_per_second": 0.1680672268907563,
+      "stick": 0.7618489583333333
+    },
+    "A person hops on the left leg.": {
+      "ground": 0.8399088541666667,
+      "early_ground": 0.8635416666666667,
+      "late_ground": 0.8453125,
+      "both_air": 0.025260416666666667,
+      "unilateral": 0.2696614583333333,
+      "unilateral_switches_per_second": 0.2888655462184874,
+      "stick": 0.698828125
+    },
+    "A person hops on the right leg.": {
+      "ground": 0.83984375,
+      "early_ground": 0.8513020833333333,
+      "late_ground": 0.8502604166666666,
+      "both_air": 0.025911458333333335,
+      "unilateral": 0.26848958333333334,
+      "unilateral_switches_per_second": 0.3125,
+      "stick": 0.7052734375
+    },
+    "A person balances on both legs.": {
+      "ground": 0.891015625,
+      "early_ground": 0.9010416666666666,
+      "late_ground": 0.9044270833333333,
+      "both_air": 0.014583333333333334,
+      "unilateral": 0.18880208333333334,
+      "unilateral_switches_per_second": 0.2100840336134454,
+      "stick": 0.7583984375
+    },
+    "A person raises a foot.": {
+      "ground": 0.8588541666666667,
+      "early_ground": 0.9229166666666667,
+      "late_ground": 0.8505208333333333,
+      "both_air": 0.037890625,
+      "unilateral": 0.20651041666666667,
+      "unilateral_switches_per_second": 0.10766806722689076,
+      "stick": 0.8011067708333334
+    },
+    "A person hops on both feet.": {
+      "ground": 0.8385416666666666,
+      "early_ground": 0.8658854166666666,
+      "late_ground": 0.8526041666666667,
+      "both_air": 0.02890625,
+      "unilateral": 0.26510416666666664,
+      "unilateral_switches_per_second": 0.27836134453781514,
+      "stick": 0.6770833333333334
+    },
+    "A person kicks forward.": {
+      "ground": 0.8386067708333333,
+      "early_ground": 0.8559895833333333,
+      "late_ground": 0.9010416666666666,
+      "both_air": 0.030859375,
+      "unilateral": 0.2610677083333333,
+      "unilateral_switches_per_second": 0.38340336134453784,
+      "stick": 0.7074869791666667
+    }
+  }
+}

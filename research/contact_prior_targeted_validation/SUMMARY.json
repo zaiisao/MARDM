@@ -1,0 +1,2005 @@
+{
+  "method": "Equal source weights; mirrored IDs grouped by removing M; seeds averaged within source. 2000 bootstrap resamples of canonical source. Metrics first averaged over 16 draws per foot, then feet. CI conditional on fitted seeds.",
+  "sources": {
+    "val": {
+      "entries": 128,
+      "canonical": 119
+    },
+    "train64": {
+      "entries": 64,
+      "canonical": 64
+    }
+  },
+  "stages": {
+    "val_stage1": {
+      "text_advantage": {
+        "mean": 0.08239121181888813,
+        "ci95": [
+          0.06209003278537029,
+          0.10387484344156199
+        ]
+      },
+      "marginal_tv": {
+        "mean": 0.5677392399186914,
+        "ci95": [
+          0.5352886442464003,
+          0.6014169421433136
+        ]
+      },
+      "prior_seven_transitions_per_second": {
+        "mean": 2.177229217139048,
+        "ci95": [
+          1.9750543012839814,
+          2.3854758971498056
+        ]
+      },
+      "prior_seven_short_fraction": {
+        "mean": 0.4995782819584038,
+        "ci95": [
+          0.48148982887901376,
+          0.5176005217102723
+        ]
+      },
+      "prior_seven_rapid_reversals_per_second": {
+        "mean": 0.6031300346839804,
+        "ci95": [
+          0.5436084386747788,
+          0.6652196798713133
+        ]
+      },
+      "prior_seven_median_frames": {
+        "mean": 5.038515406162467,
+        "ci95": [
+          3.918662464985995,
+          6.2991071428571415
+        ]
+      },
+      "prior_physical_transitions_per_second": {
+        "mean": 1.7338758190175936,
+        "ci95": [
+          1.582600403737081,
+          1.8933292138736564
+        ]
+      },
+      "prior_physical_short_fraction": {
+        "mean": 0.41597659797344383,
+        "ci95": [
+          0.4022683327205804,
+          0.4292695324836047
+        ]
+      },
+      "prior_physical_rapid_reversals_per_second": {
+        "mean": 0.5751252545349644,
+        "ci95": [
+          0.5178476652384951,
+          0.6362754834173703
+        ]
+      },
+      "prior_physical_median_frames": {
+        "mean": 6.196078431372548,
+        "ci95": [
+          5.013830532212884,
+          7.513077731092432
+        ]
+      },
+      "prior_ground_transitions_per_second": {
+        "mean": 0.5380613377466834,
+        "ci95": [
+          0.45882334413913656,
+          0.6214401308153461
+        ]
+      },
+      "prior_ground_short_fraction": {
+        "mean": 0.11144945056298856,
+        "ci95": [
+          0.09936335565970497,
+          0.123740706489051
+        ]
+      },
+      "prior_ground_rapid_reversals_per_second": {
+        "mean": 0.10659532800522468,
+        "ci95": [
+          0.08531773320405792,
+          0.1277822370461559
+        ]
+      },
+      "prior_ground_median_frames": {
+        "mean": 37.160364145658264,
+        "ci95": [
+          31.06304271708683,
+          43.66866246498599
+        ]
+      },
+      "prior_bilateral_both_air": {
+        "mean": 0.04024162730173436,
+        "ci95": [
+          0.03203145543926403,
+          0.04974978030927673
+        ]
+      },
+      "prior_bilateral_both_ground": {
+        "mean": 0.7366736766261,
+        "ci95": [
+          0.7044236901303462,
+          0.7682995730009816
+        ]
+      },
+      "prior_bilateral_unilateral": {
+        "mean": 0.22308469607216555,
+        "ci95": [
+          0.19880252653369734,
+          0.24769794257577166
+        ]
+      },
+      "prior_bilateral_alternating_switches_per_second": {
+        "mean": 0.014681068145951853,
+        "ci95": [
+          0.010906554487896148,
+          0.01879323106799424
+        ]
+      },
+      "prior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.14548560977931196,
+        "ci95": [
+          0.13441256716694938,
+          0.15758113388798717
+        ]
+      },
+      "posterior_seven_transitions_per_second": {
+        "mean": 2.382042238498901,
+        "ci95": [
+          2.0660132323471405,
+          2.730132687320486
+        ]
+      },
+      "posterior_seven_short_fraction": {
+        "mean": 0.43462631508573546,
+        "ci95": [
+          0.3919895489179861,
+          0.4758481380453812
+        ]
+      },
+      "posterior_seven_rapid_reversals_per_second": {
+        "mean": 0.7313903788287373,
+        "ci95": [
+          0.579300329481128,
+          0.9012197368703122
+        ]
+      },
+      "posterior_seven_median_frames": {
+        "mean": 23.365546218487395,
+        "ci95": [
+          15.646060924369738,
+          31.777065826330524
+        ]
+      },
+      "posterior_physical_transitions_per_second": {
+        "mean": 1.966422642213736,
+        "ci95": [
+          1.7098366836841692,
+          2.2469052850128675
+        ]
+      },
+      "posterior_physical_short_fraction": {
+        "mean": 0.3507604903895805,
+        "ci95": [
+          0.319610215544966,
+          0.37918786474665
+        ]
+      },
+      "posterior_physical_rapid_reversals_per_second": {
+        "mean": 0.7050608758077521,
+        "ci95": [
+          0.5660470157846795,
+          0.8555351856630309
+        ]
+      },
+      "posterior_physical_median_frames": {
+        "mean": 24.53571428571429,
+        "ci95": [
+          16.879919467787122,
+          32.864600840336124
+        ]
+      },
+      "posterior_ground_transitions_per_second": {
+        "mean": 0.5468348547354395,
+        "ci95": [
+          0.4531695996613798,
+          0.6533560599318227
+        ]
+      },
+      "posterior_ground_short_fraction": {
+        "mean": 0.04989313118585363,
+        "ci95": [
+          0.03915470424756216,
+          0.062397572524175424
+        ]
+      },
+      "posterior_ground_rapid_reversals_per_second": {
+        "mean": 0.047357202178288066,
+        "ci95": [
+          0.033327206660534986,
+          0.06409760206096866
+        ]
+      },
+      "posterior_ground_median_frames": {
+        "mean": 46.556022408963585,
+        "ci95": [
+          38.65446428571428,
+          54.891421568627436
+        ]
+      },
+      "posterior_bilateral_both_air": {
+        "mean": 0.0730371867577693,
+        "ci95": [
+          0.04405589281536553,
+          0.10449723365635552
+        ]
+      },
+      "posterior_bilateral_both_ground": {
+        "mean": 0.754226287279819,
+        "ci95": [
+          0.7057690292326733,
+          0.801088019777226
+        ]
+      },
+      "posterior_bilateral_unilateral": {
+        "mean": 0.17273652596241165,
+        "ci95": [
+          0.13978443587250705,
+          0.20938268773060278
+        ]
+      },
+      "posterior_bilateral_alternating_switches_per_second": {
+        "mean": 0.011115416271805706,
+        "ci95": [
+          0.004513367291690652,
+          0.019263311867738973
+        ]
+      },
+      "posterior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.12962480495635284,
+        "ci95": [
+          0.10901536155478787,
+          0.15165990637321397
+        ]
+      }
+    },
+    "val_stage1_by_seed": {
+      "3407": {
+        "text_advantage": 0.08398187977226151,
+        "marginal_tv": 0.5333876370527864,
+        "prior_seven_transitions_per_second": 1.4480838563392506,
+        "prior_seven_short_fraction": 0.44760072430352127,
+        "prior_seven_rapid_reversals_per_second": 0.35904380508206574,
+        "prior_seven_median_frames": 7.7578125,
+        "prior_physical_transitions_per_second": 1.3587365461047927,
+        "prior_physical_short_fraction": 0.451100543800607,
+        "prior_physical_rapid_reversals_per_second": 0.5239197504865606,
+        "prior_physical_median_frames": 8.26953125,
+        "prior_ground_transitions_per_second": 0.4593782554916354,
+        "prior_ground_short_fraction": 0.1083863345031184,
+        "prior_ground_rapid_reversals_per_second": 0.08589170380156932,
+        "prior_ground_median_frames": 40.03515625,
+        "prior_bilateral_both_air": 0.0373304026188997,
+        "prior_bilateral_both_ground": 0.7506559747839823,
+        "prior_bilateral_unilateral": 0.21201362259711803,
+        "prior_bilateral_alternating_switches_per_second": 0.012108071192674935,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.0492773559233228,
+        "posterior_seven_transitions_per_second": 2.1381182139069996,
+        "posterior_seven_short_fraction": 0.4169096416501264,
+        "posterior_seven_rapid_reversals_per_second": 0.5814540260036434,
+        "posterior_seven_median_frames": 23.8359375,
+        "posterior_physical_transitions_per_second": 2.0203860212432225,
+        "posterior_physical_short_fraction": 0.4182617364603753,
+        "posterior_physical_rapid_reversals_per_second": 0.8519501212272829,
+        "posterior_physical_median_frames": 23.93359375,
+        "posterior_ground_transitions_per_second": 0.5614738349355299,
+        "posterior_ground_short_fraction": 0.05651864487087254,
+        "posterior_ground_rapid_reversals_per_second": 0.05665779488942633,
+        "posterior_ground_median_frames": 45.7421875,
+        "posterior_bilateral_both_air": 0.07191984650589489,
+        "posterior_bilateral_both_ground": 0.7597475672266787,
+        "posterior_bilateral_unilateral": 0.1683325862674264,
+        "posterior_bilateral_alternating_switches_per_second": 0.011557228997589356,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.03946777315122646
+      },
+      "3408": {
+        "text_advantage": 0.08041645736416836,
+        "marginal_tv": 0.5888637048829213,
+        "prior_seven_transitions_per_second": 3.2843366437528663,
+        "prior_seven_short_fraction": 0.6124553974598623,
+        "prior_seven_rapid_reversals_per_second": 1.0741694849897643,
+        "prior_seven_median_frames": 1.80078125,
+        "prior_physical_transitions_per_second": 2.1770628113869086,
+        "prior_physical_short_fraction": 0.39310798352796167,
+        "prior_physical_rapid_reversals_per_second": 0.680932890436815,
+        "prior_physical_median_frames": 4.13671875,
+        "prior_ground_transitions_per_second": 0.6874297009801,
+        "prior_ground_short_fraction": 0.1424274161537849,
+        "prior_ground_rapid_reversals_per_second": 0.16666729414248171,
+        "prior_ground_median_frames": 32.69140625,
+        "prior_bilateral_both_air": 0.020392496494811903,
+        "prior_bilateral_both_ground": 0.8001925996850681,
+        "prior_bilateral_unilateral": 0.17941490382012007,
+        "prior_bilateral_alternating_switches_per_second": 0.02203935550427951,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.3221797977329727,
+        "posterior_seven_transitions_per_second": 2.8486289154213393,
+        "posterior_seven_short_fraction": 0.49839099171673557,
+        "posterior_seven_rapid_reversals_per_second": 1.057799579733454,
+        "posterior_seven_median_frames": 22.34765625,
+        "posterior_physical_transitions_per_second": 1.9687301183933101,
+        "posterior_physical_short_fraction": 0.29416588508215624,
+        "posterior_physical_rapid_reversals_per_second": 0.6361448440577324,
+        "posterior_physical_median_frames": 25.19140625,
+        "posterior_ground_transitions_per_second": 0.5587047210361835,
+        "posterior_ground_short_fraction": 0.057150398997534275,
+        "posterior_ground_rapid_reversals_per_second": 0.05441580226428465,
+        "posterior_ground_median_frames": 46.2890625,
+        "posterior_bilateral_both_air": 0.07035173998782107,
+        "posterior_bilateral_both_ground": 0.7631176682040757,
+        "posterior_bilateral_unilateral": 0.1665305918081033,
+        "posterior_bilateral_alternating_switches_per_second": 0.010364560397812167,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.2535364659927678
+      },
+      "3409": {
+        "text_advantage": 0.08136327806626775,
+        "marginal_tv": 0.5682177776584267,
+        "prior_seven_transitions_per_second": 1.8316326605567066,
+        "prior_seven_short_fraction": 0.44545833954608977,
+        "prior_seven_rapid_reversals_per_second": 0.385617361037538,
+        "prior_seven_median_frames": 5.02734375,
+        "prior_physical_transitions_per_second": 1.6843504590102034,
+        "prior_physical_short_fraction": 0.40538816639014164,
+        "prior_physical_rapid_reversals_per_second": 0.5198964980071665,
+        "prior_physical_median_frames": 5.6640625,
+        "prior_ground_transitions_per_second": 0.47612220046003273,
+        "prior_ground_short_fraction": 0.0845500713149141,
+        "prior_ground_rapid_reversals_per_second": 0.0648391668015626,
+        "prior_ground_median_frames": 38.29296875,
+        "prior_bilateral_both_air": 0.06262880146150035,
+        "prior_bilateral_both_ground": 0.650860404791013,
+        "prior_bilateral_unilateral": 0.28651079374748667,
+        "prior_bilateral_alternating_switches_per_second": 0.009561234529387477,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.06825362305969662,
+        "posterior_seven_transitions_per_second": 2.1352559520883974,
+        "posterior_seven_short_fraction": 0.409646971495318,
+        "posterior_seven_rapid_reversals_per_second": 0.5213318303946699,
+        "posterior_seven_median_frames": 23.609375,
+        "posterior_physical_transitions_per_second": 1.8750716214532137,
+        "posterior_physical_short_fraction": 0.3518979013226289,
+        "posterior_physical_rapid_reversals_per_second": 0.5984621307582199,
+        "posterior_physical_median_frames": 24.23828125,
+        "posterior_ground_transitions_per_second": 0.5312017605331917,
+        "posterior_ground_short_fraction": 0.036247387228873704,
+        "posterior_ground_rapid_reversals_per_second": 0.03219784628638715,
+        "posterior_ground_median_frames": 46.61328125,
+        "posterior_bilateral_both_air": 0.07145051391030274,
+        "posterior_bilateral_both_ground": 0.7409419190206684,
+        "posterior_bilateral_unilateral": 0.18760756706902887,
+        "posterior_bilateral_alternating_switches_per_second": 0.009378749004263214,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.10291725970590695
+      }
+    },
+    "val_stage2": {
+      "text_advantage": {
+        "mean": 0.10739792539302966,
+        "ci95": [
+          0.07923319420850758,
+          0.13729964257495691
+        ]
+      },
+      "marginal_tv": {
+        "mean": 0.5381020068291688,
+        "ci95": [
+          0.5004291719006891,
+          0.5767713847137372
+        ]
+      },
+      "prior_seven_transitions_per_second": {
+        "mean": 2.2440940003186474,
+        "ci95": [
+          2.011458681117811,
+          2.4777740118877487
+        ]
+      },
+      "prior_seven_short_fraction": {
+        "mean": 0.5204780919821187,
+        "ci95": [
+          0.4961828924991448,
+          0.5444408993424867
+        ]
+      },
+      "prior_seven_rapid_reversals_per_second": {
+        "mean": 0.5948582522395538,
+        "ci95": [
+          0.5220506424582233,
+          0.6736967319902168
+        ]
+      },
+      "prior_seven_median_frames": {
+        "mean": 5.792717086834735,
+        "ci95": [
+          3.720658263305323,
+          8.11344537815126
+        ]
+      },
+      "prior_physical_transitions_per_second": {
+        "mean": 1.8712456294543929,
+        "ci95": [
+          1.68422984364307,
+          2.0616577346138545
+        ]
+      },
+      "prior_physical_short_fraction": {
+        "mean": 0.43975438138529804,
+        "ci95": [
+          0.42199876703569794,
+          0.45755669363081725
+        ]
+      },
+      "prior_physical_rapid_reversals_per_second": {
+        "mean": 0.6828297657785225,
+        "ci95": [
+          0.6057718780342305,
+          0.7689201334372668
+        ]
+      },
+      "prior_physical_median_frames": {
+        "mean": 7.2100840336134455,
+        "ci95": [
+          5.130112044817923,
+          9.491701680672268
+        ]
+      },
+      "prior_ground_transitions_per_second": {
+        "mean": 0.5674240602276175,
+        "ci95": [
+          0.4812902002878826,
+          0.6519555544917142
+        ]
+      },
+      "prior_ground_short_fraction": {
+        "mean": 0.11911313918193916,
+        "ci95": [
+          0.10420504070883513,
+          0.13388066396698858
+        ]
+      },
+      "prior_ground_rapid_reversals_per_second": {
+        "mean": 0.11855392370393687,
+        "ci95": [
+          0.09547047819991934,
+          0.14159960897409835
+        ]
+      },
+      "prior_ground_median_frames": {
+        "mean": 37.06582633053221,
+        "ci95": [
+          30.91586134453781,
+          43.94049369747899
+        ]
+      },
+      "prior_bilateral_both_air": {
+        "mean": 0.03727128200934792,
+        "ci95": [
+          0.028485987008887614,
+          0.047797765208109584
+        ]
+      },
+      "prior_bilateral_both_ground": {
+        "mean": 0.7551689122078785,
+        "ci95": [
+          0.7198438605041776,
+          0.7875058167870117
+        ]
+      },
+      "prior_bilateral_unilateral": {
+        "mean": 0.20755980578277372,
+        "ci95": [
+          0.18149113304183667,
+          0.2335449942154482
+        ]
+      },
+      "prior_bilateral_alternating_switches_per_second": {
+        "mean": 0.016612547542358986,
+        "ci95": [
+          0.01248815438361892,
+          0.02080599208092007
+        ]
+      },
+      "prior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.153812428781425,
+        "ci95": [
+          0.14040618625139079,
+          0.16793012179107275
+        ]
+      },
+      "posterior_seven_transitions_per_second": {
+        "mean": 2.439092390717858,
+        "ci95": [
+          2.115538430300217,
+          2.8030215827101825
+        ]
+      },
+      "posterior_seven_short_fraction": {
+        "mean": 0.4447649145629321,
+        "ci95": [
+          0.4022164963791615,
+          0.4860865969767845
+        ]
+      },
+      "posterior_seven_rapid_reversals_per_second": {
+        "mean": 0.7513610718476366,
+        "ci95": [
+          0.5954546946776461,
+          0.919341634201196
+        ]
+      },
+      "posterior_seven_median_frames": {
+        "mean": 23.296918767507005,
+        "ci95": [
+          15.511799719887952,
+          31.726120448179277
+        ]
+      },
+      "posterior_physical_transitions_per_second": {
+        "mean": 2.009129457034492,
+        "ci95": [
+          1.750978071928641,
+          2.2901601478831886
+        ]
+      },
+      "posterior_physical_short_fraction": {
+        "mean": 0.36100945150178043,
+        "ci95": [
+          0.3294233040299717,
+          0.3907624980792976
+        ]
+      },
+      "posterior_physical_rapid_reversals_per_second": {
+        "mean": 0.7258715200931345,
+        "ci95": [
+          0.585078742966112,
+          0.8737831547224234
+        ]
+      },
+      "posterior_physical_median_frames": {
+        "mean": 24.56302521008404,
+        "ci95": [
+          16.821813725490195,
+          32.836834733893554
+        ]
+      },
+      "posterior_ground_transitions_per_second": {
+        "mean": 0.5553728340579687,
+        "ci95": [
+          0.4604025462942123,
+          0.6637576477725168
+        ]
+      },
+      "posterior_ground_short_fraction": {
+        "mean": 0.05523342762829518,
+        "ci95": [
+          0.044238277405426775,
+          0.0680162724981258
+        ]
+      },
+      "posterior_ground_rapid_reversals_per_second": {
+        "mean": 0.055416512127287786,
+        "ci95": [
+          0.039561246303980675,
+          0.07360604108972446
+        ]
+      },
+      "posterior_ground_median_frames": {
+        "mean": 46.76610644257703,
+        "ci95": [
+          38.820693277310916,
+          55.2452731092437
+        ]
+      },
+      "posterior_bilateral_both_air": {
+        "mean": 0.07311197051494381,
+        "ci95": [
+          0.04413466324994339,
+          0.10438553036742139
+        ]
+      },
+      "posterior_bilateral_both_ground": {
+        "mean": 0.7548661933636676,
+        "ci95": [
+          0.7064775728384689,
+          0.8023957523527266
+        ]
+      },
+      "posterior_bilateral_unilateral": {
+        "mean": 0.17202183612138866,
+        "ci95": [
+          0.1385167528488966,
+          0.20900983831005418
+        ]
+      },
+      "posterior_bilateral_alternating_switches_per_second": {
+        "mean": 0.011408830144872243,
+        "ci95": [
+          0.004946378901972168,
+          0.01958805611384872
+        ]
+      },
+      "posterior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.13510243594167273,
+        "ci95": [
+          0.11337478859114068,
+          0.15893019856565874
+        ]
+      }
+    },
+    "val_stage2_by_seed": {
+      "3407": {
+        "text_advantage": 0.11656089746994348,
+        "marginal_tv": 0.5201335666209539,
+        "prior_seven_transitions_per_second": 2.1076745184200387,
+        "prior_seven_short_fraction": 0.5226973918063191,
+        "prior_seven_rapid_reversals_per_second": 0.5984094969695171,
+        "prior_seven_median_frames": 5.71875,
+        "prior_physical_transitions_per_second": 1.9765837412152552,
+        "prior_physical_short_fraction": 0.5191970478476058,
+        "prior_physical_rapid_reversals_per_second": 0.8642683028171578,
+        "prior_physical_median_frames": 5.7734375,
+        "prior_ground_transitions_per_second": 0.5954029641962806,
+        "prior_ground_short_fraction": 0.1309327818296956,
+        "prior_ground_rapid_reversals_per_second": 0.13296556902413223,
+        "prior_ground_median_frames": 36.76171875,
+        "prior_bilateral_both_air": 0.034978183258317946,
+        "prior_bilateral_both_ground": 0.7665484149930795,
+        "prior_bilateral_unilateral": 0.19847340174860256,
+        "prior_bilateral_alternating_switches_per_second": 0.016490412088501025,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.04611399653977929,
+        "posterior_seven_transitions_per_second": 2.2309606870030696,
+        "posterior_seven_short_fraction": 0.43355000620903306,
+        "posterior_seven_rapid_reversals_per_second": 0.6245448413476242,
+        "posterior_seven_median_frames": 23.41796875,
+        "posterior_physical_transitions_per_second": 2.09419342098363,
+        "posterior_physical_short_fraction": 0.43248176726990584,
+        "posterior_physical_rapid_reversals_per_second": 0.8828742738943285,
+        "posterior_physical_median_frames": 23.58203125,
+        "posterior_ground_transitions_per_second": 0.5694318891477598,
+        "posterior_ground_short_fraction": 0.06048532022393528,
+        "posterior_ground_rapid_reversals_per_second": 0.06345108062527235,
+        "posterior_ground_median_frames": 45.8671875,
+        "posterior_bilateral_both_air": 0.07099808439125653,
+        "posterior_bilateral_both_ground": 0.760299336540782,
+        "posterior_bilateral_unilateral": 0.16870257906796157,
+        "posterior_bilateral_alternating_switches_per_second": 0.012559209556230303,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.04221143078136314
+      },
+      "3408": {
+        "text_advantage": 0.1011913075975222,
+        "marginal_tv": 0.5316405286163182,
+        "prior_seven_transitions_per_second": 2.192739041117565,
+        "prior_seven_short_fraction": 0.5282017274859928,
+        "prior_seven_rapid_reversals_per_second": 0.6060994507774209,
+        "prior_seven_median_frames": 6.26171875,
+        "prior_physical_transitions_per_second": 1.479532260023603,
+        "prior_physical_short_fraction": 0.34209810104410276,
+        "prior_physical_rapid_reversals_per_second": 0.3853897679474346,
+        "prior_physical_median_frames": 9.67578125,
+        "prior_ground_transitions_per_second": 0.4747573992546715,
+        "prior_ground_short_fraction": 0.10062812584212902,
+        "prior_ground_rapid_reversals_per_second": 0.09321278892480267,
+        "prior_ground_median_frames": 42.78515625,
+        "prior_bilateral_both_air": 0.037610405874408365,
+        "prior_bilateral_both_ground": 0.7518957062523366,
+        "prior_bilateral_unilateral": 0.21049388787325513,
+        "prior_bilateral_alternating_switches_per_second": 0.01369145794079412,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.2772432631197236,
+        "posterior_seven_transitions_per_second": 2.7906981115216065,
+        "posterior_seven_short_fraction": 0.492782941241761,
+        "posterior_seven_rapid_reversals_per_second": 0.9953945363945189,
+        "posterior_seven_median_frames": 22.49609375,
+        "posterior_physical_transitions_per_second": 1.9449496690334,
+        "posterior_physical_short_fraction": 0.2983326222075104,
+        "posterior_physical_rapid_reversals_per_second": 0.605897193437319,
+        "posterior_physical_median_frames": 25.35546875,
+        "posterior_ground_transitions_per_second": 0.551462613582062,
+        "posterior_ground_short_fraction": 0.05216689204005026,
+        "posterior_ground_rapid_reversals_per_second": 0.05103751503233853,
+        "posterior_ground_median_frames": 46.65625,
+        "posterior_bilateral_both_air": 0.07233059895310566,
+        "posterior_bilateral_both_ground": 0.7560173869095772,
+        "posterior_bilateral_unilateral": 0.17165201413731723,
+        "posterior_bilateral_alternating_switches_per_second": 0.01015876447984028,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.24665181078708925
+      },
+      "3409": {
+        "text_advantage": 0.10171235836773476,
+        "marginal_tv": 0.5483845392682866,
+        "prior_seven_transitions_per_second": 2.5203305147964983,
+        "prior_seven_short_fraction": 0.5214900015258993,
+        "prior_seven_rapid_reversals_per_second": 0.6119309462693294,
+        "prior_seven_median_frames": 4.61328125,
+        "prior_physical_transitions_per_second": 2.225569608511608,
+        "prior_physical_short_fraction": 0.4648916811538757,
+        "prior_physical_rapid_reversals_per_second": 0.8309515529443685,
+        "prior_physical_median_frames": 5.34765625,
+        "prior_ground_transitions_per_second": 0.640720900565567,
+        "prior_ground_short_fraction": 0.12752657162252884,
+        "prior_ground_rapid_reversals_per_second": 0.12798860450224164,
+        "prior_ground_median_frames": 29.96484375,
+        "prior_bilateral_both_air": 0.037539765639100595,
+        "prior_bilateral_both_ground": 0.7427147930040459,
+        "prior_bilateral_unilateral": 0.21974544135685353,
+        "prior_bilateral_alternating_switches_per_second": 0.018811761924992162,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.14045406512993014,
+        "posterior_seven_transitions_per_second": 2.2652371258303967,
+        "posterior_seven_short_fraction": 0.42790467649959796,
+        "posterior_seven_rapid_reversals_per_second": 0.5940299085032066,
+        "posterior_seven_median_frames": 23.671875,
+        "posterior_physical_transitions_per_second": 1.948924244326953,
+        "posterior_physical_short_fraction": 0.3643978071352079,
+        "posterior_physical_rapid_reversals_per_second": 0.6569562303847294,
+        "posterior_physical_median_frames": 24.45703125,
+        "posterior_ground_transitions_per_second": 0.557228877838134,
+        "posterior_ground_short_fraction": 0.054484921039862994,
+        "posterior_ground_rapid_reversals_per_second": 0.05363316069400591,
+        "posterior_ground_median_frames": 46.6640625,
+        "posterior_bilateral_both_air": 0.07060596129622163,
+        "posterior_bilateral_both_ground": 0.7496285065632595,
+        "posterior_bilateral_unilateral": 0.17976553214051882,
+        "posterior_bilateral_alternating_switches_per_second": 0.009101966289862156,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.12277308647535315
+      }
+    },
+    "train64_stage1": {
+      "text_advantage": {
+        "mean": 0.11925225298073247,
+        "ci95": [
+          0.09135234878364798,
+          0.151881587944427
+        ]
+      },
+      "marginal_tv": {
+        "mean": 0.4995253081051155,
+        "ci95": [
+          0.45477404706450153,
+          0.5428229020007287
+        ]
+      },
+      "prior_seven_transitions_per_second": {
+        "mean": 2.328257560492971,
+        "ci95": [
+          1.997273646807227,
+          2.6730076336395796
+        ]
+      },
+      "prior_seven_short_fraction": {
+        "mean": 0.5090836171927025,
+        "ci95": [
+          0.48136778158250476,
+          0.5361588378931319
+        ]
+      },
+      "prior_seven_rapid_reversals_per_second": {
+        "mean": 0.6452654017580612,
+        "ci95": [
+          0.5424736031772726,
+          0.7618870669690195
+        ]
+      },
+      "prior_seven_median_frames": {
+        "mean": 4.973958333333333,
+        "ci95": [
+          3.2759765624999986,
+          7.130273437500001
+        ]
+      },
+      "prior_physical_transitions_per_second": {
+        "mean": 1.8124148503804678,
+        "ci95": [
+          1.5728026601425051,
+          2.0708649886707184
+        ]
+      },
+      "prior_physical_short_fraction": {
+        "mean": 0.4249350958207942,
+        "ci95": [
+          0.404406994060245,
+          0.4444762670260357
+        ]
+      },
+      "prior_physical_rapid_reversals_per_second": {
+        "mean": 0.5865941174857815,
+        "ci95": [
+          0.49791651519095537,
+          0.6850031233588886
+        ]
+      },
+      "prior_physical_median_frames": {
+        "mean": 5.947916666666667,
+        "ci95": [
+          4.244791666666667,
+          8.127734375000001
+        ]
+      },
+      "prior_ground_transitions_per_second": {
+        "mean": 0.5994167516147517,
+        "ci95": [
+          0.4737006764637215,
+          0.7313163940511965
+        ]
+      },
+      "prior_ground_short_fraction": {
+        "mean": 0.11848648080995625,
+        "ci95": [
+          0.09989710346858584,
+          0.13679214634925363
+        ]
+      },
+      "prior_ground_rapid_reversals_per_second": {
+        "mean": 0.1288492378277672,
+        "ci95": [
+          0.09448628333096723,
+          0.16696578726558423
+        ]
+      },
+      "prior_ground_median_frames": {
+        "mean": 39.27083333333333,
+        "ci95": [
+          30.651106770833337,
+          49.09641927083332
+        ]
+      },
+      "prior_bilateral_both_air": {
+        "mean": 0.03761920510227574,
+        "ci95": [
+          0.027386702361323456,
+          0.04833175352529014
+        ]
+      },
+      "prior_bilateral_both_ground": {
+        "mean": 0.7458449779088019,
+        "ci95": [
+          0.7040351153095483,
+          0.7881450498887413
+        ]
+      },
+      "prior_bilateral_unilateral": {
+        "mean": 0.21653581698892238,
+        "ci95": [
+          0.18297327313474546,
+          0.24990728713073065
+        ]
+      },
+      "prior_bilateral_alternating_switches_per_second": {
+        "mean": 0.019198762812831432,
+        "ci95": [
+          0.012518682033479157,
+          0.02680855931564174
+        ]
+      },
+      "prior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.14833235969271047,
+        "ci95": [
+          0.13105392985663059,
+          0.1651566998324751
+        ]
+      },
+      "posterior_seven_transitions_per_second": {
+        "mean": 2.547467379923779,
+        "ci95": [
+          2.048242988316288,
+          3.068693875373384
+        ]
+      },
+      "posterior_seven_short_fraction": {
+        "mean": 0.43001319570356306,
+        "ci95": [
+          0.3649843777065889,
+          0.49588357369359737
+        ]
+      },
+      "posterior_seven_rapid_reversals_per_second": {
+        "mean": 0.6519129862034244,
+        "ci95": [
+          0.4680130970436148,
+          0.8673124096515402
+        ]
+      },
+      "posterior_seven_median_frames": {
+        "mean": 23.489583333333332,
+        "ci95": [
+          14.4685546875,
+          33.37499999999999
+        ]
+      },
+      "posterior_physical_transitions_per_second": {
+        "mean": 2.0294311289408307,
+        "ci95": [
+          1.6407495908536873,
+          2.4327278860061137
+        ]
+      },
+      "posterior_physical_short_fraction": {
+        "mean": 0.34052539481876176,
+        "ci95": [
+          0.29167560222106226,
+          0.3890986774707939
+        ]
+      },
+      "posterior_physical_rapid_reversals_per_second": {
+        "mean": 0.6302598159827468,
+        "ci95": [
+          0.4659240044496787,
+          0.8186997547154582
+        ]
+      },
+      "posterior_physical_median_frames": {
+        "mean": 25.385416666666664,
+        "ci95": [
+          16.502148437499994,
+          34.9818359375
+        ]
+      },
+      "posterior_ground_transitions_per_second": {
+        "mean": 0.6825498487575802,
+        "ci95": [
+          0.5186378125654897,
+          0.862764532103053
+        ]
+      },
+      "posterior_ground_short_fraction": {
+        "mean": 0.05027632248644701,
+        "ci95": [
+          0.03544141488179004,
+          0.0660756566613297
+        ]
+      },
+      "posterior_ground_rapid_reversals_per_second": {
+        "mean": 0.06065837891004401,
+        "ci95": [
+          0.04041518162087606,
+          0.08385678258560758
+        ]
+      },
+      "posterior_ground_median_frames": {
+        "mean": 45.22395833333333,
+        "ci95": [
+          35.169140625,
+          56.357031250000006
+        ]
+      },
+      "posterior_bilateral_both_air": {
+        "mean": 0.04459407375158524,
+        "ci95": [
+          0.016333637345648074,
+          0.07714461252169706
+        ]
+      },
+      "posterior_bilateral_both_ground": {
+        "mean": 0.7638854358592853,
+        "ci95": [
+          0.7044182819271306,
+          0.8209566758536414
+        ]
+      },
+      "posterior_bilateral_unilateral": {
+        "mean": 0.1915204903891295,
+        "ci95": [
+          0.14335155349554374,
+          0.24059483445765856
+        ]
+      },
+      "posterior_bilateral_alternating_switches_per_second": {
+        "mean": 0.017148199073943344,
+        "ci95": [
+          0.005561147483724815,
+          0.03277117767452643
+        ]
+      },
+      "posterior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.13971012166555624,
+        "ci95": [
+          0.11277869054507893,
+          0.16847260331110853
+        ]
+      }
+    },
+    "train64_stage1_by_seed": {
+      "3407": {
+        "text_advantage": 0.09487307521293416,
+        "marginal_tv": 0.4567160875633912,
+        "prior_seven_transitions_per_second": 1.4687086742753102,
+        "prior_seven_short_fraction": 0.4679730546984213,
+        "prior_seven_rapid_reversals_per_second": 0.3558235990060242,
+        "prior_seven_median_frames": 8.515625,
+        "prior_physical_transitions_per_second": 1.36991307096288,
+        "prior_physical_short_fraction": 0.47070675363578307,
+        "prior_physical_rapid_reversals_per_second": 0.5170086881074141,
+        "prior_physical_median_frames": 8.78125,
+        "prior_ground_transitions_per_second": 0.47852611369367387,
+        "prior_ground_short_fraction": 0.11319200038238414,
+        "prior_ground_rapid_reversals_per_second": 0.09007936090781578,
+        "prior_ground_median_frames": 40.7578125,
+        "prior_bilateral_both_air": 0.03512585511102689,
+        "prior_bilateral_both_ground": 0.7653683662627063,
+        "prior_bilateral_unilateral": 0.19950577862626684,
+        "prior_bilateral_alternating_switches_per_second": 0.009234044219440494,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.046814915294691464,
+        "posterior_seven_transitions_per_second": 2.4440201947927918,
+        "posterior_seven_short_fraction": 0.43125651775416945,
+        "posterior_seven_rapid_reversals_per_second": 0.6416486559577994,
+        "posterior_seven_median_frames": 24.1171875,
+        "posterior_physical_transitions_per_second": 2.3091260784875622,
+        "posterior_physical_short_fraction": 0.43280938931847235,
+        "posterior_physical_rapid_reversals_per_second": 0.9763553144582644,
+        "posterior_physical_median_frames": 24.1953125,
+        "posterior_ground_transitions_per_second": 0.6848373566257067,
+        "posterior_ground_short_fraction": 0.05355137765412445,
+        "posterior_ground_rapid_reversals_per_second": 0.06375008168861016,
+        "posterior_ground_median_frames": 44.890625,
+        "posterior_bilateral_both_air": 0.04364915987938813,
+        "posterior_bilateral_both_ground": 0.766435577714834,
+        "posterior_bilateral_unilateral": 0.18991526240577794,
+        "posterior_bilateral_alternating_switches_per_second": 0.018340027192749034,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.031556203152834125
+      },
+      "3408": {
+        "text_advantage": 0.12857505657590584,
+        "marginal_tv": 0.5457801743747261,
+        "prior_seven_transitions_per_second": 3.6441228197601476,
+        "prior_seven_short_fraction": 0.6197135539835056,
+        "prior_seven_rapid_reversals_per_second": 1.212556847740127,
+        "prior_seven_median_frames": 1.6875,
+        "prior_physical_transitions_per_second": 2.3574577780230035,
+        "prior_physical_short_fraction": 0.40812008419859264,
+        "prior_physical_rapid_reversals_per_second": 0.743465234797803,
+        "prior_physical_median_frames": 3.6796875,
+        "prior_ground_transitions_per_second": 0.8371069477759313,
+        "prior_ground_short_fraction": 0.16095065808819636,
+        "prior_ground_rapid_reversals_per_second": 0.234755223493673,
+        "prior_ground_median_frames": 35.6796875,
+        "prior_bilateral_both_air": 0.020144705341362697,
+        "prior_bilateral_both_ground": 0.8036208654260718,
+        "prior_bilateral_unilateral": 0.1762344292325655,
+        "prior_bilateral_alternating_switches_per_second": 0.03638489156299057,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.31967205329738163,
+        "posterior_seven_transitions_per_second": 2.8706852318795866,
+        "posterior_seven_short_fraction": 0.46331031586078925,
+        "posterior_seven_rapid_reversals_per_second": 0.8395515509940152,
+        "posterior_seven_median_frames": 22.5859375,
+        "posterior_physical_transitions_per_second": 1.7799931057051963,
+        "posterior_physical_short_fraction": 0.261327001608137,
+        "posterior_physical_rapid_reversals_per_second": 0.34803837760366235,
+        "posterior_physical_median_frames": 27.3984375,
+        "posterior_ground_transitions_per_second": 0.701933903374188,
+        "posterior_ground_short_fraction": 0.05956961356429186,
+        "posterior_ground_rapid_reversals_per_second": 0.07713207700615263,
+        "posterior_ground_median_frames": 45.1875,
+        "posterior_bilateral_both_air": 0.044701043013665565,
+        "posterior_bilateral_both_ground": 0.771718584271708,
+        "posterior_bilateral_unilateral": 0.1835803727146264,
+        "posterior_bilateral_alternating_switches_per_second": 0.01683536060673503,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.2805514725078962
+      },
+      "3409": {
+        "text_advantage": 0.1343086271533574,
+        "marginal_tv": 0.4960796623772288,
+        "prior_seven_transitions_per_second": 1.8719411874434544,
+        "prior_seven_short_fraction": 0.43956424289618057,
+        "prior_seven_rapid_reversals_per_second": 0.36741575852803277,
+        "prior_seven_median_frames": 4.71875,
+        "prior_physical_transitions_per_second": 1.7098737021555206,
+        "prior_physical_short_fraction": 0.395978449628007,
+        "prior_physical_rapid_reversals_per_second": 0.4993084295521274,
+        "prior_physical_median_frames": 5.3828125,
+        "prior_ground_transitions_per_second": 0.48261719337465026,
+        "prior_ground_short_fraction": 0.08131678395928821,
+        "prior_ground_rapid_reversals_per_second": 0.06171312908181287,
+        "prior_ground_median_frames": 41.375,
+        "prior_bilateral_both_air": 0.05758705485443764,
+        "prior_bilateral_both_ground": 0.6685457020376275,
+        "prior_bilateral_unilateral": 0.27386724310793475,
+        "prior_bilateral_alternating_switches_per_second": 0.01197735265606323,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.0785101104860583,
+        "posterior_seven_transitions_per_second": 2.327696713098959,
+        "posterior_seven_short_fraction": 0.3954727534957307,
+        "posterior_seven_rapid_reversals_per_second": 0.4745387516584584,
+        "posterior_seven_median_frames": 23.765625,
+        "posterior_physical_transitions_per_second": 1.9991742026297337,
+        "posterior_physical_short_fraction": 0.3274397935296761,
+        "posterior_physical_rapid_reversals_per_second": 0.5663857558863138,
+        "posterior_physical_median_frames": 24.5625,
+        "posterior_ground_transitions_per_second": 0.6608782862728457,
+        "posterior_ground_short_fraction": 0.03770797624092472,
+        "posterior_ground_rapid_reversals_per_second": 0.041092978035369265,
+        "posterior_ground_median_frames": 45.59375,
+        "posterior_bilateral_both_air": 0.04543201836170205,
+        "posterior_bilateral_both_ground": 0.7535021455913138,
+        "posterior_bilateral_unilateral": 0.20106583604698425,
+        "posterior_bilateral_alternating_switches_per_second": 0.01626920942234597,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.10702268933593836
+      }
+    },
+    "train64_stage2": {
+      "text_advantage": {
+        "mean": 0.1685418466825948,
+        "ci95": [
+          0.1300969250377454,
+          0.21563779042192444
+        ]
+      },
+      "marginal_tv": {
+        "mean": 0.44804731993916047,
+        "ci95": [
+          0.3969777466863712,
+          0.49738630081317114
+        ]
+      },
+      "prior_seven_transitions_per_second": {
+        "mean": 2.286101407161477,
+        "ci95": [
+          1.918159778923654,
+          2.641775711276558
+        ]
+      },
+      "prior_seven_short_fraction": {
+        "mean": 0.5124586263803641,
+        "ci95": [
+          0.4704636896077536,
+          0.5520713185617269
+        ]
+      },
+      "prior_seven_rapid_reversals_per_second": {
+        "mean": 0.6125728765938849,
+        "ci95": [
+          0.48731029224445177,
+          0.7442202615003027
+        ]
+      },
+      "prior_seven_median_frames": {
+        "mean": 8.283854166666666,
+        "ci95": [
+          4.625,
+          12.750325520833332
+        ]
+      },
+      "prior_physical_transitions_per_second": {
+        "mean": 1.8781282462694935,
+        "ci95": [
+          1.5820028715137684,
+          2.170834501594124
+        ]
+      },
+      "prior_physical_short_fraction": {
+        "mean": 0.4312503369037564,
+        "ci95": [
+          0.39958365218933073,
+          0.45960449247327123
+        ]
+      },
+      "prior_physical_rapid_reversals_per_second": {
+        "mean": 0.6811580804535813,
+        "ci95": [
+          0.5456930401004096,
+          0.82268947094776
+        ]
+      },
+      "prior_physical_median_frames": {
+        "mean": 9.6796875,
+        "ci95": [
+          5.945117187499997,
+          14.273502604166667
+        ]
+      },
+      "prior_ground_transitions_per_second": {
+        "mean": 0.594217070326094,
+        "ci95": [
+          0.47260554636393787,
+          0.7178112228331379
+        ]
+      },
+      "prior_ground_short_fraction": {
+        "mean": 0.12095367989585723,
+        "ci95": [
+          0.09961214018110949,
+          0.1427406900179344
+        ]
+      },
+      "prior_ground_rapid_reversals_per_second": {
+        "mean": 0.12532899089582752,
+        "ci95": [
+          0.09237105059065223,
+          0.16263396617843354
+        ]
+      },
+      "prior_ground_median_frames": {
+        "mean": 39.1328125,
+        "ci95": [
+          29.736848958333333,
+          49.40455729166666
+        ]
+      },
+      "prior_bilateral_both_air": {
+        "mean": 0.03328059700209893,
+        "ci95": [
+          0.023494636748288184,
+          0.04368688720275371
+        ]
+      },
+      "prior_bilateral_both_ground": {
+        "mean": 0.7635196066296371,
+        "ci95": [
+          0.7194661202117281,
+          0.8073091344138484
+        ]
+      },
+      "prior_bilateral_unilateral": {
+        "mean": 0.20319979636826396,
+        "ci95": [
+          0.16813560788226886,
+          0.238354094015641
+        ]
+      },
+      "prior_bilateral_alternating_switches_per_second": {
+        "mean": 0.016490333187281513,
+        "ci95": [
+          0.011359930641862076,
+          0.022170523863700473
+        ]
+      },
+      "prior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.15822291072226793,
+        "ci95": [
+          0.13966873630154547,
+          0.17760006818491347
+        ]
+      },
+      "posterior_seven_transitions_per_second": {
+        "mean": 2.575620076624025,
+        "ci95": [
+          2.072990468129491,
+          3.102532876717168
+        ]
+      },
+      "posterior_seven_short_fraction": {
+        "mean": 0.42956793786821934,
+        "ci95": [
+          0.3649301585740915,
+          0.49521771096476225
+        ]
+      },
+      "posterior_seven_rapid_reversals_per_second": {
+        "mean": 0.6585295746765804,
+        "ci95": [
+          0.4703014060038859,
+          0.8774303840327842
+        ]
+      },
+      "posterior_seven_median_frames": {
+        "mean": 23.338541666666664,
+        "ci95": [
+          14.273046874999999,
+          33.326236979166666
+        ]
+      },
+      "posterior_physical_transitions_per_second": {
+        "mean": 2.0496701943043547,
+        "ci95": [
+          1.6562187115155393,
+          2.4585186758090063
+        ]
+      },
+      "posterior_physical_short_fraction": {
+        "mean": 0.3394456027405227,
+        "ci95": [
+          0.2907119161196027,
+          0.3879197071733164
+        ]
+      },
+      "posterior_physical_rapid_reversals_per_second": {
+        "mean": 0.6380834916225857,
+        "ci95": [
+          0.4660544009506298,
+          0.8377196603655044
+        ]
+      },
+      "posterior_physical_median_frames": {
+        "mean": 25.588541666666668,
+        "ci95": [
+          16.893880208333332,
+          35.13444010416667
+        ]
+      },
+      "posterior_ground_transitions_per_second": {
+        "mean": 0.6895811946054249,
+        "ci95": [
+          0.525180570578175,
+          0.8712205640622298
+        ]
+      },
+      "posterior_ground_short_fraction": {
+        "mean": 0.058144767958158136,
+        "ci95": [
+          0.04040701364759488,
+          0.07842659485000163
+        ]
+      },
+      "posterior_ground_rapid_reversals_per_second": {
+        "mean": 0.0691328379312082,
+        "ci95": [
+          0.04562486705148659,
+          0.09595875927577419
+        ]
+      },
+      "posterior_ground_median_frames": {
+        "mean": 44.7734375,
+        "ci95": [
+          34.70976562499999,
+          55.87246093750001
+        ]
+      },
+      "posterior_bilateral_both_air": {
+        "mean": 0.044814785918704046,
+        "ci95": [
+          0.0169621169931434,
+          0.07717629469647089
+        ]
+      },
+      "posterior_bilateral_both_ground": {
+        "mean": 0.7667360254404837,
+        "ci95": [
+          0.7073501384071189,
+          0.8242218425807972
+        ]
+      },
+      "posterior_bilateral_unilateral": {
+        "mean": 0.18844918864081223,
+        "ci95": [
+          0.14012805617451926,
+          0.23736673154440438
+        ]
+      },
+      "posterior_bilateral_alternating_switches_per_second": {
+        "mean": 0.018449934315964173,
+        "ci95": [
+          0.005717607337210089,
+          0.03530330738468219
+        ]
+      },
+      "posterior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.1476662910026172,
+        "ci95": [
+          0.11926148760417904,
+          0.1784961155071174
+        ]
+      }
+    },
+    "train64_stage2_by_seed": {
+      "3407": {
+        "text_advantage": 0.13986831830694452,
+        "marginal_tv": 0.43387659081560437,
+        "prior_seven_transitions_per_second": 2.242072789854472,
+        "prior_seven_short_fraction": 0.5156696676108794,
+        "prior_seven_rapid_reversals_per_second": 0.6402558663266804,
+        "prior_seven_median_frames": 7.9765625,
+        "prior_physical_transitions_per_second": 2.1099129345752563,
+        "prior_physical_short_fraction": 0.510983533996471,
+        "prior_physical_rapid_reversals_per_second": 0.9322701648333553,
+        "prior_physical_median_frames": 8.140625,
+        "prior_ground_transitions_per_second": 0.6396128463629918,
+        "prior_ground_short_fraction": 0.12778940694999164,
+        "prior_ground_rapid_reversals_per_second": 0.13944850806779002,
+        "prior_ground_median_frames": 38.0546875,
+        "prior_bilateral_both_air": 0.029961032099748083,
+        "prior_bilateral_both_ground": 0.7708337563533685,
+        "prior_bilateral_unilateral": 0.19920521154688348,
+        "prior_bilateral_alternating_switches_per_second": 0.022350777287370595,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.04505835811815435,
+        "posterior_seven_transitions_per_second": 2.4936900112355374,
+        "posterior_seven_short_fraction": 0.42849217023292957,
+        "posterior_seven_rapid_reversals_per_second": 0.6705592098077782,
+        "posterior_seven_median_frames": 24.1328125,
+        "posterior_physical_transitions_per_second": 2.3392334018368026,
+        "posterior_physical_short_fraction": 0.42762531004435655,
+        "posterior_physical_rapid_reversals_per_second": 0.975848435830449,
+        "posterior_physical_median_frames": 24.2109375,
+        "posterior_ground_transitions_per_second": 0.7022034208543363,
+        "posterior_ground_short_fraction": 0.06465346775591461,
+        "posterior_ground_rapid_reversals_per_second": 0.08111841386911958,
+        "posterior_ground_median_frames": 44.21875,
+        "posterior_bilateral_both_air": 0.043114791770253784,
+        "posterior_bilateral_both_ground": 0.7683196367374341,
+        "posterior_bilateral_unilateral": 0.1885655714923121,
+        "posterior_bilateral_alternating_switches_per_second": 0.021489101681519764,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.039100696709189975
+      },
+      "3408": {
+        "text_advantage": 0.19733292399510555,
+        "marginal_tv": 0.4465047548769878,
+        "prior_seven_transitions_per_second": 2.229316047959057,
+        "prior_seven_short_fraction": 0.5124722231668499,
+        "prior_seven_rapid_reversals_per_second": 0.6197810539929106,
+        "prior_seven_median_frames": 11.8125,
+        "prior_physical_transitions_per_second": 1.472906181170801,
+        "prior_physical_short_fraction": 0.3379409719874346,
+        "prior_physical_rapid_reversals_per_second": 0.3652957490260714,
+        "prior_physical_median_frames": 14.6796875,
+        "prior_ground_transitions_per_second": 0.5328553969961611,
+        "prior_ground_short_fraction": 0.11335864480087944,
+        "prior_ground_rapid_reversals_per_second": 0.11641757906867269,
+        "prior_ground_median_frames": 42.828125,
+        "prior_bilateral_both_air": 0.03489603473491633,
+        "prior_bilateral_both_ground": 0.7647453293281106,
+        "prior_bilateral_unilateral": 0.20035863593697312,
+        "prior_bilateral_alternating_switches_per_second": 0.012376356925172369,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.26746424572723526,
+        "posterior_seven_transitions_per_second": 2.7661765257577073,
+        "posterior_seven_short_fraction": 0.44837698119788294,
+        "posterior_seven_rapid_reversals_per_second": 0.7521696044464384,
+        "posterior_seven_median_frames": 22.7109375,
+        "posterior_physical_transitions_per_second": 1.7276626693980937,
+        "posterior_physical_short_fraction": 0.253054067853103,
+        "posterior_physical_rapid_reversals_per_second": 0.29891902693603695,
+        "posterior_physical_median_frames": 28.2109375,
+        "posterior_ground_transitions_per_second": 0.6858613759100698,
+        "posterior_ground_short_fraction": 0.052545102662080456,
+        "posterior_ground_rapid_reversals_per_second": 0.06283035640223267,
+        "posterior_ground_median_frames": 45.0625,
+        "posterior_bilateral_both_air": 0.04621136930144248,
+        "posterior_bilateral_both_ground": 0.7677398900858637,
+        "posterior_bilateral_unilateral": 0.18604874061269375,
+        "posterior_bilateral_alternating_switches_per_second": 0.016472401614644826,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.27480832953865075
+      },
+      "3409": {
+        "text_advantage": 0.16842429774573434,
+        "marginal_tv": 0.4637606141248893,
+        "prior_seven_transitions_per_second": 2.386915383670903,
+        "prior_seven_short_fraction": 0.509233988363363,
+        "prior_seven_rapid_reversals_per_second": 0.5776817094620635,
+        "prior_seven_median_frames": 5.0625,
+        "prior_physical_transitions_per_second": 2.051565623062423,
+        "prior_physical_short_fraction": 0.4448265047273636,
+        "prior_physical_rapid_reversals_per_second": 0.7459083275013174,
+        "prior_physical_median_frames": 6.21875,
+        "prior_ground_transitions_per_second": 0.6101829676191293,
+        "prior_ground_short_fraction": 0.12171298793670059,
+        "prior_ground_rapid_reversals_per_second": 0.12012088555101984,
+        "prior_ground_median_frames": 36.515625,
+        "prior_bilateral_both_air": 0.034984724171632384,
+        "prior_bilateral_both_ground": 0.7549797342074324,
+        "prior_bilateral_unilateral": 0.2100355416209353,
+        "prior_bilateral_alternating_switches_per_second": 0.014743865349301565,
+        "prior_bilateral_region_only_fraction_of_transitions": 0.16214612832141412,
+        "posterior_seven_transitions_per_second": 2.4669936928788307,
+        "posterior_seven_short_fraction": 0.4118346621738454,
+        "posterior_seven_rapid_reversals_per_second": 0.5528599097755243,
+        "posterior_seven_median_frames": 23.171875,
+        "posterior_physical_transitions_per_second": 2.082114511678167,
+        "posterior_physical_short_fraction": 0.33765743032410866,
+        "posterior_physical_rapid_reversals_per_second": 0.6394830121012709,
+        "posterior_physical_median_frames": 24.34375,
+        "posterior_ground_transitions_per_second": 0.6806787870518689,
+        "posterior_ground_short_fraction": 0.05723573345647933,
+        "posterior_ground_rapid_reversals_per_second": 0.06344974352227231,
+        "posterior_ground_median_frames": 45.0390625,
+        "posterior_bilateral_both_air": 0.0451181966844159,
+        "posterior_bilateral_both_ground": 0.7641485494981533,
+        "posterior_bilateral_unilateral": 0.19073325381743086,
+        "posterior_bilateral_alternating_switches_per_second": 0.01738829965172794,
+        "posterior_bilateral_region_only_fraction_of_transitions": 0.12908984676001084
+      }
+    }
+  },
+  "paired_stage2_minus_stage1": {
+    "val": {
+      "text_advantage": {
+        "mean": 0.02500671357414153,
+        "ci95": [
+          0.014593960250110605,
+          0.03649687432868102
+        ]
+      },
+      "marginal_tv": {
+        "mean": -0.02963723308952263,
+        "ci95": [
+          -0.03646387084069015,
+          -0.023030829580538686
+        ]
+      },
+      "prior_seven_transitions_per_second": {
+        "mean": 0.06686478317959982,
+        "ci95": [
+          -0.031124244894848344,
+          0.1637093743094243
+        ]
+      },
+      "prior_seven_short_fraction": {
+        "mean": 0.020899810023715076,
+        "ci95": [
+          0.009286879837136637,
+          0.032415992774121216
+        ]
+      },
+      "prior_seven_rapid_reversals_per_second": {
+        "mean": -0.008271782444426215,
+        "ci95": [
+          -0.04874676301269752,
+          0.03366021725998119
+        ]
+      },
+      "prior_seven_median_frames": {
+        "mean": 0.7542016806722687,
+        "ci95": [
+          -0.45378151260504185,
+          2.1002100840336126
+        ]
+      },
+      "prior_physical_transitions_per_second": {
+        "mean": 0.13736981043679947,
+        "ci95": [
+          0.05758274028519866,
+          0.22216696601098035
+        ]
+      },
+      "prior_physical_short_fraction": {
+        "mean": 0.02377778341185417,
+        "ci95": [
+          0.013199681154178978,
+          0.034800458733527856
+        ]
+      },
+      "prior_physical_rapid_reversals_per_second": {
+        "mean": 0.1077045112435578,
+        "ci95": [
+          0.06049938474874209,
+          0.16214893474133915
+        ]
+      },
+      "prior_physical_median_frames": {
+        "mean": 1.0140056022408963,
+        "ci95": [
+          -0.19618347338935568,
+          2.35031512605042
+        ]
+      },
+      "prior_ground_transitions_per_second": {
+        "mean": 0.029362722480934075,
+        "ci95": [
+          0.0014293729517692575,
+          0.05762569988333642
+        ]
+      },
+      "prior_ground_short_fraction": {
+        "mean": 0.007663688618950614,
+        "ci95": [
+          0.0022958179858224214,
+          0.01286099195001022
+        ]
+      },
+      "prior_ground_rapid_reversals_per_second": {
+        "mean": 0.011958595698712222,
+        "ci95": [
+          0.003084037987189855,
+          0.021176935725808192
+        ]
+      },
+      "prior_ground_median_frames": {
+        "mean": -0.09453781512605079,
+        "ci95": [
+          -2.0654586834733886,
+          2.120500700280112
+        ]
+      },
+      "prior_bilateral_both_air": {
+        "mean": -0.002970345292386441,
+        "ci95": [
+          -0.006918461856603457,
+          0.0013010009627357794
+        ]
+      },
+      "prior_bilateral_both_ground": {
+        "mean": 0.01849523558177822,
+        "ci95": [
+          0.00692199253001252,
+          0.029877735541655327
+        ]
+      },
+      "prior_bilateral_unilateral": {
+        "mean": -0.015524890289391784,
+        "ci95": [
+          -0.02423566577111198,
+          -0.007275967818601737
+        ]
+      },
+      "prior_bilateral_alternating_switches_per_second": {
+        "mean": 0.001931479396407131,
+        "ci95": [
+          -0.0006534931881440527,
+          0.004468090761171781
+        ]
+      },
+      "prior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.008326819002113055,
+        "ci95": [
+          8.94530715247172e-05,
+          0.017009764692062595
+        ]
+      },
+      "posterior_seven_transitions_per_second": {
+        "mean": 0.05705015221895685,
+        "ci95": [
+          0.021163758851793613,
+          0.09754152631999602
+        ]
+      },
+      "posterior_seven_short_fraction": {
+        "mean": 0.010138599477196607,
+        "ci95": [
+          0.005712383322770123,
+          0.015259767887082653
+        ]
+      },
+      "posterior_seven_rapid_reversals_per_second": {
+        "mean": 0.01997069301889929,
+        "ci95": [
+          -0.006845657735109242,
+          0.049031508594151035
+        ]
+      },
+      "posterior_seven_median_frames": {
+        "mean": -0.06862745098039207,
+        "ci95": [
+          -0.309576330532213,
+          0.18706232492997155
+        ]
+      },
+      "posterior_physical_transitions_per_second": {
+        "mean": 0.04270681482075603,
+        "ci95": [
+          0.008266103437190093,
+          0.0840937272592548
+        ]
+      },
+      "posterior_physical_short_fraction": {
+        "mean": 0.010248961112199976,
+        "ci95": [
+          0.005573690244030553,
+          0.015429481793466714
+        ]
+      },
+      "posterior_physical_rapid_reversals_per_second": {
+        "mean": 0.020810644285382335,
+        "ci95": [
+          -0.006736575109076213,
+          0.05181086760261986
+        ]
+      },
+      "posterior_physical_median_frames": {
+        "mean": 0.027310924369747972,
+        "ci95": [
+          -0.24024859943977578,
+          0.3333333333333334
+        ]
+      },
+      "posterior_ground_transitions_per_second": {
+        "mean": 0.008537979322529268,
+        "ci95": [
+          0.0024216716293983124,
+          0.015181326381030433
+        ]
+      },
+      "posterior_ground_short_fraction": {
+        "mean": 0.005340296442441555,
+        "ci95": [
+          0.002507162617489757,
+          0.008128661736383555
+        ]
+      },
+      "posterior_ground_rapid_reversals_per_second": {
+        "mean": 0.008059309948999732,
+        "ci95": [
+          0.00474008488581511,
+          0.012010231048895386
+        ]
+      },
+      "posterior_ground_median_frames": {
+        "mean": 0.21008403361344544,
+        "ci95": [
+          -0.2815126050420167,
+          0.8396883753501397
+        ]
+      },
+      "posterior_bilateral_both_air": {
+        "mean": 7.478375717450497e-05,
+        "ci95": [
+          -0.0005968965371111126,
+          0.0009678151182145898
+        ]
+      },
+      "posterior_bilateral_both_ground": {
+        "mean": 0.0006399060838485016,
+        "ci95": [
+          -0.0014379787696505802,
+          0.002527408367354545
+        ]
+      },
+      "posterior_bilateral_unilateral": {
+        "mean": -0.0007146898410230164,
+        "ci95": [
+          -0.0024858916137023845,
+          0.0011131900103187925
+        ]
+      },
+      "posterior_bilateral_alternating_switches_per_second": {
+        "mean": 0.0002934138730665364,
+        "ci95": [
+          -0.0007071849882655262,
+          0.0016412025248120953
+        ]
+      },
+      "posterior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.00547763098531985,
+        "ci95": [
+          0.001707184591790634,
+          0.008992974775110591
+        ]
+      }
+    },
+    "train64": {
+      "text_advantage": {
+        "mean": 0.04928959370186231,
+        "ci95": [
+          0.033855367581089583,
+          0.0667082832348565
+        ]
+      },
+      "marginal_tv": {
+        "mean": -0.05147798816595494,
+        "ci95": [
+          -0.061543371941622356,
+          -0.04169022643892522
+        ]
+      },
+      "prior_seven_transitions_per_second": {
+        "mean": -0.042156153331493494,
+        "ci95": [
+          -0.18090057024408185,
+          0.10401194112477678
+        ]
+      },
+      "prior_seven_short_fraction": {
+        "mean": 0.003375009187661619,
+        "ci95": [
+          -0.01815554555974167,
+          0.022390409648594765
+        ]
+      },
+      "prior_seven_rapid_reversals_per_second": {
+        "mean": -0.03269252516417638,
+        "ci95": [
+          -0.0987732264020306,
+          0.0378385143377488
+        ]
+      },
+      "prior_seven_median_frames": {
+        "mean": 3.309895833333333,
+        "ci95": [
+          0.7759765624999995,
+          6.495377604166663
+        ]
+      },
+      "prior_physical_transitions_per_second": {
+        "mean": 0.06571339588902547,
+        "ci95": [
+          -0.06712542337766751,
+          0.19946407165937272
+        ]
+      },
+      "prior_physical_short_fraction": {
+        "mean": 0.006315241082962182,
+        "ci95": [
+          -0.013689075689014549,
+          0.02280771338622786
+        ]
+      },
+      "prior_physical_rapid_reversals_per_second": {
+        "mean": 0.09456396296779991,
+        "ci95": [
+          0.0008921106333357126,
+          0.19391333279482745
+        ]
+      },
+      "prior_physical_median_frames": {
+        "mean": 3.731770833333333,
+        "ci95": [
+          1.103841145833334,
+          7.044661458333329
+        ]
+      },
+      "prior_ground_transitions_per_second": {
+        "mean": -0.005199681288657743,
+        "ci95": [
+          -0.04989685880780755,
+          0.04193432273684838
+        ]
+      },
+      "prior_ground_short_fraction": {
+        "mean": 0.002467199085900975,
+        "ci95": [
+          -0.004266060228636102,
+          0.009623942133454433
+        ]
+      },
+      "prior_ground_rapid_reversals_per_second": {
+        "mean": -0.0035202469319396985,
+        "ci95": [
+          -0.02046878781589365,
+          0.013301249443464235
+        ]
+      },
+      "prior_ground_median_frames": {
+        "mean": -0.13802083333333298,
+        "ci95": [
+          -2.2970052083333328,
+          2.0417317708333336
+        ]
+      },
+      "prior_bilateral_both_air": {
+        "mean": -0.004338608100176812,
+        "ci95": [
+          -0.008878464822336257,
+          0.00017738398374081294
+        ]
+      },
+      "prior_bilateral_both_ground": {
+        "mean": 0.01767462872083522,
+        "ci95": [
+          0.0008884490814198956,
+          0.03324773518192662
+        ]
+      },
+      "prior_bilateral_unilateral": {
+        "mean": -0.013336020620658407,
+        "ci95": [
+          -0.02619706382356443,
+          0.00046533695172631094
+        ]
+      },
+      "prior_bilateral_alternating_switches_per_second": {
+        "mean": -0.0027084296255499214,
+        "ci95": [
+          -0.007162239049786331,
+          0.0013941678374497614
+        ]
+      },
+      "prior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.00989055102955746,
+        "ci95": [
+          -0.0008999706370277053,
+          0.021573684974034557
+        ]
+      },
+      "posterior_seven_transitions_per_second": {
+        "mean": 0.02815269670024595,
+        "ci95": [
+          -0.022155710841531628,
+          0.07400426207541523
+        ]
+      },
+      "posterior_seven_short_fraction": {
+        "mean": -0.00044525783534379165,
+        "ci95": [
+          -0.006541145611275727,
+          0.005817989580412991
+        ]
+      },
+      "posterior_seven_rapid_reversals_per_second": {
+        "mean": 0.0066165884731559845,
+        "ci95": [
+          -0.029357490445460974,
+          0.03695181602285455
+        ]
+      },
+      "posterior_seven_median_frames": {
+        "mean": -0.15104166666666666,
+        "ci95": [
+          -0.3515625,
+          0.015625000000000003
+        ]
+      },
+      "posterior_physical_transitions_per_second": {
+        "mean": 0.020239065363523805,
+        "ci95": [
+          -0.02233836870651805,
+          0.05846867419076985
+        ]
+      },
+      "posterior_physical_short_fraction": {
+        "mean": -0.0010797920782390537,
+        "ci95": [
+          -0.0077361042212354585,
+          0.00554808068092734
+        ]
+      },
+      "posterior_physical_rapid_reversals_per_second": {
+        "mean": 0.00782367563983884,
+        "ci95": [
+          -0.030724519548007225,
+          0.042595694943846046
+        ]
+      },
+      "posterior_physical_median_frames": {
+        "mean": 0.20312500000000008,
+        "ci95": [
+          -0.3046874999999999,
+          0.976627604166666
+        ]
+      },
+      "posterior_ground_transitions_per_second": {
+        "mean": 0.007031345847844836,
+        "ci95": [
+          -0.00057524098479275,
+          0.015209157167509731
+        ]
+      },
+      "posterior_ground_short_fraction": {
+        "mean": 0.007868445471711123,
+        "ci95": [
+          0.0028832945278822555,
+          0.01421523937509717
+        ]
+      },
+      "posterior_ground_rapid_reversals_per_second": {
+        "mean": 0.008474459021164178,
+        "ci95": [
+          0.0020172366961476495,
+          0.016070016618753222
+        ]
+      },
+      "posterior_ground_median_frames": {
+        "mean": -0.4505208333333333,
+        "ci95": [
+          -0.8229166666666666,
+          -0.16145833333333331
+        ]
+      },
+      "posterior_bilateral_both_air": {
+        "mean": 0.0002207121671188012,
+        "ci95": [
+          -0.00028539793679914363,
+          0.0010635070572433032
+        ]
+      },
+      "posterior_bilateral_both_ground": {
+        "mean": 0.002850589581198479,
+        "ci95": [
+          0.0007800186833315733,
+          0.004959660748959617
+        ]
+      },
+      "posterior_bilateral_unilateral": {
+        "mean": -0.0030713017483172756,
+        "ci95": [
+          -0.00501633914262503,
+          -0.0011667136088045974
+        ]
+      },
+      "posterior_bilateral_alternating_switches_per_second": {
+        "mean": 0.0013017352420208292,
+        "ci95": [
+          -0.0006326985443572448,
+          0.0036355029522562184
+        ]
+      },
+      "posterior_bilateral_region_only_fraction_of_transitions": {
+        "mean": 0.007956169337060955,
+        "ci95": [
+          0.0034154658105273773,
+          0.013283522709280482
+        ]
+      }
+    }
+  }
+}

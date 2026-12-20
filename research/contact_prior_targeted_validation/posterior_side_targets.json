@@ -1,0 +1,224 @@
+{
+  "3407": [
+    {
+      "split": "train",
+      "id": "M012556",
+      "caption": "a person in a fighting stance kicks their right leg directly forward.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.15840017157150366,
+      "stick_instructed_minus_other": -0.1460565715857286
+    },
+    {
+      "split": "train",
+      "id": "M006970",
+      "caption": "the person was hopping on their right foot.",
+      "role": "support",
+      "side": "right",
+      "ground_instructed_minus_other": 0.8084974856233986,
+      "stick_instructed_minus_other": 0.7351827517656104
+    },
+    {
+      "split": "train",
+      "id": "M014117",
+      "caption": "the person is kicking with his left leg.",
+      "role": "moving",
+      "side": "left",
+      "ground_instructed_minus_other": -0.27285550268595893,
+      "stick_instructed_minus_other": -0.26938628492671524
+    },
+    {
+      "split": "train",
+      "id": "M009733",
+      "caption": "a person goes from standing on two feet, to standing on his right foot and hops on it five times.",
+      "role": "support",
+      "side": "right",
+      "ground_instructed_minus_other": 0.48607689567453943,
+      "stick_instructed_minus_other": 0.10619296878658369
+    },
+    {
+      "split": "train",
+      "id": "008124",
+      "caption": "a person stayed on the place and after kicked with right leg",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.2542574998194175,
+      "stick_instructed_minus_other": -0.2395538509916163
+    },
+    {
+      "split": "val",
+      "id": "M002891",
+      "caption": "a person carefully walks forwards, before lifting their left leg high over an obstacle, then their right leg, and walks forwards.",
+      "role": "moving",
+      "side": "left",
+      "ground_instructed_minus_other": -0.0884815507934611,
+      "stick_instructed_minus_other": -0.09119459341587777
+    },
+    {
+      "split": "val",
+      "id": "002891",
+      "caption": "a person carefully walks forwards, before lifting their right leg high over an obstacle, then their left leg, and walks forwards.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.06331888727410873,
+      "stick_instructed_minus_other": -0.07588506970142928
+    },
+    {
+      "split": "val",
+      "id": "001742",
+      "caption": "a person kicks with their right leg, does a jig with both feet, and slides forward and kicks with each foot.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.20791845813614818,
+      "stick_instructed_minus_other": -0.18800061827764186
+    }
+  ],
+  "3408": [
+    {
+      "split": "train",
+      "id": "M012556",
+      "caption": "a person in a fighting stance kicks their right leg directly forward.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.16523807764134324,
+      "stick_instructed_minus_other": -0.1352442096160016
+    },
+    {
+      "split": "train",
+      "id": "M006970",
+      "caption": "the person was hopping on their right foot.",
+      "role": "support",
+      "side": "right",
+      "ground_instructed_minus_other": 0.7878047723550473,
+      "stick_instructed_minus_other": 0.7239285187555237
+    },
+    {
+      "split": "train",
+      "id": "M014117",
+      "caption": "the person is kicking with his left leg.",
+      "role": "moving",
+      "side": "left",
+      "ground_instructed_minus_other": -0.22844734961215696,
+      "stick_instructed_minus_other": -0.24366842034739555
+    },
+    {
+      "split": "train",
+      "id": "M009733",
+      "caption": "a person goes from standing on two feet, to standing on his right foot and hops on it five times.",
+      "role": "support",
+      "side": "right",
+      "ground_instructed_minus_other": 0.4683331553573163,
+      "stick_instructed_minus_other": 0.11310633619032939
+    },
+    {
+      "split": "train",
+      "id": "008124",
+      "caption": "a person stayed on the place and after kicked with right leg",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.25438093409532536,
+      "stick_instructed_minus_other": -0.247845154026191
+    },
+    {
+      "split": "val",
+      "id": "M002891",
+      "caption": "a person carefully walks forwards, before lifting their left leg high over an obstacle, then their right leg, and walks forwards.",
+      "role": "moving",
+      "side": "left",
+      "ground_instructed_minus_other": -0.08707191759653077,
+      "stick_instructed_minus_other": -0.06310300529720214
+    },
+    {
+      "split": "val",
+      "id": "002891",
+      "caption": "a person carefully walks forwards, before lifting their right leg high over an obstacle, then their left leg, and walks forwards.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.07295561781466531,
+      "stick_instructed_minus_other": -0.08097919696741229
+    },
+    {
+      "split": "val",
+      "id": "001742",
+      "caption": "a person kicks with their right leg, does a jig with both feet, and slides forward and kicks with each foot.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.21534623456285085,
+      "stick_instructed_minus_other": -0.16815249524174758
+    }
+  ],
+  "3409": [
+    {
+      "split": "train",
+      "id": "M012556",
+      "caption": "a person in a fighting stance kicks their right leg directly forward.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.14771633609856394,
+      "stick_instructed_minus_other": -0.10557215181378976
+    },
+    {
+      "split": "train",
+      "id": "M006970",
+      "caption": "the person was hopping on their right foot.",
+      "role": "support",
+      "side": "right",
+      "ground_instructed_minus_other": 0.8038771780325801,
+      "stick_instructed_minus_other": 0.7319708920384917
+    },
+    {
+      "split": "train",
+      "id": "M014117",
+      "caption": "the person is kicking with his left leg.",
+      "role": "moving",
+      "side": "left",
+      "ground_instructed_minus_other": -0.21740644620659322,
+      "stick_instructed_minus_other": -0.22862937154304364
+    },
+    {
+      "split": "train",
+      "id": "M009733",
+      "caption": "a person goes from standing on two feet, to standing on his right foot and hops on it five times.",
+      "role": "support",
+      "side": "right",
+      "ground_instructed_minus_other": 0.5059418277805849,
+      "stick_instructed_minus_other": 0.18301552786960149
+    },
+    {
+      "split": "train",
+      "id": "008124",
+      "caption": "a person stayed on the place and after kicked with right leg",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.25068859083903927,
+      "stick_instructed_minus_other": -0.18588899118331326
+    },
+    {
+      "split": "val",
+      "id": "M002891",
+      "caption": "a person carefully walks forwards, before lifting their left leg high over an obstacle, then their right leg, and walks forwards.",
+      "role": "moving",
+      "side": "left",
+      "ground_instructed_minus_other": -0.09565096296997122,
+      "stick_instructed_minus_other": 0.04372277435433691
+    },
+    {
+      "split": "val",
+      "id": "002891",
+      "caption": "a person carefully walks forwards, before lifting their right leg high over an obstacle, then their left leg, and walks forwards.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.07697107282583349,
+      "stick_instructed_minus_other": -0.02244087556666763
+    },
+    {
+      "split": "val",
+      "id": "001742",
+      "caption": "a person kicks with their right leg, does a jig with both feet, and slides forward and kicks with each foot.",
+      "role": "moving",
+      "side": "right",
+      "ground_instructed_minus_other": -0.2026659404160695,
+      "stick_instructed_minus_other": -0.1884030488452687
+    }
+  ]
+}

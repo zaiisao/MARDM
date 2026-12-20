@@ -1,0 +1,184 @@
+{
+  "counts": {
+    "explicit_source": 1459,
+    "explicit_captions": 2071,
+    "paired_sources": 1459,
+    "paired_explicit_captions": 2071,
+    "exact_swapped_captions": 2006,
+    "support_sources": 110,
+    "moving_sources": 237
+  },
+  "reflection_examples": [
+    {
+      "id": "000011",
+      "caption": [
+        "a man waves his hands then stands on his right leg while lifting his left.",
+        "though it is difficult to tell the figure is sitting down and most of their body is still but their arms are up by their side and the hands are in present in small jittery movements that are meant to indicate that the person is eating something, but its only possible to tell because this video is titled and not numbered, thats how slight the hand movements are.",
+        "a person sits down with arms bent at the elbow",
+        "a person sits down and shakes an object in his right hand."
+      ],
+      "mirror_caption": [
+        "a man waves his hands then stands on his left leg while lifting his right.",
+        "though it is difficult to tell the figure is sitting down and most of their body is still but their arms are up by their side and the hands are in present in small jittery movements that are meant to indicate that the person is eating something, but its only possible to tell because this video is titled and not numbered, thats how slight the hand movements are.",
+        "a person sits down with arms bent at the elbow",
+        "a person sits down and shakes an object in his left hand."
+      ],
+      "reflection_rmse_m": 0.0029604530427604914
+    },
+    {
+      "id": "000017",
+      "caption": [
+        "a person kicks with their right leg",
+        "a person kicks something with their right foot.",
+        "a man kicks something from the ground with his right leg."
+      ],
+      "mirror_caption": [
+        "a person kicks with their left leg",
+        "a person kicks something with their left foot.",
+        "a man kicks something from the ground with his left leg."
+      ],
+      "reflection_rmse_m": 0.003230493050068617
+    },
+    {
+      "id": "000095",
+      "caption": [
+        "the person moves slowly, leaning their upper body toward the left side, moves his right hand as if brushing something of his leg and kicks the right leg out slightly.",
+        "person is sitting down and looking around",
+        "a man is sitting and has the reflexes checked in his right knee."
+      ],
+      "mirror_caption": [
+        "the person moves slowly, leaning their upper body toward the right side, moves his left hand as if brushing something of his leg and kicks the left leg out slightly.",
+        "person is sitting down and looking around",
+        "a man is sitting and has the reflexes checked in his left knee."
+      ],
+      "reflection_rmse_m": 0.0031436572317034006
+    },
+    {
+      "id": "000146",
+      "caption": [
+        "a person walking forward motion.",
+        "person walks up and puts their left leg on an object",
+        "a person walks forward and then raises his right leg to scratch his knee."
+      ],
+      "mirror_caption": [
+        "a person walking forward motion.",
+        "person walks up and puts their right leg on an object",
+        "a person walks forward and then raises his left leg to scratch his knee."
+      ],
+      "reflection_rmse_m": 0.011160830967128277
+    },
+    {
+      "id": "000227",
+      "caption": [
+        "someone walks forward two steps and kicks their right leg up to turn around and walk two steps.",
+        "a person walks forward, twirls around, then walks back to where it started.",
+        "person walks forwards then spins around and walks back"
+      ],
+      "mirror_caption": [
+        "someone walks forward two steps and kicks their left leg up to turn around and walk two steps.",
+        "a person walks forward, twirls around, then walks back to where it started.",
+        "person walks forwards then spins around and walks back"
+      ],
+      "reflection_rmse_m": 0.004850359633564949
+    },
+    {
+      "id": "000230",
+      "caption": [
+        "hopped on right foot swieled arms",
+        "a person swings both their arms upward and jumps on one foot their right foot.",
+        "a man like figure hops three times using his right leg and then stops and then starts swinging both of its arms in an ant-clockwise motion and the video stops whilst he his doing this."
+      ],
+      "mirror_caption": [
+        "hopped on left foot swieled arms",
+        "a person swings both their arms upward and jumps on one foot their left foot.",
+        "a man like figure hops three times using his left leg and then stops and then starts swinging both of its arms in an ant-counterclockwise motion and the video stops whilst he his doing this."
+      ],
+      "reflection_rmse_m": 0.0034555622842162848
+    },
+    {
+      "id": "000318",
+      "caption": [
+        "a person takes a step forward with their right foot and leans forward to pick something off the ground with their right arm while lifting their left leg straight behind them and then standing back up again.",
+        "a person bends down and touches the floor with their right hand, as their left leg rises up.",
+        "a person bends forward and picks up an object in their right hand."
+      ],
+      "mirror_caption": [
+        "a person takes a step forward with their left foot and leans forward to pick something off the ground with their left arm while lifting their right leg straight behind them and then standing back up again.",
+        "a person bends down and touches the floor with their left hand, as their right leg rises up.",
+        "a person bends forward and picks up an object in their left hand."
+      ],
+      "reflection_rmse_m": 0.0032604793086647987
+    },
+    {
+      "id": "000359",
+      "caption": [
+        "person is hopping on one foot with their arms out then switches to do the same on their other foot",
+        "a person hops on their left foot, balances then hops on the right one.",
+        "the person starts standing on one leg and hops with the second leg held up off the ground then repeats the action with the opposite leg."
+      ],
+      "mirror_caption": [
+        "person is hopping on one foot with their arms out then switches to do the same on their other foot",
+        "a person hops on their right foot, balances then hops on the left one.",
+        "the person starts standing on one leg and hops with the second leg held up off the ground then repeats the action with the opposite leg."
+      ],
+      "reflection_rmse_m": 0.003114372957497835
+    },
+    {
+      "id": "000369",
+      "caption": [
+        "person looks like they kick something with both legs 2 times",
+        "a person kicks twice with his left foot, then twice with his right.",
+        "a person kicks low with the left foot then raises left knee up and down then low kick with the right foot."
+      ],
+      "mirror_caption": [
+        "person looks like they kick something with both legs 2 times",
+        "a person kicks twice with his right foot, then twice with his left.",
+        "a person kicks low with the right foot then raises right knee up and down then low kick with the left foot."
+      ],
+      "reflection_rmse_m": 0.004693745169788599
+    },
+    {
+      "id": "000413",
+      "caption": [
+        "the figure is balanced on the left foot of a straight supporting leg, left arm extended, holding right foot on a bent right leg with right hand; figure struggles with balance, hopping to its right then left, then bends arm and extends its right leg before further bending leg.",
+        "a person stands on one foot while holding up their right leg with their right arm",
+        "a person stands on their left leg whilst having their right leg in the air behind them and grabbing onto their right ankle, whilst struggling to maintain their balance."
+      ],
+      "mirror_caption": [
+        "the figure is balanced on the right foot of a straight supporting leg, right arm extended, holding left foot on a bent left leg with left hand; figure struggles with balance, hopping to its left then right, then bends arm and extends its left leg before further bending leg.",
+        "a person stands on one foot while holding up their left leg with their left arm",
+        "a person stands on their right leg whilst having their left leg in the air behind them and grabbing onto their left ankle, whilst struggling to maintain their balance."
+      ],
+      "reflection_rmse_m": 0.0038573697675019503
+    },
+    {
+      "id": "000427",
+      "caption": [
+        "the person is in a fighting pose with both hands ready to strike, then does a 360 degrees, clockwise kick with their right foot.",
+        "a man throws a spinning heel kick with his right leg.",
+        "a person does a karate kick"
+      ],
+      "mirror_caption": [
+        "the person is in a fighting pose with both hands ready to strike, then does a 360 degrees, counterclockwise kick with their left foot.",
+        "a man throws a spinning heel kick with his left leg.",
+        "a person does a karate kick"
+      ],
+      "reflection_rmse_m": 0.003891687374562025
+    },
+    {
+      "id": "000428",
+      "caption": [
+        "person is balancing on left leg and kicking their leg about",
+        "a person is performing some leg stretches with the help of a support device.",
+        "someone stands on one foot and kicks the other foot around in the air."
+      ],
+      "mirror_caption": [
+        "person is balancing on right leg and kicking their leg about",
+        "a person is performing some leg stretches with the help of a support device.",
+        "someone stands on one foot and kicks the other foot around in the air."
+      ],
+      "reflection_rmse_m": 0.003578858682885766
+    }
+  ],
+  "note": "All train IDs, unique canonical sources; exact caption swap is case insensitive. Role regex conservative; mirrored reflection measured on first 12 eligible pairs only."
+}

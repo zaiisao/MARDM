@@ -1,0 +1,1919 @@
+{
+  "note": "First cached caption only; heuristic role labels require manual review. Mirrored IDs canonicalized.",
+  "train": [
+    {
+      "id": "008680",
+      "caption": "the person is walking back-and-forth to the left to the right",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012199",
+      "caption": "a person takes a big step to the right and then crossing his feet and continues walking to the right",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013661",
+      "caption": "the person is boxing with his right arm.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013704",
+      "caption": "a person takes a step diagonally to their right over an object",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000052",
+      "caption": "a person walks to the right in a partial circle.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "011237",
+      "caption": "a person walks forward turns right to walk back.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004160",
+      "caption": "a person wipes in a circular motion with left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002665",
+      "caption": "the person is lifting something with his left arm.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014136",
+      "caption": "a man holding his arm up in a defensive stance with the right side of his body forward, staring with his left leg the man begins to shuffle backward 4 steps.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004401",
+      "caption": "a man moves his right arm around.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M000879",
+      "caption": "a person walks and turns right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M014417",
+      "caption": "the left hand goes to the stomach, pauses, and placed back down to the side.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001643",
+      "caption": "a person jogs to the right then turns around to jog to the left before turning around one last time.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "011130",
+      "caption": "a person is standing then pushes something with their right should and finally stands still.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "009697",
+      "caption": "a person swings his right arm.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006636",
+      "caption": "a man is standing still, moves his left hand towards his face, then brings it back down",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004953",
+      "caption": "a person walks up stairs with their left hand on something.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014031",
+      "caption": "a person walks towards his left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "010740",
+      "caption": "a man sidesteps energetically to his right, then again to his left, then steps back and stops in a standing position.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001132",
+      "caption": "a man steps forward with his right foot.",
+      "side": "right",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000598",
+      "caption": "a person crossing their legs and walking to the left",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010873",
+      "caption": "person is doing something with his right hand in front of his face.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "person is doing something with his left hand in front of his face."
+    },
+    {
+      "id": "M011815",
+      "caption": "a person sidesteps to their left three time, then right four times, then one more step to the left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M012556",
+      "caption": "a person in a fighting stance kicks their right leg directly forward.",
+      "side": "right",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003353",
+      "caption": "the figure walks foward from left to right.  i looks like it is is holding onto something for support.  the movement seems slow and laboured.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006970",
+      "caption": "the person was hopping on their right foot.",
+      "side": "right",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002929",
+      "caption": "a person throws something with their left hand",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "011593",
+      "caption": "person moves forward and uses right  hand to  pick something up and move to side",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004056",
+      "caption": "a man picks up a water nozzle with his left hand and proceeds to wash something off then places nozzle back.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004430",
+      "caption": "a man shouting out for help with both hands, left and right.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010738",
+      "caption": "a person is punching with his left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001551",
+      "caption": "a person lifts his right arm multiple times.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M014117",
+      "caption": "the person is kicking with his left leg.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000378",
+      "caption": "person takes steps moving to his left a few steps.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M009591",
+      "caption": "a person stretches toward their let with their left arm.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006593",
+      "caption": "a person walking bends to the left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "a person walking bends to the right."
+    },
+    {
+      "id": "007710",
+      "caption": "the person was making a gesture with his right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M003452",
+      "caption": "the person is waving with his right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011854",
+      "caption": "a person puts his left hand to his face.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004984",
+      "caption": "a man covers his face with his hands and scratches quickly using his left hand, looks around with his head erect, then leans forwards.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011789",
+      "caption": "the man is doing exercises with his left arm.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "009256",
+      "caption": "person appears to lift something with right hand then with left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001913",
+      "caption": "a person reaches forward with their right hand, then down to the floor twice, then walks in a circle",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010564",
+      "caption": "a person runs slightly to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012624",
+      "caption": "a person who is standing with his hands by his sides pauses, hops to his left, slides on his left foot and stops.",
+      "side": "left",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M007857",
+      "caption": "person walks in veering motion to their left",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010775",
+      "caption": "a figure reaches right hand up and out to the right, almost like its spreading a path.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012893",
+      "caption": "figure walks forward, turns right, and walks back toward the direction they came from.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006171",
+      "caption": "a person twists to the left, then steps backward to the right, and sits down.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M012090",
+      "caption": "a person washes himself with his left arm",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008830",
+      "caption": "a person reaches their right arm forward.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006499",
+      "caption": "a person happens to notice something on the ground in front of him and steps forward and bends over to grab it while resting his left hand on his thigh to protect his sore back.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "005765",
+      "caption": "a person shifts both of their hands to the right then drops them down.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006455",
+      "caption": "a person picks up an object to their right and places it on their left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004460",
+      "caption": "a person jumps and turns to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001143",
+      "caption": "a man walks from side to side while holding his left forearm with right hand, and then walks back",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001139",
+      "caption": "a person stands with their left foot in front of their right and wobbles to their right to maintain balance",
+      "side": "left",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M003644",
+      "caption": "a person keeps right foot planted and turns left foot and waist and punches cross body with left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001342",
+      "caption": "a man stretches his right arm.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "010508",
+      "caption": "a standing person wipes a table with their right hand in a clockwise motion.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M009208",
+      "caption": "person standing lifts right around to head height",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M003075",
+      "caption": "a person turns left then walks forward",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004694",
+      "caption": "the person reaches to his left with his leg.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M007687",
+      "caption": "a person throws something with their right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011505",
+      "caption": "a person gets pushed to the left and remains standing",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011440",
+      "caption": "a person turns to the left whilst walking and then stops",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M005959",
+      "caption": "the person moves the tray from the left side to the right side",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M000822",
+      "caption": "a person takes a step forward left their left leg, then brings the right foot next to the newly placed left foot.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004060",
+      "caption": "a person takes a big step to the left and down",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008693",
+      "caption": "the person takes a few steps forward kicks something with their right foot.",
+      "side": "right",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008813",
+      "caption": "a person waves with their right hand then stops.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006240",
+      "caption": "a man sidesteps quickly to his right, then back to his left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001902",
+      "caption": "a person raises and waves their left hand to get someone's attention.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001269",
+      "caption": "a figure lifts the left and then right hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013295",
+      "caption": "a person opens a bottle and drinks with their right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "010721",
+      "caption": "a person picks up something and sets it to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013516",
+      "caption": "figure backing up and taking a big swing with his right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006276",
+      "caption": "a person puts something in their mouth with their right hand before drinking something in their left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008355",
+      "caption": "the person takes a large step towards their right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person takes a large step towards their left."
+    },
+    {
+      "id": "M003636",
+      "caption": "a person steps down a few steps and moves to the left with both of their arms extended outwards to balance themselves while walking.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002271",
+      "caption": "a person opens an item in their right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010274",
+      "caption": "a person walks towards his left and stops.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000400",
+      "caption": "someone staggers forwards to the left and put their right arm on an object.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001747",
+      "caption": "person standing steps back to the right then to the left",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004195",
+      "caption": "a person stumbles back with their left foot, and throws their hands up to catch their balance.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006593",
+      "caption": "a person walking bends to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "a person walking bends to the left."
+    },
+    {
+      "id": "000528",
+      "caption": "a person throws its right arm up into the air. while shifting much of their bodyweight to their left leg, the person perform a counter-clockwise circular motion with their lifted arm.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013341",
+      "caption": "a man picks something up with his leftt hand and puts it down on his left s",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008525",
+      "caption": "the person was doing some thing with his left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001837",
+      "caption": "a person raises and lowers their left forearm, like they are lifting a dumbbell.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012580",
+      "caption": "the person is lifting something from left to right",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M005564",
+      "caption": "a man stands still for a few seconds, then leans slightly to his left, before returning to the original position.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003606",
+      "caption": "a man waves his left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008600",
+      "caption": "a person walks towards the right side.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001856",
+      "caption": "the person goes from a standing position, to a seated position with the end of the legs facing right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002779",
+      "caption": "a person jumps up and down 3 times landing dominantly on their right foot.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "011557",
+      "caption": "a man holds his right arm with his left as he stretches it across his chest, then lowers both arms to his sides.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012514",
+      "caption": "a person that steps to the left and then steps back to the right",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003847",
+      "caption": "a person kicks something with their right foot twice.",
+      "side": "right",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006550",
+      "caption": "a person takes three steps to the side, crossing their right leg before their left on the second step. the figure pauses, then takes three steps in the opposite direction, this time, crossing their left leg behind the right on the second step.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002961",
+      "caption": "a person waves with their left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "009879",
+      "caption": "person appears to pick something up with right hand then walks forward slowly.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001857",
+      "caption": "a person is on his hands and knees, then gets to his feet, left foot first.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002813",
+      "caption": "a person makes a gold swing motion swinging to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "007988",
+      "caption": "a person stirs something with their left hand in a counter-clockwise direction.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011053",
+      "caption": "a person makes a circular rubbing motion with their left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006362",
+      "caption": "character walking, gets pushed off ballanced from the right , regains orientation and continues walking.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002727",
+      "caption": "person walks forward and to the right",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "009646",
+      "caption": "a person leans to his left while moving his right arm over his head to his left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001172",
+      "caption": "a person standing still uses their left arm to curl an object two times.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004903",
+      "caption": "person does a slow side jump right to left",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002427",
+      "caption": "stick figure walks right and stops",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010267",
+      "caption": "the man riases his left hand twice.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M003757",
+      "caption": "a person is moving around his left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "005018",
+      "caption": "a man walks forward and side steps to his right and then continues forward. he side steps left and continues walking forward.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000398",
+      "caption": "a man lifts its left arm up and down.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M003663",
+      "caption": "the man is flexing his right arm",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013433",
+      "caption": "a figure throws with their left hand then catches",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M012418",
+      "caption": "a person takes a few slow steps forward, starting with the left leg, and ends in a standing position.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014584",
+      "caption": "a person curves to the left while walking.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004000",
+      "caption": "a person side steps to the left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010477",
+      "caption": "a figure throws with their left hand then perhaps catches",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M007221",
+      "caption": "the person is putting his left arm on his head.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013917",
+      "caption": "a man raises his right arm to his shoulders and moves it back down to his side.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006782",
+      "caption": "a person walks down stairs while holding onto the railing with their right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013354",
+      "caption": "a person lunges forward with his right hand extended",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013563",
+      "caption": "person holds something in their hands and tilts that to the left then tilts it back to normal.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "010873",
+      "caption": "person is doing something with his left hand in front of his face.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "person is doing something with his right hand in front of his face."
+    },
+    {
+      "id": "M004256",
+      "caption": "person stood still lifts right arm two times lifting a dumbell",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001213",
+      "caption": "the figure raises its right arm then swats downward and foward.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004721",
+      "caption": "a man walks forward to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "010395",
+      "caption": "the body tiredly walks in a slight bend right to left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013090",
+      "caption": "person stands still for 7 seconds then takes step to the left",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004629",
+      "caption": "he stirs with his left hand",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "011469",
+      "caption": "the person drinks the last of the milk using their left hand",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013972",
+      "caption": "a person uses their left arm to make a circular cleaning motion in front of them.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006605",
+      "caption": "a person walking sideways to the left, then diagonally to right and back to center.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013490",
+      "caption": "the person is standing still and then takes a step forward to the left diagonally",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M012979",
+      "caption": "with one foot in front of the other, a person hops back and forth from their left foot to their right foot several times.",
+      "side": "left",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004633",
+      "caption": "a man takes an object and lifts it to his head with his right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002351",
+      "caption": "the person put his left hand up beside his head.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006770",
+      "caption": "the person does a quarter turn to their left when jumping .",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004079",
+      "caption": "a person scratches their right shoulder with left hand",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010261",
+      "caption": "a man raises and then lowers his left arm",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004607",
+      "caption": "a person standing still suddenly steps forward and to their right with their left foot, and then steps back to the same position.",
+      "side": "left",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M008355",
+      "caption": "the person takes a large step towards their left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person takes a large step towards their right."
+    },
+    {
+      "id": "000682",
+      "caption": "a person is kicking a ball with left foot.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002131",
+      "caption": "this person walks forward turns left to walk back.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004927",
+      "caption": "a person bends over and touches something with his left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M008389",
+      "caption": "person is waving hi with the left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008552",
+      "caption": "a person reaches overhead with their left hand and gestures in a throwing motion.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001317",
+      "caption": "a person waves friendly with their right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014466",
+      "caption": "a person stands motionless and then takes one step backwards and to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M014061",
+      "caption": "a person shuffles and rotates to his right before taking a few steps backwards.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001370",
+      "caption": "a person jumps sideways to their right",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M008907",
+      "caption": "a person stretches his bent elbows behind his back and then straightens both arms and stretches them behind him, then raises his left arm over his head in a practice throwing motion.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003909",
+      "caption": "a man walks from side to side while holding his right forearm with left hand and then walks back",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010246",
+      "caption": "a person throws an object to their left with their left hand and then catches an object that was thrown at them.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "007310",
+      "caption": "a person walks slowly while steadying himself with his left hand on something (table).",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "009217",
+      "caption": "a person has his left leg on a ladder and goes down and up and stops",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002410",
+      "caption": "a person uses tool in left hand to stir.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013976",
+      "caption": "a person who stands with his arms out from his sides throws four punches with his right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M014396",
+      "caption": "a person grabs something from his right side, turns around and puts it on his left side",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M005032",
+      "caption": "a person walks in a curve to their left and stops at about 90deg from start position.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002454",
+      "caption": "a man hops with both feet to the right",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M009733",
+      "caption": "a person goes from standing on two feet, to standing on his right foot and hops on it five times.",
+      "side": "right",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M007611",
+      "caption": "a person stands and twists to the left to pick up what appears to be a light weight object ans then proceeds to twist to the left and place it down",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013119",
+      "caption": "using both arms and calmly lifting and dropping from right to left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014505",
+      "caption": "a person walks forward, grabs something with their left hand then walks backwards.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M007182",
+      "caption": "a person falls to the right",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M005013",
+      "caption": "a person raises his right hand to his chest, holds it for a couple seconds, and puts his hand back down.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003132",
+      "caption": "a person steps with his or her right foot crossing in front of the left, squatting to the floor with his or her legs crossed. then stands back up and uncrosses legs to come back to a standing position without hardly moving the left foot.",
+      "side": "left",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004766",
+      "caption": "a person raises their left hand to their head.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014553",
+      "caption": "person brings left arm up and bends it to stretch it backwards",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004365",
+      "caption": "the person is performing a right leading front kick",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M008901",
+      "caption": "a person lifts an object with both hands from a horizontal position to their right, and holds it in a vertical position to their left, with their left hand on top, then they return it to the starting position.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "007477",
+      "caption": "a person walks turning to the left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013366",
+      "caption": "this person stands still and moves his left arm up slightly.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006148",
+      "caption": "a standing person raises their left arm and points towards their right, then points straight ahead and lowers their arm.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003192",
+      "caption": "a person holds his arms up and bends forward to the left to hold off something approaching.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010813",
+      "caption": "a man walks forward and then jerks suddenly towards the right then continues to walk forward.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006969",
+      "caption": "someone cocks their hip to the right and holds out their left hand, palm up, at shoulder level.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "010656",
+      "caption": "a man walks slowly forward leading with his right foot.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010170",
+      "caption": "a person flexes their left arm with their right arm bent inward.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002431",
+      "caption": "a person throws something with their right hand.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "007401",
+      "caption": "the toon is standing still, raising their right arm in front of their chest.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006706",
+      "caption": "man reach up with right hand threw arm outwardly and drew back.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012553",
+      "caption": "a person steps to the left with their left foot, then moves their right foot to the back of that foot, then returns the right foot and left foot back respectively.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "011496",
+      "caption": "a person lifts a weight with the left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004738",
+      "caption": "the body walks to right in a curve.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M008332",
+      "caption": "a person raises their hand up to their head, turns their head left then right.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M000611",
+      "caption": "a person stumbles one step directly to his left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "008124",
+      "caption": "a person stayed on the place and after kicked with right leg",
+      "side": "right",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M005559",
+      "caption": "a person who is standing with his hands by his sides takes one step forward and three steps to his left and stops.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    }
+  ],
+  "val": [
+    {
+      "id": "M006504",
+      "caption": "from a standstill position, a person seems to make the motion of throwing a ball with their left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000918",
+      "caption": "a person brings his right arm to his face.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001522",
+      "caption": "a person is standing. they throw with their left hand amd catch witg their right hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012696",
+      "caption": "a man starts from a standing position and seems to kick something with his right leg.",
+      "side": "right",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "005816",
+      "caption": "the person was pushed to the left but did not fall.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person was pushed to the right but did not fall."
+    },
+    {
+      "id": "M004616",
+      "caption": "a person walks with an odd gait, forward, and slightly to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M002891",
+      "caption": "a person carefully walks forwards, before lifting their left leg high over an obstacle, then their right leg, and walks forwards.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": true,
+      "mirror_caption": "a person carefully walks forwards, before lifting their right leg high over an obstacle, then their left leg, and walks forwards."
+    },
+    {
+      "id": "M001653",
+      "caption": "a person walks to the right and then in a counterclockwise circle.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002313",
+      "caption": "a person punches up with their right arm",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006589",
+      "caption": "a person raises their right hand to their head.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010863",
+      "caption": "the person was lifting a dumbbell with his right arm.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M006525",
+      "caption": "person raises their right arm that's bent at the elbow to start with",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M007770",
+      "caption": "a individual is standing still then crosses both their let and left arms together before resting their arms at their sides again.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M000557",
+      "caption": "a person lifts their right arm, returns it down, and walks backward.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "006807",
+      "caption": "a person grabbed something with right and left hand and put it somewhere",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "007587",
+      "caption": "a man walks forward, picks an object up with left hand, moves the object to the right side and then steps back.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M012220",
+      "caption": "the person picks an object up off the floor with their left hand",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person picks an object up off the floor with their right hand"
+    },
+    {
+      "id": "004801",
+      "caption": "a person gets nudged backwards on their left shoulder.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001634",
+      "caption": "a person steps forward with their left foot, and wipes across a surface with their left hand.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002891",
+      "caption": "a person carefully walks forwards, before lifting their right leg high over an obstacle, then their left leg, and walks forwards.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": true,
+      "mirror_caption": "a person carefully walks forwards, before lifting their left leg high over an obstacle, then their right leg, and walks forwards."
+    },
+    {
+      "id": "M004133",
+      "caption": "a persong takes five steps forward, begining and ending with their left leg.",
+      "side": "left",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011576",
+      "caption": "a person walks forward, then rapidly moves to the left, as though hit by something.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012220",
+      "caption": "the person picks an object up off the floor with their right hand",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person picks an object up off the floor with their left hand"
+    },
+    {
+      "id": "003741",
+      "caption": "a person walks forward diagonally and turns to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "001742",
+      "caption": "a person kicks with their right leg, does a jig with both feet, and slides forward and kicks with each foot.",
+      "side": "right",
+      "heuristic": "possible_moving",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "000516",
+      "caption": "a man steps to the right.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "004420",
+      "caption": "person walking forward slowly leading with the right foot.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011703",
+      "caption": "person waves with right hand above head",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "002147",
+      "caption": "the person walks backwards while looking right to left.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M011962",
+      "caption": "moving arms right and left slowly.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M010088",
+      "caption": "a person shakes their left arm and then stretches to the right side.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M004052",
+      "caption": "a stick figure does punching  moves starting with left arm.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003892",
+      "caption": "someone walks forward and places their left hand on a surface, leaning for support.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "012188",
+      "caption": "a person drags his left leg while crossing his right leg over it and then waivers crossing right over left and somewhat backwards.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013136",
+      "caption": "a person walking and then taking a left turn",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M001846",
+      "caption": "a person is waving his right arm.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M013171",
+      "caption": "the person brushes themselves off, walks to the right and t-poses.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "014290",
+      "caption": "the person stomping with his right foot.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person stomping with his left foot."
+    },
+    {
+      "id": "M014290",
+      "caption": "the person stomping with his left foot.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person stomping with his right foot."
+    },
+    {
+      "id": "011796",
+      "caption": "a person takes a steady step to the left side",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "003776",
+      "caption": "a person uses their right arm to swing a tennis racket.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M008469",
+      "caption": "a person is demonstrating how to gently throw an object with his left hand.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "013519",
+      "caption": "a person picks up a horizontal object from their front left side with both hands, and moves it to the front right side.",
+      "side": "left",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "005573",
+      "caption": "the sim is standing than kicks twice with their right foot, before doing a jumping back kick.",
+      "side": "right",
+      "heuristic": "possible_support",
+      "mirror_in_cache": false,
+      "mirror_caption": null
+    },
+    {
+      "id": "M005816",
+      "caption": "the person was pushed to the right but did not fall.",
+      "side": "right",
+      "heuristic": "ambiguous",
+      "mirror_in_cache": true,
+      "mirror_caption": "the person was pushed to the left but did not fall."
+    }
+  ]
+}
