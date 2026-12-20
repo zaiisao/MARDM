@@ -1,0 +1,287 @@
+{
+  "mode": "eval dropout disabled; fresh AdamW; no optimizer moments from P0",
+  "timesteps": {
+    "0": {
+      "losses": {
+        "native_mean": 0.0061850473284721375,
+        "native_sequence": 12.666976928710938,
+        "vlb_mean": 0.15575586259365082,
+        "canonical_vlb": 15949.400390625
+      },
+      "gradient_norms": {
+        "native": {
+          "other": 0.014014846841597633,
+          "contact_attention": 0.0014668715524446723,
+          "contact_embedding": 0.0046561527490851405,
+          "ordered_state": 0.0026343338433787666,
+          "diffusion_head": 0.08170619096189646
+        },
+        "vlb": {
+          "other": 604416.0575351001,
+          "contact_attention": 63261.53499659173,
+          "contact_embedding": 200805.14493865208,
+          "ordered_state": 113610.48911522211,
+          "diffusion_head": 3523729.8670750856
+        }
+      },
+      "cosine": {
+        "other": 1.0000001192092896,
+        "contact_attention": 1.0000001192092896,
+        "contact_embedding": 1.0,
+        "ordered_state": 1.0000001192092896,
+        "diffusion_head": 1.0000001192092896
+      }
+    },
+    "12": {
+      "losses": {
+        "native_mean": 0.024531761184334755,
+        "native_sequence": 50.241050720214844,
+        "vlb_mean": 0.011800759471952915,
+        "canonical_vlb": 1208.397705078125
+      },
+      "gradient_norms": {
+        "native": {
+          "other": 0.03791017945618324,
+          "contact_attention": 0.0018833632164086658,
+          "contact_embedding": 0.0051328745412135045,
+          "ordered_state": 0.0027868706885616,
+          "diffusion_head": 0.13236964953899422
+        },
+        "vlb": {
+          "other": 1867.3986913206172,
+          "contact_attention": 92.77167670062695,
+          "contact_embedding": 252.83779096238214,
+          "ordered_state": 137.27712720988438,
+          "diffusion_head": 6520.330935551616
+        }
+      },
+      "cosine": {
+        "other": 1.0000001192092896,
+        "contact_attention": 1.0,
+        "contact_embedding": 1.0000001192092896,
+        "ordered_state": 0.9999999403953552,
+        "diffusion_head": 1.0000001192092896
+      }
+    },
+    "25": {
+      "losses": {
+        "native_mean": 0.03150757774710655,
+        "native_sequence": 64.52751922607422,
+        "vlb_mean": 0.0018036901019513607,
+        "canonical_vlb": 184.6978759765625
+      },
+      "gradient_norms": {
+        "native": {
+          "other": 0.06740001058581042,
+          "contact_attention": 0.0024776224154632724,
+          "contact_embedding": 0.0036800675471320254,
+          "ordered_state": 0.0016369601851792999,
+          "diffusion_head": 0.16338785067698444
+        },
+        "vlb": {
+          "other": 395.09984940629045,
+          "contact_attention": 14.523859622232019,
+          "contact_embedding": 21.572613058753024,
+          "ordered_state": 9.595879930280107,
+          "diffusion_head": 957.7819636052966
+        }
+      },
+      "cosine": {
+        "other": 1.000000238418579,
+        "contact_attention": 1.0,
+        "contact_embedding": 1.0000001192092896,
+        "ordered_state": 1.0000001192092896,
+        "diffusion_head": 0.9999998807907104
+      }
+    },
+    "49": {
+      "losses": {
+        "native_mean": 0.034378912299871445,
+        "native_sequence": 70.40801239013672,
+        "vlb_mean": 1.6698657418601215e-05,
+        "canonical_vlb": 1.7099424600601196
+      },
+      "gradient_norms": {
+        "native": {
+          "other": 0.0850016118407415,
+          "contact_attention": 0.0032222772392398714,
+          "contact_embedding": 0.006214645095117405,
+          "ordered_state": 0.0029935897412455958,
+          "diffusion_head": 0.19715138094990328
+        },
+        "vlb": {
+          "other": 4.22659429193751,
+          "contact_attention": 0.16022353011829382,
+          "contact_embedding": 0.30901515312521044,
+          "ordered_state": 0.14885235587659842,
+          "diffusion_head": 9.803095262633295
+        }
+      },
+      "cosine": {
+        "other": 1.0000001192092896,
+        "contact_attention": 1.0,
+        "contact_embedding": 1.0,
+        "ordered_state": 1.0,
+        "diffusion_head": 1.0000001192092896
+      }
+    }
+  },
+  "updates": {
+    "native_mean": {
+      "update_cosine_vs_native": {
+        "other": 1.0,
+        "contact_attention": 1.0,
+        "contact_embedding": 1.0,
+        "ordered_state": 1.0,
+        "diffusion_head": 1.0
+      },
+      "update_cosine_vs_negative_gradient": {
+        "other": 0.20602117478847504,
+        "contact_attention": 0.32759132981300354,
+        "contact_embedding": 0.11786242574453354,
+        "ordered_state": 0.07844652235507965,
+        "diffusion_head": 0.1503889411687851
+      },
+      "loss": 0.034588005393743515,
+      "gradient_norms": {
+        "other": 0.5143016092996163,
+        "contact_attention": 0.011391337830216201,
+        "contact_embedding": 0.026410431139752485,
+        "ordered_state": 0.014440813193527307,
+        "diffusion_head": 0.2903757129687702
+      },
+      "unclipped_norm": 0.5914896726608276,
+      "clip_factor": 1.0,
+      "update_norms": {
+        "other": 0.22696961598424564,
+        "contact_attention": 0.09500617746327444,
+        "contact_embedding": 0.012240695614220365,
+        "ordered_state": 0.016496085231294522,
+        "diffusion_head": 0.7450165867629003
+      },
+      "validation_advantage": 6.717909127473831e-05
+    },
+    "native_sequence": {
+      "update_cosine_vs_native": {
+        "other": 0.9993773698806763,
+        "contact_attention": 0.9978325963020325,
+        "contact_embedding": 0.998866617679596,
+        "ordered_state": 0.9992328882217407,
+        "diffusion_head": 0.9990684390068054
+      },
+      "update_cosine_vs_negative_gradient": {
+        "other": 0.20346921682357788,
+        "contact_attention": 0.3158510625362396,
+        "contact_embedding": 0.11579878628253937,
+        "ordered_state": 0.07618797570466995,
+        "diffusion_head": 0.14743965864181519
+      },
+      "loss": 26.563587188720703,
+      "gradient_norms": {
+        "other": 394.98364890091176,
+        "contact_attention": 8.74854781814099,
+        "contact_embedding": 20.283213571566716,
+        "ordered_state": 11.090546167002925,
+        "diffusion_head": 223.00854908209428
+      },
+      "unclipped_norm": 454.2640686035156,
+      "clip_factor": 0.002201362751569079,
+      "update_norms": {
+        "other": 0.22985716581552673,
+        "contact_attention": 0.09875014807951338,
+        "contact_embedding": 0.012462919252992357,
+        "ordered_state": 0.017005919487607886,
+        "diffusion_head": 0.7610006470408833
+      },
+      "validation_advantage": 6.716465577483177e-05
+    },
+    "vlb_mean": {
+      "update_cosine_vs_native": {
+        "other": 0.1399095207452774,
+        "contact_attention": 0.35437554121017456,
+        "contact_embedding": 0.3768981397151947,
+        "ordered_state": 0.1033359169960022,
+        "diffusion_head": 0.19982364773750305
+      },
+      "update_cosine_vs_negative_gradient": {
+        "other": 0.28578293323516846,
+        "contact_attention": 0.3008430600166321,
+        "contact_embedding": 0.1404273957014084,
+        "ordered_state": 0.10958826541900635,
+        "diffusion_head": 0.1360643059015274
+      },
+      "loss": -0.030583804473280907,
+      "gradient_norms": {
+        "other": 2.9226667010583682,
+        "contact_attention": 0.18879022702309894,
+        "contact_embedding": 0.47954490294413854,
+        "ordered_state": 0.304083661760414,
+        "diffusion_head": 17.321668597794087
+      },
+      "unclipped_norm": 17.576696395874023,
+      "clip_factor": 0.056893512721465755,
+      "update_norms": {
+        "other": 0.22247499717523,
+        "contact_attention": 0.10251809742202678,
+        "contact_embedding": 0.012282768939897382,
+        "ordered_state": 0.017407123676783647,
+        "diffusion_head": 0.7405918916284181
+      },
+      "validation_advantage": 7.282709702849388e-05
+    },
+    "canonical_vlb": {
+      "update_cosine_vs_native": {
+        "other": 0.13990941643714905,
+        "contact_attention": 0.35437554121017456,
+        "contact_embedding": 0.3768980801105499,
+        "ordered_state": 0.10333588719367981,
+        "diffusion_head": 0.19982364773750305
+      },
+      "update_cosine_vs_negative_gradient": {
+        "other": 0.28578290343284607,
+        "contact_attention": 0.3008430600166321,
+        "contact_embedding": 0.14042744040489197,
+        "ordered_state": 0.10958825796842575,
+        "diffusion_head": 0.13606427609920502
+      },
+      "loss": -1174.41796875,
+      "gradient_norms": {
+        "other": 112230.4104252213,
+        "contact_attention": 7249.545426111482,
+        "contact_embedding": 18414.52815927095,
+        "ordered_state": 11676.814347779107,
+        "diffusion_head": 665152.134477901
+      },
+      "unclipped_norm": 674945.1875,
+      "clip_factor": 1.4816017930344899e-06,
+      "update_norms": {
+        "other": 0.22247499350297295,
+        "contact_attention": 0.10251809742424466,
+        "contact_embedding": 0.012282769110261927,
+        "ordered_state": 0.017407123676783647,
+        "diffusion_head": 0.740591896155141
+      },
+      "validation_advantage": 7.28280283510685e-05
+    }
+  },
+  "physical": {
+    "nll": -12.214790344238281,
+    "gradient_norms": {
+      "other": 299.8316154732237,
+      "contact_attention": 21.75574944841069,
+      "contact_embedding": 51.765733532618384,
+      "ordered_state": 28.650242074805874,
+      "diffusion_head": 2351.8994971838943
+    },
+    "estimator": "production differentiable_physics_proxy, full mask, DDIM t->0->clean",
+    "cosine_vs_native_t25": {
+      "other": 0.02324846014380455,
+      "contact_attention": 0.23936274647712708,
+      "contact_embedding": 0.6679444313049316,
+      "ordered_state": 0.46975088119506836,
+      "diffusion_head": -0.03577183932065964
+    }
+  },
+  "validation_advantage_before": 7.415562868118286e-05,
+  "seconds": 14.202388763427734
+}
