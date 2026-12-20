@@ -6,14 +6,18 @@
     "reason": "No independent real anatomical geometry or identifiable support identities."
   },
   "geometry_prior": {
-    "gate": "G2 PARTIAL",
+    "gate": "G2 FAIL",
     "status": "accepted_scoped",
-    "accepted": "P3 original for integrated generation; mean v1 accepted only for posterior consistency",
+    "accepted": "P3 original for integrated generation; mean v1 scoped to posterior consistency",
     "reason": "Mean KL dominates mismatch.",
     "evidence": "results/geometry_confirmation_A.json",
     "integration_status": "rejected_development",
     "integration_reason": "Penetration change upper CI 0.0111 m exceeds predeclared 0.01 m limit; retain original for generation.",
-    "downstream_evidence": "results/geometry_downstream_development.json"
+    "downstream_evidence": "results/geometry_downstream_development.json",
+    "scoped_acceptance": {
+      "checkpoint": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
+      "scope": "Prior/posterior consistency only"
+    }
   },
   "contact_posterior": {
     "gate": "G3 PARTIAL",
@@ -45,8 +49,8 @@
     "gate": "G6 FAIL",
     "status": "rejected_development",
     "accepted": "P0",
-    "reason": "Retimed adaptation failed native timing, event and movement screens.",
-    "evidence": "results/retimed_development.json"
+    "reason": "Neither context-only nor retimed adapter passed native generation gates.",
+    "evidence": "results/shared_noise_development.json"
   },
   "physical_likelihood": {
     "gate": "G7 PARTIAL",

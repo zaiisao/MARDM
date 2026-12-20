@@ -25,6 +25,10 @@ def main():
   ('Paired local','paired_local_development',('timing_response','event_error_s','stick_cm_s','swing_speed','text_cosine'))]:
   d=result(name)
   for k in keys:row(label+' · '+k,d['paired'][k])
+ for name in ('shared_noise_development',):
+  if (HERE/'results'/f'{name}.json').exists():
+   for k,v in result(name)['paired'].items():row('Shared noise · '+k,v)
+ for k,v in result('shared_noise_diagnostic_development')['paired']['49'].items():row('Shared noise t49 contrast · '+k,v)
  history=['| Repair | Decision | Evidence |','|---|---|---|']
  for x in ledger:history.append(f"| {x['repair']} | {x['decision']} | {x['evidence'].replace(str(HERE)+'/','')} |")
  local=result('paired_local_development')
@@ -44,8 +48,8 @@ The experiments do not establish anatomical accuracy, seven-state contact truth,
 | Geometry prior | G2 FAIL | Mean, covariance, downstream | Mean consistency only | FAIL integrated | Coverage and downstream penetration |
 | Contact posterior | G3 PARTIAL | Binary temperature | None | PARTIAL | Sliding and roll ambiguity, limited binary truth |
 | Contact prior | G4 PARTIAL | Joint, lag, relative phase | None | PARTIAL | Weak temporal and bilateral execution |
-| Diffusion | G5 PARTIAL | Three isolated timing/context fits | Optional reorder contract | PARTIAL | Teacher-forced response does not guarantee native execution |
-| Generation | G6 FAIL | Three native repair screens | None | FAIL | Feasible plan timing and sticking |
+| Diffusion | G5 PARTIAL | Five isolated timing/context fits | Optional reorder contract | PARTIAL | Teacher-forced response does not guarantee native execution |
+| Generation | G6 FAIL | Four native repair screens | None | FAIL | Feasible plan timing and sticking |
 | Physical factors | G7 PARTIAL | Reference review | None | PARTIAL | No independent calibrated observation noise |
 | Movement | G8 FAIL | Native movement screens | None | FAIL | Physical adherence with preserved movement |
 
@@ -63,7 +67,7 @@ The contact alternatives use normalized transition distributions. Same-time coup
 
 The single temperature was fitted on UnderPressure S1–S6 and screened on S7. Brier and F1 deteriorated. Binary loading is a cross-domain proxy with approximate landmark mapping. No seven-state calibration or independent anatomical truth is implied.
 
-The context-only adapter reduced masked MSE on the screened development hybrids at t=49 by """+fmt(result('generator_fit_diagnostic_development')['paired']['49'])+""" yet increased native sticking speed. Global retiming also failed to improve native timing. The paired-local intervention holds visible latent context, text, geometry, timestep and noise identical within each pair while changing a coherent masked target and its plan. Its native result is shown above. All generation screens use matched random streams, CFG=1 and native 18-pass/50-step sampling. Timing is a geometric proxy. These tests do not prove a unique cause of the remaining failure.
+The context-only adapter reduced masked MSE on the screened development hybrids at t=49 by """+fmt(result('generator_fit_diagnostic_development')['paired']['49'])+""" yet increased native sticking speed. Global retiming also failed to improve native timing. The paired-local intervention holds visible latent context, text, geometry, timestep and noise identical within each pair while changing a coherent masked target and its plan. Its native result is shown above. A calibrated contrast objective did not pass the paired development target gate. Its gradient calibration used eight training batches and a fixed coefficient. The native paired MSE decomposes into common-motion MSE and quarter-scaled difference MSE. At t=49 the common gradient was much larger than the difference gradient. A four-pair fixed-noise positive control increased projected gain from 0.0038 to 0.2713 after 300 steps. Sharing the noisy midpoint for both plans improved the held-out paired difference target, but native promotion still requires the full generation gate. The shared-noise candidate failed that gate. Its timing-response interval included zero, event error did not improve, and the text cosine lower bound crossed the non-inferiority margin. All generation screens use matched random streams, CFG=1 and native 18-pass/50-step sampling. Timing is a geometric proxy. These tests do not prove a unique cause of the remaining failure.
 
 ## Scoped fixes and regression
 
@@ -80,7 +84,7 @@ Optional hard pseudo reordering previously duplicated one foot key per token and
 
 ## Reproducibility
 
-The protocol and split manifests define the gates before confirmation. See `manifests/fits.json`, `manifests/screens.json`, `manifests/artifacts.json` and server case arrays for provenance. Historical 24-source results are regression evidence only. Confirmation A was used for the mean fit. B and C remain reserved because later development screens failed. The original baseline checkpoints were frozen. The one scoped production change is the optional reorder fix.
+The protocol and split manifests define the gates before confirmation. See `repair_ledger.json` for per-repair provenance and `manifests/fits.json`, `manifests/screens.json`, `manifests/artifacts.json` and server case arrays for provenance. Historical 24-source results are regression evidence only. Confirmation A was used for the mean fit. B and C remain reserved because later development screens failed. The original baseline checkpoints were frozen. The one scoped production change is the optional reorder fix.
 """
  (HERE/'REPORT.md').write_text(report)
  decisions=['# Repair decision history','', 'Decisions are listed in execution order. Rejected candidates never replace the integrated baseline.','',*history,'',

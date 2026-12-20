@@ -51,7 +51,7 @@ def main():
     decision='accepted_scoped' if accepted else 'rejected'
     iteration('geometry_mean_v1',decision,'results/geometry_confirmation_A.json')
     registry['geometry_prior'].update(status=decision,accepted=str(STORE/'geometry_mean_adapter.pt') if accepted else 'P3 original',
-      evidence='results/geometry_confirmation_A.json',gate='G2 PARTIAL' if accepted else 'G2 FAIL')
+      evidence='results/geometry_confirmation_A.json',gate='G2 FAIL')
   else:
    iteration('geometry_mean_v1','rejected_development','results/geometry_development.json')
    registry['geometry_prior'].update(status='rejected_development')
@@ -63,5 +63,9 @@ def main():
   run_queues(run,iteration,registry)
  finally:
   dump(HERE/'component_registry.json',registry);persist()
+ state['status']='completed_with_scoped_blockers' if not any(v['status'] in ('failed','timeout','budget_blocked','running') for v in state['stages'].values()) else 'partial'
+ state['ended']=time.time()
+ state['stop_reason']=('All justified bounded repairs screened. Independent anatomical and seven-state labels remain unavailable. No candidate passed native promotion.' if state['status']=='completed_with_scoped_blockers' else 'One or more stages failed or exhausted the budget. Inspect stage status and logs.')
+ persist()
  print('Repair loop pass complete. See repair_ledger.json and component_registry.json',flush=True)
 if __name__=='__main__':main()

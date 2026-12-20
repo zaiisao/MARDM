@@ -46,6 +46,9 @@ def run_queues(run,iteration,registry):
    reorder_scope='Optional hard pseudo reordering only; default generation unchanged.')
  from sensor_queue import run_sensor
  run_sensor(run,iteration,registry)
+ # Historical sources are regression evidence only.
+ if run('geo_historical_extract',['geometry.py','extract','--split','historical'],STORE/'geometry_historical.npz'):
+  run('geo_historical',['geometry.py','historical'],HERE/'results/geometry_historical.json')
  # A lagged interaction is distinct from a same-time pair potential.
  lagdev=HERE/'results/contact_lag_development.json'
  if run('lag_fit',['contact_lag.py','fit'],STORE/'contact_lag_fit.json') and run(
@@ -74,7 +77,9 @@ def run_queues(run,iteration,registry):
     accept=geodown(read(HERE/'results/geometry_downstream_confirmation_B.json'))
     iteration('geometry_mean_integration','accepted_scoped' if accept else 'rejected','results/geometry_downstream_confirmation_B.json')
     registry['geometry_prior']['integration_status']='accepted_scoped' if accept else 'rejected'
-  else:iteration('geometry_mean_integration','rejected_development','results/geometry_downstream_development.json')
+  else:
+   iteration('geometry_mean_integration','rejected_development','results/geometry_downstream_development.json')
+   registry['geometry_prior'].update(accepted='P3 original for integrated generation; mean v1 scoped to posterior consistency',integration_status='rejected_development')
  run_phase(run,iteration,registry)
  run_generator(run,iteration,registry)
  run_retimed(run,iteration,registry)
@@ -108,6 +113,15 @@ def run_generator(run,iteration,registry):
   registry['diffusion'].update(status='rejected_development')
   registry['movement'].update(status='no_promoted_generator')
   return
+ def regression_gate(v):
+  p=v['paired'];m=v['movement_margin']
+  return (p['stick_cm_s']['ci95'][1]<=5 and p['penetration_max_m']['ci95'][1]<=.01 and
+   p['text_cosine']['ci95'][0]>=-.02 and all(x['mean']>=0 for x in m.values()))
+ if not all(run('generator_reg_'+split,['generator_regression.py',split],HERE/f'results/generator_regression_{split}.json',7200)
+    for split in ('historical','development')):return
+ if not all(regression_gate(read(HERE/f'results/generator_regression_{split}.json')) for split in ('historical','development')):
+  iteration('context_adapter_v1','rejected_regression','results/generator_regression_development.json')
+  registry['generation'].update(status='rejected_regression',accepted='P0');return
  if run('generator_confirm',['generator_eval.py','confirmation_C'],HERE/'results/generator_confirmation_C.json',14400):
   accept=gate(read(HERE/'results/generator_confirmation_C.json'))
   decision='accepted_scoped' if accept else 'rejected'
@@ -200,8 +214,20 @@ def run_contrast(run,iteration,registry):
     q['penetration_max_m']['ci95'][1]<=.01 and q['text_cosine']['ci95'][0]>=-.02 and all(x['mean']>=0 for x in m.values()))
    if not good:iteration('contrast_adapter_v4','rejected_development','results/contrast_development.json')
    else:
-    iteration('contrast_adapter_v4','inconclusive','Native development passed. Historical and confirmation validation remain required.')
-    registry['generation']['status']='confirmation_required'
+    if not run('contrast_hist',['contrast_eval.py','historical'],HERE/'results/contrast_historical.json',7200):return
+    h=read(HERE/'results/contrast_historical.json');q=h['paired'];m=h['movement_margin']
+    if not (q['timing_response']['n']>=12 and q['timing_response']['ci95'][0]>0 and
+     q['event_error_s']['ci95'][1]<0 and q['stick_cm_s']['ci95'][1]<=5 and q['penetration_max_m']['ci95'][1]<=.01 and
+     q['text_cosine']['ci95'][0]>=-.02 and all(x['mean']>=0 for x in m.values())):
+     iteration('contrast_adapter_v4','rejected_regression','results/contrast_historical.json');return
+    if run('contrast_confirm',['contrast_eval.py','confirmation_C'],HERE/'results/contrast_confirmation_C.json',14400):
+     h=read(HERE/'results/contrast_confirmation_C.json');q=h['paired'];m=h['movement_margin']
+     accept=(q['timing_response']['n']>=12 and q['timing_response']['ci95'][0]>0 and
+      q['event_error_s']['ci95'][1]<0 and q['stick_cm_s']['ci95'][1]<=5 and q['penetration_max_m']['ci95'][1]<=.01 and
+      q['text_cosine']['ci95'][0]>=-.02 and all(x['mean']>=0 for x in m.values()))
+     iteration('contrast_adapter_v4','accepted_scoped' if accept else 'rejected','results/contrast_confirmation_C.json')
+     registry['generation'].update(status='accepted_scoped' if accept else 'rejected',
+       accepted=str(STORE/'contrast_delta.pt') if accept else 'P0')
     return
  else:
   iteration('contrast_adapter_v4','rejected_development','results/contrast_diagnostic_development.json')

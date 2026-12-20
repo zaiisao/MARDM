@@ -392,3 +392,20 @@ issue is closed by the smoke tests alone.
 ## Component validation evidence — research/component-validation-pipeline
 
 The frozen component campaign adds source-clustered evidence without closing existing issues. See research/component_validation_pipeline/REPORT.md and gate_status.json. Correct-text posterior-path advantage is 0.012 [0.006, 0.018] nats/frame, and geometry prior coverage is 39.4%. The separate UnderPressure binary loading screen adds cross-domain evidence for contact inference without resolving seven-state semantics. CC-01 remains scoped to its historical continuation; CC-02 gains paired teacher-forcing evidence, and CC-03 retains the execution gap. PE-01–04 gain fixed-plan speed, clearance and distribution screens. PE-05 remains limited by the inactive penetration likelihood. CP-01–03 retain independent-label and geometry caveats. LO-06–07 retain the virtual-likelihood distinction. TE-01 gains native trace evidence without a controlled training-term attribution. Fixed-plan residuals, movement and CFG contrasts are reported separately from re-inferred states.
+
+<!-- component-repair-loop:start -->
+## Component repair loop — scoped evidence
+
+Existing issue IDs and closure criteria remain unchanged. See [repair report](research/component_repair_loop/REPORT.md) for effect sizes, uncertainty and promotion decisions.
+
+| Issues | Evidence and disposition |
+|---|---|
+| CC-01–04 | Context, global retiming, paired-local and shared-noise candidates require native timing and laterality validation. The optional hard-reorder key and position defect was fixed under its own synthetic contract. No native conditioning closure. |
+| CP-01–03 | Joint, lagged and relative-phase prior candidates did not pass development. Binary temperature worsened F1 and Brier on S7. Ground reference and seven-state truth remain unresolved. |
+| PE-01–04 | Native sticking and event behavior remain unvalidated for promotion. Geometry mean correction improved posterior consistency but failed the integrated penetration screen. No physical gate closure. |
+| LO-04, LO-06–07 | Paired gradient allocation and shared-input controls identify a limited conditional training signal. No claim of a fundamental objective incompatibility. |
+| MR-01, MR-04 | The native AE and root–foot cancellation remain separate from geometry-prior consistency. No AE changes. |
+| TE-01, TE-04, TE-06 | Teacher-forced contrast improvements do not establish native execution. Fixed supplied plans and independent held-out checks remain required. Optional reorder tests preserve native valid-query parity. |
+
+The original P0/P3 configuration remains the integrated baseline. The geometry mean adapter is accepted only for prior/posterior consistency. The optional reorder fix is scoped to hard pseudo reordering.
+<!-- component-repair-loop:end -->

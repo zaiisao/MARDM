@@ -1,0 +1,42 @@
+{
+  "G1": {
+    "initial": "PARTIAL",
+    "current": "PARTIAL",
+    "note": "No independent anatomy labels. No posterior promotion."
+  },
+  "G2": {
+    "initial": "FAIL",
+    "current": "FAIL",
+    "note": "Mean consistency improved on A, but native penetration screen failed. Integrated baseline retained."
+  },
+  "G3": {
+    "initial": "PARTIAL",
+    "current": "PARTIAL",
+    "note": "Binary temperature rejected on S7. Seven-state truth unavailable."
+  },
+  "G4": {
+    "initial": "PARTIAL",
+    "current": "PARTIAL",
+    "note": "Joint, lag and relative-phase corrections failed development gates."
+  },
+  "G5": {
+    "initial": "PARTIAL",
+    "current": "PARTIAL",
+    "note": "Optional reorder contract fixed. Native timing repair not established."
+  },
+  "G6": {
+    "initial": "FAIL",
+    "current": "FAIL",
+    "note": "All isolated generator candidates failed native development gates."
+  },
+  "G7": {
+    "initial": "PARTIAL",
+    "current": "PARTIAL",
+    "note": "Physical factors unchanged. Independent calibrated noise evidence unavailable."
+  },
+  "G8": {
+    "initial": "FAIL",
+    "current": "FAIL",
+    "note": "Native movement-preserving generation remains unestablished."
+  }
+}

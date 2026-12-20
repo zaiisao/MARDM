@@ -1,0 +1,26 @@
+{
+  "generator_train": {
+    "total": 256,
+    "accepted": 87
+  },
+  "generator_development": {
+    "total": 64,
+    "accepted": 12
+  },
+  "retimed_train": {
+    "total": 1024,
+    "accepted": 974
+  },
+  "retimed_development": {
+    "total": 256,
+    "accepted": 248
+  },
+  "paired_local_train": {
+    "total": 512,
+    "accepted": 199
+  },
+  "paired_local_development": {
+    "total": 128,
+    "accepted": 50
+  }
+}

@@ -2,56 +2,197 @@
   {
     "repair": "geometry_mean_v1",
     "decision": "accepted_scoped",
-    "evidence": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_confirmation_A.json"
+    "evidence": "results/geometry_confirmation_A.json",
+    "target": "Prior mean mismatch",
+    "implementation": "geometry.py and repairs/geometry_mean.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#geometry_fit",
+    "development": "results/geometry_development.json",
+    "confirmation": "results/geometry_confirmation_A.json",
+    "decision_reason": "Scoped posterior consistency only. Integration was subsequently rejected.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "bilateral_prior_v1",
     "decision": "rejected_development",
-    "evidence": "results/contact_development.json"
+    "evidence": "results/contact_development.json",
+    "target": "Missing simultaneous bilateral interaction",
+    "implementation": "contact_prior.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#contact_fit",
+    "development": "results/contact_development.json",
+    "confirmation": null,
+    "decision_reason": "No improvement over the independently calibrated control.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "binary_temperature_v1",
     "decision": "rejected_development",
-    "evidence": "results/sensor_development.json"
+    "evidence": "results/sensor_development.json",
+    "target": "Possible overconcentration of loading posterior",
+    "implementation": "sensor_calibration.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#sensor_fit",
+    "development": "results/sensor_development.json",
+    "confirmation": null,
+    "decision_reason": "F1 and Brier worsened on S7. No seven-state labels were used.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "aligned_reorder_v1",
     "decision": "accepted_scoped",
-    "evidence": "diagnostics/test_contact_reorder.py"
+    "evidence": "diagnostics/test_contact_reorder.py",
+    "target": "Duplicate foot keys and misaligned neighborhoods under optional reordering",
+    "implementation": "models/MARDM.py and models/contact_conditioning.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": null,
+    "development": "diagnostics/test_contact_reorder.py",
+    "confirmation": null,
+    "decision_reason": "Scoped synthetic permutation and native valid-query parity passed.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "geometry_covariance_v2",
     "decision": "rejected_development",
-    "evidence": "results/geometry_cov_development.json"
+    "evidence": "results/geometry_cov_development.json",
+    "target": "Residual prior covariance mismatch",
+    "implementation": "geometry_covariance.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#geometry_cov_fit",
+    "development": "results/geometry_cov_development.json",
+    "confirmation": null,
+    "decision_reason": "Coverage improved while physical log-partition and invalid fraction deteriorated.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "geometry_mean_integration",
     "decision": "rejected_development",
-    "evidence": "results/geometry_downstream_development.json"
+    "evidence": "results/geometry_downstream_development.json",
+    "target": "Native effects of the mean correction",
+    "implementation": "geometry_downstream.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": null,
+    "development": "results/geometry_downstream_development.json",
+    "confirmation": null,
+    "decision_reason": "Penetration upper confidence bound exceeded the 0.01 m margin.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "cross_lag_prior_v1",
     "decision": "rejected_development",
-    "evidence": "results/contact_lag_development.json"
+    "evidence": "results/contact_lag_development.json",
+    "target": "Missing previous opposite-foot state",
+    "implementation": "contact_lag.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#contact_lag_fit",
+    "development": "results/contact_lag_development.json",
+    "confirmation": null,
+    "decision_reason": "No improvement over independent calibration or alternation control.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "context_adapter_v1",
     "decision": "rejected_development",
-    "evidence": "results/generator_development.json"
+    "evidence": "results/generator_development.json",
+    "target": "Generated visible-context mismatch",
+    "implementation": "generator.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#generator_fit",
+    "development": "results/generator_development.json",
+    "confirmation": null,
+    "decision_reason": "Masked hybrid MSE improved slightly. Native timing and sticking failed.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "context_adapter_native_regression",
     "decision": "rejected",
-    "evidence": "results/generator_regression_development.json"
+    "evidence": "results/generator_regression_development.json",
+    "target": "Recorded-caption regression for context adapter",
+    "implementation": "generator_regression.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#generator_fit",
+    "development": "results/generator_regression_development.json",
+    "confirmation": null,
+    "decision_reason": "Sticking and episode displacement worsened on development. Historical panel also worsened.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "retimed_adapter_v2",
     "decision": "rejected_development",
-    "evidence": "results/retimed_development.json"
+    "evidence": "results/retimed_development.json",
+    "target": "Timing variations correlated with visible context",
+    "implementation": "retimed.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#retimed_fit",
+    "development": "results/retimed_development.json",
+    "confirmation": null,
+    "decision_reason": "Native timing and swing screens failed.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   },
   {
     "repair": "relative_phase_prior_v1",
     "decision": "rejected_development",
-    "evidence": "results/contact_phase_development.json"
+    "evidence": "results/contact_phase_development.json",
+    "target": "No per-sequence length input in prior",
+    "implementation": "contact_phase.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#contact_phase_fit",
+    "development": "results/contact_phase_development.json",
+    "confirmation": null,
+    "decision_reason": "No score or phase-occupancy gain over constant calibration.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "paired_local_v3",
+    "decision": "rejected_development",
+    "evidence": "results/paired_local_development.json",
+    "target": "Visible context confounds timing interventions",
+    "implementation": "paired_local.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#paired_local_fit",
+    "development": "results/paired_local_development.json",
+    "confirmation": null,
+    "decision_reason": "Identical visible context did not establish native timing or event improvement.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "contrast_adapter_v4",
+    "decision": "rejected_development",
+    "evidence": "results/contrast_diagnostic_development.json",
+    "target": "Weak differential gradient under paired native MSE",
+    "implementation": "contrast_fit.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#contrast_fit",
+    "development": "results/contrast_diagnostic_development.json",
+    "confirmation": null,
+    "decision_reason": "Train-calibrated contrast weighting failed held-out difference MSE and gain gates.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
+  },
+  {
+    "repair": "shared_noise_adapter_v5",
+    "decision": "rejected_development",
+    "evidence": "results/shared_noise_development.json",
+    "target": "Individually noised targets confound a same-input plan contrast",
+    "implementation": "shared_noise_fit.py",
+    "starting_point": "Frozen P0/P3 and original AE unless noted in protocol",
+    "fit_manifest": "manifests/fits.json#shared_noise_fit",
+    "development": "results/shared_noise_diagnostic_development.json",
+    "confirmation": "results/shared_noise_development.json",
+    "decision_reason": "Paired target improved, but native timing, event error and text confidence failed. No promotion.",
+    "configuration": "protocol.json",
+    "rollback": "Original integrated P0/P3 retained"
   }
 ]

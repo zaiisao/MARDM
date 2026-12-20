@@ -1,0 +1,660 @@
+{
+  "server_root": "/disk3/jaehoon/component_repair_loop_20261220",
+  "files": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_development.npz",
+      "bytes": 8936121,
+      "sha256": "94c4e05ec0961cce7e3d80536dfc1d1b67e0ee3c40d25aed05023252b8e5f996"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_development_cases.json",
+      "bytes": 113580,
+      "sha256": "8b06b901778fc58c75fbd43ac3de6bc5339cd551600a21002e6f5b26e9cd2863"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_fit.json",
+      "bytes": 212,
+      "sha256": "7511d0ed5ceeb99de784e0292896124f6757f2018a39f2a284dd96104ae28604"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_lag.pt",
+      "bytes": 2736,
+      "sha256": "30dbf50674d8bc2b1e4132dfc9928143ce6fd03b88d85ddbc189f34edb2c1611"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_lag_development_cases.json",
+      "bytes": 89229,
+      "sha256": "af9738278f73e9eb51553357aa93cba1def802282c8b0f9c6e929e5c72a87ac5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_lag_fit.json",
+      "bytes": 164,
+      "sha256": "c3f83a1b34ed9c048e79c4a6b20fd06a4a9422c0c612f5d1b0b9c821a346a894"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_pair_potential.pt",
+      "bytes": 2632,
+      "sha256": "fd82bd460ddde0954e30b902c706964fdb40224ae3057bc16b7693e1d04de111"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_phase.pt",
+      "bytes": 4288,
+      "sha256": "2364a85efd72d09777a98da593177d1a9e77e7d016b7789f56b071d1d4aaa3c3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_phase_development_cases.json",
+      "bytes": 14020,
+      "sha256": "9b44f0b062bb37067462a5322f6650a12ad7bcb16174044024699fcb6fb45a05"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_phase_fit.json",
+      "bytes": 160,
+      "sha256": "e9d69c6ca74c5a0e499c459f6d726faeaf36cbe47bf4a38c4ac7ff6e24cb9405"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contact_train.npz",
+      "bytes": 35738083,
+      "sha256": "45825f9e35f9f2fa5a5e1123e06b2c68cca289de689f9f65a44e6d841a291581"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contrast_delta.pt",
+      "bytes": 21855734,
+      "sha256": "fc2724e5417aaa40944e2518f36057d315000f2b55cf5af1edeceb671517cd9e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contrast_diagnostic_development_cases.json",
+      "bytes": 47697,
+      "sha256": "8f2c2e15788a8ca749d847e6f51882926566fdbedf27aaaaf885be47c724b52b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contrast_diagnostic_train_cases.json",
+      "bytes": 189959,
+      "sha256": "f90da0c66313a249cc97f83ef57303ca18e8c54768bacf6ed0cdd218f5af5ed7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/contrast_fit.json",
+      "bytes": 21800,
+      "sha256": "f87d6121fbb36bffccd44c2c9a91694d88777e868982718c2eecc77c25a8bd12"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_contact_delta.pt",
+      "bytes": 21855987,
+      "sha256": "2415077a66ef3b48b62274bb79b493c55a7529b4f641dff1abdf5753d1d4254c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_development.npz",
+      "bytes": 1121862,
+      "sha256": "b163b1447345c760967389ef94fe8d14d99c38eedb198dc8585f6c65a9e84c99"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_development_cases.json",
+      "bytes": 16139,
+      "sha256": "8f606243f6669fb8533ed7ebfd3e0f72b94ebbf3ba0438c733f977878a6f003b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_development_screen.json",
+      "bytes": 152772,
+      "sha256": "d65cf22eb5ca8992d79d1059fe0ff3ef08a6782f3579e3c18aee32224c9301e6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_fit.json",
+      "bytes": 1629,
+      "sha256": "9de2f781d2af45010a2eb5bd80f27a4c9f177d36059391b8108d6494c42dac1f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_fit_diagnostic_development_cases.json",
+      "bytes": 3370,
+      "sha256": "0980ba7acb18b739cb525a03e81a164c42430b48e25a18058b9d401e8693a4b2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_fit_diagnostic_train_cases.json",
+      "bytes": 24364,
+      "sha256": "83e44f1465617ddd95d619225152c360a6052fe6f53d423e6f765518bcc54341"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_development_2415077a66ef/0000.json",
+      "bytes": 5206,
+      "sha256": "a374e50eb3e494c927ff1aa0e8a28dfbff229aa4aa87fad3d6aa18488627f73f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_development_2415077a66ef/0004.json",
+      "bytes": 5093,
+      "sha256": "daaf436b8e8591494a3ef2d867a5a35cd1e90aa2b423943a2f23b785b25140de"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_development_2415077a66ef/0008.json",
+      "bytes": 5087,
+      "sha256": "e433372fd1e634340ffe8314e654964a5793b9d23c336a14b3544597870a0efd"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_development_2415077a66ef/0012.json",
+      "bytes": 4885,
+      "sha256": "9ca3f14dfeced9efee0da87139d405a3d591173628cf0de619c0897374853aad"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_development_2415077a66ef/0016.json",
+      "bytes": 5036,
+      "sha256": "5fee42c3c5ad3136ed3d56ae214f2c77adc6e81fd7cd633bf7f24e602e5a2d73"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_development_2415077a66ef/0020.json",
+      "bytes": 5045,
+      "sha256": "5ef85f5703a362d1c2177ce49954f74d2db29dfed37bf7957bbdd0ed9f1b8123"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_historical_2415077a66ef/0000.json",
+      "bytes": 5017,
+      "sha256": "a23e0325572c6860f2b5332294a146522936b4f5f1ec9e9629e713a5326d7c06"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_historical_2415077a66ef/0004.json",
+      "bytes": 5201,
+      "sha256": "b93a4f4afd10aff18ce641131a33049dc58e09802ee7150fb18a2945990b6a6a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_historical_2415077a66ef/0008.json",
+      "bytes": 5250,
+      "sha256": "5c0b98aaef7a284f2efe67b3ad412efc10bd66cdf4cdf88feeda364d279fb67a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_historical_2415077a66ef/0012.json",
+      "bytes": 5077,
+      "sha256": "d6540718247a309ee55d1e040cecafecb1ab7eca79458db30d79fe4401a1f2c1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_historical_2415077a66ef/0016.json",
+      "bytes": 5178,
+      "sha256": "631f36bd5d0015f282ecd941221caa50c1215f5305cdde99ea4005eb72ecec05"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_batches_historical_2415077a66ef/0020.json",
+      "bytes": 5196,
+      "sha256": "1e579fdfce162ed61a2dd153cf588f2a3850a2bf3d9d68d60cdd1f5c20e2be4f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_development_cases.json",
+      "bytes": 30337,
+      "sha256": "2f405e309164731b1b7fdd57d26ed8e913fc2f05734c4ee9dfe20cf41b1520d7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_regression_historical_cases.json",
+      "bytes": 30904,
+      "sha256": "84c549cb7d77a8bc207740b5060a154677b02aa17e3141dd74ce7189127a5b4b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_train.npz",
+      "bytes": 8120339,
+      "sha256": "4ce1c5b7be6d456ba1f927ebc0bf1b38ce0c392bd8f26b9c24a0c3b484371ac7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/generator_train_screen.json",
+      "bytes": 607933,
+      "sha256": "396c570c0d398db9ac61aea9fd23396deff9d68633a42381355ea68fdaffc616"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_confirmation_A.npz",
+      "bytes": 221399,
+      "sha256": "4eb220ed129cb41d4cfaf268db7c79440fb42c85f1f7e7917a0ba6fb3e94912f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_confirmation_A_cases.json",
+      "bytes": 47950,
+      "sha256": "05c847f396a263a4db80e1c7f2b93a5f1f50107e7fb9ce29037e5ed0a1368072"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_cov_development_cases.json",
+      "bytes": 38364,
+      "sha256": "c39bdcc1db22ef1ba4dae9055485e8456edc6ad110b9b4c1ec497f8598c8e462"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_cov_fit.json",
+      "bytes": 1997,
+      "sha256": "8643b841f1e3877ce024e6e63b250219605bc17778721be99b0cbbd4a41d657d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_covariance_adapter.pt",
+      "bytes": 1600,
+      "sha256": "d3cea9eac124d6b49d6afbf40df101149355ae18d2516e4f8f824a49183ebe36"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_development.npz",
+      "bytes": 221742,
+      "sha256": "71fe4f877f2debd11f889aeef1f5e381846b862da80b0af8ea43f8a309812625"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_development_cases.json",
+      "bytes": 47910,
+      "sha256": "087d24689476ad73545aa92a54843724e86e6af15fc73add2780862fc0d7a633"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_downstream_development_cases.json",
+      "bytes": 77516,
+      "sha256": "803a66a928133e4623a92c48794a1843a13a218ceadc424db8091440522715da"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_fit.json",
+      "bytes": 338,
+      "sha256": "5ec398f66ccd104f1276555c5d9a27546b7504838ca6310d910861e4e35f9df0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_historical.npz",
+      "bytes": 43099,
+      "sha256": "992b294de665a73ec3706d975de2a8e385c5d999c2f9e1710e59a1d60feaa6f4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_historical_cases.json",
+      "bytes": 8962,
+      "sha256": "b2adb65397bcb858385e8feef4d05fbf219dadc7ed8fdd13d8daa3c55e907d0c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_mean_adapter.pt",
+      "bytes": 25826,
+      "sha256": "d9e91bf4466f64b5dbb7115d4e865f45ffb8ec01478b13faf3df94350788b7e0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/geometry_train.npz",
+      "bytes": 3522370,
+      "sha256": "ac8c2d1fdc8c6b83c7205d50919c61e0f19c0054ddc84159b27bf1e74b03393a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_contrast.log",
+      "bytes": 142,
+      "sha256": "a33c0608a69accb1d7683c44f9d78ec02b6ff80edd819aa9a2bae0da2b15b9e5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_contrast_diag.log",
+      "bytes": 1517,
+      "sha256": "954195cdd07216ccd3d0346557223e44c7bd2d957b9a56602fdcf02ddd54da85"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_fit_diag.log",
+      "bytes": 852,
+      "sha256": "54a95ccc827b796358b268a833af77c6e85019783c936a4180a7506e7b49d49a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_gen_reg.log",
+      "bytes": 2806,
+      "sha256": "a5fb8fc8ef9e97f3447592c4a68ee283c84d22f7e2fcc548a5704a932a2a9288"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_generator.log",
+      "bytes": 284,
+      "sha256": "49e2b72f1bbffc6f1fd687dc62bc8800c7b37785ac6149df65020b8750ad05e4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_generator_eval.log",
+      "bytes": 1286,
+      "sha256": "9e98ddf0680a08aef65eef19a07d795cba49badfe101deedccac7943487689e4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_generator_fit.log",
+      "bytes": 327,
+      "sha256": "7eaceb9a3f411c54309a1b021d84ac0a5f7a87e1c9dd2dfa59d7f7c1ca4ca81c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_geo_down.log",
+      "bytes": 1184,
+      "sha256": "fb0c419188020d566b696e26e6f36ad79dffba6dec7e6a1b9bbb556b647b0e46"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_geo_hist.log",
+      "bytes": 512,
+      "sha256": "297f98af143d6119571814165772d00ab54177d04d16842a837d704f53b92833"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_local.log",
+      "bytes": 329,
+      "sha256": "112a034bd343f8cdc714a6686240448b39c973e5a2ba582ab852d480c3106102"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_local_eval.log",
+      "bytes": 1417,
+      "sha256": "c4dde48509219dfa74928a68ecb232139b5a0069b4386e01173aae553fb3c60f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_pair_diag.log",
+      "bytes": 1669,
+      "sha256": "76167057ff0b67f785f59298875f45714008e1e451bd87304bfb9c6d341a4e20"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_pair_grad.log",
+      "bytes": 1416,
+      "sha256": "b68be5482a8f030375ce454b634c6ba1bd0f2f84aba9f1653669ce4f784f99cc"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_phase.log",
+      "bytes": 1073,
+      "sha256": "72cf1848eb5178fc3b871e337e2813bb4130ec095bfe69a9ad0dc563cba4e9b5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_phase_eval.log",
+      "bytes": 816,
+      "sha256": "b1845451c456e1b72dcd87d5580720bc4f84cf02870a13ae7e4e9d05a1b38133"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_positive.log",
+      "bytes": 612,
+      "sha256": "6722d7364aba778c92c150f3c3e2e7950d7fe6b9c6e72c2596599f6152e5426b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_regression_tests.log",
+      "bytes": 3867,
+      "sha256": "ac1681bfe8ee0dcce975cbf50accd5c71120aaa5b8b3b0393c5706fe585ccb04"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_retime.log",
+      "bytes": 544,
+      "sha256": "fc70c39dfe9d69ceedc5a2bfdbaba6bc792c16059b0e09ae66b2b3423e5de715"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_retime_eval.log",
+      "bytes": 1423,
+      "sha256": "0ab9b100d692e59f4488eb4cc672c43065e1870786ab6b363da4e63ac809a29c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_shared.log",
+      "bytes": 1657,
+      "sha256": "24e6f1876a33248a8a6e77b42921485f13eb8741c1488d4adb72680f2a4d3fad"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/logs/repair_shared_native.log",
+      "bytes": 1422,
+      "sha256": "c57025be22f68fa6a0937f5685ea02e4d24eedf94121f663d3bae355886f3930"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_diagnostic_development_cases.json",
+      "bytes": 47727,
+      "sha256": "4a4937e8a1621c34f061eef1e7ec486544d6c20e95a3fc1857f364b553de51bb"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_diagnostic_train_cases.json",
+      "bytes": 190031,
+      "sha256": "6f7fbcd697f1e78baeb4581827a415969dc369aefa945111edb2dd2b7306e31a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_gradient_cases.json",
+      "bytes": 4191,
+      "sha256": "8fde8b60e90f486b9343e455f91d25e326e41ce982a2c6b2064597a6b17a0662"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_delta.pt",
+      "bytes": 21855818,
+      "sha256": "ff34b32c83ce9ba3c4a9e80d6061d06a82b54713a5f8015e437c1f5f52300516"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_development.npz",
+      "bytes": 11651327,
+      "sha256": "95bbcd1ef8d2267be1fb25f15b9fa1bcb1bfc6a8bf1ec57c568aa93961ff8e2b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_development_cases.json",
+      "bytes": 15142,
+      "sha256": "d1a9c049a521861b8288089346f477abba37de4301c2a2eee0c2d4af7d97f61e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_development_screen.json",
+      "bytes": 16036,
+      "sha256": "ee9675cfd8f8fe608c70aa9a63a93acd7057041ba842297ce4c8192fad28b166"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_eval_batches_development_ff34b32c83ce/0000.json",
+      "bytes": 2690,
+      "sha256": "5f8e32454c2aa32ad6fd4f2d07c666be0aebeca0f8dc781438ce2855ac349822"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_eval_batches_development_ff34b32c83ce/0004.json",
+      "bytes": 2484,
+      "sha256": "1363e6ce4e6b44b9c5b557b60dcd8f08374be2db01bc3ce78198f968ce19f899"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_eval_batches_development_ff34b32c83ce/0008.json",
+      "bytes": 2513,
+      "sha256": "b5afc84e48c1605167e83d459b57fe4b18011c630ddf99647f7c236cae400d80"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_eval_batches_development_ff34b32c83ce/0012.json",
+      "bytes": 2438,
+      "sha256": "32d1f1005cc2f318912f43c22a9e9b376f6fd58d763c2115e410c53e1208cfe3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_eval_batches_development_ff34b32c83ce/0016.json",
+      "bytes": 2512,
+      "sha256": "d1f601b9cc91ba9b30895f0b9db3ff62e07f0f97a559622cd097f2b41b71e3e2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_eval_batches_development_ff34b32c83ce/0020.json",
+      "bytes": 2520,
+      "sha256": "4a9680a15453cbe81ef36bae1b9f176326f30a9f3c613ee46c95f80e6d971bee"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_fit.json",
+      "bytes": 9017,
+      "sha256": "858902f493569cb45c8fe7d76a10a9e0272ab932302f5c12971d3edc6b013501"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_train.npz",
+      "bytes": 46831240,
+      "sha256": "ede1c9f0f093aa89e3d298abf359ba2064e3f364c6f86a9cde74cf016d9939ef"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_train_screen.json",
+      "bytes": 64191,
+      "sha256": "3f170abc8d81b4c3ee2ac3065f535102484cea333a6286936acc803bbeeb8d04"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/reorder_test.json",
+      "bytes": 135,
+      "sha256": "f61d52760c63a6daa176c5e09a6dab466c01ae56294e5c7999ed20cd7d88400f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/reorder_test.log",
+      "bytes": 30,
+      "sha256": "eea728b5fc15f64b1b29de631d4a5b8c4d83c59fff32ce577c32c2271f434232"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_contact_delta.pt",
+      "bytes": 21855881,
+      "sha256": "278d33c4a6a6bcb900d4b44ba012785dd52456ca05a5840b5a4beada07fafdb9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_contract.json",
+      "bytes": 104,
+      "sha256": "2d14b199a6cf43cc763a2cbd31f790c160ff498991b7e71608398625b715bc4b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_development.npz",
+      "bytes": 23214477,
+      "sha256": "0f3c743263c5a885db4248446a348def9585df95939de46eb069936e872f3c1e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_development_cases.json",
+      "bytes": 15161,
+      "sha256": "893f9f69ab19df1d749a582b2ea740c8677f245720747a6174916590e1434afb"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_development_screen.json",
+      "bytes": 41017,
+      "sha256": "6dce0753eaffa6d99dfea6b49e3da0da2bd785f58451624fe5a615b4aaa4c4dd"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_eval_batches_development_278d33c4a6a6/0000.json",
+      "bytes": 2659,
+      "sha256": "30ef6ae14e6070def4cff17cea06d9be13fb1f7409940da7c5025b76a2b50b3c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_eval_batches_development_278d33c4a6a6/0004.json",
+      "bytes": 2486,
+      "sha256": "4597996fcac891dd3e8c51aa2088bf56b19a6fe42bb969b4aaf2d323b680c77d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_eval_batches_development_278d33c4a6a6/0008.json",
+      "bytes": 2550,
+      "sha256": "9b035c1ad85a513e718c569cb4d69e1b3edbd6c340a9e59725b8836f71155176"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_eval_batches_development_278d33c4a6a6/0012.json",
+      "bytes": 2435,
+      "sha256": "9d337291300475e813443f4cacb53d51b438bd699431b2d6ee185e72ef47d8f0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_eval_batches_development_278d33c4a6a6/0016.json",
+      "bytes": 2532,
+      "sha256": "89f649ced98b2ca74e1f1d3c2cbd3c1a11304865a1c521bea17e0e9c37279829"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_eval_batches_development_278d33c4a6a6/0020.json",
+      "bytes": 2514,
+      "sha256": "474e1eb37ce0cb82b5b8e3e569c8f34694022435c34cec8345df0e246d2489f8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_fit.json",
+      "bytes": 9291,
+      "sha256": "3495d5305a251704684c84377eee4a9f4e8fb01fe95479545ba17080d2dd0361"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_train.npz",
+      "bytes": 91386935,
+      "sha256": "1b55d3d097727e6c755b38da30e8f5092b925faf1cba0f089792f4d8d6d7de57"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/retimed_train_screen.json",
+      "bytes": 163750,
+      "sha256": "5f9352b2c5fbcecc40ab9414a800fc2be0d3be56dd2578ed3e9bce078022c68a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/sensor_development.npz",
+      "bytes": 546571,
+      "sha256": "307138b22362686dc9ce28e2ae396ae492785c8d3e339bc5258985e549b313d6"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/sensor_development_cases.json",
+      "bytes": 7137,
+      "sha256": "1322cfed123b8cf9db2b8fdd8c915db75462dc5d65d45b1f08393577e4ac093b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/sensor_development_manifest.json",
+      "bytes": 5869,
+      "sha256": "98d3c277b0df4a1a2178f6f77016fe59a55effba50159b3df1409f80434af4f2"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/sensor_fit.json",
+      "bytes": 210,
+      "sha256": "ed68726363556b8795fc339b471ef7400e2e8ff5b0608a6b25de9feab1cdfb6c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/sensor_train.npz",
+      "bytes": 3235264,
+      "sha256": "f2d30d7e11f33549f5cb83dd7615d8fa0972aaede1d5990da0139e3a28de7f06"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/sensor_train_manifest.json",
+      "bytes": 34801,
+      "sha256": "b316430342c330c625133f26fd03afa36754e98d24842b5bb15c2ba2f839223c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_delta.pt",
+      "bytes": 21855818,
+      "sha256": "dc5c964778f21a3b4de1bb575f780df29805d421ae734f50089baa6151e8a72b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_development_cases.json",
+      "bytes": 15130,
+      "sha256": "d61c681d4434e988a050b879d15b2cafd7d1b1a17f8394cafb6029934d14dc1b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_diagnostic_development_cases.json",
+      "bytes": 47693,
+      "sha256": "8157e0d234ccb579e718009ff5a6c42b328b450b3ca7c3a0265d04cf19dcf323"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_diagnostic_train_cases.json",
+      "bytes": 189821,
+      "sha256": "663c5c29f2195a7cf535b5efaac06ad86dc1a2c163935919d39f60071fbd19fa"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_eval_batches_development_dc5c964778f2/0000.json",
+      "bytes": 2686,
+      "sha256": "08a3b157b1fcfefcbe713dfc7694b14dcdc9ae44264d7078ff23d54db03cf6db"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_eval_batches_development_dc5c964778f2/0004.json",
+      "bytes": 2482,
+      "sha256": "d1a118f0704c1b2add406302224ccee3b8227859a318de36b8dc8cadc56981a0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_eval_batches_development_dc5c964778f2/0008.json",
+      "bytes": 2508,
+      "sha256": "76d9dc1e1d70074bbb014136b80f2629b283bff6f9d29c5f0622a1fa86908f98"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_eval_batches_development_dc5c964778f2/0012.json",
+      "bytes": 2436,
+      "sha256": "22fc43a62e514d53e3b36a9b341c4c05ffe9f473333ce9372ea76641b23ff88b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_eval_batches_development_dc5c964778f2/0016.json",
+      "bytes": 2518,
+      "sha256": "88c14735d1cff2cb2aad5d326d1df216461b6ffffad2a95eda007029b7a64b45"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_eval_batches_development_dc5c964778f2/0020.json",
+      "bytes": 2515,
+      "sha256": "4c1ec3d6912d43cdf8d1a5618f3ae8d03e1807db204b32a76c865fff70238baf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_fit.json",
+      "bytes": 21680,
+      "sha256": "82a3544b55eb5f443e6a5e969173b313300d2834a7d981646484ff0ad9979c81"
+    }
+  ],
+  "inherited_checkpoint_manifest": {
+    "checkpoints": {
+      "base": {
+        "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+        "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "bytes": 4863641846
+      },
+      "p0": {
+        "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+        "sha256": "ce82a5640218015639f524bad4da739a49935ea8087adb4c62bde0ee46e4cc6a",
+        "bytes": 220103532
+      },
+      "p3": {
+        "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/posterior_update_64.pt",
+        "sha256": "e7d098313a608faf622d05f18e5ff18906de0429f5ac85b81c7497d980e65e9f",
+        "bytes": 26543424
+      },
+      "p3_config": {
+        "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P3/p3_corrected_config.json",
+        "sha256": "9bc98120742626f5518998f415caba968c9a445636ebe057b4387179e1fc567f",
+        "bytes": 1114
+      },
+      "j3": {
+        "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt",
+        "sha256": "5f4dfad3710ceb1d841b3ba9fac80ee7cbf349c3d1ae6a1deb0117445adfbcb5",
+        "bytes": 1879121029
+      },
+      "ae": {
+        "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+        "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "bytes": 226090326
+      },
+      "released": {
+        "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+        "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+        "bytes": 4694250651
+      }
+    },
+    "base_commit": "1ec24606a8c73ee26668e3579d4abd62dc4bea07"
+  },
+  "checkpoint_hash_provenance": "Inherited verified component-validation manifest; adapters hashed in this campaign.",
+  "data": {
+    "humanml3d": "/disk4/jaehoon/HumanML3D",
+    "underpressure": "/disk4/jaehoon/physmard_sensor_research/UnderPressure"
+  },
+  "execution": {
+    "python": "/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python",
+    "device": "CUDA GPUs 0 and 2, exposed separately as cuda:0",
+    "seed_base": 2026122001
+  }
+}

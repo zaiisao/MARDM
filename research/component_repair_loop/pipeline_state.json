@@ -6,6 +6,392 @@
         "diagnostics/test_contact_reorder.py"
       ],
       "log": "/disk3/jaehoon/component_repair_loop_20261220/reorder_test.log"
+    },
+    "geo_train": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "extract",
+        "--split",
+        "train"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/geometry_train.npz"
+    },
+    "geo_fit": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/geometry_fit.json"
+    },
+    "geo_dev_extract": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "extract",
+        "--split",
+        "development"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/geometry_development.npz"
+    },
+    "geo_dev": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_development.json"
+    },
+    "geo_confirm_extract": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "extract",
+        "--split",
+        "confirmation_A"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/geometry_confirmation_A.npz"
+    },
+    "geo_confirm": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "confirmation_A"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_confirmation_A.json"
+    },
+    "cov_fit": {
+      "status": "reused",
+      "args": [
+        "geometry_covariance.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/geometry_cov_fit.json"
+    },
+    "cov_dev": {
+      "status": "reused",
+      "args": [
+        "geometry_covariance.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_cov_development.json"
+    },
+    "contact_train": {
+      "status": "reused",
+      "args": [
+        "contact_prior.py",
+        "extract",
+        "--split",
+        "train"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/contact_train.npz"
+    },
+    "contact_fit": {
+      "status": "reused",
+      "args": [
+        "contact_prior.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/contact_fit.json"
+    },
+    "contact_dev_extract": {
+      "status": "reused",
+      "args": [
+        "contact_prior.py",
+        "extract",
+        "--split",
+        "development"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/contact_development.npz"
+    },
+    "contact_dev": {
+      "status": "reused",
+      "args": [
+        "contact_prior.py",
+        "evaluate",
+        "--split",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/contact_development.json"
+    },
+    "sensor_train": {
+      "status": "reused",
+      "args": [
+        "sensor_calibration.py",
+        "extract",
+        "--split",
+        "train"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/sensor_train.npz"
+    },
+    "sensor_fit": {
+      "status": "reused",
+      "args": [
+        "sensor_calibration.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/sensor_fit.json"
+    },
+    "sensor_dev_extract": {
+      "status": "reused",
+      "args": [
+        "sensor_calibration.py",
+        "extract",
+        "--split",
+        "development"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/sensor_development.npz"
+    },
+    "sensor_dev": {
+      "status": "reused",
+      "args": [
+        "sensor_calibration.py",
+        "evaluate",
+        "--split",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/sensor_development.json"
+    },
+    "lag_fit": {
+      "status": "reused",
+      "args": [
+        "contact_lag.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/contact_lag_fit.json"
+    },
+    "lag_dev": {
+      "status": "reused",
+      "args": [
+        "contact_lag.py",
+        "evaluate",
+        "--split",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/contact_lag_development.json"
+    },
+    "geometry_downstream_dev": {
+      "status": "reused",
+      "args": [
+        "geometry_downstream.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_downstream_development.json"
+    },
+    "phase_fit": {
+      "status": "reused",
+      "args": [
+        "contact_phase.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/contact_phase_fit.json"
+    },
+    "phase_dev": {
+      "status": "reused",
+      "args": [
+        "contact_phase.py",
+        "evaluate"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/contact_phase_development.json"
+    },
+    "generator_train": {
+      "status": "reused",
+      "args": [
+        "generator.py",
+        "extract",
+        "--split",
+        "train"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/generator_train.npz"
+    },
+    "generator_fit": {
+      "status": "reused",
+      "args": [
+        "generator.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/generator_fit.json"
+    },
+    "generator_dev": {
+      "status": "reused",
+      "args": [
+        "generator_eval.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/generator_development.json"
+    },
+    "retimed_contract": {
+      "status": "reused",
+      "args": [
+        "retimed.py",
+        "test"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/retimed_contract.json"
+    },
+    "retimed_train": {
+      "status": "reused",
+      "args": [
+        "retimed.py",
+        "extract",
+        "--split",
+        "train"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/retimed_train.npz"
+    },
+    "retimed_fit": {
+      "status": "reused",
+      "args": [
+        "retimed.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/retimed_fit.json"
+    },
+    "retimed_dev": {
+      "status": "reused",
+      "args": [
+        "retimed_eval.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/retimed_development.json"
+    },
+    "local_train": {
+      "status": "reused",
+      "args": [
+        "paired_local.py",
+        "extract",
+        "--split",
+        "train"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_train.npz"
+    },
+    "local_fit": {
+      "status": "reused",
+      "args": [
+        "paired_local.py",
+        "fit"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_fit.json"
+    },
+    "local_dev": {
+      "status": "reused",
+      "args": [
+        "paired_local_eval.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/paired_local_development.json"
+    },
+    "pair_dev_extract": {
+      "status": "reused",
+      "args": [
+        "paired_local.py",
+        "extract",
+        "--split",
+        "development"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_development.npz"
+    },
+    "pair_diag_train": {
+      "status": "reused",
+      "args": [
+        "paired_diagnostic.py",
+        "train"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/paired_diagnostic_train.json"
+    },
+    "pair_diag_dev": {
+      "status": "reused",
+      "args": [
+        "paired_diagnostic.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/paired_diagnostic_development.json"
+    },
+    "pair_gradient": {
+      "status": "reused",
+      "args": [
+        "paired_gradient.py"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/paired_gradient.json"
+    },
+    "contrast_fit": {
+      "status": "reused",
+      "args": [
+        "contrast_fit.py"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/contrast_fit.json"
+    },
+    "contrast_diag_dev": {
+      "status": "reused",
+      "args": [
+        "contrast_diagnostic.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/contrast_diagnostic_development.json"
+    },
+    "contrast_diag_train": {
+      "status": "reused",
+      "args": [
+        "contrast_diagnostic.py",
+        "train"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/contrast_diagnostic_train.json"
+    },
+    "contrast_positive": {
+      "status": "reused",
+      "args": [
+        "contrast_positive_control.py"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/contrast_positive_control.json"
+    },
+    "shared_fit": {
+      "status": "reused",
+      "args": [
+        "shared_noise_fit.py"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/shared_noise_fit.json"
+    },
+    "shared_diag_dev": {
+      "status": "reused",
+      "args": [
+        "shared_noise_diagnostic.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/shared_noise_diagnostic_development.json"
+    },
+    "shared_diag_train": {
+      "status": "reused",
+      "args": [
+        "shared_noise_diagnostic.py",
+        "train"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/shared_noise_diagnostic_train.json"
+    },
+    "shared_native": {
+      "status": "reused",
+      "args": [
+        "shared_noise_eval.py",
+        "development"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/shared_noise_development.json"
+    },
+    "geo_historical_extract": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "extract",
+        "--split",
+        "historical"
+      ],
+      "marker": "/disk3/jaehoon/component_repair_loop_20261220/geometry_historical.npz"
+    },
+    "geo_historical": {
+      "status": "reused",
+      "args": [
+        "geometry.py",
+        "historical"
+      ],
+      "marker": "/home/sogang/.codex/worktrees/component-repair-loop/MARDM/research/component_repair_loop/results/geometry_historical.json"
     }
   },
   "iterations": [
@@ -28,8 +414,56 @@
       "repair": "aligned_reorder_v1",
       "decision": "accepted_scoped",
       "evidence": "diagnostics/test_contact_reorder.py"
+    },
+    {
+      "repair": "geometry_covariance_v2",
+      "decision": "rejected_development",
+      "evidence": "results/geometry_cov_development.json"
+    },
+    {
+      "repair": "cross_lag_prior_v1",
+      "decision": "rejected_development",
+      "evidence": "results/contact_lag_development.json"
+    },
+    {
+      "repair": "geometry_mean_integration",
+      "decision": "rejected_development",
+      "evidence": "results/geometry_downstream_development.json"
+    },
+    {
+      "repair": "relative_phase_prior_v1",
+      "decision": "rejected_development",
+      "evidence": "results/contact_phase_development.json"
+    },
+    {
+      "repair": "context_adapter_v1",
+      "decision": "rejected_development",
+      "evidence": "results/generator_development.json"
+    },
+    {
+      "repair": "retimed_adapter_v2",
+      "decision": "rejected_development",
+      "evidence": "results/retimed_development.json"
+    },
+    {
+      "repair": "paired_local_v3",
+      "decision": "rejected_development",
+      "evidence": "results/paired_local_development.json"
+    },
+    {
+      "repair": "contrast_adapter_v4",
+      "decision": "rejected_development",
+      "evidence": "results/contrast_diagnostic_development.json"
+    },
+    {
+      "repair": "shared_noise_adapter_v5",
+      "decision": "rejected_development",
+      "evidence": "results/shared_noise_development.json"
     }
   ],
   "started": 1797732038.3822048,
-  "remaining_seconds": 28322
+  "remaining_seconds": 25742,
+  "status": "completed_with_scoped_blockers",
+  "ended": 1797735095.7343621,
+  "stop_reason": "All justified bounded repairs screened. Independent anatomical and seven-state labels remain unavailable. No candidate passed native promotion."
 }

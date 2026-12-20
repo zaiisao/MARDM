@@ -1,0 +1,91 @@
+# PhysMARD component repair and validation
+
+## Outcome
+
+The geometry mean adapter improved agreement with the frozen posterior on 128 independent confirmation sources. Its native-generation integration screen did not pass. The optional aligned reordering defect was corrected and its contract tests passed. The original P0/P3 generation configuration remains the accepted integrated baseline unless the ledger records a later scoped promotion. No joint training was launched.
+
+The experiments do not establish anatomical accuracy, seven-state contact truth, or successful free-running physical control. The remaining full gates retain their previous verdicts. A scoped result does not close an issue.
+
+## Progress
+
+| Component | Initial verdict | Iterations | Accepted | Current verdict | Remaining failure |
+|---|---|---|---|---|---|
+| Geometry posterior | G1 PARTIAL | Identifiability review | None | PARTIAL | Real anatomy and ground reference lack independent labels |
+| Geometry prior | G2 FAIL | Mean, covariance, downstream | Mean consistency only | FAIL integrated | Coverage and downstream penetration |
+| Contact posterior | G3 PARTIAL | Binary temperature | None | PARTIAL | Sliding and roll ambiguity, limited binary truth |
+| Contact prior | G4 PARTIAL | Joint, lag, relative phase | None | PARTIAL | Weak temporal and bilateral execution |
+| Diffusion | G5 PARTIAL | Five isolated timing/context fits | Optional reorder contract | PARTIAL | Teacher-forced response does not guarantee native execution |
+| Generation | G6 FAIL | Four native repair screens | None | FAIL | Feasible plan timing and sticking |
+| Physical factors | G7 PARTIAL | Reference review | None | PARTIAL | No independent calibrated observation noise |
+| Movement | G8 FAIL | Native movement screens | None | FAIL | Physical adherence with preserved movement |
+
+## Quantitative evidence
+
+All changes below are repair minus comparator. Intervals are paired 2,000-resample source bootstrap 95% intervals except UnderPressure, which resamples sequences within the single development subject. Nats refer to the specified unit. Contact paths are P3-derived except binary loading labels.
+
+| Comparison | Change and 95% interval |
+|---|---|
+| Geometry mean · kl | -5.441 [-7.985, -3.432] (n=128) |
+| Geometry mean · coverage | 0.1929 [0.1124, 0.2693] (n=128) |
+| Geometry mean · invalid | -0.06641 [-0.08398, -0.0498] (n=128) |
+| Geometry mean · logz | 0.114 [0.04044, 0.2039] (n=128) |
+| Geometry integration · penetration max (m) | 0.006686 [0.002019, 0.01107] (n=32) |
+| Geometry covariance · kl | -4.085 [-6.187, -2.686] (n=128) |
+| Geometry covariance · coverage | 0.3441 [0.2927, 0.3986] (n=128) |
+| Geometry covariance · invalid | 0.01074 [0.0009766, 0.02051] (n=128) |
+| Geometry covariance · logz | -0.1566 [-0.189, -0.1259] (n=128) |
+| Bilateral prior vs independent · nats/transition | -0.0003543 [-0.004909, 0.003514] (n=128) |
+| Cross-lag vs independent · nats/foot-transition | 0.0009353 [-0.003011, 0.004772] (n=128) |
+| Relative phase vs constant · nats/foot-transition | 0.0007967 [-0.00111, 0.00271] (n=128) |
+| Relative phase · occupancy error change | 0.002562 [-0.001793, 0.00684] (n=128) |
+| Binary temperature · f1 | -0.1778 [-0.3061, -0.06886] (n=22) |
+| Binary temperature · brier | 0.04605 [0.0139, 0.08439] (n=22) |
+| Binary temperature · log_loss | -0.1001 [-0.3278, 0.09551] (n=22) |
+| Context-only · timing_m | -0.0005846 [-0.00486, 0.003484] (n=24) |
+| Context-only · laterality_m | 0.00235 [-0.0002762, 0.005983] (n=24) |
+| Context-only · stick_cm_s | 7.898 [5.404, 10.52] (n=24) |
+| Context-only · text_cosine | -0.0496 [-0.09031, -0.01026] (n=24) |
+| Global retiming · timing_response | -0.03621 [-0.08267, -0.004528] (n=14) |
+| Global retiming · event_error_s | 0.004858 [-0.001091, 0.01314] (n=17) |
+| Global retiming · stick_cm_s | 0.7344 [-2.757, 4.868] (n=24) |
+| Global retiming · swing_speed | -0.07561 [-0.1722, -0.008852] (n=13) |
+| Paired local · timing_response | 0.002928 [-0.006245, 0.01224] (n=12) |
+| Paired local · event_error_s | 0.004163 [-0.0009454, 0.01089] (n=17) |
+| Paired local · stick_cm_s | 1.348 [0.403, 2.53] (n=24) |
+| Paired local · swing_speed | 0.04471 [0.01661, 0.08113] (n=14) |
+| Paired local · text_cosine | 0.001104 [-0.006829, 0.009727] (n=24) |
+| Shared noise · timing_response | 0.01829 [-0.006399, 0.04663] (n=12) |
+| Shared noise · stick_cm_s | -0.4041 [-2.194, 1.138] (n=24) |
+| Shared noise · root_travel_m | -0.003795 [-0.08791, 0.07445] (n=24) |
+| Shared noise · swing_speed | 0.0212 [-0.01524, 0.05997] (n=14) |
+| Shared noise · penetration_max_m | 0.003236 [0.0008767, 0.006419] (n=24) |
+| Shared noise · event_error_s | 0.003556 [-0.002645, 0.01045] (n=17) |
+| Shared noise · text_cosine | 0.0002973 [-0.02448, 0.02493] (n=24) |
+| Shared noise t49 contrast · gain | 0.004279 [0.002134, 0.007361] (n=50) |
+| Shared noise t49 contrast · cosine | 0.0164 [0.001824, 0.03473] (n=50) |
+| Shared noise t49 contrast · mse | -0.0002581 [-0.0006097, -2.665e-05] (n=50) |
+
+Geometry mean fitting used 2,048 training sources and a fixed ridge penalty. Confirmation A prior coverage rose from 40.9% to 60.1% against the nominal 95% ellipsoid. The improvement concerns posterior consistency. Native generation on 32 development sources increased maximum penetration by an interval whose upper bound exceeds the predeclared 0.01 m margin. The adapter remains opt-in for consistency studies and is not promoted for generation. The covariance candidate achieved closer coverage while worsening physical log-partition and invalid-sample frequency.
+
+The contact alternatives use normalized transition distributions. Same-time coupling, cross-foot lag and length-relative phase did not demonstrate a held-out development gain against their respective calibrated controls. The lag model scored better than a shuffled-lag control, which supports some cross-foot information without establishing a useful improvement over the independent comparator. The original prior already has absolute positional encoding. It does not receive each requested sequence length.
+
+The single temperature was fitted on UnderPressure S1–S6 and screened on S7. Brier and F1 deteriorated. Binary loading is a cross-domain proxy with approximate landmark mapping. No seven-state calibration or independent anatomical truth is implied.
+
+The context-only adapter reduced masked MSE on the screened development hybrids at t=49 by -0.0001002 [-0.0001989, -9.393e-06] (n=12) yet increased native sticking speed. Global retiming also failed to improve native timing. The paired-local intervention holds visible latent context, text, geometry, timestep and noise identical within each pair while changing a coherent masked target and its plan. Its native result is shown above. A calibrated contrast objective did not pass the paired development target gate. Its gradient calibration used eight training batches and a fixed coefficient. The native paired MSE decomposes into common-motion MSE and quarter-scaled difference MSE. At t=49 the common gradient was much larger than the difference gradient. A four-pair fixed-noise positive control increased projected gain from 0.0038 to 0.2713 after 300 steps. Sharing the noisy midpoint for both plans improved the held-out paired difference target, but native promotion still requires the full generation gate. The shared-noise candidate failed that gate. Its timing-response interval included zero, event error did not improve, and the text cosine lower bound crossed the non-inferiority margin. All generation screens use matched random streams, CFG=1 and native 18-pass/50-step sampling. Timing is a geometric proxy. These tests do not prove a unique cause of the remaining failure.
+
+## Scoped fixes and regression
+
+Optional hard pseudo reordering previously duplicated one foot key per token and used reordered indices for local attention. The corrected permutation retains both keys and attention neighborhoods in original time. Synthetic parity and native valid-query parity pass. Five existing contact geometry, transition and stationary-reference tests also passed. Default native generation does not enable hard pseudo reordering, so this fix cannot explain its failures. A historical frozen test asserts the old permutation and must be interpreted with that contract in mind.
+
+## Limits and next actions
+
+- Geometry posterior repair needs independently measured support identities and ground reference. Synthetic known-contact equations can identify offsets only with sufficient pitch variation and rank. Real unidentifiable offsets must remain uncertain.
+- Geometry prior integration needs a separately validated physical compatibility model or independent geometry labels. The mean-only correction is not approved for integrated sampling.
+- Seven-state contact repair needs independently annotated sliding and rolling intervals. Binary loading alone cannot distinguish them.
+- Contact prior experiments used model-derived paths. The next useful test is independent bilateral event annotation for action and laterality, before another prior redesign.
+- Generator repair needs a stronger independent contact-plan execution signal and a validation panel with verified feasible trajectories. Repeated native-MSE continuation on these proxy pairs is not justified by the screens. Larger joint training and arbitrary objective changes remain prohibited.
+- Physical tolerances require independent observation-noise and ground-reference evidence. No variance inflation was performed. Remaining issues are open.
+
+## Reproducibility
+
+The protocol and split manifests define the gates before confirmation. See `repair_ledger.json` for per-repair provenance and `manifests/fits.json`, `manifests/screens.json`, `manifests/artifacts.json` and server case arrays for provenance. Historical 24-source results are regression evidence only. Confirmation A was used for the mean fit. B and C remain reserved because later development screens failed. The original baseline checkpoints were frozen. The one scoped production change is the optional reorder fix.
