@@ -1,0 +1,7 @@
+{
+ "motivation": "Native all-mask MSE overfit achieved low latent error but failed physical event execution. AE reconstruction on the first source also failed the event contract.",
+ "selection": "First source from the preregistered two-source ladder with AE event F1 >= 0.9, independent of generated performance.",
+ "intervention": "One-source native full-mask xstart fit through frozen decoder, using reference world joint position, velocity and support-height errors normalized by 2 cm, 12 cm/s and 4 cm respectively, plus latent MSE. Include terminal diffusion timestep.",
+ "budget": "400 updates, AdamW 1e-4, frozen AE/P3/text/transformer except contact-facing parameters and diffusion MLP.",
+ "evaluation": "Three matched complete native DDPM/MAR seeds. Report event timing, sticking speed, root travel, swing and penetration. Training capacity only. No production promotion."
+}
