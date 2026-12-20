@@ -1,0 +1,9 @@
+{
+  "motivation": "Training-only audit of 256 sources found false-ground rate 0.163 and missed-ground rate 0.057 after the speed revision. The original airborne target permits heights inside the fixed 4 cm grounded proxy.",
+  "intervention": "Refine the same readout with a 5 cm target floor only on the middle frame of five consecutive airborne frames. Preserve baseline targets near transitions, the speed objective and existing constraints.",
+  "initialization": "structured_speed_fit.pt, rejected and unpromoted",
+  "steps": 800,
+  "seed": 2026124502,
+  "criteria": "Unchanged native development and confirmation gates in structured_posterior_protocol.json. No tuning on S or R.",
+  "limitations": "Airborne denotes no contact, not a physical requirement for 5 cm clearance. This is a bounded proxy-target experiment, with potential semantic and movement regressions."
+}
