@@ -1,0 +1,29 @@
+{
+  "sources": 24,
+  "batches": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_native_development/0000.json",
+      "sha256": "bf0bbb9ee462fe9ef1b49b5302d5d92915fac3b1d03a50ea021b8a00f65b3e4b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_native_development/0004.json",
+      "sha256": "2c7f49ae50f11dd53f412e20890fcabc840b40073d93b01859e7735ccc08ec66"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_native_development/0008.json",
+      "sha256": "b600466d209e6a76861c37a3371904c2c44343d0608bc516527a0ac1b4391be8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_native_development/0012.json",
+      "sha256": "4ec59b164e6e7fcdddf5b8763c67496dbffc54314b6816dea29aeb9c8d3e245f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_native_development/0016.json",
+      "sha256": "dfcfc07fcb3b45b0f9542ed71fa0d77d02865fc2715dbe22d452a00b58c3f49f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_native_development/0020.json",
+      "sha256": "3b9cb63d5d28e6a0d50ff88e33f779fd339e653106113ad297e18e6a5932ae33"
+    }
+  ]
+}
