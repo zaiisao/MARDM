@@ -665,5 +665,16 @@
       "results/geometry_p3_gradient_paths.json"
     ],
     "decision_reason": "Measurement path dominates local gradient in current code. Historical stop-gradient metadata remains ambiguous."
+  },
+  {
+    "repair": "native_absolute_event_v2",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_absolute_event_development_v2.json",
+      "results/native_absolute_event_calibration_v2.json",
+      "results/native_event_error_breakdown_v2.json",
+      "results/native_joint_event_ladder_n4_v2.json"
+    ],
+    "decision_reason": "Corrected native cache parity. Development event F1 0.836 versus 0.606, but speed worsened 15.3% [7.0,29.3]. No calibrated scale passed. Four-source constrained latent oracle is feasible; transfer remains unestablished."
   }
 ]

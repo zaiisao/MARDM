@@ -141,7 +141,11 @@ def main():
   if fit=='pass':
    cal=run('native_oracle_distill_expanded_calibration_v2','native_oracle_distill_expanded.py',['calibration'],file('native_oracle_distill_expanded_calibration_v2.json'),gate=gate('native_oracle_distill_expanded_calibration_v2.json'))
    if cal=='pass':
-    run('native_oracle_distill_expanded_development_v2','native_oracle_distill_expanded.py',['development'],file('native_oracle_distill_expanded_development_v2.json'),gate=gate('native_oracle_distill_expanded_development_v2.json'))
+    dev=run('native_oracle_distill_expanded_development_v2','native_oracle_distill_expanded.py',['development'],file('native_oracle_distill_expanded_development_v2.json'),gate=gate('native_oracle_distill_expanded_development_v2.json'))
+    if dev=='pass':
+     native=run('native_oracle_distill_native_development_v2','native_oracle_distill_native.py',['development'],file('native_oracle_distill_native_development_v2.json'),gate=gate('native_oracle_distill_native_development_v2.json'))
+     if native=='pass':
+      run('native_oracle_distill_native_confirmation_P_v2','native_oracle_distill_native.py',['confirmation_P'],file('native_oracle_distill_native_confirmation_P_v2.json'),gate=gate('native_oracle_distill_native_confirmation_P_v2.json'))
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

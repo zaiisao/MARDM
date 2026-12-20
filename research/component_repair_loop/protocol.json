@@ -81,5 +81,10 @@
     "method": "Keep native common prediction at individually noised targets. Evaluate contrast at the same noised midpoint for both plans. Reuse the previous train-calibrated coefficient, optimizer, 300 updates and trainable subset without a search.",
     "screen": "Same t49 development gain and contrast MSE gates as contrast_repair. If passed, require the paired-local native gate and historical and C confirmation. No promotion on teacher forcing alone.",
     "limits": "A single bounded component repair. Positive control is four fixed pairs and cannot establish generalization."
+  },
+  "native_oracle_distillation_v2": {
+    "mechanism": "Corrected per-example constrained latent edits test feasibility separately from learning a shared readout.",
+    "method": "Fit fixed unit ridge on standardized height, ordered plan and native latent features for up to 32 training sources with feasible edits. Clip per-token displacement at train-defined bound.",
+    "gate": "Calibration and development F1 >=0.5, event error <=0.1s, speed ratio <=1.05, root/non RMS <=5mm, bone <=3mm, movement >=90%, penetration upper CI <=10mm. Native test on development then fresh P only if screens pass. No checkpoint promotion before native and caption regression."
   }
 }
