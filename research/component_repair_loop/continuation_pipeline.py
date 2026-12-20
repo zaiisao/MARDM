@@ -146,6 +146,11 @@ def main():
      native=run('native_oracle_distill_native_development_v2','native_oracle_distill_native.py',['development'],file('native_oracle_distill_native_development_v2.json'),gate=gate('native_oracle_distill_native_development_v2.json'))
      if native=='pass':
       run('native_oracle_distill_native_confirmation_P_v2','native_oracle_distill_native.py',['confirmation_P'],file('native_oracle_distill_native_confirmation_P_v2.json'),gate=gate('native_oracle_distill_native_confirmation_P_v2.json'))
+ task=run('native_oracle_task_fit','native_oracle_task_fit.py',['fit'],file('native_oracle_task_fit.json'))
+ if task=='pass':
+  cal=run('native_oracle_task_calibration','native_oracle_task_fit.py',['calibration'],file('native_oracle_task_calibration.json'),gate=gate('native_oracle_task_calibration.json'))
+  if cal=='pass':
+   dev=run('native_oracle_task_development','native_oracle_task_fit.py',['development'],file('native_oracle_task_development.json'),gate=gate('native_oracle_task_development.json'))
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

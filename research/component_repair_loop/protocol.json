@@ -86,5 +86,10 @@
     "mechanism": "Corrected per-example constrained latent edits test feasibility separately from learning a shared readout.",
     "method": "Fit fixed unit ridge on standardized height, ordered plan and native latent features for up to 32 training sources with feasible edits. Clip per-token displacement at train-defined bound.",
     "gate": "Calibration and development F1 >=0.5, event error <=0.1s, speed ratio <=1.05, root/non RMS <=5mm, bone <=3mm, movement >=90%, penetration upper CI <=10mm. Native test on development then fresh P only if screens pass. No checkpoint promotion before native and caption regression."
+  },
+  "native_oracle_task_fit": {
+    "mechanism": "The expanded ridge fit recovers events but worsens speed and displacement. Latent MSE does not weight decoder-sensitive physical directions.",
+    "method": "Initialize from ridge and fit the same readout on training sources for 600 updates using decoded height and temporal losses with per-example physical and preservation constraints. Precondition updates with the train feature Gram matrix, bound maximum train-token step to 0.02, and backtrack on each batch. An initial unbounded Adam attempt was stopped due to unstable training updates before evaluation.",
+    "gate": "Use unchanged expanded-readout calibration and development gates. Only if both pass, run native and fresh caption confirmation. No promotion on cached results."
   }
 }

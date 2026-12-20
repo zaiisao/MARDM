@@ -1,0 +1,9 @@
+{
+  "sources": 32,
+  "plans": 120,
+  "tokens": 3900,
+  "ridge": 1.0,
+  "bound": 4.186312675476074,
+  "sha256": "bb280d222caed728f5bc45ed7bb2ff897591e13f257cc3c5ffc3bdda6ff36b2c",
+  "scope": "Projected latent targets from offline training-only oracles."
+}

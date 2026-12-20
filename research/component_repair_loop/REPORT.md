@@ -281,3 +281,7 @@ For the label-free P3 stage-2 objective, four common draws on 24 development sou
 ### Corrected native event experiment
 
 The corrected v2 development screen improved event F1 to 0.836 from 0.606, but sticking speed worsened 15.3% [7.0,29.3]. No train-only scale passed the unchanged joint gate. The corrected training cache had 738 predicted versus 384 reference transitions, with 100 ms precision 0.401 and recall 0.771. On four training sources, all 16 independent constrained latent edits met the event and physical feasibility screen. This is a local feasibility result, not a learned generator. An expanded training-only distillation test is in progress.
+
+### Shared oracle readout transfer
+
+All 128 independent training-plan edits met physical constraints; 120 also met event thresholds. A 32-source ridge readout failed 16-source calibration with speed ratio 1.148 [1.095,1.210] and 11.5 mm root displacement. A physically weighted 600-step fit achieved training F1 0.952 and speed ratio 0.930 [0.898,0.961], but calibration speed ratio was 1.152 [1.095,1.222] and root displacement 14.7 mm. Both are rejected. The initial unbounded Adam attempt was stopped for unstable training updates; the completed fit used bounded preconditioned updates. The training/calibration gap motivates a source-held-out learning curve.

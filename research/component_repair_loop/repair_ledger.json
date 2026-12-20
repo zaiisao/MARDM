@@ -676,5 +676,24 @@
       "results/native_joint_event_ladder_n4_v2.json"
     ],
     "decision_reason": "Corrected native cache parity. Development event F1 0.836 versus 0.606, but speed worsened 15.3% [7.0,29.3]. No calibrated scale passed. Four-source constrained latent oracle is feasible; transfer remains unestablished."
+  },
+  {
+    "repair": "native_oracle_distill_v2",
+    "decision": "rejected_calibration",
+    "evidence": [
+      "results/native_joint_event_ladder_n32_v2.json",
+      "results/native_oracle_distill_expanded_calibration_v2.json"
+    ],
+    "decision_reason": "All 128 per-plan edits feasible, 120 meet event screen. Shared ridge calibration F1 0.890 but speed ratio 1.148 and root RMS 11.5 mm. No native promotion."
+  },
+  {
+    "repair": "native_oracle_task_fit",
+    "decision": "rejected_calibration",
+    "evidence": [
+      "results/native_oracle_task_fit.json",
+      "results/native_oracle_task_train.json",
+      "results/native_oracle_task_calibration.json"
+    ],
+    "decision_reason": "Decoded task optimization retained training F1 0.952 and speed ratio 0.930, but calibration F1 0.890, speed ratio 1.152 and root RMS 14.7 mm. No promotion."
   }
 ]

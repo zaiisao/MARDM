@@ -63,3 +63,5 @@ N establishes improved but incomplete absolute event execution. Excess transitio
 Reject the canonical geometry wrapper after synthetic and real score regressions. Preserve the P3 gradient-path discrepancy as a provenance question. Correct duplicated decoded-event cache correction and rerun affected offline stages under versioned outputs. Do not promote earlier offline candidates.
 
 Reject corrected absolute-height readout after the speed regression and failed scale screen. Test whether feasible per-example latent edits transfer through a shared bounded readout using an expanded training panel. Require native validation before promotion.
+
+Reject shared ridge and decoded task-fit readouts at calibration. Their local oracle feasibility does not establish transfer. Run a fixed nested source-held-out learning curve to assess whether additional training coverage is justified.
