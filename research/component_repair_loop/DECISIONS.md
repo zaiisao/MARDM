@@ -47,3 +47,5 @@ Cross-crop pitch prediction supports effective motion fitting as an alternative 
 Retain learned deployment geometry for now. Fixed anatomy is the reference distribution, but replacing effective geometry degraded independent loading prediction. The factorial and text controls localize functional benefit to observation geometry and text-dependent information. No geometry architecture or tolerance was changed.
 
 Accept native event response only in the scoped J comparison. Reject scalar and pitch-dependent height calibrations as complete replacements. Test the accepted physical stream with the new event readout before claiming integration.
+
+J3 K confirms geometry effects are small on speed and worsen penetration. Retain effective geometry only as a scoped conditioning choice. Reject unrefitted event/physical combination at 6.22% versus 10% required. Test native-event-specific bounded physical readout after a cached screen; no promotion before native and fresh confirmation.

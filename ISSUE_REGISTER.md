@@ -439,3 +439,5 @@ Geometry follow-up retains open anatomical inference issues. Cross-crop likeliho
 Geometry audit decision. Keep anatomical reference distinct from effective observation geometry. Fixed anatomy replacement remains unaccepted for deployment because independent loading degraded; the learned prior still lacks anatomical validation. See geometry contact factorial and sensor text results in the repair loop.
 
 Native event readout passed fresh J for incremental timing and laterality only. Physical and full generation issues remain open. Geometry height-factor interventions support an effective-observation mismatch; simple ground and pitch offsets did not replace the learned prior.
+
+J3 geometry K confirmation found small fixed-plan speed gains with increased penetration for learned effective geometry. Native event/physical combination missed the 10% speed screen. PE and CC closure criteria remain unmet; native-specific physical refit is under validation. See component repair report.

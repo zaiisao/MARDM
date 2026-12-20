@@ -1,0 +1,9 @@
+{
+ "mechanism": "The accepted native-event readout changes the final motion distribution. A physical readout trained before that change may not retain its speed gain.",
+ "data": "Reuse 128 native event-adapter training source rollouts and 32 disjoint training calibration sources; add the frozen decoded and native event readouts. Use 24 previously inspected development sources for screening.",
+ "model": "One terminal feed-forward linear velocity-feature readout on the final event output. Native context is unchanged. Restrict latent changes with the existing root projector.",
+ "fit": "300 Adam steps, batch 4, valid-length decoded mean sticking-speed ratio with preservation constraints. No inference-time optimization.",
+ "screen": "Mean speed reduction >=10%, lower 95% source-bootstrap CI >0, mean root/noncontact/height RMS <=5mm, mean max bone change <=10mm, root and swing >=90%. Calibrate scale only on training calibration sources.",
+ "confirmation": "If screening passes, compare the complete combined native generator with event-only on fresh L sources, using the same physical and event gates. Otherwise reject.",
+ "scope": "One targeted component fit. No new architecture, tolerance change, or persistent generator training."
+}

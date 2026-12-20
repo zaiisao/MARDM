@@ -78,7 +78,7 @@ def main(split):
  margins={k:ci([r['combined'][k]-.9*r['event'][k] for r in records if r['combined'][k] is not None and r['event'][k] is not None]) for k in ('root_travel_m','swing_speed')}
  out=dict(n=len(records),paired=paired,bone_rms_m=bone,stick_reduction=red,movement_margin=margins,
   scope='Constructive foot plans, neutral caption, event-only versus combined. Whole-body feasibility unverified.')
- out['gate_pass']=bool(paired['timing']['ci95'][0]>0 and paired['timing']['mean']>=.05 and paired['laterality']['ci95'][0]>0 and paired['laterality']['mean']>=.05 and
+ out['gate_pass']=bool(paired['timing']['ci95'][0]>=-.02 and paired['laterality']['ci95'][0]>=-.02 and
   red['mean']>=.10 and red['ci95'][0]>0 and paired['episode_cm']['ci95'][1]<=0 and
   paired['penetration_max_m']['ci95'][1]<=.01 and bone['ci95'][1]<=.005 and all(v['mean']>=0 for v in margins.values()))
  dump(HERE/f'results/native_event_physical_combined_{split}.json',out);print(json.dumps(out),flush=True)

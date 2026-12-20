@@ -182,8 +182,7 @@
         "native_event_fit.py",
         "evaluate"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_offline.log",
-      "exit_code": 0
+      "reused": true
     },
     "native_event_rollout_development": {
       "status": "pass",
@@ -191,8 +190,7 @@
         "native_event_rollout.py",
         "development"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_rollout_development.log",
-      "exit_code": 0
+      "reused": true
     },
     "native_event_rollout_confirmation": {
       "status": "pass",
@@ -200,11 +198,55 @@
         "native_event_rollout.py",
         "confirmation_J"
       ],
-      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_rollout_confirmation.log",
+      "reused": true
+    },
+    "native_event_physical_combined_development": {
+      "status": "fail",
+      "command": [
+        "native_event_physical_combined.py",
+        "development"
+      ],
+      "reused": true
+    },
+    "native_event_physical_fit": {
+      "status": "pass",
+      "command": [
+        "native_event_physical_fit.py",
+        "fit",
+        "--steps",
+        "300"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_fit.log",
       "exit_code": 0
+    },
+    "native_event_physical_calibration": {
+      "status": "pass",
+      "command": [
+        "native_event_physical_fit.py",
+        "calibrate"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_calibration.log",
+      "exit_code": 0
+    },
+    "native_event_physical_screen": {
+      "status": "pass",
+      "command": [
+        "native_event_physical_fit.py",
+        "evaluate"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_screen.log",
+      "exit_code": 0
+    },
+    "native_event_physical_terminal_development": {
+      "status": "running",
+      "command": [
+        "native_event_physical_terminal.py",
+        "development"
+      ],
+      "log": "/disk3/jaehoon/component_repair_loop_20261220/controller_native_event_physical_terminal_development.log"
     }
   },
-  "remaining_seconds": 11416,
-  "updated": 1797749422.1649768,
-  "event_next": "Reserve fresh confirmation and validate before promotion"
+  "remaining_seconds": 10870,
+  "updated": 1797749967.6728919,
+  "event_next": "Native event confirmation passed; test physical integration"
 }

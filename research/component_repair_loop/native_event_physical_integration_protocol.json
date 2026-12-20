@@ -1,0 +1,10 @@
+{
+  "comparison": "native event readout plus physical stream versus native event readout alone",
+  "event_preservation": "lower paired 95% CI for timing and laterality projection >= -0.02",
+  "stick": "mean reduction >= 10%, lower CI > 0",
+  "episode": "upper paired CI <= 0",
+  "penetration": "upper paired CI <= 0.01 m",
+  "bone_rms": "upper CI <= 0.005 m",
+  "movement": "nonnegative mean paired margins",
+  "note": "Prospective correction: both arms already contain the event readout, so preservation is the appropriate integration criterion. Running process uses prior gate; reaggregate cached cases using corrected code before interpreting."
+}

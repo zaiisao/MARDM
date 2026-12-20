@@ -576,5 +576,14 @@
       "results/geometry_plan_mediation.json"
     ],
     "decision_reason": "Independent binary loading gains concentrate in height likelihood geometry, with smaller velocity effects. Crossed P0 generation confirms direct geometry effect near zero; plan changes alter movement. No anatomical accuracy claim."
+  },
+  {
+    "repair": "native_event_physical_combination_v1",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_event_physical_combined_development.json",
+      "native_event_physical_integration_protocol.json"
+    ],
+    "decision_reason": "6.22% stick reduction versus 10% gate. Event preservation passed; no promotion."
   }
 ]

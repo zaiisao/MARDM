@@ -39,7 +39,13 @@ def main():
    result='pass' if gate is None or gate() else 'fail'
    state['stages'][name]=dict(status=result,command=[script.name,*args],reused=True);save();return result
   if process_running(script,args):
-   state['stages'][name]=dict(status='running_external',command=[script.name,*args]);save();return 'running'
+   state['stages'][name]=dict(status='running_external',command=[script.name,*args]);save()
+   if a.status:return 'running'
+   until=min(deadline-1800,time.time()+cap)
+   while time.time()<until and process_running(script,args) and not done():time.sleep(10)
+   if done():return run(name,script.name,args,done,cap,gate)
+   if process_running(script,args):
+    state['stages'][name]['status']='external_wait_limit';save();return 'blocked'
   if a.status:return 'pending'
   left=deadline-time.time()-1800
   if left<=0:
@@ -60,7 +66,7 @@ def main():
  # Independent semantic and physical iterations may progress separately.
  event=run('decoded_event_native','decoded_event_native.py',['development'],file('decoded_event_native_development.json'),gate=gate('decoded_event_native_development.json'))
  if event=='pass':
-  state['event_next']='Reserve fresh confirmation and validate before promotion'
+  state['event_next']='Native event confirmation passed; test physical integration' if (HERE/'results/native_event_rollout_confirmation_J.json').exists() else 'Reserve fresh confirmation and validate before promotion'
  else:state['event_next']='Retain accepted event adapter; investigate measured native failure' if event=='fail' else 'Await native event screen'
  ok=True
  for split,n in [('train',32),('calibration',8),('development',6)]:
@@ -97,6 +103,26 @@ def main():
      if native=='pass':
       run('native_event_rollout_confirmation','native_event_rollout.py',['confirmation_J'],
        file('native_event_rollout_confirmation_J.json'),gate=gate('native_event_rollout_confirmation_J.json'))
- state['next_action']='Review stage gates, preserve failed candidates and validate any new causal repair before promotion'
+ native_result=HERE/'results/native_event_rollout_confirmation_J.json'
+ if native_result.exists() and read(native_result)['gate_pass']:
+  combined=run('native_event_physical_combined_development','native_event_physical_combined.py',['development'],
+   file('native_event_physical_combined_development.json'),gate=gate('native_event_physical_combined_development.json'))
+  if combined=='pass':
+   run('native_event_physical_combined_confirmation','native_event_physical_combined.py',['confirmation_L'],
+    file('native_event_physical_combined_confirmation_L.json'),gate=gate('native_event_physical_combined_confirmation_L.json'))
+  elif combined=='fail':
+   fit=run('native_event_physical_fit','native_event_physical_fit.py',['fit','--steps','300'],file('native_event_physical_fit_train.json'))
+   if fit=='pass':
+    cal=run('native_event_physical_calibration','native_event_physical_fit.py',['calibrate'],file('native_event_physical_calibration.json'))
+    if cal=='pass':
+     screen=run('native_event_physical_screen','native_event_physical_fit.py',['evaluate'],
+      file('native_event_physical_development.json'),gate=gate('native_event_physical_development.json'))
+     if screen=='pass':
+      dev=run('native_event_physical_terminal_development','native_event_physical_terminal.py',['development'],
+       file('native_event_physical_terminal_development.json'),gate=gate('native_event_physical_terminal_development.json'))
+      if dev=='pass':
+       run('native_event_physical_terminal_confirmation','native_event_physical_terminal.py',['confirmation_L'],
+        file('native_event_physical_terminal_confirmation_L.json'),gate=gate('native_event_physical_terminal_confirmation_L.json'))
+  state['next_action']='Review stage gates, preserve failed candidates and validate any new causal repair before promotion'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()
