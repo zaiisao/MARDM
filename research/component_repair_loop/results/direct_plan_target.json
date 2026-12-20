@@ -1,0 +1,11 @@
+{
+  "paired_mse_change": {
+    "n": 50,
+    "mean": -0.007585852242191322,
+    "ci95": [
+      -0.00990280194877414,
+      -0.005258948847520515
+    ]
+  },
+  "scope": "Shared t49 contrast, development source bootstrap. No native generation claim."
+}

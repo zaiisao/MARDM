@@ -1,0 +1,9 @@
+{
+  "status": "active",
+  "goal_complete": false,
+  "accepted_configuration": "Unchanged from component_registry.json; prior accepted repairs retain their scopes",
+  "completed": ["probability_contracts", "oracle_native", "linear_plan_control", "hidden_plan_control", "direct_plan_development"],
+  "rejected": ["direct_plan_residual: development text noninferiority interval failed"],
+  "confirmation_C": "unopened",
+  "next": ["Investigate semantic preservation of direct plan residual and validate a justified narrower correction", "Validate real-data probability calibration and conditional contact prior learning"]
+}

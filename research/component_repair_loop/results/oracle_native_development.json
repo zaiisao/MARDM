@@ -1,0 +1,15 @@
+{
+  "split": "development",
+  "n": 50,
+  "max_latent_error": 0.0,
+  "max_decoded_error": 0.0,
+  "stick_cm_s": {
+    "n": 50,
+    "mean": 4.804659012556076,
+    "ci95": [
+      4.306457193762063,
+      5.321235079854726
+    ]
+  },
+  "scope": "Oracle target injection through actual 18-pass MAR and 50-step native DDPM. Target is provided, not learned. Screened synthetic retiming pairs only."
+}

@@ -1,0 +1,22 @@
+{
+  "chain": {
+    "partition": 1.7763568394002505e-15,
+    "sequential": 1.7763568394002505e-15,
+    "node": 2.7755575615628914e-16,
+    "edge": 1.1102230246251565e-15,
+    "gradient": 7.771561172376096e-16,
+    "ffbs_max_error": 0.00959604283737392
+  },
+  "physical": {
+    "frame": 0.0,
+    "edge": 0.0,
+    "gradient": 2.9103830456733704e-11
+  },
+  "probability": {
+    "vlb_relative": 1.0533152083164606e-07,
+    "reduction": 0.0,
+    "mean": 0.0,
+    "geometry_diagonal_kl": 1.7763568394002505e-15
+  },
+  "scope": "Numerical correctness only; physical factors are virtual observation densities, not a normalized raw-motion distribution."
+}

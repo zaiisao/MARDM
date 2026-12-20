@@ -89,3 +89,11 @@ Optional hard pseudo reordering previously duplicated one foot key per token and
 ## Reproducibility
 
 The protocol and split manifests define the gates before confirmation. See `repair_ledger.json` for per-repair provenance and `manifests/fits.json`, `manifests/screens.json`, `manifests/artifacts.json` and server case arrays for provenance. Historical 24-source results are regression evidence only. Confirmation A was used for the mean fit. B and C remain reserved because later development screens failed. The original baseline checkpoints were frozen. The one scoped production change is the optional reorder fix.
+
+## Continuation: probability contracts and direct plan access
+
+The goal remains open. Independent finite-chain enumeration agrees with production partition, marginals and gradients to 2e-15; 2,000 FFBS draws give maximum marginal error 0.0096. Independently reconstructed physical frame/edge densities match exactly, with gradient error 2.9e-11. Continuous VLB agrees with distribution-library calculations to 1.1e-7 relative, reflecting float32 schedule coefficients. These are numerical contracts, not proof of real-data calibration or a normalized motion likelihood.
+
+A native oracle supplied screened latent targets through the actual MAR/DDPM sampler and reproduced them exactly on 50 development pairs. A raw ordered-state linear difference probe recovered more of the target contrast than a linear probe of frozen MAR hidden differences (development projection gains 0.170 versus 0.022). This is evidence about linear access on synthetic paired retimings, not proof of absent nonlinear information.
+
+An opt-in direct ordered-state xstart residual improved native timing response by 0.190 [0.102,0.273] (12 sources), event error by 58 ms [34,85] (17), and mean sticking speed by 4.88 cm/s (24; CI −11.00 to +0.21). Penetration increased 3.75 mm [1.69,6.02]. Text cosine change was −0.0002 [−0.0357,0.0372], failing the pre-specified −0.02 lower bound. The candidate is rejected for promotion. No production checkpoint changed. Native confirmation C remains unopened.
