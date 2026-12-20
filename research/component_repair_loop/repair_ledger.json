@@ -639,5 +639,31 @@
       "results/native_absolute_event_development.json"
     ],
     "decision_reason": "Cached dev F1 improved but timing and speed gates failed. No promotion."
+  },
+  {
+    "repair": "geometry_canonical",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/geometry_canonical.json"
+    ],
+    "decision_reason": "Invariant wrapper worsened synthetic identifiable error and real physical score."
+  },
+  {
+    "repair": "native_absolute_event_v1",
+    "decision": "invalid_native_equivalence",
+    "evidence": [
+      "results/native_absolute_event_development.json",
+      "results/native_absolute_event_calibration.json",
+      "results/native_joint_event_ladder.json"
+    ],
+    "decision_reason": "Cache applied decoded-event readout twice. Retained as mismatched-baseline diagnostics; corrected v2 rerun."
+  },
+  {
+    "repair": "geometry_p3_gradient_paths",
+    "decision": "diagnostic_supported",
+    "evidence": [
+      "results/geometry_p3_gradient_paths.json"
+    ],
+    "decision_reason": "Measurement path dominates local gradient in current code. Historical stop-gradient metadata remains ambiguous."
   }
 ]

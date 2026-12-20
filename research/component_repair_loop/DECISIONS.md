@@ -59,3 +59,5 @@ Fresh L passed all native constructive-plan gates. Continue to caption-condition
 Do not promote the combined candidate after M. Decompose the text difference and run the preregistered training-only scale screen with matched native captions. Keep M as a failed confirmation. N tests absolute event timing separately.
 
 N establishes improved but incomplete absolute event execution. Excess transitions motivate a bounded absolute-height readout. Its cached development screen failed physical speed and timing, so only the prespecified train-only scale calibration is eligible to continue. The earlier physical candidate remains rejected on M.
+
+Reject the canonical geometry wrapper after synthetic and real score regressions. Preserve the P3 gradient-path discrepancy as a provenance question. Correct duplicated decoded-event cache correction and rerun affected offline stages under versioned outputs. Do not promote earlier offline candidates.

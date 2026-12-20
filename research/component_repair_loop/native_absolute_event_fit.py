@@ -19,10 +19,10 @@ def height_features(low,states,length):
 @torch.no_grad()
 def prepare(split,d,ae):
  z=load(split,d,ae)
- ew=torch.load(STORE/'decoded_event_fit.pt',map_location=d,weights_only=True)['w']
  nw=torch.load(STORE/'native_event_calibrated.pt',map_location=d,weights_only=True)['w']
  fw=torch.load(STORE/'native_event_physical_calibrated.pt',map_location=d,weights_only=True)['w']
- z['x']=z['x']+z['f']@(ew+nw)
+ # Cached native_event_fit outputs already include decoded_event_fit.
+ z['x']=z['x']+z['f']@nw
  xs=[];fs=[]
  for i in range(0,len(z['x']),2):
   x=z['x'][i:i+2];st=z['states'][i:i+2];l=z['length'][i:i+2];g=z['geometry'][i:i+2];b=len(x)
@@ -73,13 +73,13 @@ def fit(steps):
    row=dict(step=it+1,height=float(h),temporal=float(t),gradient=float(gn),
     constraints={k:float(vv) for k,vv in metrics.items()})
    hist.append(row);print(row,flush=True)
- path=STORE/'native_absolute_event_fit.pt';torch.save(dict(w=(raw@p).detach().cpu()),path)
- dump(HERE/'results/native_absolute_event_fit.json',dict(steps=steps,history=hist,sha256=sha(path)))
+ path=STORE/'native_absolute_event_fit_v2.pt';torch.save(dict(w=(raw@p).detach().cpu()),path)
+ dump(HERE/'results/native_absolute_event_fit_v2.json',dict(steps=steps,history=hist,sha256=sha(path)))
 
 @torch.no_grad()
 def evaluate(split):
  d=device();ae=decoder().to(d);z=prepare(split,d,ae)
- w=torch.load(STORE/'native_absolute_event_fit.pt',map_location=d,weights_only=True)['w']
+ w=torch.load(STORE/'native_absolute_event_fit_v2.pt',map_location=d,weights_only=True)['w']
  from native_event_error_breakdown import count
  out={};stats=[]
  for i in range(0,len(z['x']),2):
@@ -104,7 +104,7 @@ def evaluate(split):
  out['gate_pass']=bool(out['event_f1']['mean']>=.5 and out['event_error']['mean']<=.1 and
   out['speed_reduction']['mean']>=-.05 and out['travel_margin']['mean']>=0 and out['swing_margin']['mean']>=0)
  out['scope']='Cached native constructive plans; native generation and independent confirmation required.'
- dump(HERE/f'results/native_absolute_event_{split}.json',out);print(json.dumps(out),flush=True)
+ dump(HERE/f'results/native_absolute_event_{split}_v2.json',out);print(json.dumps(out),flush=True)
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('stage',choices=['fit','calibration','development']);p.add_argument('--steps',type=int,default=250);a=p.parse_args()

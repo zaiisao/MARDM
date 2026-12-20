@@ -1,0 +1,7 @@
+{
+  "max_abs_error": 2.384185791015625e-07,
+  "device": "cuda:0",
+  "sources": 4,
+  "plan": "early",
+  "expected": "Cached x already includes decoded_event_fit; only native_event_calibrated is added."
+}

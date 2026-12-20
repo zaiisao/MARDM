@@ -1,0 +1,6 @@
+{
+  "trigger": "GeometryEncoder uses world ankle/toe positions; rigid translation and yaw changed inferred geometry by 12.48 and 5.88 anatomical SD norms despite unchanged anatomy.",
+  "candidate": "Canonicalize horizontal translation and yaw using the first valid foot frame before the frozen geometry encoder. Preserve vertical coordinates and ground reference.",
+  "screen": "Rigid-transform response below 0.0001 anatomical SD, identifiable synthetic error no worse than raw encoder, and original-motion physical score loss no worse than 0.02 nats per observation versus raw. Compare fixed SMPL anatomy as a separate reference.",
+  "scope": "One input symmetry wrapper, no production change or refit. Passing requires independent functional validation before deployment."
+}

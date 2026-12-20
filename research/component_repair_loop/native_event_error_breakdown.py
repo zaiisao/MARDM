@@ -24,7 +24,6 @@ def count(ref,pred):
 @torch.inference_mode()
 def main():
  torch.set_num_threads(2);d=device();ae=decoder().to(d)
- ew=torch.load(STORE/'decoded_event_fit.pt',map_location=d,weights_only=True)['w']
  nw=torch.load(STORE/'native_event_calibrated.pt',map_location=d,weights_only=True)['w']
  fw=torch.load(STORE/'native_event_physical_calibrated.pt',map_location=d,weights_only=True)['w']
  rows=[]
@@ -32,7 +31,7 @@ def main():
   z=load(split,d,ae);out=[]
   for start in range(0,min(32,len(z['x'])),4):
    ix=slice(start,start+4);x,f,st,l,g=[z[k][ix] for k in ('x','f','states','length','geometry')]
-   x=x+f@(ew+nw);b=len(x)
+   x=x+f@nw;b=len(x)
    xx=x.reshape(-1,49,512);ss=st.reshape(-1,2,196);ll=l.repeat_interleave(4);gg=g.repeat_interleave(4,0)
    pf=physical_features(ae,xx,ll,ss,gg,z['m'],z['sd'])
    xc=(xx+pf@fw).reshape_as(x)
@@ -49,6 +48,6 @@ def main():
   agg['recall_100ms']=agg['matched_100ms']/max(1,agg['reference'])
   agg['mean_nearest_error_s']=agg['matched_abs_frames']/20/max(1,agg['reference']-agg['unmatched_reference'])
   rows.append((split,dict(n=len(out),counts=agg,per_source=out)))
- result=dict(rows);dump(HERE/'results/native_event_error_breakdown.json',result)
+ result=dict(rows);dump(HERE/'results/native_event_error_breakdown_v2.json',result)
  print(json.dumps({k:v['counts'] for k,v in result.items()}),flush=True)
 if __name__=='__main__':main()

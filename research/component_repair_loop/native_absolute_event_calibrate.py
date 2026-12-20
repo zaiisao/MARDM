@@ -8,7 +8,7 @@ from diagnostics.motion_metrics import event_error
 @torch.no_grad()
 def main():
  d=device();ae=decoder().to(d);z=prepare('calibration',d,ae)
- w=torch.load(STORE/'native_absolute_event_fit.pt',map_location=d,weights_only=True)['w']
+ w=torch.load(STORE/'native_absolute_event_fit_v2.pt',map_location=d,weights_only=True)['w']
  scales=(0.,.25,.5,.75,1.);out={}
  for alpha in scales:
   rows=[]
@@ -30,6 +30,6 @@ def main():
  alpha=max(eligible) if eligible else None
  result=dict(scales=out,selected_scale=alpha,rule='Largest prespecified scale meeting unchanged event, speed and motion screens on 16 disjoint training calibration sources.')
  if alpha is not None:
-  path=STORE/'native_absolute_event_calibrated.pt';torch.save(dict(w=(w*alpha).cpu()),path);result['sha256']=sha(path)
- dump(HERE/'results/native_absolute_event_calibration.json',result);print(json.dumps(result),flush=True)
+  path=STORE/'native_absolute_event_calibrated_v2.pt';torch.save(dict(w=(w*alpha).cpu()),path);result['sha256']=sha(path)
+ dump(HERE/'results/native_absolute_event_calibration_v2.json',result);print(json.dumps(result),flush=True)
 if __name__=='__main__':main()

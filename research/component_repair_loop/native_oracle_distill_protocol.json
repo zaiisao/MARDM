@@ -1,0 +1,8 @@
+{
+  "evidence": "The independent per-plan ladder found feasible edits for all 16 plans from four training sources, with event F1 1.0 and zero penalized event error. A shared linear ridge fit reproduced event timing in sample, but leave-one-source-out failed badly.",
+  "next": "Expand the same bounded oracle to 32 training sources and fit one fixed ridge model from decoded height, ordered plan features and native latent features to the projected oracle edits.",
+  "screen": "Evaluate on 16 disjoint training calibration sources and previously inspected development sources. Require event F1 >=0.5, penalized error <=0.1s, speed increase <=5%, root/noncontact RMS <=5mm, bone RMS <=3mm and movement >=90% relative to the combined native baseline.",
+  "scope": "No new generator training. The regularized root matrix is not idempotent, so projected targets are not projected a second time. No confirmation data used.",
+  "cache_correction": "Native event cache already includes decoded_event_fit; add only native_event_calibrated. Earlier double-correction results are preserved as mismatched-cache diagnostics. Native parity max error 2.38e-7.",
+  "selection": "Only oracle targets satisfying all per-example constraints and event screen are used; at least 64 plans required."
+}

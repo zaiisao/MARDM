@@ -1,0 +1,171 @@
+{
+  "posterior": {
+    "neg_logz": {
+      "loss": {
+        "n": 24,
+        "mean": -680.5932502746582,
+        "ci95": [
+          -946.9624370892842,
+          -380.50268980662037
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": 23.6800194978714,
+        "ci95": [
+          6.735715348521869,
+          45.12807626823584
+        ]
+      }
+    },
+    "weighted_weak": {
+      "loss": {
+        "n": 24,
+        "mean": 2830.3930575052896,
+        "ci95": [
+          1794.4399211247762,
+          4268.331653086343
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": -264.53799684291397,
+        "ci95": [
+          -519.4807939577381,
+          -51.49977812837275
+        ]
+      }
+    },
+    "geometry_kl": {
+      "loss": {
+        "n": 24,
+        "mean": 11.599782784779867,
+        "ci95": [
+          8.513583942254385,
+          14.976070427397886
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": -16.30787142117818,
+        "ci95": [
+          -22.48959041585525,
+          -10.547022110968832
+        ]
+      }
+    }
+  },
+  "anatomy": {
+    "neg_logz": {
+      "loss": {
+        "n": 24,
+        "mean": -642.1396713256836,
+        "ci95": [
+          -903.2050479571025,
+          -349.19938561121666
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": 48.35443387428919,
+        "ci95": [
+          33.391327458123364,
+          64.15991362333295
+        ]
+      }
+    },
+    "weighted_weak": {
+      "loss": {
+        "n": 24,
+        "mean": 2648.843719482422,
+        "ci95": [
+          1576.4495727856954,
+          4151.978856277465
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": -56.79133408237249,
+        "ci95": [
+          -182.63360469418888,
+          65.21829003135976
+        ]
+      }
+    },
+    "geometry_kl": {
+      "loss": {
+        "n": 24,
+        "mean": 6.804176509380341,
+        "ci95": [
+          6.376778135697046,
+          7.2920083239674565
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": 6.716658453146617,
+        "ci95": [
+          5.834873241186142,
+          7.685579903423785
+        ]
+      }
+    }
+  },
+  "prior": {
+    "neg_logz": {
+      "loss": {
+        "n": 24,
+        "mean": -630.5543533960978,
+        "ci95": [
+          -892.9124989191691,
+          -333.71753111680385
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": 29.99934294819832,
+        "ci95": [
+          13.1516543785731,
+          47.48239540035526
+        ]
+      }
+    },
+    "weighted_weak": {
+      "loss": {
+        "n": 24,
+        "mean": 2542.948013941447,
+        "ci95": [
+          1502.3542857646942,
+          4010.5822170575457
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": -108.05965436374147,
+        "ci95": [
+          -228.54965674242314,
+          0.6746048605146077
+        ]
+      }
+    },
+    "geometry_kl": {
+      "loss": {
+        "n": 24,
+        "mean": 2.3721959988276162,
+        "ci95": [
+          2.2396583954493208,
+          2.499435046315193
+        ]
+      },
+      "derivative": {
+        "n": 24,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "scope": "Counterfactual standalone weak-weight-10 objective, not the P3 label-free stage-2 objective. 24 development sources, four common geometry noise draws, q covariance fixed. Derivative is along anatomy mean minus posterior mean at each location. Weak paths use the production anatomical-mean heuristic; weight 10 follows the standalone default. This is local objective attribution, not proof of the training trajectory."
+}

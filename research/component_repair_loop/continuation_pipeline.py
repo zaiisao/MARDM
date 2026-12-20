@@ -127,6 +127,21 @@ def main():
   if terminal.exists() and read(terminal)['gate_pass']:
    run('native_physical_text_confirmation_M','native_physical_text.py',[],
     file('native_physical_text_M.json'),gate=gate('native_physical_text_M.json'))
-  state['next_action']='Review stage gates, preserve failed candidates and validate any new causal repair before promotion'
+ # Corrected cache contract. Historical double-correction results remain archived.
+ run('geometry_canonical','geometry_canonical.py',[],file('geometry_canonical.json'),gate=gate('geometry_canonical.json'))
+ run('geometry_p3_gradient_paths','geometry_p3_gradient_paths.py',[],file('geometry_p3_gradient_paths.json'))
+ run('native_absolute_event_fit_v2','native_absolute_event_fit.py',['fit','--steps','250'],file('native_absolute_event_fit_v2.json'))
+ run('native_absolute_event_development_v2','native_absolute_event_fit.py',['development'],file('native_absolute_event_development_v2.json'),gate=gate('native_absolute_event_development_v2.json'))
+ run('native_absolute_event_calibration_v2','native_absolute_event_calibrate.py',[],file('native_absolute_event_calibration_v2.json'))
+ run('native_event_error_breakdown_v2','native_event_error_breakdown.py',[],file('native_event_error_breakdown_v2.json'))
+ run('native_joint_event_ladder_n4_v2','native_joint_event_ladder.py',['--sources','4'],file('native_joint_event_ladder_n4_v2.json'))
+ ladder=run('native_joint_event_ladder_n32_v2','native_joint_event_ladder.py',['--sources','32'],file('native_joint_event_ladder_n32_v2.json'))
+ if ladder=='pass':
+  fit=run('native_oracle_distill_expanded_fit_v2','native_oracle_distill_expanded.py',['fit'],file('native_oracle_distill_expanded_fit_v2.json'))
+  if fit=='pass':
+   cal=run('native_oracle_distill_expanded_calibration_v2','native_oracle_distill_expanded.py',['calibration'],file('native_oracle_distill_expanded_calibration_v2.json'),gate=gate('native_oracle_distill_expanded_calibration_v2.json'))
+   if cal=='pass':
+    run('native_oracle_distill_expanded_development_v2','native_oracle_distill_expanded.py',['development'],file('native_oracle_distill_expanded_development_v2.json'),gate=gate('native_oracle_distill_expanded_development_v2.json'))
+ state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()

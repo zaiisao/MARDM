@@ -1,0 +1,8 @@
+{
+  "question": "Can root-projected per-example latent edits jointly satisfy the absolute event and speed goals on the same native outputs?",
+  "motivation": "The shared absolute-height readout improved event F1 but worsened sticking speed. This separates local latent feasibility from shared-readout optimization and capacity.",
+  "data": "First 8 cached training sources, four constructive plans each. No confirmation data.",
+  "method": "Optimize independent latent edits for 200 Adam steps per batch of two, with the same root projector. Bound each token edit norm to twice the 95th percentile of the fitted shared readout edit norms on these training sources, with 0.1 minimum. Penalize root/noncontact displacement >5mm, bone RMS >3mm, penetration increase >10mm, speed increase >5%, and movement below 90%.",
+  "screen": "Report event F1 >=0.5, penalized event error <=100ms, speed increase <=5%, preservation and trust violations jointly. This is an oracle feasibility diagnostic, not a deployable correction.",
+  "scope": "No model training or inference optimization. If infeasible under this optimizer and budget, fundamental impossibility is not established."
+}

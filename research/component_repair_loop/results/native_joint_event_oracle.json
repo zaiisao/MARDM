@@ -1,0 +1,64 @@
+{
+  "n": 8,
+  "bound": 4.187653541564941,
+  "event_error": {
+    "n": 8,
+    "mean": 0.140566829004329,
+    "ci95": [
+      0.045179036458333335,
+      0.25017337155032454
+    ]
+  },
+  "event_f1": {
+    "n": 8,
+    "mean": 0.788147095959596,
+    "ci95": [
+      0.5957039141414141,
+      0.9479513888888886
+    ]
+  },
+  "batch_constraints": "See log; aggregated penalty constraints per batch.",
+  "scope": "Per-example offline latent oracle, not a learned generator or exact feasibility proof.",
+  "cases": [
+    {
+      "id": "013769",
+      "event_error": 0.17083333333333334,
+      "event_f1": 0.75
+    },
+    {
+      "id": "011537",
+      "event_error": 0.06666666666666667,
+      "event_f1": 0.9222222222222223
+    },
+    {
+      "id": "006078",
+      "event_error": 0.2953125,
+      "event_f1": 0.5833333333333333
+    },
+    {
+      "id": "011552",
+      "event_error": 0.009375000000000001,
+      "event_f1": 1.0
+    },
+    {
+      "id": "014507",
+      "event_error": 0.44901379870129876,
+      "event_f1": 0.20517676767676765
+    },
+    {
+      "id": "001749",
+      "event_error": 0.13333333333333333,
+      "event_f1": 0.8444444444444443
+    },
+    {
+      "id": "004437",
+      "event_error": 0.0,
+      "event_f1": 1.0
+    },
+    {
+      "id": "011981",
+      "event_error": 0.0,
+      "event_f1": 1.0
+    }
+  ]
+}
