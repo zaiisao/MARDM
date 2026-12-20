@@ -1,0 +1,7 @@
+{
+  "motivation": "Residual AE encoding retained the decoded contract on cached development sources. Test whether placing that correction at MAR commits changes native generation.",
+  "comparison": "Eight fixed development sources, four constructive plans, matched native noise. Compare baseline, terminal residual encoding and feedback residual encoding.",
+  "intervention": "At each of the first 17 native MAR iterations, compute the structured decoded contract on the provisional sequence, encode its difference from the baseline decode, and apply only to currently masked tokens. Final output uses the same terminal residual encoding.",
+  "screen": "Existing native timing, speed, root, non-contact, bone, movement and penetration point gates. Fresh confirmation required before any adoption.",
+  "limitations": "The eight-source test is exploratory. The feedback changes context and may compound errors. This is an opt-in inference experiment."
+}
