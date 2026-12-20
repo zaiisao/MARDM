@@ -87,3 +87,5 @@ Reject the decoded native-head fit at calibration. Training speed ratio 0.952 an
 The scoped binary loading sequence gain occurs on each of the three exposed test subjects, ranging from 0.099 to 0.147 nats/frame versus independent marginals. Leave-one-subject-out means remain favorable. Three subjects cannot support a precise population-level uncertainty estimate.
 
 A fixed 96/32 training-source diagnostic favored structured features over native hidden features. Cosine 0.689 vs 0.433 and speed ratio 1.034 vs 1.282 support redirecting the expanded cache to one structured physical fit. The expanded head fit was not run. This comparison is exploratory and does not establish native generation benefit.
+
+The expanded structured fit passed cached calibration for timing and speed but failed displacement gates. On 24 development sources, copying horizontal root channels reduced root RMS from 9.87 to 3.77 mm and non-contact RMS from 9.57 to 3.12 mm. Bone RMS remained 3.64 mm. A deterministic bone-length contract passed the cached development screen; native validation is underway.

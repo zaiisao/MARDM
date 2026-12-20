@@ -801,5 +801,23 @@
       "results/oracle_feature_transfer.json"
     ],
     "decision_reason": "A matched 96/32 training-source split favored explicit structured features over native hidden features. Head cosine 0.433 vs 0.689 and speed ratio 1.282 vs 1.034. Reuse the expanded native cache for one structured physical fit; no expanded head was fitted."
+  },
+  {
+    "repair": "native_structured_expanded",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_structured_expanded_calibration.json",
+      "results/native_structured_root_contract_development.json"
+    ],
+    "decision_reason": "512-source physical fit passed timing and speed but failed root/non-contact drift. Development unconstrained root 9.87 mm, bone 3.64 mm."
+  },
+  {
+    "repair": "native_structured_root_contract",
+    "decision": "rejected_development",
+    "evidence": [
+      "results/native_structured_root_contract_calibration.json",
+      "results/native_structured_root_contract_development.json"
+    ],
+    "decision_reason": "Copying horizontal root channels reduced development root error to 3.77 mm and non-contact error to 3.12 mm. Bone error remained 3.64 mm above 3 mm. A fixed bone-length contract is tested separately."
   }
 ]

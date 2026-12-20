@@ -1,0 +1,6 @@
+{
+  "motivation": "Structured fit passed speed and timing but development root/non-contact drift and bone error exceeded fixed limits. Copying horizontal root channels reduced drift; remaining bone error is invariant to that copy.",
+  "intervention": "Restore matched baseline bone lengths along the edited joint directions using the existing HumanML kinematic tree, after the horizontal root contract. No optimization or retraining at inference.",
+  "screen": "Same cached calibration and development gates, followed by native development, fresh P and caption Q only on pass.",
+  "limitations": "This is a deterministic decoded-output contract, not a learned latent correction or a change to DDPM. A scoped pass cannot establish intrinsic generator learning."
+}

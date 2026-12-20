@@ -191,6 +191,23 @@ def main():
   state['stages']['native_structured_expanded']=dict(status='running_external',command=['sh','run_native_structured_expanded.sh']);save()
  else:
   run('native_structured_expanded','run_native_structured_expanded.sh',[],expanded_done,cap=5400,gate=expanded_pass)
+ for split in ('calibration','development'):
+  run('structured_root_'+split,'native_structured_root_contract.py',[split],
+   file('native_structured_root_contract_'+split+'.json'))
+ bone_cal=run('structured_bone_calibration','native_structured_bone_contract.py',['calibration'],
+  file('native_structured_bone_contract_calibration.json'),gate=gate('native_structured_bone_contract_calibration.json'))
+ if bone_cal=='pass':
+  bone_dev=run('structured_bone_development','native_structured_bone_contract.py',['development'],
+   file('native_structured_bone_contract_development.json'),gate=gate('native_structured_bone_contract_development.json'))
+  if bone_dev=='pass':
+   native=run('structured_bone_native_development','native_structured_bone_native.py',['development'],
+    file('native_structured_bone_native_development.json'),gate=gate('native_structured_bone_native_development.json'))
+   if native=='pass':
+    conf=run('structured_bone_native_confirmation','native_structured_bone_native.py',['confirmation_P'],
+     file('native_structured_bone_native_confirmation_P.json'),gate=gate('native_structured_bone_native_confirmation_P.json'))
+    if conf=='pass':
+     run('structured_bone_caption','native_structured_bone_caption.py',[],
+      file('native_structured_bone_caption_Q.json'),gate=gate('native_structured_bone_caption_Q.json'))
  state['next_action']='Review scoped gates and feasibility ladder before selecting the next repair'
  save();print(json.dumps(state,indent=2),flush=True)
 if __name__=='__main__':main()
