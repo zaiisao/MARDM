@@ -17,7 +17,7 @@ from utils.evaluators import MotionCLIP
 from contextlib import nullcontext
 
 @torch.inference_mode()
-def main(split):
+def main(split,shard=None):
  torch.set_num_threads(2);d,model,post,ae=setup()
  ew=torch.load(STORE/'event_plan.pt',map_location=d,weights_only=True)
  dw=torch.load(STORE/'decoded_event_fit.pt',map_location=d,weights_only=True)['w']
@@ -32,7 +32,7 @@ def main(split):
  em=torch.tensor(read(bp/'eval_mean.json'),device=d).float();es=torch.tensor(read(bp/'eval_std.json'),device=d).float()
  rows=(read(HERE/f'manifests/physical_confirmation_{split[-1]}.json')['rows'] if split in ('confirmation_S','prior_R') else read(HERE/'manifests/splits.json')['splits']['development'][:24]);sc=read(baseline.STORE/'scales_64.json')
  folder=STORE/f'structured_posterior_native_{split}';folder.mkdir(exist_ok=True);records=[]
- for start in range(0,len(rows),4):
+ for start in (range(0,len(rows),4) if shard is None else range(shard*4,len(rows),8)):
   path=folder/f'{start:04d}.json'
   if path.exists():records.extend(read(path));continue
   rr=rows[start:start+4];x,l,m,sd=baseline.tensors(rr,d);caps=[r['caption'] for r in rr]
@@ -84,6 +84,7 @@ def main(split):
     text_cosine=float(c),bone_rms_m=b) for v,e,c,b in zip(mv,ex,sim,bones)]
   batch=[dict(id=r['source_id'],**{k:v[i] for k,v in results.items()}) for i,r in enumerate(rr)]
   dump(path,batch);records.extend(batch);print(start+len(rr),'/',len(rows),flush=True)
+ if shard is not None:return
  paired={base:{k:ci([r['structured'][k]-r[base][k] for r in records if r['structured'].get(k) is not None and
   r[base].get(k) is not None]) for k in records[0]['structured']} for base in ('baseline','P0')}
  margins={base:{k:ci([r['structured'][k]-.9*r[base][k] for r in records if r['structured'].get(k) is not None and
@@ -103,4 +104,4 @@ def main(split):
  dump(HERE/f'results/structured_posterior_native_{split}.json',out);print(json.dumps(out),flush=True)
 if __name__=='__main__':
  import argparse
- p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_S','prior_R']);main(p.parse_args().split)
+ p=argparse.ArgumentParser();p.add_argument('split',choices=['development','confirmation_S','prior_R']);p.add_argument('--shard',type=int,choices=[0,1]);a=p.parse_args();main(a.split,a.shard)

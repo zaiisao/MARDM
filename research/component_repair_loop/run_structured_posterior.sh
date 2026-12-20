@@ -15,8 +15,8 @@ export CUDA_VISIBLE_DEVICES=1
 [ -f "$R/structured_posterior_fit.json" ] || "$PY" -u "$S/structured_posterior_fit.py"
 [ -f "$R/structured_posterior_native_development.json" ] || "$PY" -u "$S/structured_posterior_native.py" development
 if pass structured_posterior_native_development; then
- [ -f "$R/structured_posterior_native_confirmation_S.json" ] || "$PY" -u "$S/structured_posterior_native.py" confirmation_S
+ [ -f "$R/structured_posterior_native_confirmation_S.json" ] || sh "$S/run_structured_parallel.sh" confirmation_S
  if pass structured_posterior_native_confirmation_S; then
-  [ -f "$R/structured_posterior_native_prior_R.json" ] || "$PY" -u "$S/structured_posterior_native.py" prior_R
+  [ -f "$R/structured_posterior_native_prior_R.json" ] || sh "$S/run_structured_parallel.sh" prior_R
  fi
 fi
