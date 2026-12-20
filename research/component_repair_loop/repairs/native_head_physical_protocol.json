@@ -1,0 +1,9 @@
+{
+  "scope": "One isolated native final-layer linear residual fit on frozen t=0 hidden features",
+  "motivation": "Latent regression failed decoded physical calibration despite feasible per-example oracle edits. Test whether fitting decoded behavior resolves that mismatch.",
+  "initialization": "native_head_fit.pt, rejected ridge initialization",
+  "training": "128 source training cache, four constructive plans, 800 bounded preconditioned steps, seed 2026123301",
+  "step_bound": "0.003 regularized RMS token displacement per update; backtracking up to six attempts",
+  "screen": "Unchanged native_head_calibration thresholds, then development, native rollout and fresh caption confirmation only on pass",
+  "limitations": "Approximate cached response; native MAR feedback requires separate rollout. No base checkpoint modified."
+}

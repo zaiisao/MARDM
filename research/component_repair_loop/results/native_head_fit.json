@@ -1,0 +1,11 @@
+{
+  "sources": 128,
+  "plans": 481,
+  "tokens": 17179,
+  "width": 1792,
+  "ridge": 1.0,
+  "bound": 4.186312675476074,
+  "cache_parity": 0.0001258309930562973,
+  "sha256": "c94812533798918a600259f15c456f5e72a7fd6bbfcd35c69f0891c7e9d55484",
+  "scope": "Linear final-layer residual at native DDPM t=0, fitted on training oracle edits. No persistent base checkpoint modified."
+}

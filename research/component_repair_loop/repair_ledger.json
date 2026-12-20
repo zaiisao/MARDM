@@ -774,5 +774,14 @@
       "results/native_oracle_horizontal_fit_development.json"
     ],
     "decision_reason": "A fixed 800-step decoded physical fit with horizontal root contract reduced development bone RMS to 3.56 mm, still above 3 mm. Speed ratio 1.010 and event F1 0.918. No native promotion."
+  },
+  {
+    "repair": "native_head_ridge",
+    "decision": "rejected_calibration",
+    "evidence": [
+      "results/native_head_fit.json",
+      "results/native_head_calibration.json"
+    ],
+    "decision_reason": "Native t=0 hidden-state ridge failed cached calibration on 16 sources. Speed ratio 1.112, root 5.94 mm and event timing 0.163 s. No native promotion."
   }
 ]
