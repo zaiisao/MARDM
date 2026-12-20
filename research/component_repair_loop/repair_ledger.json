@@ -870,5 +870,13 @@
     "evidence": "results/structured_clearance_native_development.json",
     "configuration": "repairs/structured_clearance_protocol.json",
     "decision_reason": "Speed ratio 0.959 [0.887,1.043] met its gate, but event error 0.252 s exceeded 0.1 s. No promotion."
+  },
+  {
+    "repair": "structured_margin_v1",
+    "decision": "rejected_development",
+    "target": "Grounded-event proxy margin",
+    "evidence": "results/structured_margin_native_development.json",
+    "configuration": "repairs/structured_margin_protocol.json",
+    "decision_reason": "Speed ratio 0.947 [0.873,1.034] passed, but event error 0.243 s missed 0.1 s. No promotion."
   }
 ]

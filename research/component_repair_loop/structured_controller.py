@@ -70,7 +70,7 @@ def main():
         save()
         return status
 
-    for candidate in ('posterior','speed','clearance','margin'):
+    for candidate in ('posterior','speed','clearance','margin','nonlinear'):
         prefix = 'structured_'+candidate
         fit = run(prefix+'_fit',prefix+'_fit.py',[],prefix+'_fit.json')
         if fit != 'pass':
