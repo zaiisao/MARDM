@@ -1,0 +1,24 @@
+{
+  "selected": [
+    [
+      "STICK",
+      "moving_gt20_weight",
+      99,
+      5.613761612186908e-07
+    ],
+    [
+      "STICK",
+      "above_5",
+      233,
+      0.8815859345288246
+    ],
+    [
+      "FREE",
+      "stationary_le2_weight",
+      178,
+      0.08180352307468074
+    ]
+  ],
+  "max_numpy_production_position_difference_m": 8.321197553229354e-08,
+  "scope": "Three selected valid foot sequences, independent implementation of same rigid geometry"
+}

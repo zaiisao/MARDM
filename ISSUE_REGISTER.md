@@ -40,3 +40,13 @@ negligible instructed-side grounding contrasts. Sparse support examples
 in the actual cached first captions limit causal attribution. No further
 training was justified by the fixed-teacher validation comparison.
 See `research/contact_prior_targeted_validation/REPORT.md`.
+
+### Final posterior physical consistency validation
+
+SCI-05 and SCI-06 remain open. The frozen Config A posterior separates
+rigid-point speeds, but 10.74% [8.68%, 13.05%] of STICK edge mass
+exceeds 5 cm/s and 1.00% [0.75%, 1.29%] exceeds 10 cm/s on the original
+validation panel. Synthetic millimeter perturbations substantially change
+assignments. Independent sliding/rolling labels and landmark uncertainty
+are missing; the physical appropriateness of these assignments remains
+inconclusive. See `research/contact_posterior_acceptance/REPORT.md`.
