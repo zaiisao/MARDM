@@ -379,3 +379,7 @@ On three fresh noise seeds for 009240, timing was 83–100 ms, sticking 5.2–7.
 ### Second-source preservation fit
 
 On source 009240, scaling the preservation penalty to the existing margin gave F1 0.86–1.0, speed 4.6–6.2 cm/s, penetration 5.9–7.9 mm, and preserved movement. Timing was 25, 150 and 33 ms, so the strict per-seed screen remains incomplete. Test matched shifted plans before increasing source count.
+
+### Second-source counterfactual
+
+Matched shifted plans elicited only 16–20 mm height response, with shifted F1 0–0.17 and sticking 27–30 cm/s. This is partial response, not successful execution of the shifted plan. Test shared fitting on two sources using the same boundary and preservation constraints.

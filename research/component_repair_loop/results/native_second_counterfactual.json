@@ -1,0 +1,66 @@
+{
+  "source": "009240",
+  "cases": [
+    {
+      "seed": 2301,
+      "original": {
+        "error": 0.15,
+        "f1": 0.8571428571428571,
+        "stick_cm_s": 5.104353904724121,
+        "root_travel_m": 1.2190213203430176,
+        "swing_m_s": 1.9338958263397217,
+        "penetration_m": 0.004670962691307068
+      },
+      "shifted": {
+        "error": 0.275,
+        "f1": 0.0,
+        "stick_cm_s": 28.05376434326172,
+        "root_travel_m": 1.163740873336792,
+        "swing_m_s": 0.5641757845878601,
+        "penetration_m": 0.011035967618227005
+      },
+      "height_response_m": 0.0192374549806118
+    },
+    {
+      "seed": 2302,
+      "original": {
+        "error": 0.15000000000000002,
+        "f1": 0.8571428571428571,
+        "stick_cm_s": 5.602744102478027,
+        "root_travel_m": 1.2220458984375,
+        "swing_m_s": 1.9121291637420654,
+        "penetration_m": 0.00627502053976059
+      },
+      "shifted": {
+        "error": 0.26666666666666666,
+        "f1": 0.16666666666666666,
+        "stick_cm_s": 26.859012603759766,
+        "root_travel_m": 1.1559278964996338,
+        "swing_m_s": 0.7793304920196533,
+        "penetration_m": 0.011449247598648071
+      },
+      "height_response_m": 0.015629438683390617
+    },
+    {
+      "seed": 2303,
+      "original": {
+        "error": 0.025000000000000005,
+        "f1": 1.0,
+        "stick_cm_s": 5.726438045501709,
+        "root_travel_m": 1.2235361337661743,
+        "swing_m_s": 1.9605951309204102,
+        "penetration_m": 0.007279917597770691
+      },
+      "shifted": {
+        "error": 0.2833333333333334,
+        "f1": 0.0,
+        "stick_cm_s": 30.24063491821289,
+        "root_travel_m": 1.155693769454956,
+        "swing_m_s": 0.5278306007385254,
+        "penetration_m": 0.009918205440044403
+      },
+      "height_response_m": 0.01995384879410267
+    }
+  ],
+  "scope": "Single training source. Shift is a counterfactual plan, not a validated full-body target. Matched native seeds; positive height response means the foot moves up on newly airborne frames."
+}

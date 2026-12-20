@@ -1013,5 +1013,14 @@
     "evidence": "results/native_second_preserve.json",
     "decision_reason": "Two of three seeds passed timing; F1 0.86\u20131, speed 4.6\u20136.2 cm/s, penetration 5.9\u20137.9 mm, root and swing above reference floors. Test causal plan response before scaling.",
     "rollback": "No production promotion"
+  },
+  {
+    "repair": "native_second_counterfactual",
+    "decision": "partial_capacity",
+    "target": "Native causal response on 009240",
+    "implementation": "native_second_counterfactual.py",
+    "evidence": "results/native_second_counterfactual.json",
+    "decision_reason": "Shifted-plan height response 16\u201320 mm with poor shifted adherence and swing. No full contact-control acceptance. Test shared physical fitting on two sources.",
+    "rollback": "No production promotion"
   }
 ]
