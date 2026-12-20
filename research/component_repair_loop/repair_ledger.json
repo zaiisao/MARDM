@@ -878,5 +878,13 @@
     "evidence": "results/structured_margin_native_development.json",
     "configuration": "repairs/structured_margin_protocol.json",
     "decision_reason": "Speed ratio 0.947 [0.873,1.034] passed, but event error 0.243 s missed 0.1 s. No promotion."
+  },
+  {
+    "repair": "structured_nonlinear_v1",
+    "decision": "rejected_development",
+    "target": "Shared readout expressiveness",
+    "evidence": "results/structured_nonlinear_native_development.json",
+    "configuration": "repairs/structured_nonlinear_protocol.json",
+    "decision_reason": "Speed ratio 0.945 [0.867,1.035] passed, but event error 0.244 s missed 0.1 s. Fixed nonlinear expansion did not materially improve timing over linear margin. No promotion."
   }
 ]

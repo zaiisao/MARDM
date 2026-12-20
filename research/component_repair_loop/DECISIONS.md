@@ -99,3 +99,5 @@ Reject the structured decoded contract on caption Q. Speed ratio 1.223 [1.157,1.
 Reject the posterior-plan readout at development for speed. Direct speed minimization reduced the point ratio to 0.989 but its upper bound was 1.073. An interior-airborne clearance target passed the speed screen at 0.959 [0.887,1.043], while timing error remained 252 ms. No candidate was promoted. The clearance floor is a proxy intervention and does not redefine airborne states. Test individual latent accessibility on the same cached training cases before another repair.
 
 The direct event-margin readout passed speed but failed event timing at 243 ms. Reject it. A fixed nonlinear expansion is the next capacity test, with unchanged gates.
+
+Reject the nonlinear expansion. Its timing error was 244 ms versus 243 ms for the linear margin, despite speed passing. On training sources, short reference runs were substantially harder to match than long runs. Compare the posterior plan directly with the recorded and reconstructed motions before attributing this to generator capacity.

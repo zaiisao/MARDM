@@ -459,3 +459,5 @@ Native-head calibration failed after a decoded physical fit despite an in-sample
 A decoded structured readout with horizontal-root and bone-length contracts improved constructive-plan native timing on P. The speed ratio was 1.032 with upper CI 1.057. This is scoped output behavior, not intrinsic denoiser learning. CC-03, PE-01–04 and TE-01 remain open pending caption and text-prior checks.
 
 Structured posterior-plan, speed and clearance readouts failed native development timing or speed gates. The last candidate met the speed bound but timing remained 252 ms. CC-03, PE-01–04 and TE-01 remain open. No production promotion.
+
+The nonlinear structured readout remains rejected on native timing (244 ms). Its speed screen passed, but CC-03, PE-01–04 and TE-01 retain their existing closure criteria.
