@@ -1,0 +1,331 @@
+{
+  "training_split": "manifests/splits.json train[688:944]",
+  "seed": 2026124500,
+  "artifacts": [
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0000.pt",
+      "bytes": 591793,
+      "sha256": "d8dde27fb938e2a28d0c32e8d987e6f148428746b5917bcfcb5813c6b03771fc"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0004.pt",
+      "bytes": 591793,
+      "sha256": "008260b339cb072e27856215391fb5294d77f34dab1cedd7601636c7279e5c4a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0008.pt",
+      "bytes": 591793,
+      "sha256": "9b8f5c7bc2a56b74e4f0020467a590ac263112ff22a33dc010111a9a95dec6f9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0012.pt",
+      "bytes": 591793,
+      "sha256": "aeb4bf4bf9da51773f5a8dacd649cfb529f65d50a2bdb9e59b785c566550d0ed"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0016.pt",
+      "bytes": 591793,
+      "sha256": "06adc54465cf00dc223372efd2ed8bcfe818b3ff46ae75567bab3c37ae11e84e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0020.pt",
+      "bytes": 591793,
+      "sha256": "56222e45fd3488dd21af00c7d54a88c1d0219f955ab81aa0e2ca90c6fe203ea0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0024.pt",
+      "bytes": 591793,
+      "sha256": "e64a6bc0567dcb25806a0ee08269cebcdcd8e899d156deaece7c7b774c84155a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0028.pt",
+      "bytes": 591793,
+      "sha256": "65f1a55a7b22e271b8387e60426557d117c57eb5242b10258c741dcee0884f80"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0032.pt",
+      "bytes": 591793,
+      "sha256": "a530726fb4760f4a766390266cad9f929b55522df7f69f18ecb68db0b5e29c2c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0036.pt",
+      "bytes": 591793,
+      "sha256": "0e2051fff36ab88aa993ab915c53611c952535e1887df89c4ca0bdc9615af8c0"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0040.pt",
+      "bytes": 591793,
+      "sha256": "04c06503fe505d6acae11d8e50502992542c766759460ebb6e225ca6335a22a4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0044.pt",
+      "bytes": 591793,
+      "sha256": "14325d51a43f247e911ee6cf2d1856c466b903e6e39dd13e0b5a8f39e66f5e66"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0048.pt",
+      "bytes": 591793,
+      "sha256": "5435ccbe64d411ff29fbc3ebcd4fab9196020d3077d9c515a85f92ec1411872c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0052.pt",
+      "bytes": 591793,
+      "sha256": "448bbd32a3914e89e1bfe859a8fd10121ea485dbe5e50c7a686d5819861bba70"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0056.pt",
+      "bytes": 591793,
+      "sha256": "fc0b77ceae539c3951cf390f0b9ada5d920af0b504f6eab7f62f4e36f4e249f7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0060.pt",
+      "bytes": 591793,
+      "sha256": "721155e713adddba70cbf0637edca071123d86b05899be99edf9b25d9c2548bb"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0064.pt",
+      "bytes": 591793,
+      "sha256": "53dec7c1fdef0713313e70eaa918c520e2c9009ff504a04f1fb74f55aed3c3c9"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0068.pt",
+      "bytes": 591793,
+      "sha256": "dadc6b442a2adaca65908190bb7069ed37d09936ef15e0adba424695c6ad80aa"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0072.pt",
+      "bytes": 591793,
+      "sha256": "ef96d7057e9bfc8dc03f755f247891ad3e0ca35b063e61b21264afbd8a71246f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0076.pt",
+      "bytes": 591793,
+      "sha256": "783ef6450f2d56f39cac01cd55fe2d6ba40367b1e658698e673a0a625931ee1f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0080.pt",
+      "bytes": 591793,
+      "sha256": "34c6b167dd395a6f3abb3d4c2848ce00fc346656878ecb422fe0947426f389f3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0084.pt",
+      "bytes": 591793,
+      "sha256": "6715702110851eeccfe315091af8bcbf67b6b691c2de760abff490836e6cef24"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0088.pt",
+      "bytes": 591793,
+      "sha256": "19b13af83eb016f6f037caca21b1a371491a114d496a0e444b103ea3199bf01e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0092.pt",
+      "bytes": 591793,
+      "sha256": "7810f749b409f60919224185fec05567055004f5cda33a1f64b3e1aed0b32a7a"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0096.pt",
+      "bytes": 591793,
+      "sha256": "50016250d3fcaa7d87e676d68389cba8596849d0f19eb4694f477939b75b4b6b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0100.pt",
+      "bytes": 591793,
+      "sha256": "9fbcf6ef024b7611b01800e0dfbb33b1587ed3b9303f6b6854ebe15aa488df3c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0104.pt",
+      "bytes": 591793,
+      "sha256": "848591847f8017f74a251adfd61f0c2424c527000d7f866a3111d90fa29c49b5"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0108.pt",
+      "bytes": 591793,
+      "sha256": "47f71c1268a34621563b0727c2d239418b45d30b30b695884b038f191096f742"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0112.pt",
+      "bytes": 591793,
+      "sha256": "3867d26837e8d615c8523b4b475a310c9819cf74941919140e6d3b14d87e2ce3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0116.pt",
+      "bytes": 591793,
+      "sha256": "287c6fe9f1e8f2b08a07a852ff240d0d47aa048c070a4cc54229df462bd22de3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0120.pt",
+      "bytes": 591793,
+      "sha256": "3ab2aa7c7ee131e5d235a87e87b31729b79317ee8036b8f587d83a326c3b8334"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0124.pt",
+      "bytes": 591793,
+      "sha256": "0ee79938ab394bb7e635ec5f5d4ff669b29d1599002bea33ce0695fd14b6ac25"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0128.pt",
+      "bytes": 591793,
+      "sha256": "ad35750d4ebd18edd5f4f16e7f88b427a0c7c00ec1676d0f029e20304bf589cf"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0132.pt",
+      "bytes": 591793,
+      "sha256": "e8c0d94a5a069886de2090caeaf50b5370a4c8dbbe142d533fef2d1dca6212ac"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0136.pt",
+      "bytes": 591793,
+      "sha256": "33025814a05445d8f3a623af7c2836d57c28ed06ca7299ced7e370e4f39a297c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0140.pt",
+      "bytes": 591793,
+      "sha256": "c2921b140137cd0c57b3e3d17132ec7bf4387338b0c09fe9dc0c6dc77f5f277c"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0144.pt",
+      "bytes": 591793,
+      "sha256": "c86e92bcfd332f9af9792211172fed909eda307183148c5dd9270b08b122ce0d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0148.pt",
+      "bytes": 591793,
+      "sha256": "a4e4359220aa7c6f33e65c0af8809ff825d76c7f8b52564ebda7c8b7b18194c3"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0152.pt",
+      "bytes": 591793,
+      "sha256": "6475e9e6037020b4bbdf048efd0714449f8ef905bbf06dc50fc7702fd37af060"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0156.pt",
+      "bytes": 591793,
+      "sha256": "f5417bcfee2c7f9e511eee91680c1974144f6330a5645b2236e0e522ed2ce01b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0160.pt",
+      "bytes": 591793,
+      "sha256": "795fa1d83fa755aef41642e8461cd75ac226c1b0d49e190c674d4f80ee4a34ca"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0164.pt",
+      "bytes": 591793,
+      "sha256": "32d335b1d84218822e05ca4027d3b1663a32b3754f0e8352f36953f41978347d"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0168.pt",
+      "bytes": 591793,
+      "sha256": "66c8490e8cb00c66c13b9c322066fbc465dc4aa703ed532226b3ed5e70448201"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0172.pt",
+      "bytes": 591793,
+      "sha256": "368feb7077a62414601516650f4e6d7dae51ad0f5d4ecdfe564bbd50a1670316"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0176.pt",
+      "bytes": 591793,
+      "sha256": "f7f3074f977c2f246e18c5837e71a55be769aab60fce1c8b3e9cea179a6d017e"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0180.pt",
+      "bytes": 591793,
+      "sha256": "4716faf97133ee29279ba6584c4164213c35bb1e844172e7346ddd23a82835ff"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0184.pt",
+      "bytes": 591793,
+      "sha256": "aab09ab9ff9993ae8198ceb075fef4384a4cd07d5aacf8e882ab63250b0e24c8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0188.pt",
+      "bytes": 591793,
+      "sha256": "e40973de678966a2a7f80190b748b8872d772118ea91b4d47f85505b28350f7f"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0192.pt",
+      "bytes": 591793,
+      "sha256": "eedaad0e7fc0995059922489ce1728b82368c0aedb14f84106ff73e3039d46a8"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0196.pt",
+      "bytes": 591793,
+      "sha256": "158be3a5f5e949ad02be301b1973af57d257451299372a2769d1033854d597ce"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0200.pt",
+      "bytes": 591793,
+      "sha256": "8e09a6c015eb35dc57dd6e6b54c5d81fb85954f2abc8ad6aac979037591b7c92"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0204.pt",
+      "bytes": 591793,
+      "sha256": "702ac9ee549568c81e94fd2010e1f85711048e95d4e89c934bbc46494ecbbd77"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0208.pt",
+      "bytes": 591793,
+      "sha256": "5e2279095719b6ca349ebe682bceb0f77247412fbf192b2fc508288c2004fc80"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0212.pt",
+      "bytes": 591793,
+      "sha256": "b87f25fc469a75710808df0cc41073a4ff607f47e67922559416c3e4b8a93609"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0216.pt",
+      "bytes": 591793,
+      "sha256": "2d5ffadccafa7c888d0f30e2ddc59b0f93938687e96340ba3811ae72e92ee7ca"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0220.pt",
+      "bytes": 591793,
+      "sha256": "78e441e6b869c1d26d4676c5af12eeb6153ab0f3aa1dc1a4e672968719ea6a50"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0224.pt",
+      "bytes": 591793,
+      "sha256": "8f016fd883cb5f7e62f151027199de21ab1360e1aec40138ae5df57f04519af4"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0228.pt",
+      "bytes": 591793,
+      "sha256": "f6a99c1bc618fd8c79121b54b765aa6228d993f9cefed946d6ee4f51a4ed9f65"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0232.pt",
+      "bytes": 591793,
+      "sha256": "0bcf5d47ca804a6ca37c30d30af619d830e6139ccc5dd1b0d547bcf08e9502fc"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0236.pt",
+      "bytes": 591793,
+      "sha256": "ee289f3c129e3d71694ee06efc5cdeb08be2746b04551f94dd4d487a6494fee1"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0240.pt",
+      "bytes": 591793,
+      "sha256": "aaf4fa3a50e006b4e21e4b2a00da337a5a2efe6f6d8907357db24fe8a2204971"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0244.pt",
+      "bytes": 591793,
+      "sha256": "d278db2f7d6041dbdf5ac4b68e5350c0cb49e8977a7267a91ed7d26ecd25f034"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0248.pt",
+      "bytes": 591793,
+      "sha256": "014cb9c3cd6811658f410385b09640a695140fcf854dba8b938ab0ad3adced52"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_train/0252.pt",
+      "bytes": 591793,
+      "sha256": "036b5e948d28b76d3616d641692afa0d9d9cd1e83ffb905dd5aa2eef21029fa7"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/structured_posterior_fit.pt",
+      "bytes": 1566475,
+      "sha256": "aa44badc72f96e28e24cfce7694298b830741434201d2ad9f8b7a3ed120017c1"
+    }
+  ]
+}
