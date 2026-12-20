@@ -969,5 +969,13 @@
     "starting_point": "Single-source native physical capacity checkpoint",
     "decision_reason": "Contact-facing adaptation failed timing, sticking and swing gates on three fresh noise seeds. No source generalization established.",
     "rollback": "P0/P3 remains integrated baseline"
+  },
+  {
+    "repair": "geometry_sensor_cache_parity",
+    "decision": "accepted_scoped",
+    "evidence": "results/geometry_sensor_parity.json",
+    "implementation": "geometry_sensor_parity.py",
+    "target": "Verify binary-loading readout sensitivity to cached factor differences",
+    "decision_reason": "Mean probability difference 0.000056; Brier difference 0.000006 over 66 sequences. No production repair."
   }
 ]

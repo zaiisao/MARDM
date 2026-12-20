@@ -359,3 +359,7 @@ Source 009240 also failed in isolation with frozen contact-facing features. F1 w
 ### Isolated contact-facing adaptation
 
 Source 009240 failed the fixed native screen after adapting contact-facing parameters. Across three noise seeds, event F1 was 0.17–0.25, error 292–417 ms, sticking 28.4–29.7 cm/s and swing 0.91–1.04 m/s versus 1.90 m/s recorded. Root travel and penetration passed. Reject the candidate. This is one training source, not a population estimate.
+
+### Sensor cache parity check
+
+Recomputing posterior factors on 90 windows from 66 sequences gave maximum velocity log-factor discrepancy 0.979, but mean absolute binary readout probability difference 0.000056 and paired Brier change +0.0000055 [0.0000013,0.0000101]. This bounds the effect on this readout only. The fixed SMPL distribution remains the anatomical reference, and learned distributions are effective observation geometry. No geometry repair was promoted.

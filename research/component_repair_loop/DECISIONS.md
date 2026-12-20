@@ -123,3 +123,5 @@ Reject the two-source fit. Test the failing source in isolation with the same pe
 Reject the isolated head fit on 009240. Test contact-facing adaptation with the same data and physical objective.
 
 Reject isolated contact-facing adaptation for source 009240. Timing, sticking and swing fail the preregistered screen.
+
+Retain the original geometry deployment configuration. Matched generation and binary-loading comparisons show functional trade-offs, while anatomical divergence is substantial. Next test source 009240 under full-mask exact-target fitting before native reverse fitting.
