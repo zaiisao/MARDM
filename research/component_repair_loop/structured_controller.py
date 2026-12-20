@@ -79,11 +79,11 @@ def main():
                   prefix+'_native_development.json',True)
         if dev != 'pass':
             continue
-        confirmation = run(prefix+'_confirmation_S','run_structured_'+candidate+'_parallel.sh',['confirmation_S'],
+        confirmation = run(prefix+'_confirmation_S',('run_structured_parallel.sh' if candidate=='posterior' else 'run_structured_'+candidate+'_parallel.sh'),['confirmation_S'],
                            prefix+'_native_confirmation_S.json',True)
         if confirmation != 'pass':
             continue
-        run(prefix+'_prior_R','run_structured_'+candidate+'_parallel.sh',['prior_R'],prefix+'_native_prior_R.json',True)
+        run(prefix+'_prior_R',('run_structured_parallel.sh' if candidate=='posterior' else 'run_structured_'+candidate+'_parallel.sh'),['prior_R'],prefix+'_native_prior_R.json',True)
     state['status'] = 'screened_or_blocked'
     save()
     print(json.dumps(state,indent=2))
