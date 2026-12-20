@@ -323,3 +323,11 @@ On the exposed 24-source development panel, sampled posterior plans disagreed wi
 The nonlinear output readout improved the geometric event proxy relative to recorded motion by 149 ms [125,171] on 181 paired training sources, but still failed the absolute native development gate at 244 ms. This is a comparison to a sampled latent plan and a fixed geometric proxy, not independent contact truth. Output contracts are terminal and do not establish that native DDPM/MAR learned contact execution. No new generator candidate was promoted.
 
 The accepted integrated baseline remains P0/P3 with the previously scoped opt-in readouts documented in the registry. Existing binary loading and exact-inference contracts remain scoped. The full G1–G8 validation goal remains open. Further work should distinguish sampled-path variability, posterior factor mismatch, and limitations of the 4 cm event proxy using independent loading and feasible plans. Do not alter the gate based on these exploratory comparisons.
+
+The maximum-probability temporal path did not resolve the discrepancy on development. MAP versus FFBS changed paired event error by −3.1 ms [−6.8, 0.0] on 20 sources and frame agreement by +0.14 percentage points [−0.19, 0.50] on 24. This argues against sampling alone explaining the mismatch. It does not identify which posterior factor is misspecified.
+
+### Current disposition
+
+No new generator repair passed the fixed native gates. The original integrated P0/P3 remains the default. Previously scoped readouts remain opt-in under their existing limitations. In particular, native learned contact execution and all eight full validation gates remain unestablished.
+
+The next discriminating task is to compare posterior frame and transition factors against independently measured binary loading and separately against feasible, geometry-controlled plans. Preserve the seven-state semantics and existing acceptance gates. Then evaluate native conditional generation against the validated subset. The present data cannot establish anatomical or seven-state ground truth. The bounded feature and output experiments cannot establish a fundamental capacity limit.

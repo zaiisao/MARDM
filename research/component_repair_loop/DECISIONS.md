@@ -103,3 +103,5 @@ The direct event-margin readout passed speed but failed event timing at 243 ms. 
 Reject the nonlinear expansion. Its timing error was 244 ms versus 243 ms for the linear margin, despite speed passing. On training sources, short reference runs were substantially harder to match than long runs. Compare the posterior plan directly with the recorded and reconstructed motions before attributing this to generator capacity.
 
 Reference controls show that the sampled posterior path itself has 401 ms event error against recorded development motion. AE reconstruction is similar. Median filtering did not resolve the training discrepancy. Preserve the original gates and avoid interpreting their absolute value as independent physical contact truth.
+
+MAP timing control changed paired error by only −3.1 ms on 20 development sources. Do not replace the posterior path with MAP on this evidence. Next isolate observation and transition factors with independent binary loading and feasible geometric controls.

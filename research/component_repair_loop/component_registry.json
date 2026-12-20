@@ -135,7 +135,8 @@
     "reference_timing_evidence": [
       "results/structured_reference_dev.json",
       "results/structured_reference_gap.json",
-      "results/structured_proxy_chatter.json"
+      "results/structured_proxy_chatter.json",
+      "results/structured_map_timing.json"
     ],
     "remaining_failure": "Sampled posterior plans disagree with recorded geometric events, while native output timing remains above gate. Neither proxy establishes independent contact truth."
   }
