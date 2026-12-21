@@ -11,7 +11,7 @@ from .common import OUT
 FIELDS=('latent_mse_to_recorded','decoded_mse_to_recorded','native_prediction_intervention',
         'direct_height','direct_pitch','velocity_stick','velocity_slide','velocity_free',
         'direct_physical','encoded_physical','combined_direct','root_speed',
-        'swing_ankle_speed','body_speed','sticking_cm_s','drift_cm')
+        'foot_ankle_speed','swing_speed','relative_foot_speed','body_speed','sticking_cm_s','drift_cm')
 
 def matrix(rows,key):
     a=np.full((len(GRID),len(GRID)),np.nan)
@@ -31,6 +31,10 @@ def plot(rows,title,path):
         ix=np.unravel_index(np.nanargmin(Z),Z.shape)
         for ax in (b,):
             ax.scatter([1,0,GRID[ix[1]]],[1,0,GRID[ix[0]]],c=['red','orange','magenta'],s=24)
+            invalid=matrix(rows,'invalid_fraction') if 'invalid_fraction' in rows[0] else matrix(rows,'invalid')
+            if np.isfinite(invalid).any():
+                bad=invalid>.05
+                ax.scatter(X[bad],Y[bad],marker='x',s=9,c='black',alpha=.65)
             ax.axvline(1,color='white',ls=':',lw=.8,label='constant root')
             ax.axhline(1,color='white',ls='--',lw=.8,label='constant relative')
             ax.annotate('',xy=(.4,.4),xytext=(1,1),arrowprops=dict(arrowstyle='->',color='red'))
@@ -45,7 +49,7 @@ def plot(rows,title,path):
                     ax.annotate('',xy=(1+d[0],1+d[1]),xytext=(1,1),arrowprops=dict(arrowstyle='->',color='cyan'))
             ax.legend(fontsize=6,loc='lower right');ax.set(xlabel='root scale α',ylabel='relative foot scale β')
         a.set(xlabel='α',ylabel='β',zlabel=key)
-        fig.suptitle(title+' · '+key+'  (red original, orange stationary, magenta min; cyan movement-neutral descent)')
+        fig.suptitle(title+' · '+key+'  (red original, orange stationary, magenta min; cyan body-speed-neutral descent; × invalid)')
         fig.tight_layout();fig.savefig(path/f'{key}.png',dpi=115);plt.close(fig)
 
 def main():

@@ -1,0 +1,56 @@
+{
+  "base_commit": "fa2c2e53acedab2a2be3b5ab39e74efe6b429caa",
+  "branch": "research/physmard-physics-ready-direct",
+  "coefficient": 8.147538346047993e-08,
+  "checkpoints": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_{step:05d}.pt",
+  "variants": [
+    "00000_raw",
+    "00100_raw",
+    "00100_ema",
+    "00250_raw",
+    "00250_ema"
+  ],
+  "checkpoint_manifest": "research/canonical_physics_continuation/checkpoint_manifest.json",
+  "panel": "verification/direct_consolidation/panel_manifest.json",
+  "sources": 48,
+  "plans": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_{batch_start:03d}.npz",
+  "grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.25,
+    1.5
+  ],
+  "fps": 20,
+  "perturbation": "Scale horizontal root displacement globally; scale root-relative ankle XYZ displacement and translate toe; two-link knee IK, flag unreachable or >5mm bone error",
+  "native_intervention": "Capture actual native MARDM xstart masked-token prediction and target, add E(perturbed motion)-E(base motion) to the prediction with targets/noise/conditioning fixed",
+  "landscape_seed": "61000+source index native; 62000+index full-mask t25 proxy",
+  "teacher_timesteps": [
+    5,
+    25,
+    45
+  ],
+  "native_mask_ratios": [
+    0.5,
+    1.0
+  ],
+  "directional_sources": [
+    0,
+    8,
+    20,
+    36
+  ],
+  "directional_seed": "71000+index native, 72000+index proxy",
+  "generation": "Archived canonical CFG=1, MAR=18, seeds 81000+batch start; no new generation",
+  "latent_rms": [
+    0.0001,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "uncertainty": "10,000 paired source bootstrap replicates, seed 19021. Directional subset n=4; no training-seed uncertainty.",
+  "optimizer": "No optimizer steps. Hypothetical next AdamW from saved moments and clipping, plus actual checkpoint displacement intervals.",
+  "limitations": "World-space and latent perturbations are interventions, not jointly reachable training trajectories. Native prediction intervention fixes target/noisy inputs."
+}

@@ -1,0 +1,90 @@
+{
+  "base_commit": "fa2c2e53acedab2a2be3b5ab39e74efe6b429caa",
+  "checkpoint_manifest": "research/canonical_physics_continuation/checkpoint_manifest.json",
+  "checkpoints": [
+    {
+      "step": 0,
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_00000.pt",
+      "bytes": 2369623718,
+      "sha256": "dd8f17fafad3e4af8db1f79d1dd0f5f799e7ec344b1510e2078bdad0078a215b",
+      "contents": "raw and EMA trainable tensors, AdamW state, RNG and data cursor; frozen modules loaded from pinned artifacts"
+    },
+    {
+      "step": 100,
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_00100.pt",
+      "bytes": 4739293267,
+      "sha256": "16b8705af57c0f70e148d75db7fee16e7f3f3ea192b3ae17d4cf6a11882ea593",
+      "contents": "raw and EMA trainable tensors, AdamW state, RNG and data cursor; frozen modules loaded from pinned artifacts"
+    },
+    {
+      "step": 250,
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_00250.pt",
+      "bytes": 4739293331,
+      "sha256": "e6acb6adc2887f86cb4de1a4e5fced92ee3ee1f8f7cacf900da2df678a3e9650",
+      "contents": "raw and EMA trainable tensors, AdamW state, RNG and data cursor; frozen modules loaded from pinned artifacts"
+    }
+  ],
+  "frozen_artifacts": {
+    "generator": {
+      "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+      "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+    },
+    "projection": {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_02000.pt",
+      "sha256": "b26ac4a8a1a221e4cd244e837881304a86e836982c78157c1a140f5768d22a98"
+    },
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "teacher": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+      "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+    },
+    "deployment": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+      "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+    }
+  },
+  "inputs": {
+    "verification/direct_consolidation/panel_manifest.json": "85812fff7b5a898a34bd74d0e45b0b08d3fd8a307420a21f37cf36b8349b2bb6",
+    "/disk4/jaehoon/HumanML3D/Mean.npy": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "/disk4/jaehoon/HumanML3D/Std.npy": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+    "/disk3/jaehoon/full_dataset_contact_20261221/caption_embs.pt": "0673f37237bd9387e8c19c67f0a18ad7c9af23687dfbb539b234416984702caf",
+    "/disk3/jaehoon/full_dataset_contact_20261221/val_data.pt": "750bdfa96f211ce96306f1612f9d69fa3f79607e6237f2cc5ee27beb6ef6db38"
+  },
+  "atlases": [
+    {
+      "path": "/disk1/jaehoon/reconstruction_motion_preservation_20261221/atlases/00000_raw.pdf",
+      "bytes": 988786,
+      "sha256": "8262de8d1b602dd5c8c9088ee3553a704a2c11ce6f96f4456974e1e9839f25a6"
+    },
+    {
+      "path": "/disk1/jaehoon/reconstruction_motion_preservation_20261221/atlases/00100_ema.pdf",
+      "bytes": 984823,
+      "sha256": "53169b49aa1ede27f064d165f0fa18ab89043a0faee0b38d8bce3c353b72fd6e"
+    },
+    {
+      "path": "/disk1/jaehoon/reconstruction_motion_preservation_20261221/atlases/00100_raw.pdf",
+      "bytes": 975517,
+      "sha256": "1bb2d5c7616cd3ecb6d1383850a5ea6c9f0436fe684b3818c45aa9478dc1510d"
+    },
+    {
+      "path": "/disk1/jaehoon/reconstruction_motion_preservation_20261221/atlases/00250_ema.pdf",
+      "bytes": 991947,
+      "sha256": "329f6aab3ec076b0c304dcb95412320d787f317ba528f253fae3204e13f4f943"
+    },
+    {
+      "path": "/disk1/jaehoon/reconstruction_motion_preservation_20261221/atlases/00250_raw.pdf",
+      "bytes": 966958,
+      "sha256": "5bced4bd18064c95eb6e37c15e7c4d1a522a6a9b6274736360d2da90782a2d03"
+    },
+    {
+      "path": "/disk1/jaehoon/reconstruction_motion_preservation_20261221/atlases/recorded.pdf",
+      "bytes": 1018900,
+      "sha256": "19f42b70f338ef51f9cfa5894aaa38b3eee31cb1566c2b371bfa46640e2b3d4b"
+    }
+  ],
+  "checkpoint_hashes_unchanged": true,
+  "optimizer_steps": 0
+}

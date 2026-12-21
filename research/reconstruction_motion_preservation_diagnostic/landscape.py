@@ -110,7 +110,6 @@ def capture_native(ctx,b,seed):
 def source(ctx,i,variant):
     b=ctx.batch(i);z,l,txt,g,st,raw,lens=b
     L=int(lens[0]);T=int(l[0]);st=st[0,:,:L];g=g[0]
-    target,pred,ids,native_base=capture_native(ctx,b,61000+i)
     if variant=='recorded':
         ric=raw[0,:L];base_z=z
     else:
@@ -121,8 +120,7 @@ def source(ctx,i,variant):
         ric=decoded[0,:L]*ctx.sd+ctx.mu
         base_z=ctx.ae.encode(((ric-ctx.mu)/ctx.sd)[None])
     # Native capture must use the same checkpoint as the landscape.
-    if variant!='recorded':
-        target,pred,ids,native_base=capture_native(ctx,b,61000+i)
+    target,pred,ids,native_base=capture_native(ctx,b,61000+i)
     w=recover_from_ric(ric,22)
     bones=bone_lengths(w)
     ref_z=z
@@ -156,6 +154,9 @@ def source(ctx,i,variant):
                     e=a+1
                     while e<len(mask) and mask[e]:e+=1
                     drift.append(float((wp[e,7+foot,[0,2]]-wp[a,7+foot,[0,2]]).norm()*100));a=e
+            footv=torch.diff(wp[:,[7,8]],dim=0).norm(dim=-1)*20
+            air=(st[:,1:]==0)&(st[:,:-1]==0)
+            relv=torch.diff(wp[:,[7,8]]-wp[:,0,None,:],dim=0).norm(dim=-1)*20
             rows.append(dict(source=ctx.panel[i]['source'],variant=variant,alpha=alpha,beta=beta,
                 latent_mse_to_recorded=float((zp-ref_z).square().mean()),
                 latent_displacement_mse=float((zp-base_z).square().mean()),
@@ -166,7 +167,9 @@ def source(ctx,i,variant):
                 native_base=native_base,native_prediction_intervention=actual_native,
                 combined_direct=actual_native+LAM*physical_loss,
                 root_speed=float(rv.norm(dim=-1).mean()*20),
-                swing_ankle_speed=float(fv.mean()*20),
+                foot_ankle_speed=float(fv.mean()*20),
+                swing_speed=float(footv.T[air].mean()) if air.any() else None,
+                relative_foot_speed=float(relv.mean()),
                 body_speed=float(torch.diff(wp,dim=0).norm(dim=-1).mean()*20),
                 sticking_cm_s=float(speed[cl==STICK].mean()*100) if (cl==STICK).any() else None,
                 drift_cm=float(np.mean(drift)) if drift else None,
@@ -177,13 +180,13 @@ def source(ctx,i,variant):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--device',default='cuda:2')
     p.add_argument('--variants',default='recorded');p.add_argument('--limit',type=int,default=48)
-    a=p.parse_args();ctx=Context(a.device);dest=OUT/'results';dest.mkdir(exist_ok=True)
+    p.add_argument('--refresh',action='store_true');a=p.parse_args();ctx=Context(a.device);dest=OUT/'results';dest.mkdir(exist_ok=True)
     for v in a.variants.split(','):
         if v!='recorded' and v not in VARIANTS:raise ValueError(v)
         if v!='recorded':ctx.load(v)
         for i in range(a.limit):
             f=dest/f'{v}_{i:03d}.json'
-            if f.exists():continue
+            if f.exists() and not a.refresh:continue
             rows=source(ctx,i,v)
             tmp=f.with_suffix('.tmp');tmp.write_text(json.dumps(rows,allow_nan=False)+'\n');tmp.replace(f)
             print(v,i,flush=True)

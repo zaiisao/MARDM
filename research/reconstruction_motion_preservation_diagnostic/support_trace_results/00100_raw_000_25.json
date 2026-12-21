@@ -1,0 +1,34 @@
+{
+  "variant": "00100_raw",
+  "source": "010390",
+  "t": 25,
+  "terms": {
+    "stick": {
+      "n": 162,
+      "nll": 351.42669677734375,
+      "support_gradient_norm": 1477.087158203125,
+      "root_gradient_norm": 1477.087158203125,
+      "relative_gradient_norm": 1477.087158203125,
+      "root_reduction_derivative": 2377.49853515625,
+      "relative_reduction_derivative": -4702.40673828125
+    },
+    "slide": {
+      "n": 25,
+      "nll": -27.010086059570312,
+      "support_gradient_norm": 15.503532409667969,
+      "root_gradient_norm": 15.503532409667969,
+      "relative_gradient_norm": 15.503532409667969,
+      "root_reduction_derivative": -6.852313041687012,
+      "relative_reduction_derivative": -3.669224739074707
+    },
+    "free": {
+      "n": 107,
+      "nll": 247.25051879882812,
+      "support_gradient_norm": 26.848716735839844,
+      "root_gradient_norm": 26.848716735839844,
+      "relative_gradient_norm": 26.848716735839844,
+      "root_reduction_derivative": -76.81377410888672,
+      "relative_reduction_derivative": -216.67860412597656
+    }
+  }
+}

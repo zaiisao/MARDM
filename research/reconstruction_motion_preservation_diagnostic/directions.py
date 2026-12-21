@@ -7,7 +7,7 @@ from models.MARDM import MARDM
 import models.MARDM as mardm_module
 from utils.motion_process import recover_from_ric
 from .common import Context,OUT,VARIANTS,LAM
-from .landscape import split_velocity
+from .landscape import split_velocity, perturb
 
 def grads(loss,inputs,retain=True):
     if not loss.requires_grad:return [None]*len(inputs)
@@ -29,6 +29,22 @@ def projected(d,others):
 def unit(d):
     return d/d.norm().clamp_min(1e-12)
 
+def motion_directions(w,wm):
+    # Root translation moves every joint together. Relative foot direction
+    # follows the same two-link IK displacement construction as the landscape.
+    wd=w.detach()
+    root=torch.zeros_like(wd[:,0])
+    root[:,[0,2]]=-(wd[:,0,[0,2]]-wd[:1,0,[0,2]])
+    root=root[:,None,:].expand_as(wd)
+    h=1e-3
+    plus,_=perturb(wd,1.,1.+h);minus,_=perturb(wd,1.,1.-h)
+    relative=-(plus-minus)/(2*h)
+    dr,df,db,ds=[grads(wm[k],[w])[0] for k in ('root','relative','body','stick')]
+    ds=torch.zeros_like(w) if ds is None else ds
+    return dict(root_reduction=unit(root),relative_reduction=unit(relative),
+       coordination=-unit(projected(ds,[dr,df,db])),
+       movement_neutral_stick=unit(projected(root,[dr,df,db,ds])))
+
 def world_terms(ctx,w,g,st,lens):
     sc=ctx.teacher.scales()
     t=ctx.m.contact_sticking_residual(w[None],g.reshape(1,2,6),st[None],lens,
@@ -37,7 +53,7 @@ def world_terms(ctx,w,g,st,lens):
     return dict(height=t['height_nll'].mean(),pitch=t['pitch_nll'].mean(),**v)
 
 def world_metrics(w,g,st,sc):
-    from .landscape import split_velocity
+    from .landscape import split_velocity, perturb
     _,speed,cl=split_velocity(w,g,st,sc)
     root=torch.diff(w[:,0],dim=0)[:,[0,2]]*20
     feet=w[:,[7,8]]-w[:,0,None,:]
@@ -128,13 +144,7 @@ def run(ctx,variant,i,t,ratio,ck):
     w=world.detach().requires_grad_(True)
     wt=world_terms(ctx,w,gg,ss,lens)
     wm=world_metrics(w,gg,ss,ctx.teacher.scales())
-    droot=grads(wm['root'],[w])[0];drel=grads(wm['relative'],[w])[0]
-    dstick=grads(wm['stick'],[w])[0]
-    if dstick is None:dstick=torch.zeros_like(w)
-    dbody=grads(wm['body'],[w])[0]
-    directions={'root_reduction':-unit(droot),'relative_reduction':-unit(drel),
-       'coordination':-unit(projected(dstick,[droot,drel])),
-       'movement_neutral_stick':unit(projected(dbody,[droot,drel,dstick]))}
+    directions=motion_directions(w,wm)
     fd={}
     for name,d in directions.items():
         d=d.detach();entry={}
@@ -152,7 +162,7 @@ def run(ctx,variant,i,t,ratio,ck):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--device',default='cuda:0')
-    p.add_argument('--variants',default=','.join(VARIANTS));p.add_argument('--sources',default='0,8,20,36')
+    p.add_argument('--refresh',action='store_true');p.add_argument('--variants',default=','.join(VARIANTS));p.add_argument('--sources',default='0,8,20,36')
     a=p.parse_args();ctx=Context(a.device);dest=OUT/'direction_results';dest.mkdir(exist_ok=True)
     for variant in a.variants.split(','):
         ck=ctx.load(variant)
@@ -160,7 +170,7 @@ def main():
             for t in (5,25,45):
                 for ratio in (.5,1.):
                     f=dest/f'{variant}_{i:03d}_{t:02d}_{ratio}.json'
-                    if f.exists():continue
+                    if f.exists() and not a.refresh:continue
                     row=run(ctx,variant,i,t,ratio,ck)
                     tmp=f.with_suffix('.tmp');tmp.write_text(json.dumps(row,allow_nan=False)+'\n');tmp.replace(f)
                     print(f.name,flush=True)

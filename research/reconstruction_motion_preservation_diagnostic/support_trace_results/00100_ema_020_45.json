@@ -1,0 +1,34 @@
+{
+  "variant": "00100_ema",
+  "source": "014280",
+  "t": 45,
+  "terms": {
+    "stick": {
+      "n": 85,
+      "nll": 5163.05078125,
+      "support_gradient_norm": 3238.68994140625,
+      "root_gradient_norm": 3238.68994140625,
+      "relative_gradient_norm": 3238.68994140625,
+      "root_reduction_derivative": -36.42506790161133,
+      "relative_reduction_derivative": -11140.755859375
+    },
+    "slide": {
+      "n": 25,
+      "nll": -0.3462257385253906,
+      "support_gradient_norm": 38.19169616699219,
+      "root_gradient_norm": 38.19169616699219,
+      "relative_gradient_norm": 38.19169616699219,
+      "root_reduction_derivative": -0.017909467220306396,
+      "relative_reduction_derivative": -63.83134460449219
+    },
+    "free": {
+      "n": 24,
+      "nll": 24.090553283691406,
+      "support_gradient_norm": 2.7571468353271484,
+      "root_gradient_norm": 2.7571468353271484,
+      "relative_gradient_norm": 2.7571468353271484,
+      "root_reduction_derivative": -0.39291295409202576,
+      "relative_reduction_derivative": -2.702150821685791
+    }
+  }
+}
