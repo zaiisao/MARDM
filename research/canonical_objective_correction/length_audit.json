@@ -1,0 +1,17 @@
+{
+  "source": "010390",
+  "frames": 148,
+  "ae_legacy_max": 0.4483906626701355,
+  "ae_fixed_max": 0.0,
+  "ae_legacy_boundary_rms": 0.07438722997903824,
+  "legacy_decoded_world_rms_m": 0.0016784422332420945,
+  "fixed_decoded_world_rms_m": 0.0,
+  "prior_legacy_init_max": 1.1748809814453125,
+  "prior_legacy_edge_max": 5.893571853637695,
+  "prior_fixed_init_max": 0.0,
+  "prior_fixed_edge_max": 0.0,
+  "posterior_legacy_max": 0.2907901374297112,
+  "posterior_fixed_max": 1.0200436906249166e-07,
+  "legacy_path_disagreement": 0.0,
+  "fixed_path_disagreement": 0.0
+}

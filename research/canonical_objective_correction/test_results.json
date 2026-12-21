@@ -1,0 +1,20 @@
+{
+  "focused_and_historical": {
+    "passed": 41,
+    "command": "pytest -q -p no:cacheprovider tests/test_contact_transition_semantics.py tests/test_contact_geometry_boundary.py tests/test_physics_ready_contract.py tests/test_direct_physics_ready.py research/canonical_objective_correction/test_contracts.py research/verified-physmard/final_suite"
+  },
+  "frozen_v2_1": {
+    "passed": 25,
+    "pythonpath": "research/verified-physmard/frozen_suite_v2_1",
+    "target": "research/verified-physmard/frozen_suite_v2_1/tests_independent"
+  },
+  "superseded_v2": {
+    "passed": 18,
+    "failed": 5,
+    "base_passed": 18,
+    "base_failed": 5,
+    "base_commit": "d4e8288e8abaa733e2d3c529e10ca32f65c32e5a",
+    "note": "Same five failures on unmodified base"
+  },
+  "optimizer_steps": 0
+}

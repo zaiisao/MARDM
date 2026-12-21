@@ -25,6 +25,24 @@ class AE(nn.Module):
         x_encoder = self.encoder(x_in)
         return x_encoder
 
+    def encode_for_valid_lengths(self, motion, frame_lengths):
+        """Encode each sequence at its true boundary, padding only latent outputs."""
+        if motion.ndim != 3:
+            raise ValueError("motion must have shape [B, F, C]")
+        lengths = torch.as_tensor(frame_lengths, device=motion.device, dtype=torch.long)
+        if lengths.shape != (len(motion),) or (lengths <= 0).any() or (lengths > motion.shape[1]).any():
+            raise ValueError("invalid frame lengths")
+        if (lengths % self.temporal_stride != 0).any():
+            raise ValueError("frame lengths must be divisible by the AE stride")
+        max_tokens = int(lengths.max()) // self.temporal_stride
+        rows = []
+        for i, length in enumerate(lengths.tolist()):
+            z = self.encode(motion[i:i+1, :length])
+            if z.shape[-1] != length // self.temporal_stride:
+                raise RuntimeError("AE encoder stride mismatch")
+            rows.append(F.pad(z, (0, max_tokens - z.shape[-1])))
+        return torch.cat(rows, dim=0)
+
     def forward(self, x):
         x_in = self.preprocess(x)
         x_encoder = self.encoder(x_in)

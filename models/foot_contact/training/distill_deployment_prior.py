@@ -5,6 +5,7 @@ import random
 from pathlib import Path
 
 import numpy as np
+from models.foot_contact.lengths import contact_prior_for_lengths
 import torch
 
 from ..inference import load_deployment_prior
@@ -65,11 +66,11 @@ def distillation_loss(posterior, deployment_prior, batch, geometry_draws, genera
             frame, edge_ll = posterior.compatibility(
                 batch["ankle"], batch["toe"], geometry, lengths
             )
-            teacher_init, teacher_edge = posterior.contact_prior(text, geometry, sides, frames)
+            teacher_init, teacher_edge = contact_prior_for_lengths(posterior.contact_prior, text, geometry, sides, frames, lengths)
             gamma, xi = exact_edge_marginals(
                 teacher_init, frame, teacher_edge + edge_ll, lengths
             )
-        prior_init, prior_edge = deployment_prior(text, geometry, sides, frames)
+        prior_init, prior_edge = contact_prior_for_lengths(deployment_prior, text, geometry, sides, frames, lengths)
         total = total + marginal_distillation_loss(gamma, xi, prior_init, prior_edge, lengths)
     return total / geometry_draws
 

@@ -1,0 +1,1520 @@
+{
+  "note": "Keyword matches over source caption files, not guaranteed to identify the selected caption.",
+  "batches": [
+    {
+      "batch_index": 1979,
+      "sources": [
+        {
+          "source": "013908",
+          "motion": "013908",
+          "caption_index": 25276,
+          "crop": [
+            0,
+            7
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "013908",
+          "motion": "M013908",
+          "caption_index": 25275,
+          "crop": [
+            0,
+            7
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "011118",
+          "motion": "M011118",
+          "caption_index": 34468,
+          "crop": [
+            0,
+            8
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "011118",
+          "motion": "011118",
+          "caption_index": 20422,
+          "crop": [
+            0,
+            8
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "000131",
+          "motion": "M000131",
+          "caption_index": 26628,
+          "crop": [
+            0,
+            8
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "013908",
+          "motion": "013908",
+          "caption_index": 25275,
+          "crop": [
+            0,
+            7
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "008194",
+          "motion": "008194",
+          "caption_index": 15365,
+          "crop": [
+            0,
+            9
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "005254",
+          "motion": "M005254",
+          "caption_index": 9925,
+          "crop": [
+            0,
+            7
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "001385",
+          "motion": "M001385",
+          "caption_index": 27517,
+          "crop": [
+            0,
+            10
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "001385",
+          "motion": "001385",
+          "caption_index": 2651,
+          "crop": [
+            0,
+            10
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "013177",
+          "motion": "013177",
+          "caption_index": 23996,
+          "crop": [
+            10,
+            20
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "004450",
+          "motion": "004450",
+          "caption_index": 8451,
+          "crop": [
+            80,
+            89
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "007487",
+          "motion": "M007487",
+          "caption_index": 31981,
+          "crop": [
+            0,
+            10
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "003000",
+          "motion": "003000",
+          "caption_index": 5754,
+          "crop": [
+            0,
+            10
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "006026",
+          "motion": "M006026",
+          "caption_index": 11397,
+          "crop": [
+            0,
+            10
+          ],
+          "source_caption_categories": [
+            "standing",
+            "jumping"
+          ]
+        },
+        {
+          "source": "005254",
+          "motion": "M005254",
+          "caption_index": 2176,
+          "crop": [
+            0,
+            7
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        }
+      ]
+    },
+    {
+      "batch_index": 1892,
+      "sources": [
+        {
+          "source": "001895",
+          "motion": "M001895",
+          "caption_index": 27897,
+          "crop": [
+            0,
+            69
+          ],
+          "source_caption_categories": [
+            "standing",
+            "running"
+          ]
+        },
+        {
+          "source": "004038",
+          "motion": "M004038",
+          "caption_index": 7747,
+          "crop": [
+            0,
+            72
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009033",
+          "motion": "M009033",
+          "caption_index": 16787,
+          "crop": [
+            0,
+            71
+          ],
+          "source_caption_categories": [
+            "standing",
+            "jumping"
+          ]
+        },
+        {
+          "source": "007721",
+          "motion": "M007721",
+          "caption_index": 14488,
+          "crop": [
+            0,
+            70
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "013290",
+          "motion": "013290",
+          "caption_index": 24202,
+          "crop": [
+            0,
+            69
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "007433",
+          "motion": "007433",
+          "caption_index": 14013,
+          "crop": [
+            0,
+            66
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "013819",
+          "motion": "M013819",
+          "caption_index": 25093,
+          "crop": [
+            0,
+            72
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006636",
+          "motion": "006636",
+          "caption_index": 12525,
+          "crop": [
+            0,
+            70
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "003580",
+          "motion": "M003580",
+          "caption_index": 6896,
+          "crop": [
+            0,
+            68
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "011427",
+          "motion": "011427",
+          "caption_index": 20962,
+          "crop": [
+            0,
+            70
+          ],
+          "source_caption_categories": [
+            "jumping"
+          ]
+        },
+        {
+          "source": "007433",
+          "motion": "007433",
+          "caption_index": 14014,
+          "crop": [
+            0,
+            66
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "000485",
+          "motion": "M000485",
+          "caption_index": 899,
+          "crop": [
+            0,
+            69
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "012421",
+          "motion": "012421",
+          "caption_index": 22690,
+          "crop": [
+            0,
+            71
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "007991",
+          "motion": "007991",
+          "caption_index": 15018,
+          "crop": [
+            0,
+            69
+          ],
+          "source_caption_categories": [
+            "jumping"
+          ]
+        },
+        {
+          "source": "006308",
+          "motion": "M006308",
+          "caption_index": 11916,
+          "crop": [
+            0,
+            67
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "011366",
+          "motion": "011366",
+          "caption_index": 20848,
+          "crop": [
+            0,
+            72
+          ],
+          "source_caption_categories": []
+        }
+      ]
+    },
+    {
+      "batch_index": 1290,
+      "sources": [
+        {
+          "source": "004543",
+          "motion": "M004543",
+          "caption_index": 29897,
+          "crop": [
+            0,
+            90
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "000621",
+          "motion": "000621",
+          "caption_index": 1169,
+          "crop": [
+            0,
+            90
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "011262",
+          "motion": "011262",
+          "caption_index": 487,
+          "crop": [
+            0,
+            96
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "013121",
+          "motion": "013121",
+          "caption_index": 23896,
+          "crop": [
+            0,
+            91
+          ],
+          "source_caption_categories": [
+            "standing",
+            "jumping"
+          ]
+        },
+        {
+          "source": "007288",
+          "motion": "007288",
+          "caption_index": 13753,
+          "crop": [
+            0,
+            94
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006066",
+          "motion": "M006066",
+          "caption_index": 30973,
+          "crop": [
+            0,
+            91
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "008810",
+          "motion": "M008810",
+          "caption_index": 16414,
+          "crop": [
+            0,
+            95
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "000545",
+          "motion": "000545",
+          "caption_index": 1023,
+          "crop": [
+            0,
+            95
+          ],
+          "source_caption_categories": [
+            "running"
+          ]
+        },
+        {
+          "source": "001630",
+          "motion": "001630",
+          "caption_index": 3113,
+          "crop": [
+            0,
+            94
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "007056",
+          "motion": "007056",
+          "caption_index": 13324,
+          "crop": [
+            0,
+            92
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "006093",
+          "motion": "M006093",
+          "caption_index": 11526,
+          "crop": [
+            0,
+            91
+          ],
+          "source_caption_categories": [
+            "standing",
+            "walking"
+          ]
+        },
+        {
+          "source": "001646",
+          "motion": "M001646",
+          "caption_index": 27719,
+          "crop": [
+            0,
+            94
+          ],
+          "source_caption_categories": [
+            "standing",
+            "walking"
+          ]
+        },
+        {
+          "source": "006898",
+          "motion": "006898",
+          "caption_index": 13005,
+          "crop": [
+            0,
+            94
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "003888",
+          "motion": "M003888",
+          "caption_index": 7459,
+          "crop": [
+            0,
+            91
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "012890",
+          "motion": "M012890",
+          "caption_index": 35634,
+          "crop": [
+            0,
+            96
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006581",
+          "motion": "M006581",
+          "caption_index": 12424,
+          "crop": [
+            0,
+            94
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        }
+      ]
+    },
+    {
+      "batch_index": 911,
+      "sources": [
+        {
+          "source": "003398",
+          "motion": "003398",
+          "caption_index": 6522,
+          "crop": [
+            0,
+            120
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "005838",
+          "motion": "M005838",
+          "caption_index": 11029,
+          "crop": [
+            0,
+            120
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006919",
+          "motion": "M006919",
+          "caption_index": 13051,
+          "crop": [
+            0,
+            117
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009676",
+          "motion": "M009676",
+          "caption_index": 17929,
+          "crop": [
+            0,
+            124
+          ],
+          "source_caption_categories": [
+            "standing",
+            "walking"
+          ]
+        },
+        {
+          "source": "012638",
+          "motion": "012638",
+          "caption_index": 23067,
+          "crop": [
+            0,
+            124
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009550",
+          "motion": "M009550",
+          "caption_index": 33388,
+          "crop": [
+            0,
+            117
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "003673",
+          "motion": "M003673",
+          "caption_index": 29277,
+          "crop": [
+            0,
+            121
+          ],
+          "source_caption_categories": [
+            "standing",
+            "jumping"
+          ]
+        },
+        {
+          "source": "005701",
+          "motion": "M005701",
+          "caption_index": 10767,
+          "crop": [
+            0,
+            119
+          ],
+          "source_caption_categories": [
+            "jumping"
+          ]
+        },
+        {
+          "source": "013793",
+          "motion": "M013793",
+          "caption_index": 25051,
+          "crop": [
+            0,
+            123
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "002687",
+          "motion": "M002687",
+          "caption_index": 28494,
+          "crop": [
+            0,
+            122
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "001971",
+          "motion": "001971",
+          "caption_index": 3745,
+          "crop": [
+            0,
+            118
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009305",
+          "motion": "009305",
+          "caption_index": 17309,
+          "crop": [
+            0,
+            123
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "001872",
+          "motion": "001872",
+          "caption_index": 3547,
+          "crop": [
+            0,
+            123
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "003398",
+          "motion": "003398",
+          "caption_index": 6524,
+          "crop": [
+            0,
+            120
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009009",
+          "motion": "009009",
+          "caption_index": 16739,
+          "crop": [
+            0,
+            123
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "006228",
+          "motion": "M006228",
+          "caption_index": 11767,
+          "crop": [
+            0,
+            122
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        }
+      ]
+    },
+    {
+      "batch_index": 275,
+      "sources": [
+        {
+          "source": "009845",
+          "motion": "009845",
+          "caption_index": 18215,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "012314",
+          "motion": "M012314",
+          "caption_index": 22506,
+          "crop": [
+            0,
+            170
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "011153",
+          "motion": "M011153",
+          "caption_index": 20487,
+          "crop": [
+            0,
+            168
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "014143",
+          "motion": "M014143",
+          "caption_index": 36485,
+          "crop": [
+            0,
+            167
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006360",
+          "motion": "006360",
+          "caption_index": 12012,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "006083",
+          "motion": "006083",
+          "caption_index": 11507,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "008390",
+          "motion": "008390",
+          "caption_index": 15702,
+          "crop": [
+            0,
+            171
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "005234",
+          "motion": "M005234",
+          "caption_index": 9887,
+          "crop": [
+            0,
+            170
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "000455",
+          "motion": "M000455",
+          "caption_index": 842,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "009810",
+          "motion": "009810",
+          "caption_index": 18155,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": [
+            "running"
+          ]
+        },
+        {
+          "source": "003452",
+          "motion": "003452",
+          "caption_index": 6635,
+          "crop": [
+            0,
+            171
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "013465",
+          "motion": "M013465",
+          "caption_index": 36018,
+          "crop": [
+            0,
+            171
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "005565",
+          "motion": "M005565",
+          "caption_index": 30635,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "003146",
+          "motion": "003146",
+          "caption_index": 6030,
+          "crop": [
+            0,
+            166
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "003500",
+          "motion": "M003500",
+          "caption_index": 29135,
+          "crop": [
+            0,
+            171
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009413",
+          "motion": "009413",
+          "caption_index": 17464,
+          "crop": [
+            0,
+            170
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        }
+      ]
+    },
+    {
+      "batch_index": 688,
+      "sources": [
+        {
+          "source": "000058",
+          "motion": "000058",
+          "caption_index": 124,
+          "crop": [
+            0,
+            190
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "013176",
+          "motion": "M013176",
+          "caption_index": 23995,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "000180",
+          "motion": "000180",
+          "caption_index": 342,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "001445",
+          "motion": "001445",
+          "caption_index": 2765,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking",
+            "sliding"
+          ]
+        },
+        {
+          "source": "005839",
+          "motion": "005839",
+          "caption_index": 11034,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "008899",
+          "motion": "M008899",
+          "caption_index": 16559,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "013628",
+          "motion": "013628",
+          "caption_index": 24782,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "013028",
+          "motion": "013028",
+          "caption_index": 23724,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "013564",
+          "motion": "013564",
+          "caption_index": 24695,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "008764",
+          "motion": "M008764",
+          "caption_index": 12060,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "001814",
+          "motion": "M001814",
+          "caption_index": 3445,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking",
+            "dancing"
+          ]
+        },
+        {
+          "source": "002474",
+          "motion": "002474",
+          "caption_index": 4716,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing",
+            "walking",
+            "running",
+            "jumping"
+          ]
+        },
+        {
+          "source": "012695",
+          "motion": "M012695",
+          "caption_index": 23168,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "005673",
+          "motion": "M005673",
+          "caption_index": 30704,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "013930",
+          "motion": "013930",
+          "caption_index": 25314,
+          "crop": [
+            0,
+            197
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "014563",
+          "motion": "014563",
+          "caption_index": 26446,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        }
+      ]
+    },
+    {
+      "batch_index": 2134,
+      "sources": [
+        {
+          "source": "012957",
+          "motion": "012957",
+          "caption_index": 23599,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "001867",
+          "motion": "001867",
+          "caption_index": 3540,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006578",
+          "motion": "006578",
+          "caption_index": 12416,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "005654",
+          "motion": "005654",
+          "caption_index": 10677,
+          "crop": [
+            0,
+            192
+          ],
+          "source_caption_categories": [
+            "running"
+          ]
+        },
+        {
+          "source": "001240",
+          "motion": "001240",
+          "caption_index": 2384,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "009803",
+          "motion": "M009803",
+          "caption_index": 18134,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "002204",
+          "motion": "002204",
+          "caption_index": 4184,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "002113",
+          "motion": "002113",
+          "caption_index": 4002,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "000657",
+          "motion": "M000657",
+          "caption_index": 1232,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "009444",
+          "motion": "M009444",
+          "caption_index": 33311,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "011886",
+          "motion": "M011886",
+          "caption_index": 34972,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006484",
+          "motion": "M006484",
+          "caption_index": 12246,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "005353",
+          "motion": "005353",
+          "caption_index": 10106,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing",
+            "walking"
+          ]
+        },
+        {
+          "source": "012576",
+          "motion": "M012576",
+          "caption_index": 22968,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "011946",
+          "motion": "M011946",
+          "caption_index": 33708,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "002457",
+          "motion": "002457",
+          "caption_index": 4688,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        }
+      ]
+    },
+    {
+      "batch_index": 3516,
+      "sources": [
+        {
+          "source": "006721",
+          "motion": "006721",
+          "caption_index": 12683,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "009334",
+          "motion": "M009334",
+          "caption_index": 17348,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "011917",
+          "motion": "011917",
+          "caption_index": 21819,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "000768",
+          "motion": "000768",
+          "caption_index": 1454,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "007800",
+          "motion": "007800",
+          "caption_index": 14632,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "000336",
+          "motion": "000336",
+          "caption_index": 625,
+          "crop": [
+            0,
+            197
+          ],
+          "source_caption_categories": [
+            "standing",
+            "walking"
+          ]
+        },
+        {
+          "source": "000546",
+          "motion": "000546",
+          "caption_index": 1026,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "006238",
+          "motion": "M006238",
+          "caption_index": 11784,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "000546",
+          "motion": "000546",
+          "caption_index": 1028,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "walking"
+          ]
+        },
+        {
+          "source": "002908",
+          "motion": "002908",
+          "caption_index": 5572,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "006745",
+          "motion": "006745",
+          "caption_index": 12725,
+          "crop": [
+            0,
+            243
+          ],
+          "source_caption_categories": []
+        },
+        {
+          "source": "006786",
+          "motion": "006786",
+          "caption_index": 12805,
+          "crop": [
+            0,
+            196
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "004212",
+          "motion": "004212",
+          "caption_index": 8051,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "jumping"
+          ]
+        },
+        {
+          "source": "006391",
+          "motion": "M006391",
+          "caption_index": 12073,
+          "crop": [
+            0,
+            189
+          ],
+          "source_caption_categories": [
+            "running"
+          ]
+        },
+        {
+          "source": "008652",
+          "motion": "008652",
+          "caption_index": 16127,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": [
+            "standing"
+          ]
+        },
+        {
+          "source": "009583",
+          "motion": "009583",
+          "caption_index": 17750,
+          "crop": [
+            0,
+            199
+          ],
+          "source_caption_categories": []
+        }
+      ]
+    }
+  ]
+}

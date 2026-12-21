@@ -31,10 +31,19 @@ class PhysMARD(MARDM):
     def __init__(self, *args, physics_ddim_steps=0, physical_variance="constant",
                  c_pidm=None, additive_schedule=None, geometry_gradient="detached",
                  penetration=False, diffusion_objective="nelbo",
-                 conditioning_demanding_probability=0.0, **kwargs):
+                 conditioning_demanding_probability=0.0, joint_objective="separate_prediction_nll",
+                 physics_coefficient=None, **kwargs):
         super().__init__(*args, **kwargs)
         if not self.contact_conditioning or self.DiffMLPs.prediction != "xstart":
             raise ValueError("PhysMARD requires contact conditioning and direct xstart DDPM")
+        if joint_objective not in ("separate_prediction_nll", "shared_prediction_regularized"):
+            raise ValueError("unknown joint objective")
+        if joint_objective == "shared_prediction_regularized" and (
+            physics_coefficient is None or not math.isfinite(float(physics_coefficient)) or physics_coefficient < 0
+        ):
+            raise ValueError("shared objective requires an explicit calibrated coefficient")
+        self.joint_objective = joint_objective
+        self.physics_coefficient = physics_coefficient
         self.physics_ddim_steps = int(physics_ddim_steps)
         if physical_variance not in ("constant", "pidm", "additive"):
             raise ValueError("unknown physical variance")
@@ -74,6 +83,18 @@ class PhysMARD(MARDM):
     def forward_loss(self, latents, y, m_lens, *, decoder=None, mean=None, std=None,
                      geometry=None, contact_states=None, contact_calibration=None,
                      return_terms=False):
+        if getattr(self, "joint_objective", "separate_prediction_nll") == "shared_prediction_regularized" and decoder is not None:
+            if any(x is None for x in (mean, std, geometry, contact_states, contact_calibration)):
+                raise ValueError("shared objective requires fixed geometry, states and scales")
+            total, terms = self.canonical_shared_loss(
+                latents, y, m_lens, geometry, contact_states, decoder=decoder,
+                mean=mean, std=std, scales=contact_calibration, coefficient=self.physics_coefficient,
+            )
+            metrics = {key: terms[key].detach() for key in
+                       ("reconstruction", "height", "pitch", "velocity", "penetration", "physical")}
+            if return_terms:
+                return total, metrics, terms["reconstruction"], terms["physical"]
+            return total, metrics
         data_loss, reconstruction_mse = super().forward_loss(
             latents, y, m_lens, geometry=geometry, contact_states=contact_states,
             diffusion_objective=self.diffusion_objective,
@@ -101,6 +122,15 @@ class PhysMARD(MARDM):
         if return_terms:
             return total, metrics, data_loss, physics_nll
         return total, metrics
+
+    def canonical_shared_loss(self, latents, captions, token_lengths, geometry, contact_states, *,
+                              decoder, mean, std, scales, coefficient, **sampling):
+        """Explicit opt-in shared regularized objective; legacy forward_loss is unchanged."""
+        from models.canonical_objective import shared_objective
+        if coefficient is None or not math.isfinite(float(coefficient)) or coefficient < 0:
+            raise ValueError("a finite nonnegative calibrated coefficient is required")
+        return shared_objective(self, latents, captions, token_lengths, geometry, contact_states,
+            decoder=decoder, mean=mean, std=std, scales=scales, coefficient=coefficient, **sampling)
 
     @staticmethod
     def decoder_time_major(decoded):

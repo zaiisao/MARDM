@@ -1,0 +1,2594 @@
+[
+  {
+    "source": "010390",
+    "variant": "00000_raw",
+    "target_rms": 0.3135192096233368,
+    "prediction_rms": 0.31643667817115784,
+    "old_regularizers": {
+      "height": 7.350823402404785,
+      "pitch": 2.482806444168091,
+      "velocity": 132.92092895507812,
+      "penetration": 0.1891452670097351
+    },
+    "corrected_regularizers": {
+      "height": 0.1580612063407898,
+      "pitch": 0.4752102494239807,
+      "velocity": 35.93708801269531,
+      "penetration": 0.19895976781845093
+    }
+  },
+  {
+    "source": "011754",
+    "variant": "00000_raw",
+    "target_rms": 0.47720780968666077,
+    "prediction_rms": 0.47542306780815125,
+    "old_regularizers": {
+      "height": 13.443143844604492,
+      "pitch": 0.798138439655304,
+      "velocity": 324.7886047363281,
+      "penetration": 0.4321790039539337
+    },
+    "corrected_regularizers": {
+      "height": 0.36076608300209045,
+      "pitch": 0.31570205092430115,
+      "velocity": 93.35509490966797,
+      "penetration": 0.5337852239608765
+    }
+  },
+  {
+    "source": "011576",
+    "variant": "00000_raw",
+    "target_rms": 0.342337042093277,
+    "prediction_rms": 0.345055490732193,
+    "old_regularizers": {
+      "height": 7.40686559677124,
+      "pitch": 3.268519878387451,
+      "velocity": 159.115478515625,
+      "penetration": 0.38361117243766785
+    },
+    "corrected_regularizers": {
+      "height": 0.4714745879173279,
+      "pitch": 1.011361837387085,
+      "velocity": 31.519224166870117,
+      "penetration": 0.4372186064720154
+    }
+  },
+  {
+    "source": "012998",
+    "variant": "00000_raw",
+    "target_rms": 3.101051697740331e-05,
+    "prediction_rms": 5.355063422030071e-06,
+    "old_regularizers": {
+      "height": 0.3244381546974182,
+      "pitch": 0.6174966096878052,
+      "velocity": 38.65178680419922,
+      "penetration": 0.28917166590690613
+    },
+    "corrected_regularizers": {
+      "height": 0.32452818751335144,
+      "pitch": 0.6175570487976074,
+      "velocity": 38.652950286865234,
+      "penetration": 0.28920528292655945
+    }
+  },
+  {
+    "source": "010390",
+    "variant": "00100_raw",
+    "target_rms": 0.3135192096233368,
+    "prediction_rms": 0.30159732699394226,
+    "old_regularizers": {
+      "height": 3.643402099609375,
+      "pitch": 0.6958884596824646,
+      "velocity": 9.92706298828125,
+      "penetration": 0.03932278975844383
+    },
+    "corrected_regularizers": {
+      "height": 0.032209280878305435,
+      "pitch": 0.06287738680839539,
+      "velocity": 7.20269250869751,
+      "penetration": 0.028590351343154907
+    }
+  },
+  {
+    "source": "011754",
+    "variant": "00100_raw",
+    "target_rms": 0.47720780968666077,
+    "prediction_rms": 0.46774914860725403,
+    "old_regularizers": {
+      "height": 7.388326168060303,
+      "pitch": 0.38782209157943726,
+      "velocity": 23.12488555908203,
+      "penetration": 0.15558570623397827
+    },
+    "corrected_regularizers": {
+      "height": 0.08361377567052841,
+      "pitch": 0.04289208725094795,
+      "velocity": 16.142072677612305,
+      "penetration": 0.12348964065313339
+    }
+  },
+  {
+    "source": "011576",
+    "variant": "00100_raw",
+    "target_rms": 0.342337042093277,
+    "prediction_rms": 0.33224695920944214,
+    "old_regularizers": {
+      "height": 3.7942118644714355,
+      "pitch": 0.9899609684944153,
+      "velocity": 11.842617988586426,
+      "penetration": 0.14531663060188293
+    },
+    "corrected_regularizers": {
+      "height": 0.15749172866344452,
+      "pitch": 0.2238713949918747,
+      "velocity": 9.193951606750488,
+      "penetration": 0.13126902282238007
+    }
+  },
+  {
+    "source": "012998",
+    "variant": "00100_raw",
+    "target_rms": 3.101051697740331e-05,
+    "prediction_rms": 2.9915454433648847e-06,
+    "old_regularizers": {
+      "height": 0.10022538900375366,
+      "pitch": 0.11309310793876648,
+      "velocity": 9.719843864440918,
+      "penetration": 0.08116498589515686
+    },
+    "corrected_regularizers": {
+      "height": 0.10020866990089417,
+      "pitch": 0.11303394287824631,
+      "velocity": 9.718321800231934,
+      "penetration": 0.08114028722047806
+    }
+  },
+  {
+    "source": "010390",
+    "variant": "00250_raw",
+    "target_rms": 0.3135192096233368,
+    "prediction_rms": 0.27220842242240906,
+    "old_regularizers": {
+      "height": 1.9518764019012451,
+      "pitch": 0.3738148808479309,
+      "velocity": 4.710287570953369,
+      "penetration": 0.04021495580673218
+    },
+    "corrected_regularizers": {
+      "height": 0.01585179939866066,
+      "pitch": 0.03165530040860176,
+      "velocity": 3.268700122833252,
+      "penetration": 0.013867316767573357
+    }
+  },
+  {
+    "source": "011754",
+    "variant": "00250_raw",
+    "target_rms": 0.47720780968666077,
+    "prediction_rms": 0.43849706649780273,
+    "old_regularizers": {
+      "height": 4.323439598083496,
+      "pitch": 0.40650081634521484,
+      "velocity": 19.45602798461914,
+      "penetration": 0.20113502442836761
+    },
+    "corrected_regularizers": {
+      "height": 0.09147017449140549,
+      "pitch": 0.03593697026371956,
+      "velocity": 14.050230979919434,
+      "penetration": 0.11788077652454376
+    }
+  },
+  {
+    "source": "011576",
+    "variant": "00250_raw",
+    "target_rms": 0.342337042093277,
+    "prediction_rms": 0.30100926756858826,
+    "old_regularizers": {
+      "height": 1.8578057289123535,
+      "pitch": 0.5273407697677612,
+      "velocity": 6.5264973640441895,
+      "penetration": 0.12785254418849945
+    },
+    "corrected_regularizers": {
+      "height": 0.07861382514238358,
+      "pitch": 0.10437512397766113,
+      "velocity": 4.903013229370117,
+      "penetration": 0.0799250528216362
+    }
+  },
+  {
+    "source": "012998",
+    "variant": "00250_raw",
+    "target_rms": 3.101051697740331e-05,
+    "prediction_rms": 2.213314473920036e-06,
+    "old_regularizers": {
+      "height": 0.054581206291913986,
+      "pitch": 0.06015471741557121,
+      "velocity": 4.615131378173828,
+      "penetration": 0.047088902443647385
+    },
+    "corrected_regularizers": {
+      "height": 0.0545734278857708,
+      "pitch": 0.06015996262431145,
+      "velocity": 4.615886688232422,
+      "penetration": 0.04705989360809326
+    }
+  },
+  {
+    "source": "002589",
+    "variant": "00000_raw",
+    "target_rms": 7.625337457284331e-05,
+    "prediction_rms": 1.9698685719049536e-05,
+    "old_regularizers": {
+      "height": 0.09105198085308075,
+      "pitch": 0.09909578412771225,
+      "velocity": 9.351964950561523,
+      "penetration": 0.1254594475030899
+    },
+    "corrected_regularizers": {
+      "height": 0.0910666212439537,
+      "pitch": 0.09902166575193405,
+      "velocity": 9.352341651916504,
+      "penetration": 0.12545788288116455
+    }
+  },
+  {
+    "source": "006574",
+    "variant": "00000_raw",
+    "target_rms": 0.29682889580726624,
+    "prediction_rms": 0.29694420099258423,
+    "old_regularizers": {
+      "height": 5.342768669128418,
+      "pitch": 2.137331485748291,
+      "velocity": 88.27034759521484,
+      "penetration": 0.31655073165893555
+    },
+    "corrected_regularizers": {
+      "height": 0.7222474217414856,
+      "pitch": 0.6582795977592468,
+      "velocity": 65.71475219726562,
+      "penetration": 0.32072913646698
+    }
+  },
+  {
+    "source": "014146",
+    "variant": "00000_raw",
+    "target_rms": 0.31136658787727356,
+    "prediction_rms": 0.31345078349113464,
+    "old_regularizers": {
+      "height": 6.728803634643555,
+      "pitch": 2.0649821758270264,
+      "velocity": 143.38710021972656,
+      "penetration": 0.36290615797042847
+    },
+    "corrected_regularizers": {
+      "height": 0.3613523244857788,
+      "pitch": 0.2652992308139801,
+      "velocity": 43.940635681152344,
+      "penetration": 0.3752908706665039
+    }
+  },
+  {
+    "source": "000730",
+    "variant": "00000_raw",
+    "target_rms": 0.4392043650150299,
+    "prediction_rms": 0.43733280897140503,
+    "old_regularizers": {
+      "height": 11.465092658996582,
+      "pitch": 3.9265060424804688,
+      "velocity": 192.72042846679688,
+      "penetration": 0.1610783040523529
+    },
+    "corrected_regularizers": {
+      "height": 0.19320954382419586,
+      "pitch": 0.35371148586273193,
+      "velocity": 6.379945755004883,
+      "penetration": 0.20914140343666077
+    }
+  },
+  {
+    "source": "002589",
+    "variant": "00100_raw",
+    "target_rms": 7.625337457284331e-05,
+    "prediction_rms": 1.4407788512471598e-05,
+    "old_regularizers": {
+      "height": 0.04163360968232155,
+      "pitch": 0.023103566840291023,
+      "velocity": 1.5274475812911987,
+      "penetration": 0.011935336515307426
+    },
+    "corrected_regularizers": {
+      "height": 0.04162850230932236,
+      "pitch": 0.0231203380972147,
+      "velocity": 1.529393196105957,
+      "penetration": 0.01193724013864994
+    }
+  },
+  {
+    "source": "006574",
+    "variant": "00100_raw",
+    "target_rms": 0.29682889580726624,
+    "prediction_rms": 0.29153645038604736,
+    "old_regularizers": {
+      "height": 2.471046209335327,
+      "pitch": 0.5068610906600952,
+      "velocity": 16.75088882446289,
+      "penetration": 0.06051795929670334
+    },
+    "corrected_regularizers": {
+      "height": 0.2784748673439026,
+      "pitch": 0.10780706256628036,
+      "velocity": 14.110946655273438,
+      "penetration": 0.04611242190003395
+    }
+  },
+  {
+    "source": "014146",
+    "variant": "00100_raw",
+    "target_rms": 0.31136658787727356,
+    "prediction_rms": 0.3038704991340637,
+    "old_regularizers": {
+      "height": 3.4468014240264893,
+      "pitch": 0.6181483864784241,
+      "velocity": 21.376192092895508,
+      "penetration": 0.08442661166191101
+    },
+    "corrected_regularizers": {
+      "height": 0.07671540975570679,
+      "pitch": 0.0385589562356472,
+      "velocity": 19.734209060668945,
+      "penetration": 0.07110411673784256
+    }
+  },
+  {
+    "source": "000730",
+    "variant": "00100_raw",
+    "target_rms": 0.4392043650150299,
+    "prediction_rms": 0.43107709288597107,
+    "old_regularizers": {
+      "height": 6.636016845703125,
+      "pitch": 1.5350197553634644,
+      "velocity": 6.566459655761719,
+      "penetration": 0.08556148409843445
+    },
+    "corrected_regularizers": {
+      "height": 0.10102982819080353,
+      "pitch": 0.1846398413181305,
+      "velocity": 2.786400079727173,
+      "penetration": 0.06100291758775711
+    }
+  },
+  {
+    "source": "002589",
+    "variant": "00250_raw",
+    "target_rms": 7.625337457284331e-05,
+    "prediction_rms": 1.167113623523619e-05,
+    "old_regularizers": {
+      "height": 0.023799730464816093,
+      "pitch": 0.016751015558838844,
+      "velocity": 0.8693751096725464,
+      "penetration": 0.004036484751850367
+    },
+    "corrected_regularizers": {
+      "height": 0.02378988079726696,
+      "pitch": 0.016741400584578514,
+      "velocity": 0.8697137832641602,
+      "penetration": 0.004030490759760141
+    }
+  },
+  {
+    "source": "006574",
+    "variant": "00250_raw",
+    "target_rms": 0.29682889580726624,
+    "prediction_rms": 0.264645516872406,
+    "old_regularizers": {
+      "height": 1.1939913034439087,
+      "pitch": 0.24298763275146484,
+      "velocity": 9.101906776428223,
+      "penetration": 0.03918532654643059
+    },
+    "corrected_regularizers": {
+      "height": 0.12311661243438721,
+      "pitch": 0.05150305852293968,
+      "velocity": 6.162994861602783,
+      "penetration": 0.018508778885006905
+    }
+  },
+  {
+    "source": "014146",
+    "variant": "00250_raw",
+    "target_rms": 0.31136658787727356,
+    "prediction_rms": 0.2724149525165558,
+    "old_regularizers": {
+      "height": 1.7813303470611572,
+      "pitch": 0.3195379078388214,
+      "velocity": 9.876641273498535,
+      "penetration": 0.061815790832042694
+    },
+    "corrected_regularizers": {
+      "height": 0.037232160568237305,
+      "pitch": 0.02045654132962227,
+      "velocity": 9.171111106872559,
+      "penetration": 0.029756877571344376
+    }
+  },
+  {
+    "source": "000730",
+    "variant": "00250_raw",
+    "target_rms": 0.4392043650150299,
+    "prediction_rms": 0.3994419574737549,
+    "old_regularizers": {
+      "height": 3.9528846740722656,
+      "pitch": 0.9668591022491455,
+      "velocity": 14.722341537475586,
+      "penetration": 0.13270336389541626
+    },
+    "corrected_regularizers": {
+      "height": 0.0784631073474884,
+      "pitch": 0.15754342079162598,
+      "velocity": 12.306891441345215,
+      "penetration": 0.06175531446933746
+    }
+  },
+  {
+    "source": "004387",
+    "variant": "00000_raw",
+    "target_rms": 0.42214128375053406,
+    "prediction_rms": 0.4063512682914734,
+    "old_regularizers": {
+      "height": 11.423238754272461,
+      "pitch": 3.7375359535217285,
+      "velocity": 218.494140625,
+      "penetration": 0.21393492817878723
+    },
+    "corrected_regularizers": {
+      "height": 0.505750834941864,
+      "pitch": 0.6524251103401184,
+      "velocity": 24.473207473754883,
+      "penetration": 0.22812847793102264
+    }
+  },
+  {
+    "source": "007960",
+    "variant": "00000_raw",
+    "target_rms": 0.5421867370605469,
+    "prediction_rms": 0.5254732966423035,
+    "old_regularizers": {
+      "height": 16.3497371673584,
+      "pitch": 5.875000476837158,
+      "velocity": 278.07861328125,
+      "penetration": 0.17521484196186066
+    },
+    "corrected_regularizers": {
+      "height": 0.5095624327659607,
+      "pitch": 0.3362303674221039,
+      "velocity": 13.863560676574707,
+      "penetration": 0.24112160503864288
+    }
+  },
+  {
+    "source": "005359",
+    "variant": "00000_raw",
+    "target_rms": 0.4306095540523529,
+    "prediction_rms": 0.4224048852920532,
+    "old_regularizers": {
+      "height": 11.730680465698242,
+      "pitch": 3.0348613262176514,
+      "velocity": 231.47573852539062,
+      "penetration": 0.20053327083587646
+    },
+    "corrected_regularizers": {
+      "height": 0.6191883087158203,
+      "pitch": 0.2945832312107086,
+      "velocity": 11.09525203704834,
+      "penetration": 0.21958142518997192
+    }
+  },
+  {
+    "source": "005961",
+    "variant": "00000_raw",
+    "target_rms": 1.4622390153817832e-05,
+    "prediction_rms": 1.784119149306207e-06,
+    "old_regularizers": {
+      "height": 0.21884597837924957,
+      "pitch": 0.48828423023223877,
+      "velocity": 32.113433837890625,
+      "penetration": 0.399698942899704
+    },
+    "corrected_regularizers": {
+      "height": 0.2188654989004135,
+      "pitch": 0.4881656765937805,
+      "velocity": 32.11277770996094,
+      "penetration": 0.39966467022895813
+    }
+  },
+  {
+    "source": "004387",
+    "variant": "00100_raw",
+    "target_rms": 0.42214128375053406,
+    "prediction_rms": 0.39343124628067017,
+    "old_regularizers": {
+      "height": 5.608137607574463,
+      "pitch": 1.130064606666565,
+      "velocity": 11.981582641601562,
+      "penetration": 0.06527258455753326
+    },
+    "corrected_regularizers": {
+      "height": 0.15996916592121124,
+      "pitch": 0.20043858885765076,
+      "velocity": 5.689927577972412,
+      "penetration": 0.048198848962783813
+    }
+  },
+  {
+    "source": "007960",
+    "variant": "00100_raw",
+    "target_rms": 0.5421867370605469,
+    "prediction_rms": 0.5120328068733215,
+    "old_regularizers": {
+      "height": 8.79409122467041,
+      "pitch": 1.8624491691589355,
+      "velocity": 15.811258316040039,
+      "penetration": 0.07525507360696793
+    },
+    "corrected_regularizers": {
+      "height": 0.35128310322761536,
+      "pitch": 0.055480387061834335,
+      "velocity": 5.776928424835205,
+      "penetration": 0.046594034880399704
+    }
+  },
+  {
+    "source": "005359",
+    "variant": "00100_raw",
+    "target_rms": 0.4306095540523529,
+    "prediction_rms": 0.4157883822917938,
+    "old_regularizers": {
+      "height": 6.736213207244873,
+      "pitch": 1.2275207042694092,
+      "velocity": 8.591059684753418,
+      "penetration": 0.10534028708934784
+    },
+    "corrected_regularizers": {
+      "height": 0.25339341163635254,
+      "pitch": 0.16546393930912018,
+      "velocity": 3.13523268699646,
+      "penetration": 0.0992889255285263
+    }
+  },
+  {
+    "source": "005961",
+    "variant": "00100_raw",
+    "target_rms": 1.4622390153817832e-05,
+    "prediction_rms": 1.2308834129726165e-06,
+    "old_regularizers": {
+      "height": 0.09025734663009644,
+      "pitch": 0.15779614448547363,
+      "velocity": 9.074457168579102,
+      "penetration": 0.09814229607582092
+    },
+    "corrected_regularizers": {
+      "height": 0.0902477353811264,
+      "pitch": 0.15778417885303497,
+      "velocity": 9.072111129760742,
+      "penetration": 0.09813353419303894
+    }
+  },
+  {
+    "source": "004387",
+    "variant": "00250_raw",
+    "target_rms": 0.42214128375053406,
+    "prediction_rms": 0.3615240454673767,
+    "old_regularizers": {
+      "height": 3.2566077709198,
+      "pitch": 0.7023351192474365,
+      "velocity": 7.904554843902588,
+      "penetration": 0.08404137194156647
+    },
+    "corrected_regularizers": {
+      "height": 0.0890536978840828,
+      "pitch": 0.15038229525089264,
+      "velocity": 5.026224136352539,
+      "penetration": 0.046827442944049835
+    }
+  },
+  {
+    "source": "007960",
+    "variant": "00250_raw",
+    "target_rms": 0.5421867370605469,
+    "prediction_rms": 0.48060259222984314,
+    "old_regularizers": {
+      "height": 5.307577610015869,
+      "pitch": 1.2609485387802124,
+      "velocity": 7.301174640655518,
+      "penetration": 0.12514238059520721
+    },
+    "corrected_regularizers": {
+      "height": 0.1668008714914322,
+      "pitch": 0.05242548882961273,
+      "velocity": 3.8103673458099365,
+      "penetration": 0.0357530415058136
+    }
+  },
+  {
+    "source": "005359",
+    "variant": "00250_raw",
+    "target_rms": 0.4306095540523529,
+    "prediction_rms": 0.3949272036552429,
+    "old_regularizers": {
+      "height": 4.26961612701416,
+      "pitch": 0.8572717308998108,
+      "velocity": 11.230910301208496,
+      "penetration": 0.13094381988048553
+    },
+    "corrected_regularizers": {
+      "height": 0.1549341082572937,
+      "pitch": 0.1527191400527954,
+      "velocity": 4.597957611083984,
+      "penetration": 0.10426924377679825
+    }
+  },
+  {
+    "source": "005961",
+    "variant": "00250_raw",
+    "target_rms": 1.4622390153817832e-05,
+    "prediction_rms": 1.1119967666672892e-06,
+    "old_regularizers": {
+      "height": 0.07505232095718384,
+      "pitch": 0.11589433997869492,
+      "velocity": 9.211714744567871,
+      "penetration": 0.11031495779752731
+    },
+    "corrected_regularizers": {
+      "height": 0.07504274696111679,
+      "pitch": 0.11592359095811844,
+      "velocity": 9.214627265930176,
+      "penetration": 0.11030533164739609
+    }
+  },
+  {
+    "source": "005358",
+    "variant": "00000_raw",
+    "target_rms": 0.7081169486045837,
+    "prediction_rms": 0.7257443070411682,
+    "old_regularizers": {
+      "height": 0.21945956349372864,
+      "pitch": 0.006289971061050892,
+      "velocity": 0.0,
+      "penetration": 0.027552271261811256
+    },
+    "corrected_regularizers": {
+      "height": 0.11264209449291229,
+      "pitch": 0.0055773574858903885,
+      "velocity": 0.0,
+      "penetration": 0.05510639026761055
+    }
+  },
+  {
+    "source": "008748",
+    "variant": "00000_raw",
+    "target_rms": 0.6281449794769287,
+    "prediction_rms": 0.631324827671051,
+    "old_regularizers": {
+      "height": 0.385336697101593,
+      "pitch": 0.07000256329774857,
+      "velocity": 0.0,
+      "penetration": 0.0772862657904625
+    },
+    "corrected_regularizers": {
+      "height": 0.015537619590759277,
+      "pitch": 0.05216691270470619,
+      "velocity": 0.0,
+      "penetration": 0.04993739351630211
+    }
+  },
+  {
+    "source": "011008",
+    "variant": "00000_raw",
+    "target_rms": 1.924837488331832e-05,
+    "prediction_rms": 1.9091355625278084e-06,
+    "old_regularizers": {
+      "height": 0.3501414358615875,
+      "pitch": 0.6967938542366028,
+      "velocity": 34.36600875854492,
+      "penetration": 0.3041098117828369
+    },
+    "corrected_regularizers": {
+      "height": 0.35023754835128784,
+      "pitch": 0.6968007683753967,
+      "velocity": 34.36186599731445,
+      "penetration": 0.30414676666259766
+    }
+  },
+  {
+    "source": "000814",
+    "variant": "00000_raw",
+    "target_rms": 0.3825988173484802,
+    "prediction_rms": 0.3725984990596771,
+    "old_regularizers": {
+      "height": 8.960284233093262,
+      "pitch": 2.9110918045043945,
+      "velocity": 173.720458984375,
+      "penetration": 0.18066830933094025
+    },
+    "corrected_regularizers": {
+      "height": 0.45788297057151794,
+      "pitch": 0.3658991754055023,
+      "velocity": 24.414508819580078,
+      "penetration": 0.1973305493593216
+    }
+  },
+  {
+    "source": "005358",
+    "variant": "00100_raw",
+    "target_rms": 0.7081169486045837,
+    "prediction_rms": 0.7420665621757507,
+    "old_regularizers": {
+      "height": 0.08308230340480804,
+      "pitch": 0.004888002760708332,
+      "velocity": 0.0,
+      "penetration": 0.04182744026184082
+    },
+    "corrected_regularizers": {
+      "height": 0.05802367627620697,
+      "pitch": 0.0034894307609647512,
+      "velocity": 0.0,
+      "penetration": 0.07038653641939163
+    }
+  },
+  {
+    "source": "008748",
+    "variant": "00100_raw",
+    "target_rms": 0.6281449794769287,
+    "prediction_rms": 0.6509655117988586,
+    "old_regularizers": {
+      "height": 0.052373871207237244,
+      "pitch": 0.04370403289794922,
+      "velocity": 0.0,
+      "penetration": 0.059602875262498856
+    },
+    "corrected_regularizers": {
+      "height": 0.010763412341475487,
+      "pitch": 0.03170933574438095,
+      "velocity": 0.0,
+      "penetration": 0.038630012422800064
+    }
+  },
+  {
+    "source": "011008",
+    "variant": "00100_raw",
+    "target_rms": 1.924837488331832e-05,
+    "prediction_rms": 1.0288737257724279e-06,
+    "old_regularizers": {
+      "height": 0.11027635633945465,
+      "pitch": 0.1823999136686325,
+      "velocity": 6.387380599975586,
+      "penetration": 0.06290438026189804
+    },
+    "corrected_regularizers": {
+      "height": 0.11025524139404297,
+      "pitch": 0.18242914974689484,
+      "velocity": 6.384047985076904,
+      "penetration": 0.06289279460906982
+    }
+  },
+  {
+    "source": "000814",
+    "variant": "00100_raw",
+    "target_rms": 0.3825988173484802,
+    "prediction_rms": 0.36877700686454773,
+    "old_regularizers": {
+      "height": 4.691020488739014,
+      "pitch": 1.077067255973816,
+      "velocity": 6.673392295837402,
+      "penetration": 0.0772157832980156
+    },
+    "corrected_regularizers": {
+      "height": 0.10073494911193848,
+      "pitch": 0.1675061732530594,
+      "velocity": 4.215088367462158,
+      "penetration": 0.04096972569823265
+    }
+  },
+  {
+    "source": "005358",
+    "variant": "00250_raw",
+    "target_rms": 0.7081169486045837,
+    "prediction_rms": 0.7148388624191284,
+    "old_regularizers": {
+      "height": 0.05586789548397064,
+      "pitch": 0.004610946401953697,
+      "velocity": 0.0,
+      "penetration": 0.04535743594169617
+    },
+    "corrected_regularizers": {
+      "height": 0.041429199278354645,
+      "pitch": 0.0036366579588502645,
+      "velocity": 0.0,
+      "penetration": 0.0631461814045906
+    }
+  },
+  {
+    "source": "008748",
+    "variant": "00250_raw",
+    "target_rms": 0.6281449794769287,
+    "prediction_rms": 0.638863205909729,
+    "old_regularizers": {
+      "height": 0.05785491690039635,
+      "pitch": 0.03631439059972763,
+      "velocity": 0.0,
+      "penetration": 0.1003282368183136
+    },
+    "corrected_regularizers": {
+      "height": 0.023166175931692123,
+      "pitch": 0.0201160479336977,
+      "velocity": 0.0,
+      "penetration": 0.07452036440372467
+    }
+  },
+  {
+    "source": "011008",
+    "variant": "00250_raw",
+    "target_rms": 1.924837488331832e-05,
+    "prediction_rms": 8.36307549434423e-07,
+    "old_regularizers": {
+      "height": 0.056371305137872696,
+      "pitch": 0.12025511264801025,
+      "velocity": 2.998952865600586,
+      "penetration": 0.05563095584511757
+    },
+    "corrected_regularizers": {
+      "height": 0.05638550966978073,
+      "pitch": 0.12026835978031158,
+      "velocity": 2.9959299564361572,
+      "penetration": 0.05564902350306511
+    }
+  },
+  {
+    "source": "000814",
+    "variant": "00250_raw",
+    "target_rms": 0.3825988173484802,
+    "prediction_rms": 0.3440929353237152,
+    "old_regularizers": {
+      "height": 2.6797237396240234,
+      "pitch": 0.6905800700187683,
+      "velocity": 5.691284656524658,
+      "penetration": 0.10292395204305649
+    },
+    "corrected_regularizers": {
+      "height": 0.06854002922773361,
+      "pitch": 0.1178821548819542,
+      "velocity": 4.006796836853027,
+      "penetration": 0.032071154564619064
+    }
+  },
+  {
+    "source": "014437",
+    "variant": "00000_raw",
+    "target_rms": 0.3733375072479248,
+    "prediction_rms": 0.3743087351322174,
+    "old_regularizers": {
+      "height": 8.846847534179688,
+      "pitch": 2.9776289463043213,
+      "velocity": 174.8939666748047,
+      "penetration": 0.32568004727363586
+    },
+    "corrected_regularizers": {
+      "height": 0.1846461296081543,
+      "pitch": 0.4043934941291809,
+      "velocity": 21.94753074645996,
+      "penetration": 0.3230726420879364
+    }
+  },
+  {
+    "source": "014047",
+    "variant": "00000_raw",
+    "target_rms": 1.8202337741968222e-05,
+    "prediction_rms": 3.6101960176893044e-06,
+    "old_regularizers": {
+      "height": 0.39445415139198303,
+      "pitch": 0.18259334564208984,
+      "velocity": 18.63741111755371,
+      "penetration": 0.19496619701385498
+    },
+    "corrected_regularizers": {
+      "height": 0.3944053649902344,
+      "pitch": 0.1826498806476593,
+      "velocity": 18.63851547241211,
+      "penetration": 0.19498933851718903
+    }
+  },
+  {
+    "source": "008576",
+    "variant": "00000_raw",
+    "target_rms": 0.3585056960582733,
+    "prediction_rms": 0.35680168867111206,
+    "old_regularizers": {
+      "height": 8.042458534240723,
+      "pitch": 2.616384744644165,
+      "velocity": 159.53761291503906,
+      "penetration": 0.31072646379470825
+    },
+    "corrected_regularizers": {
+      "height": 0.1533973217010498,
+      "pitch": 0.4099808633327484,
+      "velocity": 12.933796882629395,
+      "penetration": 0.3261665403842926
+    }
+  },
+  {
+    "source": "008511",
+    "variant": "00000_raw",
+    "target_rms": 0.5037621855735779,
+    "prediction_rms": 0.5004727840423584,
+    "old_regularizers": {
+      "height": 15.970212936401367,
+      "pitch": 4.009461402893066,
+      "velocity": 278.73516845703125,
+      "penetration": 0.21253463625907898
+    },
+    "corrected_regularizers": {
+      "height": 1.1363630294799805,
+      "pitch": 0.11869820207357407,
+      "velocity": 24.848814010620117,
+      "penetration": 0.2807927131652832
+    }
+  },
+  {
+    "source": "014437",
+    "variant": "00100_raw",
+    "target_rms": 0.3733375072479248,
+    "prediction_rms": 0.36376750469207764,
+    "old_regularizers": {
+      "height": 4.905195713043213,
+      "pitch": 1.0237950086593628,
+      "velocity": 7.408166408538818,
+      "penetration": 0.0993209034204483
+    },
+    "corrected_regularizers": {
+      "height": 0.06253155320882797,
+      "pitch": 0.1196526437997818,
+      "velocity": 4.833756923675537,
+      "penetration": 0.08527965098619461
+    }
+  },
+  {
+    "source": "014047",
+    "variant": "00100_raw",
+    "target_rms": 1.8202337741968222e-05,
+    "prediction_rms": 2.5621909571782453e-06,
+    "old_regularizers": {
+      "height": 0.27018308639526367,
+      "pitch": 0.04100446403026581,
+      "velocity": 5.901865005493164,
+      "penetration": 0.08950690180063248
+    },
+    "corrected_regularizers": {
+      "height": 0.2700755298137665,
+      "pitch": 0.04095064848661423,
+      "velocity": 5.904735088348389,
+      "penetration": 0.08944909274578094
+    }
+  },
+  {
+    "source": "008576",
+    "variant": "00100_raw",
+    "target_rms": 0.3585056960582733,
+    "prediction_rms": 0.3511141538619995,
+    "old_regularizers": {
+      "height": 4.755194664001465,
+      "pitch": 0.959269106388092,
+      "velocity": 6.75576114654541,
+      "penetration": 0.060702670365571976
+    },
+    "corrected_regularizers": {
+      "height": 0.0451628603041172,
+      "pitch": 0.10257584601640701,
+      "velocity": 3.0721676349639893,
+      "penetration": 0.0439896285533905
+    }
+  },
+  {
+    "source": "008511",
+    "variant": "00100_raw",
+    "target_rms": 0.5037621855735779,
+    "prediction_rms": 0.5045322179794312,
+    "old_regularizers": {
+      "height": 9.249031066894531,
+      "pitch": 1.4282602071762085,
+      "velocity": 15.778414726257324,
+      "penetration": 0.47921085357666016
+    },
+    "corrected_regularizers": {
+      "height": 0.5840678215026855,
+      "pitch": 0.11861946433782578,
+      "velocity": 11.450547218322754,
+      "penetration": 0.46170809864997864
+    }
+  },
+  {
+    "source": "014437",
+    "variant": "00250_raw",
+    "target_rms": 0.3733375072479248,
+    "prediction_rms": 0.33312803506851196,
+    "old_regularizers": {
+      "height": 2.6734442710876465,
+      "pitch": 0.582123339176178,
+      "velocity": 4.213266372680664,
+      "penetration": 0.11119534075260162
+    },
+    "corrected_regularizers": {
+      "height": 0.057816363871097565,
+      "pitch": 0.08002345263957977,
+      "velocity": 3.253049373626709,
+      "penetration": 0.08019377291202545
+    }
+  },
+  {
+    "source": "014047",
+    "variant": "00250_raw",
+    "target_rms": 1.8202337741968222e-05,
+    "prediction_rms": 2.1230182483122917e-06,
+    "old_regularizers": {
+      "height": 0.15529479086399078,
+      "pitch": 0.025464661419391632,
+      "velocity": 3.375750780105591,
+      "penetration": 0.08213915675878525
+    },
+    "corrected_regularizers": {
+      "height": 0.15527179837226868,
+      "pitch": 0.02549004927277565,
+      "velocity": 3.3769354820251465,
+      "penetration": 0.0821591392159462
+    }
+  },
+  {
+    "source": "008576",
+    "variant": "00250_raw",
+    "target_rms": 0.3585056960582733,
+    "prediction_rms": 0.32206711173057556,
+    "old_regularizers": {
+      "height": 2.629711627960205,
+      "pitch": 0.56574547290802,
+      "velocity": 3.8335258960723877,
+      "penetration": 0.09465935081243515
+    },
+    "corrected_regularizers": {
+      "height": 0.038141582161188126,
+      "pitch": 0.06626749783754349,
+      "velocity": 1.8726576566696167,
+      "penetration": 0.053245507180690765
+    }
+  },
+  {
+    "source": "008511",
+    "variant": "00250_raw",
+    "target_rms": 0.5037621855735779,
+    "prediction_rms": 0.49213823676109314,
+    "old_regularizers": {
+      "height": 6.615523338317871,
+      "pitch": 0.8715200424194336,
+      "velocity": 18.6339054107666,
+      "penetration": 0.6045203804969788
+    },
+    "corrected_regularizers": {
+      "height": 0.49940651655197144,
+      "pitch": 0.05921344831585884,
+      "velocity": 8.875097274780273,
+      "penetration": 0.5316325426101685
+    }
+  },
+  {
+    "source": "014280",
+    "variant": "00000_raw",
+    "target_rms": 0.4486033618450165,
+    "prediction_rms": 0.45203453302383423,
+    "old_regularizers": {
+      "height": 14.230204582214355,
+      "pitch": 0.7729828357696533,
+      "velocity": 228.52687072753906,
+      "penetration": 0.3995358645915985
+    },
+    "corrected_regularizers": {
+      "height": 0.31612783670425415,
+      "pitch": 0.288394033908844,
+      "velocity": 25.398466110229492,
+      "penetration": 0.4024031162261963
+    }
+  },
+  {
+    "source": "005573",
+    "variant": "00000_raw",
+    "target_rms": 3.15030847559683e-05,
+    "prediction_rms": 8.328530384460464e-06,
+    "old_regularizers": {
+      "height": 1.3087743520736694,
+      "pitch": 2.3058786392211914,
+      "velocity": 73.29116821289062,
+      "penetration": 0.19876331090927124
+    },
+    "corrected_regularizers": {
+      "height": 1.3087635040283203,
+      "pitch": 2.305250883102417,
+      "velocity": 73.28822326660156,
+      "penetration": 0.19864921271800995
+    }
+  },
+  {
+    "source": "009058",
+    "variant": "00000_raw",
+    "target_rms": 0.41367730498313904,
+    "prediction_rms": 0.4114588499069214,
+    "old_regularizers": {
+      "height": 10.860099792480469,
+      "pitch": 0.6826074123382568,
+      "velocity": 193.60398864746094,
+      "penetration": 0.4128287434577942
+    },
+    "corrected_regularizers": {
+      "height": 0.1939731389284134,
+      "pitch": 0.23494362831115723,
+      "velocity": 22.97740364074707,
+      "penetration": 0.3785979449748993
+    }
+  },
+  {
+    "source": "012718",
+    "variant": "00000_raw",
+    "target_rms": 0.37674471735954285,
+    "prediction_rms": 0.3820132315158844,
+    "old_regularizers": {
+      "height": 9.567948341369629,
+      "pitch": 3.0073423385620117,
+      "velocity": 173.1752471923828,
+      "penetration": 0.18472060561180115
+    },
+    "corrected_regularizers": {
+      "height": 0.19478942453861237,
+      "pitch": 0.4650817811489105,
+      "velocity": 15.279629707336426,
+      "penetration": 0.1915172040462494
+    }
+  },
+  {
+    "source": "014280",
+    "variant": "00100_raw",
+    "target_rms": 0.4486033618450165,
+    "prediction_rms": 0.4455024003982544,
+    "old_regularizers": {
+      "height": 7.757626533508301,
+      "pitch": 0.3759617209434509,
+      "velocity": 11.403983116149902,
+      "penetration": 0.25512439012527466
+    },
+    "corrected_regularizers": {
+      "height": 0.24993619322776794,
+      "pitch": 0.13254380226135254,
+      "velocity": 8.1536283493042,
+      "penetration": 0.2347303330898285
+    }
+  },
+  {
+    "source": "005573",
+    "variant": "00100_raw",
+    "target_rms": 3.15030847559683e-05,
+    "prediction_rms": 6.739569471392315e-06,
+    "old_regularizers": {
+      "height": 0.5730674862861633,
+      "pitch": 1.7142810821533203,
+      "velocity": 31.141498565673828,
+      "penetration": 0.1660478413105011
+    },
+    "corrected_regularizers": {
+      "height": 0.5732106566429138,
+      "pitch": 1.7153898477554321,
+      "velocity": 31.14361000061035,
+      "penetration": 0.1660560667514801
+    }
+  },
+  {
+    "source": "009058",
+    "variant": "00100_raw",
+    "target_rms": 0.41367730498313904,
+    "prediction_rms": 0.4062159061431885,
+    "old_regularizers": {
+      "height": 5.88771915435791,
+      "pitch": 0.2516489326953888,
+      "velocity": 8.839863777160645,
+      "penetration": 0.14517013728618622
+    },
+    "corrected_regularizers": {
+      "height": 0.07987898588180542,
+      "pitch": 0.092831090092659,
+      "velocity": 4.1276044845581055,
+      "penetration": 0.09723982959985733
+    }
+  },
+  {
+    "source": "012718",
+    "variant": "00100_raw",
+    "target_rms": 0.37674471735954285,
+    "prediction_rms": 0.3756127655506134,
+    "old_regularizers": {
+      "height": 5.307906627655029,
+      "pitch": 1.0458375215530396,
+      "velocity": 6.377052307128906,
+      "penetration": 0.06425507366657257
+    },
+    "corrected_regularizers": {
+      "height": 0.06240139529109001,
+      "pitch": 0.0981471911072731,
+      "velocity": 2.9465932846069336,
+      "penetration": 0.05035663768649101
+    }
+  },
+  {
+    "source": "014280",
+    "variant": "00250_raw",
+    "target_rms": 0.4486033618450165,
+    "prediction_rms": 0.4263867735862732,
+    "old_regularizers": {
+      "height": 5.01371431350708,
+      "pitch": 0.34320637583732605,
+      "velocity": 8.828216552734375,
+      "penetration": 0.32880446314811707
+    },
+    "corrected_regularizers": {
+      "height": 0.25690144300460815,
+      "pitch": 0.09357313811779022,
+      "velocity": 5.752965450286865,
+      "penetration": 0.2803875803947449
+    }
+  },
+  {
+    "source": "005573",
+    "variant": "00250_raw",
+    "target_rms": 3.15030847559683e-05,
+    "prediction_rms": 6.375062184815761e-06,
+    "old_regularizers": {
+      "height": 0.493524432182312,
+      "pitch": 1.572021484375,
+      "velocity": 23.418432235717773,
+      "penetration": 0.16421085596084595
+    },
+    "corrected_regularizers": {
+      "height": 0.4937379062175751,
+      "pitch": 1.5722897052764893,
+      "velocity": 23.407859802246094,
+      "penetration": 0.164382666349411
+    }
+  },
+  {
+    "source": "009058",
+    "variant": "00250_raw",
+    "target_rms": 0.41367730498313904,
+    "prediction_rms": 0.37766900658607483,
+    "old_regularizers": {
+      "height": 3.291804552078247,
+      "pitch": 0.25227242708206177,
+      "velocity": 5.885731220245361,
+      "penetration": 0.23537158966064453
+    },
+    "corrected_regularizers": {
+      "height": 0.07453635334968567,
+      "pitch": 0.07724384218454361,
+      "velocity": 2.8182246685028076,
+      "penetration": 0.11515464633703232
+    }
+  },
+  {
+    "source": "012718",
+    "variant": "00250_raw",
+    "target_rms": 0.37674471735954285,
+    "prediction_rms": 0.34604552388191223,
+    "old_regularizers": {
+      "height": 3.0115716457366943,
+      "pitch": 0.6256424188613892,
+      "velocity": 3.7603046894073486,
+      "penetration": 0.09851578623056412
+    },
+    "corrected_regularizers": {
+      "height": 0.04886364936828613,
+      "pitch": 0.06364411115646362,
+      "velocity": 2.1681134700775146,
+      "penetration": 0.05589741840958595
+    }
+  },
+  {
+    "source": "012193",
+    "variant": "00000_raw",
+    "target_rms": 0.42542389035224915,
+    "prediction_rms": 0.4151155948638916,
+    "old_regularizers": {
+      "height": 14.654885292053223,
+      "pitch": 1.12677800655365,
+      "velocity": 246.88812255859375,
+      "penetration": 0.08851274847984314
+    },
+    "corrected_regularizers": {
+      "height": 1.0063197612762451,
+      "pitch": 1.1068451404571533,
+      "velocity": 35.3889274597168,
+      "penetration": 0.0859280601143837
+    }
+  },
+  {
+    "source": "012471",
+    "variant": "00000_raw",
+    "target_rms": 0.3441154956817627,
+    "prediction_rms": 0.3331390619277954,
+    "old_regularizers": {
+      "height": 6.915895462036133,
+      "pitch": 2.5773732662200928,
+      "velocity": 135.66119384765625,
+      "penetration": 0.33873510360717773
+    },
+    "corrected_regularizers": {
+      "height": 0.19223293662071228,
+      "pitch": 0.39068955183029175,
+      "velocity": 21.653501510620117,
+      "penetration": 0.3519020974636078
+    }
+  },
+  {
+    "source": "004792",
+    "variant": "00000_raw",
+    "target_rms": 0.46801120042800903,
+    "prediction_rms": 0.4714732766151428,
+    "old_regularizers": {
+      "height": 12.09329891204834,
+      "pitch": 4.180997371673584,
+      "velocity": 270.4730224609375,
+      "penetration": 0.4293370544910431
+    },
+    "corrected_regularizers": {
+      "height": 0.28235653042793274,
+      "pitch": 0.2593221962451935,
+      "velocity": 24.37093734741211,
+      "penetration": 0.49264228343963623
+    }
+  },
+  {
+    "source": "003113",
+    "variant": "00000_raw",
+    "target_rms": 9.345188118459191e-06,
+    "prediction_rms": 1.5182064316832111e-06,
+    "old_regularizers": {
+      "height": 0.3736051023006439,
+      "pitch": 0.9864646196365356,
+      "velocity": 76.98016357421875,
+      "penetration": 1.206167459487915
+    },
+    "corrected_regularizers": {
+      "height": 0.37363848090171814,
+      "pitch": 0.986447811126709,
+      "velocity": 76.98812866210938,
+      "penetration": 1.2062393426895142
+    }
+  },
+  {
+    "source": "012193",
+    "variant": "00100_raw",
+    "target_rms": 0.42542389035224915,
+    "prediction_rms": 0.4189136326313019,
+    "old_regularizers": {
+      "height": 7.7984442710876465,
+      "pitch": 0.9284253120422363,
+      "velocity": 34.6077766418457,
+      "penetration": 0.17283694446086884
+    },
+    "corrected_regularizers": {
+      "height": 0.2936822474002838,
+      "pitch": 0.86664217710495,
+      "velocity": 15.01414966583252,
+      "penetration": 0.12442708015441895
+    }
+  },
+  {
+    "source": "012471",
+    "variant": "00100_raw",
+    "target_rms": 0.3441154956817627,
+    "prediction_rms": 0.3219805061817169,
+    "old_regularizers": {
+      "height": 3.6433465480804443,
+      "pitch": 0.8149661421775818,
+      "velocity": 5.478764057159424,
+      "penetration": 0.07931739836931229
+    },
+    "corrected_regularizers": {
+      "height": 0.0513714961707592,
+      "pitch": 0.06632176041603088,
+      "velocity": 3.058338165283203,
+      "penetration": 0.05903400480747223
+    }
+  },
+  {
+    "source": "004792",
+    "variant": "00100_raw",
+    "target_rms": 0.46801120042800903,
+    "prediction_rms": 0.46605223417282104,
+    "old_regularizers": {
+      "height": 7.025456428527832,
+      "pitch": 1.6295077800750732,
+      "velocity": 9.548383712768555,
+      "penetration": 0.20918089151382446
+    },
+    "corrected_regularizers": {
+      "height": 0.13160838186740875,
+      "pitch": 0.09645707160234451,
+      "velocity": 4.025444507598877,
+      "penetration": 0.16092541813850403
+    }
+  },
+  {
+    "source": "003113",
+    "variant": "00100_raw",
+    "target_rms": 9.345188118459191e-06,
+    "prediction_rms": 8.533625077689067e-07,
+    "old_regularizers": {
+      "height": 0.10462043434381485,
+      "pitch": 0.12537498772144318,
+      "velocity": 9.604009628295898,
+      "penetration": 0.21281959116458893
+    },
+    "corrected_regularizers": {
+      "height": 0.10461357980966568,
+      "pitch": 0.1253983974456787,
+      "velocity": 9.60384750366211,
+      "penetration": 0.21284553408622742
+    }
+  },
+  {
+    "source": "012193",
+    "variant": "00250_raw",
+    "target_rms": 0.42542389035224915,
+    "prediction_rms": 0.4085535705089569,
+    "old_regularizers": {
+      "height": 6.0452446937561035,
+      "pitch": 0.8948418498039246,
+      "velocity": 43.48701858520508,
+      "penetration": 0.16683632135391235
+    },
+    "corrected_regularizers": {
+      "height": 0.35065779089927673,
+      "pitch": 0.8332810997962952,
+      "velocity": 14.00656509399414,
+      "penetration": 0.1010788306593895
+    }
+  },
+  {
+    "source": "012471",
+    "variant": "00250_raw",
+    "target_rms": 0.3441154956817627,
+    "prediction_rms": 0.2874346673488617,
+    "old_regularizers": {
+      "height": 1.8409889936447144,
+      "pitch": 0.4284084141254425,
+      "velocity": 2.912660837173462,
+      "penetration": 0.08370193094015121
+    },
+    "corrected_regularizers": {
+      "height": 0.037146296352148056,
+      "pitch": 0.04476457089185715,
+      "velocity": 1.6816154718399048,
+      "penetration": 0.04229457303881645
+    }
+  },
+  {
+    "source": "004792",
+    "variant": "00250_raw",
+    "target_rms": 0.46801120042800903,
+    "prediction_rms": 0.4355376660823822,
+    "old_regularizers": {
+      "height": 4.07600212097168,
+      "pitch": 0.9952061176300049,
+      "velocity": 6.916598796844482,
+      "penetration": 0.27700212597846985
+    },
+    "corrected_regularizers": {
+      "height": 0.13089269399642944,
+      "pitch": 0.08107975125312805,
+      "velocity": 2.9867656230926514,
+      "penetration": 0.16118191182613373
+    }
+  },
+  {
+    "source": "003113",
+    "variant": "00250_raw",
+    "target_rms": 9.345188118459191e-06,
+    "prediction_rms": 5.532450018108648e-07,
+    "old_regularizers": {
+      "height": 0.02393961511552334,
+      "pitch": 0.05833692476153374,
+      "velocity": 3.764629602432251,
+      "penetration": 0.060707565397024155
+    },
+    "corrected_regularizers": {
+      "height": 0.023941442370414734,
+      "pitch": 0.05833461508154869,
+      "velocity": 3.7634119987487793,
+      "penetration": 0.06071055680513382
+    }
+  },
+  {
+    "source": "001212",
+    "variant": "00000_raw",
+    "target_rms": 0.37733325362205505,
+    "prediction_rms": 0.37934350967407227,
+    "old_regularizers": {
+      "height": 8.439454078674316,
+      "pitch": 2.8244292736053467,
+      "velocity": 216.78372192382812,
+      "penetration": 0.5129606127738953
+    },
+    "corrected_regularizers": {
+      "height": 0.2128029316663742,
+      "pitch": 0.4495690166950226,
+      "velocity": 65.40584564208984,
+      "penetration": 0.5520904064178467
+    }
+  },
+  {
+    "source": "001735",
+    "variant": "00000_raw",
+    "target_rms": 2.731916720222216e-05,
+    "prediction_rms": 5.109295670990832e-06,
+    "old_regularizers": {
+      "height": 0.6139458417892456,
+      "pitch": 0.6639640927314758,
+      "velocity": 86.05287170410156,
+      "penetration": 0.26835203170776367
+    },
+    "corrected_regularizers": {
+      "height": 0.6139224171638489,
+      "pitch": 0.6641520261764526,
+      "velocity": 86.07122039794922,
+      "penetration": 0.26841115951538086
+    }
+  },
+  {
+    "source": "006149",
+    "variant": "00000_raw",
+    "target_rms": 0.3087124824523926,
+    "prediction_rms": 0.3100394010543823,
+    "old_regularizers": {
+      "height": 6.141193389892578,
+      "pitch": 2.374739646911621,
+      "velocity": 88.05239868164062,
+      "penetration": 0.40354764461517334
+    },
+    "corrected_regularizers": {
+      "height": 0.3165736198425293,
+      "pitch": 1.0238873958587646,
+      "velocity": 49.49401092529297,
+      "penetration": 0.430593341588974
+    }
+  },
+  {
+    "source": "004801",
+    "variant": "00000_raw",
+    "target_rms": 0.35847359895706177,
+    "prediction_rms": 0.35604605078697205,
+    "old_regularizers": {
+      "height": 7.739257335662842,
+      "pitch": 2.491279363632202,
+      "velocity": 164.37905883789062,
+      "penetration": 0.5761309862136841
+    },
+    "corrected_regularizers": {
+      "height": 0.3097951412200928,
+      "pitch": 0.3248700797557831,
+      "velocity": 36.18866729736328,
+      "penetration": 0.6041359901428223
+    }
+  },
+  {
+    "source": "001212",
+    "variant": "00100_raw",
+    "target_rms": 0.37733325362205505,
+    "prediction_rms": 0.3679024577140808,
+    "old_regularizers": {
+      "height": 4.466751575469971,
+      "pitch": 0.9150216579437256,
+      "velocity": 16.878353118896484,
+      "penetration": 0.17426492273807526
+    },
+    "corrected_regularizers": {
+      "height": 0.07924159616231918,
+      "pitch": 0.08878330141305923,
+      "velocity": 13.064993858337402,
+      "penetration": 0.1484779566526413
+    }
+  },
+  {
+    "source": "001735",
+    "variant": "00100_raw",
+    "target_rms": 2.731916720222216e-05,
+    "prediction_rms": 4.259045908838743e-06,
+    "old_regularizers": {
+      "height": 0.15697261691093445,
+      "pitch": 0.23978610336780548,
+      "velocity": 28.611665725708008,
+      "penetration": 0.14375674724578857
+    },
+    "corrected_regularizers": {
+      "height": 0.15701672434806824,
+      "pitch": 0.2397969663143158,
+      "velocity": 28.60820198059082,
+      "penetration": 0.14376184344291687
+    }
+  },
+  {
+    "source": "006149",
+    "variant": "00100_raw",
+    "target_rms": 0.3087124824523926,
+    "prediction_rms": 0.3038395047187805,
+    "old_regularizers": {
+      "height": 3.1371102333068848,
+      "pitch": 0.5880559682846069,
+      "velocity": 21.680740356445312,
+      "penetration": 0.25984498858451843
+    },
+    "corrected_regularizers": {
+      "height": 0.11927507072687149,
+      "pitch": 0.2020954042673111,
+      "velocity": 17.886003494262695,
+      "penetration": 0.2602755129337311
+    }
+  },
+  {
+    "source": "004801",
+    "variant": "00100_raw",
+    "target_rms": 0.35847359895706177,
+    "prediction_rms": 0.34272876381874084,
+    "old_regularizers": {
+      "height": 3.9805285930633545,
+      "pitch": 0.7405213713645935,
+      "velocity": 5.356321334838867,
+      "penetration": 0.1324383020401001
+    },
+    "corrected_regularizers": {
+      "height": 0.08213683217763901,
+      "pitch": 0.03152823448181152,
+      "velocity": 2.097465753555298,
+      "penetration": 0.10515518486499786
+    }
+  },
+  {
+    "source": "001212",
+    "variant": "00250_raw",
+    "target_rms": 0.37733325362205505,
+    "prediction_rms": 0.33014535903930664,
+    "old_regularizers": {
+      "height": 2.177476167678833,
+      "pitch": 0.5044466853141785,
+      "velocity": 8.656858444213867,
+      "penetration": 0.16297222673892975
+    },
+    "corrected_regularizers": {
+      "height": 0.045021429657936096,
+      "pitch": 0.04899071529507637,
+      "velocity": 6.80580997467041,
+      "penetration": 0.08519679307937622
+    }
+  },
+  {
+    "source": "001735",
+    "variant": "00250_raw",
+    "target_rms": 2.731916720222216e-05,
+    "prediction_rms": 3.692415248224279e-06,
+    "old_regularizers": {
+      "height": 0.1005944013595581,
+      "pitch": 0.11512414366006851,
+      "velocity": 16.83747673034668,
+      "penetration": 0.09438612312078476
+    },
+    "corrected_regularizers": {
+      "height": 0.10058567672967911,
+      "pitch": 0.11518953740596771,
+      "velocity": 16.84294891357422,
+      "penetration": 0.09437640756368637
+    }
+  },
+  {
+    "source": "006149",
+    "variant": "00250_raw",
+    "target_rms": 0.3087124824523926,
+    "prediction_rms": 0.28680792450904846,
+    "old_regularizers": {
+      "height": 1.849798321723938,
+      "pitch": 0.36062008142471313,
+      "velocity": 16.099960327148438,
+      "penetration": 0.19145090878009796
+    },
+    "corrected_regularizers": {
+      "height": 0.09255840629339218,
+      "pitch": 0.1382148414850235,
+      "velocity": 12.769768714904785,
+      "penetration": 0.17615656554698944
+    }
+  },
+  {
+    "source": "004801",
+    "variant": "00250_raw",
+    "target_rms": 0.35847359895706177,
+    "prediction_rms": 0.30656081438064575,
+    "old_regularizers": {
+      "height": 1.9364196062088013,
+      "pitch": 0.4242055118083954,
+      "velocity": 3.1546387672424316,
+      "penetration": 0.09352530539035797
+    },
+    "corrected_regularizers": {
+      "height": 0.028420956805348396,
+      "pitch": 0.024855392053723335,
+      "velocity": 1.0528570413589478,
+      "penetration": 0.03645211085677147
+    }
+  },
+  {
+    "source": "009165",
+    "variant": "00000_raw",
+    "target_rms": 0.333902508020401,
+    "prediction_rms": 0.32589298486709595,
+    "old_regularizers": {
+      "height": 7.602274417877197,
+      "pitch": 1.0150758028030396,
+      "velocity": 173.89517211914062,
+      "penetration": 0.4964441955089569
+    },
+    "corrected_regularizers": {
+      "height": 0.7551206350326538,
+      "pitch": 0.7990373373031616,
+      "velocity": 47.73747253417969,
+      "penetration": 0.5525528192520142
+    }
+  },
+  {
+    "source": "007635",
+    "variant": "00000_raw",
+    "target_rms": 0.3465009927749634,
+    "prediction_rms": 0.34081631898880005,
+    "old_regularizers": {
+      "height": 7.352987766265869,
+      "pitch": 3.935943126678467,
+      "velocity": 175.6431121826172,
+      "penetration": 0.0871671810746193
+    },
+    "corrected_regularizers": {
+      "height": 1.063909649848938,
+      "pitch": 1.780505895614624,
+      "velocity": 58.151668548583984,
+      "penetration": 0.09304434806108475
+    }
+  },
+  {
+    "source": "003488",
+    "variant": "00000_raw",
+    "target_rms": 0.3180098831653595,
+    "prediction_rms": 0.32304757833480835,
+    "old_regularizers": {
+      "height": 3.5413918495178223,
+      "pitch": 0.9696310758590698,
+      "velocity": 283.3922119140625,
+      "penetration": 0.2808299660682678
+    },
+    "corrected_regularizers": {
+      "height": 0.7621644139289856,
+      "pitch": 0.7289837598800659,
+      "velocity": 187.15109252929688,
+      "penetration": 0.28135883808135986
+    }
+  },
+  {
+    "source": "013171",
+    "variant": "00000_raw",
+    "target_rms": 2.33367427426856e-05,
+    "prediction_rms": 3.5529114938981365e-06,
+    "old_regularizers": {
+      "height": 0.341279536485672,
+      "pitch": 0.6275153160095215,
+      "velocity": 86.35880279541016,
+      "penetration": 0.7968699336051941
+    },
+    "corrected_regularizers": {
+      "height": 0.3411812484264374,
+      "pitch": 0.6276262998580933,
+      "velocity": 86.34841918945312,
+      "penetration": 0.797027051448822
+    }
+  },
+  {
+    "source": "009165",
+    "variant": "00100_raw",
+    "target_rms": 0.333902508020401,
+    "prediction_rms": 0.3169792890548706,
+    "old_regularizers": {
+      "height": 3.391439914703369,
+      "pitch": 0.30563247203826904,
+      "velocity": 19.721202850341797,
+      "penetration": 0.15623098611831665
+    },
+    "corrected_regularizers": {
+      "height": 0.2609080672264099,
+      "pitch": 0.20349819958209991,
+      "velocity": 13.817587852478027,
+      "penetration": 0.14236211776733398
+    }
+  },
+  {
+    "source": "007635",
+    "variant": "00100_raw",
+    "target_rms": 0.3465009927749634,
+    "prediction_rms": 0.33072033524513245,
+    "old_regularizers": {
+      "height": 3.489487409591675,
+      "pitch": 1.2656255960464478,
+      "velocity": 40.84614944458008,
+      "penetration": 0.0917644277215004
+    },
+    "corrected_regularizers": {
+      "height": 0.3957225978374481,
+      "pitch": 0.6512791514396667,
+      "velocity": 23.851421356201172,
+      "penetration": 0.08483457565307617
+    }
+  },
+  {
+    "source": "003488",
+    "variant": "00100_raw",
+    "target_rms": 0.3180098831653595,
+    "prediction_rms": 0.3184012174606323,
+    "old_regularizers": {
+      "height": 1.8762931823730469,
+      "pitch": 0.29961299896240234,
+      "velocity": 44.48297119140625,
+      "penetration": 0.16773591935634613
+    },
+    "corrected_regularizers": {
+      "height": 0.169674813747406,
+      "pitch": 0.12882167100906372,
+      "velocity": 42.17951202392578,
+      "penetration": 0.16152101755142212
+    }
+  },
+  {
+    "source": "013171",
+    "variant": "00100_raw",
+    "target_rms": 2.33367427426856e-05,
+    "prediction_rms": 2.055031927739037e-06,
+    "old_regularizers": {
+      "height": 0.09549238532781601,
+      "pitch": 0.10401637107133865,
+      "velocity": 15.590680122375488,
+      "penetration": 0.18584862351417542
+    },
+    "corrected_regularizers": {
+      "height": 0.09549115598201752,
+      "pitch": 0.10402781516313553,
+      "velocity": 15.592490196228027,
+      "penetration": 0.18588261306285858
+    }
+  },
+  {
+    "source": "009165",
+    "variant": "00250_raw",
+    "target_rms": 0.333902508020401,
+    "prediction_rms": 0.28917041420936584,
+    "old_regularizers": {
+      "height": 1.6071300506591797,
+      "pitch": 0.20499488711357117,
+      "velocity": 11.129207611083984,
+      "penetration": 0.1332559734582901
+    },
+    "corrected_regularizers": {
+      "height": 0.12356054782867432,
+      "pitch": 0.09963104128837585,
+      "velocity": 7.637889862060547,
+      "penetration": 0.09252412617206573
+    }
+  },
+  {
+    "source": "007635",
+    "variant": "00250_raw",
+    "target_rms": 0.3465009927749634,
+    "prediction_rms": 0.30755457282066345,
+    "old_regularizers": {
+      "height": 1.8424094915390015,
+      "pitch": 1.1135889291763306,
+      "velocity": 32.780670166015625,
+      "penetration": 0.12252859771251678
+    },
+    "corrected_regularizers": {
+      "height": 0.2878713309764862,
+      "pitch": 0.7762697339057922,
+      "velocity": 19.532033920288086,
+      "penetration": 0.08672032505273819
+    }
+  },
+  {
+    "source": "003488",
+    "variant": "00250_raw",
+    "target_rms": 0.3180098831653595,
+    "prediction_rms": 0.2965275049209595,
+    "old_regularizers": {
+      "height": 1.1388479471206665,
+      "pitch": 0.25273194909095764,
+      "velocity": 28.620697021484375,
+      "penetration": 0.15751773118972778
+    },
+    "corrected_regularizers": {
+      "height": 0.13022661209106445,
+      "pitch": 0.06319642066955566,
+      "velocity": 25.875503540039062,
+      "penetration": 0.14109796285629272
+    }
+  },
+  {
+    "source": "013171",
+    "variant": "00250_raw",
+    "target_rms": 2.33367427426856e-05,
+    "prediction_rms": 1.5865410887272446e-06,
+    "old_regularizers": {
+      "height": 0.056439727544784546,
+      "pitch": 0.057028576731681824,
+      "velocity": 7.976051330566406,
+      "penetration": 0.08742109686136246
+    },
+    "corrected_regularizers": {
+      "height": 0.05641940236091614,
+      "pitch": 0.05706050246953964,
+      "velocity": 7.97961950302124,
+      "penetration": 0.08743040263652802
+    }
+  },
+  {
+    "source": "007654",
+    "variant": "00000_raw",
+    "target_rms": 0.37755894660949707,
+    "prediction_rms": 0.3783838748931885,
+    "old_regularizers": {
+      "height": 9.241549491882324,
+      "pitch": 3.4819257259368896,
+      "velocity": 162.6829376220703,
+      "penetration": 0.5384973287582397
+    },
+    "corrected_regularizers": {
+      "height": 0.42484354972839355,
+      "pitch": 0.9305457472801208,
+      "velocity": 23.350475311279297,
+      "penetration": 0.5351727604866028
+    }
+  },
+  {
+    "source": "006974",
+    "variant": "00000_raw",
+    "target_rms": 0.3826933205127716,
+    "prediction_rms": 0.3768600523471832,
+    "old_regularizers": {
+      "height": 7.727457523345947,
+      "pitch": 2.5864317417144775,
+      "velocity": 225.5791473388672,
+      "penetration": 0.5813949704170227
+    },
+    "corrected_regularizers": {
+      "height": 0.31879013776779175,
+      "pitch": 0.5325092673301697,
+      "velocity": 55.34300994873047,
+      "penetration": 0.6016542315483093
+    }
+  },
+  {
+    "source": "003315",
+    "variant": "00000_raw",
+    "target_rms": 0.43933460116386414,
+    "prediction_rms": 0.43823015689849854,
+    "old_regularizers": {
+      "height": 8.938053131103516,
+      "pitch": 4.106194496154785,
+      "velocity": 77.59029388427734,
+      "penetration": 0.09238535910844803
+    },
+    "corrected_regularizers": {
+      "height": 1.0009583234786987,
+      "pitch": 0.7733927965164185,
+      "velocity": 70.72262573242188,
+      "penetration": 0.12957526743412018
+    }
+  },
+  {
+    "source": "013143",
+    "variant": "00000_raw",
+    "target_rms": 2.4896620743675157e-05,
+    "prediction_rms": 3.836937139567453e-06,
+    "old_regularizers": {
+      "height": 0.3246167004108429,
+      "pitch": 0.6462593674659729,
+      "velocity": 38.84052276611328,
+      "penetration": 0.5335708856582642
+    },
+    "corrected_regularizers": {
+      "height": 0.3246539831161499,
+      "pitch": 0.6462661027908325,
+      "velocity": 38.84221267700195,
+      "penetration": 0.5334740281105042
+    }
+  },
+  {
+    "source": "007654",
+    "variant": "00100_raw",
+    "target_rms": 0.37755894660949707,
+    "prediction_rms": 0.3689691126346588,
+    "old_regularizers": {
+      "height": 5.083953857421875,
+      "pitch": 1.209477424621582,
+      "velocity": 12.26128101348877,
+      "penetration": 0.2500624358654022
+    },
+    "corrected_regularizers": {
+      "height": 0.2159530222415924,
+      "pitch": 0.31362128257751465,
+      "velocity": 9.369909286499023,
+      "penetration": 0.22437171638011932
+    }
+  },
+  {
+    "source": "006974",
+    "variant": "00100_raw",
+    "target_rms": 0.3826933205127716,
+    "prediction_rms": 0.36868345737457275,
+    "old_regularizers": {
+      "height": 3.8215930461883545,
+      "pitch": 0.756446123123169,
+      "velocity": 26.349624633789062,
+      "penetration": 0.22468793392181396
+    },
+    "corrected_regularizers": {
+      "height": 0.11750755459070206,
+      "pitch": 0.1067238450050354,
+      "velocity": 13.118241310119629,
+      "penetration": 0.18300648033618927
+    }
+  },
+  {
+    "source": "003315",
+    "variant": "00100_raw",
+    "target_rms": 0.43933460116386414,
+    "prediction_rms": 0.4345232844352722,
+    "old_regularizers": {
+      "height": 4.0847272872924805,
+      "pitch": 1.5483155250549316,
+      "velocity": 27.44969940185547,
+      "penetration": 0.08184024691581726
+    },
+    "corrected_regularizers": {
+      "height": 0.3903489112854004,
+      "pitch": 0.38589680194854736,
+      "velocity": 30.66303825378418,
+      "penetration": 0.0801864042878151
+    }
+  },
+  {
+    "source": "013143",
+    "variant": "00100_raw",
+    "target_rms": 2.4896620743675157e-05,
+    "prediction_rms": 2.538395165174734e-06,
+    "old_regularizers": {
+      "height": 0.11671894788742065,
+      "pitch": 0.131971538066864,
+      "velocity": 14.861547470092773,
+      "penetration": 0.17312093079090118
+    },
+    "corrected_regularizers": {
+      "height": 0.11675091832876205,
+      "pitch": 0.13203489780426025,
+      "velocity": 14.856882095336914,
+      "penetration": 0.17312490940093994
+    }
+  },
+  {
+    "source": "007654",
+    "variant": "00250_raw",
+    "target_rms": 0.37755894660949707,
+    "prediction_rms": 0.33628860116004944,
+    "old_regularizers": {
+      "height": 2.8559012413024902,
+      "pitch": 0.673340916633606,
+      "velocity": 7.051960468292236,
+      "penetration": 0.2589113712310791
+    },
+    "corrected_regularizers": {
+      "height": 0.15403324365615845,
+      "pitch": 0.1879940778017044,
+      "velocity": 5.597467422485352,
+      "penetration": 0.20736804604530334
+    }
+  },
+  {
+    "source": "006974",
+    "variant": "00250_raw",
+    "target_rms": 0.3826933205127716,
+    "prediction_rms": 0.3400094509124756,
+    "old_regularizers": {
+      "height": 1.9727821350097656,
+      "pitch": 0.4069043695926666,
+      "velocity": 18.80325698852539,
+      "penetration": 0.20590786635875702
+    },
+    "corrected_regularizers": {
+      "height": 0.07256338745355606,
+      "pitch": 0.0551108717918396,
+      "velocity": 7.331925868988037,
+      "penetration": 0.1219421997666359
+    }
+  },
+  {
+    "source": "003315",
+    "variant": "00250_raw",
+    "target_rms": 0.43933460116386414,
+    "prediction_rms": 0.4142426550388336,
+    "old_regularizers": {
+      "height": 2.470855236053467,
+      "pitch": 1.0409581661224365,
+      "velocity": 22.5262451171875,
+      "penetration": 0.14002704620361328
+    },
+    "corrected_regularizers": {
+      "height": 0.3199698030948639,
+      "pitch": 0.33406031131744385,
+      "velocity": 22.760862350463867,
+      "penetration": 0.10547762364149094
+    }
+  },
+  {
+    "source": "013143",
+    "variant": "00250_raw",
+    "target_rms": 2.4896620743675157e-05,
+    "prediction_rms": 1.951584863491007e-06,
+    "old_regularizers": {
+      "height": 0.07085466384887695,
+      "pitch": 0.06311644613742828,
+      "velocity": 8.241361618041992,
+      "penetration": 0.11760486662387848
+    },
+    "corrected_regularizers": {
+      "height": 0.0708327442407608,
+      "pitch": 0.06309929490089417,
+      "velocity": 8.243117332458496,
+      "penetration": 0.11757300794124603
+    }
+  },
+  {
+    "source": "011910",
+    "variant": "00000_raw",
+    "target_rms": 0.4616301357746124,
+    "prediction_rms": 0.47178465127944946,
+    "old_regularizers": {
+      "height": 15.17664623260498,
+      "pitch": 4.929109573364258,
+      "velocity": 272.3990173339844,
+      "penetration": 0.5047440528869629
+    },
+    "corrected_regularizers": {
+      "height": 0.383431613445282,
+      "pitch": 0.31187909841537476,
+      "velocity": 6.821287155151367,
+      "penetration": 0.5279249548912048
+    }
+  },
+  {
+    "source": "014078",
+    "variant": "00000_raw",
+    "target_rms": 4.1260747821070254e-05,
+    "prediction_rms": 8.39024141896516e-06,
+    "old_regularizers": {
+      "height": 2.5529186725616455,
+      "pitch": 0.0,
+      "velocity": 3.950742721557617,
+      "penetration": 0.0
+    },
+    "corrected_regularizers": {
+      "height": 2.5527491569519043,
+      "pitch": 0.0,
+      "velocity": 3.9585320949554443,
+      "penetration": 0.0
+    }
+  },
+  {
+    "source": "007791",
+    "variant": "00000_raw",
+    "target_rms": 0.3885432481765747,
+    "prediction_rms": 0.3901057541370392,
+    "old_regularizers": {
+      "height": 9.941346168518066,
+      "pitch": 2.897106647491455,
+      "velocity": 223.35585021972656,
+      "penetration": 0.20042207837104797
+    },
+    "corrected_regularizers": {
+      "height": 0.1733446717262268,
+      "pitch": 0.4541280269622803,
+      "velocity": 77.27931213378906,
+      "penetration": 0.2065497487783432
+    }
+  },
+  {
+    "source": "003776",
+    "variant": "00000_raw",
+    "target_rms": 0.3318231403827667,
+    "prediction_rms": 0.3271627426147461,
+    "old_regularizers": {
+      "height": 6.239616394042969,
+      "pitch": 2.989389419555664,
+      "velocity": 158.39572143554688,
+      "penetration": 0.40426722168922424
+    },
+    "corrected_regularizers": {
+      "height": 0.264055460691452,
+      "pitch": 1.0871987342834473,
+      "velocity": 34.159751892089844,
+      "penetration": 0.42254361510276794
+    }
+  },
+  {
+    "source": "011910",
+    "variant": "00100_raw",
+    "target_rms": 0.4616301357746124,
+    "prediction_rms": 0.4690968990325928,
+    "old_regularizers": {
+      "height": 9.125935554504395,
+      "pitch": 2.0393576622009277,
+      "velocity": 9.400516510009766,
+      "penetration": 0.2587789297103882
+    },
+    "corrected_regularizers": {
+      "height": 0.20709741115570068,
+      "pitch": 0.09235943108797073,
+      "velocity": 2.325951099395752,
+      "penetration": 0.21975736320018768
+    }
+  },
+  {
+    "source": "014078",
+    "variant": "00100_raw",
+    "target_rms": 4.1260747821070254e-05,
+    "prediction_rms": 5.956320819677785e-06,
+    "old_regularizers": {
+      "height": 1.4671506881713867,
+      "pitch": 0.0,
+      "velocity": 1.4712109565734863,
+      "penetration": 0.0
+    },
+    "corrected_regularizers": {
+      "height": 1.4671216011047363,
+      "pitch": 0.0,
+      "velocity": 1.4734796285629272,
+      "penetration": 0.0
+    }
+  },
+  {
+    "source": "007791",
+    "variant": "00100_raw",
+    "target_rms": 0.3885432481765747,
+    "prediction_rms": 0.3825222849845886,
+    "old_regularizers": {
+      "height": 5.6951680183410645,
+      "pitch": 1.0634089708328247,
+      "velocity": 28.988039016723633,
+      "penetration": 0.09931088238954544
+    },
+    "corrected_regularizers": {
+      "height": 0.06822875142097473,
+      "pitch": 0.1248871311545372,
+      "velocity": 25.221397399902344,
+      "penetration": 0.08566725999116898
+    }
+  },
+  {
+    "source": "003776",
+    "variant": "00100_raw",
+    "target_rms": 0.3318231403827667,
+    "prediction_rms": 0.32153549790382385,
+    "old_regularizers": {
+      "height": 3.548377275466919,
+      "pitch": 0.9681187868118286,
+      "velocity": 11.093975067138672,
+      "penetration": 0.128167986869812
+    },
+    "corrected_regularizers": {
+      "height": 0.07819421589374542,
+      "pitch": 0.1945604830980301,
+      "velocity": 7.844152450561523,
+      "penetration": 0.10503827780485153
+    }
+  },
+  {
+    "source": "011910",
+    "variant": "00250_raw",
+    "target_rms": 0.4616301357746124,
+    "prediction_rms": 0.44329673051834106,
+    "old_regularizers": {
+      "height": 5.830568313598633,
+      "pitch": 1.2460185289382935,
+      "velocity": 7.665707588195801,
+      "penetration": 0.39432090520858765
+    },
+    "corrected_regularizers": {
+      "height": 0.2947630286216736,
+      "pitch": 0.08194144815206528,
+      "velocity": 1.7327921390533447,
+      "penetration": 0.3077397048473358
+    }
+  },
+  {
+    "source": "014078",
+    "variant": "00250_raw",
+    "target_rms": 4.1260747821070254e-05,
+    "prediction_rms": 5.386757038650103e-06,
+    "old_regularizers": {
+      "height": 1.1939440965652466,
+      "pitch": 0.0,
+      "velocity": 1.4498300552368164,
+      "penetration": 0.0
+    },
+    "corrected_regularizers": {
+      "height": 1.1937682628631592,
+      "pitch": 0.0,
+      "velocity": 1.4514864683151245,
+      "penetration": 0.0
+    }
+  },
+  {
+    "source": "007791",
+    "variant": "00250_raw",
+    "target_rms": 0.3885432481765747,
+    "prediction_rms": 0.3448699116706848,
+    "old_regularizers": {
+      "height": 3.043804883956909,
+      "pitch": 0.5923507213592529,
+      "velocity": 15.49807071685791,
+      "penetration": 0.10567446053028107
+    },
+    "corrected_regularizers": {
+      "height": 0.05730506777763367,
+      "pitch": 0.07454467564821243,
+      "velocity": 13.794341087341309,
+      "penetration": 0.0660971999168396
+    }
+  },
+  {
+    "source": "003776",
+    "variant": "00250_raw",
+    "target_rms": 0.3318231403827667,
+    "prediction_rms": 0.2945784628391266,
+    "old_regularizers": {
+      "height": 1.987342119216919,
+      "pitch": 0.5755186080932617,
+      "velocity": 6.703423976898193,
+      "penetration": 0.12456515431404114
+    },
+    "corrected_regularizers": {
+      "height": 0.05665915086865425,
+      "pitch": 0.12761270999908447,
+      "velocity": 5.090970516204834,
+      "penetration": 0.07457911968231201
+    }
+  },
+  {
+    "source": "009913",
+    "variant": "00000_raw",
+    "target_rms": 3.79351586161647e-05,
+    "prediction_rms": 8.181364137271885e-06,
+    "old_regularizers": {
+      "height": 0.5867767333984375,
+      "pitch": 0.4055323898792267,
+      "velocity": 117.33767700195312,
+      "penetration": 0.24420751631259918
+    },
+    "corrected_regularizers": {
+      "height": 0.5866448879241943,
+      "pitch": 0.40498560667037964,
+      "velocity": 117.38252258300781,
+      "penetration": 0.2442619502544403
+    }
+  },
+  {
+    "source": "006012",
+    "variant": "00000_raw",
+    "target_rms": 0.3717930018901825,
+    "prediction_rms": 0.36660709977149963,
+    "old_regularizers": {
+      "height": 8.553075790405273,
+      "pitch": 1.8888970613479614,
+      "velocity": 146.46153259277344,
+      "penetration": 0.6394914388656616
+    },
+    "corrected_regularizers": {
+      "height": 0.3077997863292694,
+      "pitch": 0.04338063672184944,
+      "velocity": 13.102700233459473,
+      "penetration": 0.6562412977218628
+    }
+  },
+  {
+    "source": "012713",
+    "variant": "00000_raw",
+    "target_rms": 0.553681492805481,
+    "prediction_rms": 0.5731202363967896,
+    "old_regularizers": {
+      "height": 12.88228702545166,
+      "pitch": 0.0,
+      "velocity": 146.6590118408203,
+      "penetration": 1.202689290046692
+    },
+    "corrected_regularizers": {
+      "height": 0.3030524253845215,
+      "pitch": 0.0,
+      "velocity": 55.774147033691406,
+      "penetration": 1.2112998962402344
+    }
+  },
+  {
+    "source": "007751",
+    "variant": "00000_raw",
+    "target_rms": 0.462861567735672,
+    "prediction_rms": 0.4589545428752899,
+    "old_regularizers": {
+      "height": 11.935569763183594,
+      "pitch": 4.713764667510986,
+      "velocity": 273.7000427246094,
+      "penetration": 0.2737799286842346
+    },
+    "corrected_regularizers": {
+      "height": 0.4088051915168762,
+      "pitch": 0.7038692235946655,
+      "velocity": 33.33918380737305,
+      "penetration": 0.2822762727737427
+    }
+  },
+  {
+    "source": "009913",
+    "variant": "00100_raw",
+    "target_rms": 3.79351586161647e-05,
+    "prediction_rms": 5.823619630973553e-06,
+    "old_regularizers": {
+      "height": 0.365926057100296,
+      "pitch": 0.3827787935733795,
+      "velocity": 53.341796875,
+      "penetration": 0.11274456977844238
+    },
+    "corrected_regularizers": {
+      "height": 0.3660946488380432,
+      "pitch": 0.3828541934490204,
+      "velocity": 53.327735900878906,
+      "penetration": 0.1126566082239151
+    }
+  },
+  {
+    "source": "006012",
+    "variant": "00100_raw",
+    "target_rms": 0.3717930018901825,
+    "prediction_rms": 0.3591584265232086,
+    "old_regularizers": {
+      "height": 4.7159504890441895,
+      "pitch": 0.6402210593223572,
+      "velocity": 6.382094383239746,
+      "penetration": 0.23723165690898895
+    },
+    "corrected_regularizers": {
+      "height": 0.11556695401668549,
+      "pitch": 0.06321845203638077,
+      "velocity": 2.702225685119629,
+      "penetration": 0.2202083170413971
+    }
+  },
+  {
+    "source": "012713",
+    "variant": "00100_raw",
+    "target_rms": 0.553681492805481,
+    "prediction_rms": 0.5756182670593262,
+    "old_regularizers": {
+      "height": 6.543271064758301,
+      "pitch": 0.0,
+      "velocity": 67.51630401611328,
+      "penetration": 1.1138070821762085
+    },
+    "corrected_regularizers": {
+      "height": 0.13376152515411377,
+      "pitch": 0.0,
+      "velocity": 30.47400665283203,
+      "penetration": 0.7283809185028076
+    }
+  },
+  {
+    "source": "007751",
+    "variant": "00100_raw",
+    "target_rms": 0.462861567735672,
+    "prediction_rms": 0.44430989027023315,
+    "old_regularizers": {
+      "height": 6.16606330871582,
+      "pitch": 1.591391682624817,
+      "velocity": 12.221749305725098,
+      "penetration": 0.11444587260484695
+    },
+    "corrected_regularizers": {
+      "height": 0.11863197386264801,
+      "pitch": 0.19538897275924683,
+      "velocity": 8.416219711303711,
+      "penetration": 0.07588975131511688
+    }
+  },
+  {
+    "source": "009913",
+    "variant": "00250_raw",
+    "target_rms": 3.79351586161647e-05,
+    "prediction_rms": 5.706602678401396e-06,
+    "old_regularizers": {
+      "height": 0.4303372800350189,
+      "pitch": 0.22168445587158203,
+      "velocity": 43.53261184692383,
+      "penetration": 0.048733409494161606
+    },
+    "corrected_regularizers": {
+      "height": 0.4302960932254791,
+      "pitch": 0.2215375304222107,
+      "velocity": 43.521827697753906,
+      "penetration": 0.04876401275396347
+    }
+  },
+  {
+    "source": "006012",
+    "variant": "00250_raw",
+    "target_rms": 0.3717930018901825,
+    "prediction_rms": 0.3277970552444458,
+    "old_regularizers": {
+      "height": 2.638671875,
+      "pitch": 0.31896063685417175,
+      "velocity": 3.448307991027832,
+      "penetration": 0.18026460707187653
+    },
+    "corrected_regularizers": {
+      "height": 0.08539991825819016,
+      "pitch": 0.0517510361969471,
+      "velocity": 1.5911492109298706,
+      "penetration": 0.13784316182136536
+    }
+  },
+  {
+    "source": "012713",
+    "variant": "00250_raw",
+    "target_rms": 0.553681492805481,
+    "prediction_rms": 0.574188232421875,
+    "old_regularizers": {
+      "height": 5.703773498535156,
+      "pitch": 0.0,
+      "velocity": 64.93479919433594,
+      "penetration": 0.891014039516449
+    },
+    "corrected_regularizers": {
+      "height": 0.11845006793737411,
+      "pitch": 0.0,
+      "velocity": 37.522918701171875,
+      "penetration": 0.5677494406700134
+    }
+  },
+  {
+    "source": "007751",
+    "variant": "00250_raw",
+    "target_rms": 0.462861567735672,
+    "prediction_rms": 0.40390461683273315,
+    "old_regularizers": {
+      "height": 3.228087902069092,
+      "pitch": 0.9893040060997009,
+      "velocity": 8.51705265045166,
+      "penetration": 0.1989341378211975
+    },
+    "corrected_regularizers": {
+      "height": 0.07919573783874512,
+      "pitch": 0.14888563752174377,
+      "velocity": 6.22952127456665,
+      "penetration": 0.0837848111987114
+    }
+  }
+]

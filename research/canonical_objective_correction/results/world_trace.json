@@ -1,0 +1,1982 @@
+[
+  {
+    "variant": "00000_raw",
+    "source": "010390",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": -0.154954731464386,
+        "coordination": -0.007715925574302673,
+        "movement_neutral_stick": -0.011208662763237953
+      },
+      "pitch": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": 1.2293457984924316e-06,
+        "coordination": -0.17473340034484863,
+        "movement_neutral_stick": -0.010376768186688423
+      },
+      "velocity": {
+        "root_reduction": 0.2233479619026184,
+        "relative_reduction": -3.9181113243103027,
+        "coordination": -207.96194458007812,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 0.054399095475673676,
+        "coordination": -0.014105411246418953,
+        "movement_neutral_stick": 0.008056793361902237
+      }
+    },
+    "stick_root_velocity_reduction": 12.64352798461914,
+    "stick_relative_velocity_reduction": -28.69133758544922
+  },
+  {
+    "variant": "00000_raw",
+    "source": "010390",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -3.2014213502407074e-10,
+        "relative_reduction": -0.057496920228004456,
+        "coordination": 0.009771540760993958,
+        "movement_neutral_stick": 0.003656680230051279
+      },
+      "pitch": {
+        "root_reduction": 1.3969838619232178e-09,
+        "relative_reduction": -1.1323951184749603e-05,
+        "coordination": -0.5014787912368774,
+        "movement_neutral_stick": 0.001175489742308855
+      },
+      "velocity": {
+        "root_reduction": 0.3774715065956116,
+        "relative_reduction": -14.624691009521484,
+        "coordination": -363.5062255859375,
+        "movement_neutral_stick": 4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 0.05161931365728378,
+        "coordination": -0.1246977299451828,
+        "movement_neutral_stick": 0.005089354235678911
+      }
+    },
+    "stick_root_velocity_reduction": 39.42592239379883,
+    "stick_relative_velocity_reduction": -99.52249145507812
+  },
+  {
+    "variant": "00000_raw",
+    "source": "010390",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": -0.12993144989013672,
+        "coordination": 0.05919791758060455,
+        "movement_neutral_stick": 0.004513395018875599
+      },
+      "pitch": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": -2.540089190006256e-05,
+        "coordination": -0.5040801167488098,
+        "movement_neutral_stick": 0.0014726840890944004
+      },
+      "velocity": {
+        "root_reduction": -0.1529291868209839,
+        "relative_reduction": -22.4700927734375,
+        "coordination": -399.59783935546875,
+        "movement_neutral_stick": -4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 0.022394811734557152,
+        "coordination": -0.03159523755311966,
+        "movement_neutral_stick": 0.0026365790981799364
+      }
+    },
+    "stick_root_velocity_reduction": -11.676309585571289,
+    "stick_relative_velocity_reduction": -64.195556640625
+  },
+  {
+    "variant": "00000_raw",
+    "source": "004387",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 1.6298145055770874e-09,
+        "relative_reduction": -0.2920437157154083,
+        "coordination": -0.002021840075030923,
+        "movement_neutral_stick": -0.003320401068776846
+      },
+      "pitch": {
+        "root_reduction": 2.7939677238464355e-09,
+        "relative_reduction": 5.2675604820251465e-06,
+        "coordination": -0.5200203061103821,
+        "movement_neutral_stick": -0.0014629270881414413
+      },
+      "velocity": {
+        "root_reduction": 0.24525880813598633,
+        "relative_reduction": -8.084136962890625,
+        "coordination": -222.30393981933594,
+        "movement_neutral_stick": -2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 0.19765540957450867,
+        "coordination": -0.23518449068069458,
+        "movement_neutral_stick": 0.013658145442605019
+      }
+    },
+    "stick_root_velocity_reduction": 21.44249725341797,
+    "stick_relative_velocity_reduction": -38.0456428527832
+  },
+  {
+    "variant": "00000_raw",
+    "source": "004387",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 0.0,
+        "relative_reduction": -0.5587590932846069,
+        "coordination": -0.0056364708580076694,
+        "movement_neutral_stick": -0.006267149932682514
+      },
+      "pitch": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": 1.0982155799865723e-05,
+        "coordination": -0.6746844053268433,
+        "movement_neutral_stick": 0.008979525417089462
+      },
+      "velocity": {
+        "root_reduction": 0.28740835189819336,
+        "relative_reduction": -14.316370010375977,
+        "coordination": -326.6724853515625,
+        "movement_neutral_stick": 9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": -5.587935447692871e-09,
+        "relative_reduction": 0.1412229686975479,
+        "coordination": -0.13479700684547424,
+        "movement_neutral_stick": 0.00784936174750328
+      }
+    },
+    "stick_root_velocity_reduction": 24.25699234008789,
+    "stick_relative_velocity_reduction": -65.43876647949219
+  },
+  {
+    "variant": "00000_raw",
+    "source": "004387",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -9.313225746154785e-10,
+        "relative_reduction": -1.072874903678894,
+        "coordination": 0.05816664174199104,
+        "movement_neutral_stick": 0.01718689128756523
+      },
+      "pitch": {
+        "root_reduction": -9.313225746154785e-09,
+        "relative_reduction": -3.134831786155701e-05,
+        "coordination": -0.712515115737915,
+        "movement_neutral_stick": 0.057145003229379654
+      },
+      "velocity": {
+        "root_reduction": -0.9512929916381836,
+        "relative_reduction": -13.291702270507812,
+        "coordination": -687.0360107421875,
+        "movement_neutral_stick": -9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": -1.4479155652225018e-09,
+        "relative_reduction": 0.08194714039564133,
+        "coordination": -0.35927921533584595,
+        "movement_neutral_stick": 0.02116326428949833
+      }
+    },
+    "stick_root_velocity_reduction": -73.9021224975586,
+    "stick_relative_velocity_reduction": -56.949031829833984
+  },
+  {
+    "variant": "00000_raw",
+    "source": "014280",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.14756210148334503,
+        "coordination": -0.00391231756657362,
+        "movement_neutral_stick": -0.0016170900780707598
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -1.171603798866272e-06,
+        "coordination": -0.12512443959712982,
+        "movement_neutral_stick": -0.0007520373910665512
+      },
+      "velocity": {
+        "root_reduction": 0.7649779319763184,
+        "relative_reduction": -9.871350288391113,
+        "coordination": -506.1645202636719,
+        "movement_neutral_stick": 4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": -1.210719347000122e-08,
+        "relative_reduction": 0.7503414154052734,
+        "coordination": -0.30145496129989624,
+        "movement_neutral_stick": -0.0012086983770132065
+      }
+    },
+    "stick_root_velocity_reduction": 1.8106462955474854,
+    "stick_relative_velocity_reduction": -28.259502410888672
+  },
+  {
+    "variant": "00000_raw",
+    "source": "014280",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 1.1641532182693481e-10,
+        "relative_reduction": -0.3488084375858307,
+        "coordination": -0.0017314739525318146,
+        "movement_neutral_stick": -0.0025306842289865017
+      },
+      "pitch": {
+        "root_reduction": 1.3969838619232178e-09,
+        "relative_reduction": 8.463859558105469e-06,
+        "coordination": -0.17021478712558746,
+        "movement_neutral_stick": 0.0010614232160151005
+      },
+      "velocity": {
+        "root_reduction": -1.02154541015625,
+        "relative_reduction": -17.876506805419922,
+        "coordination": -760.9229125976562,
+        "movement_neutral_stick": -1.9073486328125e-06
+      },
+      "penetration": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 0.9304761290550232,
+        "coordination": -0.09730147570371628,
+        "movement_neutral_stick": 0.0009601963683962822
+      }
+    },
+    "stick_root_velocity_reduction": -2.4718194007873535,
+    "stick_relative_velocity_reduction": -47.86164855957031
+  },
+  {
+    "variant": "00000_raw",
+    "source": "014280",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 0.0,
+        "relative_reduction": -0.9248528480529785,
+        "coordination": 0.015619616024196148,
+        "movement_neutral_stick": 0.0006739442469552159
+      },
+      "pitch": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": 1.800060272216797e-05,
+        "coordination": -0.5872586965560913,
+        "movement_neutral_stick": 0.00043641962110996246
+      },
+      "velocity": {
+        "root_reduction": -1.90311598777771,
+        "relative_reduction": -5.521275043487549,
+        "coordination": -549.1626586914062,
+        "movement_neutral_stick": 9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": -1.1641532182693481e-09,
+        "relative_reduction": 1.0108003616333008,
+        "coordination": -0.03521993011236191,
+        "movement_neutral_stick": 0.0008813550230115652
+      }
+    },
+    "stick_root_velocity_reduction": -9.12236499786377,
+    "stick_relative_velocity_reduction": -25.030628204345703
+  },
+  {
+    "variant": "00000_raw",
+    "source": "007654",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": -0.01627502590417862,
+        "coordination": 0.004398934077471495,
+        "movement_neutral_stick": 0.001653736224398017
+      },
+      "pitch": {
+        "root_reduction": -2.7939677238464355e-09,
+        "relative_reduction": -4.0549784898757935e-06,
+        "coordination": -0.17880648374557495,
+        "movement_neutral_stick": 0.027675332501530647
+      },
+      "velocity": {
+        "root_reduction": 0.012575984001159668,
+        "relative_reduction": -3.8453149795532227,
+        "coordination": -240.09982299804688,
+        "movement_neutral_stick": -4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": 0.18688184022903442,
+        "coordination": -0.08624982088804245,
+        "movement_neutral_stick": 0.030036699026823044
+      }
+    },
+    "stick_root_velocity_reduction": 0.5389060974121094,
+    "stick_relative_velocity_reduction": -18.55719757080078
+  },
+  {
+    "variant": "00000_raw",
+    "source": "007654",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": -0.08060751110315323,
+        "coordination": 0.01198016107082367,
+        "movement_neutral_stick": 0.008815674111247063
+      },
+      "pitch": {
+        "root_reduction": 7.450580596923828e-09,
+        "relative_reduction": -3.312341868877411e-05,
+        "coordination": -0.09108366072177887,
+        "movement_neutral_stick": 0.03328724578022957
+      },
+      "velocity": {
+        "root_reduction": -0.6496829986572266,
+        "relative_reduction": -6.445228576660156,
+        "coordination": -541.8034057617188,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.1781230866909027,
+        "coordination": -0.0476686917245388,
+        "movement_neutral_stick": 0.028965119272470474
+      }
+    },
+    "stick_root_velocity_reduction": -25.436405181884766,
+    "stick_relative_velocity_reduction": -31.660781860351562
+  },
+  {
+    "variant": "00000_raw",
+    "source": "007654",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": -0.11403654515743256,
+        "coordination": 0.04918188601732254,
+        "movement_neutral_stick": 0.011227150447666645
+      },
+      "pitch": {
+        "root_reduction": 3.725290298461914e-09,
+        "relative_reduction": -7.444992661476135e-06,
+        "coordination": -0.27366018295288086,
+        "movement_neutral_stick": 0.03499118611216545
+      },
+      "velocity": {
+        "root_reduction": -3.1979265213012695,
+        "relative_reduction": -17.5165958404541,
+        "coordination": -800.5615844726562,
+        "movement_neutral_stick": 2.86102294921875e-06
+      },
+      "penetration": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": 0.11539503931999207,
+        "coordination": -0.12799975275993347,
+        "movement_neutral_stick": 0.012792065739631653
+      }
+    },
+    "stick_root_velocity_reduction": -65.50782775878906,
+    "stick_relative_velocity_reduction": -89.2262954711914
+  },
+  {
+    "variant": "00100_raw",
+    "source": "010390",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 0.0,
+        "relative_reduction": -0.050689127296209335,
+        "coordination": -0.0024576091673225164,
+        "movement_neutral_stick": -0.003474924247711897
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": 1.796521246433258e-06,
+        "coordination": -0.0620666965842247,
+        "movement_neutral_stick": 9.892741218209267e-06
+      },
+      "velocity": {
+        "root_reduction": -0.011758968234062195,
+        "relative_reduction": -0.6047494411468506,
+        "coordination": -121.04940795898438,
+        "movement_neutral_stick": 1.6391277313232422e-07
+      },
+      "penetration": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": 0.02188805490732193,
+        "coordination": -0.013549618422985077,
+        "movement_neutral_stick": 0.003053785301744938
+      }
+    },
+    "stick_root_velocity_reduction": -0.737383246421814,
+    "stick_relative_velocity_reduction": -4.534450531005859
+  },
+  {
+    "variant": "00100_raw",
+    "source": "010390",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": -0.01286371424794197,
+        "coordination": 0.002880662214010954,
+        "movement_neutral_stick": 0.0014347010292112827
+      },
+      "pitch": {
+        "root_reduction": 1.1641532182693481e-09,
+        "relative_reduction": -3.3061951398849487e-07,
+        "coordination": -0.14229238033294678,
+        "movement_neutral_stick": 0.0008580621797591448
+      },
+      "velocity": {
+        "root_reduction": 0.18722710013389587,
+        "relative_reduction": -7.820908546447754,
+        "coordination": -184.85061645507812,
+        "movement_neutral_stick": -1.7881393432617188e-07
+      },
+      "penetration": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.029498109593987465,
+        "coordination": -0.07045741379261017,
+        "movement_neutral_stick": 0.0018902109004557133
+      }
+    },
+    "stick_root_velocity_reduction": 13.755712509155273,
+    "stick_relative_velocity_reduction": -28.80293083190918
+  },
+  {
+    "variant": "00100_raw",
+    "source": "010390",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": -0.05302486941218376,
+        "coordination": 0.049623481929302216,
+        "movement_neutral_stick": 0.0018330460879951715
+      },
+      "pitch": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": -3.5278499126434326e-06,
+        "coordination": -0.09063903987407684,
+        "movement_neutral_stick": 0.0003872159868478775
+      },
+      "velocity": {
+        "root_reduction": 0.06160926818847656,
+        "relative_reduction": -25.21759796142578,
+        "coordination": -284.57623291015625,
+        "movement_neutral_stick": -8.344650268554688e-07
+      },
+      "penetration": {
+        "root_reduction": 3.4924596548080444e-10,
+        "relative_reduction": 0.021494194865226746,
+        "coordination": -0.015592643059790134,
+        "movement_neutral_stick": 0.0007481903303414583
+      }
+    },
+    "stick_root_velocity_reduction": 1.2987520694732666,
+    "stick_relative_velocity_reduction": -37.8518180847168
+  },
+  {
+    "variant": "00100_raw",
+    "source": "004387",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 0.0,
+        "relative_reduction": -0.16187357902526855,
+        "coordination": -0.0004908745177090168,
+        "movement_neutral_stick": -0.001566380262374878
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": -1.601874828338623e-07,
+        "coordination": -0.16214275360107422,
+        "movement_neutral_stick": 0.0022259559482336044
+      },
+      "velocity": {
+        "root_reduction": 0.04222416877746582,
+        "relative_reduction": -2.4208950996398926,
+        "coordination": -129.58934020996094,
+        "movement_neutral_stick": 1.1920928955078125e-07
+      },
+      "penetration": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": 0.14781755208969116,
+        "coordination": -0.08409948647022247,
+        "movement_neutral_stick": 0.008462505415081978
+      }
+    },
+    "stick_root_velocity_reduction": 2.7045838832855225,
+    "stick_relative_velocity_reduction": -8.219573020935059
+  },
+  {
+    "variant": "00100_raw",
+    "source": "004387",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 1.6298145055770874e-09,
+        "relative_reduction": -0.21550065279006958,
+        "coordination": -0.002009871881455183,
+        "movement_neutral_stick": -0.0036160536110401154
+      },
+      "pitch": {
+        "root_reduction": -5.587935447692871e-09,
+        "relative_reduction": 4.320964217185974e-05,
+        "coordination": -0.3938843607902527,
+        "movement_neutral_stick": 0.002786349505186081
+      },
+      "velocity": {
+        "root_reduction": 0.16528058052062988,
+        "relative_reduction": -7.0289626121521,
+        "coordination": -165.16787719726562,
+        "movement_neutral_stick": -2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": 0.13984479010105133,
+        "coordination": -0.08419705182313919,
+        "movement_neutral_stick": 0.004669119603931904
+      }
+    },
+    "stick_root_velocity_reduction": 9.214009284973145,
+    "stick_relative_velocity_reduction": -20.869443893432617
+  },
+  {
+    "variant": "00100_raw",
+    "source": "004387",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": -0.36145174503326416,
+        "coordination": 0.07812006026506424,
+        "movement_neutral_stick": 0.010982641018927097
+      },
+      "pitch": {
+        "root_reduction": 1.1175870895385742e-08,
+        "relative_reduction": 3.267452120780945e-05,
+        "coordination": -0.5844370722770691,
+        "movement_neutral_stick": 0.016474328935146332
+      },
+      "velocity": {
+        "root_reduction": -0.20268487930297852,
+        "relative_reduction": -26.62139320373535,
+        "coordination": -543.2072143554688,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.10656680166721344,
+        "coordination": -0.20232687890529633,
+        "movement_neutral_stick": 0.012484121136367321
+      }
+    },
+    "stick_root_velocity_reduction": -5.3289794921875,
+    "stick_relative_velocity_reduction": -53.180084228515625
+  },
+  {
+    "variant": "00100_raw",
+    "source": "014280",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": 0.5233092904090881,
+        "coordination": 0.0036373476032167673,
+        "movement_neutral_stick": -0.0021747059654444456
+      },
+      "pitch": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": -1.319684088230133e-06,
+        "coordination": -0.1002311259508133,
+        "movement_neutral_stick": -0.0010743699967861176
+      },
+      "velocity": {
+        "root_reduction": 2.486067295074463,
+        "relative_reduction": -7.268752098083496,
+        "coordination": -380.88970947265625,
+        "movement_neutral_stick": -8.642673492431641e-07
+      },
+      "penetration": {
+        "root_reduction": -9.313225746154785e-10,
+        "relative_reduction": 0.7606282234191895,
+        "coordination": -0.13169939815998077,
+        "movement_neutral_stick": -0.0029207300394773483
+      }
+    },
+    "stick_root_velocity_reduction": 2.6109766960144043,
+    "stick_relative_velocity_reduction": -15.788530349731445
+  },
+  {
+    "variant": "00100_raw",
+    "source": "014280",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.473825588822365e-10,
+        "relative_reduction": 0.41482600569725037,
+        "coordination": 0.005599565338343382,
+        "movement_neutral_stick": -0.0003064016345888376
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 1.1391937732696533e-05,
+        "coordination": -0.05630853772163391,
+        "movement_neutral_stick": 0.0001352147664874792
+      },
+      "velocity": {
+        "root_reduction": 0.3548644185066223,
+        "relative_reduction": -8.677101135253906,
+        "coordination": -424.64984130859375,
+        "movement_neutral_stick": 2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": 0.8644692897796631,
+        "coordination": -0.027259275317192078,
+        "movement_neutral_stick": 0.0008058154489845037
+      }
+    },
+    "stick_root_velocity_reduction": 0.4417448341846466,
+    "stick_relative_velocity_reduction": -16.04985237121582
+  },
+  {
+    "variant": "00100_raw",
+    "source": "014280",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -4.0745362639427185e-10,
+        "relative_reduction": -0.14896005392074585,
+        "coordination": 0.005753295496106148,
+        "movement_neutral_stick": 0.00022012728732079268
+      },
+      "pitch": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": -1.9431114196777344e-05,
+        "coordination": -0.17035534977912903,
+        "movement_neutral_stick": 1.4116056263446808e-05
+      },
+      "velocity": {
+        "root_reduction": -1.2852327823638916,
+        "relative_reduction": -3.894148349761963,
+        "coordination": -334.144775390625,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": 0.8341506719589233,
+        "coordination": -0.004847526550292969,
+        "movement_neutral_stick": 0.00037575734313577414
+      }
+    },
+    "stick_root_velocity_reduction": -2.279330015182495,
+    "stick_relative_velocity_reduction": -10.238662719726562
+  },
+  {
+    "variant": "00100_raw",
+    "source": "007654",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": -0.016462773084640503,
+        "coordination": 0.0027203464414924383,
+        "movement_neutral_stick": 0.0012818042887374759
+      },
+      "pitch": {
+        "root_reduction": -3.725290298461914e-09,
+        "relative_reduction": 1.1043623089790344e-05,
+        "coordination": -0.01677979901432991,
+        "movement_neutral_stick": 0.028146853670477867
+      },
+      "velocity": {
+        "root_reduction": -0.17715299129486084,
+        "relative_reduction": 0.08507108688354492,
+        "coordination": -164.91848754882812,
+        "movement_neutral_stick": 2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": 0.1340327262878418,
+        "coordination": 0.026454070582985878,
+        "movement_neutral_stick": 0.018186267465353012
+      }
+    },
+    "stick_root_velocity_reduction": -6.353475093841553,
+    "stick_relative_velocity_reduction": -0.7740226984024048
+  },
+  {
+    "variant": "00100_raw",
+    "source": "007654",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": -0.00504769291728735,
+        "coordination": 0.004626609850674868,
+        "movement_neutral_stick": 0.004241893067955971
+      },
+      "pitch": {
+        "root_reduction": -5.587935447692871e-09,
+        "relative_reduction": 1.531839370727539e-05,
+        "coordination": 0.03398264944553375,
+        "movement_neutral_stick": 0.02236855775117874
+      },
+      "velocity": {
+        "root_reduction": -0.4474983215332031,
+        "relative_reduction": -2.9818077087402344,
+        "coordination": -365.96417236328125,
+        "movement_neutral_stick": 1.430511474609375e-06
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.13955292105674744,
+        "coordination": -0.009676044806838036,
+        "movement_neutral_stick": 0.018787194043397903
+      }
+    },
+    "stick_root_velocity_reduction": -13.52323055267334,
+    "stick_relative_velocity_reduction": -11.805936813354492
+  },
+  {
+    "variant": "00100_raw",
+    "source": "007654",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": 0.009756006300449371,
+        "coordination": 0.04870850220322609,
+        "movement_neutral_stick": 0.006763355806469917
+      },
+      "pitch": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": 3.4598633646965027e-06,
+        "coordination": -0.30100610852241516,
+        "movement_neutral_stick": 0.013629982247948647
+      },
+      "velocity": {
+        "root_reduction": -1.360555648803711,
+        "relative_reduction": -15.90048599243164,
+        "coordination": -588.9844970703125,
+        "movement_neutral_stick": 9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 0.10111214965581894,
+        "coordination": -0.15210320055484772,
+        "movement_neutral_stick": 0.009075157344341278
+      }
+    },
+    "stick_root_velocity_reduction": -19.639812469482422,
+    "stick_relative_velocity_reduction": -62.26419448852539
+  },
+  {
+    "variant": "00100_ema",
+    "source": "010390",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": -0.1266126036643982,
+        "coordination": -0.005985527765005827,
+        "movement_neutral_stick": -0.008781835436820984
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -3.0957162380218506e-06,
+        "coordination": -0.16252005100250244,
+        "movement_neutral_stick": -0.009183884598314762
+      },
+      "velocity": {
+        "root_reduction": 0.20569205284118652,
+        "relative_reduction": -3.6524343490600586,
+        "coordination": -195.94580078125,
+        "movement_neutral_stick": -5.364418029785156e-07
+      },
+      "penetration": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": 0.057803086936473846,
+        "coordination": -0.014559172093868256,
+        "movement_neutral_stick": 0.008094578981399536
+      }
+    },
+    "stick_root_velocity_reduction": 11.733976364135742,
+    "stick_relative_velocity_reduction": -26.054195404052734
+  },
+  {
+    "variant": "00100_ema",
+    "source": "010390",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 1.7462298274040222e-10,
+        "relative_reduction": -0.04001251235604286,
+        "coordination": 0.009582672268152237,
+        "movement_neutral_stick": 0.0037192306481301785
+      },
+      "pitch": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": 6.537884473800659e-07,
+        "coordination": -0.44493603706359863,
+        "movement_neutral_stick": 0.0010751024819910526
+      },
+      "velocity": {
+        "root_reduction": 0.35781973600387573,
+        "relative_reduction": -13.873130798339844,
+        "coordination": -346.44512939453125,
+        "movement_neutral_stick": 1.1920928955078125e-07
+      },
+      "penetration": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": 0.055546827614307404,
+        "coordination": -0.12393349409103394,
+        "movement_neutral_stick": 0.005051223561167717
+      }
+    },
+    "stick_root_velocity_reduction": 36.906253814697266,
+    "stick_relative_velocity_reduction": -90.504638671875
+  },
+  {
+    "variant": "00100_ema",
+    "source": "010390",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -6.984919309616089e-10,
+        "relative_reduction": -0.10201774537563324,
+        "coordination": 0.05659778043627739,
+        "movement_neutral_stick": 0.004283448681235313
+      },
+      "pitch": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": -1.7020851373672485e-05,
+        "coordination": -0.43330132961273193,
+        "movement_neutral_stick": 0.001217864453792572
+      },
+      "velocity": {
+        "root_reduction": -0.12430953979492188,
+        "relative_reduction": -21.820253372192383,
+        "coordination": -377.0576171875,
+        "movement_neutral_stick": 5.960464477539062e-07
+      },
+      "penetration": {
+        "root_reduction": -1.6298145055770874e-09,
+        "relative_reduction": 0.027084242552518845,
+        "coordination": -0.036263301968574524,
+        "movement_neutral_stick": 0.0025645033456385136
+      }
+    },
+    "stick_root_velocity_reduction": -8.854551315307617,
+    "stick_relative_velocity_reduction": -58.91535568237305
+  },
+  {
+    "variant": "00100_ema",
+    "source": "004387",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": -0.24300943315029144,
+        "coordination": -0.001233177026733756,
+        "movement_neutral_stick": -0.00227088644169271
+      },
+      "pitch": {
+        "root_reduction": -4.6566128730773926e-09,
+        "relative_reduction": -2.9727816581726074e-06,
+        "coordination": -0.47261130809783936,
+        "movement_neutral_stick": -0.0008132420480251312
+      },
+      "velocity": {
+        "root_reduction": 0.23049640655517578,
+        "relative_reduction": -7.584517478942871,
+        "coordination": -209.22793579101562,
+        "movement_neutral_stick": -2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 0.20735490322113037,
+        "coordination": -0.24725982546806335,
+        "movement_neutral_stick": 0.01388654112815857
+      }
+    },
+    "stick_root_velocity_reduction": 19.66497802734375,
+    "stick_relative_velocity_reduction": -34.39738845825195
+  },
+  {
+    "variant": "00100_ema",
+    "source": "004387",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": -0.4885960817337036,
+        "coordination": -0.004547811578959227,
+        "movement_neutral_stick": -0.005522811319679022
+      },
+      "pitch": {
+        "root_reduction": -9.313225746154785e-10,
+        "relative_reduction": -8.769333362579346e-06,
+        "coordination": -0.6276344060897827,
+        "movement_neutral_stick": 0.008403642103075981
+      },
+      "velocity": {
+        "root_reduction": 0.2741844654083252,
+        "relative_reduction": -13.431222915649414,
+        "coordination": -306.79132080078125,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": 0.15155574679374695,
+        "coordination": -0.13461683690547943,
+        "movement_neutral_stick": 0.008028496988117695
+      }
+    },
+    "stick_root_velocity_reduction": 22.571964263916016,
+    "stick_relative_velocity_reduction": -59.15772247314453
+  },
+  {
+    "variant": "00100_ema",
+    "source": "004387",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": -0.9350391030311584,
+        "coordination": 0.05937724933028221,
+        "movement_neutral_stick": 0.017282601445913315
+      },
+      "pitch": {
+        "root_reduction": 5.587935447692871e-09,
+        "relative_reduction": -9.305775165557861e-06,
+        "coordination": -0.6687121391296387,
+        "movement_neutral_stick": 0.05229721963405609
+      },
+      "velocity": {
+        "root_reduction": -0.8703532218933105,
+        "relative_reduction": -13.502908706665039,
+        "coordination": -667.0018310546875,
+        "movement_neutral_stick": 4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": 1.4406396076083183e-09,
+        "relative_reduction": 0.09099793434143066,
+        "coordination": -0.35361140966415405,
+        "movement_neutral_stick": 0.02150457166135311
+      }
+    },
+    "stick_root_velocity_reduction": -64.15939331054688,
+    "stick_relative_velocity_reduction": -54.53519058227539
+  },
+  {
+    "variant": "00100_ema",
+    "source": "014280",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.24080400168895721,
+        "coordination": -0.0027012701611965895,
+        "movement_neutral_stick": -0.0016216100193560123
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 4.824250936508179e-07,
+        "coordination": -0.11805736273527145,
+        "movement_neutral_stick": -0.000788574106991291
+      },
+      "velocity": {
+        "root_reduction": 1.010216236114502,
+        "relative_reduction": -9.48707389831543,
+        "coordination": -486.378662109375,
+        "movement_neutral_stick": 9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": 0.7950935959815979,
+        "coordination": -0.29809823632240295,
+        "movement_neutral_stick": -0.001492861658334732
+      }
+    },
+    "stick_root_velocity_reduction": 2.1283276081085205,
+    "stick_relative_velocity_reduction": -26.291479110717773
+  },
+  {
+    "variant": "00100_ema",
+    "source": "014280",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": -0.18122999370098114,
+        "coordination": -0.0006225842516869307,
+        "movement_neutral_stick": -0.0023317064624279737
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 3.2372772693634033e-06,
+        "coordination": -0.15408386290073395,
+        "movement_neutral_stick": 0.0009837988764047623
+      },
+      "velocity": {
+        "root_reduction": -0.8125519752502441,
+        "relative_reduction": -16.743757247924805,
+        "coordination": -726.1710205078125,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.9798431992530823,
+        "coordination": -0.09390851110219955,
+        "movement_neutral_stick": 0.0009801746346056461
+      }
+    },
+    "stick_root_velocity_reduction": -1.8240537643432617,
+    "stick_relative_velocity_reduction": -43.366539001464844
+  },
+  {
+    "variant": "00100_ema",
+    "source": "014280",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 8.149072527885437e-10,
+        "relative_reduction": -0.7470594644546509,
+        "coordination": 0.014733219519257545,
+        "movement_neutral_stick": 0.0006450146902352571
+      },
+      "pitch": {
+        "root_reduction": 7.450580596923828e-09,
+        "relative_reduction": -8.702278137207031e-06,
+        "coordination": -0.5352344512939453,
+        "movement_neutral_stick": 0.0005125068128108978
+      },
+      "velocity": {
+        "root_reduction": -1.8159546852111816,
+        "relative_reduction": -5.26133918762207,
+        "coordination": -521.0943603515625,
+        "movement_neutral_stick": -2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 1.0619993209838867,
+        "coordination": -0.028243575245141983,
+        "movement_neutral_stick": 0.0008564044255763292
+      }
+    },
+    "stick_root_velocity_reduction": -8.188796043395996,
+    "stick_relative_velocity_reduction": -22.783008575439453
+  },
+  {
+    "variant": "00100_ema",
+    "source": "007654",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": -0.0015874113887548447,
+        "coordination": 0.00525298435240984,
+        "movement_neutral_stick": 0.002720962045714259
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": -4.578381776809692e-06,
+        "coordination": -0.16512085497379303,
+        "movement_neutral_stick": 0.027311451733112335
+      },
+      "velocity": {
+        "root_reduction": 0.016023635864257812,
+        "relative_reduction": -3.5916080474853516,
+        "coordination": -226.30593872070312,
+        "movement_neutral_stick": -4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.19107088446617126,
+        "coordination": -0.08527591824531555,
+        "movement_neutral_stick": 0.029780196025967598
+      }
+    },
+    "stick_root_velocity_reduction": 0.6732659339904785,
+    "stick_relative_velocity_reduction": -16.8795166015625
+  },
+  {
+    "variant": "00100_ema",
+    "source": "007654",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -6.984919309616089e-10,
+        "relative_reduction": -0.059783935546875,
+        "coordination": 0.011490238830447197,
+        "movement_neutral_stick": 0.008780509233474731
+      },
+      "pitch": {
+        "root_reduction": 5.587935447692871e-09,
+        "relative_reduction": 1.784414052963257e-05,
+        "coordination": -0.07470938563346863,
+        "movement_neutral_stick": 0.031852301210165024
+      },
+      "velocity": {
+        "root_reduction": -0.605891227722168,
+        "relative_reduction": -6.064626693725586,
+        "coordination": -519.9273681640625,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 0.1814785599708557,
+        "coordination": -0.04056194797158241,
+        "movement_neutral_stick": 0.0285690575838089
+      }
+    },
+    "stick_root_velocity_reduction": -23.19533920288086,
+    "stick_relative_velocity_reduction": -28.89604949951172
+  },
+  {
+    "variant": "00100_ema",
+    "source": "007654",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": -0.08879970014095306,
+        "coordination": 0.04881821200251579,
+        "movement_neutral_stick": 0.010771816596388817
+      },
+      "pitch": {
+        "root_reduction": 8.381903171539307e-09,
+        "relative_reduction": 6.627291440963745e-06,
+        "coordination": -0.2736503779888153,
+        "movement_neutral_stick": 0.03256921470165253
+      },
+      "velocity": {
+        "root_reduction": -2.9440832138061523,
+        "relative_reduction": -17.139625549316406,
+        "coordination": -776.6044921875,
+        "movement_neutral_stick": 1.9073486328125e-06
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 0.11860603839159012,
+        "coordination": -0.13510891795158386,
+        "movement_neutral_stick": 0.012322255410254002
+      }
+    },
+    "stick_root_velocity_reduction": -58.92054748535156,
+    "stick_relative_velocity_reduction": -85.59330749511719
+  },
+  {
+    "variant": "00250_raw",
+    "source": "010390",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": -0.025368422269821167,
+        "coordination": -0.00017566245514899492,
+        "movement_neutral_stick": -0.0002601774758659303
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": 1.6361009329557419e-06,
+        "coordination": -0.06469869613647461,
+        "movement_neutral_stick": 0.0012705049011856318
+      },
+      "velocity": {
+        "root_reduction": 0.030814707279205322,
+        "relative_reduction": -1.1548528671264648,
+        "coordination": -103.14015197753906,
+        "movement_neutral_stick": -1.7881393432617188e-07
+      },
+      "penetration": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": 0.02242162823677063,
+        "coordination": -0.012431411072611809,
+        "movement_neutral_stick": 0.0020283262711018324
+      }
+    },
+    "stick_root_velocity_reduction": 1.7620888948440552,
+    "stick_relative_velocity_reduction": -5.926506042480469
+  },
+  {
+    "variant": "00250_raw",
+    "source": "010390",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": -0.006480388343334198,
+        "coordination": 0.0024292662274092436,
+        "movement_neutral_stick": 0.0009774855570867658
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -3.972090780735016e-06,
+        "coordination": -0.10018615424633026,
+        "movement_neutral_stick": 0.0009069594088941813
+      },
+      "velocity": {
+        "root_reduction": 0.12927913665771484,
+        "relative_reduction": -5.082501411437988,
+        "coordination": -120.94841003417969,
+        "movement_neutral_stick": 1.4901161193847656e-07
+      },
+      "penetration": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": 0.03730162978172302,
+        "coordination": -0.044657446444034576,
+        "movement_neutral_stick": 0.001091117155738175
+      }
+    },
+    "stick_root_velocity_reduction": 6.279919624328613,
+    "stick_relative_velocity_reduction": -13.078125
+  },
+  {
+    "variant": "00250_raw",
+    "source": "010390",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 2.9103830456733704e-10,
+        "relative_reduction": -0.10453349351882935,
+        "coordination": 0.03682069852948189,
+        "movement_neutral_stick": 0.001195832621306181
+      },
+      "pitch": {
+        "root_reduction": -2.7939677238464355e-09,
+        "relative_reduction": -1.4486722648143768e-06,
+        "coordination": -0.04068475589156151,
+        "movement_neutral_stick": 0.000596161000430584
+      },
+      "velocity": {
+        "root_reduction": 0.06834462285041809,
+        "relative_reduction": -11.938847541809082,
+        "coordination": -195.778564453125,
+        "movement_neutral_stick": -3.5762786865234375e-07
+      },
+      "penetration": {
+        "root_reduction": 3.4924596548080444e-10,
+        "relative_reduction": 0.023996006697416306,
+        "coordination": -0.0140758091583848,
+        "movement_neutral_stick": 0.0005111775826662779
+      }
+    },
+    "stick_root_velocity_reduction": 0.9202423691749573,
+    "stick_relative_velocity_reduction": -18.175203323364258
+  },
+  {
+    "variant": "00250_raw",
+    "source": "004387",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": -0.04192498326301575,
+        "coordination": 0.0011358691845089197,
+        "movement_neutral_stick": 0.00169672432821244
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -1.1838972568511963e-05,
+        "coordination": -0.18024107813835144,
+        "movement_neutral_stick": 0.003109176643192768
+      },
+      "velocity": {
+        "root_reduction": 0.09882509708404541,
+        "relative_reduction": -3.227524995803833,
+        "coordination": -112.65401458740234,
+        "movement_neutral_stick": 2.980232238769531e-07
+      },
+      "penetration": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 0.19128473103046417,
+        "coordination": -0.14030107855796814,
+        "movement_neutral_stick": 0.010341065004467964
+      }
+    },
+    "stick_root_velocity_reduction": 5.130680084228516,
+    "stick_relative_velocity_reduction": -8.75064754486084
+  },
+  {
+    "variant": "00250_raw",
+    "source": "004387",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": -0.11856064200401306,
+        "coordination": -0.0002977689728140831,
+        "movement_neutral_stick": -0.0010534944012761116
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -1.395493745803833e-05,
+        "coordination": -0.2628542482852936,
+        "movement_neutral_stick": 0.002269560471177101
+      },
+      "velocity": {
+        "root_reduction": 0.32688605785369873,
+        "relative_reduction": -9.454387664794922,
+        "coordination": -159.1366729736328,
+        "movement_neutral_stick": 4.172325134277344e-07
+      },
+      "penetration": {
+        "root_reduction": -1.3969838619232178e-09,
+        "relative_reduction": 0.17339226603507996,
+        "coordination": -0.06276636570692062,
+        "movement_neutral_stick": 0.006269374862313271
+      }
+    },
+    "stick_root_velocity_reduction": 12.330622673034668,
+    "stick_relative_velocity_reduction": -22.087413787841797
+  },
+  {
+    "variant": "00250_raw",
+    "source": "004387",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": -0.20611250400543213,
+        "coordination": 0.055900730192661285,
+        "movement_neutral_stick": 0.004955759271979332
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 5.02169132232666e-06,
+        "coordination": -0.4781204164028168,
+        "movement_neutral_stick": 0.006104586645960808
+      },
+      "velocity": {
+        "root_reduction": 0.039197444915771484,
+        "relative_reduction": -20.593116760253906,
+        "coordination": -416.68475341796875,
+        "movement_neutral_stick": -1.9073486328125e-06
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.16167816519737244,
+        "coordination": -0.1240084245800972,
+        "movement_neutral_stick": 0.005758416838943958
+      }
+    },
+    "stick_root_velocity_reduction": 0.410412073135376,
+    "stick_relative_velocity_reduction": -33.668487548828125
+  },
+  {
+    "variant": "00250_raw",
+    "source": "014280",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.6409090757369995,
+        "coordination": 0.0040359655395150185,
+        "movement_neutral_stick": -0.0011732522398233414
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -1.5720725059509277e-06,
+        "coordination": -0.061569660902023315,
+        "movement_neutral_stick": -0.0002219509333372116
+      },
+      "velocity": {
+        "root_reduction": 1.3235135078430176,
+        "relative_reduction": -5.8274006843566895,
+        "coordination": -355.10369873046875,
+        "movement_neutral_stick": 2.980232238769531e-07
+      },
+      "penetration": {
+        "root_reduction": -5.587935447692871e-09,
+        "relative_reduction": 0.8726226091384888,
+        "coordination": -0.11558156460523605,
+        "movement_neutral_stick": -0.0013670101761817932
+      }
+    },
+    "stick_root_velocity_reduction": 1.7741819620132446,
+    "stick_relative_velocity_reduction": -12.41403579711914
+  },
+  {
+    "variant": "00250_raw",
+    "source": "014280",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.6193447411060333e-10,
+        "relative_reduction": 0.8302174210548401,
+        "coordination": 0.007494449615478516,
+        "movement_neutral_stick": 0.0006240854854695499
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -4.231929779052734e-06,
+        "coordination": -0.06498375535011292,
+        "movement_neutral_stick": 0.0007624737918376923
+      },
+      "velocity": {
+        "root_reduction": 0.07034510374069214,
+        "relative_reduction": -6.280229568481445,
+        "coordination": -368.21612548828125,
+        "movement_neutral_stick": -3.5762786865234375e-07
+      },
+      "penetration": {
+        "root_reduction": -5.820766091346741e-10,
+        "relative_reduction": 1.1487867832183838,
+        "coordination": -0.07823602855205536,
+        "movement_neutral_stick": 0.0017500179819762707
+      }
+    },
+    "stick_root_velocity_reduction": 0.08324670791625977,
+    "stick_relative_velocity_reduction": -11.559085845947266
+  },
+  {
+    "variant": "00250_raw",
+    "source": "014280",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 5.820766091346741e-11,
+        "relative_reduction": 0.31971976161003113,
+        "coordination": 0.009847407229244709,
+        "movement_neutral_stick": 0.0011975172674283385
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -9.5367431640625e-07,
+        "coordination": -0.16030746698379517,
+        "movement_neutral_stick": -0.00023240596055984497
+      },
+      "velocity": {
+        "root_reduction": -1.2971045970916748,
+        "relative_reduction": -2.8978111743927,
+        "coordination": -292.98486328125,
+        "movement_neutral_stick": 1.7881393432617188e-07
+      },
+      "penetration": {
+        "root_reduction": -3.4924596548080444e-10,
+        "relative_reduction": 1.1178334951400757,
+        "coordination": -0.00281621515750885,
+        "movement_neutral_stick": 0.001057330286130309
+      }
+    },
+    "stick_root_velocity_reduction": -1.8278967142105103,
+    "stick_relative_velocity_reduction": -7.154977798461914
+  },
+  {
+    "variant": "00250_raw",
+    "source": "007654",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": 0.07813289761543274,
+        "coordination": 0.005574769806116819,
+        "movement_neutral_stick": 0.005554233677685261
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": -2.6496127247810364e-06,
+        "coordination": -0.03374931961297989,
+        "movement_neutral_stick": 0.02008374035358429
+      },
+      "velocity": {
+        "root_reduction": -0.06653404235839844,
+        "relative_reduction": -0.747856616973877,
+        "coordination": -132.2362060546875,
+        "movement_neutral_stick": -4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.1888384073972702,
+        "coordination": 0.004591756500303745,
+        "movement_neutral_stick": 0.01705322042107582
+      }
+    },
+    "stick_root_velocity_reduction": -1.8915009498596191,
+    "stick_relative_velocity_reduction": -2.157607316970825
+  },
+  {
+    "variant": "00250_raw",
+    "source": "007654",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": 0.08813521265983582,
+        "coordination": 0.004556630738079548,
+        "movement_neutral_stick": 0.004921913146972656
+      },
+      "pitch": {
+        "root_reduction": -3.725290298461914e-09,
+        "relative_reduction": 8.493661880493164e-06,
+        "coordination": 0.006379198282957077,
+        "movement_neutral_stick": 0.015324750915169716
+      },
+      "velocity": {
+        "root_reduction": -0.2936854362487793,
+        "relative_reduction": -3.0342226028442383,
+        "coordination": -296.6935119628906,
+        "movement_neutral_stick": -4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": -2.3283064365386963e-09,
+        "relative_reduction": 0.2062731385231018,
+        "coordination": -0.020479515194892883,
+        "movement_neutral_stick": 0.01427021436393261
+      }
+    },
+    "stick_root_velocity_reduction": -7.344433784484863,
+    "stick_relative_velocity_reduction": -9.360878944396973
+  },
+  {
+    "variant": "00250_raw",
+    "source": "007654",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.08893522620201111,
+        "coordination": 0.028037985786795616,
+        "movement_neutral_stick": 0.004190565086901188
+      },
+      "pitch": {
+        "root_reduction": -9.313225746154785e-10,
+        "relative_reduction": 9.844079613685608e-07,
+        "coordination": -0.19873060286045074,
+        "movement_neutral_stick": 0.007820835337042809
+      },
+      "velocity": {
+        "root_reduction": -0.7044219970703125,
+        "relative_reduction": -10.803166389465332,
+        "coordination": -414.9268798828125,
+        "movement_neutral_stick": 1.430511474609375e-06
+      },
+      "penetration": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": 0.16854262351989746,
+        "coordination": -0.1507188379764557,
+        "movement_neutral_stick": 0.007305237464606762
+      }
+    },
+    "stick_root_velocity_reduction": -8.650052070617676,
+    "stick_relative_velocity_reduction": -31.786155700683594
+  },
+  {
+    "variant": "00250_ema",
+    "source": "010390",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 1.0477378964424133e-09,
+        "relative_reduction": -0.09148241579532623,
+        "coordination": -0.004071945324540138,
+        "movement_neutral_stick": -0.0060243988409638405
+      },
+      "pitch": {
+        "root_reduction": -9.313225746154785e-10,
+        "relative_reduction": -1.30385160446167e-07,
+        "coordination": -0.14129593968391418,
+        "movement_neutral_stick": -0.007455040700733662
+      },
+      "velocity": {
+        "root_reduction": 0.17384576797485352,
+        "relative_reduction": -3.197678327560425,
+        "coordination": -178.1437225341797,
+        "movement_neutral_stick": 2.980232238769531e-07
+      },
+      "penetration": {
+        "root_reduction": -9.313225746154785e-10,
+        "relative_reduction": 0.060024697333574295,
+        "coordination": -0.016323061659932137,
+        "movement_neutral_stick": 0.007730969227850437
+      }
+    },
+    "stick_root_velocity_reduction": 9.997831344604492,
+    "stick_relative_velocity_reduction": -22.060836791992188
+  },
+  {
+    "variant": "00250_ema",
+    "source": "010390",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 5.820766091346741e-11,
+        "relative_reduction": -0.01614178903400898,
+        "coordination": 0.008981535211205482,
+        "movement_neutral_stick": 0.0037236129865050316
+      },
+      "pitch": {
+        "root_reduction": 8.149072527885437e-10,
+        "relative_reduction": -2.454034984111786e-06,
+        "coordination": -0.3670099377632141,
+        "movement_neutral_stick": 0.0007968009449541569
+      },
+      "velocity": {
+        "root_reduction": 0.3266443908214569,
+        "relative_reduction": -12.657032012939453,
+        "coordination": -317.51397705078125,
+        "movement_neutral_stick": -8.940696716308594e-08
+      },
+      "penetration": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": 0.061223261058330536,
+        "coordination": -0.12628543376922607,
+        "movement_neutral_stick": 0.005090688355267048
+      }
+    },
+    "stick_root_velocity_reduction": 32.87006759643555,
+    "stick_relative_velocity_reduction": -76.98491668701172
+  },
+  {
+    "variant": "00250_ema",
+    "source": "010390",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.1641532182693481e-10,
+        "relative_reduction": -0.0642717182636261,
+        "coordination": 0.054758526384830475,
+        "movement_neutral_stick": 0.004096421413123608
+      },
+      "pitch": {
+        "root_reduction": 4.190951585769653e-09,
+        "relative_reduction": 1.12093985080719e-05,
+        "coordination": -0.3434765934944153,
+        "movement_neutral_stick": 0.0009022881276905537
+      },
+      "velocity": {
+        "root_reduction": -0.08125078678131104,
+        "relative_reduction": -20.588603973388672,
+        "coordination": -345.0296936035156,
+        "movement_neutral_stick": 4.172325134277344e-07
+      },
+      "penetration": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 0.035901304334402084,
+        "coordination": -0.041322559118270874,
+        "movement_neutral_stick": 0.002556778257712722
+      }
+    },
+    "stick_root_velocity_reduction": -5.234286308288574,
+    "stick_relative_velocity_reduction": -51.38508987426758
+  },
+  {
+    "variant": "00250_ema",
+    "source": "004387",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": -0.1968253254890442,
+        "coordination": -0.0007137323264032602,
+        "movement_neutral_stick": -0.0015660126227885485
+      },
+      "pitch": {
+        "root_reduction": 3.725290298461914e-09,
+        "relative_reduction": -1.2505799531936646e-05,
+        "coordination": -0.40206456184387207,
+        "movement_neutral_stick": 0.00014787539839744568
+      },
+      "velocity": {
+        "root_reduction": 0.2091670036315918,
+        "relative_reduction": -6.838686943054199,
+        "coordination": -191.3441162109375,
+        "movement_neutral_stick": 9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": 1.3969838619232178e-09,
+        "relative_reduction": 0.2153116762638092,
+        "coordination": -0.2526552081108093,
+        "movement_neutral_stick": 0.01408352516591549
+      }
+    },
+    "stick_root_velocity_reduction": 17.290254592895508,
+    "stick_relative_velocity_reduction": -29.57521629333496
+  },
+  {
+    "variant": "00250_ema",
+    "source": "004387",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": -0.4115540087223053,
+        "coordination": -0.003985180519521236,
+        "movement_neutral_stick": -0.0053362976759672165
+      },
+      "pitch": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 2.6382505893707275e-05,
+        "coordination": -0.5893477201461792,
+        "movement_neutral_stick": 0.007564360275864601
+      },
+      "velocity": {
+        "root_reduction": 0.25041842460632324,
+        "relative_reduction": -12.026437759399414,
+        "coordination": -278.5812683105469,
+        "movement_neutral_stick": 1.1920928955078125e-06
+      },
+      "penetration": {
+        "root_reduction": -2.3283064365386963e-09,
+        "relative_reduction": 0.16459064185619354,
+        "coordination": -0.14052776992321014,
+        "movement_neutral_stick": 0.008328433148562908
+      }
+    },
+    "stick_root_velocity_reduction": 19.997474670410156,
+    "stick_relative_velocity_reduction": -50.62357711791992
+  },
+  {
+    "variant": "00250_ema",
+    "source": "004387",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 6.984919309616089e-10,
+        "relative_reduction": -0.7459001541137695,
+        "coordination": 0.06080220639705658,
+        "movement_neutral_stick": 0.017144590616226196
+      },
+      "pitch": {
+        "root_reduction": 0.0,
+        "relative_reduction": -9.94652509689331e-06,
+        "coordination": -0.6319420337677002,
+        "movement_neutral_stick": 0.046901069581508636
+      },
+      "velocity": {
+        "root_reduction": -0.7656946182250977,
+        "relative_reduction": -13.715816497802734,
+        "coordination": -639.52001953125,
+        "movement_neutral_stick": -5.7220458984375e-06
+      },
+      "penetration": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": 0.10437088459730148,
+        "coordination": -0.34772756695747375,
+        "movement_neutral_stick": 0.021177154034376144
+      }
+    },
+    "stick_root_velocity_reduction": -52.30430603027344,
+    "stick_relative_velocity_reduction": -51.46100616455078
+  },
+  {
+    "variant": "00250_ema",
+    "source": "014280",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": 4.656612873077393e-10,
+        "relative_reduction": 0.3397689461708069,
+        "coordination": -0.0011885229032486677,
+        "movement_neutral_stick": -0.0016872212290763855
+      },
+      "pitch": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": -3.7420541048049927e-06,
+        "coordination": -0.11318159103393555,
+        "movement_neutral_stick": -0.0008688401430845261
+      },
+      "velocity": {
+        "root_reduction": 1.42161226272583,
+        "relative_reduction": -8.809860229492188,
+        "coordination": -462.788818359375,
+        "movement_neutral_stick": 0.0
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 0.8271983861923218,
+        "coordination": -0.29299408197402954,
+        "movement_neutral_stick": -0.0020067961886525154
+      }
+    },
+    "stick_root_velocity_reduction": 2.53523850440979,
+    "stick_relative_velocity_reduction": -23.709941864013672
+  },
+  {
+    "variant": "00250_ema",
+    "source": "014280",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.04873375594615936,
+        "coordination": 0.0012033607345074415,
+        "movement_neutral_stick": -0.0019714341033250093
+      },
+      "pitch": {
+        "root_reduction": -2.7939677238464355e-09,
+        "relative_reduction": 5.7891011238098145e-06,
+        "coordination": -0.1353364735841751,
+        "movement_neutral_stick": 0.0009310068562626839
+      },
+      "velocity": {
+        "root_reduction": -0.5203661918640137,
+        "relative_reduction": -15.000564575195312,
+        "coordination": -675.9908447265625,
+        "movement_neutral_stick": 4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": 0.0,
+        "relative_reduction": 1.0592387914657593,
+        "coordination": -0.094366155564785,
+        "movement_neutral_stick": 0.001330085564404726
+      }
+    },
+    "stick_root_velocity_reduction": -1.0434397459030151,
+    "stick_relative_velocity_reduction": -37.229942321777344
+  },
+  {
+    "variant": "00250_ema",
+    "source": "014280",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.9103830456733704e-10,
+        "relative_reduction": -0.5112934112548828,
+        "coordination": 0.012872088700532913,
+        "movement_neutral_stick": 0.0005860507371835411
+      },
+      "pitch": {
+        "root_reduction": 1.862645149230957e-09,
+        "relative_reduction": 6.139278411865234e-06,
+        "coordination": -0.4509109854698181,
+        "movement_neutral_stick": 0.0004898030310869217
+      },
+      "velocity": {
+        "root_reduction": -1.7309772968292236,
+        "relative_reduction": -4.760448932647705,
+        "coordination": -482.91204833984375,
+        "movement_neutral_stick": -2.384185791015625e-07
+      },
+      "penetration": {
+        "root_reduction": 2.3283064365386963e-10,
+        "relative_reduction": 1.1780396699905396,
+        "coordination": -0.019384093582630157,
+        "movement_neutral_stick": 0.0008176174014806747
+      }
+    },
+    "stick_root_velocity_reduction": -6.842562675476074,
+    "stick_relative_velocity_reduction": -19.57697105407715
+  },
+  {
+    "variant": "00250_ema",
+    "source": "007654",
+    "t": 5,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -2.3283064365386963e-10,
+        "relative_reduction": 0.013635242357850075,
+        "coordination": 0.006098917685449123,
+        "movement_neutral_stick": 0.004039504565298557
+      },
+      "pitch": {
+        "root_reduction": 3.725290298461914e-09,
+        "relative_reduction": -1.3494864106178284e-06,
+        "coordination": -0.14658518135547638,
+        "movement_neutral_stick": 0.026807578280568123
+      },
+      "velocity": {
+        "root_reduction": 0.01876235008239746,
+        "relative_reduction": -3.167051315307617,
+        "coordination": -208.38528442382812,
+        "movement_neutral_stick": -4.76837158203125e-07
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.1940140426158905,
+        "coordination": -0.05328039824962616,
+        "movement_neutral_stick": 0.029293933883309364
+      }
+    },
+    "stick_root_velocity_reduction": 0.7671401500701904,
+    "stick_relative_velocity_reduction": -14.469993591308594
+  },
+  {
+    "variant": "00250_ema",
+    "source": "007654",
+    "t": 25,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -1.862645149230957e-09,
+        "relative_reduction": -0.03184862434864044,
+        "coordination": 0.010494500398635864,
+        "movement_neutral_stick": 0.008561810478568077
+      },
+      "pitch": {
+        "root_reduction": 3.725290298461914e-09,
+        "relative_reduction": 3.1068921089172363e-06,
+        "coordination": -0.051103606820106506,
+        "movement_neutral_stick": 0.02982974797487259
+      },
+      "velocity": {
+        "root_reduction": -0.5513896942138672,
+        "relative_reduction": -5.396476745605469,
+        "coordination": -488.1033630371094,
+        "movement_neutral_stick": -9.5367431640625e-07
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.1874287873506546,
+        "coordination": -0.04057485610246658,
+        "movement_neutral_stick": 0.028079122304916382
+      }
+    },
+    "stick_root_velocity_reduction": -20.474803924560547,
+    "stick_relative_velocity_reduction": -24.790332794189453
+  },
+  {
+    "variant": "00250_ema",
+    "source": "007654",
+    "t": 45,
+    "world_directional_derivatives": {
+      "height": {
+        "root_reduction": -4.656612873077393e-10,
+        "relative_reduction": -0.05351116880774498,
+        "coordination": 0.04871451482176781,
+        "movement_neutral_stick": 0.01010169181972742
+      },
+      "pitch": {
+        "root_reduction": 3.725290298461914e-09,
+        "relative_reduction": 3.0938535928726196e-06,
+        "coordination": -0.26587074995040894,
+        "movement_neutral_stick": 0.028975090011954308
+      },
+      "velocity": {
+        "root_reduction": -2.5236215591430664,
+        "relative_reduction": -16.570459365844727,
+        "coordination": -743.10546875,
+        "movement_neutral_stick": -1.9073486328125e-06
+      },
+      "penetration": {
+        "root_reduction": 9.313225746154785e-10,
+        "relative_reduction": 0.12781131267547607,
+        "coordination": -0.13249057531356812,
+        "movement_neutral_stick": 0.013072675094008446
+      }
+    },
+    "stick_root_velocity_reduction": -50.16547393798828,
+    "stick_relative_velocity_reduction": -80.06620788574219
+  }
+]

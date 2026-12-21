@@ -532,3 +532,7 @@ The canonical continuation stopped at 250 updates after sustained moving-source 
 ### Reconstruction and movement-preservation diagnostic
 
 The read-only [diagnostic](research/reconstruction_motion_preservation_diagnostic/REPORT.md) found that native MSE opposes root-only reduction on average, with a shallow local cost. A movement-neutral latent direction reduced physical NLL on all 48 sources at RMS 0.001, while the combined prediction intervention improved on 32/48. Full-mask proxy movement declined more than native teacher-forced movement at step 250. Actual checkpoint displacements and hypothetical AdamW directions differed from the local unit-SGD predictions. LO-04 and LO-07 remain open. These interventions do not establish a unique cause or a motion-preserving training solution.
+
+### Canonical shared-objective correction
+
+LO-04 and LO-07 remain scientifically open. The [correction report](research/canonical_objective_correction/REPORT.md) verifies one shared prediction, length-aware encoding and prior inference, and a scoped generation regularizer. The 48-source latent probe found local descent with approximately preserved movement. Calibration and hypothetical AdamW steps still show suppression risk. Checkpoint target compatibility changes materially under padded batching. No sustained training or native-generation benefit has been demonstrated. Existing closure criteria remain unchanged.

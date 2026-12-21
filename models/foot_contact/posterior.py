@@ -11,6 +11,7 @@ from .geometry_distributions import (
 )
 from .likelihood import PhysicalObservationLikelihoodMixin
 from .prior import ContactMarkovPrior
+from .lengths import contact_prior_for_lengths
 from .chain import chain_log_partition_forward, path_log_prob as score_path
 
 
@@ -51,7 +52,7 @@ class ManuscriptContactPosterior(nn.Module, PhysicalObservationLikelihoodMixin):
         logz, weak_logq = [], []
         for n in range(geometry_draws):
             frame, edge_ll = self.compatibility(ankle, toe, geometry[n], lengths)
-            init, edge = self.contact_prior(text, geometry[n], sides, ankle.shape[1])
+            init, edge = contact_prior_for_lengths(self.contact_prior, text, geometry[n], sides, ankle.shape[1], lengths)
             z = chain_log_partition_forward(init, frame, edge + edge_ll, lengths)
             path_score = self.path_log_prob(init, edge, frame, edge_ll, weak_path, lengths)
             logz.append(z); weak_logq.append(path_score - z)

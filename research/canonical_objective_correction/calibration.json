@@ -1,0 +1,772 @@
+{
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "optimizer_steps": 0,
+  "mode": "training, frozen CLIP/AE",
+  "coefficient": 0.00012855339414233533,
+  "adamw_coefficient": 1.0,
+  "adamw_note": "fresh moments, norm clipping at 1, hypothetical first step only",
+  "selection": "8 length-stratified train batches, batch 16, stratified sequence timesteps",
+  "rows": [
+    {
+      "batch_index": 1979,
+      "lengths": [
+        4,
+        4,
+        8,
+        8,
+        8,
+        4,
+        8,
+        4,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        4
+      ],
+      "timesteps": [
+        4,
+        3,
+        4,
+        5,
+        3,
+        1,
+        0,
+        5,
+        1,
+        2,
+        3,
+        0,
+        5,
+        4,
+        4,
+        1
+      ],
+      "losses": {
+        "reconstruction": 0.01326499879360199,
+        "height": 0.8151194453239441,
+        "pitch": 0.991066575050354,
+        "velocity": 43.0355224609375,
+        "penetration": 1.0415773391723633,
+        "physical": 45.88328552246094
+      },
+      "gradient_norms": {
+        "reconstruction": 0.13279131833131655,
+        "height": 39.255694681120104,
+        "pitch": 66.72393785075667,
+        "velocity": 3235.1620031250513,
+        "penetration": 64.84169802046496,
+        "physical": 3238.4374932131086
+      },
+      "native_physical_cosine": 0.1215432454299064,
+      "adamw_clip_scale": 0.0003087893635965679,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -0.005478441395583383,
+          "relative_foot_speed2": -0.08344317419541683,
+          "body_speed2": -0.09182183915598449
+        },
+        "height": {
+          "root_speed2": -2.165376364876761,
+          "relative_foot_speed2": -11.018695851266546,
+          "body_speed2": -12.711203157153363
+        },
+        "pitch": {
+          "root_speed2": -0.34974826944556503,
+          "relative_foot_speed2": 9.360541898853125,
+          "body_speed2": 6.554865329378649
+        },
+        "velocity": {
+          "root_speed2": -303.12391883479296,
+          "relative_foot_speed2": -4869.05549527941,
+          "body_speed2": -2313.83785896483
+        },
+        "penetration": {
+          "root_speed2": -4.730595348975837,
+          "relative_foot_speed2": -18.367106335304616,
+          "body_speed2": -28.131837738828565
+        },
+        "physical": {
+          "root_speed2": -310.39282227969426,
+          "relative_foot_speed2": -4888.827104233764,
+          "body_speed2": -2348.02964668656
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.012965300479483039,
+        "relative_foot_speed2": -0.0811971494952399,
+        "body_speed2": -0.048903792151996486
+      },
+      "ratio": 4.100474954653636e-05
+    },
+    {
+      "batch_index": 1892,
+      "lengths": [
+        68,
+        72,
+        68,
+        68,
+        68,
+        64,
+        72,
+        68,
+        68,
+        68,
+        64,
+        68,
+        68,
+        68,
+        64,
+        72
+      ],
+      "timesteps": [
+        9,
+        6,
+        9,
+        7,
+        6,
+        7,
+        9,
+        11,
+        10,
+        6,
+        6,
+        7,
+        8,
+        6,
+        6,
+        8
+      ],
+      "losses": {
+        "reconstruction": 0.0014297027373686433,
+        "height": 0.2967515289783478,
+        "pitch": 0.8406065702438354,
+        "velocity": 3.1799802780151367,
+        "penetration": 0.4319252073764801,
+        "physical": 4.749263763427734
+      },
+      "gradient_norms": {
+        "reconstruction": 0.006659541985796471,
+        "height": 4.208906380591803,
+        "pitch": 14.433030966848879,
+        "velocity": 73.93624094235278,
+        "penetration": 9.678935953254932,
+        "physical": 76.06452645392689
+      },
+      "native_physical_cosine": 0.155781329161313,
+      "adamw_clip_scale": 0.013146553194533415,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -0.0008296958139956014,
+          "relative_foot_speed2": -0.0014253283337297418,
+          "body_speed2": -0.0020361693636329055
+        },
+        "height": {
+          "root_speed2": -0.18546351125106048,
+          "relative_foot_speed2": -0.6134592321384935,
+          "body_speed2": -0.529568674925471
+        },
+        "pitch": {
+          "root_speed2": -0.1433923989613139,
+          "relative_foot_speed2": -0.22945341101853545,
+          "body_speed2": -0.5424909351251415
+        },
+        "velocity": {
+          "root_speed2": -21.150178306189133,
+          "relative_foot_speed2": -12.248417471362718,
+          "body_speed2": -27.90358964965376
+        },
+        "penetration": {
+          "root_speed2": -0.197429742088864,
+          "relative_foot_speed2": -0.836649075482552,
+          "body_speed2": -0.289211328281786
+        },
+        "physical": {
+          "root_speed2": -21.674817727248325,
+          "relative_foot_speed2": -13.919893083911965,
+          "body_speed2": -29.259635433001428
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.022338094165268503,
+        "relative_foot_speed2": -0.01743870006518524,
+        "body_speed2": -0.03161273391280188
+      },
+      "ratio": 8.75512186331723e-05
+    },
+    {
+      "batch_index": 1290,
+      "lengths": [
+        88,
+        88,
+        96,
+        88,
+        92,
+        88,
+        92,
+        92,
+        92,
+        92,
+        88,
+        92,
+        92,
+        88,
+        96,
+        92
+      ],
+      "timesteps": [
+        14,
+        14,
+        13,
+        14,
+        17,
+        14,
+        13,
+        13,
+        12,
+        13,
+        17,
+        12,
+        12,
+        12,
+        14,
+        12
+      ],
+      "losses": {
+        "reconstruction": 0.0019074687734246254,
+        "height": 0.35971689224243164,
+        "pitch": 0.7609814405441284,
+        "velocity": 3.858384609222412,
+        "penetration": 0.7401086091995239,
+        "physical": 5.719191551208496
+      },
+      "gradient_norms": {
+        "reconstruction": 0.007560231766372122,
+        "height": 6.701843467623195,
+        "pitch": 13.399014664840593,
+        "velocity": 52.93580718354855,
+        "penetration": 17.720800164805485,
+        "physical": 59.496887892060215
+      },
+      "native_physical_cosine": 0.3350205938894278,
+      "adamw_clip_scale": 0.016806885747757846,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -0.0017404276870545666,
+          "relative_foot_speed2": -0.00257087042273734,
+          "body_speed2": -0.0035427378460437618
+        },
+        "height": {
+          "root_speed2": -0.31524885212224746,
+          "relative_foot_speed2": -0.7658799254374287,
+          "body_speed2": -0.5649190374109285
+        },
+        "pitch": {
+          "root_speed2": -0.6800902535442828,
+          "relative_foot_speed2": -1.3344991681626452,
+          "body_speed2": -1.3673709202795066
+        },
+        "velocity": {
+          "root_speed2": -20.04615970929595,
+          "relative_foot_speed2": -17.78082594279996,
+          "body_speed2": -29.367927876031285
+        },
+        "penetration": {
+          "root_speed2": -0.59600849973346,
+          "relative_foot_speed2": -1.325631807298671,
+          "body_speed2": -0.3884786468474388
+        },
+        "physical": {
+          "root_speed2": -21.638483614701773,
+          "relative_foot_speed2": -21.2056187034812,
+          "body_speed2": -31.68922944328751
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.023972301963314926,
+        "relative_foot_speed2": -0.024094933035113196,
+        "body_speed2": -0.03430262616052572
+      },
+      "ratio": 0.00012706936504120958
+    },
+    {
+      "batch_index": 911,
+      "lengths": [
+        120,
+        120,
+        116,
+        124,
+        124,
+        116,
+        120,
+        116,
+        120,
+        120,
+        116,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "timesteps": [
+        18,
+        20,
+        23,
+        23,
+        24,
+        20,
+        24,
+        20,
+        23,
+        23,
+        23,
+        20,
+        20,
+        19,
+        18,
+        22
+      ],
+      "losses": {
+        "reconstruction": 0.0014735338045284152,
+        "height": 0.3622862696647644,
+        "pitch": 0.7790985107421875,
+        "velocity": 3.94510817527771,
+        "penetration": 0.5026993751525879,
+        "physical": 5.5891923904418945
+      },
+      "gradient_norms": {
+        "reconstruction": 0.006926338540153621,
+        "height": 3.807551311856795,
+        "pitch": 11.92153297623023,
+        "velocity": 62.822623794997,
+        "penetration": 12.831563502106288,
+        "physical": 67.41062284337136
+      },
+      "native_physical_cosine": 0.29230155515757933,
+      "adamw_clip_scale": 0.014834012119514826,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -0.0012010300054995007,
+          "relative_foot_speed2": -0.0017212540323858316,
+          "body_speed2": -0.0019520059739240626
+        },
+        "height": {
+          "root_speed2": -0.22527673910963447,
+          "relative_foot_speed2": -0.4913092780389841,
+          "body_speed2": -0.42455799884662104
+        },
+        "pitch": {
+          "root_speed2": -0.6271867018185977,
+          "relative_foot_speed2": -1.0060899879774086,
+          "body_speed2": -1.0968523647973139
+        },
+        "velocity": {
+          "root_speed2": -20.87077963917148,
+          "relative_foot_speed2": -13.615518570626637,
+          "body_speed2": -25.93688968714958
+        },
+        "penetration": {
+          "root_speed2": -0.42490191557340173,
+          "relative_foot_speed2": -0.6323184593878386,
+          "body_speed2": -0.5623487749721849
+        },
+        "physical": {
+          "root_speed2": -22.149233686708882,
+          "relative_foot_speed2": -15.747442449603962,
+          "body_speed2": -28.02227989182429
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.02076291395546108,
+        "relative_foot_speed2": -0.01568644902881509,
+        "body_speed2": -0.026856990718761967
+      },
+      "ratio": 0.00010274847268874782
+    },
+    {
+      "batch_index": 275,
+      "lengths": [
+        164,
+        168,
+        168,
+        164,
+        164,
+        164,
+        168,
+        168,
+        164,
+        164,
+        168,
+        168,
+        164,
+        164,
+        168,
+        168
+      ],
+      "timesteps": [
+        29,
+        26,
+        27,
+        29,
+        28,
+        25,
+        28,
+        27,
+        26,
+        26,
+        25,
+        25,
+        28,
+        27,
+        27,
+        26
+      ],
+      "losses": {
+        "reconstruction": 0.0032742153853178024,
+        "height": 0.31478193402290344,
+        "pitch": 0.901917576789856,
+        "velocity": 6.494169235229492,
+        "penetration": 0.6856971979141235,
+        "physical": 8.396566390991211
+      },
+      "gradient_norms": {
+        "reconstruction": 0.010753895145091319,
+        "height": 3.7005575909403006,
+        "pitch": 13.717626197086615,
+        "velocity": 76.45030039664559,
+        "penetration": 17.262078392310368,
+        "physical": 82.69846384880651
+      },
+      "native_physical_cosine": 0.2251700948114636,
+      "adamw_clip_scale": 0.012091768420154051,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -0.0007606979747293882,
+          "relative_foot_speed2": -0.0036775841604895568,
+          "body_speed2": -0.0029081594694581204
+        },
+        "height": {
+          "root_speed2": -0.3183038980501641,
+          "relative_foot_speed2": -1.2398438958549471,
+          "body_speed2": -0.8174898060579083
+        },
+        "pitch": {
+          "root_speed2": -1.2531735690475365,
+          "relative_foot_speed2": -2.9350981981804356,
+          "body_speed2": -2.808830130346448
+        },
+        "velocity": {
+          "root_speed2": -45.612543578199066,
+          "relative_foot_speed2": -57.11413249706165,
+          "body_speed2": -70.8942700668106
+        },
+        "penetration": {
+          "root_speed2": -0.7088611470019954,
+          "relative_foot_speed2": -3.5652681980308243,
+          "body_speed2": -1.8224178475464723
+        },
+        "physical": {
+          "root_speed2": -47.89300843123901,
+          "relative_foot_speed2": -64.84969014396074,
+          "body_speed2": -76.3419643188396
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.033598984317720924,
+        "relative_foot_speed2": -0.04135982219993623,
+        "body_speed2": -0.0516625069431029
+      },
+      "ratio": 0.0001300374232434611
+    },
+    {
+      "batch_index": 688,
+      "lengths": [
+        188,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196
+      ],
+      "timesteps": [
+        33,
+        35,
+        36,
+        35,
+        33,
+        33,
+        31,
+        34,
+        32,
+        35,
+        33,
+        31,
+        34,
+        35,
+        31,
+        34
+      ],
+      "losses": {
+        "reconstruction": 0.0035704253241419792,
+        "height": 0.4083157479763031,
+        "pitch": 0.8353382349014282,
+        "velocity": 5.966684341430664,
+        "penetration": 0.8027064800262451,
+        "physical": 8.013045310974121
+      },
+      "gradient_norms": {
+        "reconstruction": 0.013418036306274368,
+        "height": 5.710882696691684,
+        "pitch": 13.319867359524833,
+        "velocity": 67.00336050216741,
+        "penetration": 17.564754922413943,
+        "physical": 73.51630454605385
+      },
+      "native_physical_cosine": 0.22375930671753105,
+      "adamw_clip_scale": 0.013601868766352465,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -0.0011681424536356365,
+          "relative_foot_speed2": -0.0020007633425497256,
+          "body_speed2": -0.002245708598031067
+        },
+        "height": {
+          "root_speed2": -0.2204400917820264,
+          "relative_foot_speed2": -0.894215054273638,
+          "body_speed2": -0.525800632674811
+        },
+        "pitch": {
+          "root_speed2": -0.5391688970615868,
+          "relative_foot_speed2": -1.4565135395912958,
+          "body_speed2": -1.1428793884587272
+        },
+        "velocity": {
+          "root_speed2": -29.174145139395183,
+          "relative_foot_speed2": -27.570791675692636,
+          "body_speed2": -39.06651980412086
+        },
+        "penetration": {
+          "root_speed2": -0.4470517862393987,
+          "relative_foot_speed2": -1.9600471261676655,
+          "body_speed2": -1.0086648012022166
+        },
+        "physical": {
+          "root_speed2": -30.37953653631061,
+          "relative_foot_speed2": -31.880525285826113,
+          "body_speed2": -41.74218881204607
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.026786424567822792,
+        "relative_foot_speed2": -0.027290112709801324,
+        "body_speed2": -0.03725431449684355
+      },
+      "ratio": 0.00018251782906020147
+    },
+    {
+      "batch_index": 2134,
+      "lengths": [
+        196,
+        196,
+        196,
+        192,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196
+      ],
+      "timesteps": [
+        40,
+        42,
+        38,
+        41,
+        40,
+        39,
+        38,
+        42,
+        41,
+        40,
+        41,
+        37,
+        41,
+        42,
+        37,
+        41
+      ],
+      "losses": {
+        "reconstruction": 0.0036304558161646128,
+        "height": 0.6185077428817749,
+        "pitch": 1.1213963031768799,
+        "velocity": 7.3214216232299805,
+        "penetration": 0.8128588199615479,
+        "physical": 9.874184608459473
+      },
+      "gradient_norms": {
+        "reconstruction": 0.015094282558606774,
+        "height": 10.798142624403757,
+        "pitch": 23.151847640193214,
+        "velocity": 99.77707138892598,
+        "penetration": 19.104459145273022,
+        "physical": 107.95214040325325
+      },
+      "native_physical_cosine": 0.22324109043766513,
+      "adamw_clip_scale": 0.009263075047206963,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": -9.120016422989685e-05,
+          "relative_foot_speed2": -0.0004585352977309053,
+          "body_speed2": -4.015878188174619e-05
+        },
+        "height": {
+          "root_speed2": -0.09767230512160363,
+          "relative_foot_speed2": -0.18385841914365805,
+          "body_speed2": -0.3864699447451501
+        },
+        "pitch": {
+          "root_speed2": -0.12275619578412889,
+          "relative_foot_speed2": -0.44540497248265887,
+          "body_speed2": -0.6079788984817038
+        },
+        "velocity": {
+          "root_speed2": -20.370791488918183,
+          "relative_foot_speed2": -11.10197950942475,
+          "body_speed2": -30.136283153415413
+        },
+        "penetration": {
+          "root_speed2": -0.04380551581184339,
+          "relative_foot_speed2": -0.2043455268537644,
+          "body_speed2": -0.49329615844848584
+        },
+        "physical": {
+          "root_speed2": -20.63443704385682,
+          "relative_foot_speed2": -11.93598070254701,
+          "body_speed2": -31.623565304673214
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.01113961523737534,
+        "relative_foot_speed2": -0.007307183001995172,
+        "body_speed2": -0.01868957852199556
+      },
+      "ratio": 0.00013982383769531903
+    },
+    {
+      "batch_index": 3516,
+      "lengths": [
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        188,
+        196,
+        196
+      ],
+      "timesteps": [
+        43,
+        45,
+        46,
+        43,
+        44,
+        44,
+        49,
+        46,
+        43,
+        46,
+        43,
+        44,
+        47,
+        44,
+        49,
+        46
+      ],
+      "losses": {
+        "reconstruction": 0.00856388546526432,
+        "height": 0.6857438087463379,
+        "pitch": 1.0905112028121948,
+        "velocity": 8.8809814453125,
+        "penetration": 0.8414089679718018,
+        "physical": 11.498644828796387
+      },
+      "gradient_norms": {
+        "reconstruction": 0.04094514473362625,
+        "height": 17.684047424742303,
+        "pitch": 20.8783864703295,
+        "velocity": 118.23177624237061,
+        "penetration": 20.67572733213807,
+        "physical": 127.27678473067311
+      },
+      "native_physical_cosine": 0.16682308965212492,
+      "adamw_clip_scale": 0.007856470439240166,
+      "negative_gradient_movement_derivatives": {
+        "reconstruction": {
+          "root_speed2": 0.001952560202213488,
+          "relative_foot_speed2": -0.003158340206056258,
+          "body_speed2": 0.0033519419078856623
+        },
+        "height": {
+          "root_speed2": -1.074509685771344,
+          "relative_foot_speed2": -1.2589143164697565,
+          "body_speed2": -2.4539169665408274
+        },
+        "pitch": {
+          "root_speed2": -1.8180815221895044,
+          "relative_foot_speed2": -2.422249949489296,
+          "body_speed2": -3.0144902587379985
+        },
+        "velocity": {
+          "root_speed2": -98.43309980610465,
+          "relative_foot_speed2": -71.07954513144244,
+          "body_speed2": -131.92463773322459
+        },
+        "penetration": {
+          "root_speed2": -1.2529762510740867,
+          "relative_foot_speed2": -2.613982379375689,
+          "body_speed2": -2.6167146349673147
+        },
+        "physical": {
+          "root_speed2": -102.57620314610213,
+          "relative_foot_speed2": -77.3705144596322,
+          "body_speed2": -140.00449219143485
+        }
+      },
+      "fresh_adamw_movement_delta": {
+        "root_speed2": -0.051239237236646126,
+        "relative_foot_speed2": -0.03652166411680756,
+        "body_speed2": -0.06875575626056325
+      },
+      "ratio": 0.0003217015956230285
+    }
+  ]
+}

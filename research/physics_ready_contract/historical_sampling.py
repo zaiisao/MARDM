@@ -1,6 +1,5 @@
 """Pinned historical posterior sampling and length-bucket schedule (ac6da9c)."""
 import numpy as np
-from .adapter import entries
 
 def n(x):return x.detach().double().cpu().numpy()
 
@@ -43,6 +42,7 @@ def sample_posterior(g,x,u):
     return sample(init,safe_log(cond),u)
 
 def schedule(ds,epoch,batch):
+    from .adapter import entries
     items=entries(ds)
     rng=np.random.default_rng(3407+epoch)
     lens=np.array([min(b-a,196) for i,c,a,b in items])

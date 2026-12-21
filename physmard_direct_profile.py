@@ -6,6 +6,7 @@ import torch
 from models.PhysMARD import physmard_manuscript
 from models.AE import AE_models
 from models.foot_contact.frozen_armc import FrozenArmC
+from models.foot_contact.lengths import contact_prior_for_lengths
 
 ROOT = Path(__file__).resolve().parent
 PROFILE = ROOT / "configs/physics_ready_direct_armc.json"
@@ -126,7 +127,7 @@ def frozen_condition_terms(posterior, ankle, toe, lengths, text):
     lens = lengths.repeat_interleave(2)
     geom = posterior.smpl_mean[sides]
     frame, velocity = posterior.compatibility(ankle, toe, geom, lens)
-    initial, transition = posterior.contact_prior(text.repeat_interleave(2, 0), geom, sides, frames)
+    initial, transition = contact_prior_for_lengths(posterior.contact_prior, text.repeat_interleave(2, 0), geom, sides, frames, lens)
     edge = transition + velocity
     paths = ffbs_sample(initial, frame, edge, lens, 1)[0]
     logz = chain_log_partition_forward(initial, frame, edge, lens)
@@ -170,3 +171,30 @@ def generate_profile(model, deployment, captions, token_lengths, generator=None)
     text = model.encode_text(captions)
     geometry, states = deployment.deployment(text, lengths * 4, int(lengths.max()) * 4, generator)
     return model.generate(captions, lengths, 18, 1., geometry=geometry, contact_states=states)
+
+
+def configure_canonical_objective(model):
+    """Select the audited shared objective without altering model weights."""
+    config = json.loads((ROOT / "configs/canonical_shared_objective.json").read_text())
+    calibration = ROOT / config["calibration"]
+    if sha256(calibration) != config["calibration_sha256"]:
+        raise RuntimeError("canonical calibration hash mismatch")
+    measured = json.loads(calibration.read_text())["coefficient"]
+    options = config["model_options"]
+    if measured != config["physics_coefficient"] or measured != options["physics_coefficient"]:
+        raise RuntimeError("canonical coefficient mismatch")
+    if options["joint_objective"] != "shared_prediction_regularized":
+        raise RuntimeError("unexpected canonical objective")
+    model.joint_objective = options["joint_objective"]
+    model.physics_coefficient = measured
+    return config
+
+
+def load_canonical_profile(device="cpu"):
+    """Load pinned frozen components and select the corrected generator objective."""
+    bundle = load_profile(device=device)
+    configure_canonical_objective(bundle[0])
+    selected = set(generator_trainable_names(bundle[0]))
+    for name, parameter in bundle[0].named_parameters():
+        parameter.requires_grad_(name in selected)
+    return bundle

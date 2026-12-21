@@ -4,6 +4,7 @@ from torch import nn
 from .geometry import load_support_geometry
 from .likelihood import PhysicalObservationLikelihoodMixin
 from .region_prior import FactorPrior
+from .lengths import contact_prior_for_lengths
 from .chain import ffbs_sample
 
 
@@ -24,7 +25,7 @@ class FrozenArmC(nn.Module, PhysicalObservationLikelihoodMixin):
         """Stage I: observation-conditioned paths, deterministic side geometry."""
         geometry = self.smpl_mean[sides]
         frame, edge_ll = self.compatibility(ankle, toe, geometry, lengths)
-        init, edge = self.contact_prior(text, geometry, sides, ankle.shape[1])
+        init, edge = contact_prior_for_lengths(self.contact_prior, text, geometry, sides, ankle.shape[1], lengths)
         return geometry, ffbs_sample(init, frame, edge + edge_ll, lengths, 1, generator)[0]
 
     @torch.no_grad()
@@ -33,7 +34,7 @@ class FrozenArmC(nn.Module, PhysicalObservationLikelihoodMixin):
         batch = len(text)
         sides = torch.arange(2, device=text.device).repeat(batch)
         geometry = self.smpl_mean[sides]
-        init, edge = self.contact_prior(text.repeat_interleave(2, 0), geometry, sides, frames)
+        init, edge = contact_prior_for_lengths(self.contact_prior, text.repeat_interleave(2, 0), geometry, sides, frames, lengths.repeat_interleave(2))
         empty = text.new_zeros((2 * batch, frames, 7))
         paths = ffbs_sample(init, empty, edge, lengths.repeat_interleave(2), 1, generator)[0]
         if paths.shape[-1] < frames:

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/disk1/jaehoon/canonical_objective_correction_20261221/atlases/recorded.pdf",
+    "sha256": "35d6643952fc8c056ce0d47578a11c1194dae9b274c389ef7879769dd387715f",
+    "pages": 48
+  },
+  {
+    "path": "/disk1/jaehoon/canonical_objective_correction_20261221/atlases/00000_raw.pdf",
+    "sha256": "5e1984af32f16fa62a9c974618bf45c7877c8466870dd2ccfa2c62ba0ef636fc",
+    "pages": 48
+  },
+  {
+    "path": "/disk1/jaehoon/canonical_objective_correction_20261221/atlases/00100_raw.pdf",
+    "sha256": "5aaa18afab1cf272b4f2d3ded454e96b3b1956c69178564bc10317c1038070d9",
+    "pages": 48
+  },
+  {
+    "path": "/disk1/jaehoon/canonical_objective_correction_20261221/atlases/00100_ema.pdf",
+    "sha256": "bf16bcd1cd131f164294f68a485fb65fc81baa0eef8f1089277c24688d8e3f44",
+    "pages": 48
+  },
+  {
+    "path": "/disk1/jaehoon/canonical_objective_correction_20261221/atlases/00250_raw.pdf",
+    "sha256": "7196c6944646e9093790aab414a44916b35c38e9c9f0836beffacb7391d6e61c",
+    "pages": 48
+  },
+  {
+    "path": "/disk1/jaehoon/canonical_objective_correction_20261221/atlases/00250_ema.pdf",
+    "sha256": "0f4c7b1e8af02d3e5028821d9a411d24eb38a34e23fb000bed9f7ca533c18ee5",
+    "pages": 48
+  }
+]

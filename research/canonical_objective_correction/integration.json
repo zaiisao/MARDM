@@ -1,0 +1,15 @@
+{
+  "source": "010390",
+  "device": "cuda:2",
+  "optimizer_steps": 0,
+  "prediction_calls": 1,
+  "decoder_calls": 1,
+  "native_legacy": 0.0013630269095301628,
+  "native_wrapper": 0.0013630269095301628,
+  "shared_reconstruction": 0.0004943920648656785,
+  "shared_physical": 2.693429470062256,
+  "finite_gradients": true,
+  "nonzero_parameter_tensors": 171,
+  "direct_projection_gradient": true,
+  "output_layer_gradient": true
+}

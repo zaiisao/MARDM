@@ -1,0 +1,27 @@
+{
+  "objective": "shared_prediction_regularized",
+  "implementation": "models.canonical_objective.shared_objective",
+  "encoder": "encode_for_valid_lengths",
+  "contact_prior": "contact_prior_for_lengths",
+  "prediction": "coherent_sequence_timestep_ddim",
+  "mask": "native_target_selection_and_context_corruption",
+  "reduction": "per_sequence_valid_support_then_batch_mean",
+  "physics_coefficient": 0.00012855339414233533,
+  "coefficient_policy": "explicit value from train-only calibration; never inherit historical NLL coefficient",
+  "ground_reference_m": 0.0,
+  "physical_terms": [
+    "grounded_height",
+    "flat_pitch",
+    "stick_horizontal_velocity",
+    "penetration"
+  ],
+  "historical_objective": "separate_prediction_nll",
+  "calibration": "research/canonical_objective_correction/calibration.json",
+  "model_options": {
+    "joint_objective": "shared_prediction_regularized",
+    "physics_coefficient": 0.00012855339414233533
+  },
+  "adapter": "research.physics_ready_contract.adapter.CanonicalAdapter",
+  "validation_only_in_this_campaign": true,
+  "calibration_sha256": "6aa9c19e6c4c760039aefa45315f3b0dd1637f81939be21ef3516a6f91356822"
+}

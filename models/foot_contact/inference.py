@@ -4,6 +4,7 @@ from pathlib import Path
 
 import torch
 
+from .lengths import contact_prior_for_lengths
 from .chain import chain_marginals, exact_edge_marginals, ffbs_sample
 from .geometry import load_support_geometry
 from .posterior import ManuscriptContactPosterior
@@ -95,7 +96,7 @@ def sample_posterior_geometry_and_states(model, ankle, toe, lengths, sides, text
     noise = torch.randn(q_mu.shape, device=q_mu.device, dtype=q_mu.dtype, generator=generator)
     geometry = q_mu + torch.matmul(q_chol, noise.unsqueeze(-1)).squeeze(-1)
     frame, edge_ll = model.compatibility(ankle, toe, geometry, lengths)
-    init, edge = model.contact_prior(text, geometry, sides, ankle.shape[1])
+    init, edge = contact_prior_for_lengths(model.contact_prior, text, geometry, sides, ankle.shape[1], lengths)
     paths = ffbs_sample(init, frame, edge + edge_ll, lengths, 1, generator=generator)[0]
     return geometry, paths
 
@@ -111,7 +112,7 @@ def posterior_contact_probabilities(model, ankle, toe, lengths, sides, text,
     total = ankle.new_zeros((len(ankle), ankle.shape[1], 7))
     for sample in range(geometry_samples):
         frame, edge_ll = model.compatibility(ankle, toe, geometry[sample], lengths)
-        init, edge = model.contact_prior(text, geometry[sample], sides, ankle.shape[1])
+        init, edge = contact_prior_for_lengths(model.contact_prior, text, geometry[sample], sides, ankle.shape[1], lengths)
         marginals, _ = chain_marginals(init, frame, edge + edge_ll, lengths)
         total += marginals / geometry_samples
     return total
@@ -136,7 +137,7 @@ def sample_text_geometry_and_states(model, deployment_prior, text, lengths, fram
     flat_lengths = lengths[:, None].expand(-1, 2).reshape(-1)
     flat_text = text.repeat_interleave(2, dim=0)
     sides = torch.arange(2, device=text.device).repeat(batch)
-    init, edge = deployment_prior(flat_text, flat_geometry, sides, frames)
+    init, edge = contact_prior_for_lengths(deployment_prior, flat_text, flat_geometry, sides, frames, flat_lengths)
     frame = text.new_zeros((batch * 2, frames, 7))
     paths = ffbs_sample(init, frame, edge, flat_lengths, 1, generator=generator)[0]
     paths = paths.reshape(batch, 2, frames)
@@ -168,5 +169,5 @@ class TextContactPlanSampler:
 def posterior_contact_marginals(model, ankle, toe, geometry, lengths, text, sides):
     """Compute exact state and transition marginals for fixed geometry."""
     frame, edge_ll = model.compatibility(ankle, toe, geometry, lengths)
-    init, edge = model.contact_prior(text, geometry, sides, ankle.shape[1])
+    init, edge = contact_prior_for_lengths(model.contact_prior, text, geometry, sides, ankle.shape[1], lengths)
     return exact_edge_marginals(init, frame, edge + edge_ll, lengths)
