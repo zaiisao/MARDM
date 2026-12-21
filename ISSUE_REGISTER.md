@@ -526,3 +526,5 @@ The direct-only profile passed the final host regression suites (196 and 25 test
 ### Canonical physics continuation — interim monitoring
 
 At 100 updates, raw fixed-plan sticking speed fell 18.46 cm/s (paired 95% CI −23.19 to −14.14, n=46), while moving-source root speed fell 23.1% (CI −37.1% to −8.2%, n=32) and swing speed fell 12.6% (CI −28.9% to +3.6%, n=31). EMA reductions were 6.8% and 5.2%. This is a motion-suppression warning, not evidence of improved coordination. The 250-update evaluation is pending. See research/canonical_physics_continuation/results/.
+
+The canonical continuation stopped at 250 updates after sustained moving-source root suppression. Raw root speed fell 57.7% (95% CI 47.5–65.3% reduction, n=32) and swing speed fell 32.1% (17.0–46.5%, n=31). EMA root speed fell 15.3%. Fixed-plan sticking improved while raw event F1 worsened. See [continuation report](research/canonical_physics_continuation/REPORT.md). LO-04 and LO-07 remain open. Later milestones were not executed.

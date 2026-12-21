@@ -87,6 +87,8 @@ def main():
         if not smoke.exists() or not json.loads(smoke.read_text())['passed']:
             raise RuntimeError('successful disposable smoke required')
         STORE.mkdir(parents=True,exist_ok=True)
+        if (STORE/'STOPPED_MOVEMENT_SUPPRESSION').exists():
+            raise RuntimeError('Continuation stopped for confirmed movement suppression; review required before any new authorization')
         if (STORE/'resume.pt').exists() != args.resume:
             raise RuntimeError('use --resume exactly when a saved state exists')
     torch.manual_seed(3407);np.random.seed(3407)
@@ -181,7 +183,9 @@ def main():
     def publish():
         if not args.push:return
         paths=['research/canonical_physics_continuation','ISSUE_REGISTER.md']
-        subprocess.run(['git','add','-f','--']+paths,cwd=ROOT,check=True)
+        files=[str(p.relative_to(ROOT)) for p in (OUT/'results').glob('*') if p.is_file() and p.suffix in ('.json','.gz','.jsonl')]
+        subprocess.run(['git','add','--',str(OUT/'train.py'),'ISSUE_REGISTER.md'],cwd=ROOT,check=True)
+        subprocess.run(['git','add','-f','--']+files,cwd=ROOT,check=True)
         diff=subprocess.run(['git','diff','--cached','--quiet'],cwd=ROOT)
         if diff.returncode:
             subprocess.run(['git','commit','-m',f'research: canonical physics milestone {step}'],cwd=ROOT,check=True)

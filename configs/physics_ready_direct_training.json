@@ -254,5 +254,5 @@
     "historical_coefficient": 0.17222657,
     "note": "Historical direct-projection reconstruction auxiliary; excluded from native-plus-physics continuation. Enabling requires explicit separate contract and coefficient provenance."
   },
-  "execution_status": "Canonical runner: research/canonical_physics_continuation/train.py; disposable smoke required."
+  "execution_status": "Stopped at 250 updates for confirmed sustained native-generation movement suppression; no further milestones executed."
 }

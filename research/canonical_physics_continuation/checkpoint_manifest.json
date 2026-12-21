@@ -1,0 +1,101 @@
+{
+  "device": "cuda:2 training/native generation; cuda:0 read-only proxy evaluation",
+  "stop_step": 250,
+  "stop_reason": "sustained >10% moving-source root speed loss in raw native generation at 100 and 250",
+  "initialization": {
+    "generator": {
+      "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+      "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+    },
+    "projection": {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_02000.pt",
+      "sha256": "b26ac4a8a1a221e4cd244e837881304a86e836982c78157c1a140f5768d22a98"
+    },
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "teacher": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+      "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+    },
+    "deployment": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+      "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+    }
+  },
+  "checkpoints": [
+    {
+      "step": 0,
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_00000.pt",
+      "bytes": 2369623718,
+      "sha256": "dd8f17fafad3e4af8db1f79d1dd0f5f799e7ec344b1510e2078bdad0078a215b",
+      "contents": "raw and EMA trainable tensors, AdamW state, RNG and data cursor; frozen modules loaded from pinned artifacts"
+    },
+    {
+      "step": 100,
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_00100.pt",
+      "bytes": 4739293267,
+      "sha256": "16b8705af57c0f70e148d75db7fee16e7f3f3ea192b3ae17d4cf6a11882ea593",
+      "contents": "raw and EMA trainable tensors, AdamW state, RNG and data cursor; frozen modules loaded from pinned artifacts"
+    },
+    {
+      "step": 250,
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/milestone_00250.pt",
+      "bytes": 4739293331,
+      "sha256": "e6acb6adc2887f86cb4de1a4e5fced92ee3ee1f8f7cacf900da2df678a3e9650",
+      "contents": "raw and EMA trainable tensors, AdamW state, RNG and data cursor; frozen modules loaded from pinned artifacts"
+    }
+  ],
+  "animations": [
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00000_raw/gifs/010390.gif",
+      "sha256": "ae2eadd0822521b74a9626bf82648a5c8fc5fc8ba18355cfa203e22d131fbe3f"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00000_raw/gifs/011754.gif",
+      "sha256": "1d907717db33c915b127b26a4e050571a54ef2d223c22bf1ed4e0a70eba9789e"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00000_ema/gifs/010390.gif",
+      "sha256": "ae2eadd0822521b74a9626bf82648a5c8fc5fc8ba18355cfa203e22d131fbe3f"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00000_ema/gifs/011754.gif",
+      "sha256": "1d907717db33c915b127b26a4e050571a54ef2d223c22bf1ed4e0a70eba9789e"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00100_raw/gifs/010390.gif",
+      "sha256": "b3df5225862c5b45f0ea265196d6940cafaacf0cc3ec43996ba594f89ed2ca2b"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00100_raw/gifs/011754.gif",
+      "sha256": "d0827dc2e9fcaa18261302cdd1dc30f95800bd9747ba2e8fbe150adefff60daf"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00100_ema/gifs/010390.gif",
+      "sha256": "fc350ae07ff8dd36e40fe0e9dc72ce35f2d959a4dd20c89d367f53a881badd80"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00100_ema/gifs/011754.gif",
+      "sha256": "8462119a5df312cd2a07f7dca60fd27a1ae1f39f546e461364b43b0a10081b28"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00250_raw/gifs/010390.gif",
+      "sha256": "ec30227b99e157c79d1cfc361bc7e50f739c5752126d8f300d87274fb8295287"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00250_raw/gifs/011754.gif",
+      "sha256": "00c82bc1ff5e999ce4bfe629241ee5d754361aee4de5187c68d9bbcec6d7a966"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00250_ema/gifs/010390.gif",
+      "sha256": "2a563d8aa1e208d454606c0a842b18455802dfe73f7038858233081f8ea67521"
+    },
+    {
+      "path": "/disk1/jaehoon/canonical_physics_continuation_20261221/vis_00250_ema/gifs/011754.gif",
+      "sha256": "6b83110b30b8ba5782dbdd8e1ca4e85283144710c7ea1da862186b35aea274c1"
+    }
+  ],
+  "initialization_hashes_verified_unchanged": true
+}
