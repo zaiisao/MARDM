@@ -43,10 +43,14 @@ def mean_variance(data_dir, save_dir, joints_num):
             continue
         data_list.append(data[:, :4+(joints_num-1)*3])
 
-    print(np.concatenate(data_list, axis=0).shape)
-    Mean, Std = statistics_from_valid_rows(
-        data_list, [len(motion) for motion in data_list], range(len(data_list)), joints_num
-    )
+    data = np.concatenate(data_list, axis=0)
+    print(data.shape)
+    Mean = data.mean(axis=0)
+    Std = data.std(axis=0)
+    Std[0:1] = Std[0:1].mean() / 1.0
+    Std[1:3] = Std[1:3].mean() / 1.0
+    Std[3:4] = Std[3:4].mean() / 1.0
+    Std[4: 4+(joints_num - 1) * 3] = Std[4: 4+(joints_num - 1) * 3].mean() / 1.0
 
     np.save(pjoin(save_dir, 'Mean.npy'), Mean)
     np.save(pjoin(save_dir, 'Std.npy'), Std)

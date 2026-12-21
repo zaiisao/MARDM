@@ -56,18 +56,40 @@ class DiffMLPs_DDPM(nn.Module):
             use_kl=use_kl, predict_xstart=predict_xstart,
         )
 
-    def forward(self, target, z, mask=None, t=None, s=None):
+    def forward(self, target, z, mask=None, t=None, s=None, *, return_prediction=False):
+        """Native diffusion loss; optionally expose its actual xstart prediction.
+
+        Capture only the tensor returned by the existing model call, with no
+        change to random draws, timesteps, denoiser or reduction.
+        """
+        if return_prediction and (self.prediction != "xstart"
+                or self.train_diffusion.loss_type.name != "MSE"
+                or self.train_diffusion.model_var_type.name not in ("FIXED_SMALL", "FIXED_LARGE")):
+            raise ValueError("shared prediction requires fixed-variance native xstart MSE")
         if t is None:
             t = torch.randint(0, self.train_diffusion.num_timesteps,
                               (target.shape[0],), device=target.device)
         model_kwargs = dict(c=z)
         if s is not None:
             model_kwargs["s"] = s
-        loss_dict = self.train_diffusion.training_losses(self.net, target, t, model_kwargs)
+        predictions = []
+
+        def capture_prediction(*args, **kwargs):
+            output = self.net(*args, **kwargs)
+            predictions.append(output)
+            return output
+
+        denoiser = capture_prediction if return_prediction else self.net
+        loss_dict = self.train_diffusion.training_losses(denoiser, target, t, model_kwargs)
         loss = loss_dict["loss"]
         if mask is not None:
             loss = (loss * mask).sum() / mask.sum()
-        return loss.mean()
+        loss = loss.mean()
+        if return_prediction:
+            if len(predictions) != 1 or predictions[0].shape != target.shape:
+                raise RuntimeError("native loss did not produce exactly one xstart tensor")
+            return loss, predictions[0]
+        return loss
 
     def nelbo_loss(self, target, z, sequence_ids, num_sequences, batch_mul=1,
                    timesteps=None, noise=None, timestep_weights=None, s=None):

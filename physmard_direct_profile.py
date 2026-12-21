@@ -173,8 +173,10 @@ def generate_profile(model, deployment, captions, token_lengths, generator=None)
     return model.generate(captions, lengths, 18, 1., geometry=geometry, contact_states=states)
 
 
-def configure_canonical_objective(model):
-    """Select the audited shared objective without altering model weights."""
+def configure_canonical_objective(model, *, historical_replay=False):
+    """Select the superseded DDIM-based objective for historical replay only."""
+    if not historical_replay:
+        raise ValueError("old shared objective is retired; use load_upstream_aligned_profile")
     config = json.loads((ROOT / "configs/canonical_shared_objective.json").read_text())
     calibration = ROOT / config["calibration"]
     if sha256(calibration) != config["calibration_sha256"]:
@@ -190,11 +192,78 @@ def configure_canonical_objective(model):
     return config
 
 
-def load_canonical_profile(device="cpu"):
-    """Load pinned frozen components and select the corrected generator objective."""
+def load_canonical_profile(device="cpu", *, historical_replay=False):
+    """Historical compatibility loader, never the active training selection."""
+    if not historical_replay:
+        raise ValueError("old canonical objective is retired; use load_upstream_aligned_profile")
     bundle = load_profile(device=device)
-    configure_canonical_objective(bundle[0])
+    configure_canonical_objective(bundle[0], historical_replay=True)
     selected = set(generator_trainable_names(bundle[0]))
     for name, parameter in bundle[0].named_parameters():
         parameter.requires_grad_(name in selected)
     return bundle
+
+
+def load_upstream_aligned_profile(*, coefficient, device="cpu"):
+    """Load the pinned existing weights, select native data loss, no training.
+
+    The old load_canonical_profile requires explicit historical_replay=True.
+    No historical calibration coefficient is inherited here.
+    """
+    import math
+    if coefficient is None or not math.isfinite(float(coefficient)) or coefficient < 0:
+        raise ValueError("explicit finite nonnegative coefficient required")
+    bundle = load_profile(device=device)
+    model = bundle[0]
+    config = json.loads((ROOT / "configs/upstream_aligned_physmard.json").read_text())
+    if (config["features"] != 67 or config["diffusion_samples_per_token"] != model.diffmlps_batch_mul
+            or config["diffusion_steps"] != model.DiffMLPs.train_diffusion.num_timesteps
+            or config["prediction"] != model.DiffMLPs.prediction):
+        raise RuntimeError("upstream-aligned profile does not match checkpoint architecture")
+    model.joint_objective = "native_prediction_regularized"
+    model.physics_coefficient = float(coefficient)
+    model.diffusion_objective = "native"
+    model.conditioning_demanding_probability = 0.
+    selected = set(generator_trainable_names(model))
+    for name, parameter in model.named_parameters():
+        parameter.requires_grad_(name in selected)
+    return bundle
+
+
+def upstream_aligned_loss(model, ae, normalized_motion, frame_lengths, captions,
+                          geometry, states, *, mean, std, scales):
+    """Use upstream's fixed-size, normalized zero-padded AE input.
+
+    Supply the native dataset's normalized motion and valid frame lengths; this
+    wrapper validates and reconstructs the original padding convention. The
+    frozen AE decoder retains differentiability with respect to its input.
+    """
+    if getattr(model, "joint_objective", None) != "native_prediction_regularized":
+        raise ValueError("load_upstream_aligned_profile must be selected explicitly")
+    if normalized_motion.ndim != 3 or normalized_motion.shape[-1] != 67:
+        raise ValueError("expected native normalized [B,F,67] motion")
+    batch, frames, _ = normalized_motion.shape
+    lengths = torch.as_tensor(frame_lengths, device=normalized_motion.device, dtype=torch.long)
+    if (lengths.shape != (batch,) or (lengths < 4).any() or (lengths > frames).any()
+            or (lengths > 196).any() or (lengths % 4).any() or frames > 196):
+        raise ValueError("frame lengths must be valid multiples of four, up to 196")
+    if geometry.shape != (batch, 12) or states.shape != (batch, 2, frames) or states.dtype != torch.long:
+        raise ValueError("expected [B,12] geometry and matching [B,2,F] int64 states")
+    mean = torch.as_tensor(mean, device=normalized_motion.device, dtype=normalized_motion.dtype)
+    std = torch.as_tensor(std, device=normalized_motion.device, dtype=normalized_motion.dtype)
+    if (mean.shape != (67,) or std.shape != (67,) or not torch.isfinite(mean).all()
+            or not torch.isfinite(std).all() or (std <= 0).any()):
+        raise ValueError("native mean/std must be finite 67-channel vectors with positive std")
+    if ae.training or any(p.requires_grad for p in ae.parameters()):
+        raise ValueError("AE must be frozen and in eval mode")
+    valid = torch.arange(frames, device=lengths.device)[None] < lengths[:, None]
+    normalized_motion = torch.where(valid[..., None], normalized_motion, 0.)
+    padded = torch.nn.functional.pad(normalized_motion, (0, 0, 0, 196 - frames))
+    states = torch.nn.functional.pad(torch.where(valid[:, None], states, 0), (0, 196-frames))
+    with torch.no_grad():
+        latents = ae.encode(padded)
+    token_lengths = lengths // 4
+    return model.forward_loss(latents, captions, token_lengths,
+        decoder=lambda z: ae.decode_for_valid_lengths(z, token_lengths),
+        mean=mean, std=std, geometry=geometry, contact_states=states,
+        contact_calibration=scales, return_terms=True)

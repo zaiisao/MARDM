@@ -540,3 +540,9 @@ LO-04 and LO-07 remain scientifically open. The [correction report](research/can
 ### Corrected shared-objective training — movement gate failed
 
 [Canonical corrected training](research/canonical_corrected_training/REPORT.md) completed 100 reconstruction updates and stopped after 50 physics updates. Raw moving-source root speed fell 25.1% and 26.7% at physics 25 and 50; swing fell 19.2% and 20.9%. Sliding and drift improved, but movement preservation failed. Local gradient and AdamW displacement probes are recorded in the training log. LO-04 and LO-07 remain open. No reserved-panel confirmation or later physics milestones were run.
+
+## 2026-12-22 — upstream restoration audit
+- Verified upstream baseline `4579ec83a97340f5bffcad71ccbc212c0735028d` and pre-audit tip `8bd94808abca8f51a4dd8ee3bf0ee9566f65866f`; see `UPSTREAM_RESTORATION_AUDIT.md` and path inventory.
+- Existing LO-01/LO-03/LO-04/LO-07 and TE-06/TE-09 remain open. The recent shared DDIM data objective changed timestep sampling, repetitions, estimate, and reduction relative to native. Restored candidate retains native selected-token objective and captures its actual predictions for physics. Numeric parity and checkpoint execution not yet verified; no claim of motion suppression resolution.
+- Metadata discrepancy: historical profile says 263 motion channels while actual native AE/normalization use 67. New profile says 67; old hash-bound manifests retained intact. No checkpoint silently reinterpreted.
+- Historical objective and legacy training CLI archived/gated. No physical coefficient selected or training launched.

@@ -1,3 +1,5 @@
+> **Historical configurations:** the upstream-aligned restoration is documented in [UPSTREAM_RESTORATION_AUDIT.md](UPSTREAM_RESTORATION_AUDIT.md). These earlier configurations and coefficients are retained as experiment evidence, not defaults for new training.
+
 # Canonical configurations
 
 ## Reference

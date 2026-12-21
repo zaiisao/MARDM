@@ -1,72 +1,268 @@
-# PhysMARD clean implementation
+> **PhysMARD upstream-aligned restoration:** see [the source audit](UPSTREAM_RESTORATION_AUDIT.md) and [the explicit new profile](configs/upstream_aligned_physmard.json). This README preserves the original MARDM instructions. Historical PhysMARD experiments and their exact source are retained at commit `8bd94808abca8f51a4dd8ee3bf0ee9566f65866f`; see [previous documentation](https://github.com/zaiisao/MARDM/blob/8bd94808abca8f51a4dd8ee3bf0ee9566f65866f/README.md). The restored native training and sampling CLIs do not load PhysMARD deltas. **No new training is authorized by this audit.**
 
-This branch adds the validated contact posterior and contact-conditioned generator to MARDM, then composes the Scheme 1 physical and joint objectives. It preserves the original MARDM/AE and DiffMLPs pathways; it does not claim to eliminate foot sliding, jitter, or movement suppression.
+# Rethinking Diffusion for Text-Driven Human Motion Generation: Redundant Representations, Evaluation, and Masked Autoregression (CVPR 2025)
+![](./MARDM.png)
 
-## Components
+<p align="center">
+  <a href='https://arxiv.org/abs/2411.16575'>
+    <img src='https://img.shields.io/badge/Arxiv-2411.16575-A42C25?style=flat&logo=arXiv&logoColor=A42C25'>
+  </a>
+  <a href='https://arxiv.org/abs/2411.16575.pdf'>
+    <img src='https://img.shields.io/badge/Paper-PDF-yellow?style=flat&logo=arXiv&logoColor=yellow'>
+  </a>
+  <a href='https://neu-3dvi.github.io/MARDM/'>
+  <img src='https://img.shields.io/badge/Project-Page-orange?style=flat&logo=Google%20chrome&logoColor=orange'></a>
+  <a href='https://github.com/neu-vi/MARDM'>
+    <img src='https://img.shields.io/badge/GitHub-Code-black?style=flat&logo=github&logoColor=white'></a>
+  <a href="" target='_blank'>
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=neu-vi.MARDM&left_color=gray&right_color=blue">
+  </a>
+</p>
 
-- `models/foot_contact/`: anatomical foot geometry, physical likelihood, geometry posterior/population, seven-state Markov chain, posterior inference, deployment prior, and standalone P3 fit.
-- `models/contact_conditioning.py` and `models/MARDM.py`: P0 geometry/contact tokens and MAR cross-attention.
-- `models/PhysMARD.py`, `models/pidm_ddim.py`, `models/joint_objective.py`: differentiable Eq. 51 physical likelihood, PIDM DDIM clean estimate, and J0–J3 composition.
-- `train_MARDM.py`: original MARDM and P0 contact-conditioned native training.
-- `train_physmard.py`: shared J0–J3 training entry point.
-- `sample.py`: original generation plus explicit or text-sampled contact plans.
+<p align="center">
+<strong>Rethinking Diffusion for Text-Driven Human Motion Generation</strong></h1>
+   <p align="center">
+    <a href='https://cr8br0ze.github.io' target='_blank'>Zichong Meng</a>&emsp;
+    <a href='https://ymingxie.github.io/' target='_blank'>Yiming Xie</a>&emsp;
+    <a href='https://xiaogangpeng.github.io/' target='_blank'>Xiaogang Peng</a>&emsp;
+    <a href='https://show-han.github.io/' target='_blank'>Zeyu Han</a>&emsp;
+    <a href='https://jianghz.me/' target='_blank'>Huaizu Jiang</a>&emsp;
+    <br>
+    Northeastern University 
+    <br>
+    CVPR 2025
+  </p>
+</p>
 
-## Training
+### [NEW] [ACMDM](https://neu-vi.github.io/ACMDM/): Absolute Coordinates Are All We Need for Text-Driven Motion Generation
 
-Run from the repository root with the existing MARDM environment. Paths are supplied by the caller; no server paths are embedded in model code.
+### Official Simple & Minimalist PyTorch Implementation
 
-Original MARDM:
+## 📜 TODO List
+- [x] Release the clean codes for implementation.
+- [x] Release the evaluation codes and the pretrained models.
+- [x] Release the simple and minimalist version of codes for implementation.
+- [ ] Release updated version of AE weights and scripts
 
+## 📢 News
+- Will be releasing the updated version of AE weights with more support and scripts soon after cleaning the code.
+
+##  ⚙️ Getting Started
+<details>
+  
+### 1. Conda Environment
 ```bash
-python train_MARDM.py --name MARDM --dataset_name t2m --dataset_dir ./datasets --checkpoints_dir ./checkpoints
+conda env create -f environment.yml
+conda activate MARDM
+```
+We test our code on Python 3.10.13, PyTorch 2.2.0, and CUDA 12.1
+
+### 2. Models and Dependencies
+
+Due to the deactivation of the previous Google account, we have migrated all model files to [Hugging Face](https://huggingface.co/collections/cr8br0ze/mardm).
+
+#### Download Evaluation Models
+```bash
+rm -rf checkpoints
+mkdir checkpoints
+cd checkpoints
+mkdir t2m
+mkdir kit
+
+cd t2m
+echo -e "Downloading evaluation models for HumanML3D dataset"
+wget -c \
+  "https://huggingface.co/cr8br0ze/evaluators_humanml3d/resolve/main/evaluators_humanml3d.zip" \
+  -O evaluators_humanml3d.zip
+
+echo -e "Unzipping humanml3d evaluators"
+unzip evaluators_humanml3d.zip
+
+echo -e "Cleaning humanml3d evaluators zip"
+rm evaluators_humanml3d.zip
+
+cd ../kit/
+echo -e "Downloading pretrained models for KIT-ML dataset"
+wget -c \
+  "https://huggingface.co/cr8br0ze/evaluators_kit/resolve/main/evaluators_kit.zip" \
+  -O evaluators_kit.zip
+
+echo -e "Unzipping kit evaluators"
+unzip evaluators_kit.zip
+
+echo -e "Cleaning kit evaluators zip"
+rm evaluators_kit.zip
+
+cd ../../
 ```
 
-Fit the standalone contact posterior (P3 adaptation, `omega_weak=0`):
-
+#### Download GloVe
 ```bash
-python -m models.foot_contact.training.train --dataset-root ./datasets/HumanML3D --run-dir ./runs/p3 --device cuda:0 --weak-path-weight 0
+rm -rf glove
+echo -e "Downloading glove (in use only by the evaluators)"
+gdown --fuzzy https://drive.google.com/file/d/1cmXKUT31pqd7_XpJAiWEo1K81TMYHA5n/view?usp=sharing
+
+unzip glove.zip
+echo -e "Cleaning GloVe zip\n"
+rm glove.zip
+
+echo -e "Downloading done!"
 ```
 
-P0 native contact conditioning, initialized from a compatible MARDM checkpoint:
-
+#### Download Pre-trained Models
 ```bash
-python train_MARDM.py --name P0 --model MARDM-DDPM-XL --dataset_name t2m --dataset_dir ./datasets --checkpoints_dir ./checkpoints --contact-conditioning --contact-attention-mode aligned_local --prediction xstart --p3-checkpoint /path/to/p3.pt --init-checkpoint /path/to/mardm.tar
+cd checkpoints/t2m
+echo -e "Downloading pretrained models for HumanML3D dataset"
+wget -c \
+  "https://huggingface.co/cr8br0ze/MARDM_SiT_XL/resolve/main/MARDM_SiT_XL.zip" \
+  -O MARDM_SiT_XL.zip
+wget -c \
+  "https://huggingface.co/cr8br0ze/MARDM_DDPM_XL/resolve/main/MARDM_DDPM_XL.zip" \
+  -O MARDM_DDPM_XL.zip
+wget -c \
+  "https://huggingface.co/cr8br0ze/length_estimator/resolve/main/length_estimator.zip" \
+  -O length_estimator.zip
+wget -c \
+  "https://huggingface.co/cr8br0ze/AE_humanml3d/resolve/main/AE_humanml3d.zip" \
+  -O AE_humanml3d.zip
+echo -e "Unzipping"
+unzip MARDM_SiT_XL.zip
+unzip MARDM_DDPM_XL.zip
+unzip length_estimator.zip
+unzip AE_humanml3d.zip
+echo -e "Cleaning zips"
+rm MARDM_SiT_XL.zip
+rm MARDM_DDPM_XL.zip
+rm length_estimator.zip
+rm AE_humanml3d.zip
+
+cd ../../
 ```
 
-Joint physics training. Select `J0`, `J1`, `J2`, or `J3`; their objectives are A, A+B, A−C+D, and A+B−C+D:
+### 3. Obtain Data
+**You do not need to get data** if you only want to generate motions based on textual instructions.
+
+If you want to reproduce and evaluate our method, you can obtain both 
+**HumanML3D** and **KIT** following instructions in [HumanML3D](https://github.com/EricGuo5513/HumanML3D.git). By default, the data path is set to `./datasets`.
+
+For dataset Mean and Std, you are welcome to use the eval_mean,npy and eval_std,npy in the utils,
+or you can calculate based on your obtained dataset using:
+```
+python utils/cal_mean_std.py
+```
+</details>
+
+## 💻  Demo
+<details>
+
+### (a) Generate with single textual instruction
+```bash
+python sample.py --name MARDM_SiT_XL --text_prompt "A person is running on a treadmill."
+```
+### (b) Generate from a prompt file
+in a txt file, in each line, your input should be `<text description>#<motion length>`,
+you can push NA as motion length to let model determine the motion length
+(if there is **one** NA in file, all the others will be **NA** as well).
 
 ```bash
-python train_physmard.py --arm J3 --dataset-dir ./datasets --base-checkpoint /path/to/mardm_base.tar --p0-checkpoint /path/to/p0.pt --p3-checkpoint /path/to/p3.pt --ae-checkpoint /path/to/AE/latest.tar --output ./runs/J3 --device cuda:0
+python sample.py --name MARDM_SiT_XL --text_path ./text_prompt.txt
+```
+</details>
+
+## 🎆 Train Your Own MARDM models
+<details>
+
+### HumanML3D
+#### AE
+```bash
+python train_AE.py --name AE --dataset_name t2m --batch_size 256 --epoch 50 --lr_decay 0.05
+```
+#### MARDM
+```bash
+# MARDM SiT-based (best results)
+python train_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name t2m --batch_size 64 --ae_name AE
+# MARDM DDPM-based
+python train_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name t2m --batch_size 64 --ae_name AE
 ```
 
-`configs/physmard_j0.json` through `physmard_j3.json` record objective names and path slots. The trainer saves `latest.pt`; set `--updates` and `--batch-size` to control a run. Training requires CUDA and fails instead of silently falling back to CPU.
+### KIT-ML
+#### AE
+```bash
+python train_AE.py --name AE --dataset_name kit --batch_size 512 --epoch 50 --lr_decay 0.1
+```
+#### MARDM
+```bash
+# MARDM SiT-based (best results)
+python train_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name kit --batch_size 16 --ae_name AE --milestones 20000
+# MARDM DDPM-based
+python train_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name kit --batch_size 16 --ae_name AE --milestones 20000
+```
+</details>
 
-## Generation
+## 📖 Evaluate MARDM models
+<details>
 
-With a supplied contact plan JSON containing `geometry: [[...12 values...], ...]` and `contact_states: [[[...frames...], [...frames...]], ...]`:
+### HumanML3D
+#### AE
+```bash
+python evaluation_AE.py --name AE --dataset_name t2m
+```
+#### MARDM
+```bash
+# MARDM SiT-based (best results)
+python evaluation_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name t2m --cfg 4.5
+# MARDM DDPM-based
+python evaluation_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name t2m --cfg 4.5
+```
+### KIT-ML
+#### AE
+```bash
+python evaluation_AE.py --name AE --dataset_name kit
+```
+#### MARDM
+```bash
+# MARDM SiT-based (best results)
+python evaluation_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name kit --cfg 2.5
+# MARDM DDPM-based
+python evaluation_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name kit --cfg 2.5
+```
+</details>
+
+## 🎏 Temporal Editing
+<details>
 
 ```bash
-python sample.py --name PhysMARD --model MARDM-DDPM-XL --contact-conditioning --joint-checkpoint /path/to/joint.pt --base-checkpoint /path/to/mardm_base.tar --p0-checkpoint /path/to/p0.pt --contact-plan ./plan.json --text_prompt "a person walks forward" --motion_length 120 --cfg 4.5
+python edit.py --name MARDM_SiT_XL -msec 0.3,0.6 --text_prompt "A man dancing around." --source_motion 000612.npy
+```
+</details>
+
+## 🍀 Acknowledgments
+This code is standing on the shoulders of giants, we would like to thank the following contributors that our code is based on:.
+
+Our original raw implementation is heavily based on [T2M](https://github.com/EricGuo5513/text-to-motion),
+[T2M-GPT](https://github.com/Mael-zys/T2M-GPT), [MMM](https://github.com/exitudio/MMM) 
+and [MoMask](https://github.com/EricGuo5513/momask-codes).
+The Diffusion part is primarily based on [DDPM](https://github.com/hojonathanho/diffusion),
+[DiT](https://github.com/facebookresearch/DiT), [SiT](https://github.com/willisma/SiT),
+[MAR](https://github.com/LTH14/mar/), [HOI-Diff](https://github.com/neu-vi/HOI-Diff),
+[InterGen](https://github.com/tr3e/InterGen), [MDM](https://github.com/GuyTevet/motion-diffusion-model),
+[MLD](https://github.com/ChenFengYe/motion-latent-diffusion).
+
+For open sourced version, we decide to restructure (and some rewrite) for a simple and minimalist version of PyTorch code implementation
+that get rids of PyTorch Lighting implicit hooks, outer-space variable utilization and implicit argparse calls.
+We hope our minimalist version implementation can lead to better code comprehension and contribution to the motion generation community. Thank you.
+
+## 🤝 Citation
+If you find this repository useful for your work, please consider citing it as follows:
+```bibtex
+@article{meng2024rethinking,
+      title={Rethinking Diffusion for Text-Driven Human Motion Generation},
+      author={Meng, Zichong and Xie, Yiming and Peng, Xiaogang and Han, Zeyu and Jiang, Huaizu},
+      journal={arXiv preprint arXiv:2411.16575},
+      year={2024}
+    }
 ```
 
-Alternatively provide `--p3-checkpoint` and `--deployment-prior` instead of `--contact-plan` to sample geometry and plans from text. For a joint checkpoint containing a trained posterior, its geometry population and contact prior are used. Otherwise, the posterior's internal text-conditioned prior remains reserved for posterior inference and text-only deployment uses the separately distilled prior.
+## Star History
 
-For the original MARDM path, omit `--contact-conditioning` and use its regular `latest.tar` checkpoint. CFG and temperature retain the original sampler semantics.
-
-## Checkpoints and configs
-
-`configs/physmard_checkpoint_manifest.json` records the local J3 checkpoint, exact SHA-256, and P0/base/P3/AE dependencies. Checkpoint binaries remain outside Git. Existing P0 and P3 fingerprints are recorded in their corresponding config files. The J3 file stores trained raw/EMA deltas and posterior state; it requires the listed initializers to reconstruct the full model.
-
-## Limits
-
-- P3 is the label-free anatomically anchored adaptation; it is not an exact weak-supervised Eq. 86 implementation.
-- GeometryEncoder's one-frame velocity feature is empty and errors, matching the reference.
-- The posterior likelihood preserves the reference rule that counts any non-air self-transition as sticking, including sliding self-transitions. The generated-motion Eq. 51 likelihood instead marks only states 1, 3, and 5 as sticking.
-- The manuscript does not set a numeric KL floor; this implementation uses the campaign's 0.1 nat per foot.
-- GPU end-to-end smoke was unavailable in the current container because the NVIDIA driver/device is not visible. Focused CPU parity and mocked decoder-gradient checks are recorded in `IMPLEMENTATION_AUDIT.md`.
-
-## Source versions
-
-- Contact geometry/posterior and P0 conditioning: PhysMARD `d73fa6f8a5e02d381a1ba758a462132763aace31`.
-- Scheme 1 physics and J0–J3: PhysMARD `81f79751c82727d753ac532c9cec7a2c4c0ce9f9`.
-- PIDM DDIM helper: PhysicsInformedDiffusionModels `733aeb0fe8e56f8d1b3aaf9ff24f340438c20d9a`.
+[![Star History Chart](https://api.star-history.com/svg?repos=neu-vi/MARDM&type=Date)](https://star-history.com/#neu-vi/MARDM&Date)

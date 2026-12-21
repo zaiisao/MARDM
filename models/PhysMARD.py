@@ -36,9 +36,9 @@ class PhysMARD(MARDM):
         super().__init__(*args, **kwargs)
         if not self.contact_conditioning or self.DiffMLPs.prediction != "xstart":
             raise ValueError("PhysMARD requires contact conditioning and direct xstart DDPM")
-        if joint_objective not in ("separate_prediction_nll", "shared_prediction_regularized"):
+        if joint_objective not in ("separate_prediction_nll", "shared_prediction_regularized", "native_prediction_regularized"):
             raise ValueError("unknown joint objective")
-        if joint_objective == "shared_prediction_regularized" and (
+        if joint_objective in ("shared_prediction_regularized", "native_prediction_regularized") and (
             physics_coefficient is None or not math.isfinite(float(physics_coefficient)) or physics_coefficient < 0
         ):
             raise ValueError("shared objective requires an explicit calibrated coefficient")
@@ -83,6 +83,24 @@ class PhysMARD(MARDM):
     def forward_loss(self, latents, y, m_lens, *, decoder=None, mean=None, std=None,
                      geometry=None, contact_states=None, contact_calibration=None,
                      return_terms=False):
+        if getattr(self, "joint_objective", "separate_prediction_nll") == "native_prediction_regularized":
+            from models.upstream_aligned_objective import native_prediction_regularized
+            if self.diffusion_objective != "native" or self.conditioning_demanding_probability:
+                raise ValueError("native prediction regularization requires ordinary native DDPM loss")
+            coefficient = self.physics_coefficient
+            if decoder is None and coefficient != 0:
+                raise ValueError("nonzero physical coefficient requires a frozen differentiable decoder")
+            if coefficient != 0 and any(x is None for x in (
+                    mean, std, geometry, contact_states, contact_calibration)):
+                raise ValueError("physics requires fixed geometry, states and measured scales")
+            total, terms = native_prediction_regularized(
+                self, latents, y, m_lens, geometry, contact_states, decoder=decoder,
+                mean=mean, std=std, scales=contact_calibration, coefficient=coefficient)
+            metrics = {key: value.detach() for key, value in terms.items()
+                       if key in ("reconstruction", "physical", "height", "pitch", "velocity", "penetration")}
+            if return_terms:
+                return total, metrics, terms["reconstruction"], terms["physical"]
+            return total, metrics
         if getattr(self, "joint_objective", "separate_prediction_nll") == "shared_prediction_regularized" and decoder is not None:
             if any(x is None for x in (mean, std, geometry, contact_states, contact_calibration)):
                 raise ValueError("shared objective requires fixed geometry, states and scales")

@@ -232,7 +232,12 @@ class MARDM(nn.Module):
 
     def forward_loss(self, latents, y, m_lens, *, geometry=None, contact_states=None,
                      conditioning_demanding_probability=0.0,
-                     diffusion_objective='native', return_diagnostics=False):
+                     diffusion_objective='native', return_diagnostics=False,
+                     return_prediction=False):
+        if return_prediction and (diffusion_objective != 'native'
+                or conditioning_demanding_probability or return_diagnostics
+                or not isinstance(self.DiffMLPs, DiffMLPs_DDPM)):
+            raise ValueError('prediction capture is available only for ordinary native DDPM loss')
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -311,7 +316,15 @@ class MARDM(nn.Module):
         if diffusion_objective != 'native':
             raise ValueError(f'unknown diffusion objective {diffusion_objective!r}')
         if demanding is None:
-            loss = self.DiffMLPs(z=z, target=target, **({"s": direct} if direct is not None else {}))
+            kwargs = {"s": direct} if direct is not None else {}
+            if return_prediction:
+                loss, selected = self.DiffMLPs(z=z, target=target, return_prediction=True, **kwargs)
+                # Native repeat order is [replica, batch, motion token].
+                full = latents.detach().reshape(b*l, d).repeat(self.diffmlps_batch_mul, 1)
+                full = full.index_copy(0, mask.nonzero(as_tuple=True)[0], selected)
+                full = full.reshape(self.diffmlps_batch_mul, b, l, d).transpose(-1, -2)
+                return loss, full, sequence_mask, non_pad_mask
+            loss = self.DiffMLPs(z=z, target=target, **kwargs)
         else:
             if not hasattr(self.DiffMLPs, 'train_diffusion'):
                 raise ValueError('conditioning-demanding contexts require DDPM')

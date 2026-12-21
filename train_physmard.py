@@ -1,4 +1,4 @@
-"""Train one of the four reference Scheme 1 PhysMARD objectives."""
+"""Historical Scheme 1 J0–J3 replay trainer (not the upstream-aligned profile)."""
 import argparse
 import copy
 import hashlib
@@ -136,6 +136,7 @@ def motion_feet(motion, lengths, mean, std):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--arm', choices=('J0', 'J1', 'J2', 'J3'), required=True)
+    p.add_argument('--historical-replay', action='store_true', help='Explicit opt-in to retired J0–J3 training semantics')
     p.add_argument('--dataset-dir', required=True)
     p.add_argument('--checkpoints-dir', default='./checkpoints')
     p.add_argument('--base-checkpoint')
@@ -162,6 +163,8 @@ def main():
     p.add_argument('--num-workers', type=int, default=4)
     p.add_argument('--diagnostics-every', type=int, default=100)
     args = p.parse_args()
+    if not args.historical_replay:
+        p.error('retired trainer; the upstream-aligned profile exposes a loss only, not an approved training runner')
     if args.profile:
         if args.arm != 'J1' or args.representation != 'ric':
             p.error('the frozen direct profile supports only J1 with RIC')

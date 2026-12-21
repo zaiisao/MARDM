@@ -9,7 +9,6 @@ from models.MARDM import MARDM_models
 from utils.evaluators import Evaluators
 from utils.datasets import Text2MotionDataset, collate_fn
 from utils.eval_utils import evaluation_mardm
-from utils.motion_representation import MotionRepresentation, verify_representation_manifest
 import argparse
 
 def main(args):
@@ -56,12 +55,6 @@ def main(args):
     ae_path = args.ae_checkpoint or pjoin(args.checkpoints_dir, args.dataset_name, args.ae_name, 'model',
                             'latest.tar' if args.dataset_name == 't2m' else 'net_best_fid.tar')
     generator_path = args.generator_checkpoint or pjoin(model_dir, 'latest.tar')
-    if args.representation == 'cawd':
-        if args.dataset_name != 't2m' or not args.cawd_stats or not args.representation_manifest:
-            raise ValueError('CAWD requires t2m, stats and a representation manifest')
-        verify_representation_manifest(args.representation_manifest, 'cawd',
-            {'ae': ae_path, 'base': generator_path, 'stats': args.cawd_stats})
-    representation = MotionRepresentation(args.representation, args.cawd_stats)
     ckpt = torch.load(ae_path, map_location='cpu')
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
@@ -104,7 +97,7 @@ def main(args):
                 best_div=best_div, best_top1=best_top1, best_top2=best_top2, best_top3=best_top3,
                 best_matching=best_matching, eval_wrapper=eval_wrapper, device=device, train_mean=mean, train_std=std,
                 time_steps=args.time_steps, cond_scale=args.cfg, temperature=args.temperature, cal_mm=args.cal_mm,
-                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder, representation=representation)
+                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder)
         fid.append(best_fid)
         div.append(best_div)
         top1.append(best_top1)
@@ -141,9 +134,6 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--name', type=str, default='MARDM')
-    parser.add_argument('--representation', choices=('ric','cawd'), default='ric')
-    parser.add_argument('--cawd-stats')
-    parser.add_argument('--representation-manifest')
     parser.add_argument('--ae-checkpoint')
     parser.add_argument('--generator-checkpoint')
     parser.add_argument('--prediction', choices=('epsilon','xstart'), default='epsilon')
