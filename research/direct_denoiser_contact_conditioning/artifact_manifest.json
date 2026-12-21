@@ -1,0 +1,141 @@
+{
+  "files": [
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/paired_current.npz",
+      "bytes": 27649780,
+      "sha256": "6f80bbc71428e19522d94cd92af3e023baa178a1b1eeefdfcf2800889f2bffe4"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/projection_00100.pt",
+      "bytes": 1206616,
+      "sha256": "30d6846af35c7f69904dbf25a5256fc68a68ce89ac15b71d6a0c51548bd0b057"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/projection_00500.pt",
+      "bytes": 1206616,
+      "sha256": "cfcb542842a9196fdf1861767bb67f827c0b4fd1202ba3900449d1699f717a96"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/projection_01000.pt",
+      "bytes": 1206616,
+      "sha256": "3f2156fce91c74bb5ea7f9e7c4cce1136621fb11a48dd081fa1d14f6f250ac1b"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/projection_02000.pt",
+      "bytes": 1206616,
+      "sha256": "7251d0433a0131582192607e891a6dbe84feed49b39b011355672f4743c5c0d7"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_00000_000.npz",
+      "bytes": 299408,
+      "sha256": "3696543ae32c473c874ce14e05ab9cecf533ddcc355d816bac3439dc1324ceeb"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_00000_004.npz",
+      "bytes": 309492,
+      "sha256": "a827ed7f02cb9504cf9847212bb2a3f240fe0f941490e28835dbeb73133218a5"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_00000_008.npz",
+      "bytes": 158160,
+      "sha256": "89cc2aac7b053a32ea4f5da50f9c363e502482bce69386da91b556c8b581970c"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_000.npz",
+      "bytes": 299734,
+      "sha256": "b4badecc5adb85bab26294c0f99419b500d357647a51202ab8d79837c4774cab"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_004.npz",
+      "bytes": 307130,
+      "sha256": "f83097ecbe913d3f32fcd8a9fd5a83b96609fab043af2f9c3e44f46beff332a7"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_008.npz",
+      "bytes": 157760,
+      "sha256": "0e19c389406720171fd6bcd991987bd60050bd86182e2acf788f1ec79f7a720f"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_012.npz",
+      "bytes": 169385,
+      "sha256": "35e47c00ea3c3b4f942ae00c274d918064b546a47e19b36dac5f07fddd3cec1d"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_016.npz",
+      "bytes": 243913,
+      "sha256": "f039d94a99abc0da5e6e3e7607aa2ca3c2ed2c9b13d406c78b21bea7b7bc4869"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_020.npz",
+      "bytes": 265538,
+      "sha256": "96d7d5415b9ff54fc30a66b1c3070a6a32be36d54d5fae674ddc79170573925e"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_024.npz",
+      "bytes": 275469,
+      "sha256": "7d3291670e1103966e7c319dbf8cd217db8f1d8acb97936e94e94856a02cac92"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_028.npz",
+      "bytes": 277479,
+      "sha256": "e4db285c2cc32d77bd3c358412973cb42f9a01f77b165c4674d9e5b8b1c1901d"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_032.npz",
+      "bytes": 293753,
+      "sha256": "a5ed9d8a96499846d346140b69a379bd32953e4c21ab559988d6b12b56c58e90"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_036.npz",
+      "bytes": 256327,
+      "sha256": "f5f3009dd6c173f9b1eb479ba3067625caaf1a66345f679c90bd877406d073a4"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_040.npz",
+      "bytes": 258978,
+      "sha256": "ba70c2394d52ef70a2b87127beafb72df3a3a4d6b249efad9ec997a371c28246"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/generation/step_02000_044.npz",
+      "bytes": 188050,
+      "sha256": "fb8d9ea7bc842b72f5596bd6a7c90a861a5640e0225a1078741751a3e8f5b93b"
+    },
+    {
+      "path": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_train.npz",
+      "bytes": 46831240,
+      "sha256": "ede1c9f0f093aa89e3d298abf359ba2064e3f364c6f86a9cde74cf016d9939ef"
+    },
+    {
+      "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+      "bytes": 1226655159,
+      "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+    },
+    {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "bytes": 226090326,
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "bytes": 4863641846,
+      "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+      "bytes": 220103532,
+      "sha256": "ce82a5640218015639f524bad4da739a49935ea8087adb4c62bde0ee46e4cc6a"
+    },
+    {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+      "bytes": 13255913,
+      "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+    },
+    {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+      "bytes": 13255913,
+      "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+    }
+  ],
+  "dependencies": "MARDM environment, HumanML3D raw motions and cached text embeddings; frozen AE, generator, Arm C and historical paired cache",
+  "generation": "world-coordinate correct-plan arrays; baseline first three batches, candidate all batches; GIFs in figures"
+}

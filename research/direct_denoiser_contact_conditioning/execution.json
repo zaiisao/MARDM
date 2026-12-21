@@ -1,0 +1,13 @@
+{
+  "training_gpu": "host GPU 2, NVIDIA RTX A6000, exposed as cuda:0",
+  "evaluation_gpus": {
+    "baseline": "host GPU 0",
+    "candidate": "host GPU 2",
+    "feasible_and_render": "host GPU 0"
+  },
+  "environment": "/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python",
+  "tests": "2 passed",
+  "base_commit": "1194c31",
+  "checkpoint_selection": "Original reconstruction-only step_10000.pt EMA; final 2000 updates selected in advance",
+  "physical_training": false
+}

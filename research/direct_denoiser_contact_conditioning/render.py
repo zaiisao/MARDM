@@ -1,6 +1,6 @@
 """Render preselected caption-category examples with matched native baseline."""
 from research.direct_denoiser_contact_conditioning.evaluate import *
-import re
+import re,time
 from research.full_dataset_contact_diffusion_recovery.evaluate import PAT
 import matplotlib
 matplotlib.use('Agg')
@@ -25,7 +25,11 @@ def main():
         lat=m.generate(txt,l,18,1.,geometry=g,contact_states=st,initial_priorities=priorities)
         base=world(decode(ae,lat.transpose(1,2),l),mu,sd).cpu().numpy()
         ref=world((raw-mu)/sd,mu,sd).cpu().numpy()
-        cand=np.load(STORE/'generation'/f'step_02000_{start:03d}.npz')['world']
+        candidate_path=STORE/'generation'/f'step_02000_{start:03d}.npz'
+        for _ in range(120):
+            if candidate_path.exists():break
+            time.sleep(5)
+        cand=np.load(candidate_path)['world']
         for i in ids:
             if i//4*4!=start:continue
             j=i-start;L=int(lens[j]);motions=[ref[j,:L],base[j,:L],cand[j,:L]]

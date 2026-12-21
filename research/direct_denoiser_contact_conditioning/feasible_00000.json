@@ -1,0 +1,102 @@
+[
+  {
+    "source": "010390",
+    "mode": "reversed",
+    "directional": 0.0
+  },
+  {
+    "source": "011754",
+    "mode": "reversed",
+    "directional": 0.1666666716337204
+  },
+  {
+    "source": "004387",
+    "mode": "reversed",
+    "directional": 0.1304347813129425
+  },
+  {
+    "source": "007960",
+    "mode": "reversed",
+    "directional": 0.3222222328186035
+  },
+  {
+    "source": "010390",
+    "mode": "mirrored",
+    "directional": 0.0
+  },
+  {
+    "source": "011754",
+    "mode": "mirrored",
+    "directional": 0.0
+  },
+  {
+    "source": "004387",
+    "mode": "mirrored",
+    "directional": 0.0
+  },
+  {
+    "source": "007960",
+    "mode": "mirrored",
+    "directional": 0.0
+  },
+  {
+    "source": "014437",
+    "mode": "reversed",
+    "directional": 0.2857142984867096
+  },
+  {
+    "source": "014047",
+    "mode": "reversed",
+    "directional": 0.14361701905727386
+  },
+  {
+    "source": "012193",
+    "mode": "reversed",
+    "directional": null
+  },
+  {
+    "source": "012471",
+    "mode": "reversed",
+    "directional": null
+  },
+  {
+    "source": "014437",
+    "mode": "mirrored",
+    "directional": null
+  },
+  {
+    "source": "014047",
+    "mode": "mirrored",
+    "directional": 0.0
+  },
+  {
+    "source": "012193",
+    "mode": "mirrored",
+    "directional": null
+  },
+  {
+    "source": "012471",
+    "mode": "mirrored",
+    "directional": null
+  },
+  {
+    "source": "012998",
+    "mode": "reversed",
+    "directional": -0.010204081423580647
+  },
+  {
+    "source": "009165",
+    "mode": "reversed",
+    "directional": -0.025641025975346565
+  },
+  {
+    "source": "012998",
+    "mode": "mirrored",
+    "directional": 0.0
+  },
+  {
+    "source": "009165",
+    "mode": "mirrored",
+    "directional": 0.0
+  }
+]

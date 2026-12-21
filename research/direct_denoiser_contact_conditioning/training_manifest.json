@@ -1,0 +1,31 @@
+{
+  "config": {
+    "seed": 2026122102,
+    "updates": 2000,
+    "native_batch": 16,
+    "pair_batch": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "clip": 1.0,
+    "milestones": [
+      100,
+      500,
+      1000,
+      2000
+    ],
+    "baseline": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+    "device": "cuda:0",
+    "objective": "native xstart feature MSE + calibrated paired difference MSE",
+    "trainable": "diffusion net contact_embed.weight only"
+  },
+  "coefficient": 0.17222657054662704,
+  "updates": 2000,
+  "native_pool_pairs": 56284,
+  "native_unique_pairs": 24391,
+  "native_unique_sources": 9054,
+  "paired_pool": 117,
+  "paired_unique": 117,
+  "baseline_sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607",
+  "elapsed_seconds": 323.63664984703064,
+  "device": "NVIDIA RTX A6000"
+}
