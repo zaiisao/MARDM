@@ -1,0 +1,907 @@
+{
+  "source_cache": "/disk3/jaehoon/component_repair_loop_20261220/paired_local_train.npz",
+  "source_cache_sha256": "ede1c9f0f093aa89e3d298abf359ba2064e3f364c6f86a9cde74cf016d9939ef",
+  "checks": [
+    {
+      "source": "010772",
+      "accepted": true,
+      "changed": 47,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009240",
+      "accepted": true,
+      "changed": 71,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004251",
+      "accepted": true,
+      "changed": 32,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004572",
+      "accepted": true,
+      "changed": 11,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009386",
+      "accepted": true,
+      "changed": 31,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002554",
+      "accepted": true,
+      "changed": 39,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011571",
+      "accepted": true,
+      "changed": 8,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007505",
+      "accepted": true,
+      "changed": 11,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009949",
+      "accepted": false,
+      "changed": 38,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003231",
+      "accepted": true,
+      "changed": 56,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003632",
+      "accepted": true,
+      "changed": 73,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007735",
+      "accepted": true,
+      "changed": 24,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000933",
+      "accepted": true,
+      "changed": 56,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007664",
+      "accepted": true,
+      "changed": 42,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "005499",
+      "accepted": true,
+      "changed": 28,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001346",
+      "accepted": true,
+      "changed": 102,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003513",
+      "accepted": true,
+      "changed": 46,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003103",
+      "accepted": true,
+      "changed": 44,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001925",
+      "accepted": true,
+      "changed": 9,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013217",
+      "accepted": true,
+      "changed": 22,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011700",
+      "accepted": true,
+      "changed": 60,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003609",
+      "accepted": false,
+      "changed": 0,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003562",
+      "accepted": true,
+      "changed": 16,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010326",
+      "accepted": true,
+      "changed": 78,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000935",
+      "accepted": false,
+      "changed": 2,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004381",
+      "accepted": true,
+      "changed": 14,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006656",
+      "accepted": true,
+      "changed": 42,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000878",
+      "accepted": true,
+      "changed": 20,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001180",
+      "accepted": true,
+      "changed": 40,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001947",
+      "accepted": true,
+      "changed": 19,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013751",
+      "accepted": true,
+      "changed": 17,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011544",
+      "accepted": true,
+      "changed": 63,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004005",
+      "accepted": true,
+      "changed": 102,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "008992",
+      "accepted": true,
+      "changed": 25,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010649",
+      "accepted": true,
+      "changed": 23,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000256",
+      "accepted": true,
+      "changed": 15,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006350",
+      "accepted": true,
+      "changed": 30,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004497",
+      "accepted": true,
+      "changed": 64,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011537",
+      "accepted": true,
+      "changed": 20,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014507",
+      "accepted": true,
+      "changed": 52,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006660",
+      "accepted": false,
+      "changed": 0,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013092",
+      "accepted": true,
+      "changed": 17,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "012629",
+      "accepted": true,
+      "changed": 44,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004748",
+      "accepted": true,
+      "changed": 26,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000604",
+      "accepted": true,
+      "changed": 73,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013231",
+      "accepted": false,
+      "changed": 3,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000386",
+      "accepted": false,
+      "changed": 3,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002861",
+      "accepted": true,
+      "changed": 64,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000691",
+      "accepted": true,
+      "changed": 40,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014239",
+      "accepted": true,
+      "changed": 36,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000509",
+      "accepted": true,
+      "changed": 81,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007670",
+      "accepted": true,
+      "changed": 20,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006785",
+      "accepted": true,
+      "changed": 11,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007601",
+      "accepted": true,
+      "changed": 30,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "012248",
+      "accepted": true,
+      "changed": 110,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010485",
+      "accepted": false,
+      "changed": 2,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006131",
+      "accepted": false,
+      "changed": 2,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013298",
+      "accepted": true,
+      "changed": 29,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "012146",
+      "accepted": true,
+      "changed": 48,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011650",
+      "accepted": true,
+      "changed": 24,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014590",
+      "accepted": false,
+      "changed": 1,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010663",
+      "accepted": true,
+      "changed": 67,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010932",
+      "accepted": true,
+      "changed": 67,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004335",
+      "accepted": true,
+      "changed": 55,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010977",
+      "accepted": true,
+      "changed": 44,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "012058",
+      "accepted": true,
+      "changed": 19,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003627",
+      "accepted": true,
+      "changed": 57,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006032",
+      "accepted": false,
+      "changed": 0,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "005931",
+      "accepted": true,
+      "changed": 21,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001883",
+      "accepted": true,
+      "changed": 53,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009205",
+      "accepted": true,
+      "changed": 7,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007546",
+      "accepted": true,
+      "changed": 28,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002790",
+      "accepted": true,
+      "changed": 45,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007385",
+      "accepted": true,
+      "changed": 44,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011744",
+      "accepted": true,
+      "changed": 59,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002487",
+      "accepted": true,
+      "changed": 7,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000120",
+      "accepted": true,
+      "changed": 24,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014519",
+      "accepted": true,
+      "changed": 17,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014440",
+      "accepted": false,
+      "changed": 42,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000663",
+      "accepted": true,
+      "changed": 27,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002505",
+      "accepted": false,
+      "changed": 0,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009271",
+      "accepted": true,
+      "changed": 39,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006374",
+      "accepted": true,
+      "changed": 4,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013706",
+      "accepted": true,
+      "changed": 69,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "008852",
+      "accepted": true,
+      "changed": 66,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006408",
+      "accepted": true,
+      "changed": 11,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006218",
+      "accepted": true,
+      "changed": 81,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009534",
+      "accepted": true,
+      "changed": 56,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006398",
+      "accepted": true,
+      "changed": 63,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002570",
+      "accepted": true,
+      "changed": 37,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011283",
+      "accepted": true,
+      "changed": 11,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000671",
+      "accepted": true,
+      "changed": 56,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007073",
+      "accepted": true,
+      "changed": 51,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007100",
+      "accepted": true,
+      "changed": 7,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001521",
+      "accepted": true,
+      "changed": 12,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006081",
+      "accepted": true,
+      "changed": 18,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007271",
+      "accepted": true,
+      "changed": 41,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010081",
+      "accepted": true,
+      "changed": 36,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011235",
+      "accepted": true,
+      "changed": 26,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "005730",
+      "accepted": true,
+      "changed": 24,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002857",
+      "accepted": true,
+      "changed": 19,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000561",
+      "accepted": true,
+      "changed": 35,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002467",
+      "accepted": true,
+      "changed": 57,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002498",
+      "accepted": true,
+      "changed": 18,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000846",
+      "accepted": true,
+      "changed": 63,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009257",
+      "accepted": true,
+      "changed": 6,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007335",
+      "accepted": true,
+      "changed": 80,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001573",
+      "accepted": true,
+      "changed": 24,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010218",
+      "accepted": true,
+      "changed": 11,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009701",
+      "accepted": true,
+      "changed": 37,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014386",
+      "accepted": true,
+      "changed": 32,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "004837",
+      "accepted": true,
+      "changed": 40,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "003949",
+      "accepted": true,
+      "changed": 60,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009502",
+      "accepted": true,
+      "changed": 17,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "011485",
+      "accepted": true,
+      "changed": 67,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013677",
+      "accepted": true,
+      "changed": 32,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006893",
+      "accepted": true,
+      "changed": 19,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013501",
+      "accepted": true,
+      "changed": 18,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "001972",
+      "accepted": true,
+      "changed": 104,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006274",
+      "accepted": true,
+      "changed": 76,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "009827",
+      "accepted": true,
+      "changed": 51,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "007816",
+      "accepted": true,
+      "changed": 54,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002727",
+      "accepted": true,
+      "changed": 33,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "006285",
+      "accepted": true,
+      "changed": 61,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "002115",
+      "accepted": true,
+      "changed": 48,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "010811",
+      "accepted": true,
+      "changed": 52,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "014135",
+      "accepted": true,
+      "changed": 13,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "000200",
+      "accepted": false,
+      "changed": 0,
+      "context_max_error": 0.0
+    },
+    {
+      "source": "013903",
+      "accepted": true,
+      "changed": 8,
+      "context_max_error": 0.00014644861221313477
+    },
+    {
+      "source": "008713",
+      "accepted": true,
+      "changed": 50,
+      "context_max_error": 0.00014644861221313477
+    }
+  ],
+  "accepted_sources": [
+    "010772",
+    "009240",
+    "004251",
+    "004572",
+    "009386",
+    "002554",
+    "011571",
+    "007505",
+    "003231",
+    "003632",
+    "007735",
+    "000933",
+    "007664",
+    "005499",
+    "001346",
+    "003513",
+    "003103",
+    "001925",
+    "013217",
+    "011700",
+    "003562",
+    "010326",
+    "004381",
+    "006656",
+    "000878",
+    "001180",
+    "001947",
+    "013751",
+    "011544",
+    "004005",
+    "008992",
+    "010649",
+    "000256",
+    "006350",
+    "004497",
+    "011537",
+    "014507",
+    "013092",
+    "012629",
+    "004748",
+    "000604",
+    "002861",
+    "000691",
+    "014239",
+    "000509",
+    "007670",
+    "006785",
+    "007601",
+    "012248",
+    "013298",
+    "012146",
+    "011650",
+    "010663",
+    "010932",
+    "004335",
+    "010977",
+    "012058",
+    "003627",
+    "005931",
+    "001883",
+    "009205",
+    "007546",
+    "002790",
+    "007385",
+    "011744",
+    "002487",
+    "000120",
+    "014519",
+    "000663",
+    "009271",
+    "006374",
+    "013706",
+    "008852",
+    "006408",
+    "006218",
+    "009534",
+    "006398",
+    "002570",
+    "011283",
+    "000671",
+    "007073",
+    "007100",
+    "001521",
+    "006081",
+    "007271",
+    "010081",
+    "011235",
+    "005730",
+    "002857",
+    "000561",
+    "002467",
+    "002498",
+    "000846",
+    "009257",
+    "007335",
+    "001573",
+    "010218",
+    "009701",
+    "014386",
+    "004837",
+    "003949",
+    "009502",
+    "011485",
+    "013677",
+    "006893",
+    "013501",
+    "001972",
+    "006274",
+    "009827",
+    "007816",
+    "002727",
+    "006285",
+    "002115",
+    "010811",
+    "014135",
+    "013903",
+    "008713"
+  ],
+  "targets": "Historical local retiming, same frozen AE; current Arm C posterior sampled and warped identically",
+  "screening": "binary state change >=4 frames; decoded sticking <= ref+max(5 cm/s,10%); root travel >=90%; mean penetration <=ref+1 cm"
+}

@@ -56,11 +56,13 @@ class DiffMLPs_DDPM(nn.Module):
             use_kl=use_kl, predict_xstart=predict_xstart,
         )
 
-    def forward(self, target, z, mask=None, t=None):
+    def forward(self, target, z, mask=None, t=None, s=None):
         if t is None:
             t = torch.randint(0, self.train_diffusion.num_timesteps,
                               (target.shape[0],), device=target.device)
         model_kwargs = dict(c=z)
+        if s is not None:
+            model_kwargs["s"] = s
         loss_dict = self.train_diffusion.training_losses(self.net, target, t, model_kwargs)
         loss = loss_dict["loss"]
         if mask is not None:
@@ -109,7 +111,7 @@ class DiffMLPs_DDPM(nn.Module):
             model_pred_mode='x0' if self.prediction == 'xstart' else 'eps',
         )
 
-    def sample(self, z, temperature=1.0, cfg=1.0):
+    def sample(self, z, temperature=1.0, cfg=1.0, s=None):
         device = z.device
         if not cfg == 1.0:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
@@ -120,6 +122,9 @@ class DiffMLPs_DDPM(nn.Module):
             noise = torch.randn(z.shape[0], self.in_channels).to(device)
             model_kwargs = dict(c=z)
             sample_fn = self.net.forward
+
+        if s is not None:
+            model_kwargs["s"] = s
 
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
             sample_fn, noise.shape, noise, clip_denoised=False, model_kwargs=model_kwargs, progress=False,
@@ -306,6 +311,7 @@ class SimpleMLPAdaLN(nn.Module):
 
         self.time_embed = TimestepEmbedder(model_channels)
         self.cond_embed = nn.Linear(z_channels, model_channels)
+        self.contact_embed = None
 
         self.input_proj = nn.Linear(in_channels, model_channels)
 
@@ -343,7 +349,15 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.constant_(self.final_layer.linear.weight, 0)
         nn.init.constant_(self.final_layer.linear.bias, 0)
 
-    def forward(self, x, t, c):
+    def enable_direct_contact(self):
+        """Add a zero-initialized ordered-contact projection."""
+        if self.contact_embed is not None:
+            raise RuntimeError("direct contact already enabled")
+        self.contact_embed = nn.Linear(56, self.model_channels, bias=False).to(self.cond_embed.weight)
+        nn.init.zeros_(self.contact_embed.weight)
+        return self.contact_embed
+
+    def forward(self, x, t, c, s=None):
         """
         Apply the model to an input batch.
         :param x: an [N x C x ...] Tensor of inputs.
@@ -356,6 +370,10 @@ class SimpleMLPAdaLN(nn.Module):
         c = self.cond_embed(c)
 
         y = t + c
+        if s is not None:
+            if self.contact_embed is None:
+                raise ValueError("direct contact projection is not enabled")
+            y = y + self.contact_embed(s)
 
         if self.grad_checkpointing and not torch.jit.is_scripting():
             for block in self.res_blocks:
@@ -366,10 +384,10 @@ class SimpleMLPAdaLN(nn.Module):
 
         return self.final_layer(x, y)
 
-    def forward_with_cfg(self, x, t, c, cfg_scale):
+    def forward_with_cfg(self, x, t, c, cfg_scale, s=None):
         half = x[: len(x) // 2]
         combined = torch.cat([half, half], dim=0)
-        model_out = self.forward(combined, t, c)
+        model_out = self.forward(combined, t, c, s=s)
         eps, rest = model_out[:, :self.in_channels], model_out[:, self.in_channels:]
         cond_eps, uncond_eps = torch.split(eps, len(eps) // 2, dim=0)
         half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)

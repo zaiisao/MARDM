@@ -1,0 +1,22 @@
+{
+  "hypothesis": "A direct ordered contact projection improves physical execution in native generation beyond the matched step-10000 EMA baseline.",
+  "training": "Only zero-initialized bias-free 56-to-MLP projection; native xstart MSE plus paired difference MSE, one train-only gradient-ratio calibration; no physical likelihood.",
+  "seed": 2026122102,
+  "updates": 2000,
+  "milestones": [100, 500, 1000, 2000],
+  "confirmation": "Fixed source-disjoint official validation sources; paired source bootstrap 2000 draws, seed 2026122104. Historical panels are excluded where recorded.",
+  "primary": {
+    "event_f1_delta_min": 0.05,
+    "event_f1_ci_lower_above": 0,
+    "timing_response_delta_min": 0.05,
+    "timing_response_ci_lower_above": 0,
+    "side_response_delta_min": 0.02,
+    "stick_speed_delta_max_cm_s": 0,
+    "penetration_delta_max_cm": 1,
+    "movement_reference_error_relative_increase_max": 0.1,
+    "text_cosine_delta_min": -0.03
+  },
+  "decision": "All primary criteria must pass for support. Report individual failures and unavailable metrics. Movement error is absolute deviation from recorded root travel and swing speed; increased movement alone does not pass.",
+  "controls": "Correct, shifted, side-swapped, state absent and sliding/sticking swap; matched native sampling random streams. Edited plans may be incompatible with recorded targets.",
+  "limitations": "Posterior paths are model-relative, not independent contact truth. Shift and side swaps are counterfactual interventions, not necessarily feasible for the recorded text."
+}

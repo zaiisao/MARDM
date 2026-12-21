@@ -119,3 +119,12 @@ def load_contact_conditioning_checkpoint(model, checkpoint, variant="ema"):
         raise ValueError("P0 checkpoint contains no model parameters")
     missing = model.load_state_dict(state, strict=False).missing_keys
     return {"loaded_keys": tuple(sorted(state)), "missing_keys": tuple(missing), "variant": variant}
+
+def ordered_contact_features(states, valid):
+    """Ordered [batch, token, foot, frame, state] features, zero on padding."""
+    b, l = valid.shape
+    if states.shape != (b, 2, 4*l):
+        raise ValueError("states must have shape [B,2,4*L]")
+    features = torch.nn.functional.one_hot(states.long(), 7)
+    features = features.reshape(b, 2, l, 4, 7).permute(0, 2, 1, 3, 4)
+    return features.reshape(b, l, 56).float().masked_fill(~valid[..., None], 0)

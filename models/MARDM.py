@@ -9,7 +9,7 @@ from timm.models.vision_transformer import Mlp
 from models.DiffMLPs import DiffMLPs_DDPM, DiffMLPs_models
 from utils.eval_utils import eval_decorator
 from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, cosine_schedule
-from models.contact_conditioning import ContactConditioning, ContactCrossAttention
+from models.contact_conditioning import ContactConditioning, ContactCrossAttention, ordered_contact_features
 
 
 def sample_training_mask(m_lens, token_count, *, rand_time=None, priorities=None,
@@ -185,6 +185,11 @@ class MARDM(nn.Module):
             raise ValueError('geometry and contact_states require contact_conditioning=True, together')
         return self.contact_adapter(geometry, contact_states, padding_mask.shape[1], ~padding_mask)
 
+    def direct_contact(self, states, padding_mask):
+        if states is None or getattr(self.DiffMLPs.net, 'contact_embed', None) is None:
+            return None
+        return ordered_contact_features(states, ~padding_mask)
+
     def forward(self, latents, cond, padding_mask, force_mask=False, mask=None, contact=None,
                 trace_callback=None):
         cond = self.mask_cond(cond, force_mask=force_mask)
@@ -270,6 +275,9 @@ class MARDM(nn.Module):
         sequence_ids = sequence_ids.repeat(self.diffmlps_batch_mul)[mask]
         target = target[mask]
         z = z[mask]
+        direct = self.direct_contact(contact_states, ~non_pad_mask)
+        if direct is not None:
+            direct = direct.reshape(b*l, 56).repeat(self.diffmlps_batch_mul, 1)[mask]
         if diffusion_objective == 'nelbo':
             if not isinstance(self.DiffMLPs, DiffMLPs_DDPM) or demanding is not None:
                 raise ValueError('the NELBO objective requires ordinary DDPM token masking')
@@ -280,7 +288,7 @@ class MARDM(nn.Module):
         if diffusion_objective != 'native':
             raise ValueError(f'unknown diffusion objective {diffusion_objective!r}')
         if demanding is None:
-            loss = self.DiffMLPs(z=z, target=target)
+            loss = self.DiffMLPs(z=z, target=target, s=direct) if direct is not None else self.DiffMLPs(z=z, target=target)
         else:
             if not hasattr(self.DiffMLPs, 'train_diffusion'):
                 raise ValueError('conditioning-demanding contexts require DDPM')
@@ -289,11 +297,11 @@ class MARDM(nn.Module):
             demanding_t = torch.randint(n_steps // 2, n_steps, (b, l), device=device)
             token_t = torch.where(demanding[:, None], demanding_t, ordinary_t)[sequence_mask]
             token_t = token_t.repeat(self.diffmlps_batch_mul)
-            loss = self.DiffMLPs(z=z, target=target, t=token_t)
+            loss = self.DiffMLPs(z=z, target=target, t=token_t, s=direct) if direct is not None else self.DiffMLPs(z=z, target=target, t=token_t)
 
         return loss
 
-    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1, contact=None):
+    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1, contact=None, direct_s=None):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -311,7 +319,15 @@ class MARDM(nn.Module):
             mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
+        if direct_s is not None:
+            if do_cfg:
+                direct_s = torch.cat([direct_s, direct_s], dim=0)
+            direct_s = direct_s.reshape(b*l, 56)
+            if mask is not None:
+                direct_s = direct_s[mask2.reshape(-1)]
+            output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1, s=direct_s)
+        else:
+            output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
         if do_cfg:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
@@ -358,6 +374,7 @@ class MARDM(nn.Module):
                 cond_vector, m_lens, 4 * l
             )
         contact = self.contact_tokens(geometry, contact_states, padding_mask)
+        direct_s = self.direct_contact(contact_states, padding_mask)
 
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(b, l, self.ae_dim).to(device),
                           self.mask_latent.repeat(b, l, 1))
@@ -380,7 +397,7 @@ class MARDM(nn.Module):
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask,
                                                   hard_pseudo_reorder=hard_pseudo_reorder,
-                                                  temperature=temperature, contact=contact)
+                                                  temperature=temperature, contact=contact, direct_s=direct_s)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
@@ -427,6 +444,7 @@ class MARDM(nn.Module):
                 cond_vector, m_lens, 4 * l
             )
         contact = self.contact_tokens(geometry, contact_states, padding_mask)
+        direct_s = self.direct_contact(contact_states, padding_mask)
 
         if edit_mask == None:
             mask_free = True
@@ -473,7 +491,7 @@ class MARDM(nn.Module):
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask,
                                                   hard_pseudo_reorder=hard_pseudo_reorder,
-                                                  temperature=temperature, contact=contact)
+                                                  temperature=temperature, contact=contact, direct_s=direct_s)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
