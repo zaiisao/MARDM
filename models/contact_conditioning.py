@@ -22,6 +22,17 @@ class ContactConditioning(nn.Module):
         nn.init.zeros_(self.ordered_state_projection.weight)
         nn.init.zeros_(self.ordered_state_projection.bias)
 
+    def geometry_tokens(self, geometry):
+        """Encode geometry independently of the contact sequence."""
+        if geometry.ndim != 2 or geometry.shape[1] != 12:
+            raise ValueError("geometry must have shape [B, 12]")
+        batch = geometry.shape[0]
+        geometry = geometry.reshape(batch, 2, 6)
+        sides = torch.arange(2, device=geometry.device)
+        return self.geometry_projection(torch.cat((
+            geometry, self.geometry_side(sides)[None].expand(batch, -1, -1)
+        ), dim=-1))
+
     def forward(self, geometry, states, token_count, valid_token_mask):
         batch = states.shape[0]
         frames = 4 * token_count
@@ -30,11 +41,7 @@ class ContactConditioning(nn.Module):
         if geometry.shape != (batch, 12):
             raise ValueError("geometry must have shape [B, 12]")
 
-        geometry = geometry.reshape(batch, 2, 6)
-        sides = torch.arange(2, device=geometry.device)
-        geometry_tokens = self.geometry_projection(torch.cat((
-            geometry, self.geometry_side(sides)[None].expand(batch, -1, -1)
-        ), dim=-1))
+        geometry_tokens = self.geometry_tokens(geometry)
 
         embedded = self.state_embedding(states)
         phase_features = embedded.reshape(batch, 2, token_count, 4, -1)

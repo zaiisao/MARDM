@@ -1,0 +1,872 @@
+{
+  "dual": [
+    {
+      "source": "010390",
+      "unrelated_relative_speed_m_s": 0.20525416731834412,
+      "unrelated_velocity_error_m_s": 0.2899464964866638,
+      "upper_relative_speed_m_s": 0.2011415660381317,
+      "upper_velocity_error_m_s": 0.2779481112957001
+    },
+    {
+      "source": "011754",
+      "unrelated_relative_speed_m_s": 0.2937685549259186,
+      "unrelated_velocity_error_m_s": 0.3531886637210846,
+      "upper_relative_speed_m_s": 0.32761189341545105,
+      "upper_velocity_error_m_s": 0.38715001940727234
+    },
+    {
+      "source": "011576",
+      "unrelated_relative_speed_m_s": 0.25102531909942627,
+      "unrelated_velocity_error_m_s": 0.27597013115882874,
+      "upper_relative_speed_m_s": 0.2705574929714203,
+      "upper_velocity_error_m_s": 0.29227200150489807
+    },
+    {
+      "source": "012998",
+      "unrelated_relative_speed_m_s": 0.28928640484809875,
+      "unrelated_velocity_error_m_s": 0.3799022138118744,
+      "upper_relative_speed_m_s": 0.31072676181793213,
+      "upper_velocity_error_m_s": 0.3994695544242859
+    },
+    {
+      "source": "002589",
+      "unrelated_relative_speed_m_s": 0.2901231646537781,
+      "unrelated_velocity_error_m_s": 0.3827074468135834,
+      "upper_relative_speed_m_s": 0.3093723654747009,
+      "upper_velocity_error_m_s": 0.3990180790424347
+    },
+    {
+      "source": "006574",
+      "unrelated_relative_speed_m_s": 0.15316364169120789,
+      "unrelated_velocity_error_m_s": 0.3160301148891449,
+      "upper_relative_speed_m_s": 0.14798866212368011,
+      "upper_velocity_error_m_s": 0.330283522605896
+    },
+    {
+      "source": "014146",
+      "unrelated_relative_speed_m_s": 0.20045024156570435,
+      "unrelated_velocity_error_m_s": 0.287885844707489,
+      "upper_relative_speed_m_s": 0.20440532267093658,
+      "upper_velocity_error_m_s": 0.2873310446739197
+    },
+    {
+      "source": "000730",
+      "unrelated_relative_speed_m_s": 0.39447030425071716,
+      "unrelated_velocity_error_m_s": 0.41043832898139954,
+      "upper_relative_speed_m_s": 0.4044856131076813,
+      "upper_velocity_error_m_s": 0.4236505329608917
+    },
+    {
+      "source": "004387",
+      "unrelated_relative_speed_m_s": 0.3529912531375885,
+      "unrelated_velocity_error_m_s": 0.46819108724594116,
+      "upper_relative_speed_m_s": 0.36274850368499756,
+      "upper_velocity_error_m_s": 0.46790647506713867
+    },
+    {
+      "source": "007960",
+      "unrelated_relative_speed_m_s": 0.6056181788444519,
+      "unrelated_velocity_error_m_s": 0.5810315608978271,
+      "upper_relative_speed_m_s": 0.5965917706489563,
+      "upper_velocity_error_m_s": 0.5740188360214233
+    },
+    {
+      "source": "005359",
+      "unrelated_relative_speed_m_s": 0.1773834079504013,
+      "unrelated_velocity_error_m_s": 0.28893303871154785,
+      "upper_relative_speed_m_s": 0.18344087898731232,
+      "upper_velocity_error_m_s": 0.2879563868045807
+    },
+    {
+      "source": "005961",
+      "unrelated_relative_speed_m_s": 0.2522003948688507,
+      "unrelated_velocity_error_m_s": 0.28906869888305664,
+      "upper_relative_speed_m_s": 0.25371867418289185,
+      "upper_velocity_error_m_s": 0.30051612854003906
+    },
+    {
+      "source": "005358",
+      "unrelated_relative_speed_m_s": 0.5950869917869568,
+      "unrelated_velocity_error_m_s": 0.5434044599533081,
+      "upper_relative_speed_m_s": 0.576996386051178,
+      "upper_velocity_error_m_s": 0.557468831539154
+    },
+    {
+      "source": "008748",
+      "unrelated_relative_speed_m_s": 0.4704511761665344,
+      "unrelated_velocity_error_m_s": 0.5858209133148193,
+      "upper_relative_speed_m_s": 0.4558103382587433,
+      "upper_velocity_error_m_s": 0.5585108399391174
+    },
+    {
+      "source": "011008",
+      "unrelated_relative_speed_m_s": 0.19800810515880585,
+      "unrelated_velocity_error_m_s": 0.31206828355789185,
+      "upper_relative_speed_m_s": 0.19778406620025635,
+      "upper_velocity_error_m_s": 0.3123595416545868
+    },
+    {
+      "source": "000814",
+      "unrelated_relative_speed_m_s": 0.29181069135665894,
+      "unrelated_velocity_error_m_s": 0.31411123275756836,
+      "upper_relative_speed_m_s": 0.3064427077770233,
+      "upper_velocity_error_m_s": 0.32887664437294006
+    },
+    {
+      "source": "014437",
+      "unrelated_relative_speed_m_s": 0.07047344744205475,
+      "unrelated_velocity_error_m_s": 0.20589271187782288,
+      "upper_relative_speed_m_s": 0.07265832275152206,
+      "upper_velocity_error_m_s": 0.22727130353450775
+    },
+    {
+      "source": "014047",
+      "unrelated_relative_speed_m_s": 0.20883256196975708,
+      "unrelated_velocity_error_m_s": 0.29017776250839233,
+      "upper_relative_speed_m_s": 0.215555340051651,
+      "upper_velocity_error_m_s": 0.2924594581127167
+    },
+    {
+      "source": "008576",
+      "unrelated_relative_speed_m_s": 0.17544567584991455,
+      "unrelated_velocity_error_m_s": 0.2219482809305191,
+      "upper_relative_speed_m_s": 0.1844668686389923,
+      "upper_velocity_error_m_s": 0.23220248520374298
+    },
+    {
+      "source": "008511",
+      "unrelated_relative_speed_m_s": 0.6132298111915588,
+      "unrelated_velocity_error_m_s": 0.5566907525062561,
+      "upper_relative_speed_m_s": 0.7007554173469543,
+      "upper_velocity_error_m_s": 0.602694034576416
+    },
+    {
+      "source": "014280",
+      "unrelated_relative_speed_m_s": 0.28302186727523804,
+      "unrelated_velocity_error_m_s": 0.5707645416259766,
+      "upper_relative_speed_m_s": 0.29020246863365173,
+      "upper_velocity_error_m_s": 0.5991030335426331
+    },
+    {
+      "source": "005573",
+      "unrelated_relative_speed_m_s": 0.5187433362007141,
+      "unrelated_velocity_error_m_s": 1.0769855976104736,
+      "upper_relative_speed_m_s": 0.5660544633865356,
+      "upper_velocity_error_m_s": 1.161983609199524
+    },
+    {
+      "source": "009058",
+      "unrelated_relative_speed_m_s": 0.37155085802078247,
+      "unrelated_velocity_error_m_s": 0.5104933977127075,
+      "upper_relative_speed_m_s": 0.39693498611450195,
+      "upper_velocity_error_m_s": 0.550733208656311
+    },
+    {
+      "source": "012718",
+      "unrelated_relative_speed_m_s": 0.2633063495159149,
+      "unrelated_velocity_error_m_s": 0.29889190196990967,
+      "upper_relative_speed_m_s": 0.27481403946876526,
+      "upper_velocity_error_m_s": 0.31038790941238403
+    },
+    {
+      "source": "012193",
+      "unrelated_relative_speed_m_s": 0.4619397521018982,
+      "unrelated_velocity_error_m_s": 0.5519811511039734,
+      "upper_relative_speed_m_s": 0.5144123435020447,
+      "upper_velocity_error_m_s": 0.5944177508354187
+    },
+    {
+      "source": "012471",
+      "unrelated_relative_speed_m_s": 0.17709237337112427,
+      "unrelated_velocity_error_m_s": 0.24293532967567444,
+      "upper_relative_speed_m_s": 0.20648112893104553,
+      "upper_velocity_error_m_s": 0.29253196716308594
+    },
+    {
+      "source": "004792",
+      "unrelated_relative_speed_m_s": 0.2672823965549469,
+      "unrelated_velocity_error_m_s": 0.39176979660987854,
+      "upper_relative_speed_m_s": 0.29370930790901184,
+      "upper_velocity_error_m_s": 0.43430671095848083
+    },
+    {
+      "source": "003113",
+      "unrelated_relative_speed_m_s": 0.10342992097139359,
+      "unrelated_velocity_error_m_s": 0.12711705267429352,
+      "upper_relative_speed_m_s": 0.11228322982788086,
+      "upper_velocity_error_m_s": 0.1386692374944687
+    },
+    {
+      "source": "001212",
+      "unrelated_relative_speed_m_s": 0.16113696992397308,
+      "unrelated_velocity_error_m_s": 0.21763746440410614,
+      "upper_relative_speed_m_s": 0.17527352273464203,
+      "upper_velocity_error_m_s": 0.2450474053621292
+    },
+    {
+      "source": "001735",
+      "unrelated_relative_speed_m_s": 0.23980015516281128,
+      "unrelated_velocity_error_m_s": 0.2637670338153839,
+      "upper_relative_speed_m_s": 0.2664005160331726,
+      "upper_velocity_error_m_s": 0.28945615887641907
+    },
+    {
+      "source": "006149",
+      "unrelated_relative_speed_m_s": 0.2512992024421692,
+      "unrelated_velocity_error_m_s": 0.28369390964508057,
+      "upper_relative_speed_m_s": 0.2711906135082245,
+      "upper_velocity_error_m_s": 0.3100098967552185
+    },
+    {
+      "source": "004801",
+      "unrelated_relative_speed_m_s": 0.05444096773862839,
+      "unrelated_velocity_error_m_s": 0.09890452772378922,
+      "upper_relative_speed_m_s": 0.06101037561893463,
+      "upper_velocity_error_m_s": 0.1168459951877594
+    },
+    {
+      "source": "009165",
+      "unrelated_relative_speed_m_s": 0.3867740035057068,
+      "unrelated_velocity_error_m_s": 0.4498234987258911,
+      "upper_relative_speed_m_s": 0.43398502469062805,
+      "upper_velocity_error_m_s": 0.5126445293426514
+    },
+    {
+      "source": "007635",
+      "unrelated_relative_speed_m_s": 0.427727609872818,
+      "unrelated_velocity_error_m_s": 0.9623907804489136,
+      "upper_relative_speed_m_s": 0.45428916811943054,
+      "upper_velocity_error_m_s": 1.0344027280807495
+    },
+    {
+      "source": "003488",
+      "unrelated_relative_speed_m_s": 0.31574076414108276,
+      "unrelated_velocity_error_m_s": 0.417827844619751,
+      "upper_relative_speed_m_s": 0.3475072383880615,
+      "upper_velocity_error_m_s": 0.4413799047470093
+    },
+    {
+      "source": "013171",
+      "unrelated_relative_speed_m_s": 0.17179487645626068,
+      "unrelated_velocity_error_m_s": 0.29003188014030457,
+      "upper_relative_speed_m_s": 0.19091318547725677,
+      "upper_velocity_error_m_s": 0.3221774101257324
+    },
+    {
+      "source": "007654",
+      "unrelated_relative_speed_m_s": 0.19934751093387604,
+      "unrelated_velocity_error_m_s": 0.2221607267856598,
+      "upper_relative_speed_m_s": 0.19460919499397278,
+      "upper_velocity_error_m_s": 0.211837038397789
+    },
+    {
+      "source": "006974",
+      "unrelated_relative_speed_m_s": 0.15984128415584564,
+      "unrelated_velocity_error_m_s": 0.2042187601327896,
+      "upper_relative_speed_m_s": 0.16592150926589966,
+      "upper_velocity_error_m_s": 0.2153518944978714
+    },
+    {
+      "source": "003315",
+      "unrelated_relative_speed_m_s": 0.3976253867149353,
+      "unrelated_velocity_error_m_s": 0.7099726796150208,
+      "upper_relative_speed_m_s": 0.4113869369029999,
+      "upper_velocity_error_m_s": 0.7443071603775024
+    },
+    {
+      "source": "013143",
+      "unrelated_relative_speed_m_s": 0.26113682985305786,
+      "unrelated_velocity_error_m_s": 0.3392663896083832,
+      "upper_relative_speed_m_s": 0.25010672211647034,
+      "upper_velocity_error_m_s": 0.33127468824386597
+    },
+    {
+      "source": "011910",
+      "unrelated_relative_speed_m_s": 0.21338416635990143,
+      "unrelated_velocity_error_m_s": 0.23492448031902313,
+      "upper_relative_speed_m_s": 0.24647918343544006,
+      "upper_velocity_error_m_s": 0.273967444896698
+    },
+    {
+      "source": "014078",
+      "unrelated_relative_speed_m_s": 0.443078875541687,
+      "unrelated_velocity_error_m_s": 0.5352890491485596,
+      "upper_relative_speed_m_s": 0.4718843400478363,
+      "upper_velocity_error_m_s": 0.5446495413780212
+    },
+    {
+      "source": "007791",
+      "unrelated_relative_speed_m_s": 0.15096180140972137,
+      "unrelated_velocity_error_m_s": 0.2200944721698761,
+      "upper_relative_speed_m_s": 0.16192196309566498,
+      "upper_velocity_error_m_s": 0.2452363222837448
+    },
+    {
+      "source": "003776",
+      "unrelated_relative_speed_m_s": 0.24534474313259125,
+      "unrelated_velocity_error_m_s": 0.34342899918556213,
+      "upper_relative_speed_m_s": 0.28859424591064453,
+      "upper_velocity_error_m_s": 0.4080796241760254
+    },
+    {
+      "source": "009913",
+      "unrelated_relative_speed_m_s": 0.23418393731117249,
+      "unrelated_velocity_error_m_s": 0.47658219933509827,
+      "upper_relative_speed_m_s": 0.25569623708724976,
+      "upper_velocity_error_m_s": 0.5025851726531982
+    },
+    {
+      "source": "006012",
+      "unrelated_relative_speed_m_s": 0.1618078202009201,
+      "unrelated_velocity_error_m_s": 0.14275701344013214,
+      "upper_relative_speed_m_s": 0.18658633530139923,
+      "upper_velocity_error_m_s": 0.16191597282886505
+    },
+    {
+      "source": "012713",
+      "unrelated_relative_speed_m_s": 0.34917548298835754,
+      "unrelated_velocity_error_m_s": 0.3717347979545593,
+      "upper_relative_speed_m_s": 0.3838675916194916,
+      "upper_velocity_error_m_s": 0.41157400608062744
+    },
+    {
+      "source": "007751",
+      "unrelated_relative_speed_m_s": 0.3979434072971344,
+      "unrelated_velocity_error_m_s": 0.4405638873577118,
+      "upper_relative_speed_m_s": 0.41189974546432495,
+      "upper_velocity_error_m_s": 0.4691644608974457
+    }
+  ],
+  "direct_only": [
+    {
+      "source": "010390",
+      "unrelated_relative_speed_m_s": 0.20253174006938934,
+      "unrelated_velocity_error_m_s": 0.29974210262298584,
+      "upper_relative_speed_m_s": 0.20974956452846527,
+      "upper_velocity_error_m_s": 0.2912238538265228
+    },
+    {
+      "source": "011754",
+      "unrelated_relative_speed_m_s": 0.2737981677055359,
+      "unrelated_velocity_error_m_s": 0.3458985388278961,
+      "upper_relative_speed_m_s": 0.30645766854286194,
+      "upper_velocity_error_m_s": 0.3777049779891968
+    },
+    {
+      "source": "011576",
+      "unrelated_relative_speed_m_s": 0.25577667355537415,
+      "unrelated_velocity_error_m_s": 0.28915852308273315,
+      "upper_relative_speed_m_s": 0.27859166264533997,
+      "upper_velocity_error_m_s": 0.3075776994228363
+    },
+    {
+      "source": "012998",
+      "unrelated_relative_speed_m_s": 0.3517630994319916,
+      "unrelated_velocity_error_m_s": 0.44015079736709595,
+      "upper_relative_speed_m_s": 0.3848208487033844,
+      "upper_velocity_error_m_s": 0.4703141152858734
+    },
+    {
+      "source": "002589",
+      "unrelated_relative_speed_m_s": 0.3430826961994171,
+      "unrelated_velocity_error_m_s": 0.4206041395664215,
+      "upper_relative_speed_m_s": 0.3758940100669861,
+      "upper_velocity_error_m_s": 0.44377243518829346
+    },
+    {
+      "source": "006574",
+      "unrelated_relative_speed_m_s": 0.14586864411830902,
+      "unrelated_velocity_error_m_s": 0.303263783454895,
+      "upper_relative_speed_m_s": 0.14524053037166595,
+      "upper_velocity_error_m_s": 0.3192683458328247
+    },
+    {
+      "source": "014146",
+      "unrelated_relative_speed_m_s": 0.1960573047399521,
+      "unrelated_velocity_error_m_s": 0.28786322474479675,
+      "upper_relative_speed_m_s": 0.20762261748313904,
+      "upper_velocity_error_m_s": 0.2952050268650055
+    },
+    {
+      "source": "000730",
+      "unrelated_relative_speed_m_s": 0.3010196387767792,
+      "unrelated_velocity_error_m_s": 0.40644392371177673,
+      "upper_relative_speed_m_s": 0.3154515027999878,
+      "upper_velocity_error_m_s": 0.41443952918052673
+    },
+    {
+      "source": "004387",
+      "unrelated_relative_speed_m_s": 0.3458821773529053,
+      "unrelated_velocity_error_m_s": 0.467527836561203,
+      "upper_relative_speed_m_s": 0.3584659695625305,
+      "upper_velocity_error_m_s": 0.47100308537483215
+    },
+    {
+      "source": "007960",
+      "unrelated_relative_speed_m_s": 0.35963985323905945,
+      "unrelated_velocity_error_m_s": 0.4704793095588684,
+      "upper_relative_speed_m_s": 0.3517639636993408,
+      "upper_velocity_error_m_s": 0.47311580181121826
+    },
+    {
+      "source": "005359",
+      "unrelated_relative_speed_m_s": 0.1834549754858017,
+      "unrelated_velocity_error_m_s": 0.29626187682151794,
+      "upper_relative_speed_m_s": 0.18807697296142578,
+      "upper_velocity_error_m_s": 0.2933289706707001
+    },
+    {
+      "source": "005961",
+      "unrelated_relative_speed_m_s": 0.2610311210155487,
+      "unrelated_velocity_error_m_s": 0.31217584013938904,
+      "upper_relative_speed_m_s": 0.26690638065338135,
+      "upper_velocity_error_m_s": 0.3196604251861572
+    },
+    {
+      "source": "005358",
+      "unrelated_relative_speed_m_s": 0.5050596594810486,
+      "unrelated_velocity_error_m_s": 0.5942941904067993,
+      "upper_relative_speed_m_s": 0.5093286037445068,
+      "upper_velocity_error_m_s": 0.6075361967086792
+    },
+    {
+      "source": "008748",
+      "unrelated_relative_speed_m_s": 0.4209831655025482,
+      "unrelated_velocity_error_m_s": 0.6685263514518738,
+      "upper_relative_speed_m_s": 0.42068609595298767,
+      "upper_velocity_error_m_s": 0.6429310441017151
+    },
+    {
+      "source": "011008",
+      "unrelated_relative_speed_m_s": 0.20949023962020874,
+      "unrelated_velocity_error_m_s": 0.3414086401462555,
+      "upper_relative_speed_m_s": 0.216289222240448,
+      "upper_velocity_error_m_s": 0.3423825800418854
+    },
+    {
+      "source": "000814",
+      "unrelated_relative_speed_m_s": 0.2887844741344452,
+      "unrelated_velocity_error_m_s": 0.336141437292099,
+      "upper_relative_speed_m_s": 0.306453675031662,
+      "upper_velocity_error_m_s": 0.3491164445877075
+    },
+    {
+      "source": "014437",
+      "unrelated_relative_speed_m_s": 0.08367638289928436,
+      "unrelated_velocity_error_m_s": 0.2125672549009323,
+      "upper_relative_speed_m_s": 0.08618538081645966,
+      "upper_velocity_error_m_s": 0.23326551914215088
+    },
+    {
+      "source": "014047",
+      "unrelated_relative_speed_m_s": 0.2277894765138626,
+      "unrelated_velocity_error_m_s": 0.29774096608161926,
+      "upper_relative_speed_m_s": 0.23035544157028198,
+      "upper_velocity_error_m_s": 0.3000483512878418
+    },
+    {
+      "source": "008576",
+      "unrelated_relative_speed_m_s": 0.1947503387928009,
+      "unrelated_velocity_error_m_s": 0.24438460171222687,
+      "upper_relative_speed_m_s": 0.20639538764953613,
+      "upper_velocity_error_m_s": 0.2548427879810333
+    },
+    {
+      "source": "008511",
+      "unrelated_relative_speed_m_s": 0.6286024451255798,
+      "unrelated_velocity_error_m_s": 0.5631089210510254,
+      "upper_relative_speed_m_s": 0.7198730707168579,
+      "upper_velocity_error_m_s": 0.6124314665794373
+    },
+    {
+      "source": "014280",
+      "unrelated_relative_speed_m_s": 0.2785210609436035,
+      "unrelated_velocity_error_m_s": 0.5673826336860657,
+      "upper_relative_speed_m_s": 0.2823331654071808,
+      "upper_velocity_error_m_s": 0.5924041867256165
+    },
+    {
+      "source": "005573",
+      "unrelated_relative_speed_m_s": 0.5222232341766357,
+      "unrelated_velocity_error_m_s": 1.0542954206466675,
+      "upper_relative_speed_m_s": 0.5863698124885559,
+      "upper_velocity_error_m_s": 1.1424083709716797
+    },
+    {
+      "source": "009058",
+      "unrelated_relative_speed_m_s": 0.38090795278549194,
+      "unrelated_velocity_error_m_s": 0.6207322478294373,
+      "upper_relative_speed_m_s": 0.4149066209793091,
+      "upper_velocity_error_m_s": 0.6685983538627625
+    },
+    {
+      "source": "012718",
+      "unrelated_relative_speed_m_s": 0.26840537786483765,
+      "unrelated_velocity_error_m_s": 0.3196060061454773,
+      "upper_relative_speed_m_s": 0.2766357660293579,
+      "upper_velocity_error_m_s": 0.32837414741516113
+    },
+    {
+      "source": "012193",
+      "unrelated_relative_speed_m_s": 0.3890053629875183,
+      "unrelated_velocity_error_m_s": 0.49314260482788086,
+      "upper_relative_speed_m_s": 0.431866317987442,
+      "upper_velocity_error_m_s": 0.5272238254547119
+    },
+    {
+      "source": "012471",
+      "unrelated_relative_speed_m_s": 0.3161575198173523,
+      "unrelated_velocity_error_m_s": 0.3563016951084137,
+      "upper_relative_speed_m_s": 0.36960136890411377,
+      "upper_velocity_error_m_s": 0.422147661447525
+    },
+    {
+      "source": "004792",
+      "unrelated_relative_speed_m_s": 0.22555619478225708,
+      "unrelated_velocity_error_m_s": 0.4034498333930969,
+      "upper_relative_speed_m_s": 0.2518502175807953,
+      "upper_velocity_error_m_s": 0.446595162153244
+    },
+    {
+      "source": "003113",
+      "unrelated_relative_speed_m_s": 0.20456133782863617,
+      "unrelated_velocity_error_m_s": 0.21279089152812958,
+      "upper_relative_speed_m_s": 0.2278299480676651,
+      "upper_velocity_error_m_s": 0.23556989431381226
+    },
+    {
+      "source": "001212",
+      "unrelated_relative_speed_m_s": 0.26463162899017334,
+      "unrelated_velocity_error_m_s": 0.31709346175193787,
+      "upper_relative_speed_m_s": 0.28454557061195374,
+      "upper_velocity_error_m_s": 0.3507309854030609
+    },
+    {
+      "source": "001735",
+      "unrelated_relative_speed_m_s": 0.24670343101024628,
+      "unrelated_velocity_error_m_s": 0.2750929296016693,
+      "upper_relative_speed_m_s": 0.2738925814628601,
+      "upper_velocity_error_m_s": 0.3007349371910095
+    },
+    {
+      "source": "006149",
+      "unrelated_relative_speed_m_s": 0.25251322984695435,
+      "unrelated_velocity_error_m_s": 0.3099518418312073,
+      "upper_relative_speed_m_s": 0.2732495367527008,
+      "upper_velocity_error_m_s": 0.3388078510761261
+    },
+    {
+      "source": "004801",
+      "unrelated_relative_speed_m_s": 0.11164391785860062,
+      "unrelated_velocity_error_m_s": 0.14773882925510406,
+      "upper_relative_speed_m_s": 0.11030263453722,
+      "upper_velocity_error_m_s": 0.15587857365608215
+    },
+    {
+      "source": "009165",
+      "unrelated_relative_speed_m_s": 0.29907578229904175,
+      "unrelated_velocity_error_m_s": 0.39066845178604126,
+      "upper_relative_speed_m_s": 0.3327201306819916,
+      "upper_velocity_error_m_s": 0.43745720386505127
+    },
+    {
+      "source": "007635",
+      "unrelated_relative_speed_m_s": 0.3063315153121948,
+      "unrelated_velocity_error_m_s": 0.9057035446166992,
+      "upper_relative_speed_m_s": 0.34758439660072327,
+      "upper_velocity_error_m_s": 0.9904912114143372
+    },
+    {
+      "source": "003488",
+      "unrelated_relative_speed_m_s": 0.3781353533267975,
+      "unrelated_velocity_error_m_s": 0.4574924111366272,
+      "upper_relative_speed_m_s": 0.42064473032951355,
+      "upper_velocity_error_m_s": 0.4863094091415405
+    },
+    {
+      "source": "013171",
+      "unrelated_relative_speed_m_s": 0.1987365335226059,
+      "unrelated_velocity_error_m_s": 0.30004453659057617,
+      "upper_relative_speed_m_s": 0.20279192924499512,
+      "upper_velocity_error_m_s": 0.3240523338317871
+    },
+    {
+      "source": "007654",
+      "unrelated_relative_speed_m_s": 0.15979139506816864,
+      "unrelated_velocity_error_m_s": 0.1818304806947708,
+      "upper_relative_speed_m_s": 0.17195214331150055,
+      "upper_velocity_error_m_s": 0.1863689124584198
+    },
+    {
+      "source": "006974",
+      "unrelated_relative_speed_m_s": 0.17922544479370117,
+      "unrelated_velocity_error_m_s": 0.22459173202514648,
+      "upper_relative_speed_m_s": 0.18282443284988403,
+      "upper_velocity_error_m_s": 0.2339840829372406
+    },
+    {
+      "source": "003315",
+      "unrelated_relative_speed_m_s": 0.25130021572113037,
+      "unrelated_velocity_error_m_s": 0.6078335046768188,
+      "upper_relative_speed_m_s": 0.2601751387119293,
+      "upper_velocity_error_m_s": 0.6357520818710327
+    },
+    {
+      "source": "013143",
+      "unrelated_relative_speed_m_s": 0.2154451161623001,
+      "unrelated_velocity_error_m_s": 0.3295678198337555,
+      "upper_relative_speed_m_s": 0.20785783231258392,
+      "upper_velocity_error_m_s": 0.32085907459259033
+    },
+    {
+      "source": "011910",
+      "unrelated_relative_speed_m_s": 0.22956447303295135,
+      "unrelated_velocity_error_m_s": 0.23812370002269745,
+      "upper_relative_speed_m_s": 0.26145070791244507,
+      "upper_velocity_error_m_s": 0.272230327129364
+    },
+    {
+      "source": "014078",
+      "unrelated_relative_speed_m_s": 0.4506802558898926,
+      "unrelated_velocity_error_m_s": 0.5809260010719299,
+      "upper_relative_speed_m_s": 0.5111849308013916,
+      "upper_velocity_error_m_s": 0.6182007789611816
+    },
+    {
+      "source": "007791",
+      "unrelated_relative_speed_m_s": 0.25358811020851135,
+      "unrelated_velocity_error_m_s": 0.3096276521682739,
+      "upper_relative_speed_m_s": 0.2801409661769867,
+      "upper_velocity_error_m_s": 0.3465348780155182
+    },
+    {
+      "source": "003776",
+      "unrelated_relative_speed_m_s": 0.28563618659973145,
+      "unrelated_velocity_error_m_s": 0.3789873719215393,
+      "upper_relative_speed_m_s": 0.33084818720817566,
+      "upper_velocity_error_m_s": 0.44439497590065
+    },
+    {
+      "source": "009913",
+      "unrelated_relative_speed_m_s": 0.20652593672275543,
+      "unrelated_velocity_error_m_s": 0.45854201912879944,
+      "upper_relative_speed_m_s": 0.2136182337999344,
+      "upper_velocity_error_m_s": 0.4722194969654083
+    },
+    {
+      "source": "006012",
+      "unrelated_relative_speed_m_s": 0.16300925612449646,
+      "unrelated_velocity_error_m_s": 0.14934736490249634,
+      "upper_relative_speed_m_s": 0.18755216896533966,
+      "upper_velocity_error_m_s": 0.16974586248397827
+    },
+    {
+      "source": "012713",
+      "unrelated_relative_speed_m_s": 0.3758150637149811,
+      "unrelated_velocity_error_m_s": 0.3975253105163574,
+      "upper_relative_speed_m_s": 0.4113699793815613,
+      "upper_velocity_error_m_s": 0.4380815029144287
+    },
+    {
+      "source": "007751",
+      "unrelated_relative_speed_m_s": 0.3498122990131378,
+      "unrelated_velocity_error_m_s": 0.4433058500289917,
+      "upper_relative_speed_m_s": 0.36874091625213623,
+      "upper_velocity_error_m_s": 0.462114542722702
+    }
+  ],
+  "paired_position_change": [
+    {
+      "source": "010390",
+      "unrelated_relative_position_rms_m": 0.11184964329004288
+    },
+    {
+      "source": "011754",
+      "unrelated_relative_position_rms_m": 0.024083705618977547
+    },
+    {
+      "source": "011576",
+      "unrelated_relative_position_rms_m": 0.02161826193332672
+    },
+    {
+      "source": "012998",
+      "unrelated_relative_position_rms_m": 0.07922953367233276
+    },
+    {
+      "source": "002589",
+      "unrelated_relative_position_rms_m": 0.06384339928627014
+    },
+    {
+      "source": "006574",
+      "unrelated_relative_position_rms_m": 0.035310227423906326
+    },
+    {
+      "source": "014146",
+      "unrelated_relative_position_rms_m": 0.031016549095511436
+    },
+    {
+      "source": "000730",
+      "unrelated_relative_position_rms_m": 0.03921147435903549
+    },
+    {
+      "source": "004387",
+      "unrelated_relative_position_rms_m": 0.02582397125661373
+    },
+    {
+      "source": "007960",
+      "unrelated_relative_position_rms_m": 0.07333927601575851
+    },
+    {
+      "source": "005359",
+      "unrelated_relative_position_rms_m": 0.00875471718609333
+    },
+    {
+      "source": "005961",
+      "unrelated_relative_position_rms_m": 0.018952781334519386
+    },
+    {
+      "source": "005358",
+      "unrelated_relative_position_rms_m": 0.02174512855708599
+    },
+    {
+      "source": "008748",
+      "unrelated_relative_position_rms_m": 0.039339616894721985
+    },
+    {
+      "source": "011008",
+      "unrelated_relative_position_rms_m": 0.026577480137348175
+    },
+    {
+      "source": "000814",
+      "unrelated_relative_position_rms_m": 0.013123944401741028
+    },
+    {
+      "source": "014437",
+      "unrelated_relative_position_rms_m": 0.01910528354346752
+    },
+    {
+      "source": "014047",
+      "unrelated_relative_position_rms_m": 0.0440853089094162
+    },
+    {
+      "source": "008576",
+      "unrelated_relative_position_rms_m": 0.04167892783880234
+    },
+    {
+      "source": "008511",
+      "unrelated_relative_position_rms_m": 0.010047681629657745
+    },
+    {
+      "source": "014280",
+      "unrelated_relative_position_rms_m": 0.010350950062274933
+    },
+    {
+      "source": "005573",
+      "unrelated_relative_position_rms_m": 0.07880816608667374
+    },
+    {
+      "source": "009058",
+      "unrelated_relative_position_rms_m": 0.04088174179196358
+    },
+    {
+      "source": "012718",
+      "unrelated_relative_position_rms_m": 0.019618432968854904
+    },
+    {
+      "source": "012193",
+      "unrelated_relative_position_rms_m": 0.0299038365483284
+    },
+    {
+      "source": "012471",
+      "unrelated_relative_position_rms_m": 0.07102151960134506
+    },
+    {
+      "source": "004792",
+      "unrelated_relative_position_rms_m": 0.06346718966960907
+    },
+    {
+      "source": "003113",
+      "unrelated_relative_position_rms_m": 0.07126206159591675
+    },
+    {
+      "source": "001212",
+      "unrelated_relative_position_rms_m": 0.04759999364614487
+    },
+    {
+      "source": "001735",
+      "unrelated_relative_position_rms_m": 0.017819197848439217
+    },
+    {
+      "source": "006149",
+      "unrelated_relative_position_rms_m": 0.03628040477633476
+    },
+    {
+      "source": "004801",
+      "unrelated_relative_position_rms_m": 0.020824484527111053
+    },
+    {
+      "source": "009165",
+      "unrelated_relative_position_rms_m": 0.032573748379945755
+    },
+    {
+      "source": "007635",
+      "unrelated_relative_position_rms_m": 0.0638921931385994
+    },
+    {
+      "source": "003488",
+      "unrelated_relative_position_rms_m": 0.0819135308265686
+    },
+    {
+      "source": "013171",
+      "unrelated_relative_position_rms_m": 0.08444740623235703
+    },
+    {
+      "source": "007654",
+      "unrelated_relative_position_rms_m": 0.04679049924015999
+    },
+    {
+      "source": "006974",
+      "unrelated_relative_position_rms_m": 0.025267552584409714
+    },
+    {
+      "source": "003315",
+      "unrelated_relative_position_rms_m": 0.045534562319517136
+    },
+    {
+      "source": "013143",
+      "unrelated_relative_position_rms_m": 0.09215258806943893
+    },
+    {
+      "source": "011910",
+      "unrelated_relative_position_rms_m": 0.01892220228910446
+    },
+    {
+      "source": "014078",
+      "unrelated_relative_position_rms_m": 0.29538536071777344
+    },
+    {
+      "source": "007791",
+      "unrelated_relative_position_rms_m": 0.09354256838560104
+    },
+    {
+      "source": "003776",
+      "unrelated_relative_position_rms_m": 0.045482710003852844
+    },
+    {
+      "source": "009913",
+      "unrelated_relative_position_rms_m": 0.042907264083623886
+    },
+    {
+      "source": "006012",
+      "unrelated_relative_position_rms_m": 0.005158233921974897
+    },
+    {
+      "source": "012713",
+      "unrelated_relative_position_rms_m": 0.01410602405667305
+    },
+    {
+      "source": "007751",
+      "unrelated_relative_position_rms_m": 0.042466480284929276
+    }
+  ]
+}

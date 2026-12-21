@@ -1,0 +1,67 @@
+[
+  {
+    "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/projection_02000.pt",
+    "bytes": 1206616,
+    "sha256": "7251d0433a0131582192607e891a6dbe84feed49b39b011355672f4743c5c0d7"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_000.npz",
+    "bytes": 299570,
+    "sha256": "43b609ed2f5ed331d7896ea3159ed7572c3b1dbe19598a9b87ffcfe37a1b7602"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_004.npz",
+    "bytes": 308350,
+    "sha256": "57e887d5582b7b44289dda20904650f99ebe8c41de35d14708987154c5f4e085"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_008.npz",
+    "bytes": 157772,
+    "sha256": "96f1fe7445e8a3062a51690e307ef9b10a0ba4ddba3cf4ee61e1463bd836c2d7"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_012.npz",
+    "bytes": 167965,
+    "sha256": "642ceb153aeb9b214d56b0056ceca47dceae905bfca3ccc94f5cdc9a6f8553c6"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_016.npz",
+    "bytes": 243863,
+    "sha256": "78acf44e8d3c68e036bc9e1071ee6a9bdc98722fde9a05cd3a773e249d3e0b13"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_020.npz",
+    "bytes": 265374,
+    "sha256": "a9c1f71d693dbcb616b7373a885e391c17f3066c538e5eee67ec92be456985e4"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_024.npz",
+    "bytes": 275571,
+    "sha256": "a1b27a13d795367bc37d3357d20ccf7b9e7ad8f84f055f95ea0e3587c53dfa6b"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_028.npz",
+    "bytes": 277203,
+    "sha256": "90001065e2b9af331f8b32be762f5edf43be9b5276df46de3cccb55978e1a725"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_032.npz",
+    "bytes": 293616,
+    "sha256": "f9ef32408157c591a884c2aeb65f4ba3b654d6274cb82987b65fa58aa0caabe6"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_036.npz",
+    "bytes": 256590,
+    "sha256": "a9e5722f2402574515337a299481539c911a011c30d84f711c0c31512307a118"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_040.npz",
+    "bytes": 258247,
+    "sha256": "8c1a314ab0547d91033ae9c74ea29b8e36af21eb2782e87a6193f178e072c8fd"
+  },
+  {
+    "path": "/disk1/jaehoon/direct_only_contact_20261222/generation/step_02000_044.npz",
+    "bytes": 187221,
+    "sha256": "79b59c12acc7ae972fdb09e041d6c37b02edbc17ca1220941be4efadee3c4622"
+  }
+]

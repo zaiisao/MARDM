@@ -1,0 +1,25 @@
+{
+  "sources": [
+    "010390",
+    "011754",
+    "011576",
+    "012998"
+  ],
+  "timestep": 25,
+  "results": {
+    "shifted": {
+      "mar_max_abs_difference": 0.0,
+      "denoiser_rms_difference": 0.005553920287638903
+    },
+    "side_swapped": {
+      "mar_max_abs_difference": 0.0,
+      "denoiser_rms_difference": 0.01315674465149641
+    },
+    "slide_swapped": {
+      "mar_max_abs_difference": 0.0,
+      "denoiser_rms_difference": 0.05435844883322716
+    }
+  },
+  "checkpoint": "/disk1/jaehoon/direct_denoiser_contact_20261221/projection_02000.pt",
+  "sha256": "7251d0433a0131582192607e891a6dbe84feed49b39b011355672f4743c5c0d7"
+}

@@ -178,11 +178,19 @@ class MARDM(nn.Module):
         else:
             return cond
 
+    def enable_direct_only_contact(self):
+        """Bypass MAR state attention while retaining geometry attention."""
+        if self.contact_adapter is None or getattr(self.DiffMLPs.net, 'contact_embed', None) is None:
+            raise ValueError('direct-only conditioning requires geometry and an enabled diffusion projection')
+        self.direct_only_contact = True
+
     def contact_tokens(self, geometry, contact_states, padding_mask):
         if geometry is None and contact_states is None:
             return None
         if geometry is None or contact_states is None or self.contact_adapter is None:
             raise ValueError('geometry and contact_states require contact_conditioning=True, together')
+        if getattr(self, 'direct_only_contact', False):
+            return self.contact_adapter.geometry_tokens(geometry), None, None
         return self.contact_adapter(geometry, contact_states, padding_mask.shape[1], ~padding_mask)
 
     def direct_contact(self, states, padding_mask):
