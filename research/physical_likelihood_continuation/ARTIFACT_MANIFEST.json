@@ -1,0 +1,1477 @@
+[
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_000_ae.npz",
+    "bytes": 135040,
+    "sha256": "864d910d464b9ae4ae3b3cb11a7d87b5184bca6cf5d7b19343bac066ec8bf1f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_000_correct.npz",
+    "bytes": 135241,
+    "sha256": "0d4e49b10f886410121076c28b15eb153aca450048f2cea6e5d465eafcbac839"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_000_recorded.npz",
+    "bytes": 135492,
+    "sha256": "07d5558355d41d38b5bc9cad114f6964dc93bfdd646d3f94e9cd02553c47f4ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_004_ae.npz",
+    "bytes": 88782,
+    "sha256": "4927ea8276ece801df9bfac37d93d52aa943f6c9f2716ec4da72337d2c8354eb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_004_correct.npz",
+    "bytes": 88814,
+    "sha256": "de130320ba8d7b7f56f64cdc0dcc00bb31ce98b45cf562956c5393d2cf2642c8"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_004_recorded.npz",
+    "bytes": 89150,
+    "sha256": "46bcac0bcf9555e3fada6dd9bab5485a47dd052b12b60722583cfc7ce292349f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_008_ae.npz",
+    "bytes": 98224,
+    "sha256": "fd8fb29020311a8f06bb41328ccde67310a8f2a3e1060826cde0c8fb4fed948f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_008_correct.npz",
+    "bytes": 98165,
+    "sha256": "f43ccf1f0bac1e47b8816c35b562d6e0b2e6c821c69ef9de95fa651ce42ed20a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_008_recorded.npz",
+    "bytes": 99081,
+    "sha256": "1450b1d76fd32ca62af5c1e7423aed7e5001f9fd5d3784417ede2ce92f964e7d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_012_ae.npz",
+    "bytes": 117776,
+    "sha256": "f9b0f6fb8ccaa606be31511c78bfaada7442dc8fb6a30cec3001bf71a7eff882"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_012_correct.npz",
+    "bytes": 117851,
+    "sha256": "ee678637f0ae59f20c756d0e79021c7641750cbd661d0874d1fee887a90a2c12"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_012_recorded.npz",
+    "bytes": 118541,
+    "sha256": "8337ddd50b667196edb4fb1e5be59d3bb4d5733c8bf5839fdc17c5bd39172786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_016_ae.npz",
+    "bytes": 87568,
+    "sha256": "d5ed82f0b5fd6b3d3474585401c163987e245312545e3d0101ca6d563ef5b299"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_016_correct.npz",
+    "bytes": 87397,
+    "sha256": "7153ec751161a25b395449a32767ffc4eabd07f91321438e8b24edeb9454ca1e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00000_cfg1_n18_rawbaseline_016_recorded.npz",
+    "bytes": 87833,
+    "sha256": "ed2228d9092095e907306d71581b757885c87e60b4edd6393019cd23d30c262a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_absent.npz",
+    "bytes": 135227,
+    "sha256": "926a938e46d68a4676aadbebc646497b187b9a23f0a65c523f9cf7a0a2d3ff32"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_ae.npz",
+    "bytes": 135040,
+    "sha256": "864d910d464b9ae4ae3b3cb11a7d87b5184bca6cf5d7b19343bac066ec8bf1f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_correct.npz",
+    "bytes": 135197,
+    "sha256": "73c114727b61696a5f4d908216a33577e8386d6d3dd59b92d1a674f3c83a3133"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_prior.npz",
+    "bytes": 135261,
+    "sha256": "281351d92a2d2fb73e2db9aa76687df30e8730b094bd5c8ddc160dcf8f56f32b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_recorded.npz",
+    "bytes": 135492,
+    "sha256": "07d5558355d41d38b5bc9cad114f6964dc93bfdd646d3f94e9cd02553c47f4ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_shifted.npz",
+    "bytes": 135275,
+    "sha256": "55bb90db63e2353ff662a496cdc42552d3f4c4f028257e71de913b7015efda9e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_shuffled.npz",
+    "bytes": 135445,
+    "sha256": "efd777cc84c95bdf596ccaa933b78a3e7332cda8debfade1dcbaf5311cf648ff"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_000_side_swapped.npz",
+    "bytes": 135209,
+    "sha256": "1c5f45e2ca44723047ce348caa91350b8c64644935172f934c1ef29390ec8365"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_absent.npz",
+    "bytes": 88878,
+    "sha256": "7887e48c280774e611c4fbc859cab421bbbf0bc46ce45f0abc92282b1151f905"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_ae.npz",
+    "bytes": 88782,
+    "sha256": "4927ea8276ece801df9bfac37d93d52aa943f6c9f2716ec4da72337d2c8354eb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_correct.npz",
+    "bytes": 88960,
+    "sha256": "49e703253f266fde35d74f76c8d73babd04adf08a65a8dc31ac787d4ca99e484"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_prior.npz",
+    "bytes": 88836,
+    "sha256": "58c3f6dfeb8dd1a7abc5e82356c55fe9f78f80ef0864457a6c1bd69f321a9475"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_recorded.npz",
+    "bytes": 89150,
+    "sha256": "46bcac0bcf9555e3fada6dd9bab5485a47dd052b12b60722583cfc7ce292349f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_shifted.npz",
+    "bytes": 88968,
+    "sha256": "3d236fc19cffc5cc893d8319538a1ae3113e0c65c5d8e8ce0436519061376053"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_shuffled.npz",
+    "bytes": 88970,
+    "sha256": "9aa18f8ca3ce1a5df0fdeb51edba17337a8a96358f19c9589f42b87052bc8843"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_004_side_swapped.npz",
+    "bytes": 88989,
+    "sha256": "066533556d0cce85109c9acd18538a40c49e510cf825cabc5fe60ea13642bd7b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_absent.npz",
+    "bytes": 98118,
+    "sha256": "77143a1e66a7e0bf217071ab1906f6db3199f4fa87e94bb1303311e157b2a92f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_ae.npz",
+    "bytes": 98224,
+    "sha256": "fd8fb29020311a8f06bb41328ccde67310a8f2a3e1060826cde0c8fb4fed948f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_correct.npz",
+    "bytes": 98069,
+    "sha256": "be706aa3068268bcd160b45c5b7a6d7d6ffa63dea488e08f974fb1a8cf084575"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_prior.npz",
+    "bytes": 98242,
+    "sha256": "18e404bb540bd1f4665f5a90e77cbde23afcc093fde02976b7631b9dade94f9e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_recorded.npz",
+    "bytes": 99081,
+    "sha256": "1450b1d76fd32ca62af5c1e7423aed7e5001f9fd5d3784417ede2ce92f964e7d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_shifted.npz",
+    "bytes": 98012,
+    "sha256": "f5371906b094649431cd0d453044b206b30031db5d9733d6cde46fc16155e6ed"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_shuffled.npz",
+    "bytes": 98264,
+    "sha256": "19c7c99a54bcf31922997fb75fe65906d4bb2c5dcb4098a37bea76a05d73561a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_008_side_swapped.npz",
+    "bytes": 98181,
+    "sha256": "7320074b24ac9fad30a866cd68a6b3b7a12d3ddf6f5b975158adaca370c07027"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_absent.npz",
+    "bytes": 117910,
+    "sha256": "53f015039043594768a3953916cb6317ec39499777f0e9880c1109e1ba0758b1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_ae.npz",
+    "bytes": 117776,
+    "sha256": "f9b0f6fb8ccaa606be31511c78bfaada7442dc8fb6a30cec3001bf71a7eff882"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_correct.npz",
+    "bytes": 117790,
+    "sha256": "9acd843eb60034257426a22e89cba28fadb668023df71ceb45dc410921dd4834"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_prior.npz",
+    "bytes": 117949,
+    "sha256": "ae2c042ec1013ea9845f7927a8115c4ee24ba392f1dcb6f6e19d0bf56147ef50"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_recorded.npz",
+    "bytes": 118541,
+    "sha256": "8337ddd50b667196edb4fb1e5be59d3bb4d5733c8bf5839fdc17c5bd39172786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_shifted.npz",
+    "bytes": 117739,
+    "sha256": "871ef74f2a9ca7fd0c5a58218a00f50570ef0e8309adedd8815f2a901403636b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_shuffled.npz",
+    "bytes": 117946,
+    "sha256": "f99d79fb9b015a211a01b8ae316f481bd0bd64913bf93e5c22ea230c7ea726b8"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_012_side_swapped.npz",
+    "bytes": 117771,
+    "sha256": "039aab0d744f3b56f4dbf03c9cd2ae3d81ad067b4ab07cee175250f04ba31df8"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_absent.npz",
+    "bytes": 87356,
+    "sha256": "528f6538bd59878f1d55264faef7bdbce7bf600443297e6ed41b6e8349e119e3"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_ae.npz",
+    "bytes": 87568,
+    "sha256": "d5ed82f0b5fd6b3d3474585401c163987e245312545e3d0101ca6d563ef5b299"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_correct.npz",
+    "bytes": 87266,
+    "sha256": "ec767c6aeee1275dde3f8bbe2153d81c0fab051693b26f3b893ce5fd2e3c4748"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_prior.npz",
+    "bytes": 87233,
+    "sha256": "853a7dc86277194b1605888895e7f47b76ee58a2c8e3db318d7aca74f3c7da6d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_recorded.npz",
+    "bytes": 87833,
+    "sha256": "ed2228d9092095e907306d71581b757885c87e60b4edd6393019cd23d30c262a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_shifted.npz",
+    "bytes": 87264,
+    "sha256": "57ceb931afa49cfd009166b0dc0e73f510849db3b75fbb46145e411d0fcac759"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_shuffled.npz",
+    "bytes": 87246,
+    "sha256": "6a7f839a1da197398c958aeb2a3d739c283f7452b93bc19ad61f71e6815ddd68"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_016_side_swapped.npz",
+    "bytes": 87262,
+    "sha256": "d608ec0e87fcd4eee40ce0b2a23410ce8996275063e16861db04a3b53f430b7f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_000_ae.npz",
+    "bytes": 135040,
+    "sha256": "864d910d464b9ae4ae3b3cb11a7d87b5184bca6cf5d7b19343bac066ec8bf1f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_000_correct.npz",
+    "bytes": 135279,
+    "sha256": "c4a103d6cb6a782c2f563ee550c359987825fcfcbdd52321064d49d841baaa89"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_000_recorded.npz",
+    "bytes": 135492,
+    "sha256": "07d5558355d41d38b5bc9cad114f6964dc93bfdd646d3f94e9cd02553c47f4ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_000_shifted.npz",
+    "bytes": 135219,
+    "sha256": "fd6dcd7a7e63f45472d3bb8e041050b6c5926a7d3a072b3fbf815da91c787c59"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_000_side_swapped.npz",
+    "bytes": 135299,
+    "sha256": "07dd8b341ae9af094ed8ad7fe14eb68679013e83637c7873123b1b6e6fafa075"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_004_ae.npz",
+    "bytes": 88782,
+    "sha256": "4927ea8276ece801df9bfac37d93d52aa943f6c9f2716ec4da72337d2c8354eb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_004_correct.npz",
+    "bytes": 88849,
+    "sha256": "29f8dec11799117c480f5a5fdf83a905a36c561652d4b78dc27dfa888f2cb0e8"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_004_recorded.npz",
+    "bytes": 89150,
+    "sha256": "46bcac0bcf9555e3fada6dd9bab5485a47dd052b12b60722583cfc7ce292349f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_004_shifted.npz",
+    "bytes": 88854,
+    "sha256": "2640579872da9cf0d7a9718f4e9aa8de771b80b127123de43dbe8e58a1332d7c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_004_side_swapped.npz",
+    "bytes": 88858,
+    "sha256": "819d88d1f156cd1a5bff1abd71d177b1bb41e8e8d398a59f7f9f9ee8463a7718"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_008_ae.npz",
+    "bytes": 98224,
+    "sha256": "fd8fb29020311a8f06bb41328ccde67310a8f2a3e1060826cde0c8fb4fed948f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_008_correct.npz",
+    "bytes": 98245,
+    "sha256": "071983a32d7ee86929097d85e5f1e7dc9d94ddcd7d793d8cf0bf9043002d4bef"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_008_recorded.npz",
+    "bytes": 99081,
+    "sha256": "1450b1d76fd32ca62af5c1e7423aed7e5001f9fd5d3784417ede2ce92f964e7d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_008_shifted.npz",
+    "bytes": 98056,
+    "sha256": "fc4eea17d6f3bb949fc29651f98ef79d4d06a3f21514622e6a50193730046921"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_008_side_swapped.npz",
+    "bytes": 98272,
+    "sha256": "2a2fe675be40ab384888a68034b4c9ec83ea9ff5b2a4e4d461abddf4ffbc5e15"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_012_ae.npz",
+    "bytes": 117776,
+    "sha256": "f9b0f6fb8ccaa606be31511c78bfaada7442dc8fb6a30cec3001bf71a7eff882"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_012_correct.npz",
+    "bytes": 117750,
+    "sha256": "f9c59f0fe2c94f3d0e3f5cb2333d1759b37593d03f066bf930ecf040a5182674"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_012_recorded.npz",
+    "bytes": 118541,
+    "sha256": "8337ddd50b667196edb4fb1e5be59d3bb4d5733c8bf5839fdc17c5bd39172786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_012_shifted.npz",
+    "bytes": 117817,
+    "sha256": "c38a0fbaacd21d664a3b69f5e23895e4bf1d8bd14056639c29089ba7591ff2b9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_012_side_swapped.npz",
+    "bytes": 117799,
+    "sha256": "160856df81433224562b5e966b7445e16c0b681aaf99828fe0b94c94529a1386"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_016_ae.npz",
+    "bytes": 87568,
+    "sha256": "d5ed82f0b5fd6b3d3474585401c163987e245312545e3d0101ca6d563ef5b299"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_016_correct.npz",
+    "bytes": 87393,
+    "sha256": "51e164e8867ef9a6593849e84122bbf9bf4405ee490703ded16ae28388a94fd9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_016_recorded.npz",
+    "bytes": 87833,
+    "sha256": "ed2228d9092095e907306d71581b757885c87e60b4edd6393019cd23d30c262a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_016_shifted.npz",
+    "bytes": 87432,
+    "sha256": "b40c9bcb24561146890dcc65a6188249e0d39b3f7f4bf71ebaf131191c1f8326"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_raw_016_side_swapped.npz",
+    "bytes": 87424,
+    "sha256": "8c6213b073a4c559133231a5b3e5ba9e69ead6d50bc076cd581ec20276d6ea14"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_000_ae.npz",
+    "bytes": 135040,
+    "sha256": "864d910d464b9ae4ae3b3cb11a7d87b5184bca6cf5d7b19343bac066ec8bf1f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_000_recorded.npz",
+    "bytes": 135492,
+    "sha256": "07d5558355d41d38b5bc9cad114f6964dc93bfdd646d3f94e9cd02553c47f4ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_000_reversed.npz",
+    "bytes": 135169,
+    "sha256": "c1c6f9baacf44310d36b914d1518b7f018180f3f4039519f92d13fe920e1358b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_004_ae.npz",
+    "bytes": 88782,
+    "sha256": "4927ea8276ece801df9bfac37d93d52aa943f6c9f2716ec4da72337d2c8354eb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_004_recorded.npz",
+    "bytes": 89150,
+    "sha256": "46bcac0bcf9555e3fada6dd9bab5485a47dd052b12b60722583cfc7ce292349f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_004_reversed.npz",
+    "bytes": 88904,
+    "sha256": "2467397dfa10ae22ff97e2ce57f6e0a6a1e3d88dbeb20f248b8d16b5b7c11402"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_008_ae.npz",
+    "bytes": 98224,
+    "sha256": "fd8fb29020311a8f06bb41328ccde67310a8f2a3e1060826cde0c8fb4fed948f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_008_recorded.npz",
+    "bytes": 99081,
+    "sha256": "1450b1d76fd32ca62af5c1e7423aed7e5001f9fd5d3784417ede2ce92f964e7d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_008_reversed.npz",
+    "bytes": 98267,
+    "sha256": "71e6d87f64bd89a079151d3a83b2dc41d993762e9f218ffe4fa8805d93ee0908"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_012_ae.npz",
+    "bytes": 117776,
+    "sha256": "f9b0f6fb8ccaa606be31511c78bfaada7442dc8fb6a30cec3001bf71a7eff882"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_012_recorded.npz",
+    "bytes": 118541,
+    "sha256": "8337ddd50b667196edb4fb1e5be59d3bb4d5733c8bf5839fdc17c5bd39172786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_012_reversed.npz",
+    "bytes": 117783,
+    "sha256": "17707bd281bf9ef459639e6847fa34535422f084591605d5451e125f9b174726"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_016_ae.npz",
+    "bytes": 87568,
+    "sha256": "d5ed82f0b5fd6b3d3474585401c163987e245312545e3d0101ca6d563ef5b299"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_016_recorded.npz",
+    "bytes": 87833,
+    "sha256": "ed2228d9092095e907306d71581b757885c87e60b4edd6393019cd23d30c262a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg1_n18_reversed_016_reversed.npz",
+    "bytes": 87214,
+    "sha256": "a938e3e06009f300bebc6484f3f9e4591e7b5a2f93f7195f9adc907dfed1f8c1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_absent.npz",
+    "bytes": 135129,
+    "sha256": "787dba60f0ec35d0765a634b300a7d31f7ebca787dbd164f9f914d665c6dee80"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_ae.npz",
+    "bytes": 135040,
+    "sha256": "864d910d464b9ae4ae3b3cb11a7d87b5184bca6cf5d7b19343bac066ec8bf1f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_correct.npz",
+    "bytes": 135005,
+    "sha256": "95d9889a7183f6037ffbe159ed91254f102f2e35f7bf886b06ceaf1b442682d1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_prior.npz",
+    "bytes": 135002,
+    "sha256": "6dc2427fc95f9f01c0fd160bfc7bd23af57171b23ba7fba7396bbbd32964f9b2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_recorded.npz",
+    "bytes": 135492,
+    "sha256": "07d5558355d41d38b5bc9cad114f6964dc93bfdd646d3f94e9cd02553c47f4ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_shifted.npz",
+    "bytes": 135028,
+    "sha256": "0d141eae333aa94669e552c2af9529c0860685e3a83f69ea7b04aa9253adc436"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_shuffled.npz",
+    "bytes": 135337,
+    "sha256": "2b23d428407b1416967e805ec036bb8c03b2cc360e3f59e6567ac432f48085dd"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_000_side_swapped.npz",
+    "bytes": 135066,
+    "sha256": "3871c18f25da85f0f43ba05239e7770e2ae5c2a9e72644508eeb3268e4b76786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_absent.npz",
+    "bytes": 88939,
+    "sha256": "dfeb5d212bf4e06c7fbec957e8f22d8dd1b9400e7ac0a36a93a022206dbd79cc"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_ae.npz",
+    "bytes": 88782,
+    "sha256": "4927ea8276ece801df9bfac37d93d52aa943f6c9f2716ec4da72337d2c8354eb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_correct.npz",
+    "bytes": 88968,
+    "sha256": "5a0b46d0813f4848b353421928ebbd41ad987e7d2df38dfc650e85c594b4b805"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_prior.npz",
+    "bytes": 88885,
+    "sha256": "bbb08a3553c344250468aa701f0ad53edbccc763bb825343f6d26d4b08859e18"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_recorded.npz",
+    "bytes": 89150,
+    "sha256": "46bcac0bcf9555e3fada6dd9bab5485a47dd052b12b60722583cfc7ce292349f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_shifted.npz",
+    "bytes": 89039,
+    "sha256": "6c01f31c54f3d4830d10a2dc6fab8d9d46dbfc73e96ae71038b5f6106c7c9808"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_shuffled.npz",
+    "bytes": 88979,
+    "sha256": "87e5f70720ad59d5d2ca4531fff4e93f11bb57af29bb8b21c7ea7c6712a8337a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_004_side_swapped.npz",
+    "bytes": 88990,
+    "sha256": "aa60b1d1f01f62b4586808958680ff7231a2dc821f6c671e9098964a38498e35"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_absent.npz",
+    "bytes": 98309,
+    "sha256": "a8fc5b5b54ff2b7ac697ee34ccdb20e1318e09565a43b63923b8905c2d03579c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_ae.npz",
+    "bytes": 98224,
+    "sha256": "fd8fb29020311a8f06bb41328ccde67310a8f2a3e1060826cde0c8fb4fed948f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_correct.npz",
+    "bytes": 98235,
+    "sha256": "abbddecaad2d2807639e49b4f76af18c5046e380fc52a986e8d3c3043265cc98"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_prior.npz",
+    "bytes": 98377,
+    "sha256": "6ca928bc1c637d7a47b69af1ad21d3bd9fe21b1033fbd1492d82131da85c2736"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_recorded.npz",
+    "bytes": 99081,
+    "sha256": "1450b1d76fd32ca62af5c1e7423aed7e5001f9fd5d3784417ede2ce92f964e7d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_shifted.npz",
+    "bytes": 98312,
+    "sha256": "2330fd28f0e388cbe5135c4c96949f7de1ef7f85ca6475419e99e26d50360f84"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_shuffled.npz",
+    "bytes": 98303,
+    "sha256": "f9bea5dfe89bf344a3f9ce8d9fe1ded91885a19be19aac01288a9326af3e72ee"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_008_side_swapped.npz",
+    "bytes": 98225,
+    "sha256": "e70d65aa7dc9a6e7003a2bcd5dd68b6230d2bbdece2d26b20660446f95b6c5e5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_absent.npz",
+    "bytes": 117856,
+    "sha256": "6d3674dc2e3fef8bd37e285f8f7776669c4982be8860d63bd21e21839f3beb63"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_ae.npz",
+    "bytes": 117776,
+    "sha256": "f9b0f6fb8ccaa606be31511c78bfaada7442dc8fb6a30cec3001bf71a7eff882"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_correct.npz",
+    "bytes": 117824,
+    "sha256": "fcb8b7ccb602d6cb57fa3424606d07f0f213e9a9a36e1538d3a3c4cc9bc1c840"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_prior.npz",
+    "bytes": 117965,
+    "sha256": "60f771e61db4f3d13047b1c3cdc0fb73368feaa090e726ac42295055829d15e2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_recorded.npz",
+    "bytes": 118541,
+    "sha256": "8337ddd50b667196edb4fb1e5be59d3bb4d5733c8bf5839fdc17c5bd39172786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_shifted.npz",
+    "bytes": 117921,
+    "sha256": "5d751e9ef6b6437dc15aa5f3bb33e9dc13e396fa9da845fc5bdc54a2a4039aa6"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_shuffled.npz",
+    "bytes": 118063,
+    "sha256": "0d6a4a523cdbb3ffa08b48ec9c0ce50788dfba152ea535c6875f2d4b2e5ea4aa"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_012_side_swapped.npz",
+    "bytes": 117890,
+    "sha256": "b1bbf04a125a568ec7be22d9eb3113bd0275bbc315ab709c5406df3cb3ab6d1e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_absent.npz",
+    "bytes": 87214,
+    "sha256": "0f926f2c24adbd3c4df8052dc2e29dcf9b5b6f5fd417ded1814d92dc009fc173"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_ae.npz",
+    "bytes": 87568,
+    "sha256": "d5ed82f0b5fd6b3d3474585401c163987e245312545e3d0101ca6d563ef5b299"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_correct.npz",
+    "bytes": 87234,
+    "sha256": "6fa4120eb380aa6ccd03043982ef92703e244d0c55116531cc7086a769aca115"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_prior.npz",
+    "bytes": 87353,
+    "sha256": "9874a87ab3ef0b5da6e9b96cf30f9bbbd5830a30ad060e061f18787bda4d29c0"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_recorded.npz",
+    "bytes": 87833,
+    "sha256": "ed2228d9092095e907306d71581b757885c87e60b4edd6393019cd23d30c262a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_shifted.npz",
+    "bytes": 87359,
+    "sha256": "b3fa5e082b91ed5f14cadb7992e53b138d532d6547fbffeb7b8b6085bdb7b729"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_shuffled.npz",
+    "bytes": 87404,
+    "sha256": "65c2e9c1e9b43a9c2997b4a0046a04bf7c74af02b740d0c2d81cde7010e6969a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_016_side_swapped.npz",
+    "bytes": 87288,
+    "sha256": "ac50ce9a4c1fc3f29e6f81dfee160617087b47f45f0fdab737adf2f3bbf40605"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_000_ae.npz",
+    "bytes": 135040,
+    "sha256": "864d910d464b9ae4ae3b3cb11a7d87b5184bca6cf5d7b19343bac066ec8bf1f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_000_recorded.npz",
+    "bytes": 135492,
+    "sha256": "07d5558355d41d38b5bc9cad114f6964dc93bfdd646d3f94e9cd02553c47f4ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_000_reversed.npz",
+    "bytes": 134930,
+    "sha256": "0ace5cdfdbf3df2111f138822ffaad0627424c1708d8d340720915aa0d934f25"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_004_ae.npz",
+    "bytes": 88782,
+    "sha256": "4927ea8276ece801df9bfac37d93d52aa943f6c9f2716ec4da72337d2c8354eb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_004_recorded.npz",
+    "bytes": 89150,
+    "sha256": "46bcac0bcf9555e3fada6dd9bab5485a47dd052b12b60722583cfc7ce292349f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_004_reversed.npz",
+    "bytes": 88826,
+    "sha256": "11f62f1bc3c1629e8923b1d57d971397237af4410d9393ac64743352098c7ff1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_008_ae.npz",
+    "bytes": 98224,
+    "sha256": "fd8fb29020311a8f06bb41328ccde67310a8f2a3e1060826cde0c8fb4fed948f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_008_recorded.npz",
+    "bytes": 99081,
+    "sha256": "1450b1d76fd32ca62af5c1e7423aed7e5001f9fd5d3784417ede2ce92f964e7d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_008_reversed.npz",
+    "bytes": 98104,
+    "sha256": "acaaf675b6a8a5f8a9bf435b7e123b46654e1dee786a67495a8282c2f5daf2a3"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_012_ae.npz",
+    "bytes": 117776,
+    "sha256": "f9b0f6fb8ccaa606be31511c78bfaada7442dc8fb6a30cec3001bf71a7eff882"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_012_recorded.npz",
+    "bytes": 118541,
+    "sha256": "8337ddd50b667196edb4fb1e5be59d3bb4d5733c8bf5839fdc17c5bd39172786"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_012_reversed.npz",
+    "bytes": 117894,
+    "sha256": "871697ab187f8d7626bd39e5c40b933857e6ce407b71c07d9efd5becd66366d2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_016_ae.npz",
+    "bytes": 87568,
+    "sha256": "d5ed82f0b5fd6b3d3474585401c163987e245312545e3d0101ca6d563ef5b299"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_016_recorded.npz",
+    "bytes": 87833,
+    "sha256": "ed2228d9092095e907306d71581b757885c87e60b4edd6393019cd23d30c262a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/generation/00500_cfg4.5_n18_reversed_016_reversed.npz",
+    "bytes": 87402,
+    "sha256": "a94d509e8ded5cdd435c2493db18eb361d75ccc203f51ddeccd5ac5007e1ab93"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse0_air_to_flat.npz",
+    "bytes": 62136,
+    "sha256": "576da299faae4184ca0cf4c1e86c32b6298c1c7d0ccd7113af203ecad7f16086"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse0_flat_to_air.npz",
+    "bytes": 67781,
+    "sha256": "4102f380da7e52d7950327886b7278efd23cd21677f01db627fee8f371c06578"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse0_flat_to_tip.npz",
+    "bytes": 64644,
+    "sha256": "a61fe91845b4eff131ba868a05c72c2c03862ecfded57c70698e56bf1e62e44f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse0_side_swap.npz",
+    "bytes": 65638,
+    "sha256": "659d6f2f93b705db3a062502484b69200ab49d8d8e89d8cef1004f079aae9f9d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse0_within_token_phase.npz",
+    "bytes": 37213,
+    "sha256": "28408a54234304e6f3c3d2f3e3857981b6ca42006c9cfc75ea7b890413293531"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse25_air_to_flat.npz",
+    "bytes": 65748,
+    "sha256": "00443b357e7e50c923d66c59e9360a3f2132783f2c2d1f74d7d2cddf2e54df1c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse25_flat_to_air.npz",
+    "bytes": 72464,
+    "sha256": "205bcd1ba9e924549290ad2f0bb461ef29b4f5ed81236e9825103eb378616edc"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse25_flat_to_tip.npz",
+    "bytes": 72373,
+    "sha256": "140dac4d423642d366c670d1e1514708ffb97da6b3a8456d9818db165e3d647f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse25_side_swap.npz",
+    "bytes": 64583,
+    "sha256": "d3b86e7f45e0778182e14af8501a7f2e56ec7b09d2d8fa63479eedd5c4890bed"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar0_reverse25_within_token_phase.npz",
+    "bytes": 36711,
+    "sha256": "bfd5355867081dbaeff22aa2d93c48c659f6fe66a3b6f647ed3c986593be87fd"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse0_air_to_flat.npz",
+    "bytes": 48844,
+    "sha256": "89513423e67d375ddf335e27536637ad4db7ec95058a33d917098114e0752cd4"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse0_flat_to_air.npz",
+    "bytes": 51570,
+    "sha256": "2ff987b6e087c4755ea4e4a48894e4666b99fbb350325ac96c3f7bf03e2c8cdf"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse0_flat_to_tip.npz",
+    "bytes": 58075,
+    "sha256": "2c2e544fdda9f8f10fae6bf652555e9f8a8f7451a60bfc394bb1f956384c240e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse0_side_swap.npz",
+    "bytes": 48883,
+    "sha256": "d88395126ba5932c9d303587e6e88b94b1ae16a2acce1d3bb088cf13487044b7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse0_within_token_phase.npz",
+    "bytes": 30875,
+    "sha256": "3d425848d0c35bf33be138e28ff98568f2a5aa5c9ae91bd5de93b5bd98bbc7c5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse25_air_to_flat.npz",
+    "bytes": 47713,
+    "sha256": "df5a713c54f41d720e3703a20ef51656c332270f4e29bf4e9f341e714719e8fd"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse25_flat_to_air.npz",
+    "bytes": 60221,
+    "sha256": "4861095f4e5f4c3bea6fb5aca37e00dff2d1aec37113ca66b14c8fa08d5215dc"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse25_flat_to_tip.npz",
+    "bytes": 59230,
+    "sha256": "6de69d27d34e03dd038c9d37a28f7b1a8093d77ef58e4aaa2b97afecc1144a17"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse25_side_swap.npz",
+    "bytes": 48092,
+    "sha256": "ce22df243749b9179de8459941452ec979ccb8597ece53a32ef410f56e0e2fb8"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_native_mar9_reverse25_within_token_phase.npz",
+    "bytes": 30455,
+    "sha256": "4e500359f83e353298a82b0b55654e6857f794a15b91398f00c3aa46d01fc1d5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 65211,
+    "sha256": "4bbb932e53aad451b4ff8eebf2f71cc4ed430db160995d01594d24ac83a774f1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 74515,
+    "sha256": "24d694d1606f093f28b83b81c1d71aab938772a0ade2edd99739efd7878c4f97"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 76627,
+    "sha256": "023194b4070db501a9862eec54aa5a64a8db0ce48d19751a7f4f3b7e2b112ac7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q25_all_masked_side_swap.npz",
+    "bytes": 64493,
+    "sha256": "13fb3fb9fce2600a4437c2500072595c8c71aa523ccb99f4887e267a3b566909"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q25_all_masked_within_token_phase.npz",
+    "bytes": 39091,
+    "sha256": "c3c682632fbb76542d149611869396336188948c60badd27f5feb7469e51704a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 63501,
+    "sha256": "d365b7a6d984fcf9e6e129add2199cfcb9c0ef5b5046f7cf464b8c1b3a8f2b9f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 67697,
+    "sha256": "3cd0dff650d4477333aff1f4372149b5606c87a0722ab20369347d26a0a9b8fe"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 65304,
+    "sha256": "e7848bfe4640253486f397b7f56b054ee45e5400d9a08d713b8ba2fbfafb185c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q49_all_masked_side_swap.npz",
+    "bytes": 64461,
+    "sha256": "f94fc5543adfe8f082eec2c8ad9213fab013d8d10b8e789e67cf1f6c25e843ed"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_0_teacher_q49_all_masked_within_token_phase.npz",
+    "bytes": 36081,
+    "sha256": "1ed784e4c16fc817a1c80f5831f08b34f41fd2a02ef0aada151af1b8c1ac9ee7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 46180,
+    "sha256": "52e045de062f95ee65a1cc9f70fa6cc790aee92331084b2bbdda05f700725197"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 45975,
+    "sha256": "552e2c06f98214f33f59d2defe2f2b7f407e4370aacab5168abf1429e385ebc6"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 42767,
+    "sha256": "870f65eff06bf362ac6cff6a56f271a69665d882f504d495b7728cffab3f8de9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q25_all_masked_side_swap.npz",
+    "bytes": 44220,
+    "sha256": "7f336b60b8484f33e3f357c8716daba1721c011577c6feee866c29351354eded"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q25_all_masked_within_token_phase.npz",
+    "bytes": 44900,
+    "sha256": "adb7e0982746ef60fb065e76d1b4e28cb2b60d987faf6060664feabd302e69cd"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 47262,
+    "sha256": "291f5304b41a5bbd83a8695b3383705c32bf7a87c2430eec8635e5f5eca4ed58"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 42346,
+    "sha256": "abc369352b76e7304271fb9e4da215a928d7277dfeae8e53c14cae608d967235"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 41611,
+    "sha256": "3fa21dd13cf59bf70430723c98ef01fcc09135b11f5274c60dc42fbbd7116144"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q49_all_masked_side_swap.npz",
+    "bytes": 44182,
+    "sha256": "7507fecfd0fc71bbdbb35e4236cca66404bf4a0eb0d7da2cb04832fc34fa7e86"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_12_teacher_q49_all_masked_within_token_phase.npz",
+    "bytes": 46330,
+    "sha256": "d672b9e69c70916ccff786322a19f8f320c6b12b2b66afd29a2bf7a477789f1c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 49899,
+    "sha256": "5c5f439f36378581ab671ff87dc4dc13d9e007389d57511773ebf362351c5c1c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 46397,
+    "sha256": "dd4e86b9719191d466a5e1591a93e9794d008e0033dbdfde8dd39cbaedf1f5d5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 43779,
+    "sha256": "fd6c43c98cc0855fd8c261af4d31eba7fc5c4dc9bdd762ccbb90bfb3fc56d284"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q25_all_masked_side_swap.npz",
+    "bytes": 49940,
+    "sha256": "166dd9dff9ab0668729cace40cff1bab71ffedef42274c4e737bd5c9ef9ccde5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q25_all_masked_within_token_phase.npz",
+    "bytes": 48605,
+    "sha256": "39edb982a71b5b835819889a2d81e843919949aa1d25ab030fa10c370dcf97d1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 49585,
+    "sha256": "b9c674f08164c677f17711db6ef0c6cea5ec70be54594919300ce712b507785f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 45940,
+    "sha256": "f74163d5da5e478fa7178d646e4a49e29b92a34770169f219b1ac8f5a5eadddf"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 42574,
+    "sha256": "0aed927a5c95f549e66836ceb903cb49dc8f6bf4e44d8b0c11772bb82c49395a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q49_all_masked_side_swap.npz",
+    "bytes": 49181,
+    "sha256": "757df811cd83d41774c3ee14913b2f06a5dc878541205776d303cb32ed2893b3"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_15_teacher_q49_all_masked_within_token_phase.npz",
+    "bytes": 45689,
+    "sha256": "430cbbcbdd6d38b564009320a4cc0fd5f7270a976425d8ed0f2cc996f43ab47d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 55090,
+    "sha256": "5a66652160d3e808b64d9fa777f2127a95353c680d4232a8387dc237940a8ffa"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 49654,
+    "sha256": "3bf994e4fb5effd8e2004891629ab3c1d265f1c070bf0b19782eb397ec426323"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 47514,
+    "sha256": "7206b1f830c6464278b525fd3e68af55dddd05a85528ec5c0567fcf6b2943330"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q25_all_masked_side_swap.npz",
+    "bytes": 55003,
+    "sha256": "1ff46a832dca7a28b8ec6d573e76b7214457e54ed2ccf6b55565a7d74e506019"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q25_all_masked_slide_to_stick.npz",
+    "bytes": 44525,
+    "sha256": "840ac066b53e0e10c43e7db3af79eaabab19275e44046f7b61242266d0336f28"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q25_all_masked_within_token_phase.npz",
+    "bytes": 53768,
+    "sha256": "1c822195bc50e29c3b30d2dfb2bce3cd697c40f87e4b87483c47ca1245d2081b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 54483,
+    "sha256": "28636a24147581587f83d949bccda0f114a5710338b661e480bd56801f2231bf"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 49099,
+    "sha256": "13067892dea3c5130d7835881f2619701104e65150651ed5254c65efef668f95"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 47561,
+    "sha256": "de4d460fc9c844152032407ca134aef567b4ac124d53af02433907f940f9cb55"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q49_all_masked_side_swap.npz",
+    "bytes": 53497,
+    "sha256": "552fada4688432b678238413821435ed4f982c601e686974c2a5f358c3dce7bc"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q49_all_masked_slide_to_stick.npz",
+    "bytes": 45218,
+    "sha256": "9e7c23d4eb67abe802728457cf52f06155d5e4c31023cdaa3b057d39f774e19c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_1_teacher_q49_all_masked_within_token_phase.npz",
+    "bytes": 53315,
+    "sha256": "4eba376e9cfdce5c73df015f3544b6d66f300e59d52c0f6bd063d87a5dad18aa"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse0_air_to_flat.npz",
+    "bytes": 47383,
+    "sha256": "fd2351a33b7d55731cf01054cb4c0d93c35c646ad24d9ed00ae125b2c999226f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse0_flat_to_air.npz",
+    "bytes": 49422,
+    "sha256": "5ee4f88c8d7e03919e894a15a5408189ce16d8b5c1f175e0f94275c5a65fa57a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse0_flat_to_tip.npz",
+    "bytes": 45621,
+    "sha256": "81c8d6e524b437b701201ba7c606b2a59aeb7c8c27fd5ba8354b264b0bacd5aa"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse0_side_swap.npz",
+    "bytes": 44704,
+    "sha256": "eead62b35cfe89cbf63f8eaed911f092942dd212e46d6660cdcbcf95524ba107"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse0_slide_to_stick.npz",
+    "bytes": 43174,
+    "sha256": "3ef3af7f33b610681b304051d6c18c2d7af9b01dd095fd91b527e29016fdc348"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse0_within_token_phase.npz",
+    "bytes": 51378,
+    "sha256": "b7f9d50d32fff283f0062edd136f895daa0c30267fe65e5d0833b3a13c06e1fd"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse25_air_to_flat.npz",
+    "bytes": 43952,
+    "sha256": "6a7d105225c6e3c71884036077320f11fab65f985918f611be83b6e674782bee"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse25_flat_to_air.npz",
+    "bytes": 48720,
+    "sha256": "6679fd65878e5d021b5507d98a8936ea6c664583f09afdec772c56e4415cfcb9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse25_flat_to_tip.npz",
+    "bytes": 43218,
+    "sha256": "f43872c817cbab20995c523fc340b851a083f7a4b6a44e2f2852060bd51e8128"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse25_side_swap.npz",
+    "bytes": 43867,
+    "sha256": "5799deb83f308e3afcf2ea09eb104a4789038c7b8663ac6a3749f38873fb7388"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse25_slide_to_stick.npz",
+    "bytes": 41611,
+    "sha256": "57edc90321f660700c29d2ca42e77bf60e671bd0fdbb7957de17f44c2d1eaa3e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar0_reverse25_within_token_phase.npz",
+    "bytes": 51221,
+    "sha256": "a543b7712460e5bb0174e7631d843ba6dd733f63660d36ede7ece4bcf248742b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse0_air_to_flat.npz",
+    "bytes": 47293,
+    "sha256": "15c4500c2d9dd60d9255ed67d2dad50e0914e9539801a5bf5c4992c97d6fa8e7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse0_flat_to_air.npz",
+    "bytes": 45228,
+    "sha256": "701a10d9f656db36b6d6cf38e8a088b581e5892eac186e6205ed3cc5338d7d87"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse0_flat_to_tip.npz",
+    "bytes": 43130,
+    "sha256": "0b1a98de19ea95925f0d2b39b8c0776b2a2bf9cb34cbfb96a7a46d04edd77057"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse0_side_swap.npz",
+    "bytes": 41742,
+    "sha256": "de27cee3f685fe320f2e05f6229a3c33178287c81bb098743c95397aa11da369"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse0_slide_to_stick.npz",
+    "bytes": 34942,
+    "sha256": "b37a303c283457a89f906b1e8421b0677db28de59c684cdcb6413eaa6acdfa7c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse0_within_token_phase.npz",
+    "bytes": 48280,
+    "sha256": "bdc21d4d0fe49ef497ee7b56ab118facbdd7f9553abc658d383e5d6eb1da4aa2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse25_air_to_flat.npz",
+    "bytes": 46157,
+    "sha256": "79826da7591c50f806d7b4face6b2da5b40bf9cbcefe844d22d05deb76a3290e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse25_flat_to_air.npz",
+    "bytes": 44163,
+    "sha256": "437e56e0a8801e5bdeef559df2dc1fd4ac91cec9a9b02b3988f2d5ffef227f8d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse25_flat_to_tip.npz",
+    "bytes": 41880,
+    "sha256": "d8403596cefb2f59c7157fb1c602903933850b5e26ecdfdaa768725d5cc38b67"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse25_side_swap.npz",
+    "bytes": 41106,
+    "sha256": "fac7199eb86f352b96a4526bce182066d1ee80b21f89e81fb4e2f943e330ae00"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse25_slide_to_stick.npz",
+    "bytes": 33722,
+    "sha256": "2f9ff50ea383c9b99be0377cadddf4de81cfd1eb9f3242cb72a0bd17f2a4fd58"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_native_mar9_reverse25_within_token_phase.npz",
+    "bytes": 49019,
+    "sha256": "0edf4d1d4e606ec3a3de6db3df33b6c76ce2505d7603bc17e05f2b666b046a16"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 49211,
+    "sha256": "2174ec88cc27cacebcf11583561359c7e1cd375ba3c021317d4a1bdbb717c8de"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 47538,
+    "sha256": "14fa21e1e67c841c56a432c9a3a96325c14f5c555128b07bdefa957200c3438a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 42248,
+    "sha256": "d87d5934ddbd842850c4197da0a7db21baa438a72d6d8146b8a0f863859f9153"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q25_all_masked_side_swap.npz",
+    "bytes": 46071,
+    "sha256": "4d5a157b7c96f493a0fd25933e6fbc02c255b515d56d16fee2c37885428e81f3"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q25_all_masked_slide_to_stick.npz",
+    "bytes": 41403,
+    "sha256": "ab07ddf5ff2097afc6850ceea30381697753347138956fc8bb6bf032c6fa6075"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q25_all_masked_within_token_phase.npz",
+    "bytes": 52275,
+    "sha256": "44d39597946a110a35c179f9cd3c773f1a06a2cdbd7fabc5e38ee22e99513063"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 45594,
+    "sha256": "f53005889fc2d7bebf481bbb56d77a457a7e85d888567e106b0d35c41be541ce"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 49214,
+    "sha256": "2a787f0c1bd849a1dc38b59c4e3693d8a312d925b010a8d7405a951873490848"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 45829,
+    "sha256": "ecdc4b829a588a9f5e070dc20b94bf1523beb97a8d396dfa3f933bbd02b40461"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q49_all_masked_side_swap.npz",
+    "bytes": 43575,
+    "sha256": "990cd9cc42a6bcfe2d522c3c3818fe91c233084fb4ecd2fd62c72e76ce1a5cf9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q49_all_masked_slide_to_stick.npz",
+    "bytes": 42842,
+    "sha256": "d984ed29f61ecb9d8ddeffe74926bc8d2126a0e29198d9f2f27761e801bb2ed1"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_3_teacher_q49_all_masked_within_token_phase.npz",
+    "bytes": 51054,
+    "sha256": "17851a492f1da064d7f5a919fc64ca3484e4495336e044e3bea81a872034db1d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 27376,
+    "sha256": "5abffad369468b5e26034f1f1337183b25f4e51236bbef761f32f7a28bbfd0b7"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 28400,
+    "sha256": "ed5ca79f3f10cd5fdecf63f59d28735b24a5cb6ed3df16a03d9f8709fde6fe4b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 27793,
+    "sha256": "9b9b51ff28f3611c264e83f6619fc7d435d7a35d13ccbcbc560484ac2cac6297"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q25_all_masked_slide_to_stick.npz",
+    "bytes": 24013,
+    "sha256": "2e49eb96eb60a3f7b6d39199b918cdbb6e1a16c0608010a9bf48e793f6b08fbb"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 28221,
+    "sha256": "034b791a0464014d87798ac5ef2bb5c4aff5bed2ed9e519cdc38e66e56750b7b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 26718,
+    "sha256": "a5db71e85175e8ab30b8017f0f6d028f0e05ed06d6cde2fb54d4a878d86fda7e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 26654,
+    "sha256": "9c70eb1539fd13e97ab6976c34da3014b9ce43db54011dce195ebed3f3da29f5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_4_teacher_q49_all_masked_slide_to_stick.npz",
+    "bytes": 25297,
+    "sha256": "75dcb29260f31c6734de88f44f0c08bb18d1035257085e1f5e977d78ecb716c9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse0_air_to_flat.npz",
+    "bytes": 40972,
+    "sha256": "be8bde68dd7c5c49b58e124e27049a1e12b90803ede52424ab7f0b09b6ef7ec9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse0_flat_to_air.npz",
+    "bytes": 38913,
+    "sha256": "8b76c79748ed04f22535c55d7ab6d49497beec15a32a4986e2ec613e9ccde4a2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse0_flat_to_tip.npz",
+    "bytes": 37113,
+    "sha256": "5bb52abb44f653146fc8bdb8137869db1bcba0f116a72c317183dfd17f54cb8e"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse0_within_token_phase.npz",
+    "bytes": 40768,
+    "sha256": "6d00b7c1ea5426b6533d6c645b031dbb7ba8ff9d123402a9f1a562bbbeeaebc9"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse25_air_to_flat.npz",
+    "bytes": 40567,
+    "sha256": "7d9b701301708662bd54b213b0d7aa9e7b0cebbb933be20cc558900817e290f0"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse25_flat_to_air.npz",
+    "bytes": 38393,
+    "sha256": "f773dc999eedfaeb8184798c4f678b836433f146478a569341014b33bbbce093"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse25_flat_to_tip.npz",
+    "bytes": 37519,
+    "sha256": "b2f77f782425af15619611f193bdfeb5a0e6c7f8706d9c1166d374b21a89a58f"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar0_reverse25_within_token_phase.npz",
+    "bytes": 39280,
+    "sha256": "1ee6d3ae077057e2f7df8a15bbf12724cf988ca8d8ebfa2a38de01947799bed5"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse0_air_to_flat.npz",
+    "bytes": 36906,
+    "sha256": "d48a488a66257f2bc0e7844f4c53b0802598a0514527cc0f39b412c13404e01d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse0_flat_to_air.npz",
+    "bytes": 38455,
+    "sha256": "5f8b34cb9e70b0923f29459603548b31f2aae2aa51fbf47fe0cd52c5b6169df2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse0_flat_to_tip.npz",
+    "bytes": 36167,
+    "sha256": "c67caaee9655f5dea460093e82e97bcdcfe4d24a15e27eb5091790f597af3963"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse0_within_token_phase.npz",
+    "bytes": 34854,
+    "sha256": "15dd8887a6a2e90e1888d5b7094f660af06c1fb51b152ced4a508ec404ce2eb2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse25_air_to_flat.npz",
+    "bytes": 36530,
+    "sha256": "c9792910993070bbde629d750f94bcec80009481f99d53404631d8592f67989b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse25_flat_to_air.npz",
+    "bytes": 38455,
+    "sha256": "9c0122f1f6174220dc32e2b22286505e6b274ac2e9b160e6e0914a4d5f3cc629"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse25_flat_to_tip.npz",
+    "bytes": 35467,
+    "sha256": "24f25bb78ad9b1975ae7c529029adc170519bb7d522662019fea99eea569c6ec"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_native_mar9_reverse25_within_token_phase.npz",
+    "bytes": 34917,
+    "sha256": "09130bbae3d70419d27dda130d6eadf1cbd225e2b5b33402788ceffb5bd7ae29"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q25_all_masked_air_to_flat.npz",
+    "bytes": 39727,
+    "sha256": "45f45bd45db78ea7ecb6f41ad0469546daffcf08a1317722147c2ebf12a5e279"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 39229,
+    "sha256": "c125070083a84a643b316c7036d42af3d8487aaf70e1cba0cb40074b0a61a1b6"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 36192,
+    "sha256": "6d4835af3c586fbe2addf8c9a6a70d984550fb1861c20a76678d161679a2420a"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q25_all_masked_within_token_phase.npz",
+    "bytes": 38446,
+    "sha256": "00946ace3d25bcab39410bb3aeb40d3da15710109a8db24d329ebadd0e01a53d"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q49_all_masked_air_to_flat.npz",
+    "bytes": 40967,
+    "sha256": "f347146fcda94753436225375dc3bc9a1ce989caeaf9ff66702212ec6388ea47"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 38912,
+    "sha256": "338468d9b37e9764ac0c6d7e7d93b909fcab3891d9623ca7cbfcb1d4ce6aefb2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 36476,
+    "sha256": "19e321ff593806a64e5421aeaf15deede497012d9d2451ce41ab254aca412f49"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_6_teacher_q49_all_masked_within_token_phase.npz",
+    "bytes": 40592,
+    "sha256": "18dd643658d733d3781ff078571979d82bcbe25aa02a3004d2aff107a59ded54"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar0_reverse0_flat_to_air.npz",
+    "bytes": 28688,
+    "sha256": "e11447c6a57107a4e7ae12c9359241dcb97f7f767285879f7e32ba9233445db2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar0_reverse0_flat_to_tip.npz",
+    "bytes": 28479,
+    "sha256": "8a1cce348ab2540d18fceabe4c869626de8d80e72606db1992f44e79157987ef"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar0_reverse25_flat_to_air.npz",
+    "bytes": 28692,
+    "sha256": "b013d38841a9400b0cc91ca1172944b6cd9cfb38a2eda139ba225434a359ea0c"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar0_reverse25_flat_to_tip.npz",
+    "bytes": 28006,
+    "sha256": "3abc6c7776896637dcb5d1747a3e4a11be1d0ef32c22bc5fc93ed7b457a015da"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar9_reverse0_flat_to_air.npz",
+    "bytes": 28464,
+    "sha256": "f7bd2c9e404824b743c31b27ca6709d104597c946e755707e4e29b4aeaa5c641"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar9_reverse0_flat_to_tip.npz",
+    "bytes": 26912,
+    "sha256": "206188151afef36292337b57abd824df1f4c2d319e7f1af984618d2e55d3a9ff"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar9_reverse25_flat_to_air.npz",
+    "bytes": 27676,
+    "sha256": "52360a1c458b10a734b9acc1b64b697bc330761f1e8005b77e364d7fc72ad198"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_native_mar9_reverse25_flat_to_tip.npz",
+    "bytes": 26227,
+    "sha256": "fe33d7d421fc9d57f40a665bbbffdccd59ca48c8cccb7b47dc0f46aac2e728cd"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_teacher_q25_all_masked_flat_to_air.npz",
+    "bytes": 30392,
+    "sha256": "6ed0a4385fb04c61847a38e3760c3c1d0cb58c9496d5012c9dddcf45e753abff"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_teacher_q25_all_masked_flat_to_tip.npz",
+    "bytes": 28863,
+    "sha256": "b64987c452c238e1767caab6358d609f6faead2618fa72d7af3553453576e0b2"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_teacher_q49_all_masked_flat_to_air.npz",
+    "bytes": 27901,
+    "sha256": "c98772fd5155ca8cc97a30faea814697722476c0361a585b8907f5d3e947b96b"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/jacobian/maps/continued_9_teacher_q49_all_masked_flat_to_tip.npz",
+    "bytes": 29286,
+    "sha256": "31dd553579039d7c6b9da482791ec1a20035cf9971f2503a85f0a1de840854a4"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/animations/motion_00.gif",
+    "bytes": 669576,
+    "sha256": "55f5e219389aa555a86e04364b4b4d8ec82981b69b560a483a6e1935710a86f3"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/animations/motion_03.gif",
+    "bytes": 487110,
+    "sha256": "ddbf248f0e7cfdfc74f6201cee7a6e0ffc95251fc6b3794d5daebab9278c7f22"
+  },
+  {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/animations/motion_06.gif",
+    "bytes": 376048,
+    "sha256": "af292eda6130a8d50e594cae9bfa1bc00f433f13ae408fe416798d8cd423fd1b"
+  }
+]

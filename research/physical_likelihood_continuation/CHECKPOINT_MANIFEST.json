@@ -1,0 +1,59 @@
+{
+  "source_resume": {
+    "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/resume.pt",
+    "bytes": 4845245337,
+    "sha256": "b6b46f14fa6a3a2db965ef2f67aea2523833c7aa172f9e284a983f0b1db1c120"
+  },
+  "initial_ema": {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/step_00000.pt",
+    "bytes": 1226655159,
+    "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+  },
+  "final_raw": {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/raw_00500.pt",
+    "bytes": 1226654970,
+    "sha256": "5d47c1d92450606f886afe24d7cf78430ddaf7e0f7639aefa3db2dd364b0d58b"
+  },
+  "final_ema": {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/step_00500.pt",
+    "bytes": 1226655159,
+    "sha256": "672fc6c4249d99e09998835e3510a04c485b12f6bf697892de1a67d4b1518030"
+  },
+  "final_resume": {
+    "path": "/disk1/jaehoon/physical_likelihood_continuation_20261221/resume.pt",
+    "bytes": 4845207897,
+    "sha256": "6f6dec7cac4b549e3437017e5a8630970ef8fe9ced6bce8494757265d387deed"
+  },
+  "frozen_dependencies": {
+    "P0": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/P0_final_5000/checkpoint_005000.pt",
+      "bytes": 220103532,
+      "sha256": "ce82a5640218015639f524bad4da739a49935ea8087adb4c62bde0ee46e4cc6a"
+    },
+    "base": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "bytes": 4863641846,
+      "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57"
+    },
+    "AE": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "bytes": 226090326,
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "arm_c_posterior": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+      "bytes": 13255913,
+      "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+    },
+    "arm_c_prior": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+      "bytes": 13255913,
+      "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+    },
+    "semantic_evaluator": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar",
+      "bytes": 516142414,
+      "sha256": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87"
+    }
+  }
+}

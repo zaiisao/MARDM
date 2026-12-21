@@ -45,8 +45,12 @@ def main():
             for mode in modes:
                 if mode not in ('correct','recorded','ae'):
                     summary['paired'][tag+'_correct_minus_'+mode]=contrast(a,by(rows,mode))
-    p1=OUT/'metrics_05000_cfg1_n18.json.gz';p2=OUT/'metrics_05000_cfg4.5_n18.json.gz'
+    p1=OUT/'metrics_00500_cfg1_n18.json.gz';p2=OUT/'metrics_00500_cfg4.5_n18.json.gz'
     if p1.exists() and p2.exists():
         summary['paired']['final_cfg45_minus_cfg1']=contrast(by(read(p2),'correct'),by(read(p1),'correct'))
+    raw0=OUT/'metrics_00000_cfg1_n18_rawbaseline.json.gz'
+    raw1=OUT/'metrics_00500_cfg1_n18_raw.json.gz'
+    if raw0.exists() and raw1.exists():
+        summary['paired']['final_raw_minus_initial_raw']=contrast(by(read(raw1),'correct'),by(read(raw0),'correct'))
     (OUT/'RESULTS.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
 if __name__=='__main__':main()

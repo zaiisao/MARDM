@@ -20,5 +20,16 @@
     "penetration_cm": 0.4146312838420272,
     "physical": -1260.239990234375,
     "kind": "raw fixed teacher-forced full-mask t25 proxy"
+  },
+  {
+    "step": 500,
+    "root_m_s": 0.11698271334171295,
+    "swing_m_s": 0.4630091190338135,
+    "contact_event_f1_100ms": 0.12698412698412698,
+    "stick_cm_s": 5.281736642122269,
+    "stick_episode_drift_cm": 3.7584423921381434,
+    "penetration_cm": 0.46404173504561186,
+    "physical": -1379.593994140625,
+    "kind": "raw fixed teacher-forced full-mask t25 proxy"
   }
 ]

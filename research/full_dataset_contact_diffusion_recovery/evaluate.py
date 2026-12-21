@@ -108,7 +108,7 @@ def metrics(world,geom,states,sc):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--step',type=int,default=10000);p.add_argument('--count',type=int,default=18)
     p.add_argument('--variant',choices=['trained','J3'],default='trained')
-    p.add_argument('--suffix',default='');p.add_argument('--cfg',type=float,default=1.);p.add_argument('--device',default='cuda:0');p.add_argument('--controls',default='correct,shifted,shuffled,absent,prior,side_swapped')
+    p.add_argument('--checkpoint',default=None,help='Optional explicit generator checkpoint');p.add_argument('--suffix',default='');p.add_argument('--cfg',type=float,default=1.);p.add_argument('--device',default='cuda:0');p.add_argument('--controls',default='correct,shifted,shuffled,absent,prior,side_swapped')
     args=p.parse_args();torch.set_num_threads(2);seed();verify();d=args.device
     tr,va,emb,teacher,dep,ae,mu,sd=load_frozen(d)
     adapter=Adapter(va,emb,teacher,ae,mu,sd,d);pan=panel(va,args.count)
@@ -119,7 +119,8 @@ def main():
         inc=m.load_state_dict(ck['ema_trainable'],strict=False)
         if inc.unexpected_keys:raise RuntimeError(str(inc))
     else:
-        ck=torch.load(STORE/f'step_{args.step:05d}.pt',map_location='cpu',weights_only=False)
+        path=Path(args.checkpoint) if args.checkpoint else STORE/f'step_{args.step:05d}.pt'
+        ck=torch.load(path,map_location='cpu',weights_only=False)
         inc=m.load_state_dict(ck['model'],strict=False)
     if args.variant=='trained' and (any(not k.startswith('clip_model.') for k in inc.missing_keys) or inc.unexpected_keys):raise RuntimeError(str(inc))
     del ck

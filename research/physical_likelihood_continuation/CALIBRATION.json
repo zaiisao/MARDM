@@ -66,5 +66,5 @@
       "ratio": 5.595533715100054e-07
     }
   ],
-  "method": "median native/physical full-generator gradient L2 ratio, eight length-stratified training batches; eval mode, no updates"
+  "method": "median native/physical full-generator gradient L2 ratio, eight evenly spaced batches in the shuffled length-bucketed training schedule; eval mode, no updates"
 }

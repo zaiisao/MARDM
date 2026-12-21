@@ -1,0 +1,37 @@
+{
+  "source_step": 10000,
+  "additional_updates": 500,
+  "total_updates": 10500,
+  "stop_reason": "two consecutive fixed-panel raw proxy checks with root or swing below 50% of initialization",
+  "seed": 3407,
+  "device": "NVIDIA RTX A6000, CUDA_VISIBLE_DEVICES=2",
+  "batch": 16,
+  "optimizer": "restored AdamW",
+  "lr": 2e-05,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "weight_decay": 0.0,
+  "clip": 1.0,
+  "ema": 0.999,
+  "objective": "native feature-mean xstart MSE + lambda * production sequence-summed physical NLL",
+  "coefficient": 1.1946728600180844e-07,
+  "physics_ddim_steps": 0,
+  "calibration_reference": "frozen Arm C checkpoint, verified by common.verify()",
+  "frozen_scale_reference": {
+    "air_height_mean": 0.12672114372253418,
+    "air_height_sd": 0.07805517315864563,
+    "contact_height_sd": 0.020287618041038513,
+    "flat_pitch_sd": 0.0940244197845459,
+    "other_pitch_mean": -0.5634639263153076,
+    "other_pitch_sd": 0.3225632309913635,
+    "stick_speed_sd": 0.032643504440784454,
+    "slide_speed_sd": 0.20922277867794037,
+    "free_speed_sd": 0.6380796432495117
+  },
+  "training_schedule": "restored epoch and offset; original full HumanML3D caption-pair length-bucket schedule",
+  "evaluation": "18 sources, 18 MAR iterations, native 50-step DDPM, CFG 1 and 4.5",
+  "monitor": "8 sources, raw weights, full-mask t=25 proxy every 250 updates",
+  "checkpoints": "CHECKPOINT_MANIFEST.json"
+}

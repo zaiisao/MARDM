@@ -1,0 +1,770 @@
+{
+  "Recorded": {
+    "0": {
+      "stick_edges": 205,
+      "cancellation": 0.9782863855361938,
+      "root_speed": 0.6236544847488403,
+      "relative_speed": 0.6208012700080872,
+      "foot_speed": 0.025472620502114296
+    },
+    "1": {
+      "stick_edges": 141,
+      "cancellation": 0.8867670297622681,
+      "root_speed": 0.49520203471183777,
+      "relative_speed": 0.4976057708263397,
+      "foot_speed": 0.042091235518455505
+    },
+    "2": {
+      "stick_edges": 28,
+      "cancellation": 0.9475304484367371,
+      "root_speed": 0.3392212986946106,
+      "relative_speed": 0.3375348448753357,
+      "foot_speed": 0.026209374889731407
+    },
+    "3": {
+      "stick_edges": 108,
+      "cancellation": 0.8799301385879517,
+      "root_speed": 0.27351781725883484,
+      "relative_speed": 0.2853817641735077,
+      "foot_speed": 0.03769184648990631
+    },
+    "4": {
+      "stick_edges": 68,
+      "cancellation": 0.9676387906074524,
+      "root_speed": 0.36312055587768555,
+      "relative_speed": 0.37069740891456604,
+      "foot_speed": 0.01618286967277527
+    },
+    "5": {
+      "stick_edges": 5,
+      "cancellation": 0.9167133569717407,
+      "root_speed": 0.29835498332977295,
+      "relative_speed": 0.29537302255630493,
+      "foot_speed": 0.047163840383291245
+    },
+    "6": {
+      "stick_edges": 139,
+      "cancellation": 0.8122997879981995,
+      "root_speed": 0.06831096112728119,
+      "relative_speed": 0.06477582454681396,
+      "foot_speed": 0.01899137906730175
+    },
+    "7": {
+      "stick_edges": 190,
+      "cancellation": 0.7854104042053223,
+      "root_speed": 0.06920230388641357,
+      "relative_speed": 0.07352766394615173,
+      "foot_speed": 0.01464084442704916
+    },
+    "8": {
+      "stick_edges": 96,
+      "cancellation": 0.652887761592865,
+      "root_speed": 0.07686527818441391,
+      "relative_speed": 0.08010803163051605,
+      "foot_speed": 0.03717266395688057
+    },
+    "9": {
+      "stick_edges": 110,
+      "cancellation": 0.6290818452835083,
+      "root_speed": 0.007624891586601734,
+      "relative_speed": 0.009500942192971706,
+      "foot_speed": 0.0057091424241662025
+    },
+    "10": {
+      "stick_edges": 210,
+      "cancellation": 0.8029701709747314,
+      "root_speed": 0.19648043811321259,
+      "relative_speed": 0.18479353189468384,
+      "foot_speed": 0.03714507818222046
+    },
+    "11": {
+      "stick_edges": 97,
+      "cancellation": 0.9130101203918457,
+      "root_speed": 0.1937353014945984,
+      "relative_speed": 0.1927790492773056,
+      "foot_speed": 0.02023918181657791
+    },
+    "12": {
+      "stick_edges": 76,
+      "cancellation": 0.8756436705589294,
+      "root_speed": 0.30444422364234924,
+      "relative_speed": 0.296038419008255,
+      "foot_speed": 0.04285220056772232
+    },
+    "13": {
+      "stick_edges": 338,
+      "cancellation": 0.867579460144043,
+      "root_speed": 0.05535467714071274,
+      "relative_speed": 0.05345996841788292,
+      "foot_speed": 0.006429798435419798
+    },
+    "14": {
+      "stick_edges": 133,
+      "cancellation": 0.7962936162948608,
+      "root_speed": 0.17345204949378967,
+      "relative_speed": 0.1686730831861496,
+      "foot_speed": 0.018946418538689613
+    },
+    "15": {
+      "stick_edges": 106,
+      "cancellation": 0.9703484773635864,
+      "root_speed": 0.6105799674987793,
+      "relative_speed": 0.6118760108947754,
+      "foot_speed": 0.026483718305826187
+    },
+    "16": {
+      "stick_edges": 30,
+      "cancellation": 0.9199970960617065,
+      "root_speed": 0.15588609874248505,
+      "relative_speed": 0.14660082757472992,
+      "foot_speed": 0.027866829186677933
+    },
+    "17": {
+      "stick_edges": 291,
+      "cancellation": 0.7500306367874146,
+      "root_speed": 0.11504951119422913,
+      "relative_speed": 0.1112937405705452,
+      "foot_speed": 0.040664929896593094
+    }
+  },
+  "AE": {
+    "0": {
+      "stick_edges": 205,
+      "cancellation": 0.9674619436264038,
+      "root_speed": 0.6247199773788452,
+      "relative_speed": 0.6222975850105286,
+      "foot_speed": 0.03430379182100296
+    },
+    "1": {
+      "stick_edges": 141,
+      "cancellation": 0.820549488067627,
+      "root_speed": 0.49876853823661804,
+      "relative_speed": 0.5427557229995728,
+      "foot_speed": 0.12084762006998062
+    },
+    "2": {
+      "stick_edges": 28,
+      "cancellation": 0.6992374658584595,
+      "root_speed": 0.3507508933544159,
+      "relative_speed": 0.740906298160553,
+      "foot_speed": 0.4783949553966522
+    },
+    "3": {
+      "stick_edges": 108,
+      "cancellation": 0.7272720336914062,
+      "root_speed": 0.29231446981430054,
+      "relative_speed": 0.41181740164756775,
+      "foot_speed": 0.193527951836586
+    },
+    "4": {
+      "stick_edges": 68,
+      "cancellation": 0.810534656047821,
+      "root_speed": 0.36287420988082886,
+      "relative_speed": 0.37675467133522034,
+      "foot_speed": 0.0329756997525692
+    },
+    "5": {
+      "stick_edges": 5,
+      "cancellation": 0.8352031707763672,
+      "root_speed": 0.31753936409950256,
+      "relative_speed": 0.3218347430229187,
+      "foot_speed": 0.09919305890798569
+    },
+    "6": {
+      "stick_edges": 139,
+      "cancellation": 0.6298878192901611,
+      "root_speed": 0.0831829309463501,
+      "relative_speed": 0.18885394930839539,
+      "foot_speed": 0.1503884643316269
+    },
+    "7": {
+      "stick_edges": 190,
+      "cancellation": 0.6720291972160339,
+      "root_speed": 0.06981898844242096,
+      "relative_speed": 0.07595953345298767,
+      "foot_speed": 0.021758217364549637
+    },
+    "8": {
+      "stick_edges": 96,
+      "cancellation": 0.502767026424408,
+      "root_speed": 0.10406327247619629,
+      "relative_speed": 0.26445427536964417,
+      "foot_speed": 0.2268645018339157
+    },
+    "9": {
+      "stick_edges": 110,
+      "cancellation": 0.3725048303604126,
+      "root_speed": 0.038505252450704575,
+      "relative_speed": 0.19618333876132965,
+      "foot_speed": 0.19461137056350708
+    },
+    "10": {
+      "stick_edges": 210,
+      "cancellation": 0.7865931391716003,
+      "root_speed": 0.1968836635351181,
+      "relative_speed": 0.1877039074897766,
+      "foot_speed": 0.04448868706822395
+    },
+    "11": {
+      "stick_edges": 97,
+      "cancellation": 0.6787809133529663,
+      "root_speed": 0.22095568478107452,
+      "relative_speed": 0.3650149405002594,
+      "foot_speed": 0.20699936151504517
+    },
+    "12": {
+      "stick_edges": 76,
+      "cancellation": 0.7634064555168152,
+      "root_speed": 0.31324175000190735,
+      "relative_speed": 0.4224320948123932,
+      "foot_speed": 0.19904682040214539
+    },
+    "13": {
+      "stick_edges": 338,
+      "cancellation": 0.757750391960144,
+      "root_speed": 0.055339038372039795,
+      "relative_speed": 0.055087778717279434,
+      "foot_speed": 0.00985661055892706
+    },
+    "14": {
+      "stick_edges": 133,
+      "cancellation": 0.6090080738067627,
+      "root_speed": 0.1929146945476532,
+      "relative_speed": 0.2955254316329956,
+      "foot_speed": 0.15701830387115479
+    },
+    "15": {
+      "stick_edges": 106,
+      "cancellation": 0.8683107495307922,
+      "root_speed": 0.6158707737922668,
+      "relative_speed": 0.6708704829216003,
+      "foot_speed": 0.11347199976444244
+    },
+    "16": {
+      "stick_edges": 30,
+      "cancellation": 0.8810890913009644,
+      "root_speed": 0.15658827126026154,
+      "relative_speed": 0.14973334968090057,
+      "foot_speed": 0.035487618297338486
+    },
+    "17": {
+      "stick_edges": 291,
+      "cancellation": 0.698937177658081,
+      "root_speed": 0.12337226420640945,
+      "relative_speed": 0.17300944030284882,
+      "foot_speed": 0.1056906208395958
+    }
+  },
+  "P0": {
+    "0": {
+      "stick_edges": 205,
+      "cancellation": 0.5164961814880371,
+      "root_speed": 0.37962689995765686,
+      "relative_speed": 0.5142101645469666,
+      "foot_speed": 0.4235244691371918
+    },
+    "1": {
+      "stick_edges": 141,
+      "cancellation": 0.5983678102493286,
+      "root_speed": 0.396220862865448,
+      "relative_speed": 0.5551378726959229,
+      "foot_speed": 0.4112975299358368
+    },
+    "2": {
+      "stick_edges": 28,
+      "cancellation": 0.22497428953647614,
+      "root_speed": 0.29166314005851746,
+      "relative_speed": 0.6716393828392029,
+      "foot_speed": 0.7486337423324585
+    },
+    "3": {
+      "stick_edges": 108,
+      "cancellation": 0.4191584289073944,
+      "root_speed": 0.10292620956897736,
+      "relative_speed": 0.24072721600532532,
+      "foot_speed": 0.2127038836479187
+    },
+    "4": {
+      "stick_edges": 68,
+      "cancellation": 0.5191733837127686,
+      "root_speed": 1.6542621850967407,
+      "relative_speed": 1.7417843341827393,
+      "foot_speed": 1.877030372619629
+    },
+    "5": {
+      "stick_edges": 5,
+      "cancellation": 0.5937421917915344,
+      "root_speed": 1.0517370700836182,
+      "relative_speed": 0.8226017951965332,
+      "foot_speed": 0.506497859954834
+    },
+    "6": {
+      "stick_edges": 139,
+      "cancellation": 0.44595134258270264,
+      "root_speed": 0.07899145036935806,
+      "relative_speed": 0.11069472134113312,
+      "foot_speed": 0.09548765420913696
+    },
+    "7": {
+      "stick_edges": 190,
+      "cancellation": 0.5401692390441895,
+      "root_speed": 0.10825096815824509,
+      "relative_speed": 0.153891921043396,
+      "foot_speed": 0.08139311522245407
+    },
+    "8": {
+      "stick_edges": 96,
+      "cancellation": 0.449097603559494,
+      "root_speed": 0.11760448664426804,
+      "relative_speed": 0.16004876792430878,
+      "foot_speed": 0.12401435524225235
+    },
+    "9": {
+      "stick_edges": 110,
+      "cancellation": 0.3377126157283783,
+      "root_speed": 0.017007429152727127,
+      "relative_speed": 0.037031110376119614,
+      "foot_speed": 0.0363784022629261
+    },
+    "10": {
+      "stick_edges": 210,
+      "cancellation": 0.3852149248123169,
+      "root_speed": 0.16032898426055908,
+      "relative_speed": 0.3664010763168335,
+      "foot_speed": 0.33513855934143066
+    },
+    "11": {
+      "stick_edges": 97,
+      "cancellation": 0.5309353470802307,
+      "root_speed": 0.9633291959762573,
+      "relative_speed": 1.2785035371780396,
+      "foot_speed": 1.275955080986023
+    },
+    "12": {
+      "stick_edges": 76,
+      "cancellation": 0.3603176176548004,
+      "root_speed": 0.2114986628293991,
+      "relative_speed": 0.44371896982192993,
+      "foot_speed": 0.44895368814468384
+    },
+    "13": {
+      "stick_edges": 338,
+      "cancellation": 0.5105372071266174,
+      "root_speed": 0.10054610669612885,
+      "relative_speed": 0.12850312888622284,
+      "foot_speed": 0.08671008050441742
+    },
+    "14": {
+      "stick_edges": 133,
+      "cancellation": 0.3999391198158264,
+      "root_speed": 0.12841393053531647,
+      "relative_speed": 0.19994047284126282,
+      "foot_speed": 0.1958031803369522
+    },
+    "15": {
+      "stick_edges": 106,
+      "cancellation": 0.49684321880340576,
+      "root_speed": 0.37865519523620605,
+      "relative_speed": 0.6235359907150269,
+      "foot_speed": 0.6283435225486755
+    },
+    "16": {
+      "stick_edges": 30,
+      "cancellation": 0.5546973943710327,
+      "root_speed": 0.35804128646850586,
+      "relative_speed": 0.4942437410354614,
+      "foot_speed": 0.4278354048728943
+    },
+    "17": {
+      "stick_edges": 291,
+      "cancellation": 0.4395346939563751,
+      "root_speed": 0.05667133256793022,
+      "relative_speed": 0.09490139037370682,
+      "foot_speed": 0.0697995126247406
+    }
+  },
+  "J3": {
+    "0": {
+      "stick_edges": 205,
+      "cancellation": 0.3289374113082886,
+      "root_speed": 0.023624904453754425,
+      "relative_speed": 0.0641649067401886,
+      "foot_speed": 0.055363912135362625
+    },
+    "1": {
+      "stick_edges": 141,
+      "cancellation": 0.3738945424556732,
+      "root_speed": 0.021711474284529686,
+      "relative_speed": 0.049090880900621414,
+      "foot_speed": 0.04238370805978775
+    },
+    "2": {
+      "stick_edges": 28,
+      "cancellation": 0.20066872239112854,
+      "root_speed": 0.09722983837127686,
+      "relative_speed": 0.3152143359184265,
+      "foot_speed": 0.36312365531921387
+    },
+    "3": {
+      "stick_edges": 108,
+      "cancellation": 0.3626333773136139,
+      "root_speed": 0.09593149274587631,
+      "relative_speed": 0.15665476024150848,
+      "foot_speed": 0.15960998833179474
+    },
+    "4": {
+      "stick_edges": 68,
+      "cancellation": 0.5583563446998596,
+      "root_speed": 0.6715556383132935,
+      "relative_speed": 0.6756306886672974,
+      "foot_speed": 0.7245680689811707
+    },
+    "5": {
+      "stick_edges": 5,
+      "cancellation": 0.7178194522857666,
+      "root_speed": 0.6751924157142639,
+      "relative_speed": 0.6012725830078125,
+      "foot_speed": 0.17104950547218323
+    },
+    "6": {
+      "stick_edges": 139,
+      "cancellation": 0.48199665546417236,
+      "root_speed": 0.040831778198480606,
+      "relative_speed": 0.05645684897899628,
+      "foot_speed": 0.04504003748297691
+    },
+    "7": {
+      "stick_edges": 190,
+      "cancellation": 0.4343213438987732,
+      "root_speed": 0.07544321566820145,
+      "relative_speed": 0.10559940338134766,
+      "foot_speed": 0.05955985188484192
+    },
+    "8": {
+      "stick_edges": 96,
+      "cancellation": 0.4932170808315277,
+      "root_speed": 0.09889400750398636,
+      "relative_speed": 0.1372818797826767,
+      "foot_speed": 0.09674350172281265
+    },
+    "9": {
+      "stick_edges": 110,
+      "cancellation": 0.23899027705192566,
+      "root_speed": 0.018067918717861176,
+      "relative_speed": 0.05780157074332237,
+      "foot_speed": 0.05977645888924599
+    },
+    "10": {
+      "stick_edges": 210,
+      "cancellation": 0.4360584318637848,
+      "root_speed": 0.056725796312093735,
+      "relative_speed": 0.08900728076696396,
+      "foot_speed": 0.06183280050754547
+    },
+    "11": {
+      "stick_edges": 97,
+      "cancellation": 0.5146487951278687,
+      "root_speed": 0.42973291873931885,
+      "relative_speed": 0.49189502000808716,
+      "foot_speed": 0.40985357761383057
+    },
+    "12": {
+      "stick_edges": 76,
+      "cancellation": 0.48957765102386475,
+      "root_speed": 0.07190921157598495,
+      "relative_speed": 0.11437183618545532,
+      "foot_speed": 0.08176412433385849
+    },
+    "13": {
+      "stick_edges": 338,
+      "cancellation": 0.32292619347572327,
+      "root_speed": 0.014151548966765404,
+      "relative_speed": 0.03243381902575493,
+      "foot_speed": 0.03071613423526287
+    },
+    "14": {
+      "stick_edges": 133,
+      "cancellation": 0.35914161801338196,
+      "root_speed": 0.12580908834934235,
+      "relative_speed": 0.18864697217941284,
+      "foot_speed": 0.19047830998897552
+    },
+    "15": {
+      "stick_edges": 106,
+      "cancellation": 0.3901130259037018,
+      "root_speed": 0.07132872194051743,
+      "relative_speed": 0.1368281990289688,
+      "foot_speed": 0.13349583745002747
+    },
+    "16": {
+      "stick_edges": 30,
+      "cancellation": 0.1735852211713791,
+      "root_speed": 0.12040117383003235,
+      "relative_speed": 0.44591328501701355,
+      "foot_speed": 0.5041269063949585
+    },
+    "17": {
+      "stick_edges": 291,
+      "cancellation": 0.29176637530326843,
+      "root_speed": 0.013052654452621937,
+      "relative_speed": 0.030830491334199905,
+      "foot_speed": 0.030431125313043594
+    }
+  },
+  "Reconstruction": {
+    "0": {
+      "stick_edges": 205,
+      "cancellation": 0.5339389443397522,
+      "root_speed": 0.49726447463035583,
+      "relative_speed": 0.6511337161064148,
+      "foot_speed": 0.5631965398788452
+    },
+    "1": {
+      "stick_edges": 141,
+      "cancellation": 0.5987889766693115,
+      "root_speed": 0.48354214429855347,
+      "relative_speed": 0.6926770210266113,
+      "foot_speed": 0.522688627243042
+    },
+    "2": {
+      "stick_edges": 28,
+      "cancellation": 0.2742393910884857,
+      "root_speed": 0.31880852580070496,
+      "relative_speed": 0.9306675791740417,
+      "foot_speed": 1.0391335487365723
+    },
+    "3": {
+      "stick_edges": 108,
+      "cancellation": 0.43915486335754395,
+      "root_speed": 0.10345644503831863,
+      "relative_speed": 0.22466161847114563,
+      "foot_speed": 0.18728284537792206
+    },
+    "4": {
+      "stick_edges": 68,
+      "cancellation": 0.45367932319641113,
+      "root_speed": 0.25707101821899414,
+      "relative_speed": 0.3846907913684845,
+      "foot_speed": 0.38995519280433655
+    },
+    "5": {
+      "stick_edges": 5,
+      "cancellation": 0.7745539546012878,
+      "root_speed": 0.9290457963943481,
+      "relative_speed": 0.7003170251846313,
+      "foot_speed": 0.2947932779788971
+    },
+    "6": {
+      "stick_edges": 139,
+      "cancellation": 0.41390523314476013,
+      "root_speed": 0.029160629957914352,
+      "relative_speed": 0.053242407739162445,
+      "foot_speed": 0.04273812845349312
+    },
+    "7": {
+      "stick_edges": 190,
+      "cancellation": 0.44025591015815735,
+      "root_speed": 0.11245332658290863,
+      "relative_speed": 0.2967330515384674,
+      "foot_speed": 0.2503044903278351
+    },
+    "8": {
+      "stick_edges": 96,
+      "cancellation": 0.4675772488117218,
+      "root_speed": 0.09994325786828995,
+      "relative_speed": 0.1310076117515564,
+      "foot_speed": 0.100967638194561
+    },
+    "9": {
+      "stick_edges": 110,
+      "cancellation": 0.2298959195613861,
+      "root_speed": 0.040844064205884933,
+      "relative_speed": 0.2266322672367096,
+      "foot_speed": 0.22768846154212952
+    },
+    "10": {
+      "stick_edges": 210,
+      "cancellation": 0.5134901404380798,
+      "root_speed": 0.27665814757347107,
+      "relative_speed": 0.386088490486145,
+      "foot_speed": 0.31448182463645935
+    },
+    "11": {
+      "stick_edges": 97,
+      "cancellation": 0.5550856590270996,
+      "root_speed": 0.3712952733039856,
+      "relative_speed": 0.5549682974815369,
+      "foot_speed": 0.4814641773700714
+    },
+    "12": {
+      "stick_edges": 76,
+      "cancellation": 0.33011937141418457,
+      "root_speed": 0.14896278083324432,
+      "relative_speed": 0.7000906467437744,
+      "foot_speed": 0.6621208190917969
+    },
+    "13": {
+      "stick_edges": 338,
+      "cancellation": 0.4079523980617523,
+      "root_speed": 0.04382975026965141,
+      "relative_speed": 0.06227165460586548,
+      "foot_speed": 0.05484815686941147
+    },
+    "14": {
+      "stick_edges": 133,
+      "cancellation": 0.37832367420196533,
+      "root_speed": 0.1687399446964264,
+      "relative_speed": 0.3625062108039856,
+      "foot_speed": 0.3563102185726166
+    },
+    "15": {
+      "stick_edges": 106,
+      "cancellation": 0.5894954800605774,
+      "root_speed": 0.48481830954551697,
+      "relative_speed": 0.7221227884292603,
+      "foot_speed": 0.6140247583389282
+    },
+    "16": {
+      "stick_edges": 30,
+      "cancellation": 0.5046940445899963,
+      "root_speed": 0.093482606112957,
+      "relative_speed": 0.12313053011894226,
+      "foot_speed": 0.07508274912834167
+    },
+    "17": {
+      "stick_edges": 291,
+      "cancellation": 0.38938480615615845,
+      "root_speed": 0.0654056966304779,
+      "relative_speed": 0.15786319971084595,
+      "foot_speed": 0.14059264957904816
+    }
+  },
+  "Physical": {
+    "0": {
+      "stick_edges": 205,
+      "cancellation": 0.5366010069847107,
+      "root_speed": 0.473758339881897,
+      "relative_speed": 0.6261998414993286,
+      "foot_speed": 0.5352528691291809
+    },
+    "1": {
+      "stick_edges": 141,
+      "cancellation": 0.6041581630706787,
+      "root_speed": 0.42469966411590576,
+      "relative_speed": 0.55422443151474,
+      "foot_speed": 0.4077429473400116
+    },
+    "2": {
+      "stick_edges": 28,
+      "cancellation": 0.39675357937812805,
+      "root_speed": 0.1410355418920517,
+      "relative_speed": 0.4119432270526886,
+      "foot_speed": 0.4536745548248291
+    },
+    "3": {
+      "stick_edges": 108,
+      "cancellation": 0.43808314204216003,
+      "root_speed": 0.09778183698654175,
+      "relative_speed": 0.199087455868721,
+      "foot_speed": 0.16203349828720093
+    },
+    "4": {
+      "stick_edges": 68,
+      "cancellation": 0.4700804054737091,
+      "root_speed": 0.22871540486812592,
+      "relative_speed": 0.3501226305961609,
+      "foot_speed": 0.3568251132965088
+    },
+    "5": {
+      "stick_edges": 5,
+      "cancellation": 0.7808653712272644,
+      "root_speed": 0.7967859506607056,
+      "relative_speed": 0.650505542755127,
+      "foot_speed": 0.21607227623462677
+    },
+    "6": {
+      "stick_edges": 139,
+      "cancellation": 0.374894380569458,
+      "root_speed": 0.024493709206581116,
+      "relative_speed": 0.04279795289039612,
+      "foot_speed": 0.03745425492525101
+    },
+    "7": {
+      "stick_edges": 190,
+      "cancellation": 0.493461936712265,
+      "root_speed": 0.08031678199768066,
+      "relative_speed": 0.13584423065185547,
+      "foot_speed": 0.0895824134349823
+    },
+    "8": {
+      "stick_edges": 96,
+      "cancellation": 0.4498041570186615,
+      "root_speed": 0.09101454168558121,
+      "relative_speed": 0.12150222063064575,
+      "foot_speed": 0.08993441611528397
+    },
+    "9": {
+      "stick_edges": 110,
+      "cancellation": 0.2575173079967499,
+      "root_speed": 0.04280455783009529,
+      "relative_speed": 0.21295426785945892,
+      "foot_speed": 0.21025288105010986
+    },
+    "10": {
+      "stick_edges": 210,
+      "cancellation": 0.5427613854408264,
+      "root_speed": 0.18084585666656494,
+      "relative_speed": 0.2715641260147095,
+      "foot_speed": 0.21245582401752472
+    },
+    "11": {
+      "stick_edges": 97,
+      "cancellation": 0.5396460294723511,
+      "root_speed": 0.29965513944625854,
+      "relative_speed": 0.40337905287742615,
+      "foot_speed": 0.3132188320159912
+    },
+    "12": {
+      "stick_edges": 76,
+      "cancellation": 0.37000831961631775,
+      "root_speed": 0.1714290976524353,
+      "relative_speed": 0.6120787858963013,
+      "foot_speed": 0.5561467409133911
+    },
+    "13": {
+      "stick_edges": 338,
+      "cancellation": 0.39334529638290405,
+      "root_speed": 0.027455773204565048,
+      "relative_speed": 0.040270816534757614,
+      "foot_speed": 0.033583540469408035
+    },
+    "14": {
+      "stick_edges": 133,
+      "cancellation": 0.37456294894218445,
+      "root_speed": 0.184502974152565,
+      "relative_speed": 0.36871063709259033,
+      "foot_speed": 0.3786410093307495
+    },
+    "15": {
+      "stick_edges": 106,
+      "cancellation": 0.5878216624259949,
+      "root_speed": 0.41933703422546387,
+      "relative_speed": 0.6451789140701294,
+      "foot_speed": 0.5500350594520569
+    },
+    "16": {
+      "stick_edges": 30,
+      "cancellation": 0.4988363981246948,
+      "root_speed": 0.07239401340484619,
+      "relative_speed": 0.10176481306552887,
+      "foot_speed": 0.05928594619035721
+    },
+    "17": {
+      "stick_edges": 291,
+      "cancellation": 0.40081098675727844,
+      "root_speed": 0.03635100647807121,
+      "relative_speed": 0.06207587197422981,
+      "foot_speed": 0.04696740582585335
+    }
+  }
+}

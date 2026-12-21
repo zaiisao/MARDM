@@ -15,8 +15,17 @@ from models.foot_contact.semantics import support_indices,STICK
 
 OLD=Path('/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221')
 def collect(store,tag,mode):
-    f.STORE=store
-    return f.collect(tag,mode)
+    mu=torch.tensor(np.load(f.DATA/'Mean.npy')[:67],dtype=torch.float32)
+    sd=torch.tensor(np.load(f.DATA/'Std.npy')[:67],dtype=torch.float32)
+    result={}
+    # Match the three-digit batch field exactly, avoiding raw/reversed suffixes.
+    for path in sorted((store/'generation').glob(f'{tag}_[0-9][0-9][0-9]_{mode}.npz')):
+        data=np.load(path);motion=torch.from_numpy(data['motion']);lengths=data['lengths']
+        world=f.recover_from_ric(motion*sd+mu,22)
+        for j,L in enumerate(lengths):
+            result[int(data['start'])+j]=(world[j,:L],torch.from_numpy(data['geometry'][j]),
+                                          torch.from_numpy(data['states'][j,:,:L]))
+    return result
 def standardized(w,g,s,sc):
     h,p,v,tc,ground=f.residuals(w,g,s)
     flat=(s==1)|(s==2)
@@ -79,7 +88,7 @@ def main():
             vs=[]
             for w,g,s in data.values():
                 v,_=standardized(w,g,s,sc);vs.extend(v[key].tolist())
-            if vs:ax.hist(vs,bins=bins,density=True,histtype='step',label=name)
+            if vs:ax.hist(vs,bins=bins,weights=np.full(len(vs),1/(len(vs)*(bins[1]-bins[0]))),histtype='step',label=name)
         ax.set_title(key.replace('_',' '));ax.set_xlabel('Standardized residual')
     axes.flat[0].legend(fontsize=8);fig.savefig(folder/'standardized_residuals.png',dpi=130);plt.close(fig)
     pan=json.loads((ROOT/'research/full_dataset_contact_diffusion_recovery/eval_panel_18.json').read_text())

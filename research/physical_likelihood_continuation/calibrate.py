@@ -26,5 +26,5 @@ def main():
     coef=float(np.median([r['ratio'] for r in rows]))
     if not np.isfinite(coef) or coef<=0:raise RuntimeError('Invalid coefficient')
     (OUT/'CALIBRATION.json').write_text(json.dumps(dict(coefficient=coef,rows=rows,
-        method='median native/physical full-generator gradient L2 ratio, eight length-stratified training batches; eval mode, no updates'),indent=2)+'\n')
+        method='median native/physical full-generator gradient L2 ratio, eight evenly spaced batches in the shuffled length-bucketed training schedule; eval mode, no updates'),indent=2)+'\n')
 if __name__=='__main__':main()
