@@ -92,6 +92,7 @@ def main():
     p.add_argument('--count',type=int,default=8);p.add_argument('--native-count',type=int,default=4)
     p.add_argument('--models',default='ema_0,ema_10000,J3_reference')
     p.add_argument('--epsilon',type=float,default=.02)
+    p.add_argument('--checkpoint',help='Additional EMA checkpoint, selected as continued')
     p.add_argument('--self-test',action='store_true')
     a=p.parse_args()
     self_test()
@@ -126,7 +127,10 @@ def main():
     torch.backends.cudnn.allow_tf32=False
     c.verify()
     manifest=json.loads((c.OUT/'CHECKPOINT_MANIFEST.json').read_text())
-    models=a.models.split(',')
+    if a.checkpoint:
+        path=Path(a.checkpoint).resolve()
+        manifest['continued']=dict(path=str(path),sha256=c.sha(path))
+    models=['continued'] if a.checkpoint else a.models.split(',')
     for k in models:
         spec=manifest[k];assert c.sha(Path(spec['path']))==spec['sha256'],k
     tr,va,emb,teacher,dep,ae,mu,sd=c.load_frozen(d);del tr,dep

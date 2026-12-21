@@ -1,0 +1,70 @@
+{
+  "coefficient": 1.1946728600180844e-07,
+  "rows": [
+    {
+      "offset": 0,
+      "native": 0.002354690805077553,
+      "physical": 5918.1591796875,
+      "native_norm": 0.011472751259033182,
+      "physical_norm": 254612.08021206417,
+      "ratio": 4.5059728703671986e-08
+    },
+    {
+      "offset": 502,
+      "native": 0.00606306130066514,
+      "physical": 3271.118408203125,
+      "native_norm": 0.025258553898865062,
+      "physical_norm": 196158.49856060205,
+      "ratio": 1.2876604421531896e-07
+    },
+    {
+      "offset": 1004,
+      "native": 0.004621595144271851,
+      "physical": 3689.65869140625,
+      "native_norm": 0.019821843291631166,
+      "physical_norm": 179922.92072488452,
+      "ratio": 1.1016852778829793e-07
+    },
+    {
+      "offset": 1507,
+      "native": 0.00725081842392683,
+      "physical": 3801.861572265625,
+      "native_norm": 0.04224500361029151,
+      "physical_norm": 179247.30888844447,
+      "ratio": 2.3567998801356016e-07
+    },
+    {
+      "offset": 2009,
+      "native": 0.0049586487002670765,
+      "physical": 1310.7373046875,
+      "native_norm": 0.0212636585166166,
+      "physical_norm": 107340.75499195134,
+      "ratio": 1.9809492227077217e-07
+    },
+    {
+      "offset": 2512,
+      "native": 0.002404525177553296,
+      "physical": 4038.75830078125,
+      "native_norm": 0.008949918226659264,
+      "physical_norm": 96574.08365904723,
+      "ratio": 9.267412009061107e-08
+    },
+    {
+      "offset": 3014,
+      "native": 0.004774888977408409,
+      "physical": 4612.68896484375,
+      "native_norm": 0.009870354062778168,
+      "physical_norm": 107149.00913309609,
+      "ratio": 9.211801530070726e-08
+    },
+    {
+      "offset": 3517,
+      "native": 0.008605758659541607,
+      "physical": 2829.01318359375,
+      "native_norm": 0.07417270405866026,
+      "physical_norm": 132556.9781815424,
+      "ratio": 5.595533715100054e-07
+    }
+  ],
+  "method": "median native/physical full-generator gradient L2 ratio, eight length-stratified training batches; eval mode, no updates"
+}

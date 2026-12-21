@@ -1,0 +1,24 @@
+[
+  {
+    "step": 0,
+    "root_m_s": 0.23701204359531403,
+    "swing_m_s": 1.7574846744537354,
+    "contact_event_f1_100ms": 0.1443001443001443,
+    "stick_cm_s": 16.537721753120422,
+    "stick_episode_drift_cm": 7.747798065841198,
+    "penetration_cm": 0.8585677742958069,
+    "physical": 3645.650146484375,
+    "kind": "raw fixed teacher-forced full-mask t25 proxy"
+  },
+  {
+    "step": 250,
+    "root_m_s": 0.1308944970369339,
+    "swing_m_s": 0.5852286219596863,
+    "contact_event_f1_100ms": 0.12698412698412698,
+    "stick_cm_s": 6.417443156242371,
+    "stick_episode_drift_cm": 5.838938715557258,
+    "penetration_cm": 0.4146312838420272,
+    "physical": -1260.239990234375,
+    "kind": "raw fixed teacher-forced full-mask t25 proxy"
+  }
+]
