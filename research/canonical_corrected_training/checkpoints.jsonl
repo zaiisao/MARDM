@@ -1,3 +1,4 @@
 {"path": "/disk1/jaehoon/canonical_corrected_training_20261221/recon_00050.pt", "sha256": "a23107e712265cd8dd5020a34f9d824da5a8526a5b53af2bb6d4388626505187", "phase": "recon", "step": 50, "coefficient": 0.0}
 {"path": "/disk1/jaehoon/canonical_corrected_training_20261221/recon_00100.pt", "sha256": "7a490791a961fe3353ee897d4986f12da0911121a5df5daa3aac43ea62c462cf", "phase": "recon", "step": 100, "coefficient": 0.0}
 {"path": "/disk1/jaehoon/canonical_corrected_training_20261221/physics_00025.pt", "sha256": "7116e7cfbdccb1a62e01ed4de6612f7fcf40c651e73239fa12e025172638aef5", "phase": "physics", "step": 25, "coefficient": 0.00012855339414233533}
+{"path": "/disk1/jaehoon/canonical_corrected_training_20261221/physics_00050.pt", "sha256": "70b8ead35393facaebf527ae61b091f01801891746ca0929f0162f18a5ec6fb7", "phase": "physics", "step": 50, "coefficient": 0.00012855339414233533}
