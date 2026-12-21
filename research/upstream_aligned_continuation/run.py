@@ -135,6 +135,7 @@ def preflight(s):
     return coef
 
 def train(s,coef,device):
+    (OUT/'results').mkdir(parents=True,exist_ok=True)
     assert json.loads((OUT/'preflight.json').read_text())['coefficient']==coef
     STORE.mkdir(parents=True,exist_ok=True)
     if (STORE/'STARTED').exists():raise RuntimeError('Run already started; do not overwrite')
