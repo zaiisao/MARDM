@@ -522,3 +522,7 @@ TE-09 remains PARTIAL for this branch pending independent scientific use. Canoni
 ## Physics-ready preservation audit
 
 The direct-only profile passed the final host regression suites (196 and 25 tests) and 31 mutation probes. The read-only eight-batch calibration restored a fixed coefficient of 8.147538346047993e-8. See PHYSICS_READINESS_REPORT.md and research/physics_ready_contract/calibration.json. LO-04 and LO-07 remain open: scale calibration does not establish useful motion-preserving learning. No scientific issue is closed by these checks. The canonical continuation runner remains outstanding.
+
+### Canonical physics continuation — interim monitoring
+
+At 100 updates, raw fixed-plan sticking speed fell 18.46 cm/s (paired 95% CI −23.19 to −14.14, n=46), while moving-source root speed fell 23.1% (CI −37.1% to −8.2%, n=32) and swing speed fell 12.6% (CI −28.9% to +3.6%, n=31). EMA reductions were 6.8% and 5.2%. This is a motion-suppression warning, not evidence of improved coordination. The 250-update evaluation is pending. See research/canonical_physics_continuation/results/.
