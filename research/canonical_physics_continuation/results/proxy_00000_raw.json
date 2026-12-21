@@ -1,0 +1,119 @@
+{
+  "step": 0,
+  "kind": "raw",
+  "definition": "fixed-plan teacher-forced production full-mask proxy; gradient on first batch",
+  "batches": [
+    {
+      "batch": 0,
+      "native": 0.002932814648374915,
+      "physical": 13950.73828125,
+      "height": 21.733551025390625,
+      "pitch": -47.24821472167969,
+      "velocity": 13976.251953125,
+      "gradient": {
+        "native_norm": 0.025595328408289153,
+        "physical_norm": 624450.4835664647,
+        "cosine": -0.030020123091444223
+      }
+    },
+    {
+      "batch": 1,
+      "native": 0.0038956215139478445,
+      "physical": 13100.5390625,
+      "height": 1524.068115234375,
+      "pitch": 84.63803100585938,
+      "velocity": 11491.833984375,
+      "gradient": null
+    },
+    {
+      "batch": 2,
+      "native": 0.007565214764326811,
+      "physical": 11740.8857421875,
+      "height": 438.962890625,
+      "pitch": 120.45719909667969,
+      "velocity": 11181.4658203125,
+      "gradient": null
+    },
+    {
+      "batch": 3,
+      "native": 0.014530191197991371,
+      "physical": 4912.84375,
+      "height": -74.10704040527344,
+      "pitch": 33.8268928527832,
+      "velocity": 4953.1240234375,
+      "gradient": null
+    },
+    {
+      "batch": 4,
+      "native": 0.00334451487287879,
+      "physical": 13506.3828125,
+      "height": 1425.410400390625,
+      "pitch": 77.80911254882812,
+      "velocity": 12003.1640625,
+      "gradient": null
+    },
+    {
+      "batch": 5,
+      "native": 0.04224272817373276,
+      "physical": 13829.064453125,
+      "height": 1274.749267578125,
+      "pitch": 133.91128540039062,
+      "velocity": 12420.404296875,
+      "gradient": null
+    },
+    {
+      "batch": 6,
+      "native": 0.003752176184207201,
+      "physical": 14553.822265625,
+      "height": 123.36972045898438,
+      "pitch": -101.12083435058594,
+      "velocity": 14531.572265625,
+      "gradient": null
+    },
+    {
+      "batch": 7,
+      "native": 0.0028915745206177235,
+      "physical": 11620.234375,
+      "height": -32.575050354003906,
+      "pitch": -67.37358093261719,
+      "velocity": 11720.18359375,
+      "gradient": null
+    },
+    {
+      "batch": 8,
+      "native": 0.03641638159751892,
+      "physical": 19268.228515625,
+      "height": -104.75848388671875,
+      "pitch": 33.644920349121094,
+      "velocity": 19339.341796875,
+      "gradient": null
+    },
+    {
+      "batch": 9,
+      "native": 0.010718964971601963,
+      "physical": 10257.5859375,
+      "height": 4.447654724121094,
+      "pitch": 47.64418029785156,
+      "velocity": 10205.494140625,
+      "gradient": null
+    },
+    {
+      "batch": 10,
+      "native": 0.004060203209519386,
+      "physical": 13749.1748046875,
+      "height": 460.4073486328125,
+      "pitch": 52.23646545410156,
+      "velocity": 13236.5322265625,
+      "gradient": null
+    },
+    {
+      "batch": 11,
+      "native": 0.0038713247049599886,
+      "physical": 9948.279296875,
+      "height": 43.24168395996094,
+      "pitch": 50.18939208984375,
+      "velocity": 9854.84765625,
+      "gradient": null
+    }
+  ]
+}

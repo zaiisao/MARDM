@@ -1,0 +1,13 @@
+{
+  "step": 100,
+  "warning_10_percent": {
+    "root_speed_m_s": {
+      "baseline": 0.43190790340304375,
+      "current": 0.33232198550831527
+    },
+    "swing_speed_m_s": {
+      "baseline": 1.1116534553227886,
+      "current": 0.9714620371739711
+    }
+  }
+}
