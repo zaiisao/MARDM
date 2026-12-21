@@ -20,4 +20,3 @@ class FactorPrior(ContactMarkovPrior):
         h=h[:,None].expand(-1,frames,-1)
         h=self.encoder(h+_sinusoidal_positions(frames,h.shape[-1],h.device,h.dtype)[None])
         return factor_log_probs(self.init_head(h[:,0])),factor_log_probs(self.edge_head(h[:,1:]).view(len(h),frames-1,7,7))
-

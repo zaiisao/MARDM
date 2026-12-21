@@ -1,0 +1,159 @@
+{
+  "sources": 48,
+  "parity_count": 48,
+  "max_abs_m": 0.0,
+  "max_rms_m": 0.0,
+  "metrics": {
+    "air_clearance_cm": {
+      "mean": 8.549762283500872,
+      "n": 38
+    },
+    "airborne_adherence": {
+      "mean": 0.2986846997549659,
+      "n": 38
+    },
+    "body_speed_m_s": {
+      "mean": 0.6718187886290252,
+      "n": 48
+    },
+    "bone_length_sd_m": {
+      "mean": 0.009241803226662645,
+      "n": 48
+    },
+    "contact_event_f1_100ms": {
+      "mean": 0.17673376484664566,
+      "n": 47
+    },
+    "contact_height_abs_cm": {
+      "mean": 3.0438197876016297,
+      "n": 48
+    },
+    "event_error_s": {
+      "mean": 0.40906081512120995,
+      "n": 47
+    },
+    "grounding_adherence": {
+      "mean": 0.8414230806132158,
+      "n": 48
+    },
+    "height_residual_rms_cm": {
+      "mean": 9.070965627829233,
+      "n": 48
+    },
+    "jerk_m_s3": {
+      "mean": 143.2395295302073,
+      "n": 48
+    },
+    "penetration_cm": {
+      "mean": 0.40488499492251623,
+      "n": 48
+    },
+    "pitch_abs_error_rad": {
+      "mean": 0.17547276491920152,
+      "n": 48
+    },
+    "root_speed_m_s": {
+      "mean": 0.36746670321250957,
+      "n": 48
+    },
+    "root_travel_m": {
+      "mean": 1.8859659594794114,
+      "n": 48
+    },
+    "slide_cm_s": {
+      "mean": 56.20281681200353,
+      "n": 41
+    },
+    "stick_cm_s": {
+      "mean": 38.09102693847988,
+      "n": 46
+    },
+    "stick_episode_drift_cm": {
+      "mean": 17.855166793194527,
+      "n": 46
+    },
+    "stick_proxy_f1": {
+      "mean": 0.5050263460725546,
+      "n": 48
+    },
+    "sticking_adherence": {
+      "mean": 0.4087207848404316,
+      "n": 47
+    },
+    "swing_speed_m_s": {
+      "mean": 1.0527440701660358,
+      "n": 38
+    },
+    "text_cosine": {
+      "mean": 0.4447336169347788,
+      "n": 48
+    },
+    "unnecessary_ground_events": {
+      "mean": 8.729166666666666,
+      "n": 48
+    },
+    "velocity_residual_rms_cm_s": {
+      "mean": 93.24429323275884,
+      "n": 48
+    }
+  },
+  "responses": {
+    "shifted": {
+      "mean": 0.15763095158495402,
+      "n": 38
+    },
+    "side_swapped": {
+      "mean": 0.11039609754004993,
+      "n": 37
+    },
+    "slide_swapped": {
+      "mean": 30.855977898058683,
+      "n": 46
+    }
+  },
+  "archived_correct_max_metric_difference": {
+    "stick_cm_s": 0.0,
+    "slide_cm_s": 0.0,
+    "stick_episode_drift_cm": 0.0,
+    "penetration_cm": 0.0,
+    "contact_height_abs_cm": 0.0,
+    "air_clearance_cm": 0.0,
+    "pitch_abs_error_rad": 0.0,
+    "height_residual_rms_cm": 0.0,
+    "contact_event_f1_100ms": 0.0,
+    "event_error_s": 0.0,
+    "stick_proxy_f1": 0.0,
+    "unnecessary_ground_events": 0.0,
+    "root_speed_m_s": 0.0,
+    "root_travel_m": 0.0,
+    "swing_speed_m_s": 0.0,
+    "body_speed_m_s": 0.0,
+    "jerk_m_s3": 0.0,
+    "bone_length_sd_m": 0.0,
+    "grounding_adherence": 0.0,
+    "airborne_adherence": 0.0,
+    "sticking_adherence": 0.0,
+    "velocity_residual_rms_cm_s": 0.0,
+    "text_cosine": 0.0
+  },
+  "archived_responses": {
+    "shifted": {
+      "value": {
+        "mean": 0.15763095158495402,
+        "n": 38
+      }
+    },
+    "side_swapped": {
+      "value": {
+        "mean": 0.11039609754004993,
+        "n": 37
+      }
+    },
+    "slide_swapped": {
+      "value": {
+        "mean": 30.855977898058683,
+        "n": 46
+      }
+    }
+  }
+}

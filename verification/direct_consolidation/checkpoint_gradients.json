@@ -1,0 +1,44 @@
+{
+  "source": "010390",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "timestep": 25,
+  "fixed_target_input_side_swap_motion_rms": 0.030782753601670265,
+  "gradient_norms": {
+    "contact_height_nll_graph": {
+      "DiffMLPs.net.contact_embed.weight": 13.704051971435547,
+      "DiffMLPs.net.final_layer.linear.weight": 395.0448913574219,
+      "MARTransformer.0.attn.key.weight": 2.0642294883728027
+    },
+    "contact_pitch_nll_graph": {
+      "DiffMLPs.net.contact_embed.weight": 241.3647003173828,
+      "DiffMLPs.net.final_layer.linear.weight": 4491.33544921875,
+      "MARTransformer.0.attn.key.weight": 24.475107192993164
+    },
+    "contact_velocity_nll_graph": {
+      "DiffMLPs.net.contact_embed.weight": 2869.822998046875,
+      "DiffMLPs.net.final_layer.linear.weight": 49837.61328125,
+      "MARTransformer.0.attn.key.weight": 225.41160583496094
+    }
+  },
+  "physical_nll": 1484.6971435546875,
+  "components": {
+    "contact_height_nll_graph": -169.2477264404297,
+    "contact_pitch_nll_graph": 17.985713958740234,
+    "contact_velocity_nll_graph": 1635.9591064453125
+  },
+  "optional_penetration_nll": 1.7823518514633179,
+  "ae_and_armc_frozen": true,
+  "invariance": {
+    "mar_state_max": 0.0,
+    "mar_geometry_rms": 1.0448781722516287e-05,
+    "denoiser_state_rms": 0.01792502962052822
+  },
+  "prediction_gradient_norms": {
+    "DiffMLPs.net.contact_embed.weight": 0.08159762620925903,
+    "DiffMLPs.net.final_layer.linear.weight": 1.1601587533950806,
+    "MARTransformer.0.attn.key.weight": 0.012360285967588425
+  },
+  "optimizer_steps": 0,
+  "diagnostic_parameter_selection": "temporary autograd ownership only"
+}

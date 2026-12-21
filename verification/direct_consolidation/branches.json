@@ -1,0 +1,211 @@
+[
+  {
+    "branch": "research/component-repair-loop",
+    "pinned": "d7d6740646c238e3e110ef56144b8ce6ff4238a8",
+    "observed_ref": "d7d6740646c238e3e110ef56144b8ce6ff4238a8",
+    "ref_moved": false,
+    "merge_base": "1ec24606a8c73ee26668e3579d4abd62dc4bea07",
+    "disposition": "optional",
+    "reason": "Scoped fixes and diagnostics only; rejected candidates excluded",
+    "verification": "legacy regression",
+    "history_prefix": "research__component-repair-loop"
+  },
+  {
+    "branch": "research/component-validation-pipeline",
+    "pinned": "39bb717f3a46f1802bde1fcc32426ed625b3b557",
+    "observed_ref": "39bb717f3a46f1802bde1fcc32426ed625b3b557",
+    "ref_moved": false,
+    "merge_base": "1ec24606a8c73ee26668e3579d4abd62dc4bea07",
+    "disposition": "archive",
+    "reason": "Validation evidence retained; no new model promotion",
+    "verification": "historical reports",
+    "history_prefix": "research__component-validation-pipeline"
+  },
+  {
+    "branch": "research/contact-posterior-acceptance",
+    "pinned": "e5a9369168dbdaacbf636f0a1fbec2930d112572",
+    "observed_ref": "e5a9369168dbdaacbf636f0a1fbec2930d112572",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Conditional posterior validation retained with limitations",
+    "verification": "historical reports",
+    "history_prefix": "research__contact-posterior-acceptance"
+  },
+  {
+    "branch": "research/contact-prior-corrected-diagnostics",
+    "pinned": "41cd76acbae92840346530ec8a98b5ac6915388f",
+    "observed_ref": "41cd76acbae92840346530ec8a98b5ac6915388f",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Corrected prior diagnostics retained without replacing the prior",
+    "verification": "historical reports",
+    "history_prefix": "research__contact-prior-corrected-diagnostics"
+  },
+  {
+    "branch": "research/contact-prior-targeted-validation",
+    "pinned": "38afa3fcc1330cf1555dfd2889bc8769d918ca68",
+    "observed_ref": "38afa3fcc1330cf1555dfd2889bc8769d918ca68",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Prior validation evidence retained",
+    "verification": "historical reports",
+    "history_prefix": "research__contact-prior-targeted-validation"
+  },
+  {
+    "branch": "research/direct-denoiser-contact-conditioning",
+    "pinned": "726b9e148f8be51acba89628be86b6f7aed54f95",
+    "observed_ref": "726b9e148f8be51acba89628be86b6f7aed54f95",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Dual pathway retained as legacy; user selected direct-only",
+    "verification": "legacy regression",
+    "history_prefix": "research__direct-denoiser-contact-conditioning"
+  },
+  {
+    "branch": "research/direct-only-contact-conditioning",
+    "pinned": "bc088d638c939f91deddd08fdd4e52708968f5f8",
+    "observed_ref": "bc088d638c939f91deddd08fdd4e52708968f5f8",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "superseded",
+    "reason": "Zero-shot bypass replaced by trained direct projection",
+    "verification": "archived report",
+    "history_prefix": "research__direct-only-contact-conditioning"
+  },
+  {
+    "branch": "research/direct-only-contact-conditioning-training",
+    "pinned": "ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6",
+    "observed_ref": "ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "port",
+    "reason": "Direct projection and bypass policy; fixed missing s in VLB/proxy",
+    "verification": "direct contract, parity",
+    "history_prefix": "research__direct-only-contact-conditioning-training"
+  },
+  {
+    "branch": "research/final-armc-posterior-validation",
+    "pinned": "43851837bf2460d97a96b7c28afef7de7474be45",
+    "observed_ref": "43851837bf2460d97a96b7c28afef7de7474be45",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Scoped posterior validation retained",
+    "verification": "historical reports",
+    "history_prefix": "research__final-armc-posterior-validation"
+  },
+  {
+    "branch": "research/fixed-geometry-contact",
+    "pinned": "b3a6aa8490c633bbc6c8f7da146b70492d18a380",
+    "observed_ref": "b3a6aa8490c633bbc6c8f7da146b70492d18a380",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "port",
+    "reason": "Fixed side-specific SMPL mean geometry",
+    "verification": "strict Arm C load",
+    "history_prefix": "research__fixed-geometry-contact"
+  },
+  {
+    "branch": "research/full-dataset-contact-diffusion-recovery",
+    "pinned": "b8e4a102faadbfbad01c03f8965f073d996738ef",
+    "observed_ref": "b8e4a102faadbfbad01c03f8965f073d996738ef",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "port",
+    "reason": "EMA generator and native MSE initialization",
+    "verification": "strict checkpoint, parity",
+    "history_prefix": "research__full-dataset-contact-diffusion-recovery"
+  },
+  {
+    "branch": "research/full-dataset-contact-training",
+    "pinned": "5188e570ff53d8cd0b269f4c64a9b182de44d397",
+    "observed_ref": "5188e570ff53d8cd0b269f4c64a9b182de44d397",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "superseded",
+    "reason": "Unfrozen likelihood fitting superseded by frozen Arm C",
+    "verification": "historical reports",
+    "history_prefix": "research__full-dataset-contact-training"
+  },
+  {
+    "branch": "research/full-dataset-frozen-likelihood",
+    "pinned": "712f9bb8c053a7edd73d79a1468f4cd1a0601f47",
+    "observed_ref": "712f9bb8c053a7edd73d79a1468f4cd1a0601f47",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "port",
+    "reason": "Frozen Arm C scales and fixed geometry",
+    "verification": "strict checkpoint, parity",
+    "history_prefix": "research__full-dataset-frozen-likelihood"
+  },
+  {
+    "branch": "research/likelihood-calibration-validation",
+    "pinned": "d6f4e839285b8e96f204cd4a855e2c5c2670697c",
+    "observed_ref": "d6f4e839285b8e96f204cd4a855e2c5c2670697c",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "reject",
+    "reason": "Alternative calibration did not satisfy promotion criteria",
+    "verification": "historical reports",
+    "history_prefix": "research__likelihood-calibration-validation"
+  },
+  {
+    "branch": "research/physical-likelihood-continuation",
+    "pinned": "1194c311e11fac3a9eb388c1e2129ef3c267956d",
+    "observed_ref": "1194c311e11fac3a9eb388c1e2129ef3c267956d",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "reject",
+    "reason": "Motion suppression and incomplete transfer",
+    "verification": "historical report",
+    "history_prefix": "research__physical-likelihood-continuation"
+  },
+  {
+    "branch": "research/physical-likelihood-repair",
+    "pinned": "4c0c626cc2bef472ab5dbbe08d85294642b7f5e2",
+    "observed_ref": "4c0c626cc2bef472ab5dbbe08d85294642b7f5e2",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "reject",
+    "reason": "Alternative observation factors not promoted",
+    "verification": "historical reports",
+    "history_prefix": "research__physical-likelihood-repair"
+  },
+  {
+    "branch": "research/region-balanced-contact-training",
+    "pinned": "fae44fe171e1489c3be79140717ca2a51e0c5ba0",
+    "observed_ref": "fae44fe171e1489c3be79140717ca2a51e0c5ba0",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Region-factorized prior is retained for frozen Arm C; broader balancing not promoted",
+    "verification": "frozen checkpoint parity",
+    "history_prefix": "research__region-balanced-contact-training"
+  },
+  {
+    "branch": "research/underpressure-supervised-contact",
+    "pinned": "47c4d258965f0ea3bf50243479e49d1ffa54d8e2",
+    "observed_ref": "47c4d258965f0ea3bf50243479e49d1ffa54d8e2",
+    "ref_moved": false,
+    "merge_base": "ec3700bc602feb3138f9624206ca92e98eebfedd",
+    "disposition": "archive",
+    "reason": "Independent binary-loading evidence; no supervised model promotion",
+    "verification": "historical reports",
+    "history_prefix": "research__underpressure-supervised-contact"
+  },
+  {
+    "branch": "research/velocity-gated-physics-training",
+    "pinned": "4fecf570a973b4dfa7ce1cd1a459ef7fe29fa4a5",
+    "observed_ref": "4fecf570a973b4dfa7ce1cd1a459ef7fe29fa4a5",
+    "ref_moved": false,
+    "merge_base": "1ec24606a8c73ee26668e3579d4abd62dc4bea07",
+    "disposition": "reject",
+    "reason": "Gating not established as general solution",
+    "verification": "historical report",
+    "history_prefix": "research__velocity-gated-physics-training"
+  }
+]

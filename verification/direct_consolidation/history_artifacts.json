@@ -1,0 +1,287 @@
+[
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__component-repair-loop.base.diff.gz",
+    "bytes": 2107524,
+    "sha256": "57f1bc5976126bb63a30472ea2971cdd37969a59dcf4dc3fbde7a145981082a1"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__component-repair-loop.log.gz",
+    "bytes": 14672,
+    "sha256": "82d6ad3bacb819aadb5f5e28c73896362bc031591106544b8d8cf71109695461"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__component-repair-loop.merge_base.diff.gz",
+    "bytes": 2107530,
+    "sha256": "a7c66a4dfd0529b1c2ea6e683aefd1d887ada0ecf8990644f03bd774b5c200d7"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__component-validation-pipeline.base.diff.gz",
+    "bytes": 1067098,
+    "sha256": "3789cb45f95e3be572cf74eda86e8c8e2c5ab10c92e22ee76cf976f4789ae81c"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__component-validation-pipeline.log.gz",
+    "bytes": 1735,
+    "sha256": "26b08374b31b95025f759f5dfbe70257ecf3986ec1f1278912176bcafce77e95"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__component-validation-pipeline.merge_base.diff.gz",
+    "bytes": 1067104,
+    "sha256": "c5c57236f5bd52242e39f52737b1b7fc732bf40bf8da6719aa2593cf2b458182"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-posterior-acceptance.base.diff.gz",
+    "bytes": 1086526,
+    "sha256": "b59735d648ccbe17722eca94fe8fc867e0bd86a7602ba1a5929ea8d2e3344d19"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-posterior-acceptance.log.gz",
+    "bytes": 1494,
+    "sha256": "63f624496b2e956375d69e1f08fce34ccaac6b0063468471c6d1c5cb925d3250"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-posterior-acceptance.merge_base.diff.gz",
+    "bytes": 998596,
+    "sha256": "2718f1ae383f669ccc828411640a869613d2f943bdd4072bacaa331180045adb"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-prior-corrected-diagnostics.base.diff.gz",
+    "bytes": 722017,
+    "sha256": "d1d980c7c55ac784e86597dbd5d99458711b60eb0f1b76ce0e02b4e8da631218"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-prior-corrected-diagnostics.log.gz",
+    "bytes": 1785,
+    "sha256": "f0b3d75fe90c117cbc422966ebed5e6ac1af5c78e7dc84adef05a87c7945f213"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-prior-corrected-diagnostics.merge_base.diff.gz",
+    "bytes": 632983,
+    "sha256": "9dc95e17283594d3176e3adb9e5f1932598c4f7ffd810ce8e49aefc89b3e5a84"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-prior-targeted-validation.base.diff.gz",
+    "bytes": 663110,
+    "sha256": "deaf499b2e569fed0c5c6e92a37f5fa086aad89109db7f7df404d63e9eb12fb5"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-prior-targeted-validation.log.gz",
+    "bytes": 1288,
+    "sha256": "7e272cf9191de12cd6f4d487b6df0d6c3753e3b59e57c06de53d0dade2bf39c1"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__contact-prior-targeted-validation.merge_base.diff.gz",
+    "bytes": 575375,
+    "sha256": "70bb9968305a293bb5d96de7657b945650d7c3cb19924a44b16ad486fc629462"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-denoiser-contact-conditioning.base.diff.gz",
+    "bytes": 1651252,
+    "sha256": "5a70f016df4c7dd637317162a26f3c9f761212eee944f7393680c94cf8f4138f"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-denoiser-contact-conditioning.log.gz",
+    "bytes": 5838,
+    "sha256": "052c53783302f3fb261edb4f491980b95a14b9e00c201932e93e49a2a7bc5f9e"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-denoiser-contact-conditioning.merge_base.diff.gz",
+    "bytes": 1564743,
+    "sha256": "24c2dbd79dd6516972096d9272339520d15bb606e6019ed706c3942370e6bbd7"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-only-contact-conditioning-training.base.diff.gz",
+    "bytes": 2542888,
+    "sha256": "21fbb9a4ca2147f4e796b253defe4a6c82ce245887c72bd5886f838c2accb619"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-only-contact-conditioning-training.log.gz",
+    "bytes": 6221,
+    "sha256": "f11a0f1019a86ce104cd53b17996bd8accadb180686791e5eacb05e3c729b5b1"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-only-contact-conditioning-training.merge_base.diff.gz",
+    "bytes": 2456011,
+    "sha256": "d45883b1602580a91e45fe3a2b8a54aa45774ec4211e7c79cc21e9c6de5588ad"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-only-contact-conditioning.base.diff.gz",
+    "bytes": 1853656,
+    "sha256": "d4bc1ea9c716ac483f02db8f59c3038a4fc850e69af0df64af51d29c2079a8af"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-only-contact-conditioning.log.gz",
+    "bytes": 5995,
+    "sha256": "82accdc07b32d5641a199c2fb6a9e84aac88440098cf8e8f19de85e536cc800f"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__direct-only-contact-conditioning.merge_base.diff.gz",
+    "bytes": 1767472,
+    "sha256": "876a62879c0a0263052b0145d3c4c7e3d6eccf00ae10bead6b33f33e3bbb7572"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__final-armc-posterior-validation.base.diff.gz",
+    "bytes": 724102,
+    "sha256": "b11103bf542bb14fdce4a5c9afd1504dbaaa8df8babe54c75e4d116f4419b942"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__final-armc-posterior-validation.log.gz",
+    "bytes": 1710,
+    "sha256": "fa1e693c6606b8a9558da8b4a5fa0e5813c036204d89363601a1031e04c90592"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__final-armc-posterior-validation.merge_base.diff.gz",
+    "bytes": 635337,
+    "sha256": "8fb3d1475347000d7a802ad2177c929e2ba67e7c6e9e426e0b2eefd9e9e69fb3"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__fixed-geometry-contact.base.diff.gz",
+    "bytes": 318627,
+    "sha256": "42c45529b5356bfb95f5faaf2089ed334bf517667edf5e15d1b653c3ea89f454"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__fixed-geometry-contact.log.gz",
+    "bytes": 776,
+    "sha256": "1c9ae8b9df3407914d1db9a02704b48038a46f06f1eb3f8b9a5f9372c989bb0a"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__fixed-geometry-contact.merge_base.diff.gz",
+    "bytes": 230201,
+    "sha256": "73995e8f30fc588bf5721b89edcd264c1ed7d16306e1ee105370a4a38d186b09"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-contact-diffusion-recovery.base.diff.gz",
+    "bytes": 991048,
+    "sha256": "446319d75d2b5ef028fd19ba9c3ee5beae005d62df64152e2201ea003a1e77ea"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-contact-diffusion-recovery.log.gz",
+    "bytes": 4570,
+    "sha256": "27405e808dd7a111f7bffb8a77a51836712bc2b750674015c1008a8a838a152a"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-contact-diffusion-recovery.merge_base.diff.gz",
+    "bytes": 902436,
+    "sha256": "2c1fdcb1ad5547155b5face1f3e409aad1d499af782790bda0158541951032e7"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-contact-training.base.diff.gz",
+    "bytes": 632874,
+    "sha256": "ea47641f1416422decec57a5254b363c4b6311ca0ab8a40cba2195af06dc3cba"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-contact-training.log.gz",
+    "bytes": 1342,
+    "sha256": "fa208b27e063f5ef2a2e6a6b09cf086d274e1ce9a2bc72bfd2ff8ee0d509fd34"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-contact-training.merge_base.diff.gz",
+    "bytes": 544308,
+    "sha256": "d6ac774319ad79676927d055412f118ef9bbb7383360387b5574a86e0b1df5cf"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-frozen-likelihood.base.diff.gz",
+    "bytes": 663671,
+    "sha256": "9b5e528bdeae7cda50df89aff3a8c7221f69d724fc8c8a8f49d7b934dd6dbe38"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-frozen-likelihood.log.gz",
+    "bytes": 1525,
+    "sha256": "9f610c66e3806c469accaff0ec64cf9b33ddde99a1f84f7ad871f47e0190d9f7"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__full-dataset-frozen-likelihood.merge_base.diff.gz",
+    "bytes": 575371,
+    "sha256": "58bf2eeb9c3cbf6001c985a05861dde1baf17ef0bf3edb9d4e9386cdbed41f18"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__likelihood-calibration-validation.base.diff.gz",
+    "bytes": 698824,
+    "sha256": "fa959eb57d9de2606b66fbb1626453178411e43bcac8e04c913de3d379c39f74"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__likelihood-calibration-validation.log.gz",
+    "bytes": 1709,
+    "sha256": "25bdf1f9a206cf4727337da10e330db8a2242a71a47aa1ae34b69ece07ea31fe"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__likelihood-calibration-validation.merge_base.diff.gz",
+    "bytes": 609500,
+    "sha256": "f3e208867a48846d8141359b6f386ac45a47fdd26e615a5ebd052d264ce4cc18"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__physical-likelihood-continuation.base.diff.gz",
+    "bytes": 1163689,
+    "sha256": "3efe7f32586f3290e5038959f85eeb7aa438fa84b165b52f70bb43a814cb415e"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__physical-likelihood-continuation.log.gz",
+    "bytes": 5334,
+    "sha256": "8a5dc1b9d25e1465fe7674eabe67119acb663cbf84eb70290a1df97f9c182f07"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__physical-likelihood-continuation.merge_base.diff.gz",
+    "bytes": 1074787,
+    "sha256": "c8009f80a95833058fb8b346606c893576326522b5774a152b6c3f0ef69ae18b"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__physical-likelihood-repair.base.diff.gz",
+    "bytes": 1299501,
+    "sha256": "1c848492b04856cc5719c0c66263d4be8e640421dd4cf9e22af13fd53f672725"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__physical-likelihood-repair.log.gz",
+    "bytes": 1270,
+    "sha256": "d51c704b6fb3a60d053bb73d0aa46c2fc9e1be454f59f1e2aaec9c08a4d28285"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__physical-likelihood-repair.merge_base.diff.gz",
+    "bytes": 1211419,
+    "sha256": "1fbf1ef3c2e3734877365ad4d3d6bc611cb53887dcb5b97ba4c553fecb098ce4"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__region-balanced-contact-training.base.diff.gz",
+    "bytes": 601865,
+    "sha256": "aee7dc302b31a71079735219280a06b50088e44b1e5be67ab73622581e6fa162"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__region-balanced-contact-training.log.gz",
+    "bytes": 1067,
+    "sha256": "c696514176f7edf4f0fbdb1b7145e8d49afc6870d314b92eef9d393607e0297a"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__region-balanced-contact-training.merge_base.diff.gz",
+    "bytes": 513206,
+    "sha256": "57dee3f29019430bcf754dbb43cab32c8f69dc13d13330e22dbeb35b945df097"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__underpressure-supervised-contact.base.diff.gz",
+    "bytes": 363671,
+    "sha256": "ac357fca57727b2af22a930f6c36f5919f09cf70e23cb0a4e659b667730dbcad"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__underpressure-supervised-contact.log.gz",
+    "bytes": 1007,
+    "sha256": "8a81293b8dff1e31338c54e66056103499f9d2a7b5ef4ded7ffeec13f3f8c263"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__underpressure-supervised-contact.merge_base.diff.gz",
+    "bytes": 274774,
+    "sha256": "44caba23f0ebecaad29131be05b4dbce124771a6b5746fa2386c6c57de462d7e"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__velocity-gated-physics-training.base.diff.gz",
+    "bytes": 708424,
+    "sha256": "ffc6101db7c8284396de0b80a521e4e5afbd1e4d8a26065cc5db138b492a9afd"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__velocity-gated-physics-training.log.gz",
+    "bytes": 1018,
+    "sha256": "067199e69c8f306240ab6219a56a293c2beb32bfe06d61755d271a20b596422d"
+  },
+  {
+    "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/history/research__velocity-gated-physics-training.merge_base.diff.gz",
+    "bytes": 708430,
+    "sha256": "5eb02f6505ff4e4e1d1f9b938a399184d83125ca8dd74693b5ea1a0574307d50"
+  }
+]

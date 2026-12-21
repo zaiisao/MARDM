@@ -1,0 +1,43 @@
+{
+  "path": "/disk1/jaehoon/physmard_physics_ready_direct_20261221/weights_only.pt",
+  "bytes": 1682491082,
+  "sha256": "763315bc1d212c687154aafd321613b9e16cf697b6993a5adce752b4168c50e2",
+  "profile_sha256": "4a99252168d0f480cb1f08c7dbbcee9a4920827f6065e3ecbc6c3ef251bb2c96",
+  "sources": {
+    "generator": {
+      "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+      "key": "model",
+      "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+    },
+    "projection": {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_02000.pt",
+      "key": "weight",
+      "sha256": "b26ac4a8a1a221e4cd244e837881304a86e836982c78157c1a140f5768d22a98"
+    },
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "key": "ae",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "teacher": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt",
+      "key": "state_dict",
+      "sha256": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"
+    },
+    "deployment": {
+      "path": "/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt",
+      "key": "state_dict",
+      "sha256": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+    }
+  },
+  "contents": [
+    "identity",
+    "generator",
+    "autoencoder",
+    "teacher",
+    "deployment"
+  ],
+  "optimizer": false,
+  "active_generator_parameters": "all non-CLIP except bypassed MAR contact attention and state adapter; geometry attention retained",
+  "inactive_parameters": "clip_model and MAR contact attention/state adapter; AE and Arm C frozen"
+}
