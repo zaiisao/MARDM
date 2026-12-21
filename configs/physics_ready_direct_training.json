@@ -212,6 +212,9 @@
     "max_updates": 5000,
     "milestones": [
       0,
+      100,
+      250,
+      500,
       1000,
       3000,
       5000
@@ -243,12 +246,13 @@
   "early_stop": {
     "check_every": 250,
     "panel": "fixed first 8 validation sources, raw weights, full mask t=25",
-    "rule": "stop if root or swing speed below 50% of initialization for two consecutive checks; stop on nonfinite loss/gradients"
+    "rule": "stop if root or swing speed below 50% of initialization for two consecutive checks; stop on nonfinite loss/gradients",
+    "movement_warning": "10% root or swing reduction on moving-source native generation; stop on sustained confirmed reduction across consecutive milestones"
   },
   "paired_difference": {
     "enabled": false,
     "historical_coefficient": 0.17222657,
     "note": "Historical direct-projection reconstruction auxiliary; excluded from native-plus-physics continuation. Enabling requires explicit separate contract and coefficient provenance."
   },
-  "execution_status": "Specification only. Legacy train_physmard profile is disabled because its loader and optimizer differ. No canonical continuation launched."
+  "execution_status": "Canonical runner: research/canonical_physics_continuation/train.py; disposable smoke required."
 }

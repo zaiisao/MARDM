@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "optimizer_steps": 1,
+  "disposable": true,
+  "coefficient": 8.147538346047993e-08,
+  "metrics": {
+    "native": 0.010788037441670895,
+    "physical": 12440.3984375,
+    "native_norm": 0.05909627722264351,
+    "physical_norm": 552871.0314500352,
+    "cosine_native_physical": -0.04084547786304495,
+    "height": 444.45855712890625,
+    "pitch": 89.08747863769531,
+    "velocity": 11906.8525390625,
+    "root_m_s": 0.4653564691543579,
+    "swing_m_s": 1.3116406202316284,
+    "gradient_norm": 0.07282902300357819
+  }
+}
