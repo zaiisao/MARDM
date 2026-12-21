@@ -13,6 +13,7 @@ def main():
     manifest=[]
     with np.load(base) as b:
         for path in sorted(STORE.glob('*_vis/examples.npz')):
+            if not path.parent.name[:5].isdigit():continue
             if path==base:continue
             tag=path.parent.name.removesuffix('_vis')
             with np.load(path) as c:

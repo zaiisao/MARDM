@@ -546,3 +546,7 @@ LO-04 and LO-07 remain scientifically open. The [correction report](research/can
 - Existing LO-01/LO-03/LO-04/LO-07 and TE-06/TE-09 remain open. The recent shared DDIM data objective changed timestep sampling, repetitions, estimate, and reduction relative to native. Restored candidate retains native selected-token objective and captures its actual predictions for physics. Numeric parity and checkpoint execution not yet verified; no claim of motion suppression resolution.
 - Metadata discrepancy: historical profile says 263 motion channels while actual native AE/normalization use 67. New profile says 67; old hash-bound manifests retained intact. No checkpoint silently reinterpreted.
 - Historical objective and legacy training CLI archived/gated. No physical coefficient selected or training launched.
+
+### Upstream-aligned native continuation
+
+The [single continuation](research/upstream_aligned_continuation/REPORT.md) passed native parity and shared-prediction preflight, then stopped at 25 updates for severe raw movement suppression. Moving root and swing speeds fell 66.7% and 63.6%, while contact event F1 deteriorated. LO-04 and LO-07 remain open. The new calibration and paired evidence are recorded with the run.

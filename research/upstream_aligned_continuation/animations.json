@@ -1,0 +1,54 @@
+{
+  "baseline": "00000_raw",
+  "selection": "first four fixed panel sources from saved native-generation batches",
+  "artifacts": [
+    {
+      "checkpoint": "00025_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_ema_010390.gif",
+      "sha256": "63765d2a9d2e5e12a5ad545a82c21a49f58c7ab7c64ea96a42cb884525190f84"
+    },
+    {
+      "checkpoint": "00025_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_ema_011754.gif",
+      "sha256": "e844a1382526dd05767733f31020c27cb353279aa940641a9e74d122f89400d7"
+    },
+    {
+      "checkpoint": "00025_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_ema_011576.gif",
+      "sha256": "9aad4c050dff65b3a4407d864d41ce26b7186160abc8dd5eabde2908b05e599e"
+    },
+    {
+      "checkpoint": "00025_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_ema_012998.gif",
+      "sha256": "f21339becaf65f9b9885252875570577cd9c136e14c3aaf329ddba04f6daa044"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_raw_010390.gif",
+      "sha256": "d6721f91873f138be34007bd6c57a7bf857d79226fca04780cda62ad40d53d10"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_raw_011754.gif",
+      "sha256": "7d89c04bb516d1c415fd4529bd6978fa26bea83fd49c487f9a892e7db47cab6a"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_raw_011576.gif",
+      "sha256": "f5de909552da1df10deb076e776bcf0e91eef27abbecd482edc85e02d5a9e682"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_aligned_continuation_20261222/animations/00025_raw_012998.gif",
+      "sha256": "7fcc98adbf2e174fe319ba45a80e2770f90b00069035757e9b97250c78eb2312"
+    }
+  ]
+}
