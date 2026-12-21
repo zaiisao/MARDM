@@ -21,7 +21,7 @@ def main():
             all_=compare(a,b);mov=compare(a,b,moving)
             gates={}
             if phase=='physics':
-                m=mov['metrics'];v=all_['metrics']
+                m=mov;v=all_
                 gates=dict(stick_20_percent=v.get('stick_cm_s',{}).get('ratio',2)<=.8,
                     drift_improves=v.get('stick_episode_drift_cm',{}).get('difference',1)<0,
                     movement_preserved=all(.9<=m.get(k,{}).get('ratio',0)<=1.1 for k in ('root_speed_m_s','swing_speed_m_s')),

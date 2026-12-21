@@ -16,7 +16,7 @@ def render(worlds,states,source,path):
     allw=np.concatenate(worlds);center=allw[:,0].mean(0);frames=[]
     for t in range(0,len(states.T),2):
         im=Image.new('RGB',(400*len(worlds),360),'white');d=ImageDraw.Draw(im)
-        for j,(name,w) in enumerate(zip(('initial','selected'),worlds)):
+        for j,(name,w) in enumerate(zip(('baseline','selected'),worlds)):
             x=j*400
             d.text((x+8,5),f'{source} {name} frame {t}',fill='black')
             def full(p):return (x+200+int((p[0]-center[0])*90),235-int(p[1]*90))
@@ -32,7 +32,7 @@ def render(worlds,states,source,path):
 
 @torch.no_grad()
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--checkpoint',required=True);p.add_argument('--kind',default='raw')
+    p=argparse.ArgumentParser();p.add_argument('--checkpoint',required=True);p.add_argument('--baseline');p.add_argument('--kind',default='raw')
     p.add_argument('--device',default='cuda:0');a=p.parse_args()
     d=torch.device(a.device);torch.cuda.set_device(d);torch.set_num_threads(2)
     m,ae,teacher,_=load_canonical_profile(device=d);m.eval()
@@ -51,6 +51,11 @@ def main():
                 chosen[category]=i;break
     initial={};final={}
     for stage in ('initial','selected'):
+        if stage=='initial' and a.baseline:
+            base=torch.load(a.baseline,map_location='cpu',weights_only=False,mmap=True)
+            assert base['names']==list(names)
+            for n,v in zip(names,base['raw']):named[n].copy_(v)
+            del base
         if stage=='selected':
             for n,v in zip(names,ck[a.kind]):named[n].copy_(v)
         dest=initial if stage=='initial' else final
@@ -75,6 +80,6 @@ def main():
         f=output/f'{category}_{panel[i]["source"]}.gif'
         render([initial[i][0],final[i][0]],initial[i][1],panel[i]['source'],f)
         manifest.append(dict(category=category,source=panel[i]['source'],path=str(f),sha256=sha256(f)))
-    (OUT/'animations.json').write_text(json.dumps(dict(checkpoint=a.checkpoint,kind=a.kind,
+    (OUT/'animations.json').write_text(json.dumps(dict(checkpoint=a.checkpoint,baseline=a.baseline or 'original direct-only',kind=a.kind,
         selection='first caption regex match in fixed panel; no performance selection',artifacts=manifest),indent=2)+'\n')
 if __name__=='__main__':main()
