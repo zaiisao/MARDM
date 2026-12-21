@@ -191,3 +191,5 @@ PYTHONPATH="$PWD" /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u \
   --dataset-dir /disk4/jaehoon --output /disk3/jaehoon/physmard_direct_j1_future \
   --device cuda:0 --updates 1000 --diffusion-objective native
 ```
+
+The original [consolidation report](verification/direct_consolidation/BASE_CONSOLIDATION_REPORT.md) is preserved verbatim.
