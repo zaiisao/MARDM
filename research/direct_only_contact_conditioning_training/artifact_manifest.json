@@ -1,0 +1,211 @@
+{
+  "files": [
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_00100.pt",
+      "bytes": 1206616,
+      "sha256": "6f62239fc3ffd5a15921750a262a36ff455ab7aed01fa71ba47fb3975dbcbde6"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_00500.pt",
+      "bytes": 1206616,
+      "sha256": "729473871ed4a5dd8493f96baf623a49bc759797f0ec2a1c2f2f7869753ec162"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_01000.pt",
+      "bytes": 1206616,
+      "sha256": "6c62f284b5e33e4ea01d7a1c445d1271deb5166b4aab6b97b232243f3757344c"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/projection_02000.pt",
+      "bytes": 1206616,
+      "sha256": "b26ac4a8a1a221e4cd244e837881304a86e836982c78157c1a140f5768d22a98"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_000.npz",
+      "bytes": 298531,
+      "sha256": "5dbfbfde88ebd3f2b5b5eae672206e30bffa905d91849bc2ed554aff21f9c3cf"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_004.npz",
+      "bytes": 306384,
+      "sha256": "24c1f42833d307771fa9a42d844b25c5edbe59ecc6411bfcbd081d6b7317f493"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_008.npz",
+      "bytes": 157883,
+      "sha256": "695a2191d332795f6ffb379c39bbfacaa480aacf5988eca355f8e05bc0d6a9c0"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_012.npz",
+      "bytes": 168647,
+      "sha256": "132d746d6909934921fe840f03516babe8ef129d2fc182280ebe9a8c89705cba"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_016.npz",
+      "bytes": 243970,
+      "sha256": "435af4a615b3d6c80f1e0552bbd9278c23d21071f315d3c5b6c6ac7345e2ae09"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_020.npz",
+      "bytes": 265826,
+      "sha256": "5b521de19d8a099e72def9916d2ecc7f57bb516a55576c203ee2f74aafb07229"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_024.npz",
+      "bytes": 276255,
+      "sha256": "28707ac60b309fa295d51baababc697e7e7e88b9f08cadb820b6a0a5ae653cc7"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_028.npz",
+      "bytes": 277004,
+      "sha256": "b96f8e4ca302608b0121a0c73878dab976d6fe32f815e242dc37176f76f2482e"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_032.npz",
+      "bytes": 295387,
+      "sha256": "08e9775041526831e48b2b84b88c333bcc48a19105fcbb56dd407ca1c1696823"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_036.npz",
+      "bytes": 257008,
+      "sha256": "dfbdd6eb2931591ffac5567b9c19d6a681c67d5583c84de72b5bd1d17720c633"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_040.npz",
+      "bytes": 257734,
+      "sha256": "df9a9ba3ff6462d8ce052a2d615f5ae60e0c74147f29a06b0fc0101dfbd8241a"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_01000_044.npz",
+      "bytes": 187365,
+      "sha256": "53645c85a4e02ac3309e21583e70c420a3f789569b00ab77ec1aec381250e8a8"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_000.npz",
+      "bytes": 300181,
+      "sha256": "f5bdd0230a6997bb2c4b94444d6c76f0487d5b604d557ae8f468383af0a90abe"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_004.npz",
+      "bytes": 306947,
+      "sha256": "b0867ac600e29f102e934b690a08648f87349a892f17c5fe6e997f0a2c6801f0"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_008.npz",
+      "bytes": 157753,
+      "sha256": "45eb3086d73e3da895f99cba22407d17c82c4caab0fd63bc39e1de9cb8393284"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_012.npz",
+      "bytes": 168549,
+      "sha256": "2c7921a15acbcba3b2ceda2768f607146ade99cdf59f3f3f2f311633c4d4c3eb"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_016.npz",
+      "bytes": 244051,
+      "sha256": "a102416e6d55e86fa8b0813b997f1dbac3eca5b61e0cccf7e7498918b32299bf"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_020.npz",
+      "bytes": 265435,
+      "sha256": "fadd10de3e5e8cb7ae6b7e6cf53e29083196a618b4b800f26c363e38d1b12958"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_024.npz",
+      "bytes": 276121,
+      "sha256": "14978473a9a928b03e2ce62ce013fddcf8796863716c26fbce8b2fdab476796c"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_028.npz",
+      "bytes": 277155,
+      "sha256": "de29639d24da7edfa8e976feb0e9792d6bdfa076e0445bd09076f99650e939da"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_032.npz",
+      "bytes": 293977,
+      "sha256": "366af43aeddf0900a6eaf285668abeaa0b58ee5341eedc06eab28204cc0f31ac"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_036.npz",
+      "bytes": 256359,
+      "sha256": "4f141d45cdd7dcfc2f6c38f60ac1a1af5772ce25b505e23c0a8fb2e0f4067fdb"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_040.npz",
+      "bytes": 258435,
+      "sha256": "738c9c905234b56a144efbeb34ed3b5cc846c31ac3db44f47478b601fc745b69"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/generation/step_02000_044.npz",
+      "bytes": 188399,
+      "sha256": "c4f76b9093d3fe316672ad9572888ad5de619d04a198175419520cf821be3831"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_000.npz",
+      "bytes": 171163,
+      "sha256": "8e9ca82b1e1e85b46dead1ec9995621f896e8c59e9cf8371c24727c6c98fd677"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_004.npz",
+      "bytes": 171521,
+      "sha256": "df20098cfca93752305a986d0769e7b33ba847960b2e01563c05ecdb6124170e"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_008.npz",
+      "bytes": 83692,
+      "sha256": "e087eac0a1254927ae15865d10c972b002241c7d284d3db4d68f707172d4c53d"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_012.npz",
+      "bytes": 100342,
+      "sha256": "07585281136ffe0b7b8ea4dc8358293f2022330342f6dcdb5332ee6535c2daea"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_016.npz",
+      "bytes": 138237,
+      "sha256": "ffe5e278996400b933550e03bac3921c6295ca1366c6d5e0d241d8aae354598b"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_020.npz",
+      "bytes": 159214,
+      "sha256": "f0a0607a20a9d6d93418b16a4c17e3ce853dafea9384a5d8de5256f543a1ad5e"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_024.npz",
+      "bytes": 161243,
+      "sha256": "9ca926218356ffd9de2a0f1067a15e70e4e689c0589509e34c215ae2def300d5"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_028.npz",
+      "bytes": 149599,
+      "sha256": "aba7f8a2cdf1b9055e710fc3542ab59e91d07743d3659717244190e22f1ff6a1"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_032.npz",
+      "bytes": 158102,
+      "sha256": "0d28328d364d383d4990a6f9336126d13dbbb1f3926b25c5c72624978d504ca5"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_036.npz",
+      "bytes": 149753,
+      "sha256": "ad904c6dfbec0c2a113f09e2781b063b94fb401a97c343354cb1db41f409f9c9"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_040.npz",
+      "bytes": 146089,
+      "sha256": "ed914a658866d0e5e7674ed870b1da90c7fbdc8801eac7e60fb06af5169f5906"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_only_contact_training_20261222/mar_only/step_00000_044.npz",
+      "bytes": 107298,
+      "sha256": "81b0413e2d7e1775b568833ed0d4fba6787726cf94ecb2884b9fdc6f75c6561d"
+    },
+    {
+      "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/paired_current.npz",
+      "bytes": 27649780,
+      "sha256": "6f80bbc71428e19522d94cd92af3e023baa178a1b1eeefdfcf2800889f2bffe4"
+    }
+  ],
+  "baseline": "Original step-10000 EMA and dual projection hashes are in the prior experiment manifests.",
+  "device": "Host GPU 2 training and final native evaluation, GPU 0 reference and milestone evaluation"
+}

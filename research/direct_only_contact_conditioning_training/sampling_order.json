@@ -1,0 +1,9 @@
+{
+  "sha256": "b891cfa4483de877a07fc1003677ef29d4a0c2f019d7134c35b45e336aac13fa",
+  "native_pool": 56284,
+  "paired_pool": 117,
+  "seed": 2026122102,
+  "encoding": "little-endian int64 indices, native then paired per draw",
+  "includes": "8 calibration batches followed by 2000 update batches",
+  "configuration_matches_original": true
+}
