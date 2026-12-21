@@ -1,0 +1,43 @@
+........................................................................ [ 38%]
+........................................................................ [ 76%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/backend_bases.py:59
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/backend_bases.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(PILLOW_VERSION) >= "3.4":
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:242
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:242: DeprecationWarning: BILINEAR is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.BILINEAR instead.
+    interpolation: int = Image.BILINEAR,
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:288
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:288: DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
+    interpolation: int = Image.NEAREST,
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:304
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:304: DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
+    interpolation: int = Image.NEAREST,
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:321
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:321: DeprecationWarning: BICUBIC is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.BICUBIC instead.
+    interpolation: int = Image.BICUBIC,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+188 passed, 16 warnings in 25.76s

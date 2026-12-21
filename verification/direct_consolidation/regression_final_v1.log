@@ -1,0 +1,397 @@
+........................................................................ [ 38%]
+.......................................................F........FFFF.... [ 76%]
+............................................                             [100%]
+=================================== FAILURES ===================================
+______________________ test_mardm_forward_backward_smoke _______________________
+
+    def test_mardm_forward_backward_smoke():
+>       mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="text", prediction="xstart")
+
+tests/test_cawd_mardm_integration.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+models/MARDM.py:529: in mardm_ddpm_xl
+    return MARDM(latent_dim=1024, ff_size=4096, num_layers=1, num_heads=16, dropout=0.2, clip_dim=512,
+models/MARDM.py:131: in __init__
+    self.clip_model = self.load_and_freeze_clip(clip_version)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = MARDM(
+  (input_process): InputProcess(
+    (poseEmbedding): Linear(in_features=512, out_features=1024, bias=True)
+  )..., out_features=6144, bias=True)
+      )
+    )
+  )
+  (cond_emb): Linear(in_features=512, out_features=1024, bias=True)
+)
+clip_version = 'ViT-B/32'
+
+    def load_and_freeze_clip(self, clip_version):
+        clip_model, clip_preprocess = clip.load(clip_version, device='cpu', jit=False)
+>       assert torch.cuda.is_available()
+E       AssertionError
+
+models/MARDM.py:157: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Loading MARTransformer...
+Loading CLIP...
+_____________________ test_generation_direct[generate-1.0] _____________________
+
+stack = {'calibration': {'air_height_mean': tensor(0.1003, grad_fn=<AddBackward0>), 'air_height_sd': tensor(0.0591, grad_fn=<A...es=49, bias=True)
+), 'decoder': _TinyDecoder(
+  (projection): Linear(in_features=4, out_features=67, bias=True)
+), ...}
+cfg = 1.0, entry = 'generate'
+
+    @pytest.mark.parametrize("cfg", [1., 2.])
+    @pytest.mark.parametrize("entry", ["generate", "edit"])
+    def test_generation_direct(stack, cfg, entry):
+        m, g, s, l, z, txt = inputs(stack)
+        seen = []
+        m.DiffMLPs.net.contact_embed.register_forward_pre_hook(
+            lambda module, args: seen.append(args[0]))
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        m.to(device)
+        g, s, l, z, txt = (v.to(device) for v in (g, s, l, z, txt))
+        kw = dict(geometry=g, contact_states=s, initial_priorities=torch.rand(2, 4, device=device))
+        if entry == "generate":
+>           m.generate(txt, l, 2, cfg, **kw)
+
+tests/test_direct_physics_ready.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/utils/_contextlib.py:115: in decorate_context
+    return func(*args, **kwargs)
+utils/eval_utils.py:324: in inner
+    out = fn(model, *args, **kwargs)
+models/MARDM.py:419: in generate
+    logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+models/MARDM.py:351: in forward_with_CFG
+    output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1,
+models/DiffMLPs.py:131: in sample
+    sampled_token_latent = self.gen_diffusion.p_sample_loop(
+diffusions/diffusion/gaussian_diffusion.py:455: in p_sample_loop
+    for sample in self.p_sample_loop_progressive(
+diffusions/diffusion/gaussian_diffusion.py:504: in p_sample_loop_progressive
+    t = th.tensor([i] * shape[0]).cuda()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _lazy_init():
+        global _initialized, _queued_calls
+        if is_initialized() or hasattr(_tls, "is_initializing"):
+            return
+        with _initialization_lock:
+            # We be double-checked locking, boys!  This is OK because
+            # the above test was GIL protected anyway.  The inner test
+            # is for when a thread blocked on some other thread which was
+            # doing the initialization; when they get the lock, they will
+            # find there is nothing left to do.
+            if is_initialized():
+                return
+            # It is important to prevent other threads from entering _lazy_init
+            # immediately, while we are still guaranteed to have the GIL, because some
+            # of the C calls we make below will release the GIL
+            if _is_in_bad_fork():
+                raise RuntimeError(
+                    "Cannot re-initialize CUDA in forked subprocess. To use CUDA with "
+                    "multiprocessing, you must use the 'spawn' start method"
+                )
+            if not hasattr(torch._C, "_cuda_getDeviceCount"):
+                raise AssertionError("Torch not compiled with CUDA enabled")
+            if _cudart is None:
+                raise AssertionError(
+                    "libcudart functions unavailable. It looks like you have a broken build?"
+                )
+            # This function throws if there's a driver initialization error, no GPUs
+            # are found or any other error occurs
+            if "CUDA_MODULE_LOADING" not in os.environ:
+                os.environ["CUDA_MODULE_LOADING"] = "LAZY"
+>           torch._C._cuda_init()
+E           RuntimeError: No CUDA GPUs are available
+
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/cuda/__init__.py:302: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+learn noise = False
+learn noise = False
+_____________________ test_generation_direct[generate-2.0] _____________________
+
+stack = {'calibration': {'air_height_mean': tensor(0.1003, grad_fn=<AddBackward0>), 'air_height_sd': tensor(0.0591, grad_fn=<A...es=49, bias=True)
+), 'decoder': _TinyDecoder(
+  (projection): Linear(in_features=4, out_features=67, bias=True)
+), ...}
+cfg = 2.0, entry = 'generate'
+
+    @pytest.mark.parametrize("cfg", [1., 2.])
+    @pytest.mark.parametrize("entry", ["generate", "edit"])
+    def test_generation_direct(stack, cfg, entry):
+        m, g, s, l, z, txt = inputs(stack)
+        seen = []
+        m.DiffMLPs.net.contact_embed.register_forward_pre_hook(
+            lambda module, args: seen.append(args[0]))
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        m.to(device)
+        g, s, l, z, txt = (v.to(device) for v in (g, s, l, z, txt))
+        kw = dict(geometry=g, contact_states=s, initial_priorities=torch.rand(2, 4, device=device))
+        if entry == "generate":
+>           m.generate(txt, l, 2, cfg, **kw)
+
+tests/test_direct_physics_ready.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/utils/_contextlib.py:115: in decorate_context
+    return func(*args, **kwargs)
+utils/eval_utils.py:324: in inner
+    out = fn(model, *args, **kwargs)
+models/MARDM.py:419: in generate
+    logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+models/MARDM.py:351: in forward_with_CFG
+    output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1,
+models/DiffMLPs.py:131: in sample
+    sampled_token_latent = self.gen_diffusion.p_sample_loop(
+diffusions/diffusion/gaussian_diffusion.py:455: in p_sample_loop
+    for sample in self.p_sample_loop_progressive(
+diffusions/diffusion/gaussian_diffusion.py:504: in p_sample_loop_progressive
+    t = th.tensor([i] * shape[0]).cuda()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _lazy_init():
+        global _initialized, _queued_calls
+        if is_initialized() or hasattr(_tls, "is_initializing"):
+            return
+        with _initialization_lock:
+            # We be double-checked locking, boys!  This is OK because
+            # the above test was GIL protected anyway.  The inner test
+            # is for when a thread blocked on some other thread which was
+            # doing the initialization; when they get the lock, they will
+            # find there is nothing left to do.
+            if is_initialized():
+                return
+            # It is important to prevent other threads from entering _lazy_init
+            # immediately, while we are still guaranteed to have the GIL, because some
+            # of the C calls we make below will release the GIL
+            if _is_in_bad_fork():
+                raise RuntimeError(
+                    "Cannot re-initialize CUDA in forked subprocess. To use CUDA with "
+                    "multiprocessing, you must use the 'spawn' start method"
+                )
+            if not hasattr(torch._C, "_cuda_getDeviceCount"):
+                raise AssertionError("Torch not compiled with CUDA enabled")
+            if _cudart is None:
+                raise AssertionError(
+                    "libcudart functions unavailable. It looks like you have a broken build?"
+                )
+            # This function throws if there's a driver initialization error, no GPUs
+            # are found or any other error occurs
+            if "CUDA_MODULE_LOADING" not in os.environ:
+                os.environ["CUDA_MODULE_LOADING"] = "LAZY"
+>           torch._C._cuda_init()
+E           RuntimeError: No CUDA GPUs are available
+
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/cuda/__init__.py:302: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+learn noise = False
+learn noise = False
+_______________________ test_generation_direct[edit-1.0] _______________________
+
+stack = {'calibration': {'air_height_mean': tensor(0.1003, grad_fn=<AddBackward0>), 'air_height_sd': tensor(0.0591, grad_fn=<A...es=49, bias=True)
+), 'decoder': _TinyDecoder(
+  (projection): Linear(in_features=4, out_features=67, bias=True)
+), ...}
+cfg = 1.0, entry = 'edit'
+
+    @pytest.mark.parametrize("cfg", [1., 2.])
+    @pytest.mark.parametrize("entry", ["generate", "edit"])
+    def test_generation_direct(stack, cfg, entry):
+        m, g, s, l, z, txt = inputs(stack)
+        seen = []
+        m.DiffMLPs.net.contact_embed.register_forward_pre_hook(
+            lambda module, args: seen.append(args[0]))
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        m.to(device)
+        g, s, l, z, txt = (v.to(device) for v in (g, s, l, z, txt))
+        kw = dict(geometry=g, contact_states=s, initial_priorities=torch.rand(2, 4, device=device))
+        if entry == "generate":
+            m.generate(txt, l, 2, cfg, **kw)
+        else:
+            kw["priorities"] = kw.pop("initial_priorities")
+>           m.edit(txt, z, l, 2, cfg, **kw)
+
+tests/test_direct_physics_ready.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/utils/_contextlib.py:115: in decorate_context
+    return func(*args, **kwargs)
+utils/eval_utils.py:324: in inner
+    out = fn(model, *args, **kwargs)
+models/MARDM.py:513: in edit
+    logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+models/MARDM.py:351: in forward_with_CFG
+    output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1,
+models/DiffMLPs.py:131: in sample
+    sampled_token_latent = self.gen_diffusion.p_sample_loop(
+diffusions/diffusion/gaussian_diffusion.py:455: in p_sample_loop
+    for sample in self.p_sample_loop_progressive(
+diffusions/diffusion/gaussian_diffusion.py:504: in p_sample_loop_progressive
+    t = th.tensor([i] * shape[0]).cuda()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _lazy_init():
+        global _initialized, _queued_calls
+        if is_initialized() or hasattr(_tls, "is_initializing"):
+            return
+        with _initialization_lock:
+            # We be double-checked locking, boys!  This is OK because
+            # the above test was GIL protected anyway.  The inner test
+            # is for when a thread blocked on some other thread which was
+            # doing the initialization; when they get the lock, they will
+            # find there is nothing left to do.
+            if is_initialized():
+                return
+            # It is important to prevent other threads from entering _lazy_init
+            # immediately, while we are still guaranteed to have the GIL, because some
+            # of the C calls we make below will release the GIL
+            if _is_in_bad_fork():
+                raise RuntimeError(
+                    "Cannot re-initialize CUDA in forked subprocess. To use CUDA with "
+                    "multiprocessing, you must use the 'spawn' start method"
+                )
+            if not hasattr(torch._C, "_cuda_getDeviceCount"):
+                raise AssertionError("Torch not compiled with CUDA enabled")
+            if _cudart is None:
+                raise AssertionError(
+                    "libcudart functions unavailable. It looks like you have a broken build?"
+                )
+            # This function throws if there's a driver initialization error, no GPUs
+            # are found or any other error occurs
+            if "CUDA_MODULE_LOADING" not in os.environ:
+                os.environ["CUDA_MODULE_LOADING"] = "LAZY"
+>           torch._C._cuda_init()
+E           RuntimeError: No CUDA GPUs are available
+
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/cuda/__init__.py:302: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+learn noise = False
+learn noise = False
+_______________________ test_generation_direct[edit-2.0] _______________________
+
+stack = {'calibration': {'air_height_mean': tensor(0.1003, grad_fn=<AddBackward0>), 'air_height_sd': tensor(0.0591, grad_fn=<A...es=49, bias=True)
+), 'decoder': _TinyDecoder(
+  (projection): Linear(in_features=4, out_features=67, bias=True)
+), ...}
+cfg = 2.0, entry = 'edit'
+
+    @pytest.mark.parametrize("cfg", [1., 2.])
+    @pytest.mark.parametrize("entry", ["generate", "edit"])
+    def test_generation_direct(stack, cfg, entry):
+        m, g, s, l, z, txt = inputs(stack)
+        seen = []
+        m.DiffMLPs.net.contact_embed.register_forward_pre_hook(
+            lambda module, args: seen.append(args[0]))
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        m.to(device)
+        g, s, l, z, txt = (v.to(device) for v in (g, s, l, z, txt))
+        kw = dict(geometry=g, contact_states=s, initial_priorities=torch.rand(2, 4, device=device))
+        if entry == "generate":
+            m.generate(txt, l, 2, cfg, **kw)
+        else:
+            kw["priorities"] = kw.pop("initial_priorities")
+>           m.edit(txt, z, l, 2, cfg, **kw)
+
+tests/test_direct_physics_ready.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/utils/_contextlib.py:115: in decorate_context
+    return func(*args, **kwargs)
+utils/eval_utils.py:324: in inner
+    out = fn(model, *args, **kwargs)
+models/MARDM.py:513: in edit
+    logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+models/MARDM.py:351: in forward_with_CFG
+    output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1,
+models/DiffMLPs.py:131: in sample
+    sampled_token_latent = self.gen_diffusion.p_sample_loop(
+diffusions/diffusion/gaussian_diffusion.py:455: in p_sample_loop
+    for sample in self.p_sample_loop_progressive(
+diffusions/diffusion/gaussian_diffusion.py:504: in p_sample_loop_progressive
+    t = th.tensor([i] * shape[0]).cuda()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _lazy_init():
+        global _initialized, _queued_calls
+        if is_initialized() or hasattr(_tls, "is_initializing"):
+            return
+        with _initialization_lock:
+            # We be double-checked locking, boys!  This is OK because
+            # the above test was GIL protected anyway.  The inner test
+            # is for when a thread blocked on some other thread which was
+            # doing the initialization; when they get the lock, they will
+            # find there is nothing left to do.
+            if is_initialized():
+                return
+            # It is important to prevent other threads from entering _lazy_init
+            # immediately, while we are still guaranteed to have the GIL, because some
+            # of the C calls we make below will release the GIL
+            if _is_in_bad_fork():
+                raise RuntimeError(
+                    "Cannot re-initialize CUDA in forked subprocess. To use CUDA with "
+                    "multiprocessing, you must use the 'spawn' start method"
+                )
+            if not hasattr(torch._C, "_cuda_getDeviceCount"):
+                raise AssertionError("Torch not compiled with CUDA enabled")
+            if _cudart is None:
+                raise AssertionError(
+                    "libcudart functions unavailable. It looks like you have a broken build?"
+                )
+            # This function throws if there's a driver initialization error, no GPUs
+            # are found or any other error occurs
+            if "CUDA_MODULE_LOADING" not in os.environ:
+                os.environ["CUDA_MODULE_LOADING"] = "LAZY"
+>           torch._C._cuda_init()
+E           RuntimeError: No CUDA GPUs are available
+
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torch/cuda/__init__.py:302: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+learn noise = False
+learn noise = False
+=============================== warnings summary ===============================
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/backend_bases.py:59
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/matplotlib/backend_bases.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(PILLOW_VERSION) >= "3.4":
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:242
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:242: DeprecationWarning: BILINEAR is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.BILINEAR instead.
+    interpolation: int = Image.BILINEAR,
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:288
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:288: DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
+    interpolation: int = Image.NEAREST,
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:304
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:304: DeprecationWarning: NEAREST is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.NEAREST or Dither.NONE instead.
+    interpolation: int = Image.NEAREST,
+
+../../home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:321
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/lib/python3.10/site-packages/torchvision/transforms/_functional_pil.py:321: DeprecationWarning: BICUBIC is deprecated and will be removed in Pillow 10 (2023-07-01). Use Resampling.BICUBIC instead.
+    interpolation: int = Image.BICUBIC,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cawd_mardm_integration.py::test_mardm_forward_backward_smoke
+FAILED tests/test_direct_physics_ready.py::test_generation_direct[generate-1.0]
+FAILED tests/test_direct_physics_ready.py::test_generation_direct[generate-2.0]
+FAILED tests/test_direct_physics_ready.py::test_generation_direct[edit-1.0]
+FAILED tests/test_direct_physics_ready.py::test_generation_direct[edit-2.0]
+5 failed, 183 passed, 16 warnings in 24.58s

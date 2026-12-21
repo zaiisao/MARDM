@@ -106,10 +106,13 @@ def load_profile(name="physics_ready_direct_armc", device="cpu"):
 
 
 def generator_trainable_names(model):
-    """Explicit narrow continuation policy for the prospective frozen-Arm-C J1 run."""
-    prefixes = ("DiffMLPs.net.contact_embed.", "DiffMLPs.net.cond_embed.",
-                "DiffMLPs.net.final_layer.adaLN_modulation.1.")
-    names = tuple(n for n, _ in model.named_parameters() if n.startswith(prefixes))
+    """Historical full-generator policy, excluding CLIP and bypassed MAR state modules."""
+    names = tuple(n for n, _ in model.named_parameters()
+                  if not n.startswith("clip_model.")
+                  and ".contact_cross_attn." not in n
+                  and (not n.startswith("contact_adapter.")
+                       or n.startswith(("contact_adapter.geometry_side.",
+                                        "contact_adapter.geometry_projection."))))
     if "DiffMLPs.net.contact_embed.weight" not in names:
         raise RuntimeError("direct projection is not installed")
     return names

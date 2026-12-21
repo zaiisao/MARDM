@@ -1,0 +1,62 @@
+[
+  {
+    "mutation": "native",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_loss_direct_selection[native-native]\n1 failed, 16 warnings in 1.91s\n"
+  },
+  {
+    "mutation": "vlb",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_loss_direct_selection[nelbo-vlb]\n1 failed, 16 warnings in 1.93s\n"
+  },
+  {
+    "mutation": "proxy_first",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_proxy_calls_and_physical_gradients\n1 failed, 16 warnings in 1.91s\n"
+  },
+  {
+    "mutation": "proxy_second",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_proxy_calls_and_physical_gradients\n1 failed, 16 warnings in 1.92s\n"
+  },
+  {
+    "mutation": "generation",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_generation_direct[generate-1.0]\n1 failed, 16 warnings in 2.29s\n"
+  },
+  {
+    "mutation": "phase",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_order_and_padding - assert False\n1 failed, 16 warnings in 1.91s\n"
+  },
+  {
+    "mutation": "side",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_order_and_padding - assert False\n1 failed, 16 warnings in 1.90s\n"
+  },
+  {
+    "mutation": "detach",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_proxy_calls_and_physical_gradients\n1 failed, 16 warnings in 1.92s\n"
+  },
+  {
+    "mutation": "mar",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_mar_invariance_geometry_and_direct_response\n1 failed, 16 warnings in 1.91s\n"
+  },
+  {
+    "mutation": "mask",
+    "killed": true,
+    "returncode": 1,
+    "output": " info ============================\nFAILED tests/test_direct_physics_ready.py::test_order_and_padding - assert no...\n1 failed, 16 warnings in 1.88s\n"
+  }
+]

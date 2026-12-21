@@ -193,3 +193,7 @@ PYTHONPATH="$PWD" /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u \
 ```
 
 The original [consolidation report](verification/direct_consolidation/BASE_CONSOLIDATION_REPORT.md) is preserved verbatim.
+
+## Final readiness verification
+
+See [PHYSICS_READINESS_REPORT.md](PHYSICS_READINESS_REPORT.md) for the final non-training regression results, restored calibration, remaining runner blocker and scientific limitations. Earlier sections describe the state at the preceding consolidation commit.

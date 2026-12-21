@@ -120,3 +120,7 @@ projection, denoiser conditioning projection and final modulation, with frozen
 AE and Arm C. The original J0–J3 paths remain available without the profile.
 No optimizer state is restored. The documented future command is in
 `CONSOLIDATION_REPORT.md` and was not executed.
+
+## Physics-ready direct-only continuation contract
+
+See `configs/physics_ready_direct_training.json` and `research/physics_ready_contract/calibration.json`. The selected physical coefficient is the median of eight native/physical full-generator gradient L2 ratios, 8.147538346047993e-8. The original unit-weight profile is unsafe for this continuation and is blocked in the legacy trainer. The specification is not a completed training run. The paired-difference reconstruction auxiliary (historical coefficient 0.17222657) remains documented and disabled. The canonical execution runner and its stopping monitor remain to be implemented against the historical schedule. No optimizer state is carried from the projection-only fit.

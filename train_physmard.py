@@ -173,6 +173,9 @@ def main():
             p.error('additional objectives are outside the named profile')
         if any((args.base_checkpoint, args.p0_checkpoint, args.p3_checkpoint, args.ae_checkpoint)):
             p.error('profile binds checkpoint paths; omit explicit checkpoint arguments')
+        # The generic loader and optimizer do not reproduce the calibrated continuation.
+        # Never silently launch this profile with the legacy unit-weight objective.
+        p.error('physics_ready_direct_armc is a read-only profile in this legacy trainer; use the canonical contract in configs/physics_ready_direct_training.json')
         from physmard_direct_profile import ARTIFACTS
         args.ae_checkpoint = ARTIFACTS['ae'][0]
         args.base_checkpoint = ARTIFACTS['generator'][0]

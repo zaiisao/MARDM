@@ -1,0 +1,117 @@
+[
+  {
+    "mutation": "yaw sign",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "root position/frame-transform perturbation",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "root height added to all joints",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "left/right split swapped",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "velocity regime table",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "destination support index",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "missing physical Gaussian normalizer",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "reverse KL direction",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "chain axis / padded-length handling",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "wrong marginal time axis",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "independent-frame FFBS",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "VLB endpoint",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "coordinate averaging",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "missing timestep factor",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "objective C sign",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "direct geometry measurement gradient",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  },
+  {
+    "mutation": "DDIM first-call gradient detached",
+    "result": "KILLED",
+    "failure": "AssertionError"
+  }
+]
+learn noise = False
+learn noise = False
+learn noise = False
+learn noise = False
+[
+  {
+    "mutation": "all transitions collapsed to free",
+    "result": "KILLED",
+    "failure": "AssertionError",
+    "message": ""
+  },
+  {
+    "mutation": "aligned-local keys left in original order",
+    "result": "KILLED",
+    "failure": "TypeError",
+    "message": "equal(): argument 'input' (position 1) must be Tensor, not NoneType"
+  },
+  {
+    "mutation": "generation temperature forced to one",
+    "result": "KILLED",
+    "failure": "AssertionError",
+    "message": ""
+  },
+  {
+    "mutation": "bilateral geometry flatten omitted at conditioning boundary",
+    "result": "KILLED",
+    "failure": "ValueError",
+    "message": "geometry must have shape [B, 12]"
+  }
+]

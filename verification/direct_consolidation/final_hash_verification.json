@@ -1,0 +1,11 @@
+{
+  "checkpoint_hashes": {
+    "generator": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607",
+    "projection": "b26ac4a8a1a221e4cd244e837881304a86e836982c78157c1a140f5768d22a98",
+    "ae": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "teacher": "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a",
+    "deployment": "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"
+  },
+  "matches_calibration_before_and_after": true,
+  "optimizer_steps": 0
+}
