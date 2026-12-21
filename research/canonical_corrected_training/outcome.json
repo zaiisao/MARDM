@@ -1,0 +1,6 @@
+{
+  "status": "stopped_movement",
+  "reconstruction_step": 100,
+  "physics_step": 50,
+  "coefficient": 0.00012855339414233533
+}
