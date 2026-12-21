@@ -1,130 +1,193 @@
-# PhysMARD consolidation
+# PhysMARD direct-only consolidation
 
 ## Status
 
-The existing `research/physmard-consolidated` branch now exposes the requested
-training alternatives, shares production likelihood and generation paths with
-diagnostics, and restores the authoritative issue inventory. The inherited
-native RIC / continuous VLB / constant-variance objective remains the default.
-The 31 open scientific issues retain their original IDs and closure criteria.
-No expensive training was launched.
+The isolated branch starts at `1ec24606a8c73ee26668e3579d4abd62dc4bea07`.
+The selected candidate is `physics_ready_direct_armc`, combining the pinned
+step-10,000 EMA with the separately trained step-2,000 direct projection and
+frozen Arm C. It is an implementation candidate, not a physics-trained result.
+No training, resume, optimizer step, calibration or architecture comparison
+was launched.
 
-**Acceptance remains qualified.** The canonical native checkpoints passed a
-bounded GPU smoke test. A compatible CAWD-conditioned PhysMARD P0 checkpoint
-was not available for verification. The separate PhysMARD endpoint experiment
-and the full historical B6/semantic evaluation stack have not been integrated
-as canonical training components. See the limitations below.
+The requested full final regression rerun was blocked by automatic approval
+review because a historical verification script contains a disposable
+optimizer step. That script was not run. The earlier unchanged regression
+suites passed 176 and 25 tests before the final profile integration. The
+historical 17 and 4 mutation probes passed after the direct-path port. The
+new 12 tests and 10 targeted mutations passed on the final direct paths.
+Full final-suite verification remains outstanding. Accordingly the final
+branch is **not certified physics-ready**.
 
-## Checklist
+## Production changes
 
-- [x] Restore the supplied register, including all 21 historical entries and
-  31 open issues. Preserve TE-06 and TE-07.
-- [x] Expose constant, PIDM and additive physical variance, full or detached
-  measurement gradients, penetration and conditioning-demanding controls.
-- [x] Retain the historical additive schedule and PIDM calibration procedure.
-- [x] Support native MSE and continuous VLB through the canonical loss.
-- [x] Connect CAWD conversion to training, physics decoding and generation
-  evaluation, with explicit checkpoint representation binding.
-- [x] Reuse production posterior, likelihood and generation functions in
-  diagnostic entry points. Restore temporary intervention overrides afterward.
-- [x] Run applicable independent, regression and mutation suites.
-- [x] Restore actual P0/J3 and native/CAWD AE weights on GPU, generate a complete
-  text-conditioned sample with motion-derived posterior contact states and
-  take one disposable joint optimizer step.
-- [x] Preserve the superseded stationary reference artifacts and restore the
-  corrected historical artifacts from 0a95134.
-- [x] Expand provenance and provide executable command templates.
-- [ ] Verify end-to-end CAWD-conditioned PhysMARD with a compatible P0 and base.
-- [ ] Reproduce the complete historical B6 and external semantic evaluator
-  pipeline on its original assets.
-- [ ] Port the separate PhysMARD endpoint reconstruction objective if it is to
-  become a canonical option. Its weighting and geometry corrections are
-  documented with their original source in R-18 and R-19.
+- `models/MARDM.py` and `models/contact_conditioning.py` retain geometry
+  attention and bypass MAR state attention in the explicit direct-only mode.
+  The 56 values are ordered by foot, frame within token, then state. Masked
+  token selection and CFG duplication preserve that order.
+- `models/DiffMLPs.py` accepts the optional direct feature tensor in native
+  loss, continuous NELBO, every DDIM model call, and sampling. CFG retains the
+  same contact features in both branches. Legacy calls without the tensor keep
+  their previous behavior.
+- `models/PhysMARD.py` passes the valid-token direct features to the actual
+  differentiable proxy. The public four-value probe return is unchanged.
+  Canonical variance schedules, geometry gradient options, penetration,
+  sequence reductions and valid-frame masks remain in place.
+- `models/foot_contact/frozen_armc.py` and `region_prior.py` load the
+  side-specific fixed geometry and normalized seven-state factorized prior.
+  The teacher uses observation likelihoods and exact FFBS. The deployment
+  prior uses zero observation emissions. Neither uses UnderPressure supervision.
+- `physmard_direct_profile.py` verifies hashes, schema, shape and dtype.
+  The only missing generator keys permitted at initialization are the exact
+  CLIP key set. The direct weight is loaded into its sole intended parameter.
+  The strict weights-only bundle loader binds the published bundle and profile
+  hashes. No optimizer state is loaded.
+- `train_physmard.py` has an explicit opt-in frozen-Arm-C J1 profile. Its
+  prospective objective is native MSE plus the canonical sequence-summed
+  height, pitch and velocity NLL at unit coefficient. The narrow trainable set
+  is documented in `generator_trainable_names`. This future objective has no
+  new scale calibration or training validation. Legacy CLI behavior remains
+  available. `physmard_contract.py` forwards direct features in its VLB and
+  sampler adapters.
 
-## Verification
+## Checkpoint provenance
 
-All evidence is under `verification/consolidation/`. The host exposed four
-RTX A6000 GPUs. GPU 2 was selected after `nvidia-smi` showed 17 MiB used.
-The active Python environment reported PyTorch 2.5.1+cu121 and CUDA available.
-The smoke script used `CUDA_VISIBLE_DEVICES=2` and `cuda:0`.
+The five source files were locally SHA256 checked against their published
+hashes and strictly loaded with the documented CLIP exception. The combined
+weights-only bundle includes generator, AE, teacher and deployment states,
+with no optimizer. It was independently strict-loaded on CPU.
 
-| Check | Result |
-|---|---|
-| Restored regression, v1 independent and final suite | 176 passed, 0 failed, 0 skipped |
-| Frozen v2.1 independent suite | 25 passed, 0 failed, 0 skipped |
-| Historical v1 mutation probes | 17 of 17 killed |
-| Historical v2.1 mutation probes | 4 of 4 killed |
-| P0 and J3 restore | Passed |
-| Native and CAWD actual AE decode | Passed, [1, 64, 67] |
-| Text generation with reference-motion posterior contacts | Passed, [1, 64, 67] |
-| Disposable joint optimizer step | Passed with finite gradients |
-| Physical height, pitch and velocity gradient norms | 418.12, 980.20, 1112.74 |
-| Synthetic artifact evaluator and calibration CLI help | Passed |
+See [weights manifest](verification/direct_consolidation/weights_manifest.json)
+for exact paths, hashes and dependencies. The bundle is
+`/disk1/jaehoon/physmard_physics_ready_direct_20261221/weights_only.pt`,
+SHA256 `763315bc1d212c687154aafd321613b9e16cf697b6993a5adce752b4168c50e2`.
+Normalization, anatomical JSON, CLIP and semantic evaluator hashes are in
+[the dependency manifest](configs/physics_ready_direct_dependencies.json).
+The evaluator is used for semantic scoring only.
 
-The smoke step recorded A = 1256.5308 and B = -936.6668. Gaussian NLL can
-be negative. These values are a smoke observation, not a performance result.
-The reference-motion contact states are posterior samples, not independently
-annotated ground-truth contacts. The CAWD check covers the real AE and
-conversion, not a CAWD-conditioned generator checkpoint.
+## Reproduced archived D
 
-The combined suite covers direct geometry gradient ownership, valid-length
-and padding invariance, native and VLB demanding paths, inverse-probability
-reduction, and finite physical losses with all variance choices and
-penetration. The historical v1 and v2.1 suites ran unchanged. Pytest was
-provided from an isolated temporary package directory because it was absent
-from the Qwen environment. Compatible installed dependencies were appended
-for the test process. No environment packages were modified.
+The original 48-source panel, saved plans, batch size 4, seed 81000 plus batch
+offset, CFG 1, 18 MAR iterations and 50 DDPM steps were used on RTX A6000
+`cuda:0`. The preregistered limits were maximum absolute error 0.0001 m and
+RMS 0.00001 m. All 48 matched archived world arrays exactly, with maximum
+absolute and RMS error **0 m**. An initial run with trainable parameters
+enabled missed the tolerance by up to 0.000506 m. Freezing inference parameters
+matched the historical execution policy and yielded exact parity. No tolerance
+was relaxed.
 
-### Failed and unexercised historical suites
+| Metric | Reproduced mean | Sources |
+|---|---:|---:|
+| Event F1, 100 ms | 0.17673 | 47 |
+| Event error, s | 0.40906 | 47 |
+| Timing response | 0.15763 | 38 |
+| Laterality response | 0.11040 | 37 |
+| Slide response, cm/s | 30.85598 | 46 |
+| Fixed-plan sticking speed, cm/s | 38.09103 | 46 |
+| Episode drift, cm | 17.85517 | 46 |
+| Penetration, cm | 0.40488 | 48 |
+| Root travel, m | 1.88597 | 48 |
+| Swing speed, m/s | 1.05274 | 38 |
+| Text cosine | 0.44473 | 48 |
 
-The separate PhysMARD repository's legacy tests were retained under
-`research/legacy-physmard-tests/` without changing their expectations.
-Two modules failed collection because `models.contact_cvae` and
-`continuous_gaussian_log_likelihood` are absent in this architecture.
-A run of the final historical suite together with the legacy DDIM and
-physics-metric tests produced 17 passed and 4 failed. Two failures expected
-a tuple-returning DDPM forward API and two expected a different penetration
-API. Those APIs were not substituted into the verified production objective.
-The original logs are preserved. These failures prevent a claim of universal
-historical compatibility.
+All comparable correct-plan metrics and the three response means match the
+archived values. Missing values are excluded per metric. These are inferred
+plan and geometric-proxy metrics. They do not establish independently
+annotated seven-state accuracy. Per-source results and source hashes are in
+[checkpoint_parity.json](verification/direct_consolidation/checkpoint_parity.json)
+and [reproduction_summary.json](verification/direct_consolidation/reproduction_summary.json).
 
-The complete B6 teacher, original evaluator dependencies and original
-historical panels were not rerun. The shared artifact evaluator ports
-geometry and calibration kernels and uses the repository's semantic metric
-functions. It does not reproduce B6 posterior inference or every historical
-stratified metric. The historical scripts remain available with their
-external dependencies. CAWD-conditioned P0 training and the alternative
-combinations on real checkpoints remain unverified.
+The same panel gives recorded and AE sticking speeds of 2.634 and 15.295 cm/s
+respectively, with root travel 1.888 and 1.927 m. The recorded world reference
+matches the archived reference to 0.00000024 m. These values are specific to
+this panel and its fixed plans.
 
-## Implementation and fidelity
+## Physical observations
 
-`models/PhysMARD.py` implements the historical Gaussian physical variance
-alternatives, optional unilateral penetration likelihood and geometry
-gradient selection. `models/MARDM.py` owns masking and diffusion context.
-Demanding native MSE retains the historical upper-half sampling distribution.
-Demanding VLB uses a full-support mixture and inverse-probability weights.
-See `CANONICAL_CONFIGURATIONS.md` for commands and implications.
+Mean sequence-summed NLL over 48 sources is shown below. The optional
+penetration factor is disabled in the profile. Its separate diagnostic uses
+the canonical timestep scaling; non-proxy stages use t=0.
 
-`physmard_contract.py` delegates to the production full-mask, two-call
-physics estimator and generation path. Interventions restore overridden
-methods after each call. The production posterior uses learned geometry and
-temporal path inference. Physical likelihood sums over valid frames before
-averaging sequences. The original six-arm loss-isolation experiment remains
-historical and is not a validated substitute for production J3.
+| Stage | Height | Pitch | Velocity | Optional penetration |
+|---|---:|---:|---:|---:|
+| Recorded | -52.40 | -88.60 | -231.72 | 1.15 |
+| AE | 535.22 | 53.63 | 9433.23 | 9.56 |
+| Proxy t=0 | 559.80 | 47.98 | 9789.78 | 9.97 |
+| Proxy t=12 | 521.79 | 40.16 | 11413.05 | 13.13 |
+| Proxy t=25 | 422.84 | 44.77 | 13428.63 | 12.67 |
+| Proxy t=49 | 312.32 | 9.52 | 11298.66 | 284.31 |
+| Generated | 542.60 | 119.62 | 24167.12 | 12.60 |
 
-The fitted additive schedule is copied from the historical training-side
-artifact. PIDM calibration uses the original gradient-ratio procedure.
-Calibration is checkpoint dependent. No calibration or long training run was
-launched during consolidation.
+[Residual results](verification/direct_consolidation/physical_residuals.json)
+include per-state height and pitch, per-regime velocity axes and Rayleigh
+speed references, target scales, standardized moments, quantiles, coverage,
+NLL and per-source sequence sums. [Coverage plot](verification/direct_consolidation/residual_coverage.png)
+shows descriptive pooled intervals. The virtual likelihood defines a
+constraint tolerance, not a required generated marginal distribution.
+For example, sticking-x central 95% coverage is 96.9% recorded, 83.5% AE,
+35.2% at proxy t=25 and 50.1% generated. Frames are correlated, and these
+coverage figures are descriptive. The fixed-plan state assignment itself is
+model inferred. No new probability calibration is claimed.
 
-## Provenance
+## Gradient and isolation checks
 
-`FIX_PROVENANCE.csv` maps R-01 through R-21 and additional consolidation
-items to source commits, canonical locations, verification and limitations.
-`BRANCH_COMPATIBILITY_MATRIX.csv` distinguishes integrated options from
-historical diagnostics. Source commit IDs identify historical evidence or
-the located fix as described in the register. R-18 and R-19 originate in
-the separate endpoint experiment and retain partial status here.
+On one recorded source at t=25, the MAR state-swap maximum difference was
+zero, MAR geometry RMS change was 0.00001045 and denoiser state RMS change
+was 0.01793. Swapping only direct input features with targets, noise, text and
+geometry fixed changed decoded motion by 0.03078 RMS in normalized feature
+space. Height, pitch and velocity each had finite nonzero gradients to the
+direct projection, denoiser output and MAR attention. The AE and Arm C were
+frozen. [Gradient evidence](verification/direct_consolidation/checkpoint_gradients.json)
+contains individual norms. A change in the physical target alone is not
+conditioning evidence.
 
-The original register's scientific claims and source references remain
-intact. No scientific issue is declared resolved by this campaign.
+## Provenance and preserved work
+
+[Branch inventory](verification/direct_consolidation/branches.json) pins 19
+post-consolidation branches. The compressed commit ledger lists exact files,
+parents and branch-scoped dispositions. Full local logs and diffs against
+both the canonical base and each merge base are stored under
+`/disk1/jaehoon/physmard_physics_ready_direct_20261221/history`;
+[artifact hashes](verification/direct_consolidation/history_artifacts.json)
+bind every file. Branch-level dispositions apply to the scoped experiment,
+not wholesale acceptance of each ancestor. The build script reproduces the
+inventory from local Git objects. No research branch was merged or deleted.
+
+The original issue register, component-repair updates and audit addendum are
+retained. TE-04 remains contact reassignment; TE-06 remains branch drift.
+TE-08 has a scoped code correction. Scientific issues remain open. Existing
+canonical physical modes, CAWD adapters, hard-reorder handling, masking,
+continuous VLB weighting and legacy conditioning remain available. Historical
+event readouts, supervised binary lifts, alternative likelihoods, velocity
+gating and suppressed-motion continuations were not promoted.
+
+## Verification and limitations
+
+- Initial frozen tests 176/176 and 25/25 passed. [Initial log](verification/direct_consolidation/regression_initial.log).
+- Historical mutation probes 17/17 and 4/4 killed after port.
+  [Results](verification/direct_consolidation/historical_mutations.json).
+- Direct production-path tests 12/12 passed, including exact repeated mask
+  selection, mixed t=0 and t=3, multi-step proxy, CFG and edit/generate.
+  [Test log](verification/direct_consolidation/direct_tests.log).
+- Direct mutations 10/10 killed for native, VLB, both proxy calls, generation,
+  phase, side, detach, MAR residual and mask.
+  [Results](verification/direct_consolidation/direct_mutations.json).
+- Final full-suite rerun was blocked by automatic review of the optimizer-step
+  risk described above. The initial full run precedes the last changes.
+  No optimizer smoke was executed as part of this consolidation.
+- Only the selected archived inference and a bounded gradient fixture were
+  reproduced. No evidence establishes physical-training benefit, adequate
+  convergence, or superiority over the dual pathway. The historical dual
+  pathway remains better on several reported metrics.
+
+## Future launch command
+
+This command is documented for a separately authorized future run. It was
+**not executed**. The reference unit-weight physical objective has not been
+scale-calibrated or validated through training.
+
+```bash
+PYTHONPATH="$PWD" /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u \
+  train_physmard.py --profile physics_ready_direct_armc --arm J1 \
+  --dataset-dir /disk4/jaehoon --output /disk3/jaehoon/physmard_direct_j1_future \
+  --device cuda:0 --updates 1000 --diffusion-objective native
+```

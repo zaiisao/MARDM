@@ -380,10 +380,141 @@ Additional retrieved reports (context, not used as separate issue counts):
 
 The PDF explicitly describes a time-varying Markov prior and acknowledges that the final surrogate does not bound a single normalized likelihood. The time-homogeneous implemented prior and earlier “exact NELBO” labels must therefore be interpreted in their actual branch scope. See S14, S18, LO-07.
 
-
 ## Consolidation implementation note
 
 The original IDs and scientific closure criteria above remain authoritative.
 Implementation and verification evidence for the consolidation is tracked in
 `FIX_PROVENANCE.csv` and `verification/consolidation/`. No open scientific
 issue is closed by the smoke tests alone.
+
+
+## Component validation evidence — research/component-validation-pipeline
+
+The frozen component campaign adds source-clustered evidence without closing existing issues. See research/component_validation_pipeline/REPORT.md and gate_status.json. Correct-text posterior-path advantage is 0.012 [0.006, 0.018] nats/frame, and geometry prior coverage is 39.4%. The separate UnderPressure binary loading screen adds cross-domain evidence for contact inference without resolving seven-state semantics. CC-01 remains scoped to its historical continuation; CC-02 gains paired teacher-forcing evidence, and CC-03 retains the execution gap. PE-01–04 gain fixed-plan speed, clearance and distribution screens. PE-05 remains limited by the inactive penetration likelihood. CP-01–03 retain independent-label and geometry caveats. LO-06–07 retain the virtual-likelihood distinction. TE-01 gains native trace evidence without a controlled training-term attribution. Fixed-plan residuals, movement and CFG contrasts are reported separately from re-inferred states.
+
+<!-- component-repair-loop:start -->
+## Component repair loop — scoped evidence
+
+Existing issue IDs and closure criteria remain unchanged. See [repair report](research/component_repair_loop/REPORT.md) for effect sizes, uncertainty and promotion decisions.
+
+| Issues | Evidence and disposition |
+|---|---|
+| CC-01–04 | Context, global retiming, paired-local and shared-noise candidates require native timing and laterality validation. The optional hard-reorder key and position defect was fixed under its own synthetic contract. No native conditioning closure. |
+| CP-01–03 | Joint, lagged and relative-phase prior candidates did not pass development. Binary temperature worsened F1 and Brier on S7. Ground reference and seven-state truth remain unresolved. |
+| PE-01–04 | Native sticking and event behavior remain unvalidated for promotion. Geometry mean correction improved posterior consistency but failed the integrated penetration screen. No physical gate closure. |
+| LO-04, LO-06–07 | Paired gradient allocation and shared-input controls identify a limited conditional training signal. No claim of a fundamental objective incompatibility. |
+| MR-01, MR-04 | The native AE and root–foot cancellation remain separate from geometry-prior consistency. No AE changes. |
+| TE-01, TE-04, TE-06 | Teacher-forced contrast improvements do not establish native execution. Fixed supplied plans and independent held-out checks remain required. Optional reorder tests preserve native valid-query parity. |
+
+The original P0/P3 configuration remains the integrated baseline. The geometry mean adapter is accepted only for prior/posterior consistency. The optional reorder fix is scoped to hard pseudo reordering.
+<!-- component-repair-loop:end -->
+
+### Continued component repair evidence
+
+CC-02, CC-03 and TE-01 gain scoped evidence from the event-local native kernel in [the repair report](research/component_repair_loop/REPORT.md). Development and historical timing improve. Historical text noninferiority remains inconclusive and native confirmation is pending. PE-01–04 retain physical distribution and movement gates. CP-01–03 retain the original prior after failed bilateral, duration and gait-phase screens. G1 remains limited by ground-reference confounding. No existing issue is closed by these scoped tests.
+
+Binary loading readout v1 passes the official UnderPressure subject screen (66 sequences, three subjects). This is scoped to binary loading probabilities and does not establish seven-state posterior correctness. CP-01–03 remain open.
+
+### 2026-12-20 — Component repair loop, scoped native event evidence
+
+CC-02, CC-03 and TE-01 remain open. The opt-in event-local P0 adapter passed the reserved 128-source retiming screen and the 24-source constructive-plan screen at CFG=1. Timing response improved 0.235 [0.200, 0.271] on 79 eligible sources. Constructive laterality response improved 0.101 [0.049, 0.178]. The latter also increased sticking speed by 0.86 cm/s and penetration by 4.15 mm. These are geometric response proxies with unverified whole-body feasibility. They do not establish general contact execution or physical consistency. See research/component_repair_loop/repairs/event_plan_v1.json and REPORT.md.
+
+PE-01–04 remain open. Constrained physical target construction and a decoder-fitted velocity-feature readout passed an offline screen, while unconstrained and latent-only fits failed their preservation or recovery gates. Native generation and independent confirmation are required before any physical repair is promoted. Existing issue IDs and closure criteria remain unchanged.
+
+### Component repair loop scoped physical evidence
+
+PE-01–04 and CC-03 remain open. The opt-in output readout reduced fixed-plan sticking 12.54% on D and 10.90% on text-sampled F, with increased jerk. The event-adapter combination improved sticking only 6.41% on development and failed its gate. The output readout is scoped to CFG1 and does not establish general plan execution. See [repair report](research/component_repair_loop/REPORT.md). Existing closure criteria remain unchanged.
+
+### Component repair loop — decoded event confirmation
+
+CC and PE remain open. Fresh G confirms incremental event timing and laterality response, while physical speed and full contact execution remain unresolved. See `research/component_repair_loop/results/decoded_event_native_confirmation_G.json`.
+
+### Component repair loop — anatomical reference audit
+
+Geometry issues remain open. P3 anatomical buffers match the original SMPL cache, while learned geometry is strongly displaced and the posterior is sensitive to rigid transformations. Fixed-anatomy generation comparisons are pending. See `research/component_repair_loop/results/geometry_anatomical_audit.json` and related nuisance and fixture results.
+
+Geometry follow-up retains open anatomical inference issues. Cross-crop likelihood gains concentrate in pitch; a scalar crop estimate beats posterior pitch. Native fixed-plan P0 differences are negligible on development. Confirmation and plan mediation are pending.
+
+Geometry audit decision. Keep anatomical reference distinct from effective observation geometry. Fixed anatomy replacement remains unaccepted for deployment because independent loading degraded; the learned prior still lacks anatomical validation. See geometry contact factorial and sensor text results in the repair loop.
+
+Native event readout passed fresh J for incremental timing and laterality only. Physical and full generation issues remain open. Geometry height-factor interventions support an effective-observation mismatch; simple ground and pitch offsets did not replace the learned prior.
+
+J3 geometry K confirmation found small fixed-plan speed gains with increased penetration for learned effective geometry. Native event/physical combination missed the 10% speed screen. PE and CC closure criteria remain unmet; native-specific physical refit is under validation. See component repair report.
+
+Native event/physical integration passed constructive L but failed caption M bone and text confidence bounds. Keep CC and PE open. A train-only matched calibration and independent absolute event test are underway.
+
+Fresh N confirms partial event response (F1 0.660) but 218 ms penalized error misses 100 ms. Excess transitions are evident in cached training. CC-03 remains open. A bounded absolute-height readout failed cached development speed and timing screens.
+
+Geometry canonicalization removed rigid nuisance sensitivity but worsened synthetic and physical scores. P3 gradient-path audit found measurement gradients in current source, with historical stop-gradient metadata unresolved. A duplicated event readout in an offline cache was corrected with native parity verification. No issue closure.
+
+Shared oracle-readout candidates failed calibration despite training improvement. CC-03, PE and generation issues remain open. See component repair report.
+
+A scoped binary loading sequence readout improves official-test sequence NLL, but its fine-state lift fails physical frame-score preservation. Contact posterior G3 and CC issues remain open.
+
+Ground-reference calibration improved sensor loading but missed its control-relative confirmation bound. Expanded native readout failed root/bone preservation. G3, G6, G8 and existing issue closure criteria remain open.
+
+Native-head calibration failed after a decoded physical fit despite an in-sample pass. The source-transfer gap leaves CC-03, PE-01–04 and TE-01 open. Fixed-path posterior and generated physical factors agree numerically on the synthetic parity contract, which does not establish real-data calibration. A single expanded training-panel check is in progress.
+
+A decoded structured readout with horizontal-root and bone-length contracts improved constructive-plan native timing on P. The speed ratio was 1.032 with upper CI 1.057. This is scoped output behavior, not intrinsic denoiser learning. CC-03, PE-01–04 and TE-01 remain open pending caption and text-prior checks.
+
+Structured posterior-plan, speed and clearance readouts failed native development timing or speed gates. The last candidate met the speed bound but timing remained 252 ms. CC-03, PE-01–04 and TE-01 remain open. No production promotion.
+
+The nonlinear structured readout remains rejected on native timing (244 ms). Its speed screen passed, but CC-03, PE-01–04 and TE-01 retain their existing closure criteria.
+
+Reference-plan controls found 401 ms recorded-motion and 411 ms AE event error on exposed development data. This is a latent-plan versus geometric-proxy discrepancy. No issue closure or generator promotion follows.
+
+A native one/two-source capacity ladder improved reconstruction but failed contact timing and movement checks. CC-03, PE-01–04 and TE-01 remain open.
+
+A single-source native capacity screen passed after explicit root preservation, on three noise seeds. This does not close CC-03, PE-01–04 or TE-01. No production promotion.
+
+Single-source native capacity passed, but transfer to two additional sources failed event and root preservation checks. Existing issue closure criteria remain unmet.
+
+### Component repair loop native transfer update
+
+The two-source latent imitation candidate failed source-disjoint movement preservation. Six source-disjoint training motions showed −1.01 m root travel [−1.39, −0.72] despite lower sticking. No generator promotion or issue closure. Geometry comparisons retain SMPL as the anatomical reference and learned geometry as an effective observation variable. See research/component_repair_loop/REPORT.md.
+
+### Contact loading prior scoped validation
+
+Independent binary loading supervision improved sequence scoring on the inspected sensor subjects. Native integration worsened fixed-plan sticking by 19.6 cm/s on 18 eligible sources. Retain existing issue statuses and default prior. See component repair loop report.
+
+### Component repair suspension
+
+The shared-head adaptation and loading-plan transfer check remain unpromoted. The 128-source native evaluation and acceptance decision are recorded in `research/component_repair_loop/FINAL_REPORT.md`. Binary loading improvements remain scoped to the inspected sensor data; they do not establish seven-state contact accuracy or native execution. Geometry, CC-03, PE-01–PE-04 and TE-01 retain their existing closure criteria and statuses. The component repair workflow is suspended.
+
+
+## Post-consolidation integration audit — 2026-12-21 (Asia/Taipei)
+
+**Revision 1.1 addendum.** Historical section counts (31 open, 21 resolved/mitigated) refer to the original baseline, retained intact; append **two distinct integration records** below (33 open baseline-plus-new records; no closures). The component-repair-loop evidence above is preserved. The active development candidate is selected by the user, not experimentally promoted. Source audit at canonical 1ec24606a8c73ee26668e3579d4abd62dc4bea07 and direct-only ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6. No training or repository modification by this audit.
+
+| ID | Status | Priority | Evidence | Closure criteria / dependencies |
+|---|---|---|---|---|
+| TE-08 | CONFIRMED | P0 | Direct-only s passed in native loss and sampling; omitted in models/MARDM.py NELBO call and DiffMLPs_DDPM.nelbo_loss; omitted in PhysMARD.full_mask_probe/ddim_x0 and every DDIM net call. MAR contact residual bypassed. Physics targets still use s, so loss can differ without prediction depending on s. | Thread exact ordered, masked s into all calls and verify production gradients and same-target paired counterfactuals, mutation tests and checkpoint parity. CC-01–04, LO-02–04, TE-06/07. |
+| TE-09 | CONFIRMED | P0 | Latest direct-only tip forked before final consolidation, 24 ahead/1 behind; models/PhysMARD.py 276 lines vs canonical 405; missing constant/PIDM/additive selector, full/detached measurement policy, optional penetration. Direct register only 9,000 chars vs canonical 65,656 and repair 77,130. | New branch based on final consolidation, selective transplant, original 201 tests and 21 mutation probes plus direct contracts, strict checkpoint parity. TE-05/06/07, LO-06/08, PE-05. |
+
+### Updates to previous records (closure criteria unchanged)
+- CP-01: full-data Arm C prior still weak on rare laterality/temporal text; corrected diagnostic physical-three fragmentation near teacher (46.4 vs 45.5%); binary oracle Markov projection adds 12.6–14.4 pp in run/jump. Do not infer need for semi-Markov purely from earlier conflated region/state diagnostic.
+- CP-02, LO-06, PE-04: unconstrained Stage I scale collapse verified (stick SD 3.26→0.43, slide 20.9→3.45 cm/s, low-speed slide 32.34%, 1mm TV .3587, UnderPressure regional F1 .7428→.6480). Frozen nine scales Arm C mitigates (.35%, .0568, .7428), posterior conditional acceptance only; air/free tail coverage unresolved. Fixed SMPL geometry is selected simplification, not universal anatomy verification. No new pressure fitting. Geometry audit domain mismatch and stairs failure remain CP-03.
+- CC-01–04: full-data 10k reconstruction improves MSE .07478→.01210, not native event execution. Direct dual event F1 .115→.232, timing .065→.185, laterality −.003→.145; text mean fails gate. Zero-shot direct-only drops performance; trained 2k projection recovers part (F1 .177, timing .158, laterality .110, slide 30.856 cm/s). Only projection trained; trained direct-only below dual for F1 and swing. CC-04 phase-sensitive feature representation verified, causal full generation use still not closure.
+- PE-01–05, MR-04, TE-01: direct-only stick 38.091 cm/s vs zero-shot 41.462 and dual 37.269; root travel 1.886 m, swing 1.053 m/s; contact compliance not solved. Historical fixed-plan rescoring altered assignments, not generated motion. Physical continuation suppressed root/swing, matched-prediction gradient did not remove suppression. Velocity-gate not promoted. No evidence that merely restoring direct s into proxy cures physical motion.
+- LO-01–04/07: keep native MSE and continuous VLB distinct; physical loss allocation remains open. Do not resume failed physical continuation or treat old coefficient as suitable. No training until integration gates pass.
+- TE-04/05/06/07: keep fixed prescribed plan and grounded support, scope contact metrics; retain baseline test logs, all old contracts and manifests. Re-run on integrated code before asserting parity. Preserve superseded experiments and negative outcomes.
+
+### Compatibility aliases for the shortened direct branch register
+FIX-01–06 remain implementation provenance labels, not new scientific records; map to historical R archive and FIX_PROVENANCE.csv. The reused **TE-06** label for contact reassignment in that branch maps to **TE-04**; original TE-06 branch-drift meaning is authoritative. SCI-01→CC-01/LO-01/02; SCI-02→CC-03; SCI-03→PE-01/TE-01; SCI-04→MR-02/03; SCI-05→CP-01; SCI-06→CP-02/TE-04; SCI-09→CP-02/LO-06/PE-04. Preserve numerical evidence without duplicating issues or renumbering. Original direct branch file remains accessible for full text.
+
+### New evidence index
+- [S-new01 canonical report](https://github.com/zaiisao/MARDM/blob/1ec24606a8c73ee26668e3579d4abd62dc4bea07/CONSOLIDATION_REPORT.md), 201 tests, 21 mutations at historical tip.
+- [S-new02 component repair final](https://github.com/zaiisao/MARDM/blob/d7d6740646c238e3e110ef56144b8ce6ff4238a8/research/component_repair_loop/FINAL_REPORT.md), scoped repairs, rejected transfer, workflow suspended.
+- [S-new03 frozen Arm C](https://github.com/zaiisao/MARDM/blob/712f9bb8c053a7edd73d79a1468f4cd1a0601f47/research/full_dataset_frozen_likelihood/REPORT.md).
+- [S-new04 corrected prior](https://github.com/zaiisao/MARDM/blob/41cd76acbae92840346530ec8a98b5ac6915388f/research/contact_prior_corrected_diagnostics/REPORT.md).
+- [S-new05 base generator manifest](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/research/full_dataset_contact_diffusion_recovery/CHECKPOINT_MANIFEST.json).
+- [S-new06 trained direct-only report](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/research/direct_only_contact_conditioning_training/REPORT.md), [projection manifest](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/research/direct_only_contact_conditioning_training/artifact_manifest.json).
+- [S-new07 direct source MARDM](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/models/MARDM.py), [DiffMLPs](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/models/DiffMLPs.py), [PhysMARD](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/models/PhysMARD.py).
+- [S-new08 suppressed physical continuation](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/research/physical_likelihood_continuation/REPORT.md) and [matched gradients](https://github.com/zaiisao/MARDM/blob/ac6da9ce98d9abe0350ea9c6197b68d2609cc7d6/research/same_prediction_gradient/REPORT.md).
+- See companion PhysMARD_INTEGRATION_AUDIT.md for detailed report blobs, branch inventory, precise settings and acceptance conditions, including offline audits. Server manifests read, actual binaries not independently loaded in this audit. No scientific closures.
+
+## Direct-only integration verification
+
+TE-08 has a scoped implementation correction on this branch. Ordered contact features now enter native MSE, continuous NELBO, every DDIM proxy call and both native generation entry points. The frozen-target input intervention and gradient ownership are recorded in [checkpoint_gradients.json](verification/direct_consolidation/checkpoint_gradients.json). The 48-source archived generation is reproduced in [checkpoint_parity.json](verification/direct_consolidation/checkpoint_parity.json). This establishes implementation parity and connectivity, including the distinction between state-dependent targets and state-dependent predictions. It does not resolve physical compliance.
+
+TE-09 remains PARTIAL for this branch pending independent scientific use. Canonical variance, geometry-gradient, penetration, representation and masking behavior is retained; the selective port and remaining limitations are described in [CONSOLIDATION_REPORT.md](CONSOLIDATION_REPORT.md). No scientific issue is closed. CC-01–04, LO-01–04/06–08, PE-01–05, MR-04, TE-01 and TE-04 retain their original closure criteria. The direct-only choice is a working candidate, with the historical dual-pathway advantage retained in the evidence.

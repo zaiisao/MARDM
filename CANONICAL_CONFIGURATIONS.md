@@ -99,3 +99,24 @@ The endpoint reconstruction experiment from the separate PhysMARD repository
 is not a selectable PhysMARD training objective here. Its timestep weighting
 and shared-geometry corrections inform the verified kernels. Full historical
 endpoint experiments remain on their source branch.
+
+## physics_ready_direct_armc
+
+The named candidate is bound to `configs/physics_ready_direct_armc.json` and
+`physmard_direct_profile.py`. It uses native 263-feature RIC, 512-dimensional
+latents, 20 Hz and stride 4, direct xstart cosine DDPM, native MSE, 18 MAR
+iterations, 50 DDPM steps and CFG 1. Geometry is the side-specific fixed SMPL
+mean. Stage I uses recorded motion, the frozen Arm C teacher, and exact FFBS.
+Stage II samples the separately distilled frozen Arm C prior with zero
+observation emissions. Geometry enters MAR; ordered foot × frame × state
+(56 features) enters only the diffusion head. MAR contact residuals are bypassed.
+Legacy global/aligned-local and no-direct configurations remain available.
+
+Checkpoint identities and hashes are in `verification/direct_consolidation/weights_manifest.json`.
+The prospective J1 profile uses native MSE plus the canonical sequence-summed
+height, pitch and velocity NLL at unit coefficient. This reference objective
+has not been calibrated or trained. Its narrow trainable set is the direct
+projection, denoiser conditioning projection and final modulation, with frozen
+AE and Arm C. The original J0–J3 paths remain available without the profile.
+No optimizer state is restored. The documented future command is in
+`CONSOLIDATION_REPORT.md` and was not executed.
