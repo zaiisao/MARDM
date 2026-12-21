@@ -164,8 +164,12 @@ class PhysMARD(MARDM):
             clean_sequence, captions, token_lengths, sequence_t, condition_geometry,
             contact_states, noise=noise
         )
+        padding = ~lengths_to_mask(token_lengths, tokens)
+        direct = self.direct_contact(contact_states, padding)
+        if direct is not None:
+            direct = direct.reshape(batch * tokens, 56)[indices]
         estimated_tokens = self.DiffMLPs.ddim_x0(
-            noisy, token_t, token_cond, reduced_steps=self.physics_ddim_steps
+            noisy, token_t, token_cond, reduced_steps=self.physics_ddim_steps, s=direct
         )
         predicted_sequence = clean_sequence.reshape(batch * tokens, channels).index_copy(
             0, indices, estimated_tokens

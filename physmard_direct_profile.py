@@ -1,0 +1,169 @@
+"""Explicit, hash-bound direct-only profile. Loading never restores an optimizer."""
+import hashlib
+import json
+from pathlib import Path
+import torch
+from models.PhysMARD import physmard_manuscript
+from models.AE import AE_models
+from models.foot_contact.frozen_armc import FrozenArmC
+
+ROOT = Path(__file__).resolve().parent
+PROFILE = ROOT / "configs/physics_ready_direct_armc.json"
+ARTIFACTS = {
+    "generator": ("/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt", "model", "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"),
+    "projection": ("/disk1/jaehoon/direct_only_contact_training_20261222/projection_02000.pt", "weight", "b26ac4a8a1a221e4cd244e837881304a86e836982c78157c1a140f5768d22a98"),
+    "ae": ("/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar", "ae", "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"),
+    "teacher": ("/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage1_best_3407.pt", "state_dict", "726e699f5e23e5a8f82e4930884eb3e77be00cd4065241e2380e8c980c3ed51a"),
+    "deployment": ("/disk3/jaehoon/full_dataset_frozen_20261221/C_frozen_stage2_best_3407.pt", "state_dict", "b3b904119a61eb981fae993753019c0290ac07975d564063398e8050c6002949"),
+}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def load_artifact(name):
+    path, key, digest = ARTIFACTS[name]
+    if sha256(path) != digest:
+        raise RuntimeError(f"{name}: checkpoint SHA256 mismatch")
+    return torch.load(path, map_location="cpu", weights_only=False)[key]
+
+
+def checked_load(model, state, allowed_missing=()):
+    current = model.state_dict()
+    missing = set(current) - set(state)
+    unexpected = set(state) - set(current)
+    invalid = [k for k in set(current) & set(state)
+               if current[k].shape != state[k].shape or current[k].dtype != state[k].dtype]
+    if unexpected or invalid or any(not k.startswith(allowed_missing) for k in missing):
+        raise RuntimeError(f"checkpoint mismatch: missing={sorted(missing)}, unexpected={sorted(unexpected)}, invalid={sorted(invalid)}")
+    model.load_state_dict(state, strict=False)
+
+
+def verify_dependencies(paths=None):
+    """Check fixed profile assets, or supplied replacement normalization paths."""
+    deps = json.loads((ROOT / "configs/physics_ready_direct_dependencies.json").read_text())
+    if paths is not None:
+        for local in paths:
+            local = Path(local)
+            matches = [digest for path, digest in deps.items() if Path(path).name == local.name]
+            if len(matches) != 1 or sha256(local) != matches[0]:
+                raise RuntimeError(f"normalization dependency mismatch: {local}")
+        return
+    for path, digest in deps.items():
+        if path.endswith(("Mean.npy", "Std.npy", "caption_embs.pt", "finest.tar")):
+            continue
+        local = ROOT / "models/foot_contact/support_geometry.json" if path.endswith("support_geometry.json") else Path(path)
+        if sha256(local) != digest:
+            raise RuntimeError(f"dependency hash mismatch: {local}")
+
+
+def load_profile(name="physics_ready_direct_armc", device="cpu"):
+    verify_dependencies()
+    config = json.loads(PROFILE.read_text())
+    required = dict(representation="ric", features=263, latent_dim=512, fps=20, stride=4,
+                    prediction="xstart", diffusion_objective="native", diffusion_schedule="cosine",
+                    conditioning="direct_only", contact_features="foot_frame_state_56",
+                    geometry="fixed_side_specific_smpl_mean", posterior="armc_stage1_frozen",
+                    prior="armc_stage2_frozen", mar_iterations=18, ddpm_steps=50, cfg=1.0,
+                    physical_variance="constant", geometry_gradient="detached", penetration=False)
+    if any(config.get(k) != v for k, v in required.items()):
+        raise RuntimeError("profile configuration differs from the bound checkpoint contract")
+    if name != config["identity"]:
+        raise ValueError("unknown physics-ready profile")
+    model = physmard_manuscript(ae_dim=512, cond_mode="text", prediction="xstart",
+        use_kl=False, contact_conditioning=True, contact_attention_mode="aligned_local",
+        diffusion_objective=config["diffusion_objective"],
+        physical_variance=config["physical_variance"], geometry_gradient=config["geometry_gradient"],
+        penetration=config["penetration"])
+    base = load_artifact("generator")
+    expected_missing = {k for k in model.state_dict() if k.startswith("clip_model.")}
+    if set(model.state_dict()) - set(base) != expected_missing:
+        raise RuntimeError("base checkpoint missing-key set differs from the CLIP-only contract")
+    checked_load(model, base, ("clip_model.",))
+    del base
+    model.DiffMLPs.net.enable_direct_contact()
+    model.enable_direct_only_contact()
+    weight = load_artifact("projection")
+    target = model.DiffMLPs.net.contact_embed.weight
+    if weight.shape != target.shape or weight.dtype != target.dtype:
+        raise RuntimeError("direct projection schema mismatch")
+    with torch.no_grad():
+        target.copy_(weight)
+    model.to(device).eval().requires_grad_(False)
+    ae = AE_models["AE_Model"](input_width=67)
+    checked_load(ae, load_artifact("ae"))
+    teacher, deployment = FrozenArmC(), FrozenArmC()
+    checked_load(teacher, load_artifact("teacher"))
+    checked_load(deployment, load_artifact("deployment"))
+    return (model, ae.to(device).eval().requires_grad_(False),
+            teacher.to(device).eval().requires_grad_(False),
+            deployment.to(device).eval().requires_grad_(False))
+
+
+def generator_trainable_names(model):
+    """Explicit narrow continuation policy for the prospective frozen-Arm-C J1 run."""
+    prefixes = ("DiffMLPs.net.contact_embed.", "DiffMLPs.net.cond_embed.",
+                "DiffMLPs.net.final_layer.adaLN_modulation.1.")
+    names = tuple(n for n, _ in model.named_parameters() if n.startswith(prefixes))
+    if "DiffMLPs.net.contact_embed.weight" not in names:
+        raise RuntimeError("direct projection is not installed")
+    return names
+
+
+@torch.no_grad()
+def frozen_condition_terms(posterior, ankle, toe, lengths, text):
+    from models.foot_contact.chain import chain_log_partition_forward, ffbs_sample
+    batch, frames = len(lengths), ankle.shape[1]
+    sides = torch.arange(2, device=ankle.device).repeat(batch)
+    lens = lengths.repeat_interleave(2)
+    geom = posterior.smpl_mean[sides]
+    frame, velocity = posterior.compatibility(ankle, toe, geom, lens)
+    initial, transition = posterior.contact_prior(text.repeat_interleave(2, 0), geom, sides, frames)
+    edge = transition + velocity
+    paths = ffbs_sample(initial, frame, edge, lens, 1)[0]
+    logz = chain_log_partition_forward(initial, frame, edge, lens)
+    zero = logz.new_zeros(())
+    covariance = geom.new_zeros((len(geom), 6, 6))
+    diagnostics = dict(measurement_log_partition=logz.mean(), geometry_kl_raw=zero,
+                       geometry_mean=geom, population_mean=geom,
+                       geometry_cholesky=covariance, population_cholesky=covariance)
+    return (geom.reshape(batch, 12), paths.reshape(batch, 2, frames),
+            -logz.reshape(batch, 2).sum(-1).mean(), zero, diagnostics)
+
+
+def load_bundle(path, device="cpu"):
+    """Load only the exact published weights-only artifact, with strict schemas."""
+    verify_dependencies()
+    manifest = json.loads((ROOT / "verification/direct_consolidation/weights_manifest.json").read_text())
+    if sha256(PROFILE) != manifest["profile_sha256"] or sha256(path) != manifest["sha256"]:
+        raise RuntimeError("weights bundle or profile hash mismatch")
+    bundle = torch.load(path, map_location="cpu", weights_only=True)
+    if set(bundle) != {"identity", "generator", "autoencoder", "teacher", "deployment"} or bundle["identity"] != "physics_ready_direct_armc":
+        raise RuntimeError("unexpected bundle schema")
+    model = physmard_manuscript(ae_dim=512, cond_mode="text", prediction="xstart",
+        use_kl=False, contact_conditioning=True, contact_attention_mode="aligned_local",
+        diffusion_objective="native", physical_variance="constant", geometry_gradient="detached")
+    model.DiffMLPs.net.enable_direct_contact()
+    model.enable_direct_only_contact()
+    ae = AE_models["AE_Model"](input_width=67)
+    teacher, deployment = FrozenArmC(), FrozenArmC()
+    for module, key in ((model,"generator"),(ae,"autoencoder"),(teacher,"teacher"),(deployment,"deployment")):
+        checked_load(module, bundle[key])
+        module.to(device).eval().requires_grad_(False)
+    return model, ae, teacher, deployment
+
+@torch.no_grad()
+def generate_profile(model, deployment, captions, token_lengths, generator=None):
+    """Native CFG=1 generation using the separately distilled Stage II prior."""
+    device = next(model.parameters()).device
+    lengths = torch.as_tensor(token_lengths, device=device, dtype=torch.long)
+    if len(captions) != len(lengths) or (lengths < 1).any() or (lengths > 196 // 4).any():
+        raise ValueError("invalid profile generation lengths")
+    text = model.encode_text(captions)
+    geometry, states = deployment.deployment(text, lengths * 4, int(lengths.max()) * 4, generator)
+    return model.generate(captions, lengths, 18, 1., geometry=geometry, contact_states=states)

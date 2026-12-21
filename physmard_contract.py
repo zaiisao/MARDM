@@ -435,9 +435,9 @@ def mar_edit(model, sampler, text, initial_latents, lengths, editable_mask, padd
         if text is None else torch.as_tensor(text, device=initial_latents.device)
     ), model)
     if sampler is not None:
-        def sample(_self, z, temperature=1., cfg=1.):
+        def sample(_self, z, temperature=1., cfg=1., s=None):
             chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
-            return sampler.sample(z, chosen, temperature, cfg)
+            return sampler.sample(z, chosen, temperature, cfg, **({"s": s} if s is not None else {}))
         model.DiffMLPs.sample = types.MethodType(sample, model.DiffMLPs)
     return model.edit(
         text, initial_latents, lengths, outer_steps, cfg, temperature=temperature,
@@ -458,9 +458,9 @@ def mar_generate(model, sampler, text, lengths, geometry, states, initial_priori
         stack.enter_context(patch.object(model, "encode_text", types.MethodType(
             lambda self, value: torch.as_tensor(text, device=next(self.parameters()).device), model)))
         if sampler is not None:
-            def sample(_self, z, temperature=1., cfg=1.):
+            def sample(_self, z, temperature=1., cfg=1., s=None):
                 chosen = torch.ones(z.shape[0], dtype=torch.bool, device=z.device)
-                return sampler.sample(z, chosen, temperature, cfg)
+                return sampler.sample(z, chosen, temperature, cfg, **({"s": s} if s is not None else {}))
             stack.enter_context(patch.object(model.DiffMLPs, "sample", types.MethodType(sample, model.DiffMLPs)))
         if sampler_randomness is not None:
             device = next(model.parameters()).device
@@ -538,11 +538,11 @@ def physics_proxy(model, latents, text_condition, lengths, geometry, states, tim
 
 
 def diffusion_vlb(diffusion_model, target, condition, sequence_ids, num_sequences,
-                  *, timesteps, noise, batch_mul=1):
+                  *, timesteps, noise, batch_mul=1, s=None):
     """Call the production continuous Gaussian VLB with explicit timestep/noise draws."""
     return diffusion_model.nelbo_loss(
         target, condition, sequence_ids, num_sequences, batch_mul,
-        timesteps=timesteps, noise=noise,
+        timesteps=timesteps, noise=noise, s=s,
     )
 
 

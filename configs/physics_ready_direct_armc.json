@@ -1,0 +1,22 @@
+{
+  "identity": "physics_ready_direct_armc",
+  "representation": "ric",
+  "features": 263,
+  "latent_dim": 512,
+  "fps": 20,
+  "stride": 4,
+  "prediction": "xstart",
+  "diffusion_objective": "native",
+  "diffusion_schedule": "cosine",
+  "conditioning": "direct_only",
+  "contact_features": "foot_frame_state_56",
+  "geometry": "fixed_side_specific_smpl_mean",
+  "posterior": "armc_stage1_frozen",
+  "prior": "armc_stage2_frozen",
+  "mar_iterations": 18,
+  "ddpm_steps": 50,
+  "cfg": 1.0,
+  "physical_variance": "constant",
+  "geometry_gradient": "detached",
+  "penetration": false
+}

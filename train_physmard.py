@@ -138,16 +138,17 @@ def main():
     p.add_argument('--arm', choices=('J0', 'J1', 'J2', 'J3'), required=True)
     p.add_argument('--dataset-dir', required=True)
     p.add_argument('--checkpoints-dir', default='./checkpoints')
-    p.add_argument('--base-checkpoint', required=True)
-    p.add_argument('--p0-checkpoint', required=True)
-    p.add_argument('--p3-checkpoint', required=True)
+    p.add_argument('--base-checkpoint')
+    p.add_argument('--p0-checkpoint')
+    p.add_argument('--p3-checkpoint')
     p.add_argument('--p3-config', default='configs/physmard_p3_scheme2_adaptation.json')
-    p.add_argument('--ae-checkpoint', required=True)
+    p.add_argument('--ae-checkpoint')
+    p.add_argument('--profile', choices=('physics_ready_direct_armc',))
     p.add_argument('--output', required=True)
     p.add_argument('--representation', choices=('ric', 'cawd'), default='ric')
     p.add_argument('--cawd-stats')
     p.add_argument('--representation-manifest')
-    p.add_argument('--diffusion-objective', choices=('nelbo', 'native'), default='nelbo')
+    p.add_argument('--diffusion-objective', choices=('nelbo', 'native'))
     p.add_argument('--physical-variance', choices=('constant', 'pidm', 'additive'), default='constant')
     p.add_argument('--c-pidm', type=float)
     p.add_argument('--additive-schedule')
@@ -161,6 +162,25 @@ def main():
     p.add_argument('--num-workers', type=int, default=4)
     p.add_argument('--diagnostics-every', type=int, default=100)
     args = p.parse_args()
+    if args.profile:
+        if args.arm != 'J1' or args.representation != 'ric':
+            p.error('the frozen direct profile supports only J1 with RIC')
+        if args.diffusion_objective not in (None, 'native'):
+            p.error('the direct profile requires native MSE')
+        if args.physical_variance != 'constant' or args.penetration or args.geometry_gradient != 'detached':
+            p.error('physical settings differ from the named profile')
+        if args.conditioning_demanding_probability or args.c_pidm or args.additive_schedule:
+            p.error('additional objectives are outside the named profile')
+        if any((args.base_checkpoint, args.p0_checkpoint, args.p3_checkpoint, args.ae_checkpoint)):
+            p.error('profile binds checkpoint paths; omit explicit checkpoint arguments')
+        from physmard_direct_profile import ARTIFACTS
+        args.ae_checkpoint = ARTIFACTS['ae'][0]
+        args.base_checkpoint = ARTIFACTS['generator'][0]
+        args.diffusion_objective = 'native'
+    else:
+        if not all((args.base_checkpoint, args.p0_checkpoint, args.p3_checkpoint, args.ae_checkpoint)):
+            p.error('legacy mode requires base, P0, P3 and AE checkpoints')
+        args.diffusion_objective = args.diffusion_objective or 'nelbo'
     if args.representation == 'cawd':
         if not args.representation_manifest or not args.cawd_stats:
             p.error('CAWD requires --cawd-stats and --representation-manifest')
@@ -180,24 +200,36 @@ def main():
         str(data / 'new_joint_vecs'), str(data / 'texts'), 4, 196, 20, evaluation=False)
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, drop_last=True,
                         num_workers=args.num_workers)
-    ae = AE_models['AE_Model'](input_width=67)
-    ae_state = torch.load(args.ae_checkpoint, map_location='cpu', weights_only=False)
-    ae.load_state_dict(ae_state['ae'], strict=True)
-    ae.to(device).eval().requires_grad_(False)
-    model = physmard_manuscript(ae_dim=ae.output_emb_width, cond_mode='text',
-        prediction='xstart', use_kl=False, contact_conditioning=True,
-        contact_attention_mode='aligned_local', diffusion_objective=args.diffusion_objective,
-        physical_variance=args.physical_variance, c_pidm=args.c_pidm,
-        additive_schedule=args.additive_schedule, geometry_gradient=args.geometry_gradient,
-        penetration=args.penetration,
-        conditioning_demanding_probability=args.conditioning_demanding_probability).to(device)
-    p0 = load_generator(model, args.base_checkpoint, args.p0_checkpoint)
-    conditioner = P3PosteriorConditioner(args.p3_checkpoint, args.p3_config, device)
-    posterior = conditioner.posterior
-    names = p0.get('metadata', {}).get('trainable_names')
-    if not names:
-        raise RuntimeError('P0 checkpoint lacks its recorded trainable_names metadata')
-    train_policy = joint_optimizer_parameter_groups(model, posterior, args.arm, names)
+    if args.profile:
+        from physmard_direct_profile import load_profile, generator_trainable_names
+        model, ae, posterior, deployment = load_profile(args.profile, device)
+        model.train()
+        model.clip_model.eval()
+        names = generator_trainable_names(model)
+        for name, parameter in model.named_parameters():
+            parameter.requires_grad_(name in names)
+        train_policy = {'posterior': {}, 'optimizer': [{
+            'params': [v for v in model.parameters() if v.requires_grad],
+            'lr': 1e-4, 'initial_lr': 1e-4}]}
+    else:
+        ae = AE_models['AE_Model'](input_width=67)
+        ae_state = torch.load(args.ae_checkpoint, map_location='cpu', weights_only=False)
+        ae.load_state_dict(ae_state['ae'], strict=True)
+        ae.to(device).eval().requires_grad_(False)
+        model = physmard_manuscript(ae_dim=ae.output_emb_width, cond_mode='text',
+            prediction='xstart', use_kl=False, contact_conditioning=True,
+            contact_attention_mode='aligned_local', diffusion_objective=args.diffusion_objective,
+            physical_variance=args.physical_variance, c_pidm=args.c_pidm,
+            additive_schedule=args.additive_schedule, geometry_gradient=args.geometry_gradient,
+            penetration=args.penetration,
+            conditioning_demanding_probability=args.conditioning_demanding_probability).to(device)
+        p0 = load_generator(model, args.base_checkpoint, args.p0_checkpoint)
+        conditioner = P3PosteriorConditioner(args.p3_checkpoint, args.p3_config, device)
+        posterior = conditioner.posterior
+        names = p0.get('metadata', {}).get('trainable_names')
+        if not names:
+            raise RuntimeError('P0 checkpoint lacks its recorded trainable_names metadata')
+        train_policy = joint_optimizer_parameter_groups(model, posterior, args.arm, names)
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     trainable_names = tuple(names)
     groups = train_policy['posterior']
@@ -209,11 +241,12 @@ def main():
         'base_checkpoint': args.base_checkpoint,
         'base_checkpoint_sha256': sha256_file(args.base_checkpoint),
         'p0_checkpoint': args.p0_checkpoint,
-        'p0_checkpoint_sha256': sha256_file(args.p0_checkpoint),
+        'p0_checkpoint_sha256': sha256_file(args.p0_checkpoint) if args.p0_checkpoint else None,
         'p3_checkpoint': args.p3_checkpoint,
-        'p3_checkpoint_sha256': sha256_file(args.p3_checkpoint),
-        'p3_config': args.p3_config,
-        'p3_config_sha256': sha256_file(args.p3_config),
+        'p3_checkpoint_sha256': sha256_file(args.p3_checkpoint) if args.p3_checkpoint else None,
+        'p3_config': args.p3_config if not args.profile else None,
+        'p3_config_sha256': sha256_file(args.p3_config) if not args.profile else None,
+        'profile_artifacts': (__import__('physmard_direct_profile').ARTIFACTS if args.profile else None),
         'ae_checkpoint': args.ae_checkpoint,
         'ae_checkpoint_sha256': sha256_file(args.ae_checkpoint),
         'train_split_sha256': sha256_file(data / 'train.txt'),
@@ -227,7 +260,9 @@ def main():
         'optimizer': 'AdamW betas=(0.9,0.99), weight_decay=1e-5',
         'gradient_clipping': False,
         'checkpoint_steps': sorted({0, 100, 300, args.updates}),
-        'objective': 'A_VLB + B_height + B_pitch + B_velocity - C + D',
+        'objective': ('native_MSE + B_height + B_pitch + B_velocity; frozen Arm C' if args.profile else
+                      'A_VLB + B_height + B_pitch + B_velocity - C + D'),
+        'profile': args.profile,
         'decoder': 'MotionRepresentation.decode',
         'representation': args.representation, 'representation_manifest': args.representation_manifest,
         'cawd_stats': args.cawd_stats, 'diffusion_objective': args.diffusion_objective,
@@ -261,9 +296,13 @@ def main():
                 latent = representation.encode(ae, motion, lengths, mean, std)
                 text = model.encode_text(captions)
             ankle, toe = motion_feet(motion, lengths, mean, std)
-            geom, states, neglogz, kl_floor, posterior_diagnostics = joint_posterior_terms(
-                posterior, ankle, toe, lengths, text
-            )
+            if args.profile:
+                from physmard_direct_profile import frozen_condition_terms
+                geom, states, neglogz, kl_floor, posterior_diagnostics = frozen_condition_terms(
+                    posterior, ankle, toe, lengths, text)
+            else:
+                geom, states, neglogz, kl_floor, posterior_diagnostics = joint_posterior_terms(
+                    posterior, ankle, toe, lengths, text)
             b = torch.zeros((), device=device)
             reconstruction_mse = torch.zeros((), device=device)
             if args.arm in ('J1', 'J3'):

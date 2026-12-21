@@ -22,6 +22,16 @@ class ContactConditioning(nn.Module):
         nn.init.zeros_(self.ordered_state_projection.weight)
         nn.init.zeros_(self.ordered_state_projection.bias)
 
+    def geometry_tokens(self, geometry):
+        if geometry.ndim != 2 or geometry.shape[1] != 12:
+            raise ValueError("geometry must have shape [B, 12]")
+        batch = geometry.shape[0]
+        geometry = geometry.reshape(batch, 2, 6)
+        sides = torch.arange(2, device=geometry.device)
+        return self.geometry_projection(torch.cat((
+            geometry, self.geometry_side(sides)[None].expand(batch, -1, -1)
+        ), dim=-1))
+
     def forward(self, geometry, states, token_count, valid_token_mask):
         batch = states.shape[0]
         frames = 4 * token_count
@@ -29,12 +39,7 @@ class ContactConditioning(nn.Module):
             raise ValueError("contact states must be int64 [B, 2, 4 * token_count]")
         if geometry.shape != (batch, 12):
             raise ValueError("geometry must have shape [B, 12]")
-
-        geometry = geometry.reshape(batch, 2, 6)
-        sides = torch.arange(2, device=geometry.device)
-        geometry_tokens = self.geometry_projection(torch.cat((
-            geometry, self.geometry_side(sides)[None].expand(batch, -1, -1)
-        ), dim=-1))
+        geometry_tokens = self.geometry_tokens(geometry)
 
         embedded = self.state_embedding(states)
         phase_features = embedded.reshape(batch, 2, token_count, 4, -1)
@@ -119,3 +124,12 @@ def load_contact_conditioning_checkpoint(model, checkpoint, variant="ema"):
         raise ValueError("P0 checkpoint contains no model parameters")
     missing = model.load_state_dict(state, strict=False).missing_keys
     return {"loaded_keys": tuple(sorted(state)), "missing_keys": tuple(missing), "variant": variant}
+
+def ordered_contact_features(states, valid):
+    """Ordered [batch, token, foot, frame, state] features, zero on padding."""
+    b, l = valid.shape
+    if states.shape != (b, 2, 4*l):
+        raise ValueError("states must have shape [B,2,4*L]")
+    features = torch.nn.functional.one_hot(states.long(), 7)
+    features = features.reshape(b, 2, l, 4, 7).permute(0, 2, 1, 3, 4)
+    return features.reshape(b, l, 56).float().masked_fill(~valid[..., None], 0)

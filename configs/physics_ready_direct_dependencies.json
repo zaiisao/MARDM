@@ -1,0 +1,8 @@
+{
+  "/disk4/jaehoon/HumanML3D/Mean.npy": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "/disk4/jaehoon/HumanML3D/Std.npy": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "/disk3/jaehoon/full_dataset_contact_20261221/caption_embs.pt": "0673f37237bd9387e8c19c67f0a18ad7c9af23687dfbb539b234416984702caf",
+  "/home/sogang/.cache/clip/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87",
+  "models/foot_contact/support_geometry.json": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+}
