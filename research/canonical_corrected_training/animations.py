@@ -35,7 +35,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--checkpoint',required=True);p.add_argument('--baseline');p.add_argument('--kind',default='raw')
     p.add_argument('--device',default='cuda:0');a=p.parse_args()
     d=torch.device(a.device);torch.cuda.set_device(d);torch.set_num_threads(2)
-    m,ae,teacher,_=load_canonical_profile(device=d);m.eval()
+    m,ae,teacher,_=load_canonical_profile(device=d);m.encode_text=lambda x:x;m.eval()
     names=generator_trainable_names(m);named=dict(m.named_parameters())
     ck=torch.load(a.checkpoint,map_location='cpu',weights_only=False,mmap=True)
     assert list(names)==ck['names']

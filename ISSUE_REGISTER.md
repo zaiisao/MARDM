@@ -536,3 +536,7 @@ The read-only [diagnostic](research/reconstruction_motion_preservation_diagnosti
 ### Canonical shared-objective correction
 
 LO-04 and LO-07 remain scientifically open. The [correction report](research/canonical_objective_correction/REPORT.md) verifies one shared prediction, length-aware encoding and prior inference, and a scoped generation regularizer. The 48-source latent probe found local descent with approximately preserved movement. Calibration and hypothetical AdamW steps still show suppression risk. Checkpoint target compatibility changes materially under padded batching. No sustained training or native-generation benefit has been demonstrated. Existing closure criteria remain unchanged.
+
+### Corrected shared-objective training — movement gate failed
+
+[Canonical corrected training](research/canonical_corrected_training/REPORT.md) completed 100 reconstruction updates and stopped after 50 physics updates. Raw moving-source root speed fell 25.1% and 26.7% at physics 25 and 50; swing fell 19.2% and 20.9%. Sliding and drift improved, but movement preservation failed. Local gradient and AdamW displacement probes are recorded in the training log. LO-04 and LO-07 remain open. No reserved-panel confirmation or later physics milestones were run.

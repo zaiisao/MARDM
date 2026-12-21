@@ -36,7 +36,7 @@ def main():
         if path is None:
             values=initial
         else:
-            ck=torch.load(path,map_location='cpu',weights_only=False,mmap=True)
+            ck=torch.load(str(path),map_location='cpu',weights_only=False,mmap=True)
             assert ck['names']==list(names)
             values=ck[kind]
         for p,v in zip(params,values):p.copy_(v)

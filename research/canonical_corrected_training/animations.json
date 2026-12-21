@@ -1,0 +1,32 @@
+{
+  "checkpoint": "/disk1/jaehoon/canonical_corrected_training_20261221/physics_00050.pt",
+  "baseline": "/disk1/jaehoon/canonical_corrected_training_20261221/recon_00100.pt",
+  "kind": "raw",
+  "selection": "first caption regex match in fixed panel; no performance selection",
+  "artifacts": [
+    {
+      "category": "standing",
+      "source": "007960",
+      "path": "/disk1/jaehoon/canonical_corrected_training_20261221/animations/standing_007960.gif",
+      "sha256": "7a61e3fb0d94a86a775163fd5d75eedc8e72d8f6fe5027ea136aa36bfd79e2d9"
+    },
+    {
+      "category": "walking",
+      "source": "010390",
+      "path": "/disk1/jaehoon/canonical_corrected_training_20261221/animations/walking_010390.gif",
+      "sha256": "bf733ae2cc201e611947d9dd6c843b962db25b4deae7eecf8bfb4a0fa53d66ec"
+    },
+    {
+      "category": "running",
+      "source": "004387",
+      "path": "/disk1/jaehoon/canonical_corrected_training_20261221/animations/running_004387.gif",
+      "sha256": "3db336c73834e60ccf3eb3cae4e434a7293f3492cbb6e289eec46a38f5748d3a"
+    },
+    {
+      "category": "jumping",
+      "source": "014437",
+      "path": "/disk1/jaehoon/canonical_corrected_training_20261221/animations/jumping_014437.gif",
+      "sha256": "b553fc865eb4e2eba0204bd8363419b5d5e437b0251706ef2b7f873a27d93538"
+    }
+  ]
+}
