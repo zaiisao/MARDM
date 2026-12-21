@@ -1,0 +1,1389 @@
+{
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "seed": 57119,
+  "checkpoint": "/disk1/jaehoon/canonical_corrected_training_20261221/recon_00100.pt",
+  "checkpoint_sha256": "7a490791a961fe3353ee897d4986f12da0911121a5df5daa3aac43ea62c462cf",
+  "coefficient": 0.00012855339414233533,
+  "clip_pre_norm": 0.03902590647339821,
+  "indices": [
+    0,
+    2,
+    4,
+    7,
+    8,
+    9,
+    15,
+    34
+  ],
+  "sources": [
+    {
+      "source": "010390",
+      "caption": "a person slowly walked by making the circle"
+    },
+    {
+      "source": "011576",
+      "caption": "a person walks forward, then rapidly moves to the right, as though hit by something."
+    },
+    {
+      "source": "002589",
+      "caption": "a person walks up and then down stairs"
+    },
+    {
+      "source": "000730",
+      "caption": "the person is walking fast."
+    },
+    {
+      "source": "004387",
+      "caption": "a person runs in a forward direction beginning with their right leg and swaying both left and right arms side to side."
+    },
+    {
+      "source": "007960",
+      "caption": "a man runs forward several steps, stopping in a standing position."
+    },
+    {
+      "source": "000814",
+      "caption": "a person runs with wide spread legs"
+    },
+    {
+      "source": "003488",
+      "caption": "a person is dancing with left arm in the air and right arm extended before turning and moving legs in dancing motion."
+    }
+  ],
+  "lengths": [
+    148,
+    120,
+    188,
+    72,
+    80,
+    48,
+    96,
+    144
+  ],
+  "timesteps": "shared objective draws sequence-level t from seed",
+  "protocol": "One batch of eight, fixed corrected posterior plans, training-mode stochastic replay; fresh AdamW on this batch, not historical batch-16 bitwise replay.",
+  "metrics_definition": "m/s on sticking transitions except swing on both-airborne transitions and body on all frames. Relative support = support velocity minus root velocity; counterbalanced = root minus relative support as requested. Physical sum also reported.",
+  "base_loss": 5.701926231384277,
+  "baseline": [
+    {
+      "stick_speed": 0.03653280436992645,
+      "root_speed": 0.5170026421546936,
+      "relative_support_speed": 0.5114477872848511,
+      "counterbalanced_speed": 1.0262566804885864,
+      "physical_sum_speed": 0.03653280436992645,
+      "swing_speed": 2.2975950241088867,
+      "body_speed": 0.713518500328064
+    },
+    {
+      "stick_speed": 0.11159737408161163,
+      "root_speed": 0.3805942237377167,
+      "relative_support_speed": 0.3783869445323944,
+      "counterbalanced_speed": 0.7442612648010254,
+      "physical_sum_speed": 0.11159737408161163,
+      "swing_speed": 2.406555652618408,
+      "body_speed": 0.5793843865394592
+    },
+    {
+      "stick_speed": 0.06839068233966827,
+      "root_speed": 0.12567099928855896,
+      "relative_support_speed": 0.14603638648986816,
+      "counterbalanced_speed": 0.2611028552055359,
+      "physical_sum_speed": 0.06839068233966827,
+      "swing_speed": 0.37757936120033264,
+      "body_speed": 0.4204014241695404
+    },
+    {
+      "stick_speed": 0.07084278017282486,
+      "root_speed": 0.5596635341644287,
+      "relative_support_speed": 0.5330265760421753,
+      "counterbalanced_speed": 1.0895377397537231,
+      "physical_sum_speed": 0.07084278017282486,
+      "swing_speed": 1.053539752960205,
+      "body_speed": 0.8502913117408752
+    },
+    {
+      "stick_speed": 0.0615960918366909,
+      "root_speed": 0.3895723223686218,
+      "relative_support_speed": 0.39812037348747253,
+      "counterbalanced_speed": 0.7825740575790405,
+      "physical_sum_speed": 0.0615960918366909,
+      "swing_speed": 3.2538933753967285,
+      "body_speed": 0.873827338218689
+    },
+    {
+      "stick_speed": 0.06601311266422272,
+      "root_speed": 0.3222733438014984,
+      "relative_support_speed": 0.3170107305049896,
+      "counterbalanced_speed": 0.6349917650222778,
+      "physical_sum_speed": 0.06601311266422272,
+      "swing_speed": 1.9717592000961304,
+      "body_speed": 1.1940596103668213
+    },
+    {
+      "stick_speed": 0.11154858022928238,
+      "root_speed": 0.2180948704481125,
+      "relative_support_speed": 0.2174225151538849,
+      "counterbalanced_speed": 0.42120102047920227,
+      "physical_sum_speed": 0.11154858022928238,
+      "swing_speed": 2.254962921142578,
+      "body_speed": 0.759521484375
+    },
+    {
+      "stick_speed": 0.08286155760288239,
+      "root_speed": 0.164847269654274,
+      "relative_support_speed": 0.19041402637958527,
+      "counterbalanced_speed": 0.34328585863113403,
+      "physical_sum_speed": 0.08286155760288239,
+      "swing_speed": 1.0039211511611938,
+      "body_speed": 0.27177926898002625
+    }
+  ],
+  "recorded": [
+    {
+      "stick_speed": 0.1171410009264946,
+      "root_speed": 0.18232578039169312,
+      "relative_support_speed": 0.07105012983083725,
+      "counterbalanced_speed": 0.25085878372192383,
+      "physical_sum_speed": 0.1171410009264946,
+      "swing_speed": 0.3562130033969879,
+      "body_speed": 0.1867264360189438
+    },
+    {
+      "stick_speed": 0.14414528012275696,
+      "root_speed": 0.17900457978248596,
+      "relative_support_speed": 0.04683426767587662,
+      "counterbalanced_speed": 0.2203913778066635,
+      "physical_sum_speed": 0.14414528012275696,
+      "swing_speed": 0.3781469166278839,
+      "body_speed": 0.18409593403339386
+    },
+    {
+      "stick_speed": 0.16148428618907928,
+      "root_speed": 0.17570847272872925,
+      "relative_support_speed": 0.016444679349660873,
+      "counterbalanced_speed": 0.19028930366039276,
+      "physical_sum_speed": 0.16148428618907928,
+      "swing_speed": 0.18103356659412384,
+      "body_speed": 0.18351992964744568
+    },
+    {
+      "stick_speed": 0.12595020234584808,
+      "root_speed": 0.18271121382713318,
+      "relative_support_speed": 0.06638640910387039,
+      "counterbalanced_speed": 0.2483169585466385,
+      "physical_sum_speed": 0.12595020234584808,
+      "swing_speed": 0.2122790515422821,
+      "body_speed": 0.19292032718658447
+    },
+    {
+      "stick_speed": 0.13765019178390503,
+      "root_speed": 0.17993631958961487,
+      "relative_support_speed": 0.048852816224098206,
+      "counterbalanced_speed": 0.22547844052314758,
+      "physical_sum_speed": 0.13765019178390503,
+      "swing_speed": 0.4054343104362488,
+      "body_speed": 0.19264593720436096
+    },
+    {
+      "stick_speed": 0.14313121140003204,
+      "root_speed": 0.17860108613967896,
+      "relative_support_speed": 0.03700128197669983,
+      "counterbalanced_speed": 0.21459408104419708,
+      "physical_sum_speed": 0.14313121140003204,
+      "swing_speed": 0.2504251003265381,
+      "body_speed": 0.207326278090477
+    },
+    {
+      "stick_speed": 0.15449678897857666,
+      "root_speed": 0.17743581533432007,
+      "relative_support_speed": 0.03248458728194237,
+      "counterbalanced_speed": 0.2043546438217163,
+      "physical_sum_speed": 0.15449678897857666,
+      "swing_speed": 0.3742371201515198,
+      "body_speed": 0.1980748474597931
+    },
+    {
+      "stick_speed": 0.17952556908130646,
+      "root_speed": 0.1728988140821457,
+      "relative_support_speed": 0.02462642639875412,
+      "counterbalanced_speed": 0.16892009973526,
+      "physical_sum_speed": 0.17952556908130646,
+      "swing_speed": 0.22657448053359985,
+      "body_speed": 0.1791665107011795
+    }
+  ],
+  "operations": {
+    "latent": {
+      "analytic_stick_derivative": -39.06068801879883,
+      "finite_differences": [
+        {
+          "h": 0.0007298804143746902,
+          "stick_central": -41.562840391756865,
+          "movement_central": {
+            "stick_speed": -0.2868799959195626,
+            "root_speed": -0.045119125804487785,
+            "relative_support_speed": -0.05707135576519585,
+            "counterbalanced_speed": -0.0635648860598519,
+            "physical_sum_speed": -0.2868799959195626,
+            "swing_speed": -0.03221117680453873,
+            "body_speed": -0.04735466620068299
+          }
+        },
+        {
+          "h": 0.0014597608287493804,
+          "stick_central": -39.067854814238835,
+          "movement_central": {
+            "stick_speed": -0.2700501217767736,
+            "root_speed": -0.02986845296469033,
+            "relative_support_speed": -0.04684490684664191,
+            "counterbalanced_speed": -0.0383665688543365,
+            "physical_sum_speed": -0.27005028127594577,
+            "swing_speed": 0.0038943317860660838,
+            "body_speed": -0.03714289120596253
+          }
+        }
+      ],
+      "matched": [
+        {
+          "target": 0.005,
+          "status": "matched",
+          "h": 0.0007083635540144012,
+          "loss": 5.672954082489014,
+          "metrics": [
+            {
+              "stick_speed": 0.036455824971199036,
+              "root_speed": 0.5170089602470398,
+              "relative_support_speed": 0.511407196521759,
+              "counterbalanced_speed": 1.0262320041656494,
+              "physical_sum_speed": 0.036455824971199036,
+              "swing_speed": 2.2975776195526123,
+              "body_speed": 0.7135189771652222
+            },
+            {
+              "stick_speed": 0.1113506332039833,
+              "root_speed": 0.3805544376373291,
+              "relative_support_speed": 0.37836819887161255,
+              "counterbalanced_speed": 0.7442346811294556,
+              "physical_sum_speed": 0.1113506332039833,
+              "swing_speed": 2.406606912612915,
+              "body_speed": 0.5793311595916748
+            },
+            {
+              "stick_speed": 0.06825937330722809,
+              "root_speed": 0.12567372620105743,
+              "relative_support_speed": 0.14599500596523285,
+              "counterbalanced_speed": 0.2610801160335541,
+              "physical_sum_speed": 0.06825937330722809,
+              "swing_speed": 0.3775959014892578,
+              "body_speed": 0.4204006791114807
+            },
+            {
+              "stick_speed": 0.07059207558631897,
+              "root_speed": 0.5595975518226624,
+              "relative_support_speed": 0.5330423712730408,
+              "counterbalanced_speed": 1.0895118713378906,
+              "physical_sum_speed": 0.07059207558631897,
+              "swing_speed": 1.0535449981689453,
+              "body_speed": 0.8502675890922546
+            },
+            {
+              "stick_speed": 0.061436962336301804,
+              "root_speed": 0.3896060883998871,
+              "relative_support_speed": 0.3980676829814911,
+              "counterbalanced_speed": 0.7825692892074585,
+              "physical_sum_speed": 0.061436962336301804,
+              "swing_speed": 3.253828287124634,
+              "body_speed": 0.8738246560096741
+            },
+            {
+              "stick_speed": 0.06572537124156952,
+              "root_speed": 0.3222011923789978,
+              "relative_support_speed": 0.31698593497276306,
+              "counterbalanced_speed": 0.6349490880966187,
+              "physical_sum_speed": 0.06572537124156952,
+              "swing_speed": 1.9717340469360352,
+              "body_speed": 1.1940178871154785
+            },
+            {
+              "stick_speed": 0.11131357401609421,
+              "root_speed": 0.21802957355976105,
+              "relative_support_speed": 0.21736852824687958,
+              "counterbalanced_speed": 0.4211196303367615,
+              "physical_sum_speed": 0.11131357401609421,
+              "swing_speed": 2.25514554977417,
+              "body_speed": 0.759520411491394
+            },
+            {
+              "stick_speed": 0.08265827596187592,
+              "root_speed": 0.16486899554729462,
+              "relative_support_speed": 0.19036030769348145,
+              "counterbalanced_speed": 0.34328529238700867,
+              "physical_sum_speed": 0.08265827596187592,
+              "swing_speed": 1.0038679838180542,
+              "body_speed": 0.2717718780040741
+            }
+          ]
+        },
+        {
+          "target": 0.01,
+          "status": "matched",
+          "h": 0.0014068596451513615,
+          "loss": 5.644885063171387,
+          "metrics": [
+            {
+              "stick_speed": 0.0363859124481678,
+              "root_speed": 0.5169975161552429,
+              "relative_support_speed": 0.5114231109619141,
+              "counterbalanced_speed": 1.0262397527694702,
+              "physical_sum_speed": 0.0363859124481678,
+              "swing_speed": 2.2976233959198,
+              "body_speed": 0.7135130167007446
+            },
+            {
+              "stick_speed": 0.11108463257551193,
+              "root_speed": 0.3805149793624878,
+              "relative_support_speed": 0.3783096373081207,
+              "counterbalanced_speed": 0.744176983833313,
+              "physical_sum_speed": 0.11108463257551193,
+              "swing_speed": 2.4067091941833496,
+              "body_speed": 0.5792807340621948
+            },
+            {
+              "stick_speed": 0.06819717586040497,
+              "root_speed": 0.12568777799606323,
+              "relative_support_speed": 0.14597086608409882,
+              "counterbalanced_speed": 0.2610831558704376,
+              "physical_sum_speed": 0.06819717586040497,
+              "swing_speed": 0.3775905966758728,
+              "body_speed": 0.4203982353210449
+            },
+            {
+              "stick_speed": 0.07037053257226944,
+              "root_speed": 0.5595707893371582,
+              "relative_support_speed": 0.5331023335456848,
+              "counterbalanced_speed": 1.0895596742630005,
+              "physical_sum_speed": 0.07037053257226944,
+              "swing_speed": 1.0535547733306885,
+              "body_speed": 0.8502397537231445
+            },
+            {
+              "stick_speed": 0.061272215098142624,
+              "root_speed": 0.38957831263542175,
+              "relative_support_speed": 0.3980528712272644,
+              "counterbalanced_speed": 0.7825426459312439,
+              "physical_sum_speed": 0.061272215098142624,
+              "swing_speed": 3.2539944648742676,
+              "body_speed": 0.8738111853599548
+            },
+            {
+              "stick_speed": 0.06538455933332443,
+              "root_speed": 0.3222309648990631,
+              "relative_support_speed": 0.3169699013233185,
+              "counterbalanced_speed": 0.6350157856941223,
+              "physical_sum_speed": 0.06538455933332443,
+              "swing_speed": 1.9718739986419678,
+              "body_speed": 1.194018840789795
+            },
+            {
+              "stick_speed": 0.11110646277666092,
+              "root_speed": 0.21800532937049866,
+              "relative_support_speed": 0.21736633777618408,
+              "counterbalanced_speed": 0.4211093783378601,
+              "physical_sum_speed": 0.11110646277666092,
+              "swing_speed": 2.2550082206726074,
+              "body_speed": 0.7594268321990967
+            },
+            {
+              "stick_speed": 0.08252895623445511,
+              "root_speed": 0.16485977172851562,
+              "relative_support_speed": 0.19025902450084686,
+              "counterbalanced_speed": 0.343217134475708,
+              "physical_sum_speed": 0.08252895623445511,
+              "swing_speed": 1.0039033889770508,
+              "body_speed": 0.27175673842430115
+            }
+          ]
+        },
+        {
+          "target": 0.02,
+          "status": "matched",
+          "h": 0.0028754187760149383,
+          "loss": 5.587797164916992,
+          "metrics": [
+            {
+              "stick_speed": 0.036276925355196,
+              "root_speed": 0.5169838070869446,
+              "relative_support_speed": 0.5114638805389404,
+              "counterbalanced_speed": 1.0262709856033325,
+              "physical_sum_speed": 0.036276925355196,
+              "swing_speed": 2.2976601123809814,
+              "body_speed": 0.713498592376709
+            },
+            {
+              "stick_speed": 0.11063547432422638,
+              "root_speed": 0.3804186284542084,
+              "relative_support_speed": 0.37819230556488037,
+              "counterbalanced_speed": 0.7440381646156311,
+              "physical_sum_speed": 0.11063547432422638,
+              "swing_speed": 2.4067859649658203,
+              "body_speed": 0.5791620016098022
+            },
+            {
+              "stick_speed": 0.06798093765974045,
+              "root_speed": 0.12568458914756775,
+              "relative_support_speed": 0.1458418220281601,
+              "counterbalanced_speed": 0.2609978914260864,
+              "physical_sum_speed": 0.06798093765974045,
+              "swing_speed": 0.37760409712791443,
+              "body_speed": 0.4203990697860718
+            },
+            {
+              "stick_speed": 0.06979341804981232,
+              "root_speed": 0.5595253109931946,
+              "relative_support_speed": 0.5331642627716064,
+              "counterbalanced_speed": 1.0896340608596802,
+              "physical_sum_speed": 0.06979341804981232,
+              "swing_speed": 1.0536212921142578,
+              "body_speed": 0.8502370119094849
+            },
+            {
+              "stick_speed": 0.0609150156378746,
+              "root_speed": 0.3896521329879761,
+              "relative_support_speed": 0.39796221256256104,
+              "counterbalanced_speed": 0.782559335231781,
+              "physical_sum_speed": 0.0609150156378746,
+              "swing_speed": 3.253918170928955,
+              "body_speed": 0.8738152384757996
+            },
+            {
+              "stick_speed": 0.06468509137630463,
+              "root_speed": 0.3222123384475708,
+              "relative_support_speed": 0.31685635447502136,
+              "counterbalanced_speed": 0.6349839568138123,
+              "physical_sum_speed": 0.06468509137630463,
+              "swing_speed": 1.9718961715698242,
+              "body_speed": 1.193966269493103
+            },
+            {
+              "stick_speed": 0.1106187254190445,
+              "root_speed": 0.21791933476924896,
+              "relative_support_speed": 0.21729832887649536,
+              "counterbalanced_speed": 0.4210667610168457,
+              "physical_sum_speed": 0.1106187254190445,
+              "swing_speed": 2.2550413608551025,
+              "body_speed": 0.7593095302581787
+            },
+            {
+              "stick_speed": 0.08216865360736847,
+              "root_speed": 0.16488903760910034,
+              "relative_support_speed": 0.19011551141738892,
+              "counterbalanced_speed": 0.34322112798690796,
+              "physical_sum_speed": 0.08216865360736847,
+              "swing_speed": 1.0037466287612915,
+              "body_speed": 0.27173933386802673
+            }
+          ]
+        }
+      ],
+      "full_step": null
+    },
+    "parameter_stick": {
+      "analytic_stick_derivative": -15941.310316385883,
+      "finite_differences": [
+        {
+          "h": 1.7884120308238826e-06,
+          "stick_central": -16032.755037921102,
+          "movement_central": {
+            "stick_speed": -66.47358687342376,
+            "root_speed": -104.46115322289731,
+            "relative_support_speed": -18.796612721990858,
+            "counterbalanced_speed": -117.63622738459196,
+            "physical_sum_speed": -66.47371706190361,
+            "swing_speed": -323.37568587480246,
+            "body_speed": -179.24870660857385
+          }
+        },
+        {
+          "h": 3.576824061647765e-06,
+          "stick_central": -16154.203183995955,
+          "movement_central": {
+            "stick_speed": -65.10179086115323,
+            "root_speed": -106.6587347629112,
+            "relative_support_speed": -16.536540711644818,
+            "counterbalanced_speed": -115.17722737702191,
+            "physical_sum_speed": -65.10172576691332,
+            "swing_speed": -308.78572331400403,
+            "body_speed": -172.58097342413362
+          }
+        }
+      ],
+      "matched": [
+        {
+          "target": 0.005,
+          "status": "matched",
+          "h": 1.6879885037024244e-06,
+          "loss": 5.672846794128418,
+          "metrics": [
+            {
+              "stick_speed": 0.036527667194604874,
+              "root_speed": 0.5169805884361267,
+              "relative_support_speed": 0.5114371180534363,
+              "counterbalanced_speed": 1.0262269973754883,
+              "physical_sum_speed": 0.036527667194604874,
+              "swing_speed": 2.2975640296936035,
+              "body_speed": 0.713494598865509
+            },
+            {
+              "stick_speed": 0.11136998981237411,
+              "root_speed": 0.3801601529121399,
+              "relative_support_speed": 0.37829551100730896,
+              "counterbalanced_speed": 0.7437989115715027,
+              "physical_sum_speed": 0.11136998981237411,
+              "swing_speed": 2.4058401584625244,
+              "body_speed": 0.5789244174957275
+            },
+            {
+              "stick_speed": 0.06836555153131485,
+              "root_speed": 0.1255946010351181,
+              "relative_support_speed": 0.14606492221355438,
+              "counterbalanced_speed": 0.26100337505340576,
+              "physical_sum_speed": 0.06836555153131485,
+              "swing_speed": 0.37745216488838196,
+              "body_speed": 0.4202026426792145
+            },
+            {
+              "stick_speed": 0.07059213519096375,
+              "root_speed": 0.559365451335907,
+              "relative_support_speed": 0.5329892635345459,
+              "counterbalanced_speed": 1.0892186164855957,
+              "physical_sum_speed": 0.07059213519096375,
+              "swing_speed": 1.0532797574996948,
+              "body_speed": 0.8499599695205688
+            },
+            {
+              "stick_speed": 0.06157311797142029,
+              "root_speed": 0.389477014541626,
+              "relative_support_speed": 0.39816707372665405,
+              "counterbalanced_speed": 0.7825162410736084,
+              "physical_sum_speed": 0.06157311797142029,
+              "swing_speed": 3.2536280155181885,
+              "body_speed": 0.8736752271652222
+            },
+            {
+              "stick_speed": 0.06592534482479095,
+              "root_speed": 0.32212021946907043,
+              "relative_support_speed": 0.3169727325439453,
+              "counterbalanced_speed": 0.6348069310188293,
+              "physical_sum_speed": 0.06592534482479095,
+              "swing_speed": 1.9715585708618164,
+              "body_speed": 1.1937768459320068
+            },
+            {
+              "stick_speed": 0.11135340481996536,
+              "root_speed": 0.21777351200580597,
+              "relative_support_speed": 0.21733878552913666,
+              "counterbalanced_speed": 0.4208117127418518,
+              "physical_sum_speed": 0.11135340481996536,
+              "swing_speed": 2.252654552459717,
+              "body_speed": 0.758622407913208
+            },
+            {
+              "stick_speed": 0.08277169615030289,
+              "root_speed": 0.1648879051208496,
+              "relative_support_speed": 0.19043239951133728,
+              "counterbalanced_speed": 0.3433628976345062,
+              "physical_sum_speed": 0.08277169615030289,
+              "swing_speed": 1.003843069076538,
+              "body_speed": 0.2717839479446411
+            }
+          ]
+        },
+        {
+          "target": 0.01,
+          "status": "matched",
+          "h": 3.4879164933429523e-06,
+          "loss": 5.644711494445801,
+          "metrics": [
+            {
+              "stick_speed": 0.0365024134516716,
+              "root_speed": 0.5169685482978821,
+              "relative_support_speed": 0.5114296674728394,
+              "counterbalanced_speed": 1.0262060165405273,
+              "physical_sum_speed": 0.0365024171769619,
+              "swing_speed": 2.297531843185425,
+              "body_speed": 0.7134751081466675
+            },
+            {
+              "stick_speed": 0.1111169382929802,
+              "root_speed": 0.37966325879096985,
+              "relative_support_speed": 0.37820538878440857,
+              "counterbalanced_speed": 0.7432993054389954,
+              "physical_sum_speed": 0.1111169382929802,
+              "swing_speed": 2.405061960220337,
+              "body_speed": 0.5784268975257874
+            },
+            {
+              "stick_speed": 0.06833285838365555,
+              "root_speed": 0.12553855776786804,
+              "relative_support_speed": 0.14601103961467743,
+              "counterbalanced_speed": 0.2608553469181061,
+              "physical_sum_speed": 0.06833285838365555,
+              "swing_speed": 0.37729036808013916,
+              "body_speed": 0.42002275586128235
+            },
+            {
+              "stick_speed": 0.07049938291311264,
+              "root_speed": 0.559108316898346,
+              "relative_support_speed": 0.5330281853675842,
+              "counterbalanced_speed": 1.089003324508667,
+              "physical_sum_speed": 0.07049938291311264,
+              "swing_speed": 1.0531119108200073,
+              "body_speed": 0.8496914505958557
+            },
+            {
+              "stick_speed": 0.061613112688064575,
+              "root_speed": 0.38927537202835083,
+              "relative_support_speed": 0.39813876152038574,
+              "counterbalanced_speed": 0.7822825908660889,
+              "physical_sum_speed": 0.061613112688064575,
+              "swing_speed": 3.2532622814178467,
+              "body_speed": 0.8734377026557922
+            },
+            {
+              "stick_speed": 0.0657990574836731,
+              "root_speed": 0.32195809483528137,
+              "relative_support_speed": 0.3170199394226074,
+              "counterbalanced_speed": 0.6347146034240723,
+              "physical_sum_speed": 0.0657990574836731,
+              "swing_speed": 1.971268653869629,
+              "body_speed": 1.1935278177261353
+            },
+            {
+              "stick_speed": 0.11111067235469818,
+              "root_speed": 0.21742938458919525,
+              "relative_support_speed": 0.21726439893245697,
+              "counterbalanced_speed": 0.42041096091270447,
+              "physical_sum_speed": 0.11111067235469818,
+              "swing_speed": 2.250129461288452,
+              "body_speed": 0.7576051354408264
+            },
+            {
+              "stick_speed": 0.0826479122042656,
+              "root_speed": 0.16491466760635376,
+              "relative_support_speed": 0.19034378230571747,
+              "counterbalanced_speed": 0.34337449073791504,
+              "physical_sum_speed": 0.08264791965484619,
+              "swing_speed": 1.0037527084350586,
+              "body_speed": 0.2717724144458771
+            }
+          ]
+        },
+        {
+          "target": 0.02,
+          "status": "matched",
+          "h": 7.134000041902201e-06,
+          "loss": 5.587868690490723,
+          "metrics": [
+            {
+              "stick_speed": 0.036498062312603,
+              "root_speed": 0.5169339776039124,
+              "relative_support_speed": 0.5114262104034424,
+              "counterbalanced_speed": 1.0261706113815308,
+              "physical_sum_speed": 0.036498062312603,
+              "swing_speed": 2.297495126724243,
+              "body_speed": 0.7134387493133545
+            },
+            {
+              "stick_speed": 0.11062455177307129,
+              "root_speed": 0.3787044584751129,
+              "relative_support_speed": 0.3780277967453003,
+              "counterbalanced_speed": 0.7423597574234009,
+              "physical_sum_speed": 0.11062455177307129,
+              "swing_speed": 2.4035754203796387,
+              "body_speed": 0.5774785876274109
+            },
+            {
+              "stick_speed": 0.06813107430934906,
+              "root_speed": 0.12540800869464874,
+              "relative_support_speed": 0.14601075649261475,
+              "counterbalanced_speed": 0.26066911220550537,
+              "physical_sum_speed": 0.06813107430934906,
+              "swing_speed": 0.3769696056842804,
+              "body_speed": 0.41957440972328186
+            },
+            {
+              "stick_speed": 0.07007569074630737,
+              "root_speed": 0.5585179924964905,
+              "relative_support_speed": 0.5330139994621277,
+              "counterbalanced_speed": 1.0884077548980713,
+              "physical_sum_speed": 0.07007569074630737,
+              "swing_speed": 1.052416443824768,
+              "body_speed": 0.8489063382148743
+            },
+            {
+              "stick_speed": 0.0615537166595459,
+              "root_speed": 0.3889646530151367,
+              "relative_support_speed": 0.39812883734703064,
+              "counterbalanced_speed": 0.7819633483886719,
+              "physical_sum_speed": 0.0615537166595459,
+              "swing_speed": 3.252223014831543,
+              "body_speed": 0.873022735118866
+            },
+            {
+              "stick_speed": 0.06560138612985611,
+              "root_speed": 0.3215257227420807,
+              "relative_support_speed": 0.3170037865638733,
+              "counterbalanced_speed": 0.6342854499816895,
+              "physical_sum_speed": 0.06560138612985611,
+              "swing_speed": 1.9702911376953125,
+              "body_speed": 1.192984700202942
+            },
+            {
+              "stick_speed": 0.1106526255607605,
+              "root_speed": 0.21673694252967834,
+              "relative_support_speed": 0.21708720922470093,
+              "counterbalanced_speed": 0.41959649324417114,
+              "physical_sum_speed": 0.1106526255607605,
+              "swing_speed": 2.244873523712158,
+              "body_speed": 0.7555751800537109
+            },
+            {
+              "stick_speed": 0.082497239112854,
+              "root_speed": 0.16494230926036835,
+              "relative_support_speed": 0.19026470184326172,
+              "counterbalanced_speed": 0.3433525860309601,
+              "physical_sum_speed": 0.082497239112854,
+              "swing_speed": 1.0035207271575928,
+              "body_speed": 0.2717657685279846
+            }
+          ]
+        }
+      ],
+      "full_step": null
+    },
+    "parameter_combined": {
+      "analytic_stick_derivative": -1.5802146297843809,
+      "finite_differences": [
+        {
+          "h": 0.018041619549371914,
+          "stick_central": -1.557325593520836,
+          "movement_central": {
+            "stick_speed": -0.007440284501122472,
+            "root_speed": -0.005209827786571378,
+            "relative_support_speed": 0.0019818768214994787,
+            "counterbalanced_speed": -0.0018371837594656957,
+            "physical_sum_speed": -0.007440297406318873,
+            "swing_speed": 0.05503271304387019,
+            "body_speed": 0.00798470311644152
+          }
+        },
+        {
+          "h": 0.03608323909874383,
+          "stick_central": -1.5763749023056932,
+          "movement_central": {
+            "stick_speed": -0.008132958012681631,
+            "root_speed": -0.005782534592398636,
+            "relative_support_speed": 0.001628145388182854,
+            "counterbalanced_speed": -0.002860875558677951,
+            "physical_sum_speed": -0.00813297737047623,
+            "swing_speed": 0.05676763602706442,
+            "body_speed": 0.008024864087637485
+          }
+        }
+      ],
+      "matched": [
+        {
+          "target": 0.005,
+          "status": "matched",
+          "h": 0.018806384245236098,
+          "loss": 5.6733856201171875,
+          "metrics": [
+            {
+              "stick_speed": 0.03651709482073784,
+              "root_speed": 0.5169806480407715,
+              "relative_support_speed": 0.5114323496818542,
+              "counterbalanced_speed": 1.0262212753295898,
+              "physical_sum_speed": 0.03651709482073784,
+              "swing_speed": 2.297544002532959,
+              "body_speed": 0.7134935259819031
+            },
+            {
+              "stick_speed": 0.11123248189687729,
+              "root_speed": 0.3801116645336151,
+              "relative_support_speed": 0.378330260515213,
+              "counterbalanced_speed": 0.7438228726387024,
+              "physical_sum_speed": 0.11123248189687729,
+              "swing_speed": 2.4059393405914307,
+              "body_speed": 0.5788476467132568
+            },
+            {
+              "stick_speed": 0.06830423325300217,
+              "root_speed": 0.12564586102962494,
+              "relative_support_speed": 0.14610804617404938,
+              "counterbalanced_speed": 0.2611212134361267,
+              "physical_sum_speed": 0.06830423325300217,
+              "swing_speed": 0.37769171595573425,
+              "body_speed": 0.42040595412254333
+            },
+            {
+              "stick_speed": 0.07062118500471115,
+              "root_speed": 0.5594070553779602,
+              "relative_support_speed": 0.5330565571784973,
+              "counterbalanced_speed": 1.089311957359314,
+              "physical_sum_speed": 0.07062118500471115,
+              "swing_speed": 1.0530610084533691,
+              "body_speed": 0.8498649597167969
+            },
+            {
+              "stick_speed": 0.06159692257642746,
+              "root_speed": 0.3894267678260803,
+              "relative_support_speed": 0.398073673248291,
+              "counterbalanced_speed": 0.7823802828788757,
+              "physical_sum_speed": 0.06159692257642746,
+              "swing_speed": 3.2533698081970215,
+              "body_speed": 0.8736022114753723
+            },
+            {
+              "stick_speed": 0.06598404049873352,
+              "root_speed": 0.3220738470554352,
+              "relative_support_speed": 0.3169918656349182,
+              "counterbalanced_speed": 0.6347826719284058,
+              "physical_sum_speed": 0.06598404049873352,
+              "swing_speed": 1.9713786840438843,
+              "body_speed": 1.1938340663909912
+            },
+            {
+              "stick_speed": 0.11144590377807617,
+              "root_speed": 0.2184637039899826,
+              "relative_support_speed": 0.2178703397512436,
+              "counterbalanced_speed": 0.42202165722846985,
+              "physical_sum_speed": 0.11144590377807617,
+              "swing_speed": 2.265547037124634,
+              "body_speed": 0.7622554302215576
+            },
+            {
+              "stick_speed": 0.0827915370464325,
+              "root_speed": 0.16487598419189453,
+              "relative_support_speed": 0.1904384046792984,
+              "counterbalanced_speed": 0.34340497851371765,
+              "physical_sum_speed": 0.0827915370464325,
+              "swing_speed": 1.0037813186645508,
+              "body_speed": 0.2717703878879547
+            }
+          ]
+        },
+        {
+          "target": 0.01,
+          "status": "matched",
+          "h": 0.03675935936261799,
+          "loss": 5.644796371459961,
+          "metrics": [
+            {
+              "stick_speed": 0.03649143502116203,
+              "root_speed": 0.5169657468795776,
+              "relative_support_speed": 0.5114420652389526,
+              "counterbalanced_speed": 1.0262171030044556,
+              "physical_sum_speed": 0.03649143502116203,
+              "swing_speed": 2.297534227371216,
+              "body_speed": 0.713472306728363
+            },
+            {
+              "stick_speed": 0.11096658557653427,
+              "root_speed": 0.379671186208725,
+              "relative_support_speed": 0.3782196044921875,
+              "counterbalanced_speed": 0.743364155292511,
+              "physical_sum_speed": 0.11096658557653427,
+              "swing_speed": 2.4051673412323,
+              "body_speed": 0.5784022212028503
+            },
+            {
+              "stick_speed": 0.06821256130933762,
+              "root_speed": 0.12562528252601624,
+              "relative_support_speed": 0.14612390100955963,
+              "counterbalanced_speed": 0.26109662652015686,
+              "physical_sum_speed": 0.06821256130933762,
+              "swing_speed": 0.37777239084243774,
+              "body_speed": 0.4203554689884186
+            },
+            {
+              "stick_speed": 0.07031784951686859,
+              "root_speed": 0.5590447187423706,
+              "relative_support_speed": 0.533006489276886,
+              "counterbalanced_speed": 1.0889067649841309,
+              "physical_sum_speed": 0.07031784951686859,
+              "swing_speed": 1.0527100563049316,
+              "body_speed": 0.8493486642837524
+            },
+            {
+              "stick_speed": 0.0615776889026165,
+              "root_speed": 0.38922929763793945,
+              "relative_support_speed": 0.39813074469566345,
+              "counterbalanced_speed": 0.7822360992431641,
+              "physical_sum_speed": 0.0615776889026165,
+              "swing_speed": 3.2529871463775635,
+              "body_speed": 0.8733456134796143
+            },
+            {
+              "stick_speed": 0.06572149693965912,
+              "root_speed": 0.3218468427658081,
+              "relative_support_speed": 0.31693658232688904,
+              "counterbalanced_speed": 0.6345392465591431,
+              "physical_sum_speed": 0.06572149693965912,
+              "swing_speed": 1.9712809324264526,
+              "body_speed": 1.1936075687408447
+            },
+            {
+              "stick_speed": 0.11128394305706024,
+              "root_speed": 0.21882504224777222,
+              "relative_support_speed": 0.21829521656036377,
+              "counterbalanced_speed": 0.4228678047657013,
+              "physical_sum_speed": 0.11128394305706024,
+              "swing_speed": 2.2753677368164062,
+              "body_speed": 0.7647541761398315
+            },
+            {
+              "stick_speed": 0.08260640501976013,
+              "root_speed": 0.16490525007247925,
+              "relative_support_speed": 0.19031204283237457,
+              "counterbalanced_speed": 0.3433378040790558,
+              "physical_sum_speed": 0.08260640501976013,
+              "swing_speed": 1.0036834478378296,
+              "body_speed": 0.2717570662498474
+            }
+          ]
+        },
+        {
+          "target": 0.02,
+          "status": "matched",
+          "h": 0.07356056330182756,
+          "loss": 5.586982727050781,
+          "metrics": [
+            {
+              "stick_speed": 0.03650274872779846,
+              "root_speed": 0.516940712928772,
+              "relative_support_speed": 0.5114408731460571,
+              "counterbalanced_speed": 1.0261915922164917,
+              "physical_sum_speed": 0.03650274872779846,
+              "swing_speed": 2.297483444213867,
+              "body_speed": 0.7134501934051514
+            },
+            {
+              "stick_speed": 0.11031050980091095,
+              "root_speed": 0.3788122832775116,
+              "relative_support_speed": 0.3780824840068817,
+              "counterbalanced_speed": 0.7425476908683777,
+              "physical_sum_speed": 0.11031051725149155,
+              "swing_speed": 2.4039933681488037,
+              "body_speed": 0.5774710178375244
+            },
+            {
+              "stick_speed": 0.06811070442199707,
+              "root_speed": 0.12558747828006744,
+              "relative_support_speed": 0.1461988091468811,
+              "counterbalanced_speed": 0.2610526382923126,
+              "physical_sum_speed": 0.06811070442199707,
+              "swing_speed": 0.3777486979961395,
+              "body_speed": 0.42023372650146484
+            },
+            {
+              "stick_speed": 0.06971823424100876,
+              "root_speed": 0.5582596659660339,
+              "relative_support_speed": 0.5330871343612671,
+              "counterbalanced_speed": 1.0882474184036255,
+              "physical_sum_speed": 0.06971823424100876,
+              "swing_speed": 1.0516631603240967,
+              "body_speed": 0.8483758568763733
+            },
+            {
+              "stick_speed": 0.061480723321437836,
+              "root_speed": 0.3889273405075073,
+              "relative_support_speed": 0.3980677127838135,
+              "counterbalanced_speed": 0.7818880081176758,
+              "physical_sum_speed": 0.061480723321437836,
+              "swing_speed": 3.252049684524536,
+              "body_speed": 0.8728938102722168
+            },
+            {
+              "stick_speed": 0.06536559760570526,
+              "root_speed": 0.32144635915756226,
+              "relative_support_speed": 0.3169230818748474,
+              "counterbalanced_speed": 0.6341527104377747,
+              "physical_sum_speed": 0.06536559760570526,
+              "swing_speed": 1.9707272052764893,
+              "body_speed": 1.1931865215301514
+            },
+            {
+              "stick_speed": 0.11106453835964203,
+              "root_speed": 0.21959188580513,
+              "relative_support_speed": 0.2191639244556427,
+              "counterbalanced_speed": 0.42454370856285095,
+              "physical_sum_speed": 0.11106453835964203,
+              "swing_speed": 2.2956178188323975,
+              "body_speed": 0.7699593901634216
+            },
+            {
+              "stick_speed": 0.08234451711177826,
+              "root_speed": 0.164936363697052,
+              "relative_support_speed": 0.19020044803619385,
+              "counterbalanced_speed": 0.34336110949516296,
+              "physical_sum_speed": 0.08234451711177826,
+              "swing_speed": 1.0036810636520386,
+              "body_speed": 0.27173835039138794
+            }
+          ]
+        }
+      ],
+      "full_step": null
+    },
+    "adamw": {
+      "analytic_stick_derivative": -4.776705084529734,
+      "finite_differences": [
+        {
+          "h": 0.005968472127210708,
+          "stick_central": -4.68494595930668,
+          "movement_central": {
+            "stick_speed": -0.019281361873428885,
+            "root_speed": -0.021024566821121103,
+            "relative_support_speed": -0.0007973662697674659,
+            "counterbalanced_speed": -0.0185503907793534,
+            "physical_sum_speed": -0.019281361873428885,
+            "swing_speed": 0.027892527486002752,
+            "body_speed": -0.013294015013524276
+          }
+        },
+        {
+          "h": 0.011936944254421416,
+          "stick_central": -4.687023168657589,
+          "movement_central": {
+            "stick_speed": -0.021944658838671763,
+            "root_speed": -0.02077778898244454,
+            "relative_support_speed": -0.001698109281946076,
+            "counterbalanced_speed": -0.019076402852814485,
+            "physical_sum_speed": -0.021944658838671763,
+            "swing_speed": 0.02685236240688927,
+            "body_speed": -0.012563902141461265
+          }
+        }
+      ],
+      "matched": [
+        {
+          "target": 0.005,
+          "status": "matched",
+          "h": 0.00529235614405012,
+          "loss": 5.6731109619140625,
+          "metrics": [
+            {
+              "stick_speed": 0.03651154786348343,
+              "root_speed": 0.5170043110847473,
+              "relative_support_speed": 0.5114421248435974,
+              "counterbalanced_speed": 1.0262562036514282,
+              "physical_sum_speed": 0.03651154786348343,
+              "swing_speed": 2.2976036071777344,
+              "body_speed": 0.7135187983512878
+            },
+            {
+              "stick_speed": 0.11127942055463791,
+              "root_speed": 0.3802495002746582,
+              "relative_support_speed": 0.37835732102394104,
+              "counterbalanced_speed": 0.7439658045768738,
+              "physical_sum_speed": 0.11127942055463791,
+              "swing_speed": 2.406083583831787,
+              "body_speed": 0.5790039300918579
+            },
+            {
+              "stick_speed": 0.06830818951129913,
+              "root_speed": 0.12564165890216827,
+              "relative_support_speed": 0.1460573971271515,
+              "counterbalanced_speed": 0.26108789443969727,
+              "physical_sum_speed": 0.06830818951129913,
+              "swing_speed": 0.3775935471057892,
+              "body_speed": 0.42035770416259766
+            },
+            {
+              "stick_speed": 0.07062956690788269,
+              "root_speed": 0.5594413876533508,
+              "relative_support_speed": 0.533027172088623,
+              "counterbalanced_speed": 1.0893356800079346,
+              "physical_sum_speed": 0.07062956690788269,
+              "swing_speed": 1.0532230138778687,
+              "body_speed": 0.8499496579170227
+            },
+            {
+              "stick_speed": 0.061589501798152924,
+              "root_speed": 0.38949644565582275,
+              "relative_support_speed": 0.39811062812805176,
+              "counterbalanced_speed": 0.7824726104736328,
+              "physical_sum_speed": 0.061589501798152924,
+              "swing_speed": 3.2536420822143555,
+              "body_speed": 0.8737185001373291
+            },
+            {
+              "stick_speed": 0.06599918007850647,
+              "root_speed": 0.32214590907096863,
+              "relative_support_speed": 0.31701409816741943,
+              "counterbalanced_speed": 0.6348857283592224,
+              "physical_sum_speed": 0.06599918007850647,
+              "swing_speed": 1.9715994596481323,
+              "body_speed": 1.1939159631729126
+            },
+            {
+              "stick_speed": 0.11141303926706314,
+              "root_speed": 0.21804741024971008,
+              "relative_support_speed": 0.2175404578447342,
+              "counterbalanced_speed": 0.4212796986103058,
+              "physical_sum_speed": 0.11141303926706314,
+              "swing_speed": 2.257493257522583,
+              "body_speed": 0.7600055932998657
+            },
+            {
+              "stick_speed": 0.08275212347507477,
+              "root_speed": 0.1648620218038559,
+              "relative_support_speed": 0.19039887189865112,
+              "counterbalanced_speed": 0.3433500826358795,
+              "physical_sum_speed": 0.08275212347507477,
+              "swing_speed": 1.0038789510726929,
+              "body_speed": 0.2717529237270355
+            }
+          ]
+        },
+        {
+          "target": 0.01,
+          "status": "matched",
+          "h": 0.012040037370388251,
+          "loss": 5.644235134124756,
+          "metrics": [
+            {
+              "stick_speed": 0.036522120237350464,
+              "root_speed": 0.5169785618782043,
+              "relative_support_speed": 0.5114430785179138,
+              "counterbalanced_speed": 1.0262278318405151,
+              "physical_sum_speed": 0.036522120237350464,
+              "swing_speed": 2.2975575923919678,
+              "body_speed": 0.7134920358657837
+            },
+            {
+              "stick_speed": 0.11102776974439621,
+              "root_speed": 0.3797775208950043,
+              "relative_support_speed": 0.37828388810157776,
+              "counterbalanced_speed": 0.7435193657875061,
+              "physical_sum_speed": 0.11102776974439621,
+              "swing_speed": 2.4054882526397705,
+              "body_speed": 0.5785400867462158
+            },
+            {
+              "stick_speed": 0.0681876391172409,
+              "root_speed": 0.1255689412355423,
+              "relative_support_speed": 0.1460757553577423,
+              "counterbalanced_speed": 0.260984867811203,
+              "physical_sum_speed": 0.0681876391172409,
+              "swing_speed": 0.37760430574417114,
+              "body_speed": 0.42024558782577515
+            },
+            {
+              "stick_speed": 0.07035853713750839,
+              "root_speed": 0.5592204928398132,
+              "relative_support_speed": 0.5330108404159546,
+              "counterbalanced_speed": 1.0891138315200806,
+              "physical_sum_speed": 0.07035853713750839,
+              "swing_speed": 1.0530226230621338,
+              "body_speed": 0.8496615886688232
+            },
+            {
+              "stick_speed": 0.06154816597700119,
+              "root_speed": 0.38935765624046326,
+              "relative_support_speed": 0.39806026220321655,
+              "counterbalanced_speed": 0.7823019027709961,
+              "physical_sum_speed": 0.06154816597700119,
+              "swing_speed": 3.2533512115478516,
+              "body_speed": 0.8735308051109314
+            },
+            {
+              "stick_speed": 0.06580642610788345,
+              "root_speed": 0.32194745540618896,
+              "relative_support_speed": 0.3169228434562683,
+              "counterbalanced_speed": 0.6346122026443481,
+              "physical_sum_speed": 0.06580642610788345,
+              "swing_speed": 1.9713701009750366,
+              "body_speed": 1.1937459707260132
+            },
+            {
+              "stick_speed": 0.11123229563236237,
+              "root_speed": 0.21804027259349823,
+              "relative_support_speed": 0.21767272055149078,
+              "counterbalanced_speed": 0.4214359521865845,
+              "physical_sum_speed": 0.11123229563236237,
+              "swing_speed": 2.260554313659668,
+              "body_speed": 0.7605813145637512
+            },
+            {
+              "stick_speed": 0.08262839913368225,
+              "root_speed": 0.16491898894309998,
+              "relative_support_speed": 0.19032876193523407,
+              "counterbalanced_speed": 0.3433780372142792,
+              "physical_sum_speed": 0.08262839913368225,
+              "swing_speed": 1.003719687461853,
+              "body_speed": 0.27176299691200256
+            }
+          ]
+        },
+        {
+          "target": 0.02,
+          "status": "matched",
+          "h": 0.023856038464028784,
+          "loss": 5.5872673988342285,
+          "metrics": [
+            {
+              "stick_speed": 0.03651178255677223,
+              "root_speed": 0.5169602632522583,
+              "relative_support_speed": 0.5114280581474304,
+              "counterbalanced_speed": 1.0261985063552856,
+              "physical_sum_speed": 0.03651178255677223,
+              "swing_speed": 2.2975363731384277,
+              "body_speed": 0.713474452495575
+            },
+            {
+              "stick_speed": 0.11043731123209,
+              "root_speed": 0.37903067469596863,
+              "relative_support_speed": 0.37813854217529297,
+              "counterbalanced_speed": 0.7428058981895447,
+              "physical_sum_speed": 0.11043731123209,
+              "swing_speed": 2.4043166637420654,
+              "body_speed": 0.5777371525764465
+            },
+            {
+              "stick_speed": 0.06803098320960999,
+              "root_speed": 0.12556220591068268,
+              "relative_support_speed": 0.14610843360424042,
+              "counterbalanced_speed": 0.26097527146339417,
+              "physical_sum_speed": 0.06803098320960999,
+              "swing_speed": 0.3774682581424713,
+              "body_speed": 0.42004093527793884
+            },
+            {
+              "stick_speed": 0.06983696669340134,
+              "root_speed": 0.5586424469947815,
+              "relative_support_speed": 0.5330195426940918,
+              "counterbalanced_speed": 1.0885982513427734,
+              "physical_sum_speed": 0.06983696669340134,
+              "swing_speed": 1.052626371383667,
+              "body_speed": 0.8492351770401001
+            },
+            {
+              "stick_speed": 0.061414673924446106,
+              "root_speed": 0.3891136348247528,
+              "relative_support_speed": 0.39811691641807556,
+              "counterbalanced_speed": 0.7821145057678223,
+              "physical_sum_speed": 0.061414673924446106,
+              "swing_speed": 3.252725601196289,
+              "body_speed": 0.8732030987739563
+            },
+            {
+              "stick_speed": 0.06543727964162827,
+              "root_speed": 0.3215163052082062,
+              "relative_support_speed": 0.31690850853919983,
+              "counterbalanced_speed": 0.6342161893844604,
+              "physical_sum_speed": 0.06543727964162827,
+              "swing_speed": 1.9711885452270508,
+              "body_speed": 1.1934956312179565
+            },
+            {
+              "stick_speed": 0.11092954128980637,
+              "root_speed": 0.21796156466007233,
+              "relative_support_speed": 0.2179277092218399,
+              "counterbalanced_speed": 0.42168545722961426,
+              "physical_sum_speed": 0.11092954128980637,
+              "swing_speed": 2.265962839126587,
+              "body_speed": 0.7615887522697449
+            },
+            {
+              "stick_speed": 0.08235921710729599,
+              "root_speed": 0.16492493450641632,
+              "relative_support_speed": 0.1902066022157669,
+              "counterbalanced_speed": 0.3433433473110199,
+              "physical_sum_speed": 0.08235921710729599,
+              "swing_speed": 1.0037027597427368,
+              "body_speed": 0.27173036336898804
+            }
+          ]
+        }
+      ],
+      "full_step": {
+        "loss": 3.0820584297180176,
+        "metrics": [
+          {
+            "stick_speed": 0.0368598997592926,
+            "root_speed": 0.5151002407073975,
+            "relative_support_speed": 0.5112677216529846,
+            "counterbalanced_speed": 1.0241690874099731,
+            "physical_sum_speed": 0.0368598997592926,
+            "swing_speed": 2.2937276363372803,
+            "body_speed": 0.7114251255989075
+          },
+          {
+            "stick_speed": 0.08671160042285919,
+            "root_speed": 0.3346883952617645,
+            "relative_support_speed": 0.36673277616500854,
+            "counterbalanced_speed": 0.6903294324874878,
+            "physical_sum_speed": 0.08671160042285919,
+            "swing_speed": 2.3083860874176025,
+            "body_speed": 0.5242580771446228
+          },
+          {
+            "stick_speed": 0.0683230608701706,
+            "root_speed": 0.12349487096071243,
+            "relative_support_speed": 0.1496027559041977,
+            "counterbalanced_speed": 0.25857678055763245,
+            "physical_sum_speed": 0.0683230608701706,
+            "swing_speed": 0.37569355964660645,
+            "body_speed": 0.40688830614089966
+          },
+          {
+            "stick_speed": 0.049103498458862305,
+            "root_speed": 0.5170927047729492,
+            "relative_support_speed": 0.5368258357048035,
+            "counterbalanced_speed": 1.0529325008392334,
+            "physical_sum_speed": 0.049103498458862305,
+            "swing_speed": 1.0238633155822754,
+            "body_speed": 0.810457170009613
+          },
+          {
+            "stick_speed": 0.057438623160123825,
+            "root_speed": 0.3719712197780609,
+            "relative_support_speed": 0.39642447233200073,
+            "counterbalanced_speed": 0.7641045451164246,
+            "physical_sum_speed": 0.057438623160123825,
+            "swing_speed": 3.2071871757507324,
+            "body_speed": 0.8501485586166382
+          },
+          {
+            "stick_speed": 0.046860333532094955,
+            "root_speed": 0.2904229760169983,
+            "relative_support_speed": 0.31121212244033813,
+            "counterbalanced_speed": 0.599837601184845,
+            "physical_sum_speed": 0.046860333532094955,
+            "swing_speed": 1.9562181234359741,
+            "body_speed": 1.1683261394500732
+          },
+          {
+            "stick_speed": 0.09115628153085709,
+            "root_speed": 0.21992096304893494,
+            "relative_support_speed": 0.23610123991966248,
+            "counterbalanced_speed": 0.44200262427330017,
+            "physical_sum_speed": 0.09115628153085709,
+            "swing_speed": 2.6541526317596436,
+            "body_speed": 0.8345081806182861
+          },
+          {
+            "stick_speed": 0.07487916946411133,
+            "root_speed": 0.16903917491436005,
+            "relative_support_speed": 0.1855037659406662,
+            "counterbalanced_speed": 0.34570223093032837,
+            "physical_sum_speed": 0.07487916946411133,
+            "swing_speed": 0.9939469695091248,
+            "body_speed": 0.2718070447444916
+          }
+        ]
+      }
+    }
+  }
+}
