@@ -1,0 +1,506 @@
+[
+  {
+    "model": "ema_10000",
+    "context": "native_mar0_reverse0",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": 0.002616115099890126,
+      "K": 0.009212240180633963,
+      "H": 0.0055781405557529615,
+      "pred": -0.011719548480385228
+    },
+    "endpoint_median_change": 0.0005271779373288155,
+    "derivative_median_change": 3.146986893403603e-05
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar0_reverse0",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.0017710709060441698,
+      "K": 0.0022206125592354603,
+      "H": 0.00031808498516737276,
+      "pred": -0.002142366037918563
+    },
+    "endpoint_median_change": 0.00625421479344368,
+    "derivative_median_change": 0.005638303052793437
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar0_reverse0",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.011785542256031817,
+      "K": -0.05547273155616088,
+      "H": -0.005964666649090561,
+      "pred": -0.009339133878726005
+    },
+    "endpoint_median_change": 0.0009639710187911987,
+    "derivative_median_change": -0.0025042090487931
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar0_reverse25",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": 0.002616115099890126,
+      "K": 0.009212240180633963,
+      "H": 0.0055781405557529615,
+      "pred": -0.0036894512910247896
+    },
+    "endpoint_median_change": 0.0013931654393672943,
+    "derivative_median_change": 0.0002002670439330003
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar0_reverse25",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.0017710709060441698,
+      "K": 0.0022206125592354603,
+      "H": 0.00031808498516737276,
+      "pred": -0.001389143081041465
+    },
+    "endpoint_median_change": -0.003293924033641815,
+    "derivative_median_change": -0.0018062554443322434
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar0_reverse25",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.011785542256031817,
+      "K": -0.05547273155616088,
+      "H": -0.005964666649090561,
+      "pred": -0.0024014598029168128
+    },
+    "endpoint_median_change": -0.004684343934059143,
+    "derivative_median_change": -0.0009074658017901062
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar9_reverse0",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": 0.002616115099890126,
+      "K": 0.009212240180633963,
+      "H": -0.0025145149767526447,
+      "pred": 0.0013880047052449032
+    },
+    "endpoint_median_change": 0.00023623649030923843,
+    "derivative_median_change": -9.61446958549319e-06
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar9_reverse0",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.0017710709060441698,
+      "K": 0.0022206125592354603,
+      "H": -0.0017821042081811811,
+      "pred": 0.0023727335806617623
+    },
+    "endpoint_median_change": 0.008357375860214233,
+    "derivative_median_change": 0.00867215904193667
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar9_reverse0",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.011785542256031817,
+      "K": -0.05547273155616088,
+      "H": -0.007086842527200678,
+      "pred": 0.00013731415821187322
+    },
+    "endpoint_median_change": -0.003164723515510559,
+    "derivative_median_change": -0.002973163468792208
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar9_reverse25",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": 0.002616115099890126,
+      "K": 0.009212240180633963,
+      "H": -0.0025145149767526447,
+      "pred": 0.0010229978494298128
+    },
+    "endpoint_median_change": 0.000299675390124321,
+    "derivative_median_change": 3.3180011569846214e-05
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar9_reverse25",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.0017710709060441698,
+      "K": 0.0022206125592354603,
+      "H": -0.0017821042081811811,
+      "pred": 0.0018150515323919294
+    },
+    "endpoint_median_change": 0.0062406063079833984,
+    "derivative_median_change": 0.006465530991124738
+  },
+  {
+    "model": "ema_10000",
+    "context": "native_mar9_reverse25",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.011785542256031817,
+      "K": -0.05547273155616088,
+      "H": -0.007086842527200678,
+      "pred": -0.0001855942476156323
+    },
+    "endpoint_median_change": -0.0024395734071731567,
+    "derivative_median_change": -0.002574443786740131
+  },
+  {
+    "model": "ema_10000",
+    "context": "teacher_q25_all_masked",
+    "metric": "height",
+    "n": 25,
+    "stage_median_change": {
+      "E": 0.001849867203345179,
+      "K": 0.010655792310396872,
+      "H": 0.013722651813939408,
+      "pred": 0.007010854606922185
+    },
+    "endpoint_median_change": 0.0023649148643016815,
+    "derivative_median_change": 0.0017186148199786703
+  },
+  {
+    "model": "ema_10000",
+    "context": "teacher_q25_all_masked",
+    "metric": "speed",
+    "n": 3,
+    "stage_median_change": {
+      "E": 0.00025733986905437933,
+      "K": 0.0002733408662956849,
+      "H": 0.00031808498516737276,
+      "pred": 0.0014449221669582102
+    },
+    "endpoint_median_change": 0.006609246134757996,
+    "derivative_median_change": 0.008419345237837612
+  },
+  {
+    "model": "ema_10000",
+    "context": "teacher_q25_all_masked",
+    "metric": "pitch",
+    "n": 7,
+    "stage_median_change": {
+      "E": -0.013201135851868911,
+      "K": -0.04775060610113316,
+      "H": -0.005036895401717211,
+      "pred": -6.971604930564382e-05
+    },
+    "endpoint_median_change": -0.00577700138092041,
+    "derivative_median_change": -0.0021204152451868383
+  },
+  {
+    "model": "ema_10000",
+    "context": "teacher_q49_all_masked",
+    "metric": "height",
+    "n": 26,
+    "stage_median_change": {
+      "E": 0.002232991055527128,
+      "K": 0.01066453358622152,
+      "H": 0.014226754614631113,
+      "pred": -0.012077856951693668
+    },
+    "endpoint_median_change": 0.00039764633402228355,
+    "derivative_median_change": 0.0003745775203718297
+  },
+  {
+    "model": "ema_10000",
+    "context": "teacher_q49_all_masked",
+    "metric": "speed",
+    "n": 3,
+    "stage_median_change": {
+      "E": 0.00025733986905437933,
+      "K": 0.0002733408662956849,
+      "H": 0.00031808498516737276,
+      "pred": -0.002907598588865551
+    },
+    "endpoint_median_change": 0.005272269248962402,
+    "derivative_median_change": 0.004710264428266362
+  },
+  {
+    "model": "ema_10000",
+    "context": "teacher_q49_all_masked",
+    "metric": "pitch",
+    "n": 8,
+    "stage_median_change": {
+      "E": -0.013390371529938772,
+      "K": -0.048755347482836,
+      "H": -0.005576371355930405,
+      "pred": -0.0075542237002931435
+    },
+    "endpoint_median_change": -0.00222189724445343,
+    "derivative_median_change": -0.002781052736673461
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar0_reverse0",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": -0.008713697146150917,
+      "K": -0.05784296726105892,
+      "H": -0.03833227229351514,
+      "pred": -0.03357774820827719
+    },
+    "endpoint_median_change": -0.004972055088728666,
+    "derivative_median_change": -0.0017788752045644124
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar0_reverse0",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.017723828635420324,
+      "K": 0.01907707024926139,
+      "H": -0.0075033048894530534,
+      "pred": -0.00481704762607206
+    },
+    "endpoint_median_change": -0.003739692270755768,
+    "derivative_median_change": -0.012644175331054993
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar0_reverse0",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.008937736510563288,
+      "K": -0.07411520881236987,
+      "H": -0.01759963975618238,
+      "pred": -0.01604270760631125
+    },
+    "endpoint_median_change": -0.010582491755485535,
+    "derivative_median_change": -0.006775895290471763
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar0_reverse25",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": -0.008713697146150917,
+      "K": -0.05784296726105892,
+      "H": -0.03833227229351514,
+      "pred": -0.011289725263997252
+    },
+    "endpoint_median_change": -0.0022743940353393555,
+    "derivative_median_change": -0.0007722229911996138
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar0_reverse25",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.017723828635420324,
+      "K": 0.01907707024926139,
+      "H": -0.0075033048894530534,
+      "pred": -0.002338453733586829
+    },
+    "endpoint_median_change": -0.004282832145690918,
+    "derivative_median_change": -0.004350187953703118
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar0_reverse25",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.008937736510563288,
+      "K": -0.07411520881236987,
+      "H": -0.01759963975618238,
+      "pred": -0.0036352704097429795
+    },
+    "endpoint_median_change": -0.008170410990715027,
+    "derivative_median_change": -0.003487695655073118
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar9_reverse0",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": -0.008713697146150917,
+      "K": -0.05784296726105892,
+      "H": -0.014050051992875668,
+      "pred": -0.0030457923462839614
+    },
+    "endpoint_median_change": -0.0005733906291425228,
+    "derivative_median_change": -0.000706060326985291
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar9_reverse0",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.017723828635420324,
+      "K": 0.01907707024926139,
+      "H": -0.0016521348560221338,
+      "pred": 0.0008151932794203845
+    },
+    "endpoint_median_change": 0.0013158917427062988,
+    "derivative_median_change": 0.0026799859966297177
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar9_reverse0",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.008937736510563288,
+      "K": -0.07411520881236987,
+      "H": -0.014302139837478293,
+      "pred": -0.003576558570317456
+    },
+    "endpoint_median_change": -0.008551269769668579,
+    "derivative_median_change": -0.0077441059225036146
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar9_reverse25",
+    "metric": "height",
+    "n": 12,
+    "stage_median_change": {
+      "E": -0.008713697146150917,
+      "K": -0.05784296726105892,
+      "H": -0.014050051992875668,
+      "pred": -0.003304101417644821
+    },
+    "endpoint_median_change": -0.00027224887162446976,
+    "derivative_median_change": -0.0004388073471720386
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar9_reverse25",
+    "metric": "speed",
+    "n": 1,
+    "stage_median_change": {
+      "E": 0.017723828635420324,
+      "K": 0.01907707024926139,
+      "H": -0.0016521348560221338,
+      "pred": 0.00015096050151003435
+    },
+    "endpoint_median_change": 0.0017020553350448608,
+    "derivative_median_change": 0.002939718909023068
+  },
+  {
+    "model": "J3_reference",
+    "context": "native_mar9_reverse25",
+    "metric": "pitch",
+    "n": 4,
+    "stage_median_change": {
+      "E": -0.008937736510563288,
+      "K": -0.07411520881236987,
+      "H": -0.014302139837478293,
+      "pred": -0.0027044519391459985
+    },
+    "endpoint_median_change": -0.005990892648696899,
+    "derivative_median_change": -0.006875124827964494
+  },
+  {
+    "model": "J3_reference",
+    "context": "teacher_q25_all_masked",
+    "metric": "height",
+    "n": 25,
+    "stage_median_change": {
+      "E": -0.007238113523026807,
+      "K": -0.043140328586179,
+      "H": -0.0340758117627818,
+      "pred": -0.0048838123297697475
+    },
+    "endpoint_median_change": -0.0007252730429172516,
+    "derivative_median_change": -0.001162861159854269
+  },
+  {
+    "model": "J3_reference",
+    "context": "teacher_q25_all_masked",
+    "metric": "speed",
+    "n": 2,
+    "stage_median_change": {
+      "E": 0.02231880812996344,
+      "K": 0.02287763276829899,
+      "H": -0.005097198857384515,
+      "pred": 0.003643566679516646
+    },
+    "endpoint_median_change": -0.013027667999267578,
+    "derivative_median_change": -0.007820258698581835
+  },
+  {
+    "model": "J3_reference",
+    "context": "teacher_q25_all_masked",
+    "metric": "pitch",
+    "n": 7,
+    "stage_median_change": {
+      "E": -0.007487364674481606,
+      "K": -0.04245039531101821,
+      "H": -0.015353402512912988,
+      "pred": -0.001490861153953214
+    },
+    "endpoint_median_change": -0.009245365858078003,
+    "derivative_median_change": -0.0030590459078538067
+  },
+  {
+    "model": "J3_reference",
+    "context": "teacher_q49_all_masked",
+    "metric": "height",
+    "n": 26,
+    "stage_median_change": {
+      "E": -0.007238130694911152,
+      "K": -0.04407367231407047,
+      "H": -0.03527219654151445,
+      "pred": -0.04744677937786548
+    },
+    "endpoint_median_change": -0.004928471054881811,
+    "derivative_median_change": -0.0018619693504361872
+  },
+  {
+    "model": "J3_reference",
+    "context": "teacher_q49_all_masked",
+    "metric": "speed",
+    "n": 3,
+    "stage_median_change": {
+      "E": 0.0184376430355489,
+      "K": 0.020726342811341184,
+      "H": -0.0075033048894530534,
+      "pred": -0.004963468835425939
+    },
+    "endpoint_median_change": -0.002783738076686859,
+    "derivative_median_change": -0.011578464308582058
+  },
+  {
+    "model": "J3_reference",
+    "context": "teacher_q49_all_masked",
+    "metric": "pitch",
+    "n": 7,
+    "stage_median_change": {
+      "E": -0.007487364674481606,
+      "K": -0.04245039531101821,
+      "H": -0.015353402512912988,
+      "pred": -0.017295874045952134
+    },
+    "endpoint_median_change": -0.010350465774536133,
+    "derivative_median_change": -0.008793960673901379
+  }
+]

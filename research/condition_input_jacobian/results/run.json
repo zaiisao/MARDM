@@ -1,0 +1,129 @@
+{
+  "args": {
+    "repo": ".",
+    "device": "cuda:0",
+    "output": "research/condition_input_jacobian/results",
+    "count": 8,
+    "native_count": 4,
+    "models": "ema_0,ema_10000,J3_reference",
+    "epsilon": 0.02,
+    "self_test": false
+  },
+  "commit": "1b5b8acbdde1b6d5f2a7a67400bdbcb205948b10",
+  "manifest": {
+    "ema_0": {
+      "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_00000.pt",
+      "bytes": 1226655159,
+      "sha256": "9c1bd2c5d44ec6f8ad72c2e29ec8a7ddb9cee2ad58338e3ee9f1976b157b2c79"
+    },
+    "ema_10000": {
+      "path": "/disk3/jaehoon/full_dataset_contact_diffusion_recovery_20261221/step_10000.pt",
+      "bytes": 1226655159,
+      "sha256": "ea2e4e2d2f64f53d8f810984f5c78890cfa331291af6cc13b2009f994312a607"
+    },
+    "J3_reference": {
+      "path": "/disk4/jaehoon/physmard_contact_likelihood_recovery_20261217/J3/checkpoint_001000.pt",
+      "bytes": 1879121029,
+      "sha256": "5f4dfad3710ceb1d841b3ba9fac80ee7cbf349c3d1ae6a1deb0117445adfbcb5"
+    }
+  },
+  "panel": [
+    {
+      "index": 0,
+      "source": "006972",
+      "mid": "006972",
+      "entry": [
+        527,
+        38235,
+        0,
+        184
+      ],
+      "caption": "a man is walking around backwards whilst his hands are together in front of him"
+    },
+    {
+      "index": 3,
+      "source": "005441",
+      "mid": "M005441",
+      "entry": [
+        587,
+        20386,
+        0,
+        110
+      ],
+      "caption": "the man is jogging on the spot"
+    },
+    {
+      "index": 6,
+      "source": "013937",
+      "mid": "M013937",
+      "entry": [
+        1111,
+        38921,
+        0,
+        84
+      ],
+      "caption": "a person standing and jumps to the left side."
+    },
+    {
+      "index": 9,
+      "source": "007645",
+      "mid": "007645",
+      "entry": [
+        252,
+        37491,
+        0,
+        59
+      ],
+      "caption": "the person is standing with his arms straight out."
+    },
+    {
+      "index": 12,
+      "source": "001742",
+      "mid": "001742",
+      "entry": [
+        35,
+        36893,
+        0,
+        99
+      ],
+      "caption": "a person kicks with their right leg, does a jig with both feet, and slides forward and kicks with each foot."
+    },
+    {
+      "index": 15,
+      "source": "004513",
+      "mid": "004513",
+      "entry": [
+        68,
+        36986,
+        0,
+        107
+      ],
+      "caption": "a man moves fowards and staggers to the left side  and then moves fowards making a s shape."
+    },
+    {
+      "index": 1,
+      "source": "013093",
+      "mid": "013093",
+      "entry": [
+        419,
+        37946,
+        0,
+        120
+      ],
+      "caption": "a man walks forward four steps, bends his knees and spreads his arms wide, straightens his legs and brings his hands together, takes one step to the left, then exits to the right."
+    },
+    {
+      "index": 4,
+      "source": "009207",
+      "mid": "M009207",
+      "entry": [
+        1087,
+        38215,
+        0,
+        55
+      ],
+      "caption": "a person runs forwards quickly."
+    }
+  ],
+  "note": "Frozen Arm C plans, original group seeds; native single-source replay. No claim of full-rollout Jacobian. Units m, m/s, rad."
+}
