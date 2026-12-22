@@ -20,28 +20,33 @@ class DiffMLPs_DDPM(nn.Module):
             num_res_blocks=depth,
         )
 
-        self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine")
-        self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine")
+        self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine", predict_xstart=True)
+        self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine", predict_xstart=True)
 
-    def forward(self, target, z, mask=None):
+    def forward(self, target, z, mask=None, condition=None):
         t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
-        model_kwargs = dict(c=z)
-        loss_dict = self.train_diffusion.training_losses(self.net, target, t, model_kwargs)
-        loss = loss_dict["loss"]
+        model_kwargs = dict(c=z, contact=condition)
+        x_t = self.train_diffusion.q_sample(target, t)
+        terms = self.train_diffusion._vb_terms_bpd(
+            self.net, target, x_t, t, clip_denoised=False, model_kwargs=model_kwargs
+        )
+        loss = terms["output"] * math.log(2.0) * target.shape[-1] * self.train_diffusion.num_timesteps
+        prediction = terms["pred_xstart"]
         if mask is not None:
-            loss = (loss * mask).sum() / mask.sum()
-        return loss.mean()
+            loss = loss[mask]
+            prediction = prediction[mask]
+        return loss, prediction
 
-    def sample(self, z, temperature=1.0, cfg=1.0):
+    def sample(self, z, condition=None, temperature=1.0, cfg=1.0):
         device = z.device
         if not cfg == 1.0:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
             noise = torch.cat([noise, noise], dim=0)
-            model_kwargs = dict(c=z, cfg_scale=cfg)
+            model_kwargs = dict(c=z, contact=condition, cfg_scale=cfg)
             sample_fn = self.net.forward_with_cfg
         else:
             noise = torch.randn(z.shape[0], self.in_channels).to(device)
-            model_kwargs = dict(c=z)
+            model_kwargs = dict(c=z, contact=condition)
             sample_fn = self.net.forward
 
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
@@ -229,6 +234,7 @@ class SimpleMLPAdaLN(nn.Module):
 
         self.time_embed = TimestepEmbedder(model_channels)
         self.cond_embed = nn.Linear(z_channels, model_channels)
+        self.contact_embed = nn.Linear(68, model_channels, bias=False)
 
         self.input_proj = nn.Linear(in_channels, model_channels)
 
@@ -266,7 +272,7 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.constant_(self.final_layer.linear.weight, 0)
         nn.init.constant_(self.final_layer.linear.bias, 0)
 
-    def forward(self, x, t, c):
+    def forward(self, x, t, c, contact=None, cfg_scale=None):
         """
         Apply the model to an input batch.
         :param x: an [N x C x ...] Tensor of inputs.
@@ -277,6 +283,8 @@ class SimpleMLPAdaLN(nn.Module):
         x = self.input_proj(x)
         t = self.time_embed(t)
         c = self.cond_embed(c)
+        if contact is not None:
+            c = c + self.contact_embed(contact)
 
         y = t + c
 
@@ -289,12 +297,12 @@ class SimpleMLPAdaLN(nn.Module):
 
         return self.final_layer(x, y)
 
-    def forward_with_cfg(self, x, t, c, cfg_scale):
+    def forward_with_cfg(self, x, t, c, contact=None, cfg_scale=1.0):
         half = x[: len(x) // 2]
         combined = torch.cat([half, half], dim=0)
-        model_out = self.forward(combined, t, c)
-        eps, rest = model_out[:, :self.in_channels], model_out[:, self.in_channels:]
-        cond_eps, uncond_eps = torch.split(eps, len(eps) // 2, dim=0)
-        half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)
-        eps = torch.cat([half_eps, half_eps], dim=0)
-        return torch.cat([eps, rest], dim=1)
+        if contact is not None:
+            contact = torch.cat((contact[:len(half)], torch.zeros_like(contact[:len(half)])), dim=0)
+        model_out = self.forward(combined, t, c, contact)
+        cond, uncond = model_out.chunk(2, dim=0)
+        guided = uncond + cfg_scale * (cond - uncond)
+        return torch.cat((guided, guided), dim=0)

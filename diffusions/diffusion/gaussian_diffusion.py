@@ -705,8 +705,10 @@ class GaussianDiffusion:
         )
         kl = mean_flat(kl) / np.log(2.0)
 
-        decoder_nll = -discretized_gaussian_log_likelihood(
-            x_start, means=out["mean"], log_scales=0.5 * out["log_variance"]
+        # Latents are continuous. Use the Gaussian density at the decoder step.
+        decoder_nll = 0.5 * (
+            math.log(2.0 * math.pi) + out["log_variance"]
+            + (x_start - out["mean"]).pow(2) * th.exp(-out["log_variance"])
         )
         assert decoder_nll.shape == x_start.shape
         decoder_nll = mean_flat(decoder_nll) / np.log(2.0)

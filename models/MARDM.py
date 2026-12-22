@@ -124,7 +124,7 @@ class MARDM(nn.Module):
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
 
-    def forward_loss(self, latents, y, m_lens):
+    def forward_loss(self, latents, y, m_lens, geometry, contact_states):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -162,16 +162,38 @@ class MARDM(nn.Module):
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
         z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
+        token_contact = contact_states[:, :, :l * 4].reshape(b, 2, l, 4).permute(0, 2, 1, 3)
+        token_contact = F.one_hot(token_contact.long(), num_classes=7).reshape(b, l, 56).float()
+        token_condition = torch.cat((token_contact, geometry[:, None, :].expand(-1, l, -1)), dim=-1)
+        token_condition = token_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
+        visible_target = target.clone()
         target = target.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
-        mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
-        target = target[mask]
-        z = z[mask]
-        loss = self.DiffMLPs(z=z, target=target)
+        recon_losses = []
+        predicted_tokens = []
+        per_replica_mask = mask.reshape(b * l)
+        for replica in range(self.diffmlps_batch_mul):
+            start = replica * b * l
+            stop = start + b * l
+            token_loss, prediction = self.DiffMLPs(
+                z=z[start:stop][per_replica_mask], target=target[start:stop][per_replica_mask],
+                condition=token_condition[start:stop][per_replica_mask]
+            )
+            token_loss_grid = target.new_zeros((b * l,))
+            token_loss_grid[per_replica_mask] = token_loss
+            token_loss_grid = token_loss_grid.reshape(b, l)
+            recon_losses.append(token_loss_grid.sum(dim=1).mean())
+            predicted_tokens.append(prediction)
+        recon_loss = torch.stack(recon_losses).mean()
+        predictions = torch.stack(predicted_tokens)
+        prediction_grid = target.new_zeros((self.diffmlps_batch_mul, b * l, d))
+        prediction_grid[mask.reshape(1, b * l).expand(self.diffmlps_batch_mul, -1)] = predictions.reshape(-1, d)
+        prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
+        prediction_grid = torch.where(mask[None, ..., None], prediction_grid, visible_target[None])
+        prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
+        return recon_loss, prediction_grid
 
-        return loss
-
-    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
+    def forward_with_CFG(self, latents, cond_vector, padding_mask, geometry, contact_states, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -189,7 +211,13 @@ class MARDM(nn.Module):
             mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1)
+        token_contact = contact_states[:, :, :l * 4].reshape(b, 2, l, 4).permute(0, 2, 1, 3)
+        token_contact = F.one_hot(token_contact.long(), num_classes=7).reshape(b, l, 56).float()
+        token_condition = torch.cat((token_contact, geometry[:, None, :].expand(-1, l, -1)), dim=-1)
+        token_condition = token_condition.reshape(b * l, -1)[mask.reshape(-1)] if mask is not None else token_condition.reshape(b * l, -1)
+        if do_cfg:
+            token_condition = torch.cat((token_condition, token_condition), dim=0)
+        output = self.DiffMLPs.sample(mixed_logits, condition=token_condition, temperature=temperature, cfg=cfg if do_cfg else 1)
         if do_cfg:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
@@ -208,6 +236,8 @@ class MARDM(nn.Module):
                  m_lens,
                  timesteps: int,
                  cond_scale: int,
+                 geometry,
+                 contact_states,
                  temperature=1,
                  force_mask=False,
                  hard_pseudo_reorder=False
@@ -241,6 +271,7 @@ class MARDM(nn.Module):
 
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+                                                  geometry=geometry, contact_states=contact_states,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
@@ -261,6 +292,8 @@ class MARDM(nn.Module):
              force_mask=False,
              edit_mask=None,
              padding_mask=None,
+             geometry=None,
+             contact_states=None,
              hard_pseudo_reorder=False,
              ):
 
@@ -311,6 +344,7 @@ class MARDM(nn.Module):
                 continue
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(latents.shape[0], latents.shape[1], 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+                                                  geometry=geometry, contact_states=contact_states,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder, temperature=temperature)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
