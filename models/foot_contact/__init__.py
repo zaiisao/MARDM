@@ -1,1 +1,3 @@
-from .frozen_armc import FrozenArmC
+from .contact_model import ContactModel
+
+__all__ = ["ContactModel"]

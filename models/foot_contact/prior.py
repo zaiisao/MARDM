@@ -1,46 +1,41 @@
-"""Text- and geometry-conditioned contact Markov prior."""
+"""Text- and geometry-conditioned seven-state contact prior."""
+import math
+
 import torch
 from torch import nn
 from torch.nn import functional as F
 
 
-def weak_path_counts(paths, lengths, num_states=7):
-    """Return add-one initial and transition counts from valid weak-state paths."""
-    initial = torch.ones(num_states, dtype=torch.float64)
-    transition = torch.ones(num_states, num_states, dtype=torch.float64)
-    for path, length in zip(paths, lengths):
-        valid = torch.as_tensor(path)[:int(length)].to(dtype=torch.long, device="cpu")
-        if not len(valid):
-            continue
-        initial[valid[0]] += 1
-        if len(valid) > 1:
-            flat = valid[:-1] * num_states + valid[1:]
-            transition += torch.bincount(flat, minlength=num_states * num_states).reshape(
-                num_states, num_states
-            )
-    return initial, transition
-
-
-def weak_path_log_counts(paths, lengths, num_states=7):
-    """Add-one normalized initial/transition log probabilities from valid paths."""
-    initial, transition = weak_path_counts(paths, lengths, num_states)
-    return initial.log().log_softmax(dim=0), transition.log().log_softmax(dim=1)
-
-
-def marginal_distillation_loss(teacher_node, teacher_edge, student_init,
-                               student_edge, lengths):
-    """Expected negative log prior under detached teacher node/edge marginals."""
-    gamma, xi = teacher_node.detach(), teacher_edge.detach()
-    valid_edges = torch.arange(xi.shape[1], device=lengths.device)[None] < (
-        lengths[:, None] - 1
+def _sinusoidal_positions(frames, dimensions, device, dtype):
+    positions = torch.arange(frames, device=device, dtype=dtype).unsqueeze(1)
+    frequencies = torch.exp(
+        torch.arange(0, dimensions, 2, device=device, dtype=dtype)
+        * (-math.log(10000.0) / dimensions)
     )
-    initial_nll = -(gamma[:, 0] * student_init).sum(-1)
-    transition_nll = -(xi * student_edge).sum((-1, -2))
-    return (initial_nll + (transition_nll * valid_edges).sum(-1)).mean()
+    angles = positions * frequencies
+    encoding = torch.zeros(frames, dimensions, device=device, dtype=dtype)
+    encoding[:, 0::2] = torch.sin(angles)
+    encoding[:, 1::2] = torch.cos(angles[:, : encoding[:, 1::2].shape[1]])
+    return encoding
 
 
-class ContactMarkovPrior(nn.Module):
-    """Text+geometry time-varying Markov prior of Eq. (127), shared across feet."""
+def _factor_log_probs(logits):
+    region = F.log_softmax(logits[..., :3], dim=-1)
+    zero = torch.zeros_like(logits[..., :1])
+    flat = F.log_softmax(torch.cat((zero, logits[..., 3:4]), dim=-1), dim=-1)
+    anterior = F.log_softmax(torch.cat((zero, logits[..., 4:7]), dim=-1), dim=-1)
+    return torch.cat(
+        (
+            region[..., :1],
+            region[..., 1:2] + flat,
+            region[..., 2:3] + anterior,
+        ),
+        dim=-1,
+    )
+
+
+class ContactPrior(nn.Module):
+    """Factorized time-varying prior over the seven contact states."""
     def __init__(self, text_dim=512, hidden=256, heads=8, layers=4, max_frames=196):
         super().__init__()
         self.geometry_projection = nn.Linear(6, hidden)
@@ -57,6 +52,31 @@ class ContactMarkovPrior(nn.Module):
         h = self.text_projection(text) + self.geometry_projection(geometry) + self.side_embedding(sides)
         h = h[:, None].expand(-1, frames, -1)
         h = self.encoder(h + _sinusoidal_positions(frames, h.shape[-1], h.device, h.dtype)[None])
-        init_logits = self.init_head(h[:, 0])
+        initial = _factor_log_probs(self.init_head(h[:, 0]))
         edge_logits = self.edge_head(h[:, 1:]).view(len(h), frames - 1, 7, 7)
-        return F.log_softmax(init_logits, -1), F.log_softmax(edge_logits, -1)
+        return initial, _factor_log_probs(edge_logits)
+
+
+def contact_prior_for_lengths(prior, text, geometry, sides, frames, lengths):
+    """Evaluate each sequence at its valid length and pad transition scores."""
+    lengths = torch.as_tensor(lengths, device=text.device, dtype=torch.long)
+    if lengths.shape != (len(text),) or (lengths < 1).any() or (lengths > frames).any():
+        raise ValueError("invalid contact lengths")
+    if len(text) == 0:
+        raise ValueError("empty contact batch")
+    if bool((lengths == frames).all()):
+        return prior(text, geometry, sides, frames)
+
+    initial = edge = None
+    for length in lengths.unique().tolist():
+        indices = (lengths == length).nonzero(as_tuple=True)[0]
+        group_initial, group_edge = prior(
+            text[indices], geometry[indices], sides[indices], length
+        )
+        if initial is None:
+            initial = group_initial.new_empty((len(text), 7))
+            edge = group_edge.new_zeros((len(text), frames - 1, 7, 7))
+        initial = initial.index_copy(0, indices, group_initial)
+        padded_edge = F.pad(group_edge, (0, 0, 0, 0, 0, frames - length))
+        edge = edge.index_copy(0, indices, padded_edge)
+    return initial, edge

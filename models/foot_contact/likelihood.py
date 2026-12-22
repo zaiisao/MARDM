@@ -4,17 +4,19 @@ from torch import nn
 from torch.nn import functional as F
 from torch.distributions import Normal
 
-from .geometry import FPS, foot_frame, flat_ankle_to_toe_angle, support_point_positions
-from .semantics import SLIDE, STICK, classify_contact_transitions
+from .geometry import (
+    FPS,
+    SLIDE,
+    STICK,
+    classify_contact_transitions,
+    flat_ankle_to_toe_angle,
+    foot_frame,
+    support_point_positions,
+)
 
 
 class PhysicalObservationLikelihoodMixin:
-    """Root-level likelihood parameters and methods for checkpoint-compatible integration.
-
-    A posterior can inherit this mixin and call
-    ``_init_physical_observation_likelihood()`` after ``nn.Module.__init__``.
-    The parameters then keep their original root-level state-dict names.
-    """
+    """Likelihood parameters and methods with checkpoint-compatible root names."""
 
     def _init_physical_observation_likelihood(self):
         self.raw_air_mean = nn.Parameter(torch.tensor(-2.25))
@@ -88,11 +90,3 @@ class PhysicalObservationLikelihoodMixin:
         frame = frame * valid[:, :, None]
         edge_ll = edge_ll * (torch.arange(t - 1, device=ankle.device)[None, :, None, None] + 1 < lengths[:, None, None, None])
         return frame, edge_ll
-
-
-class PhysicalObservationLikelihood(nn.Module, PhysicalObservationLikelihoodMixin):
-    """Standalone likelihood module; parameter names remain unprefixed in its state dict."""
-
-    def __init__(self):
-        super().__init__()
-        self._init_physical_observation_likelihood()
