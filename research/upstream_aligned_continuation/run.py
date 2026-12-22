@@ -113,7 +113,7 @@ def preflight(s):
         b=s.prepare(batches[idx],13407+j)
         total,terms=s.loss(b,1.)
         keys=('reconstruction','height','pitch','velocity','penetration','physical')
-        losses={k:float(terms[k].detach()) for k in keys}
+        losses={k:float(terms[k].detach()) if k in terms else None for k in keys}
         norms={}
         for k in keys:
             gs=torch.autograd.grad(terms[k],params,retain_graph=True,allow_unused=True)
@@ -197,7 +197,7 @@ def train(s,coef,device):
         opt.step()
         with torch.no_grad():
             torch._foreach_mul_(ema,.999);torch._foreach_add_(ema,[p.detach() for p in params],alpha=.001)
-        row=dict(step=step,gradient_norm=float(gn),**{k:float(terms[k].detach()) for k in
+        row=dict(step=step,gradient_norm=float(gn),**{k:float(terms[k].detach()) if k in terms else None for k in
             ('reconstruction','height','pitch','velocity','penetration','physical')})
         with (OUT/'results'/'train_log.jsonl').open('a') as f:f.write(json.dumps(row,allow_nan=False)+'\n')
         del b,total,terms
