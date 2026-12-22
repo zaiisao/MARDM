@@ -1,0 +1,32 @@
+[
+  {
+    "file": "velocity_00025.pt",
+    "sha256": "7237d097b5a282f07fd1f8afdbbbbfca0c299352374539b2e9da37bdd9ebb334",
+    "contents": "velocity projection only",
+    "base": "research/oracle_root_velocity_training/results/checkpoint_manifest.json"
+  },
+  {
+    "file": "velocity_00100.pt",
+    "sha256": "f548e059e5186d71d5ee6d54d84ba20aa63a939d8cef794b4a6df708981ff8af",
+    "contents": "velocity projection only",
+    "base": "research/oracle_root_velocity_training/results/checkpoint_manifest.json"
+  },
+  {
+    "file": "velocity_00250.pt",
+    "sha256": "03f41a1f8f1c3c86ac90954de1228858d7123e61b67e4391af3bcd8fd12c946f",
+    "contents": "velocity projection only",
+    "base": "research/oracle_root_velocity_training/results/checkpoint_manifest.json"
+  },
+  {
+    "file": "velocity_00500.pt",
+    "sha256": "653b048bf58a4628583b3e72aecf181731c43f0ef2d7148eee84772a636ae12f",
+    "contents": "velocity projection only",
+    "base": "research/oracle_root_velocity_training/results/checkpoint_manifest.json"
+  },
+  {
+    "file": "velocity_01000.pt",
+    "sha256": "58e9b62d4b191ed26a5389f455e04be54b0da844d49a711d7824d5f4b7eb8c25",
+    "contents": "velocity projection only",
+    "base": "research/oracle_root_velocity_training/results/checkpoint_manifest.json"
+  }
+]

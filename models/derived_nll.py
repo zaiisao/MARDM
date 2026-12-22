@@ -9,14 +9,15 @@ from models.canonical_objective import generation_regularizers
 
 
 def derived_nll(model, latents, captions, lengths, geometry, states, *,
-                decoder, mean, std, scales):
+                decoder, mean, std, scales, root_velocity=None):
     native, predictions, mask, valid, diffusion = MARDM.forward_loss(
         model, latents, captions, lengths, geometry=geometry, contact_states=states,
-        return_prediction=True, return_vlb=True)
+        return_prediction=True, return_vlb=True,
+        **({"root_velocity": root_velocity} if root_velocity is not None else {}))
     # State/geometry/scales are fixed evidence; no second prediction or resampling.
     rows = [generation_regularizers(model.decoder_time_major(decoder(p)),
                 lengths=lengths * 4, mean=mean, std=std, geometry=geometry.detach(),
-                states=states, scales=scales, sequence_sums=True)
+                states=states, scales=scales, sequence_sums=True, root_velocity=root_velocity)
             for p in predictions.unbind(0)]
     # Independent scalar Gaussian virtual observations at zero: half the
     # squared standardized residual, summed over each clip. Horizontal

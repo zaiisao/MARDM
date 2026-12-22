@@ -1,0 +1,37 @@
+{
+  "base": {
+    "path": "/disk3/jaehoon/oracle_root_velocity_training_20261222/step_00025.pt",
+    "sha256": "2e10517803e49640851d210ba98aedb211fd323a07642a568e92f3391c4d60d4",
+    "step": 25,
+    "config": "/disk3/jaehoon/oracle_root_velocity_training_20261222/config.json",
+    "base": "f0d364bf9afc26f7aa1c0fa256e4fa98e54e5df7"
+  },
+  "branch": "research/complete-root-velocity-oracle",
+  "velocity": "world root x/z difference / 0.05, destination indexed; v[0]=0",
+  "adaptation": {
+    "updates": 250,
+    "lr": 0.0002,
+    "trainable": "velocity_embed.weight only",
+    "batch": 16,
+    "clip": 1.0,
+    "seed_base": 53000,
+    "offset": 2000
+  },
+  "continuation": {
+    "updates": 25,
+    "lr": 2e-05,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "weight_decay": 0.0,
+    "clip": 1.0,
+    "ema": 0.999,
+    "offset": 2964,
+    "seed_base": 13407
+  },
+  "physical": "original derived independent Gaussian, coefficient 1, enforced horizontal translation",
+  "caveat": "Externally enforced decoded root differs from latent reconstruction target; not an exact conditional ELBO.",
+  "device": "cuda:2",
+  "gate": "See conditioning.py; must pass before either continuation."
+}

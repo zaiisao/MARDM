@@ -1,0 +1,104 @@
+{
+  "0": [
+    {
+      "start": 0,
+      "reconstruction": -23804.40625,
+      "native_mse": 0.0025442137848585844
+    },
+    {
+      "start": 20,
+      "reconstruction": -5420.50341796875,
+      "native_mse": 0.003347372403368354
+    },
+    {
+      "start": 40,
+      "reconstruction": 408.441650390625,
+      "native_mse": 0.006191899999976158
+    }
+  ],
+  "25": [
+    {
+      "start": 0,
+      "reconstruction": -23806.1015625,
+      "native_mse": 0.002543803071603179
+    },
+    {
+      "start": 20,
+      "reconstruction": -5421.05224609375,
+      "native_mse": 0.0033469763584434986
+    },
+    {
+      "start": 40,
+      "reconstruction": 412.199951171875,
+      "native_mse": 0.006191722117364407
+    }
+  ],
+  "100": [
+    {
+      "start": 0,
+      "reconstruction": -23807.939453125,
+      "native_mse": 0.002542310394346714
+    },
+    {
+      "start": 20,
+      "reconstruction": -5421.5,
+      "native_mse": 0.0033472836948931217
+    },
+    {
+      "start": 40,
+      "reconstruction": 415.7265625,
+      "native_mse": 0.006192093249410391
+    }
+  ],
+  "250": [
+    {
+      "start": 0,
+      "reconstruction": -23817.189453125,
+      "native_mse": 0.0025447788648307323
+    },
+    {
+      "start": 20,
+      "reconstruction": -5422.033203125,
+      "native_mse": 0.0033480217680335045
+    },
+    {
+      "start": 40,
+      "reconstruction": 423.859130859375,
+      "native_mse": 0.006192544940859079
+    }
+  ],
+  "500": [
+    {
+      "start": 0,
+      "reconstruction": -23822.3203125,
+      "native_mse": 0.002541445894166827
+    },
+    {
+      "start": 20,
+      "reconstruction": -5423.66943359375,
+      "native_mse": 0.0033485835883766413
+    },
+    {
+      "start": 40,
+      "reconstruction": 418.864501953125,
+      "native_mse": 0.006192279048264027
+    }
+  ],
+  "1000": [
+    {
+      "start": 0,
+      "reconstruction": -23834.92578125,
+      "native_mse": 0.002541310852393508
+    },
+    {
+      "start": 20,
+      "reconstruction": -5417.2109375,
+      "native_mse": 0.0033499905839562416
+    },
+    {
+      "start": 40,
+      "reconstruction": 415.2392578125,
+      "native_mse": 0.006192754488438368
+    }
+  ]
+}

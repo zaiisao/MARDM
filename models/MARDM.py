@@ -183,10 +183,18 @@ class MARDM(nn.Module):
             raise ValueError('direct-only conditioning requires geometry and an enabled diffusion projection')
         self.direct_only_contact = True
 
-    def direct_contact(self, states, padding_mask):
+    def direct_contact(self, states, padding_mask, root_velocity=None):
         if states is None or getattr(self.DiffMLPs.net, 'contact_embed', None) is None:
+            if root_velocity is not None:
+                raise ValueError('root velocity requires direct contact conditioning')
             return None
-        return ordered_contact_features(states, ~padding_mask)
+        contact = ordered_contact_features(states, ~padding_mask)
+        if root_velocity is None:
+            return contact
+        from models.root_velocity_oracle import ordered_velocity
+        if self.DiffMLPs.net.velocity_embed is None:
+            raise ValueError('root velocity projection is not enabled')
+        return torch.cat((contact, ordered_velocity(root_velocity, ~padding_mask)), dim=-1)
 
     def contact_tokens(self, geometry, contact_states, padding_mask):
         if geometry is None and contact_states is None:
@@ -233,7 +241,7 @@ class MARDM(nn.Module):
     def forward_loss(self, latents, y, m_lens, *, geometry=None, contact_states=None,
                      conditioning_demanding_probability=0.0,
                      diffusion_objective='native', return_diagnostics=False,
-                     return_prediction=False, return_vlb=False):
+                     return_prediction=False, return_vlb=False, root_velocity=None):
         if return_vlb and not return_prediction:
             raise ValueError("VLB requires prediction capture")
         if return_prediction and (diffusion_objective != 'native'
@@ -289,9 +297,9 @@ class MARDM(nn.Module):
         sequence_ids = sequence_ids.repeat(self.diffmlps_batch_mul)[mask]
         target = target[mask]
         z = z[mask]
-        direct = self.direct_contact(contact_states, ~non_pad_mask)
+        direct = self.direct_contact(contact_states, ~non_pad_mask, root_velocity)
         if direct is not None:
-            direct = direct.reshape(b*l, 56).repeat(self.diffmlps_batch_mul, 1)[mask]
+            direct = direct.reshape(b*l, direct.shape[-1]).repeat(self.diffmlps_batch_mul, 1)[mask]
         if diffusion_objective == 'nelbo':
             if not isinstance(self.DiffMLPs, DiffMLPs_DDPM):
                 raise ValueError('NELBO requires DDPM')
@@ -369,7 +377,7 @@ class MARDM(nn.Module):
         if direct_s is not None:
             if do_cfg:
                 direct_s = torch.cat([direct_s, direct_s], dim=0)
-            direct_s = direct_s.reshape(b*l, 56)
+            direct_s = direct_s.reshape(b*l, direct_s.shape[-1])
             if mask is not None:
                 direct_s = direct_s[mask2.reshape(-1)]
         output = self.DiffMLPs.sample(mixed_logits, temperature=temperature, cfg=cfg if do_cfg else 1,
@@ -399,6 +407,7 @@ class MARDM(nn.Module):
                  contact_states=None,
                  contact_sampler=None,
                  initial_priorities=None,
+                 root_velocity=None,
                  ):
         device = next(self.parameters()).device
         l = max(m_lens)
@@ -420,7 +429,7 @@ class MARDM(nn.Module):
                 cond_vector, m_lens, 4 * l
             )
         contact = self.contact_tokens(geometry, contact_states, padding_mask)
-        direct_s = self.direct_contact(contact_states, padding_mask)
+        direct_s = self.direct_contact(contact_states, padding_mask, root_velocity)
 
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(b, l, self.ae_dim).to(device),
                           self.mask_latent.repeat(b, l, 1))

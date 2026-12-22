@@ -1,0 +1,440 @@
+{
+  "rows": [
+    {
+      "source": "010390",
+      "caption": "a person slowly walked by making the circle",
+      "correct_minus_zero_relative_change_cm_s": 3.846693754196167,
+      "response_projection": -0.0004523457502473399,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 82.86424255371094,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 84.06661987304688
+        },
+        "zero": {
+          "relative_error_cm_s": 83.06831359863281,
+          "change_from_correct_cm_s": 3.846693754196167,
+          "oracle_stick_cm_s": 84.26876831054688
+        },
+        "half": {
+          "relative_error_cm_s": 82.95133972167969,
+          "change_from_correct_cm_s": 1.8804898262023926,
+          "oracle_stick_cm_s": 84.15340423583984
+        },
+        "increased": {
+          "relative_error_cm_s": 82.7853775024414,
+          "change_from_correct_cm_s": 1.8367301225662231,
+          "oracle_stick_cm_s": 83.98689270019531
+        },
+        "shifted": {
+          "relative_error_cm_s": 82.3907470703125,
+          "change_from_correct_cm_s": 5.727497577667236,
+          "oracle_stick_cm_s": 83.61074829101562
+        }
+      }
+    },
+    {
+      "source": "011754",
+      "caption": "a person walks as they rub their hands together.",
+      "correct_minus_zero_relative_change_cm_s": 1.5737804174423218,
+      "response_projection": 0.008831463471843846,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 63.72447204589844,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 63.07875442504883
+        },
+        "zero": {
+          "relative_error_cm_s": 63.808502197265625,
+          "change_from_correct_cm_s": 1.5737804174423218,
+          "oracle_stick_cm_s": 63.1741828918457
+        },
+        "half": {
+          "relative_error_cm_s": 63.77681350708008,
+          "change_from_correct_cm_s": 0.8144676685333252,
+          "oracle_stick_cm_s": 63.13713836669922
+        },
+        "increased": {
+          "relative_error_cm_s": 63.657371520996094,
+          "change_from_correct_cm_s": 0.8151364326477051,
+          "oracle_stick_cm_s": 63.005489349365234
+        },
+        "shifted": {
+          "relative_error_cm_s": 63.8315544128418,
+          "change_from_correct_cm_s": 2.538810968399048,
+          "oracle_stick_cm_s": 63.20331573486328
+        }
+      }
+    },
+    {
+      "source": "011576",
+      "caption": "a person walks forward, then rapidly moves to the right, as though hit by something.",
+      "correct_minus_zero_relative_change_cm_s": 9.039156913757324,
+      "response_projection": 0.05614192281364616,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 52.905128479003906,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 52.77007293701172
+        },
+        "zero": {
+          "relative_error_cm_s": 54.681861877441406,
+          "change_from_correct_cm_s": 9.039156913757324,
+          "oracle_stick_cm_s": 54.471927642822266
+        },
+        "half": {
+          "relative_error_cm_s": 53.83176040649414,
+          "change_from_correct_cm_s": 4.383172035217285,
+          "oracle_stick_cm_s": 53.668914794921875
+        },
+        "increased": {
+          "relative_error_cm_s": 52.10535430908203,
+          "change_from_correct_cm_s": 4.785538673400879,
+          "oracle_stick_cm_s": 52.00061798095703
+        },
+        "shifted": {
+          "relative_error_cm_s": 53.06996536254883,
+          "change_from_correct_cm_s": 1.9427992105484009,
+          "oracle_stick_cm_s": 52.932525634765625
+        }
+      }
+    },
+    {
+      "source": "012998",
+      "caption": "a person walks right and then turns around and walks back.",
+      "correct_minus_zero_relative_change_cm_s": 9.045503616333008,
+      "response_projection": 0.005512167810036273,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 77.91850280761719,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 78.16513061523438
+        },
+        "zero": {
+          "relative_error_cm_s": 77.99443054199219,
+          "change_from_correct_cm_s": 9.045503616333008,
+          "oracle_stick_cm_s": 78.21763610839844
+        },
+        "half": {
+          "relative_error_cm_s": 78.01892852783203,
+          "change_from_correct_cm_s": 5.198397636413574,
+          "oracle_stick_cm_s": 78.25330352783203
+        },
+        "increased": {
+          "relative_error_cm_s": 77.53668212890625,
+          "change_from_correct_cm_s": 7.018025875091553,
+          "oracle_stick_cm_s": 77.79558563232422
+        },
+        "shifted": {
+          "relative_error_cm_s": 78.12725830078125,
+          "change_from_correct_cm_s": 3.9400155544281006,
+          "oracle_stick_cm_s": 78.37315368652344
+        }
+      }
+    },
+    {
+      "source": "014280",
+      "caption": "a person jumping up with both knees high to their chest",
+      "correct_minus_zero_relative_change_cm_s": 0.2749839723110199,
+      "response_projection": 0.005518375772262619,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 46.54424285888672,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 46.054283142089844
+        },
+        "zero": {
+          "relative_error_cm_s": 46.49010467529297,
+          "change_from_correct_cm_s": 0.2749839723110199,
+          "oracle_stick_cm_s": 46.003082275390625
+        },
+        "half": {
+          "relative_error_cm_s": 46.502010345458984,
+          "change_from_correct_cm_s": 0.16382403671741486,
+          "oracle_stick_cm_s": 46.01456832885742
+        },
+        "increased": {
+          "relative_error_cm_s": 46.55897903442383,
+          "change_from_correct_cm_s": 0.16220103204250336,
+          "oracle_stick_cm_s": 46.068458557128906
+        },
+        "shifted": {
+          "relative_error_cm_s": 46.45305633544922,
+          "change_from_correct_cm_s": 0.5383168458938599,
+          "oracle_stick_cm_s": 45.96336364746094
+        }
+      }
+    },
+    {
+      "source": "005573",
+      "caption": "a man kicks and jumps around as if he is practicing karate.",
+      "correct_minus_zero_relative_change_cm_s": 16.72294807434082,
+      "response_projection": 0.025779722468958023,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 95.38643646240234,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 96.01750183105469
+        },
+        "zero": {
+          "relative_error_cm_s": 92.88273620605469,
+          "change_from_correct_cm_s": 16.72294807434082,
+          "oracle_stick_cm_s": 93.51960754394531
+        },
+        "half": {
+          "relative_error_cm_s": 94.123291015625,
+          "change_from_correct_cm_s": 5.8299455642700195,
+          "oracle_stick_cm_s": 94.76087188720703
+        },
+        "increased": {
+          "relative_error_cm_s": 96.34014129638672,
+          "change_from_correct_cm_s": 4.122201442718506,
+          "oracle_stick_cm_s": 96.96417236328125
+        },
+        "shifted": {
+          "relative_error_cm_s": 93.29731750488281,
+          "change_from_correct_cm_s": 13.966645240783691,
+          "oracle_stick_cm_s": 93.94871520996094
+        }
+      }
+    },
+    {
+      "source": "009058",
+      "caption": "a man jumps in a full counter clockwise circle.",
+      "correct_minus_zero_relative_change_cm_s": 0.8742610812187195,
+      "response_projection": -0.008226394506468188,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 30.189777374267578,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 30.347537994384766
+        },
+        "zero": {
+          "relative_error_cm_s": 30.006235122680664,
+          "change_from_correct_cm_s": 0.8742610812187195,
+          "oracle_stick_cm_s": 30.16318702697754
+        },
+        "half": {
+          "relative_error_cm_s": 30.098169326782227,
+          "change_from_correct_cm_s": 0.43541887402534485,
+          "oracle_stick_cm_s": 30.25539207458496
+        },
+        "increased": {
+          "relative_error_cm_s": 30.282676696777344,
+          "change_from_correct_cm_s": 0.42888933420181274,
+          "oracle_stick_cm_s": 30.441049575805664
+        },
+        "shifted": {
+          "relative_error_cm_s": 30.50229263305664,
+          "change_from_correct_cm_s": 1.331027865409851,
+          "oracle_stick_cm_s": 30.629030227661133
+        }
+      }
+    },
+    {
+      "source": "012718",
+      "caption": "a person jumps backwards and has to steady themselves.",
+      "correct_minus_zero_relative_change_cm_s": 1.8352770805358887,
+      "response_projection": 0.00631496116004893,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 33.66544723510742,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 33.866355895996094
+        },
+        "zero": {
+          "relative_error_cm_s": 33.615909576416016,
+          "change_from_correct_cm_s": 1.8352770805358887,
+          "oracle_stick_cm_s": 33.834991455078125
+        },
+        "half": {
+          "relative_error_cm_s": 33.65287399291992,
+          "change_from_correct_cm_s": 0.9486551284790039,
+          "oracle_stick_cm_s": 33.862892150878906
+        },
+        "increased": {
+          "relative_error_cm_s": 33.723148345947266,
+          "change_from_correct_cm_s": 0.9322217702865601,
+          "oracle_stick_cm_s": 33.915245056152344
+        },
+        "shifted": {
+          "relative_error_cm_s": 33.29622268676758,
+          "change_from_correct_cm_s": 2.262519121170044,
+          "oracle_stick_cm_s": 33.45492935180664
+        }
+      }
+    },
+    {
+      "source": "011910",
+      "caption": "a person folds their arms",
+      "correct_minus_zero_relative_change_cm_s": 0.061827875673770905,
+      "response_projection": 0.0011453985623780362,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 6.677814483642578,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 6.586914539337158
+        },
+        "zero": {
+          "relative_error_cm_s": 6.67962121963501,
+          "change_from_correct_cm_s": 0.061827875673770905,
+          "oracle_stick_cm_s": 6.589550018310547
+        },
+        "half": {
+          "relative_error_cm_s": 6.678623676300049,
+          "change_from_correct_cm_s": 0.056896258145570755,
+          "oracle_stick_cm_s": 6.58709192276001
+        },
+        "increased": {
+          "relative_error_cm_s": 6.675569534301758,
+          "change_from_correct_cm_s": 0.0556490384042263,
+          "oracle_stick_cm_s": 6.584156513214111
+        },
+        "shifted": {
+          "relative_error_cm_s": 6.678394317626953,
+          "change_from_correct_cm_s": 0.07122089713811874,
+          "oracle_stick_cm_s": 6.589101314544678
+        }
+      }
+    },
+    {
+      "source": "014078",
+      "caption": "a person on land is teaching the motions used to swim breast stroke.",
+      "correct_minus_zero_relative_change_cm_s": 0.8911938667297363,
+      "response_projection": -0.053086359873990234,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 35.139007568359375,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 33.6284294128418
+        },
+        "zero": {
+          "relative_error_cm_s": 35.17620086669922,
+          "change_from_correct_cm_s": 0.8911938667297363,
+          "oracle_stick_cm_s": 33.625370025634766
+        },
+        "half": {
+          "relative_error_cm_s": 35.12564468383789,
+          "change_from_correct_cm_s": 0.44247591495513916,
+          "oracle_stick_cm_s": 33.59395980834961
+        },
+        "increased": {
+          "relative_error_cm_s": 35.14231872558594,
+          "change_from_correct_cm_s": 0.444972425699234,
+          "oracle_stick_cm_s": 33.64356994628906
+        },
+        "shifted": {
+          "relative_error_cm_s": 35.30984115600586,
+          "change_from_correct_cm_s": 2.032471179962158,
+          "oracle_stick_cm_s": 33.91275405883789
+        }
+      }
+    },
+    {
+      "source": "007791",
+      "caption": "a person is pushed by an unseen force, before they recover.",
+      "correct_minus_zero_relative_change_cm_s": 0.5205836892127991,
+      "response_projection": 0.010365501644115108,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 21.108440399169922,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 21.269428253173828
+        },
+        "zero": {
+          "relative_error_cm_s": 21.16992950439453,
+          "change_from_correct_cm_s": 0.5205836892127991,
+          "oracle_stick_cm_s": 21.328214645385742
+        },
+        "half": {
+          "relative_error_cm_s": 21.136219024658203,
+          "change_from_correct_cm_s": 0.26646971702575684,
+          "oracle_stick_cm_s": 21.29654312133789
+        },
+        "increased": {
+          "relative_error_cm_s": 21.074689865112305,
+          "change_from_correct_cm_s": 0.2623935341835022,
+          "oracle_stick_cm_s": 21.23699378967285
+        },
+        "shifted": {
+          "relative_error_cm_s": 21.221040725708008,
+          "change_from_correct_cm_s": 0.8545963764190674,
+          "oracle_stick_cm_s": 21.365591049194336
+        }
+      }
+    },
+    {
+      "source": "003776",
+      "caption": "a person uses their right arm to swing a tennis racket.",
+      "correct_minus_zero_relative_change_cm_s": 0.32316333055496216,
+      "response_projection": 0.008065185142316602,
+      "variants": {
+        "correct": {
+          "relative_error_cm_s": 33.532432556152344,
+          "change_from_correct_cm_s": 0.0,
+          "oracle_stick_cm_s": 33.56958770751953
+        },
+        "zero": {
+          "relative_error_cm_s": 33.58311462402344,
+          "change_from_correct_cm_s": 0.32316333055496216,
+          "oracle_stick_cm_s": 33.62153244018555
+        },
+        "half": {
+          "relative_error_cm_s": 33.538978576660156,
+          "change_from_correct_cm_s": 0.172109454870224,
+          "oracle_stick_cm_s": 33.5765380859375
+        },
+        "increased": {
+          "relative_error_cm_s": 33.484901428222656,
+          "change_from_correct_cm_s": 0.1662253439426422,
+          "oracle_stick_cm_s": 33.521488189697266
+        },
+        "shifted": {
+          "relative_error_cm_s": 33.615745544433594,
+          "change_from_correct_cm_s": 0.5051574110984802,
+          "oracle_stick_cm_s": 33.653564453125
+        }
+      }
+    }
+  ],
+  "relative_error_advantage_cm_s": {
+    "zero": {
+      "mean": -0.041582067807515465,
+      "ci95": [
+        -0.6069025337696075,
+        0.4487195074558258
+      ]
+    },
+    "half": {
+      "mean": -0.018441001574198406,
+      "ci95": [
+        -0.3053937196731567,
+        0.23294933636983228
+      ]
+    },
+    "increased": {
+      "mean": -0.024061203002929688,
+      "ci95": [
+        -0.2292328159014384,
+        0.20092422167460086
+      ]
+    },
+    "shifted": {
+      "mean": -0.15520906448364258,
+      "ci95": [
+        -0.5559046427408855,
+        0.11505490541458128
+      ]
+    }
+  },
+  "response_projection": {
+    "mean": 0.005492466559574988,
+    "ci95": [
+      -0.008301925259765908,
+      0.01846178937558567
+    ]
+  },
+  "passed": false,
+  "gate": "Correct vs zero relative-error improvement CI lower > 0, correct vs shifted mean improvement > 0, and projection of correct-minus-zero relative velocity onto negative GT root velocity CI lower > 0.",
+  "scope": "12 fixed panel sources at archive batch starts 0,20,40; fixed plans and sampler noise."
+}

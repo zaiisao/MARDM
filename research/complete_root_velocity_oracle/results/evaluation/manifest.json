@@ -1,0 +1,7 @@
+{
+  "device": "cuda:2",
+  "velocity_checkpoint": "/disk3/jaehoon/complete_root_velocity_oracle_20261222/velocity_01000.pt",
+  "sha256": "58e9b62d4b191ed26a5389f455e04be54b0da844d49a711d7824d5f4b7eb8c25",
+  "physics_training": false,
+  "reason": "Conditioning gate failed at 1000 reconstruction-only updates"
+}

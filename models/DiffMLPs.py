@@ -347,6 +347,7 @@ class SimpleMLPAdaLN(nn.Module):
         self.time_embed = TimestepEmbedder(model_channels)
         self.cond_embed = nn.Linear(z_channels, model_channels)
         self.contact_embed = None
+        self.velocity_embed = None
 
         self.input_proj = nn.Linear(in_channels, model_channels)
 
@@ -391,6 +392,13 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.zeros_(self.contact_embed.weight)
         return self.contact_embed
 
+    def enable_root_velocity(self):
+        if self.velocity_embed is not None:
+            raise RuntimeError("root velocity projection already enabled")
+        self.velocity_embed = nn.Linear(8, self.model_channels, bias=False).to(self.cond_embed.weight)
+        nn.init.zeros_(self.velocity_embed.weight)
+        return self.velocity_embed
+
     def forward(self, x, t, c, s=None):
         """
         Apply the model to an input batch.
@@ -407,7 +415,12 @@ class SimpleMLPAdaLN(nn.Module):
         if s is not None:
             if self.contact_embed is None:
                 raise ValueError("direct contact projection is not enabled")
-            y = y + self.contact_embed(s)
+            if s.shape[-1] == 64:
+                if self.velocity_embed is None:
+                    raise ValueError("root velocity projection is not enabled")
+                y = y + self.contact_embed(s[..., :56]) + self.velocity_embed(s[..., 56:])
+            else:
+                y = y + self.contact_embed(s)
 
         if self.grad_checkpointing and not torch.jit.is_scripting():
             for block in self.res_blocks:

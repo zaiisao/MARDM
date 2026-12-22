@@ -1,0 +1,629 @@
+{
+  "rows": [
+    {
+      "source": "010390",
+      "native": {
+        "state_boundaries": 53,
+        "selection_jump_mean_cm": 2.8517813682556152,
+        "selection_jump_max_cm": 8.829106330871582
+      },
+      "enforced": {
+        "state_boundaries": 53,
+        "selection_jump_mean_cm": 2.8517813682556152,
+        "selection_jump_max_cm": 8.829108238220215
+      }
+    },
+    {
+      "source": "011754",
+      "native": {
+        "state_boundaries": 42,
+        "selection_jump_mean_cm": 0.9979644417762756,
+        "selection_jump_max_cm": 8.558385848999023
+      },
+      "enforced": {
+        "state_boundaries": 42,
+        "selection_jump_mean_cm": 0.99796462059021,
+        "selection_jump_max_cm": 8.55838680267334
+      }
+    },
+    {
+      "source": "011576",
+      "native": {
+        "state_boundaries": 55,
+        "selection_jump_mean_cm": 2.1665382385253906,
+        "selection_jump_max_cm": 8.783883094787598
+      },
+      "enforced": {
+        "state_boundaries": 55,
+        "selection_jump_mean_cm": 2.1665384769439697,
+        "selection_jump_max_cm": 8.783882141113281
+      }
+    },
+    {
+      "source": "012998",
+      "native": {
+        "state_boundaries": 105,
+        "selection_jump_mean_cm": 1.4031521081924438,
+        "selection_jump_max_cm": 8.92715072631836
+      },
+      "enforced": {
+        "state_boundaries": 105,
+        "selection_jump_mean_cm": 1.4031522274017334,
+        "selection_jump_max_cm": 8.927152633666992
+      }
+    },
+    {
+      "source": "002589",
+      "native": {
+        "state_boundaries": 5,
+        "selection_jump_mean_cm": 1.5922516584396362,
+        "selection_jump_max_cm": 7.961258411407471
+      },
+      "enforced": {
+        "state_boundaries": 5,
+        "selection_jump_mean_cm": 1.5922517776489258,
+        "selection_jump_max_cm": 7.961258888244629
+      }
+    },
+    {
+      "source": "006574",
+      "native": {
+        "state_boundaries": 76,
+        "selection_jump_mean_cm": 2.517263412475586,
+        "selection_jump_max_cm": 12.83138370513916
+      },
+      "enforced": {
+        "state_boundaries": 76,
+        "selection_jump_mean_cm": 2.5172629356384277,
+        "selection_jump_max_cm": 12.83138370513916
+      }
+    },
+    {
+      "source": "014146",
+      "native": {
+        "state_boundaries": 44,
+        "selection_jump_mean_cm": 1.5276943445205688,
+        "selection_jump_max_cm": 8.893190383911133
+      },
+      "enforced": {
+        "state_boundaries": 44,
+        "selection_jump_mean_cm": 1.5276942253112793,
+        "selection_jump_max_cm": 8.89319133758545
+      }
+    },
+    {
+      "source": "000730",
+      "native": {
+        "state_boundaries": 12,
+        "selection_jump_mean_cm": 1.3708035945892334,
+        "selection_jump_max_cm": 8.309945106506348
+      },
+      "enforced": {
+        "state_boundaries": 12,
+        "selection_jump_mean_cm": 1.3708035945892334,
+        "selection_jump_max_cm": 8.309945106506348
+      }
+    },
+    {
+      "source": "004387",
+      "native": {
+        "state_boundaries": 30,
+        "selection_jump_mean_cm": 2.2154438495635986,
+        "selection_jump_max_cm": 8.812285423278809
+      },
+      "enforced": {
+        "state_boundaries": 30,
+        "selection_jump_mean_cm": 2.2154440879821777,
+        "selection_jump_max_cm": 8.812287330627441
+      }
+    },
+    {
+      "source": "007960",
+      "native": {
+        "state_boundaries": 8,
+        "selection_jump_mean_cm": 2.1634836196899414,
+        "selection_jump_max_cm": 8.878785133361816
+      },
+      "enforced": {
+        "state_boundaries": 8,
+        "selection_jump_mean_cm": 2.1634840965270996,
+        "selection_jump_max_cm": 8.878779411315918
+      }
+    },
+    {
+      "source": "005359",
+      "native": {
+        "state_boundaries": 49,
+        "selection_jump_mean_cm": 5.138514995574951,
+        "selection_jump_max_cm": 8.969766616821289
+      },
+      "enforced": {
+        "state_boundaries": 49,
+        "selection_jump_mean_cm": 5.138514995574951,
+        "selection_jump_max_cm": 8.969768524169922
+      }
+    },
+    {
+      "source": "005961",
+      "native": {
+        "state_boundaries": 25,
+        "selection_jump_mean_cm": 2.6691064834594727,
+        "selection_jump_max_cm": 8.753499984741211
+      },
+      "enforced": {
+        "state_boundaries": 25,
+        "selection_jump_mean_cm": 2.669106960296631,
+        "selection_jump_max_cm": 8.753499031066895
+      }
+    },
+    {
+      "source": "005358",
+      "native": {
+        "state_boundaries": 11,
+        "selection_jump_mean_cm": 7.584444999694824,
+        "selection_jump_max_cm": 9.019566535949707
+      },
+      "enforced": {
+        "state_boundaries": 11,
+        "selection_jump_mean_cm": 7.584444999694824,
+        "selection_jump_max_cm": 9.019564628601074
+      }
+    },
+    {
+      "source": "008748",
+      "native": {
+        "state_boundaries": 7,
+        "selection_jump_mean_cm": 2.3332085609436035,
+        "selection_jump_max_cm": 8.311267852783203
+      },
+      "enforced": {
+        "state_boundaries": 7,
+        "selection_jump_mean_cm": 2.3332085609436035,
+        "selection_jump_max_cm": 8.311267852783203
+      }
+    },
+    {
+      "source": "011008",
+      "native": {
+        "state_boundaries": 30,
+        "selection_jump_mean_cm": 2.869734764099121,
+        "selection_jump_max_cm": 8.972900390625
+      },
+      "enforced": {
+        "state_boundaries": 30,
+        "selection_jump_mean_cm": 2.8697352409362793,
+        "selection_jump_max_cm": 8.972891807556152
+      }
+    },
+    {
+      "source": "000814",
+      "native": {
+        "state_boundaries": 25,
+        "selection_jump_mean_cm": 3.4157872200012207,
+        "selection_jump_max_cm": 8.833600997924805
+      },
+      "enforced": {
+        "state_boundaries": 25,
+        "selection_jump_mean_cm": 3.4157867431640625,
+        "selection_jump_max_cm": 8.833602905273438
+      }
+    },
+    {
+      "source": "014437",
+      "native": {
+        "state_boundaries": 9,
+        "selection_jump_mean_cm": 5.807188987731934,
+        "selection_jump_max_cm": 9.219602584838867
+      },
+      "enforced": {
+        "state_boundaries": 9,
+        "selection_jump_mean_cm": 5.807188987731934,
+        "selection_jump_max_cm": 9.219602584838867
+      }
+    },
+    {
+      "source": "014047",
+      "native": {
+        "state_boundaries": 15,
+        "selection_jump_mean_cm": 4.4492716789245605,
+        "selection_jump_max_cm": 8.664609909057617
+      },
+      "enforced": {
+        "state_boundaries": 15,
+        "selection_jump_mean_cm": 4.4492716789245605,
+        "selection_jump_max_cm": 8.664609909057617
+      }
+    },
+    {
+      "source": "008576",
+      "native": {
+        "state_boundaries": 7,
+        "selection_jump_mean_cm": 7.4026618003845215,
+        "selection_jump_max_cm": 8.939118385314941
+      },
+      "enforced": {
+        "state_boundaries": 7,
+        "selection_jump_mean_cm": 7.4026618003845215,
+        "selection_jump_max_cm": 8.939119338989258
+      }
+    },
+    {
+      "source": "008511",
+      "native": {
+        "state_boundaries": 39,
+        "selection_jump_mean_cm": 6.137960433959961,
+        "selection_jump_max_cm": 9.032319068908691
+      },
+      "enforced": {
+        "state_boundaries": 39,
+        "selection_jump_mean_cm": 6.137960433959961,
+        "selection_jump_max_cm": 9.032319068908691
+      }
+    },
+    {
+      "source": "014280",
+      "native": {
+        "state_boundaries": 14,
+        "selection_jump_mean_cm": 4.267405033111572,
+        "selection_jump_max_cm": 8.9091215133667
+      },
+      "enforced": {
+        "state_boundaries": 14,
+        "selection_jump_mean_cm": 4.267404556274414,
+        "selection_jump_max_cm": 8.9091215133667
+      }
+    },
+    {
+      "source": "005573",
+      "native": {
+        "state_boundaries": 102,
+        "selection_jump_mean_cm": 2.7384767532348633,
+        "selection_jump_max_cm": 9.049298286437988
+      },
+      "enforced": {
+        "state_boundaries": 102,
+        "selection_jump_mean_cm": 2.7384767532348633,
+        "selection_jump_max_cm": 9.049298286437988
+      }
+    },
+    {
+      "source": "009058",
+      "native": {
+        "state_boundaries": 28,
+        "selection_jump_mean_cm": 0.6204628348350525,
+        "selection_jump_max_cm": 8.839431762695312
+      },
+      "enforced": {
+        "state_boundaries": 28,
+        "selection_jump_mean_cm": 0.6204627156257629,
+        "selection_jump_max_cm": 8.839428901672363
+      }
+    },
+    {
+      "source": "012718",
+      "native": {
+        "state_boundaries": 15,
+        "selection_jump_mean_cm": 2.2747113704681396,
+        "selection_jump_max_cm": 8.68945026397705
+      },
+      "enforced": {
+        "state_boundaries": 15,
+        "selection_jump_mean_cm": 2.2747116088867188,
+        "selection_jump_max_cm": 8.689453125
+      }
+    },
+    {
+      "source": "012193",
+      "native": {
+        "state_boundaries": 41,
+        "selection_jump_mean_cm": 1.4162864685058594,
+        "selection_jump_max_cm": 9.577046394348145
+      },
+      "enforced": {
+        "state_boundaries": 41,
+        "selection_jump_mean_cm": 1.416286587715149,
+        "selection_jump_max_cm": 9.577048301696777
+      }
+    },
+    {
+      "source": "012471",
+      "native": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      },
+      "enforced": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      }
+    },
+    {
+      "source": "004792",
+      "native": {
+        "state_boundaries": 22,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      },
+      "enforced": {
+        "state_boundaries": 22,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      }
+    },
+    {
+      "source": "003113",
+      "native": {
+        "state_boundaries": 2,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      },
+      "enforced": {
+        "state_boundaries": 2,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      }
+    },
+    {
+      "source": "001212",
+      "native": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      },
+      "enforced": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      }
+    },
+    {
+      "source": "001735",
+      "native": {
+        "state_boundaries": 43,
+        "selection_jump_mean_cm": 1.1714773178100586,
+        "selection_jump_max_cm": 8.907861709594727
+      },
+      "enforced": {
+        "state_boundaries": 43,
+        "selection_jump_mean_cm": 1.1714774370193481,
+        "selection_jump_max_cm": 8.907861709594727
+      }
+    },
+    {
+      "source": "006149",
+      "native": {
+        "state_boundaries": 57,
+        "selection_jump_mean_cm": 1.3469904661178589,
+        "selection_jump_max_cm": 8.775071144104004
+      },
+      "enforced": {
+        "state_boundaries": 57,
+        "selection_jump_mean_cm": 1.3469904661178589,
+        "selection_jump_max_cm": 8.775069236755371
+      }
+    },
+    {
+      "source": "004801",
+      "native": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      },
+      "enforced": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      }
+    },
+    {
+      "source": "009165",
+      "native": {
+        "state_boundaries": 74,
+        "selection_jump_mean_cm": 1.4910436868667603,
+        "selection_jump_max_cm": 8.874574661254883
+      },
+      "enforced": {
+        "state_boundaries": 74,
+        "selection_jump_mean_cm": 1.4910439252853394,
+        "selection_jump_max_cm": 8.874574661254883
+      }
+    },
+    {
+      "source": "007635",
+      "native": {
+        "state_boundaries": 48,
+        "selection_jump_mean_cm": 1.7921509742736816,
+        "selection_jump_max_cm": 9.256415367126465
+      },
+      "enforced": {
+        "state_boundaries": 48,
+        "selection_jump_mean_cm": 1.7921512126922607,
+        "selection_jump_max_cm": 9.256415367126465
+      }
+    },
+    {
+      "source": "003488",
+      "native": {
+        "state_boundaries": 43,
+        "selection_jump_mean_cm": 1.7980111837387085,
+        "selection_jump_max_cm": 9.768477439880371
+      },
+      "enforced": {
+        "state_boundaries": 43,
+        "selection_jump_mean_cm": 1.798011064529419,
+        "selection_jump_max_cm": 9.76848030090332
+      }
+    },
+    {
+      "source": "013171",
+      "native": {
+        "state_boundaries": 34,
+        "selection_jump_mean_cm": 1.7631438970565796,
+        "selection_jump_max_cm": 9.079240798950195
+      },
+      "enforced": {
+        "state_boundaries": 34,
+        "selection_jump_mean_cm": 1.7631438970565796,
+        "selection_jump_max_cm": 9.079238891601562
+      }
+    },
+    {
+      "source": "007654",
+      "native": {
+        "state_boundaries": 38,
+        "selection_jump_mean_cm": 1.3097518682479858,
+        "selection_jump_max_cm": 8.642145156860352
+      },
+      "enforced": {
+        "state_boundaries": 38,
+        "selection_jump_mean_cm": 1.3097517490386963,
+        "selection_jump_max_cm": 8.642139434814453
+      }
+    },
+    {
+      "source": "006974",
+      "native": {
+        "state_boundaries": 19,
+        "selection_jump_mean_cm": 0.4576738774776459,
+        "selection_jump_max_cm": 8.69580364227295
+      },
+      "enforced": {
+        "state_boundaries": 19,
+        "selection_jump_mean_cm": 0.4576738774776459,
+        "selection_jump_max_cm": 8.69580364227295
+      }
+    },
+    {
+      "source": "003315",
+      "native": {
+        "state_boundaries": 48,
+        "selection_jump_mean_cm": 2.214231252670288,
+        "selection_jump_max_cm": 8.886120796203613
+      },
+      "enforced": {
+        "state_boundaries": 48,
+        "selection_jump_mean_cm": 2.214231491088867,
+        "selection_jump_max_cm": 8.886117935180664
+      }
+    },
+    {
+      "source": "013143",
+      "native": {
+        "state_boundaries": 81,
+        "selection_jump_mean_cm": 2.693446636199951,
+        "selection_jump_max_cm": 9.036434173583984
+      },
+      "enforced": {
+        "state_boundaries": 81,
+        "selection_jump_mean_cm": 2.693446397781372,
+        "selection_jump_max_cm": 9.036431312561035
+      }
+    },
+    {
+      "source": "011910",
+      "native": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      },
+      "enforced": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      }
+    },
+    {
+      "source": "014078",
+      "native": {
+        "state_boundaries": 18,
+        "selection_jump_mean_cm": 4.394867897033691,
+        "selection_jump_max_cm": 9.308950424194336
+      },
+      "enforced": {
+        "state_boundaries": 18,
+        "selection_jump_mean_cm": 4.394866943359375,
+        "selection_jump_max_cm": 9.308953285217285
+      }
+    },
+    {
+      "source": "007791",
+      "native": {
+        "state_boundaries": 4,
+        "selection_jump_mean_cm": 4.313485145568848,
+        "selection_jump_max_cm": 8.717487335205078
+      },
+      "enforced": {
+        "state_boundaries": 4,
+        "selection_jump_mean_cm": 4.313485145568848,
+        "selection_jump_max_cm": 8.717486381530762
+      }
+    },
+    {
+      "source": "003776",
+      "native": {
+        "state_boundaries": 24,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      },
+      "enforced": {
+        "state_boundaries": 24,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      }
+    },
+    {
+      "source": "009913",
+      "native": {
+        "state_boundaries": 39,
+        "selection_jump_mean_cm": 0.6498904228210449,
+        "selection_jump_max_cm": 8.627910614013672
+      },
+      "enforced": {
+        "state_boundaries": 39,
+        "selection_jump_mean_cm": 0.6498904228210449,
+        "selection_jump_max_cm": 8.627911567687988
+      }
+    },
+    {
+      "source": "006012",
+      "native": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      },
+      "enforced": {
+        "state_boundaries": 0,
+        "selection_jump_mean_cm": null,
+        "selection_jump_max_cm": null
+      }
+    },
+    {
+      "source": "012713",
+      "native": {
+        "state_boundaries": 11,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      },
+      "enforced": {
+        "state_boundaries": 11,
+        "selection_jump_mean_cm": 0.0,
+        "selection_jump_max_cm": 0.0
+      }
+    },
+    {
+      "source": "007751",
+      "native": {
+        "state_boundaries": 31,
+        "selection_jump_mean_cm": 2.789710760116577,
+        "selection_jump_max_cm": 9.372440338134766
+      },
+      "enforced": {
+        "state_boundaries": 31,
+        "selection_jump_mean_cm": 2.7897112369537354,
+        "selection_jump_max_cm": 9.372444152832031
+      }
+    }
+  ],
+  "definition": "At each state change, distance between the old and new selected support points at the same frame; captures selection discontinuity, not pose discontinuity."
+}

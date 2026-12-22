@@ -1,0 +1,9 @@
+{
+  "adaptation_updates": 1000,
+  "conditioning_gate_passed": false,
+  "physics_started": false,
+  "matched_continuations_completed": 0,
+  "device": "cuda:2",
+  "reason": "Correct velocity did not improve held-out relative-foot error against zero or shifted inputs.",
+  "note": "outcome.json records the initial 250-update gate; final gate is conditioning_verification_01000.json"
+}

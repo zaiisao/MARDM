@@ -12,7 +12,7 @@ def sequence_mean(values, valid):
     return ((values * valid).sum(axes) / valid.sum(axes).clamp_min(1)).mean()
 
 
-def generation_regularizers(decoded, *, lengths, mean, std, geometry, states, scales, sequence_sums=False):
+def generation_regularizers(decoded, *, lengths, mean, std, geometry, states, scales, sequence_sums=False, root_velocity=None):
     """Fixed-ground RIC measurements. No inference likelihood parameters are fitted."""
     def reduce(values, valid):
         if not sequence_sums:
@@ -26,6 +26,9 @@ def generation_regularizers(decoded, *, lengths, mean, std, geometry, states, sc
     valid = torch.arange(frames, device=device)[None, None] < lengths[:, None, None]
     valid = valid.expand(b, 2, frames)
     joints = recover_from_ric(decoded.float() * std + mean, 22)
+    if root_velocity is not None:
+        from models.root_velocity_oracle import enforce_root_velocity
+        joints = enforce_root_velocity(joints, root_velocity[:, :frames])
     ankle = joints[:, :, [7, 8]].transpose(1, 2)
     toe = joints[:, :, [10, 11]].transpose(1, 2)
     ankle = torch.where(valid[..., None], ankle, torch.zeros_like(ankle))
