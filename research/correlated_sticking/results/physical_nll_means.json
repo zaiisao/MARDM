@@ -1,0 +1,132 @@
+{
+  "00000_raw": {
+    "height": 840.5561921527286,
+    "pitch": 283.70603948274237,
+    "penetration": 39.087756356588244,
+    "sticking_independent": 24423.558082736377,
+    "sticking_correlated": 3346.1807418427416,
+    "total_independent": 25586.90807072844,
+    "total_correlated": 4509.530729834801,
+    "stick_edges": 137.5
+  },
+  "00001_ema": {
+    "height": 840.4931779133412,
+    "pitch": 283.682871304608,
+    "penetration": 39.07468908973483,
+    "sticking_independent": 24420.163288928914,
+    "sticking_correlated": 3345.4139596003383,
+    "total_independent": 25583.414027236595,
+    "total_correlated": 4508.664697908022,
+    "stick_edges": 137.5
+  },
+  "00001_raw": {
+    "height": 696.996310263747,
+    "pitch": 240.43827652478535,
+    "penetration": 28.093522828061026,
+    "sticking_independent": 19430.715555240844,
+    "sticking_correlated": 2669.8446624667786,
+    "total_independent": 20396.243664857437,
+    "total_correlated": 3635.372772083372,
+    "stick_edges": 137.5
+  },
+  "00005_ema": {
+    "height": 840.1390251068439,
+    "pitch": 283.58623583954073,
+    "penetration": 39.135459568298195,
+    "sticking_independent": 24420.362381016923,
+    "sticking_correlated": 3345.0888705627985,
+    "total_independent": 25583.223101531607,
+    "total_correlated": 4507.949591077481,
+    "stick_edges": 137.5
+  },
+  "00005_raw": {
+    "height": 914.4383319353113,
+    "pitch": 305.0257915294658,
+    "penetration": 38.57406362747641,
+    "sticking_independent": 26306.984931858373,
+    "sticking_correlated": 3880.3354171110695,
+    "total_independent": 27565.02311895063,
+    "total_correlated": 5138.373604203324,
+    "stick_edges": 137.5
+  },
+  "00010_ema": {
+    "height": 839.6588161690097,
+    "pitch": 283.4035582231782,
+    "penetration": 39.08639435287892,
+    "sticking_independent": 24409.310076272144,
+    "sticking_correlated": 3344.4211355190077,
+    "total_independent": 25571.458845017205,
+    "total_correlated": 4506.5699042640745,
+    "stick_edges": 137.5
+  },
+  "00010_raw": {
+    "height": 714.5344566841437,
+    "pitch": 240.3918970522302,
+    "penetration": 30.897575444175896,
+    "sticking_independent": 18755.208978259205,
+    "sticking_correlated": 2760.9763952281223,
+    "total_independent": 19741.032907439756,
+    "total_correlated": 3746.8003244086726,
+    "stick_edges": 137.5
+  },
+  "00025_ema": {
+    "height": 837.4035493713376,
+    "pitch": 282.64575497023884,
+    "penetration": 39.124998937645145,
+    "sticking_independent": 24381.823442751775,
+    "sticking_correlated": 3346.7392263449383,
+    "total_independent": 25540.997746030993,
+    "total_correlated": 4505.913529624159,
+    "stick_edges": 137.5
+  },
+  "00025_raw": {
+    "height": 819.9327213715795,
+    "pitch": 241.99144212714464,
+    "penetration": 27.91001349122661,
+    "sticking_independent": 21291.605103794947,
+    "sticking_correlated": 3294.034484219535,
+    "total_independent": 22381.439280784893,
+    "total_correlated": 4383.868661209486,
+    "stick_edges": 137.5
+  },
+  "joint_ema": {
+    "height": 836.0603661109275,
+    "pitch": 281.878376399029,
+    "penetration": 39.1613451456197,
+    "sticking_independent": 24184.289065951907,
+    "sticking_correlated": 3319.1497199091355,
+    "total_independent": 25341.38915360748,
+    "total_correlated": 4476.249807564712,
+    "stick_edges": 137.5
+  },
+  "joint_raw": {
+    "height": 489.6662805289018,
+    "pitch": 157.36934536939603,
+    "penetration": 30.578284258428607,
+    "sticking_independent": 10871.528962385277,
+    "sticking_correlated": 2112.6952538519813,
+    "total_independent": 11549.142872542003,
+    "total_correlated": 2790.3091640087077,
+    "stick_edges": 137.5
+  },
+  "reconstruction_ema": {
+    "height": 837.6934584588101,
+    "pitch": 283.0846966185718,
+    "penetration": 39.379122106014414,
+    "sticking_independent": 24430.922455110078,
+    "sticking_correlated": 3354.7447822767085,
+    "total_independent": 25591.079732293478,
+    "total_correlated": 4514.902059460105,
+    "stick_edges": 137.5
+  },
+  "reconstruction_raw": {
+    "height": 892.0788574941871,
+    "pitch": 294.2658016434413,
+    "penetration": 41.69004445647706,
+    "sticking_independent": 25072.622563323734,
+    "sticking_correlated": 3860.411380637501,
+    "total_independent": 26300.657266917842,
+    "total_correlated": 5088.446084231607,
+    "stick_edges": 137.5
+  }
+}

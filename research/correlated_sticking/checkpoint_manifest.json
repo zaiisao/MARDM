@@ -1,0 +1,22 @@
+{
+  "path": "/disk1/jaehoon/correlated_sticking_20261222/step_00025.pt",
+  "sha256": "8e4246b418b66c39fb6faaf7db5045991f1a730678b2bc691a21ca8c3bdbd59f",
+  "step": 25,
+  "contents": [
+    "names",
+    "raw",
+    "ema",
+    "objective",
+    "sigma_position_m"
+  ],
+  "base": "502fe311da7a70f65a649a08788f7f50871923e3",
+  "configuration": "results/run/config.json",
+  "calibration": "calibration.json",
+  "initialization": "Pinned upstream-aligned generator in physmard_direct_profile.load_upstream_aligned_profile",
+  "controls": [
+    "research/derived_nll_verification/results/checkpoint_manifest.json",
+    "research/derived_nll_verification/reconstruction_control_results/checkpoint_manifest.json"
+  ],
+  "generation_artifacts": "/disk1/jaehoon/correlated_sticking_20261222",
+  "device": "cuda:2"
+}

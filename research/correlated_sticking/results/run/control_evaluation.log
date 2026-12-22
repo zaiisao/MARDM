@@ -1,0 +1,9 @@
+Loading MARTransformer...
+Loading CLIP...
+Loading DiffMLPs...
+learn noise = False
+learn noise = False
+joint raw max historical metric error 0.0
+joint ema max historical metric error 0.0
+reconstruction raw max historical metric error 0.0
+reconstruction ema max historical metric error 0.0

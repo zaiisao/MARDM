@@ -1,0 +1,53 @@
+{
+  "parity": true,
+  "zero_covariance_gradient_error": {
+    "relative_l2": 6.2616045397589915e-06,
+    "max_absolute": 0.0001239478588104248,
+    "max_gradient": 7.928177356719971
+  },
+  "original_first_batch": {
+    "reconstruction": -6307.7275390625,
+    "native_mse": 0.004932592157274485,
+    "physical": 436.45941162109375,
+    "height": 20.867219924926758,
+    "pitch": 41.20159912109375,
+    "velocity": 339.48260498046875,
+    "penetration": 34.907989501953125
+  },
+  "correlated_velocity": 373.6175842285156,
+  "metric_values": {
+    "u2": 0.009216614067554474,
+    "w2": 0.21285660564899445,
+    "root2": 0.18346790969371796,
+    "swing2": 2.864413261413574
+  },
+  "direction_negative_euclidean_gradient": {
+    "latent": {
+      "u2": -0.031214702874422073,
+      "w2": -0.03017428144812584,
+      "root2": -0.010099964216351509,
+      "swing2": 0.014234445057809353
+    },
+    "parameter": {
+      "u2": -40.92334029616576,
+      "w2": -122.38847031600294,
+      "root2": -84.41322446164962,
+      "swing2": -422.6060319838755
+    },
+    "historical": {
+      "latent": {
+        "u2": -0.7199413165425672,
+        "w2": -0.650531061687363,
+        "root2": -0.04511253165937937,
+        "swing2": -0.13837296830826146
+      },
+      "parameter": {
+        "u2": -538.8630383628222,
+        "w2": -1314.4853557328393,
+        "root2": -594.8384089116909,
+        "swing2": -4652.658907663214
+      }
+    }
+  },
+  "units": "directional derivatives of squared m/s metrics per unit raw gradient step; u=world support, w=2root-u"
+}

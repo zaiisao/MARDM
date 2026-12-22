@@ -1,0 +1,42 @@
+{
+  "glide": {
+    "velocity_rms_m_s": 0.05000000000000001,
+    "excursion_m": 0.05000000000000001,
+    "endpoint_m": 0.05000000000000001,
+    "duration_s": 1.0,
+    "independent": 23.46099658011893,
+    "correlated": 97.6290242743793
+  },
+  "parabola": {
+    "velocity_rms_m_s": 0.05000000000000001,
+    "excursion_m": 0.043314808182421005,
+    "endpoint_m": 0.043314808182421005,
+    "duration_s": 1.0,
+    "independent": 23.46099658011893,
+    "correlated": 96.30141188686414
+  },
+  "return_glide": {
+    "velocity_rms_m_s": 0.05,
+    "excursion_m": 0.022531064582981077,
+    "endpoint_m": 2.759259612293007e-18,
+    "duration_s": 1.0,
+    "independent": 23.460996580118923,
+    "correlated": 92.56555791829909
+  },
+  "brief_return": {
+    "velocity_rms_m_s": 0.05,
+    "excursion_m": 0.013693063937629155,
+    "endpoint_m": 0.0,
+    "duration_s": 1.0,
+    "independent": 23.460996580118927,
+    "correlated": 90.63572665662231
+  },
+  "alternating": {
+    "velocity_rms_m_s": 0.05000000000000001,
+    "excursion_m": 0.0025000000000000005,
+    "endpoint_m": 0.0,
+    "duration_s": 1.0,
+    "independent": 23.46099658011893,
+    "correlated": 90.05096863903276
+  }
+}
