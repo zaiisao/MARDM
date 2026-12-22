@@ -1,0 +1,294 @@
+{
+  "baseline": "00000_raw",
+  "selection": "first four fixed panel sources from saved native-generation batches",
+  "artifacts": [
+    {
+      "checkpoint": "00025_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_ema_010390.gif",
+      "sha256": "43d0b39d158d2e98eac68bf641e518339e1085792c76ff8cd58a441c9ce9157d"
+    },
+    {
+      "checkpoint": "00025_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_ema_011754.gif",
+      "sha256": "2c22baa129990953dd2cc67bc28cbd317a20805237ec7771f769a5cb7a7eb6b4"
+    },
+    {
+      "checkpoint": "00025_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_ema_011576.gif",
+      "sha256": "24da499b7ce1899408921d58a220ba457494abf5ff8ed680a77e19a94c61625c"
+    },
+    {
+      "checkpoint": "00025_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_ema_012998.gif",
+      "sha256": "2edd62487378b2300c7978b5ee2db249e8d67c30210aa43c0d1af003753a6690"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_raw_010390.gif",
+      "sha256": "2be54441da51f4bc1d86011813147145e52db52f29261865260355ee558552d9"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_raw_011754.gif",
+      "sha256": "398250a45a36e33519610c50ed5320f78d1a7fae146c6fb8c23447e89dbc4796"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_raw_011576.gif",
+      "sha256": "e99ba986e205c75330c9d41fb3d9eecc266453038d49a687405e1e5115d7cb32"
+    },
+    {
+      "checkpoint": "00025_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00025_raw_012998.gif",
+      "sha256": "e5b2a08497134c6e60caef5ce087fc20c3f6d8e8412e25b68aaa7becd11f504d"
+    },
+    {
+      "checkpoint": "00050_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_ema_010390.gif",
+      "sha256": "44ddd935c9ab832da1fef92c9c2eceb97d8d9ce13b2c0066e048ce0e9eb8ea32"
+    },
+    {
+      "checkpoint": "00050_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_ema_011754.gif",
+      "sha256": "2209c7b5587c06927b0f34eaf04aff5c79a7e18cfc9cdc6dee6f8cccdb1cf089"
+    },
+    {
+      "checkpoint": "00050_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_ema_011576.gif",
+      "sha256": "79307acb6d343994fb05b4168901c04027c3535e35147eb505663fc5ec09bdbd"
+    },
+    {
+      "checkpoint": "00050_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_ema_012998.gif",
+      "sha256": "a83fc65a85f627c96c2cb8d35efa479c935ea8475b48aa6f4fe5b9983dd318fd"
+    },
+    {
+      "checkpoint": "00050_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_raw_010390.gif",
+      "sha256": "73ecb82a5ec6c111bccbe791fefe45ece94b2d61fcd92ba8321e8c3c57ec6ded"
+    },
+    {
+      "checkpoint": "00050_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_raw_011754.gif",
+      "sha256": "35988825ff65ef75886f1d5219bcb16530ec01d5c0ce8cdba32cd11a2886279f"
+    },
+    {
+      "checkpoint": "00050_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_raw_011576.gif",
+      "sha256": "876e0432771429b01e2093e2f3fd48c833579ba9bc570c9c879592674f140606"
+    },
+    {
+      "checkpoint": "00050_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00050_raw_012998.gif",
+      "sha256": "d1ca962c8ec4db38a6e09a978cc4b11eee17a0e1ffd129c9e7146f39c79b679a"
+    },
+    {
+      "checkpoint": "00100_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_ema_010390.gif",
+      "sha256": "509f551a458f8bb563f0e2149a7abdad8805c0af11e975053d1c8105d3f76b1b"
+    },
+    {
+      "checkpoint": "00100_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_ema_011754.gif",
+      "sha256": "2a248bb4fcd47e300bb1152beb12734485261864211d866209327969d74e43c3"
+    },
+    {
+      "checkpoint": "00100_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_ema_011576.gif",
+      "sha256": "ab0ddebd4d57e332a79a702e7bd56fd625b0b58c0ce98ff23ce1b06210abad24"
+    },
+    {
+      "checkpoint": "00100_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_ema_012998.gif",
+      "sha256": "58216c78e8665629f29cdae1396a598c0ca6a2e920e8210974460cf350b85528"
+    },
+    {
+      "checkpoint": "00100_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_raw_010390.gif",
+      "sha256": "8c9bd6b99a42248afec6b162de4410a83db20f36f5575967883c56b3f3ab1397"
+    },
+    {
+      "checkpoint": "00100_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_raw_011754.gif",
+      "sha256": "c18ec11689c1eab1e1b7d38fcdd27f66e35f354461255275646c7abf247e4c59"
+    },
+    {
+      "checkpoint": "00100_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_raw_011576.gif",
+      "sha256": "c359116007780281a08eb55bb7fc2b5cf44a74d01fe5e9a771b0b5a15f611e9b"
+    },
+    {
+      "checkpoint": "00100_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00100_raw_012998.gif",
+      "sha256": "9d6a7bf6e23feebdddd58f27a862ad3c8a8bec9a26c88a360155370d875943d1"
+    },
+    {
+      "checkpoint": "00250_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_ema_010390.gif",
+      "sha256": "137f2f0f0d1122d37dd0287a9d2ca4ae21a58fef2584caa3abe733f885f409db"
+    },
+    {
+      "checkpoint": "00250_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_ema_011754.gif",
+      "sha256": "1696f9450b3b9e401b4c1e80943d446adbf4a4e022ce6d09ff975da2e61f777d"
+    },
+    {
+      "checkpoint": "00250_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_ema_011576.gif",
+      "sha256": "92769fba75805c001931d3b4687155060c8893b1f24cddcc6eff68908b1b3b7d"
+    },
+    {
+      "checkpoint": "00250_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_ema_012998.gif",
+      "sha256": "20c21e6a26f179c6305f8fc1595155211acc802a2b7ee7609c5ad21d97f4fa2c"
+    },
+    {
+      "checkpoint": "00250_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_raw_010390.gif",
+      "sha256": "9690e5d4515a81d14e4b5341a5a4c8e06afb41f980274dabdd22f1a9b3663344"
+    },
+    {
+      "checkpoint": "00250_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_raw_011754.gif",
+      "sha256": "a981de85325b637ad4f70c36426a99ad1c059d7734f597ee5fe6f4bc2291300b"
+    },
+    {
+      "checkpoint": "00250_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_raw_011576.gif",
+      "sha256": "712d5591a34df747427c75c219e38dde56403400ad7f4b9edf05da813afc1e60"
+    },
+    {
+      "checkpoint": "00250_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00250_raw_012998.gif",
+      "sha256": "3a4ad5cde068f1f0c1d480d4b300d740dd73b794dc072caecc6138ce99d68ad7"
+    },
+    {
+      "checkpoint": "00500_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_ema_010390.gif",
+      "sha256": "6347860601327f7152e6b0d5ae9a90f9aa8fd2def718bc491dd04b0bf9de5f9f"
+    },
+    {
+      "checkpoint": "00500_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_ema_011754.gif",
+      "sha256": "c546b66e3cfd820c715854ceb33cda0e5b3881e1a8980e22bb10a7d0218fe11e"
+    },
+    {
+      "checkpoint": "00500_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_ema_011576.gif",
+      "sha256": "f3c59591eafe9b7039415c6f93878c05bc5514f86c6251d0c443ae1ca2ab4b18"
+    },
+    {
+      "checkpoint": "00500_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_ema_012998.gif",
+      "sha256": "844cf0addc28233d737b99df289bb16e78ba1879ee60be57d6f4a2ac7ab66b56"
+    },
+    {
+      "checkpoint": "00500_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_raw_010390.gif",
+      "sha256": "8d6ee66aa5a55b8a1d0d3fd7e7b9b6ccdf588cae64a71ae49ca854608589672d"
+    },
+    {
+      "checkpoint": "00500_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_raw_011754.gif",
+      "sha256": "3a31b1c020cd0c769a71f4c27796be959401b3b5dbd00e51c7fc12eaea34b2b5"
+    },
+    {
+      "checkpoint": "00500_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_raw_011576.gif",
+      "sha256": "28a120760c2aef5e167ac801411bfbefae84ea5ba872dd11ed2fc2bf75c977b2"
+    },
+    {
+      "checkpoint": "00500_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/00500_raw_012998.gif",
+      "sha256": "0a980d028185d443cefb3f4545e29294947c4cf712f32d5132ba8f4618c49289"
+    },
+    {
+      "checkpoint": "01000_ema",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_ema_010390.gif",
+      "sha256": "b238dde4c91144ff513e783e97b6e32b95ef87c5553e234cef8d6bc034005235"
+    },
+    {
+      "checkpoint": "01000_ema",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_ema_011754.gif",
+      "sha256": "9a83eeb53d3791e3e6a93dfbf6867c30d41114eb637fd34e0d55b92dae442460"
+    },
+    {
+      "checkpoint": "01000_ema",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_ema_011576.gif",
+      "sha256": "e0b7fc573c874a5f0bc35cae68979f739386c1ee0243f6580883476da1aedffd"
+    },
+    {
+      "checkpoint": "01000_ema",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_ema_012998.gif",
+      "sha256": "6c5dff221119aaf5950d688de7d0b0954081fd052a2ed724ce47430c528d3a27"
+    },
+    {
+      "checkpoint": "01000_raw",
+      "source": "010390",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_raw_010390.gif",
+      "sha256": "53440855410eec73491a75a65d1d337b732bbb66cf07f7dccb6e61e82ed8d1c3"
+    },
+    {
+      "checkpoint": "01000_raw",
+      "source": "011754",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_raw_011754.gif",
+      "sha256": "2a9ca6449f349ec43942cd0ff4db28e77717241af857eaa390b9822f98ae8c36"
+    },
+    {
+      "checkpoint": "01000_raw",
+      "source": "011576",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_raw_011576.gif",
+      "sha256": "9c70790bb039cb9f8e6906ae5c13843c966fd851e0f7c60ef2285f16a81c70a2"
+    },
+    {
+      "checkpoint": "01000_raw",
+      "source": "012998",
+      "path": "/disk1/jaehoon/upstream_reconstruction_control_20261222/animations/01000_raw_012998.gif",
+      "sha256": "b4b2c1e51609a245235e62e314ba411ff66d8d0261f5cf38ce10802f5ddd4f52"
+    }
+  ]
+}
