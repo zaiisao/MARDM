@@ -1,0 +1,670 @@
+{
+  "rows": [
+    {
+      "variant": "initial",
+      "values": {
+        "reconstruction": -6307.7275390625,
+        "native_mse": 0.004932592157274485,
+        "physical": 436.45941162109375,
+        "height": 20.867219924926758,
+        "pitch": 41.20159912109375,
+        "velocity": 339.48260498046875,
+        "penetration": 34.907989501953125
+      },
+      "metrics": {
+        "u2": 0.009216614067554474,
+        "w2": 0.21285660564899445,
+        "root2": 0.18346790969371796,
+        "swing2": 2.864413261413574
+      },
+      "stick_edges": 5024,
+      "stages": {
+        "world": {
+          "norms": {
+            "reconstruction": 0.0,
+            "velocity": 1882.3712439109675,
+            "physical": 1896.0445588105072,
+            "other_physics": 185.7436178562244
+          },
+          "recon_physical_cosine": null,
+          "reconstruction_downstream_absent": true,
+          "directional": {
+            "u2": {
+              "reconstruction": null,
+              "velocity": -96.19764903865004,
+              "physical": -96.43062518781734,
+              "other_physics": -0.23297614922813273
+            },
+            "w2": {
+              "reconstruction": null,
+              "velocity": -104.5688521384025,
+              "physical": -105.30010269195617,
+              "other_physics": -0.731250553723132
+            },
+            "root2": {
+              "reconstruction": null,
+              "velocity": -0.0,
+              "physical": -0.0,
+              "other_physics": -0.0
+            },
+            "swing2": {
+              "reconstruction": null,
+              "velocity": -0.0,
+              "physical": -0.004869140791260152,
+              "other_physics": -0.004869140791260152
+            }
+          },
+          "stick_full_vector_finite_difference": [
+            {
+              "relative_input_step": 0.001,
+              "step": 0.00021056243637999526,
+              "du_norm": 52829.45212698761,
+              "dw_norm": 52829.45207775161,
+              "leakage_ratio": 0.9999999990680197,
+              "w2_direction": -104.41686009499182
+            },
+            {
+              "relative_input_step": 0.0005,
+              "step": 0.00010528121818999763,
+              "du_norm": 52843.29345419403,
+              "dw_norm": 52843.29336584147,
+              "leakage_ratio": 0.999999998328027,
+              "w2_direction": -104.52970026692405,
+              "relative_change_dw": 0.0009153433752182601
+            }
+          ]
+        },
+        "decoded": {
+          "norms": {
+            "reconstruction": 0.0,
+            "velocity": 233.01406168104546,
+            "physical": 234.67323914033872,
+            "other_physics": 22.763880127248267
+          },
+          "recon_physical_cosine": null,
+          "reconstruction_downstream_absent": true,
+          "directional": {
+            "u2": {
+              "reconstruction": null,
+              "velocity": -1.474070176296468,
+              "physical": -1.4775694382912494,
+              "other_physics": -0.003499261993841907
+            },
+            "w2": {
+              "reconstruction": null,
+              "velocity": -1.5600904338904253,
+              "physical": -1.571073678027835,
+              "other_physics": -0.010983244172866655
+            },
+            "root2": {
+              "reconstruction": null,
+              "velocity": -0.0068785911967032595,
+              "physical": -0.006878585311591964,
+              "other_physics": 5.885111307979063e-09
+            },
+            "swing2": {
+              "reconstruction": null,
+              "velocity": 0.037326055255808906,
+              "physical": 0.037252947804829246,
+              "other_physics": -7.310745097957926e-05
+            }
+          },
+          "stick_full_vector_finite_difference": [
+            {
+              "relative_input_step": 0.001,
+              "step": 0.0017346531706719545,
+              "du_norm": 801.0095163035477,
+              "dw_norm": 787.0453114183132,
+              "leakage_ratio": 0.9825667428401155,
+              "w2_direction": -1.5600597729074561
+            },
+            {
+              "relative_input_step": 0.0005,
+              "step": 0.0008673265853359772,
+              "du_norm": 801.0134723829259,
+              "dw_norm": 787.0493939027463,
+              "leakage_ratio": 0.9825669867466298,
+              "w2_direction": -1.5600554777660858,
+              "relative_change_dw": 5.971211771721565e-05
+            }
+          ]
+        },
+        "latent": {
+          "norms": {
+            "reconstruction": 2085.4619865408577,
+            "velocity": 162.84359935224307,
+            "physical": 164.13355385242915,
+            "other_physics": 17.497014088267612
+          },
+          "recon_physical_cosine": 0.004746784661799994,
+          "reconstruction_downstream_absent": false,
+          "directional": {
+            "u2": {
+              "reconstruction": -0.04262992121819997,
+              "velocity": -0.7199413165425672,
+              "physical": -0.7215112386781595,
+              "other_physics": -0.0015699221368412721
+            },
+            "w2": {
+              "reconstruction": -0.038283457705092123,
+              "velocity": -0.650531061687363,
+              "physical": -0.659506949438519,
+              "other_physics": -0.008975887759607254
+            },
+            "root2": {
+              "reconstruction": -0.008396530296776812,
+              "velocity": -0.04511253165937937,
+              "physical": -0.04507980570723595,
+              "other_physics": 3.2725948505479016e-05
+            },
+            "swing2": {
+              "reconstruction": -0.8487695575479451,
+              "velocity": -0.13837296830826146,
+              "physical": -0.154376884240166,
+              "other_physics": -0.01600391596727218
+            }
+          },
+          "stick_full_vector_finite_difference": [
+            {
+              "relative_input_step": 0.001,
+              "step": 0.0008339043753049042,
+              "du_norm": 298.6149803896304,
+              "dw_norm": 260.63049197347453,
+              "leakage_ratio": 0.8727977800490987,
+              "w2_direction": -0.6576650793545018
+            },
+            {
+              "relative_input_step": 0.0005,
+              "step": 0.0004169521876524521,
+              "du_norm": 300.8151332035474,
+              "dw_norm": 263.0600253285233,
+              "leakage_ratio": 0.8744906631759213,
+              "w2_direction": -0.6948775812973552,
+              "relative_change_dw": 0.19656788726156627
+            }
+          ]
+        },
+        "parameter": {
+          "norms": {
+            "reconstruction": 43593.13148770358,
+            "velocity": 4455.095572161987,
+            "physical": 4676.1538744327,
+            "other_physics": 1518.3459033430115
+          },
+          "recon_physical_cosine": 0.0004619937060018312,
+          "reconstruction_downstream_absent": false,
+          "directional": {
+            "u2": {
+              "reconstruction": -4.071342017259624,
+              "velocity": -538.8630383628222,
+              "physical": -534.969298962848,
+              "other_physics": 3.893739406994393
+            },
+            "w2": {
+              "reconstruction": 235.11542670833072,
+              "velocity": -1314.4853557328393,
+              "physical": -1317.8872337202863,
+              "other_physics": -3.4018779252692477
+            },
+            "root2": {
+              "reconstruction": 299.3866895629398,
+              "velocity": -594.8384089116909,
+              "physical": -590.6573829388512,
+              "other_physics": 4.181025911145681
+            },
+            "swing2": {
+              "reconstruction": -1632.120054026475,
+              "velocity": -4652.658907663214,
+              "physical": -4780.10966120651,
+              "other_physics": -127.45075500191531
+            }
+          },
+          "first_adamw": {
+            "reconstruction_norm": 43593.1328125,
+            "joint_norm": 43845.36328125,
+            "reconstruction_clip": 2.2939393602428026e-05,
+            "joint_clip": 2.2807429559179582e-05,
+            "parity": true,
+            "reconstruction_delta_norm": 0.3271563861736252,
+            "joint_delta_norm": 0.33048291115030237,
+            "linear_movement": {
+              "u2": {
+                "reconstruction": -0.0001085461028991894,
+                "joint": -0.0021414367390197708,
+                "incremental_physics": -0.0020328906361205814,
+                "observed_cumulative_reconstruction25": -0.0001909982320402455,
+                "observed_cumulative_joint25": -0.009698655451961677
+              },
+              "w2": {
+                "reconstruction": 1.779301079931899e-05,
+                "joint": -0.005493010093537411,
+                "incremental_physics": -0.00551080310433673,
+                "observed_cumulative_reconstruction25": 0.001172152692730836,
+                "observed_cumulative_joint25": -0.03765737175880395
+              },
+              "root2": {
+                "reconstruction": 0.000156905168620705,
+                "joint": -0.0023391209496019796,
+                "incremental_physics": -0.0024960261182226844,
+                "observed_cumulative_reconstruction25": 0.0009512991598114882,
+                "observed_cumulative_joint25": -0.019067207020713996
+              },
+              "swing2": {
+                "reconstruction": -0.007589219520413399,
+                "joint": -0.02589593185092224,
+                "incremental_physics": -0.01830671233050884,
+                "observed_cumulative_reconstruction25": -0.0048222511678105906,
+                "observed_cumulative_joint25": -0.21451397050920998
+              }
+            },
+            "finite_proxy_movement": {
+              "reconstruction": {
+                "u2": -6.854627281427383e-05,
+                "w2": 8.022785186767578e-05,
+                "root2": 0.00018003582954406738,
+                "swing2": -0.007572650909423828
+              },
+              "joint": {
+                "u2": -0.0017455513589084148,
+                "w2": -0.005061924457550049,
+                "root2": -0.002229943871498108,
+                "swing2": -0.02577996253967285
+              },
+              "incremental_physics": {
+                "u2": -0.001677005086094141,
+                "w2": -0.005142152309417725,
+                "root2": -0.0024099797010421753,
+                "swing2": -0.018207311630249023
+              }
+            }
+          },
+          "stick_full_vector_finite_difference": [
+            {
+              "relative_input_step": 0.001,
+              "step": 0.0001430416768347741,
+              "du_norm": 229087.34263752686,
+              "dw_norm": 217731.22303885667,
+              "leakage_ratio": 0.9504288649563744,
+              "w2_direction": -1712.9649684469994
+            },
+            {
+              "relative_input_step": 0.0005,
+              "step": 7.152083841738705e-05,
+              "du_norm": 249675.6733457691,
+              "dw_norm": 237916.32800122275,
+              "leakage_ratio": 0.9529015174487538,
+              "w2_direction": -1440.5219314986803,
+              "relative_change_dw": 0.21791640193829703
+            }
+          ]
+        }
+      },
+      "direct_velocity": {
+        "w2_negative_gradient": -0.0,
+        "vector_leakage_max": 0.0,
+        "stick_gradient_norm": 141.1081085205078
+      }
+    },
+    {
+      "variant": "reconstruction25",
+      "values": {
+        "reconstruction": -8929.8017578125,
+        "native_mse": 0.0044519659131765366,
+        "physical": 441.93695068359375,
+        "height": 21.071060180664062,
+        "pitch": 39.82853317260742,
+        "velocity": 345.15093994140625,
+        "penetration": 35.88642501831055
+      },
+      "metrics": {
+        "u2": 0.009370503947138786,
+        "w2": 0.21327607333660126,
+        "root2": 0.1838606595993042,
+        "swing2": 2.8489980697631836
+      },
+      "stick_edges": 5024,
+      "stages": {
+        "world": {
+          "norms": {
+            "reconstruction": 0.0,
+            "velocity": 1920.8730013259672,
+            "physical": 1934.443981959794,
+            "other_physics": 184.50471927665382
+          },
+          "recon_physical_cosine": null,
+          "reconstruction_downstream_absent": true,
+          "directional": {
+            "u2": {
+              "reconstruction": null,
+              "velocity": -100.17311960937243,
+              "physical": -100.4212403376125,
+              "other_physics": -0.24812072819573233
+            },
+            "w2": {
+              "reconstruction": null,
+              "velocity": -100.92951662385418,
+              "physical": -101.68784663838775,
+              "other_physics": -0.7583300124716668
+            },
+            "root2": {
+              "reconstruction": null,
+              "velocity": -0.0,
+              "physical": -0.0,
+              "other_physics": -0.0
+            },
+            "swing2": {
+              "reconstruction": null,
+              "velocity": -0.0,
+              "physical": -0.0033646476262946825,
+              "other_physics": -0.0033646476262946825
+            }
+          }
+        },
+        "decoded": {
+          "norms": {
+            "reconstruction": 0.0,
+            "velocity": 237.71495723067517,
+            "physical": 239.36216166525972,
+            "other_physics": 22.612046461605864
+          },
+          "recon_physical_cosine": null,
+          "reconstruction_downstream_absent": true,
+          "directional": {
+            "u2": {
+              "reconstruction": null,
+              "velocity": -1.534146782382699,
+              "physical": -1.5378735112276252,
+              "other_physics": -0.0037267288442972453
+            },
+            "w2": {
+              "reconstruction": null,
+              "velocity": -1.5031581494850443,
+              "physical": -1.5145481405832248,
+              "other_physics": -0.011389991095864287
+            },
+            "root2": {
+              "reconstruction": null,
+              "velocity": -0.005790849381486819,
+              "physical": -0.00579084489466181,
+              "other_physics": 4.486825010142875e-09
+            },
+            "swing2": {
+              "reconstruction": null,
+              "velocity": 0.052673353940192576,
+              "physical": 0.05262283610289753,
+              "other_physics": -5.051783729504586e-05
+            }
+          }
+        },
+        "latent": {
+          "norms": {
+            "reconstruction": 1493.3703728228045,
+            "velocity": 164.4552778854985,
+            "physical": 165.6842520341802,
+            "other_physics": 17.2956496738348
+          },
+          "recon_physical_cosine": 0.003937322387041495,
+          "reconstruction_downstream_absent": false,
+          "directional": {
+            "u2": {
+              "reconstruction": -0.025323968043052383,
+              "velocity": -0.734238256424812,
+              "physical": -0.7356853447467985,
+              "other_physics": -0.001447088322509281
+            },
+            "w2": {
+              "reconstruction": -0.06934209707390818,
+              "velocity": -0.6526822062096509,
+              "physical": -0.6617421300620205,
+              "other_physics": -0.009059923852165306
+            },
+            "root2": {
+              "reconstruction": -0.018053563066559388,
+              "velocity": -0.04284767030637111,
+              "physical": -0.04284230108851811,
+              "other_physics": 5.3692138240389825e-06
+            },
+            "swing2": {
+              "reconstruction": -0.331496166494212,
+              "velocity": -0.06815818693063688,
+              "physical": -0.08382079355999622,
+              "other_physics": -0.015662606627187582
+            }
+          }
+        },
+        "parameter": {
+          "norms": {
+            "reconstruction": 26396.23778495153,
+            "velocity": 4500.1126835153,
+            "physical": 4684.5099729200865,
+            "other_physics": 1449.9497663423556
+          },
+          "recon_physical_cosine": 0.013522918582740013,
+          "reconstruction_downstream_absent": false,
+          "directional": {
+            "u2": {
+              "reconstruction": -50.10399786397199,
+              "velocity": -549.7799363920492,
+              "physical": -544.2323054889466,
+              "other_physics": 5.547630910729451
+            },
+            "w2": {
+              "reconstruction": -85.11697134955628,
+              "velocity": -1339.1446958337672,
+              "physical": -1343.4403430775849,
+              "other_physics": -4.295647384530661
+            },
+            "root2": {
+              "reconstruction": 63.241175247513105,
+              "velocity": -602.7457048154463,
+              "physical": -598.0987459221262,
+              "other_physics": 4.646958620904552
+            },
+            "swing2": {
+              "reconstruction": -1469.5911178144215,
+              "velocity": -4187.654233930417,
+              "physical": -4331.542490360121,
+              "other_physics": -143.88825714299864
+            }
+          }
+        }
+      },
+      "direct_velocity": {
+        "w2_negative_gradient": -0.0,
+        "vector_leakage_max": 0.0,
+        "stick_gradient_norm": 142.28128051757812
+      }
+    },
+    {
+      "variant": "joint25",
+      "values": {
+        "reconstruction": -8913.2568359375,
+        "native_mse": 0.004262934438884258,
+        "physical": 241.6573028564453,
+        "height": 14.456998825073242,
+        "pitch": 39.06977081298828,
+        "velocity": 166.26608276367188,
+        "penetration": 21.864459991455078
+      },
+      "metrics": {
+        "u2": 0.004513958003371954,
+        "w2": 0.18202844262123108,
+        "root2": 0.16611862182617188,
+        "swing2": 2.6456587314605713
+      },
+      "stick_edges": 5024,
+      "stages": {
+        "world": {
+          "norms": {
+            "reconstruction": 0.0,
+            "velocity": 1381.649847642891,
+            "physical": 1395.2894162999874,
+            "other_physics": 167.48084624102677
+          },
+          "recon_physical_cosine": null,
+          "reconstruction_downstream_absent": true,
+          "directional": {
+            "u2": {
+              "reconstruction": null,
+              "velocity": -51.82626172441171,
+              "physical": -51.95965047826307,
+              "other_physics": -0.13338875386113086
+            },
+            "w2": {
+              "reconstruction": null,
+              "velocity": -51.60314192543162,
+              "physical": -52.10032271110598,
+              "other_physics": -0.4971807853247022
+            },
+            "root2": {
+              "reconstruction": null,
+              "velocity": -0.0,
+              "physical": -0.0,
+              "other_physics": -0.0
+            },
+            "swing2": {
+              "reconstruction": null,
+              "velocity": -0.0,
+              "physical": -0.00030122726168722847,
+              "other_physics": -0.00030122726168722847
+            }
+          }
+        },
+        "decoded": {
+          "norms": {
+            "reconstruction": 0.0,
+            "velocity": 170.88856182149382,
+            "physical": 172.54505228207384,
+            "other_physics": 20.525679160683897
+          },
+          "recon_physical_cosine": null,
+          "reconstruction_downstream_absent": true,
+          "directional": {
+            "u2": {
+              "reconstruction": null,
+              "velocity": -0.7928296542061631,
+              "physical": -0.7948331285002117,
+              "other_physics": -0.002003474297189492
+            },
+            "w2": {
+              "reconstruction": null,
+              "velocity": -0.7641825806774755,
+              "physical": -0.7716501482448158,
+              "other_physics": -0.007467567556023352
+            },
+            "root2": {
+              "reconstruction": null,
+              "velocity": -0.001134976095067716,
+              "physical": -0.0011349746307244822,
+              "other_physics": 1.4643432296435278e-09
+            },
+            "swing2": {
+              "reconstruction": null,
+              "velocity": -0.0034504712523484244,
+              "physical": -0.003454987478908907,
+              "other_physics": -4.516226560483e-06
+            }
+          }
+        },
+        "latent": {
+          "norms": {
+            "reconstruction": 1492.0712158517583,
+            "velocity": 106.77822913506941,
+            "physical": 108.02201879223483,
+            "other_physics": 15.19895250938587
+          },
+          "recon_physical_cosine": 0.0028077541611998273,
+          "reconstruction_downstream_absent": false,
+          "directional": {
+            "u2": {
+              "reconstruction": -0.012621508984381032,
+              "velocity": -0.3095481264871813,
+              "physical": -0.3100388928374345,
+              "other_physics": -0.0004907663503556467
+            },
+            "w2": {
+              "reconstruction": -0.03793795668285635,
+              "velocity": -0.2376178111162864,
+              "physical": -0.24312867911820177,
+              "other_physics": -0.005510867996338473
+            },
+            "root2": {
+              "reconstruction": -0.016094122048294347,
+              "velocity": 0.0039650189260987375,
+              "physical": 0.004010749694852763,
+              "other_physics": 4.5730771129130884e-05
+            },
+            "swing2": {
+              "reconstruction": -0.19101334211162363,
+              "velocity": -0.11524580164457031,
+              "physical": -0.12384668156253627,
+              "other_physics": -0.008600879897493651
+            }
+          }
+        },
+        "parameter": {
+          "norms": {
+            "reconstruction": 26159.908120275664,
+            "velocity": 1977.943603099296,
+            "physical": 2349.6212019253503,
+            "other_physics": 1303.0502843182953
+          },
+          "recon_physical_cosine": 0.01173534709686159,
+          "reconstruction_downstream_absent": false,
+          "directional": {
+            "u2": {
+              "reconstruction": -28.78967913531716,
+              "velocity": -106.21777343402135,
+              "physical": -105.00375120698506,
+              "other_physics": 1.2140222286065399
+            },
+            "w2": {
+              "reconstruction": 68.63269517377546,
+              "velocity": -106.6885705109699,
+              "physical": -107.12157024607653,
+              "other_physics": -0.43299970011953365
+            },
+            "root2": {
+              "reconstruction": 152.27871721527936,
+              "velocity": -22.170778593731452,
+              "physical": -12.58337848848878,
+              "other_physics": 9.587400226694598
+            },
+            "swing2": {
+              "reconstruction": -115.74168587135271,
+              "velocity": -716.1861395829886,
+              "physical": -761.3854811129207,
+              "other_physics": -45.19934182159249
+            }
+          }
+        }
+      },
+      "direct_velocity": {
+        "w2_negative_gradient": -0.0,
+        "vector_leakage_max": 0.0,
+        "stick_gradient_norm": 98.7518081665039
+      }
+    }
+  ],
+  "completed": true,
+  "units": "raw negative Euclidean gradient directional derivative; AdamW actual scratch-copy delta first-order readout",
+  "batch_items": [
+    "(18666, 20490, 0, 60)",
+    "(18490, 36469, 0, 61)",
+    "(6082, 17444, 0, 61)",
+    "(14383, 14355, 0, 61)",
+    "(8711, 24644, 0, 64)",
+    "(17597, 23221, 0, 61)",
+    "(17597, 23223, 0, 61)",
+    "(16049, 18992, 0, 63)",
+    "(5353, 15405, 0, 60)",
+    "(10988, 4646, 0, 62)",
+    "(12620, 9323, 0, 65)",
+    "(7682, 21837, 0, 60)",
+    "(2623, 7640, 40, 100)",
+    "(9369, 26432, 0, 63)",
+    "(10690, 1310, 0, 62)",
+    "(14676, 32397, 0, 63)"
+  ],
+  "scope": "one matched original training batch; current masked predictions, not MAR generation"
+}
