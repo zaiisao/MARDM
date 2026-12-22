@@ -70,6 +70,6 @@ def load_chol(path,device):
     c=json.loads(Path(path).read_text())
     return torch.linalg.cholesky(torch.tensor(c['covariance'],device=device,dtype=torch.float32))
 
-def decode_grouped(ae,z,lengths):
+def decode_valid(ae,z,lengths):
     """Use the established per-sequence valid-length decoder without batching."""
     return ae.decode_for_valid_lengths(z,lengths)

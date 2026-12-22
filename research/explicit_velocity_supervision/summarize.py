@@ -54,6 +54,37 @@ def main():
             result['checkpoint_comparisons'][base]={mode:pair(gens[base][mode]['correct'],
                 gens['01000'][mode]['correct'],GM) for mode in ('native','enforced')}
     if '01000' in gens:
+        extra=a.run/'generation_other.json.gz'
+        if extra.exists():
+            data=read(extra)
+            for mode in ('native','enforced'):
+                correct=gens['01000'][mode]['correct']
+                other={r['source']:r for r in data['rows'] if r['root_mode']==mode}
+                result['generation']['01000'][mode]['other']=pair(correct,other,GM)
+            result['generation']['01000']['response']['other']={
+                'relative_projection':ci([r['direction']['projection'] for r in data['responses']
+                    if r['direction']['projection'] is not None]),
+                'root_projection':ci([r['native_root_direction']['projection'] for r in data['responses']
+                    if r['native_root_direction']['projection'] is not None])}
+        # Within-source response changes versus the archived joint reconstruction arm.
+        def response_index(path):
+            return {(r['source'],r['condition']):r for r in read(path)['responses']
+                    if r['condition'] in ('zero','half','increased','shifted')}
+        oldpath=Path('research/joint_velocity_conditioning/results')
+        new=response_index(a.run/'generation_01000.json.gz')
+        result['response_comparisons']={}
+        for name in ('initial','projection_only','01000'):
+            path=oldpath/f'generation_{name}.json.gz'
+            if not path.exists():continue
+            old=response_index(path); result['response_comparisons'][name]={}
+            for kind in ('zero','half','increased','shifted'):
+                result['response_comparisons'][name][kind]={}
+                for metric,field in [('root_projection','native_root_direction'),
+                                     ('relative_projection','direction')]:
+                    dif=[new[k][field]['projection']-old[k][field]['projection']
+                         for k in new.keys() & old.keys() if k[1]==kind and
+                         new[k][field]['projection'] is not None and old[k][field]['projection'] is not None]
+                    result['response_comparisons'][name][kind][metric]=ci(dif)
         g=result['generation']['01000'];z=g['native']['zero']['relative_velocity_error_cm_s']['difference']
         sh=g['native']['shifted']['relative_velocity_error_cm_s']['difference']
         pr=g['response']['zero']['relative_projection']

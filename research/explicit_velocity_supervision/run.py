@@ -10,7 +10,7 @@ from research.upstream_aligned_continuation.run import Setup,schedule,load_seman
 from research.complete_root_velocity_oracle.run import load_start
 from research.complete_root_velocity_oracle.common import batch_train
 from research.joint_velocity_conditioning.diagnostics import prepare_panel,teacher,generation
-from research.explicit_velocity_supervision.objective import setup_trainable,load_chol,velocity_nll,decode_grouped
+from research.explicit_velocity_supervision.objective import setup_trainable,load_chol,velocity_nll,decode_valid
 
 STEPS=(0,25,100,250,500,1000)
 def dump(path,data):
@@ -20,7 +20,7 @@ def losses(s,b,chol):
     z,l,txt,g,st,lens,v=b
     native,pred,mask,valid,rec=MARDM.forward_loss(s.m,z,txt,l,geometry=g,
         contact_states=st,root_velocity=v,return_prediction=True,return_vlb=True)
-    worlds=[recover_from_ric(decode_grouped(s.ae,p,l).float()*s.sd+s.mu,22)
+    worlds=[recover_from_ric(decode_valid(s.ae,p,l).float()*s.sd+s.mu,22)
             for p in pred.unbind(0)]
     vel=velocity_nll(worlds,v,lens,chol)
     return rec,vel,native,worlds
@@ -49,10 +49,10 @@ def main():
         reduction='sum valid destination frames per sequence, mean batch and replicas',
         physics=False,root_enforcement=False,optimizer='AdamW',panel='fixed 12 sources',
         trainable='diffusion MLP and velocity projection only'))
-    # Verify grouped decoding preserves single-length behavior before optimization.
+    # Verify the selected decoder preserves the established valid-length behavior.
     b=batch_train(s,batches[2000],53001);z,l=b[:2]
     with torch.no_grad():
-        x=decode_grouped(s.ae,z,l);y=s.ae.decode_for_valid_lengths(z,l)
+        x=decode_valid(s.ae,z,l);y=s.ae.decode_for_valid_lengths(z,l)
         torch.testing.assert_close(x,y,rtol=2e-4,atol=2e-5)
     del b,z,l,x,y
     def check(label):

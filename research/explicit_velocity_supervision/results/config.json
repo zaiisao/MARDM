@@ -1,0 +1,39 @@
+{
+  "base": {
+    "path": "/disk3/jaehoon/oracle_root_velocity_training_20261222/step_00025.pt",
+    "sha256": "2e10517803e49640851d210ba98aedb211fd323a07642a568e92f3391c4d60d4",
+    "step": 25,
+    "config": "/disk3/jaehoon/oracle_root_velocity_training_20261222/config.json",
+    "base": "f0d364bf9afc26f7aa1c0fa256e4fa98e54e5df7"
+  },
+  "device": "cuda:2",
+  "updates": 1000,
+  "eval_steps": [
+    0,
+    25,
+    100,
+    250,
+    500,
+    1000
+  ],
+  "batch": 16,
+  "offset": 2000,
+  "seed_base": 53000,
+  "lr_mlp": 2e-05,
+  "lr_velocity": 0.0002,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "clip": 1.0,
+  "weight_decay": 0.0,
+  "calibration_sha256": "7961569a6f1de2138ed3a3c29159608f9476f11f48731ae437efbbc85f77ff36",
+  "calibration": "research/explicit_velocity_supervision/results/calibration.json",
+  "objective": "derived reconstruction NLL + Gaussian velocity NLL, unit coefficient",
+  "reduction": "sum valid destination frames per sequence, mean batch and replicas",
+  "physics": false,
+  "root_enforcement": false,
+  "optimizer": "AdamW",
+  "panel": "fixed 12 sources",
+  "trainable": "diffusion MLP and velocity projection only"
+}
