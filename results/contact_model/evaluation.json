@@ -1,0 +1,1487 @@
+{
+  "humanml3d_test": {
+    "label_source": "Stage-I posterior MAP pseudo-labels; not independent ground truth",
+    "posterior_test_nll_per_sequence": -704.3769470492592,
+    "posterior_test_nll_per_frame": -5.075144565857068,
+    "prior_cross_entropy_to_posterior_per_sequence": 36.08049900024553,
+    "posterior_prior_state_marginal_tv": 0.43871461723260347,
+    "grounded_vs_airborne_posterior_prior_agreement": {
+      "accuracy": 0.8749231532181383,
+      "precision_by_class": [
+        0.4381137278073211,
+        0.9092360805670548
+      ],
+      "recall_by_class": [
+        0.27492871204964997,
+        0.9537032207211124
+      ],
+      "f1_by_class": [
+        0.3378481733611782,
+        0.9309389498981943
+      ],
+      "macro_f1": 0.6343935616296862,
+      "confusion_matrix": [
+        [
+          31142,
+          82131
+        ],
+        [
+          39940,
+          822755
+        ]
+      ],
+      "samples": 975968,
+      "airborne_precision": 0.4381137278073211,
+      "airborne_recall": 0.27492871204964997,
+      "airborne_f1": 0.3378481733611782,
+      "grounded_precision": 0.9092360805670548,
+      "grounded_recall": 0.9537032207211124,
+      "grounded_f1": 0.9309389498981943
+    },
+    "regional_posterior_prior_agreement": {
+      "accuracy": 0.724714334896226,
+      "precision_by_class": [
+        0.4381137278073211,
+        0.7504798049116077,
+        0.6411884865366759
+      ],
+      "recall_by_class": [
+        0.27492871204964997,
+        0.9575749472448132,
+        0.098871205135988
+      ],
+      "f1_by_class": [
+        0.3378481733611782,
+        0.8414726269040801,
+        0.1713242299142585
+      ],
+      "macro_f1": 0.45021501005983894,
+      "confusion_matrix": [
+        [
+          31142,
+          78820,
+          3311
+        ],
+        [
+          22842,
+          658892,
+          6350
+        ],
+        [
+          17098,
+          140249,
+          17264
+        ]
+      ],
+      "samples": 975968
+    },
+    "seven_state_posterior_prior_agreement": {
+      "accuracy": 0.6813840207875668,
+      "precision_by_class": [
+        0.4381137278073211,
+        0.708820654440062,
+        0.10344827586206896,
+        0.44308857563644016,
+        0.3475682087781732,
+        0.565546218487395,
+        0.26771428571428574
+      ],
+      "recall_by_class": [
+        0.27492871204964997,
+        0.9608626827177749,
+        0.0005176366190933965,
+        0.15273597563186714,
+        0.009413049763870595,
+        0.03346593734460467,
+        0.03346428571428572
+      ],
+      "f1_by_class": [
+        0.3378481733611782,
+        0.8158185452702565,
+        0.001030118708917885,
+        0.22716608688617426,
+        0.018329684078823898,
+        0.0631924882629108,
+        0.05949206349206349
+      ],
+      "macro_f1": 0.21755388000861786,
+      "confusion_matrix": [
+        [
+          31142,
+          78771,
+          49,
+          1776,
+          182,
+          469,
+          884
+        ],
+        [
+          19981,
+          622173,
+          1,
+          4224,
+          2,
+          578,
+          556
+        ],
+        [
+          2861,
+          36697,
+          21,
+          525,
+          288,
+          47,
+          130
+        ],
+        [
+          3611,
+          42210,
+          5,
+          8424,
+          32,
+          313,
+          559
+        ],
+        [
+          2438,
+          26036,
+          100,
+          2027,
+          293,
+          76,
+          157
+        ],
+        [
+          5631,
+          51746,
+          5,
+          650,
+          2,
+          2019,
+          277
+        ],
+        [
+          5418,
+          20125,
+          22,
+          1386,
+          44,
+          68,
+          937
+        ]
+      ],
+      "samples": 975968
+    },
+    "transition_posterior_prior_agreement": {
+      "accuracy": 0.7669856419825458,
+      "precision_by_class": [
+        0.789344853542498,
+        0.2563233376792699,
+        0.5230585488993241
+      ],
+      "recall_by_class": [
+        0.9611765734409022,
+        0.016413972749131714,
+        0.21775241539070003
+      ],
+      "f1_by_class": [
+        0.8668271863414141,
+        0.030852282535348306,
+        0.3074934575860088
+      ],
+      "macro_f1": 0.40172430882092375,
+      "confusion_matrix": [
+        [
+          703637,
+          1061,
+          27360
+        ],
+        [
+          51123,
+          983,
+          7782
+        ],
+        [
+          136659,
+          1791,
+          38540
+        ]
+      ],
+      "samples": 968936,
+      "classes": [
+        "sticking",
+        "sliding",
+        "free"
+      ],
+      "sticking_vs_sliding": {
+        "reference_grounded_transitions": 791946,
+        "predicted_grounded_coverage": 0.9556257623625853,
+        "conditional_accuracy": 0.9310468760735937,
+        "confusion_matrix": [
+          [
+            703637,
+            1061
+          ],
+          [
+            51123,
+            983
+          ]
+        ]
+      }
+    },
+    "test_sequences": 7032,
+    "test_frames": 975968
+  },
+  "previous_validated_humanml3d_test": {
+    "label_source": "Stage-I posterior MAP pseudo-labels; not independent ground truth",
+    "posterior_test_nll_per_sequence": -661.8251723895979,
+    "posterior_test_nll_per_frame": -4.768552465084564,
+    "prior_cross_entropy_to_posterior_per_sequence": 47.90457962261803,
+    "posterior_prior_state_marginal_tv": 0.44031556640172725,
+    "grounded_vs_airborne_posterior_prior_agreement": {
+      "accuracy": 0.7102128348470441,
+      "precision_by_class": [
+        0.23303098509092204,
+        0.8770218303052261
+      ],
+      "recall_by_class": [
+        0.398460539487568,
+        0.7658696040689559
+      ],
+      "f1_by_class": [
+        0.2940772707872096,
+        0.8176856338551131
+      ],
+      "macro_f1": 0.5558814523211613,
+      "confusion_matrix": [
+        [
+          58910,
+          88934
+        ],
+        [
+          193889,
+          634235
+        ]
+      ],
+      "samples": 975968,
+      "airborne_precision": 0.23303098509092204,
+      "airborne_recall": 0.398460539487568,
+      "airborne_f1": 0.2940772707872096,
+      "grounded_precision": 0.8770218303052261,
+      "grounded_recall": 0.7658696040689559,
+      "grounded_f1": 0.8176856338551131
+    },
+    "regional_posterior_prior_agreement": {
+      "accuracy": 0.6716224302436146,
+      "precision_by_class": [
+        0.23303098509092204,
+        0.8249653244018027,
+        0.3684210526315789
+      ],
+      "recall_by_class": [
+        0.398460539487568,
+        0.791947217502124,
+        0.00018705574261129816
+      ],
+      "f1_by_class": [
+        0.2940772707872096,
+        0.8081191483943156,
+        0.00037392163670842127
+      ],
+      "macro_f1": 0.36752344693941125,
+      "confusion_matrix": [
+        [
+          58910,
+          88928,
+          6
+        ],
+        [
+          156704,
+          596558,
+          18
+        ],
+        [
+          37185,
+          37645,
+          14
+        ]
+      ],
+      "samples": 975968
+    },
+    "seven_state_posterior_prior_agreement": {
+      "accuracy": 0.6534066690711171,
+      "precision_by_class": [
+        0.23303098509092204,
+        0.8014304309294339,
+        0.027806385169927908,
+        0.12903225806451613,
+        0.2857142857142857,
+        0.0,
+        0.0
+      ],
+      "recall_by_class": [
+        0.398460539487568,
+        0.7966011413030013,
+        0.001009647745120036,
+        0.00021922613175490518,
+        5.099829155723283e-05,
+        0.0,
+        0.0
+      ],
+      "f1_by_class": [
+        0.2940772707872096,
+        0.7990084890018485,
+        0.001948544004618771,
+        0.0004377085955025442,
+        0.00010197838058331633,
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.1565105701099661,
+      "confusion_matrix": [
+        [
+          58910,
+          88874,
+          54,
+          4,
+          2,
+          0,
+          0
+        ],
+        [
+          147088,
+          578761,
+          673,
+          13,
+          3,
+          0,
+          0
+        ],
+        [
+          9616,
+          17097,
+          27,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          6512,
+          11728,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          23553,
+          15448,
+          206,
+          8,
+          2,
+          0,
+          0
+        ],
+        [
+          2154,
+          6051,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4966,
+          4201,
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "samples": 975968
+    },
+    "transition_posterior_prior_agreement": {
+      "accuracy": 0.6636506435925592,
+      "precision_by_class": [
+        0.7883650475433154,
+        0.2,
+        0.3142220908463888
+      ],
+      "recall_by_class": [
+        0.797847003500957,
+        0.0030447224810328764,
+        0.3926905553503263
+      ],
+      "f1_by_class": [
+        0.7930776852101572,
+        0.005998131729461315,
+        0.34910125889436233
+      ],
+      "macro_f1": 0.3827256919446603,
+      "confusion_matrix": [
+        [
+          563126,
+          656,
+          142025
+        ],
+        [
+          27947,
+          183,
+          31974
+        ],
+        [
+          123223,
+          76,
+          79726
+        ]
+      ],
+      "samples": 968936,
+      "classes": [
+        "sticking",
+        "sliding",
+        "free"
+      ],
+      "sticking_vs_sliding": {
+        "reference_grounded_transitions": 765911,
+        "predicted_grounded_coverage": 0.7728208629984423,
+        "conditional_accuracy": 0.9516769384638257,
+        "confusion_matrix": [
+          [
+            563126,
+            656
+          ],
+          [
+            27947,
+            183
+          ]
+        ]
+      }
+    },
+    "test_sequences": 7032,
+    "test_frames": 975968
+  },
+  "underpressure_external_test": {
+    "new_frozen_observation_likelihood": {
+      "ground_truth_source": "measured Moticon front/back pressure contacts; not posterior-derived",
+      "subjects": [
+        "S10",
+        "S8",
+        "S9"
+      ],
+      "test_only_subject_split": {
+        "train": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "dev": [
+          "S6",
+          "S7"
+        ],
+        "test": [
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "level_ground": {
+        "windows": 605,
+        "frames_with_independent_binary_labels": 58959,
+        "grounded_vs_airborne": {
+          "accuracy": 0.840024423752099,
+          "precision_by_class": [
+            0.9384052670080468,
+            0.8271237817512087
+          ],
+          "recall_by_class": [
+            0.4158184764991896,
+            0.990329397712133
+          ],
+          "f1_by_class": [
+            0.5762803234501348,
+            0.9013987329862636
+          ],
+          "macro_f1": 0.7388395282181992,
+          "confusion_matrix": [
+            [
+              6414,
+              9011
+            ],
+            [
+              421,
+              43113
+            ]
+          ],
+          "samples": 58959,
+          "airborne_precision": 0.9384052670080468,
+          "airborne_recall": 0.4158184764991896,
+          "airborne_f1": 0.5762803234501348,
+          "grounded_precision": 0.8271237817512087,
+          "grounded_recall": 0.990329397712133,
+          "grounded_f1": 0.9013987329862636,
+          "prevalence": 0.7383775165793178,
+          "brier": 0.11312949015326032,
+          "compatibility_mass": 0.7872757315635681
+        },
+        "regional_3class": {
+          "accuracy": 0.7352305024757342,
+          "precision_by_class": [
+            0.9565984993379432,
+            0.9138287320218218,
+            0.5017234468937876
+          ],
+          "recall_by_class": [
+            0.42152350081037276,
+            0.8254068986113186,
+            0.9117261471230881
+          ],
+          "f1_by_class": [
+            0.5851858518585186,
+            0.8673701553428528,
+            0.6472595656670114
+          ],
+          "macro_f1": 0.699938524289461,
+          "confusion_matrix": [
+            [
+              6502,
+              1039,
+              7884
+            ],
+            [
+              129,
+              22111,
+              4548
+            ],
+            [
+              166,
+              1046,
+              12518
+            ]
+          ],
+          "samples": 55943,
+          "classes": [
+            "unloaded",
+            "flat",
+            "anterior_only"
+          ]
+        },
+        "transition_timing": {
+          "onset_mae_seconds": 0.30970504693718987,
+          "offset_mae_seconds": 0.3441514309642828,
+          "onsets": 3304,
+          "offsets": 3305,
+          "unmatched_onsets": 92,
+          "unmatched_offsets": 96
+        },
+        "seven_state": {
+          "accuracy": null,
+          "macro_f1": null,
+          "reason": "Moticon masks constrain state groups; they do not annotate individual seven-state labels.",
+          "mean_allowed_state_mass": 0.7872757315635681
+        },
+        "sticking_vs_sliding": {
+          "accuracy": null,
+          "reason": "Plantar pressure does not independently identify sticking versus sliding."
+        }
+      },
+      "all_surfaces": {
+        "windows": 646,
+        "frames_with_independent_binary_labels": 63052,
+        "grounded_vs_airborne": {
+          "accuracy": 0.8034003679502633,
+          "precision_by_class": [
+            0.6889486371221955,
+            0.8270194772892512
+          ],
+          "recall_by_class": [
+            0.4511291889266634,
+            0.927973379132675
+          ],
+          "f1_by_class": [
+            0.5452344265903588,
+            0.8745928009226474
+          ],
+          "macro_f1": 0.7099136137565031,
+          "confusion_matrix": [
+            [
+              7431,
+              9041
+            ],
+            [
+              3355,
+              43225
+            ]
+          ],
+          "samples": 63052,
+          "airborne_precision": 0.6889486371221955,
+          "airborne_recall": 0.4511291889266634,
+          "airborne_f1": 0.5452344265903588,
+          "grounded_precision": 0.8270194772892512,
+          "grounded_recall": 0.927973379132675,
+          "grounded_f1": 0.8745928009226474,
+          "prevalence": 0.7387553130749223,
+          "brier": 0.15272668689224728,
+          "compatibility_mass": 0.7623997330665588
+        },
+        "regional_3class": {
+          "accuracy": 0.704054932417793,
+          "precision_by_class": [
+            0.7013992537313433,
+            0.9137220986739149,
+            0.5015400616024641
+          ],
+          "recall_by_class": [
+            0.45647158814958716,
+            0.7666286583048271,
+            0.8594735398958048
+          ],
+          "f1_by_class": [
+            0.553030303030303,
+            0.8337372940270185,
+            0.6334402707959684
+          ],
+          "macro_f1": 0.6734026226177633,
+          "confusion_matrix": [
+            [
+              7519,
+              1048,
+              7905
+            ],
+            [
+              2198,
+              22187,
+              4556
+            ],
+            [
+              1003,
+              1047,
+              12538
+            ]
+          ],
+          "samples": 60001,
+          "classes": [
+            "unloaded",
+            "flat",
+            "anterior_only"
+          ]
+        },
+        "transition_timing": {
+          "onset_mae_seconds": 0.31777107048174463,
+          "offset_mae_seconds": 0.3722939852815084,
+          "onsets": 3439,
+          "offsets": 3434,
+          "unmatched_onsets": 219,
+          "unmatched_offsets": 199
+        },
+        "seven_state": {
+          "accuracy": null,
+          "macro_f1": null,
+          "reason": "Moticon masks constrain state groups; they do not annotate individual seven-state labels.",
+          "mean_allowed_state_mass": 0.7623997330665588
+        },
+        "sticking_vs_sliding": {
+          "accuracy": null,
+          "reason": "Plantar pressure does not independently identify sticking versus sliding."
+        }
+      },
+      "per_subject_binary": {
+        "S10": {
+          "accuracy": 0.8049417913993823,
+          "precision_by_class": [
+            0.7952202436738519,
+            0.8063528771595702
+          ],
+          "recall_by_class": [
+            0.3734595070422535,
+            0.9644484217377156
+          ],
+          "f1_by_class": [
+            0.5082359988020365,
+            0.8783433355560495
+          ],
+          "macro_f1": 0.693289667179043,
+          "confusion_matrix": [
+            [
+              1697,
+              2847
+            ],
+            [
+              437,
+              11855
+            ]
+          ],
+          "samples": 16836,
+          "airborne_precision": 0.7952202436738519,
+          "airborne_recall": 0.3734595070422535,
+          "airborne_f1": 0.5082359988020365,
+          "grounded_precision": 0.8063528771595702,
+          "grounded_recall": 0.9644484217377156,
+          "grounded_f1": 0.8783433355560495
+        },
+        "S8": {
+          "accuracy": 0.7890563930764936,
+          "precision_by_class": [
+            0.5982564475118053,
+            0.8382414907064938
+          ],
+          "recall_by_class": [
+            0.48807230700844567,
+            0.8900377808709485
+          ],
+          "f1_by_class": [
+            0.5375764993880049,
+            0.8633634719710669
+          ],
+          "macro_f1": 0.7004699856795359,
+          "confusion_matrix": [
+            [
+              3294,
+              3455
+            ],
+            [
+              2212,
+              17904
+            ]
+          ],
+          "samples": 26865,
+          "airborne_precision": 0.5982564475118053,
+          "airborne_recall": 0.48807230700844567,
+          "airborne_f1": 0.5375764993880049,
+          "grounded_precision": 0.8382414907064938,
+          "grounded_recall": 0.8900377808709485,
+          "grounded_f1": 0.8633634719710669
+        },
+        "S9": {
+          "accuracy": 0.8219730246498889,
+          "precision_by_class": [
+            0.775588048315321,
+            0.8309780931811169
+          ],
+          "recall_by_class": [
+            0.4711334234408187,
+            0.950183460344341
+          ],
+          "f1_by_class": [
+            0.5861861861861862,
+            0.8865918293445698
+          ],
+          "macro_f1": 0.7363890077653781,
+          "confusion_matrix": [
+            [
+              2440,
+              2739
+            ],
+            [
+              706,
+              13466
+            ]
+          ],
+          "samples": 19351,
+          "airborne_precision": 0.775588048315321,
+          "airborne_recall": 0.4711334234408187,
+          "airborne_f1": 0.5861861861861862,
+          "grounded_precision": 0.8309780931811169,
+          "grounded_recall": 0.950183460344341,
+          "grounded_f1": 0.8865918293445698
+        }
+      },
+      "text_prior": {
+        "evaluated": false,
+        "reason": "UnderPressure has no natural-language captions; no text was fabricated."
+      }
+    }
+  },
+  "previous_validated_checkpoint_comparison": {
+    "checkpoints": [
+      "C_frozen_stage1_best_3407.pt",
+      "C_frozen_stage2_best_3407.pt"
+    ],
+    "protocol": "Uniform seven-state chain prior, matching the prior UnderPressure evaluation; text prior is not scoreable without captions.",
+    "results": {
+      "C_frozen_stage1_best_3407.pt": {
+        "ground_truth_source": "measured Moticon front/back pressure contacts; not posterior-derived",
+        "subjects": [
+          "S10",
+          "S8",
+          "S9"
+        ],
+        "test_only_subject_split": {
+          "train": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "dev": [
+            "S6",
+            "S7"
+          ],
+          "test": [
+            "S8",
+            "S9",
+            "S10"
+          ]
+        },
+        "level_ground": {
+          "windows": 605,
+          "frames_with_independent_binary_labels": 58959,
+          "grounded_vs_airborne": {
+            "accuracy": 0.840024423752099,
+            "precision_by_class": [
+              0.9384052670080468,
+              0.8271237817512087
+            ],
+            "recall_by_class": [
+              0.4158184764991896,
+              0.990329397712133
+            ],
+            "f1_by_class": [
+              0.5762803234501348,
+              0.9013987329862636
+            ],
+            "macro_f1": 0.7388395282181992,
+            "confusion_matrix": [
+              [
+                6414,
+                9011
+              ],
+              [
+                421,
+                43113
+              ]
+            ],
+            "samples": 58959,
+            "airborne_precision": 0.9384052670080468,
+            "airborne_recall": 0.4158184764991896,
+            "airborne_f1": 0.5762803234501348,
+            "grounded_precision": 0.8271237817512087,
+            "grounded_recall": 0.990329397712133,
+            "grounded_f1": 0.9013987329862636,
+            "prevalence": 0.7383775165793178,
+            "brier": 0.11312949015326032,
+            "compatibility_mass": 0.7872757315635681
+          },
+          "regional_3class": {
+            "accuracy": 0.7352305024757342,
+            "precision_by_class": [
+              0.9565984993379432,
+              0.9138287320218218,
+              0.5017234468937876
+            ],
+            "recall_by_class": [
+              0.42152350081037276,
+              0.8254068986113186,
+              0.9117261471230881
+            ],
+            "f1_by_class": [
+              0.5851858518585186,
+              0.8673701553428528,
+              0.6472595656670114
+            ],
+            "macro_f1": 0.699938524289461,
+            "confusion_matrix": [
+              [
+                6502,
+                1039,
+                7884
+              ],
+              [
+                129,
+                22111,
+                4548
+              ],
+              [
+                166,
+                1046,
+                12518
+              ]
+            ],
+            "samples": 55943,
+            "classes": [
+              "unloaded",
+              "flat",
+              "anterior_only"
+            ]
+          },
+          "transition_timing": {
+            "onset_mae_seconds": 0.30970504693718987,
+            "offset_mae_seconds": 0.3441514309642828,
+            "onsets": 3304,
+            "offsets": 3305,
+            "unmatched_onsets": 92,
+            "unmatched_offsets": 96
+          },
+          "seven_state": {
+            "accuracy": null,
+            "macro_f1": null,
+            "reason": "Moticon masks constrain state groups; they do not annotate individual seven-state labels.",
+            "mean_allowed_state_mass": 0.7872757315635681
+          },
+          "sticking_vs_sliding": {
+            "accuracy": null,
+            "reason": "Plantar pressure does not independently identify sticking versus sliding."
+          }
+        },
+        "all_surfaces": {
+          "windows": 646,
+          "frames_with_independent_binary_labels": 63052,
+          "grounded_vs_airborne": {
+            "accuracy": 0.8034003679502633,
+            "precision_by_class": [
+              0.6889486371221955,
+              0.8270194772892512
+            ],
+            "recall_by_class": [
+              0.4511291889266634,
+              0.927973379132675
+            ],
+            "f1_by_class": [
+              0.5452344265903588,
+              0.8745928009226474
+            ],
+            "macro_f1": 0.7099136137565031,
+            "confusion_matrix": [
+              [
+                7431,
+                9041
+              ],
+              [
+                3355,
+                43225
+              ]
+            ],
+            "samples": 63052,
+            "airborne_precision": 0.6889486371221955,
+            "airborne_recall": 0.4511291889266634,
+            "airborne_f1": 0.5452344265903588,
+            "grounded_precision": 0.8270194772892512,
+            "grounded_recall": 0.927973379132675,
+            "grounded_f1": 0.8745928009226474,
+            "prevalence": 0.7387553130749223,
+            "brier": 0.15272668689224728,
+            "compatibility_mass": 0.7623997330665588
+          },
+          "regional_3class": {
+            "accuracy": 0.704054932417793,
+            "precision_by_class": [
+              0.7013992537313433,
+              0.9137220986739149,
+              0.5015400616024641
+            ],
+            "recall_by_class": [
+              0.45647158814958716,
+              0.7666286583048271,
+              0.8594735398958048
+            ],
+            "f1_by_class": [
+              0.553030303030303,
+              0.8337372940270185,
+              0.6334402707959684
+            ],
+            "macro_f1": 0.6734026226177633,
+            "confusion_matrix": [
+              [
+                7519,
+                1048,
+                7905
+              ],
+              [
+                2198,
+                22187,
+                4556
+              ],
+              [
+                1003,
+                1047,
+                12538
+              ]
+            ],
+            "samples": 60001,
+            "classes": [
+              "unloaded",
+              "flat",
+              "anterior_only"
+            ]
+          },
+          "transition_timing": {
+            "onset_mae_seconds": 0.31777107048174463,
+            "offset_mae_seconds": 0.3722939852815084,
+            "onsets": 3439,
+            "offsets": 3434,
+            "unmatched_onsets": 219,
+            "unmatched_offsets": 199
+          },
+          "seven_state": {
+            "accuracy": null,
+            "macro_f1": null,
+            "reason": "Moticon masks constrain state groups; they do not annotate individual seven-state labels.",
+            "mean_allowed_state_mass": 0.7623997330665588
+          },
+          "sticking_vs_sliding": {
+            "accuracy": null,
+            "reason": "Plantar pressure does not independently identify sticking versus sliding."
+          }
+        },
+        "per_subject_binary": {
+          "S10": {
+            "accuracy": 0.8049417913993823,
+            "precision_by_class": [
+              0.7952202436738519,
+              0.8063528771595702
+            ],
+            "recall_by_class": [
+              0.3734595070422535,
+              0.9644484217377156
+            ],
+            "f1_by_class": [
+              0.5082359988020365,
+              0.8783433355560495
+            ],
+            "macro_f1": 0.693289667179043,
+            "confusion_matrix": [
+              [
+                1697,
+                2847
+              ],
+              [
+                437,
+                11855
+              ]
+            ],
+            "samples": 16836,
+            "airborne_precision": 0.7952202436738519,
+            "airborne_recall": 0.3734595070422535,
+            "airborne_f1": 0.5082359988020365,
+            "grounded_precision": 0.8063528771595702,
+            "grounded_recall": 0.9644484217377156,
+            "grounded_f1": 0.8783433355560495
+          },
+          "S8": {
+            "accuracy": 0.7890563930764936,
+            "precision_by_class": [
+              0.5982564475118053,
+              0.8382414907064938
+            ],
+            "recall_by_class": [
+              0.48807230700844567,
+              0.8900377808709485
+            ],
+            "f1_by_class": [
+              0.5375764993880049,
+              0.8633634719710669
+            ],
+            "macro_f1": 0.7004699856795359,
+            "confusion_matrix": [
+              [
+                3294,
+                3455
+              ],
+              [
+                2212,
+                17904
+              ]
+            ],
+            "samples": 26865,
+            "airborne_precision": 0.5982564475118053,
+            "airborne_recall": 0.48807230700844567,
+            "airborne_f1": 0.5375764993880049,
+            "grounded_precision": 0.8382414907064938,
+            "grounded_recall": 0.8900377808709485,
+            "grounded_f1": 0.8633634719710669
+          },
+          "S9": {
+            "accuracy": 0.8219730246498889,
+            "precision_by_class": [
+              0.775588048315321,
+              0.8309780931811169
+            ],
+            "recall_by_class": [
+              0.4711334234408187,
+              0.950183460344341
+            ],
+            "f1_by_class": [
+              0.5861861861861862,
+              0.8865918293445698
+            ],
+            "macro_f1": 0.7363890077653781,
+            "confusion_matrix": [
+              [
+                2440,
+                2739
+              ],
+              [
+                706,
+                13466
+              ]
+            ],
+            "samples": 19351,
+            "airborne_precision": 0.775588048315321,
+            "airborne_recall": 0.4711334234408187,
+            "airborne_f1": 0.5861861861861862,
+            "grounded_precision": 0.8309780931811169,
+            "grounded_recall": 0.950183460344341,
+            "grounded_f1": 0.8865918293445698
+          }
+        },
+        "text_prior": {
+          "evaluated": false,
+          "reason": "UnderPressure has no natural-language captions; no text was fabricated."
+        }
+      },
+      "C_frozen_stage2_best_3407.pt": {
+        "ground_truth_source": "measured Moticon front/back pressure contacts; not posterior-derived",
+        "subjects": [
+          "S10",
+          "S8",
+          "S9"
+        ],
+        "test_only_subject_split": {
+          "train": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "dev": [
+            "S6",
+            "S7"
+          ],
+          "test": [
+            "S8",
+            "S9",
+            "S10"
+          ]
+        },
+        "level_ground": {
+          "windows": 605,
+          "frames_with_independent_binary_labels": 58959,
+          "grounded_vs_airborne": {
+            "accuracy": 0.840024423752099,
+            "precision_by_class": [
+              0.9384052670080468,
+              0.8271237817512087
+            ],
+            "recall_by_class": [
+              0.4158184764991896,
+              0.990329397712133
+            ],
+            "f1_by_class": [
+              0.5762803234501348,
+              0.9013987329862636
+            ],
+            "macro_f1": 0.7388395282181992,
+            "confusion_matrix": [
+              [
+                6414,
+                9011
+              ],
+              [
+                421,
+                43113
+              ]
+            ],
+            "samples": 58959,
+            "airborne_precision": 0.9384052670080468,
+            "airborne_recall": 0.4158184764991896,
+            "airborne_f1": 0.5762803234501348,
+            "grounded_precision": 0.8271237817512087,
+            "grounded_recall": 0.990329397712133,
+            "grounded_f1": 0.9013987329862636,
+            "prevalence": 0.7383775165793178,
+            "brier": 0.11312949015326032,
+            "compatibility_mass": 0.7872757315635681
+          },
+          "regional_3class": {
+            "accuracy": 0.7352305024757342,
+            "precision_by_class": [
+              0.9565984993379432,
+              0.9138287320218218,
+              0.5017234468937876
+            ],
+            "recall_by_class": [
+              0.42152350081037276,
+              0.8254068986113186,
+              0.9117261471230881
+            ],
+            "f1_by_class": [
+              0.5851858518585186,
+              0.8673701553428528,
+              0.6472595656670114
+            ],
+            "macro_f1": 0.699938524289461,
+            "confusion_matrix": [
+              [
+                6502,
+                1039,
+                7884
+              ],
+              [
+                129,
+                22111,
+                4548
+              ],
+              [
+                166,
+                1046,
+                12518
+              ]
+            ],
+            "samples": 55943,
+            "classes": [
+              "unloaded",
+              "flat",
+              "anterior_only"
+            ]
+          },
+          "transition_timing": {
+            "onset_mae_seconds": 0.30970504693718987,
+            "offset_mae_seconds": 0.3441514309642828,
+            "onsets": 3304,
+            "offsets": 3305,
+            "unmatched_onsets": 92,
+            "unmatched_offsets": 96
+          },
+          "seven_state": {
+            "accuracy": null,
+            "macro_f1": null,
+            "reason": "Moticon masks constrain state groups; they do not annotate individual seven-state labels.",
+            "mean_allowed_state_mass": 0.7872757315635681
+          },
+          "sticking_vs_sliding": {
+            "accuracy": null,
+            "reason": "Plantar pressure does not independently identify sticking versus sliding."
+          }
+        },
+        "all_surfaces": {
+          "windows": 646,
+          "frames_with_independent_binary_labels": 63052,
+          "grounded_vs_airborne": {
+            "accuracy": 0.8034003679502633,
+            "precision_by_class": [
+              0.6889486371221955,
+              0.8270194772892512
+            ],
+            "recall_by_class": [
+              0.4511291889266634,
+              0.927973379132675
+            ],
+            "f1_by_class": [
+              0.5452344265903588,
+              0.8745928009226474
+            ],
+            "macro_f1": 0.7099136137565031,
+            "confusion_matrix": [
+              [
+                7431,
+                9041
+              ],
+              [
+                3355,
+                43225
+              ]
+            ],
+            "samples": 63052,
+            "airborne_precision": 0.6889486371221955,
+            "airborne_recall": 0.4511291889266634,
+            "airborne_f1": 0.5452344265903588,
+            "grounded_precision": 0.8270194772892512,
+            "grounded_recall": 0.927973379132675,
+            "grounded_f1": 0.8745928009226474,
+            "prevalence": 0.7387553130749223,
+            "brier": 0.15272668689224728,
+            "compatibility_mass": 0.7623997330665588
+          },
+          "regional_3class": {
+            "accuracy": 0.704054932417793,
+            "precision_by_class": [
+              0.7013992537313433,
+              0.9137220986739149,
+              0.5015400616024641
+            ],
+            "recall_by_class": [
+              0.45647158814958716,
+              0.7666286583048271,
+              0.8594735398958048
+            ],
+            "f1_by_class": [
+              0.553030303030303,
+              0.8337372940270185,
+              0.6334402707959684
+            ],
+            "macro_f1": 0.6734026226177633,
+            "confusion_matrix": [
+              [
+                7519,
+                1048,
+                7905
+              ],
+              [
+                2198,
+                22187,
+                4556
+              ],
+              [
+                1003,
+                1047,
+                12538
+              ]
+            ],
+            "samples": 60001,
+            "classes": [
+              "unloaded",
+              "flat",
+              "anterior_only"
+            ]
+          },
+          "transition_timing": {
+            "onset_mae_seconds": 0.31777107048174463,
+            "offset_mae_seconds": 0.3722939852815084,
+            "onsets": 3439,
+            "offsets": 3434,
+            "unmatched_onsets": 219,
+            "unmatched_offsets": 199
+          },
+          "seven_state": {
+            "accuracy": null,
+            "macro_f1": null,
+            "reason": "Moticon masks constrain state groups; they do not annotate individual seven-state labels.",
+            "mean_allowed_state_mass": 0.7623997330665588
+          },
+          "sticking_vs_sliding": {
+            "accuracy": null,
+            "reason": "Plantar pressure does not independently identify sticking versus sliding."
+          }
+        },
+        "per_subject_binary": {
+          "S10": {
+            "accuracy": 0.8049417913993823,
+            "precision_by_class": [
+              0.7952202436738519,
+              0.8063528771595702
+            ],
+            "recall_by_class": [
+              0.3734595070422535,
+              0.9644484217377156
+            ],
+            "f1_by_class": [
+              0.5082359988020365,
+              0.8783433355560495
+            ],
+            "macro_f1": 0.693289667179043,
+            "confusion_matrix": [
+              [
+                1697,
+                2847
+              ],
+              [
+                437,
+                11855
+              ]
+            ],
+            "samples": 16836,
+            "airborne_precision": 0.7952202436738519,
+            "airborne_recall": 0.3734595070422535,
+            "airborne_f1": 0.5082359988020365,
+            "grounded_precision": 0.8063528771595702,
+            "grounded_recall": 0.9644484217377156,
+            "grounded_f1": 0.8783433355560495
+          },
+          "S8": {
+            "accuracy": 0.7890563930764936,
+            "precision_by_class": [
+              0.5982564475118053,
+              0.8382414907064938
+            ],
+            "recall_by_class": [
+              0.48807230700844567,
+              0.8900377808709485
+            ],
+            "f1_by_class": [
+              0.5375764993880049,
+              0.8633634719710669
+            ],
+            "macro_f1": 0.7004699856795359,
+            "confusion_matrix": [
+              [
+                3294,
+                3455
+              ],
+              [
+                2212,
+                17904
+              ]
+            ],
+            "samples": 26865,
+            "airborne_precision": 0.5982564475118053,
+            "airborne_recall": 0.48807230700844567,
+            "airborne_f1": 0.5375764993880049,
+            "grounded_precision": 0.8382414907064938,
+            "grounded_recall": 0.8900377808709485,
+            "grounded_f1": 0.8633634719710669
+          },
+          "S9": {
+            "accuracy": 0.8219730246498889,
+            "precision_by_class": [
+              0.775588048315321,
+              0.8309780931811169
+            ],
+            "recall_by_class": [
+              0.4711334234408187,
+              0.950183460344341
+            ],
+            "f1_by_class": [
+              0.5861861861861862,
+              0.8865918293445698
+            ],
+            "macro_f1": 0.7363890077653781,
+            "confusion_matrix": [
+              [
+                2440,
+                2739
+              ],
+              [
+                706,
+                13466
+              ]
+            ],
+            "samples": 19351,
+            "airborne_precision": 0.775588048315321,
+            "airborne_recall": 0.4711334234408187,
+            "airborne_f1": 0.5861861861861862,
+            "grounded_precision": 0.8309780931811169,
+            "grounded_recall": 0.950183460344341,
+            "grounded_f1": 0.8865918293445698
+          }
+        },
+        "text_prior": {
+          "evaluated": false,
+          "reason": "UnderPressure has no natural-language captions; no text was fabricated."
+        }
+      }
+    }
+  },
+  "data_splits": {
+    "train": {
+      "motions": 18810,
+      "sources": 9405
+    },
+    "val": {
+      "motions": 1134,
+      "sources": 567
+    },
+    "test": {
+      "motions": 3516,
+      "sources": 1758
+    }
+  },
+  "independent_ground_truth_note": "Only UnderPressure sensor masks are independent labels. HumanML3D seven-state and transition scores compare the Stage-II prior to Stage-I posterior pseudo-labels."
+}
