@@ -1,0 +1,13 @@
+{
+  "path": "/disk3/jaehoon/joint_velocity_conditioning_20261222_run/checkpoint.pt",
+  "sha256": "502e90720b5e932367c73f2f40f06892b8715903361b34f3ad7ab9963f31645a",
+  "step": 1000,
+  "contents": "trainable diffusion MLP and velocity projection, continuous optimizer state",
+  "base": {
+    "path": "/disk3/jaehoon/oracle_root_velocity_training_20261222/step_00025.pt",
+    "sha256": "2e10517803e49640851d210ba98aedb211fd323a07642a568e92f3391c4d60d4",
+    "step": 25,
+    "config": "/disk3/jaehoon/oracle_root_velocity_training_20261222/config.json",
+    "base": "f0d364bf9afc26f7aa1c0fa256e4fa98e54e5df7"
+  }
+}
