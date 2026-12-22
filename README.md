@@ -110,13 +110,7 @@ echo -e "Downloading done!"
 #### Download Pre-trained Models
 ```bash
 cd checkpoints/t2m
-echo -e "Downloading pretrained models for HumanML3D dataset"
-wget -c \
-  "https://huggingface.co/cr8br0ze/MARDM_SiT_XL/resolve/main/MARDM_SiT_XL.zip" \
-  -O MARDM_SiT_XL.zip
-wget -c \
-  "https://huggingface.co/cr8br0ze/MARDM_DDPM_XL/resolve/main/MARDM_DDPM_XL.zip" \
-  -O MARDM_DDPM_XL.zip
+echo -e "Downloading the autoencoder and length estimator for HumanML3D"
 wget -c \
   "https://huggingface.co/cr8br0ze/length_estimator/resolve/main/length_estimator.zip" \
   -O length_estimator.zip
@@ -124,13 +118,9 @@ wget -c \
   "https://huggingface.co/cr8br0ze/AE_humanml3d/resolve/main/AE_humanml3d.zip" \
   -O AE_humanml3d.zip
 echo -e "Unzipping"
-unzip MARDM_SiT_XL.zip
-unzip MARDM_DDPM_XL.zip
 unzip length_estimator.zip
 unzip AE_humanml3d.zip
 echo -e "Cleaning zips"
-rm MARDM_SiT_XL.zip
-rm MARDM_DDPM_XL.zip
 rm length_estimator.zip
 rm AE_humanml3d.zip
 
@@ -138,10 +128,9 @@ cd ../../
 ```
 
 ### 3. Obtain Data
-**You do not need to get data** if you only want to generate motions based on textual instructions.
+Sampling requires a contact-conditioned MARDM checkpoint, the autoencoder, the length estimator, and the deployment contact prior recorded in `results/contact_model/training.json`.
 
-If you want to reproduce and evaluate our method, you can obtain both 
-**HumanML3D** and **KIT** following instructions in [HumanML3D](https://github.com/EricGuo5513/HumanML3D.git). By default, the data path is set to `./datasets`.
+The contact-conditioned physical likelihood integration supports HumanML3D (`t2m`). Obtain the dataset following the instructions in [HumanML3D](https://github.com/EricGuo5513/HumanML3D.git). By default, the data path is set to `./datasets`.
 
 For dataset Mean and Std, you are welcome to use the eval_mean,npy and eval_std,npy in the utils,
 or you can calculate based on your obtained dataset using:
@@ -155,7 +144,7 @@ python utils/cal_mean_std.py
 
 ### (a) Generate with single textual instruction
 ```bash
-python sample.py --name MARDM_SiT_XL --text_prompt "A person is running on a treadmill."
+python sample.py --name MARDM_DDPM_XL --model MARDM-DDPM-XL --text_prompt "A person is running on a treadmill."
 ```
 ### (b) Generate from a prompt file
 in a txt file, in each line, your input should be `<text description>#<motion length>`,
@@ -163,7 +152,7 @@ you can push NA as motion length to let model determine the motion length
 (if there is **one** NA in file, all the others will be **NA** as well).
 
 ```bash
-python sample.py --name MARDM_SiT_XL --text_path ./text_prompt.txt
+python sample.py --name MARDM_DDPM_XL --model MARDM-DDPM-XL --text_path ./text_prompt.txt
 ```
 </details>
 
@@ -177,9 +166,6 @@ python train_AE.py --name AE --dataset_name t2m --batch_size 256 --epoch 50 --lr
 ```
 #### MARDM
 ```bash
-# MARDM SiT-based (best results)
-python train_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name t2m --batch_size 64 --ae_name AE
-# MARDM DDPM-based
 python train_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name t2m --batch_size 64 --ae_name AE
 ```
 
@@ -187,13 +173,6 @@ python train_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_nam
 #### AE
 ```bash
 python train_AE.py --name AE --dataset_name kit --batch_size 512 --epoch 50 --lr_decay 0.1
-```
-#### MARDM
-```bash
-# MARDM SiT-based (best results)
-python train_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name kit --batch_size 16 --ae_name AE --milestones 20000
-# MARDM DDPM-based
-python train_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name kit --batch_size 16 --ae_name AE --milestones 20000
 ```
 </details>
 
@@ -207,9 +186,6 @@ python evaluation_AE.py --name AE --dataset_name t2m
 ```
 #### MARDM
 ```bash
-# MARDM SiT-based (best results)
-python evaluation_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name t2m --cfg 4.5
-# MARDM DDPM-based
 python evaluation_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name t2m --cfg 4.5
 ```
 ### KIT-ML
@@ -217,20 +193,13 @@ python evaluation_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --datase
 ```bash
 python evaluation_AE.py --name AE --dataset_name kit
 ```
-#### MARDM
-```bash
-# MARDM SiT-based (best results)
-python evaluation_MARDM.py --name MARDM_SiT_XL --model "MARDM-SiT-XL" --dataset_name kit --cfg 2.5
-# MARDM DDPM-based
-python evaluation_MARDM.py --name MARDM_DDPM_XL --model "MARDM-DDPM-XL" --dataset_name kit --cfg 2.5
-```
 </details>
 
 ## 🎏 Temporal Editing
 <details>
 
 ```bash
-python edit.py --name MARDM_SiT_XL -msec 0.3,0.6 --text_prompt "A man dancing around." --source_motion 000612.npy
+python edit.py --name MARDM_DDPM_XL --model MARDM-DDPM-XL -msec 0.3,0.6 --text_prompt "A man dancing around." --source_motion 000612.npy
 ```
 </details>
 

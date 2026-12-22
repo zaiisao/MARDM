@@ -14,6 +14,8 @@ import argparse
 import json
 
 def main(args):
+    if args.dataset_name != 't2m':
+        raise ValueError("the trained foot-contact prior requires HumanML3D (t2m)")
     #################################################################################
     #                                      Seed                                     #
     #################################################################################
@@ -57,7 +59,8 @@ def main(args):
                       map_location='cpu')
     length_estimator.load_state_dict(ckpt['estimator'])
     contact_model = ContactModel()
-    record = json.load(open('results/contact_model/training.json'))
+    with open('results/contact_model/training.json') as handle:
+        record = json.load(handle)
     contact_state = torch.load(record['checkpoints']['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
     contact_model.load_state_dict(contact_state, strict=True)
 
@@ -107,6 +110,7 @@ def main(args):
     else:
         token_lens = torch.LongTensor(length_list) // 4
         token_lens = token_lens.to(device).long()
+    token_lens = token_lens.clamp_min(1)
     m_length = token_lens * 4
     captions = prompt_list
 

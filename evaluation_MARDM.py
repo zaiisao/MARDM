@@ -3,15 +3,19 @@ from os.path import join as pjoin
 import torch
 import numpy as np
 import random
+import json
 from torch.utils.data import DataLoader
 from models.AE import AE_models
 from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
 from utils.evaluators import Evaluators
 from utils.datasets import Text2MotionDataset, collate_fn
 from utils.eval_utils import evaluation_mardm
 import argparse
 
 def main(args):
+    if args.dataset_name != 't2m':
+        raise ValueError("the trained foot-contact prior requires HumanML3D (t2m)")
     #################################################################################
     #                                      Seed                                     #
     #################################################################################
@@ -63,6 +67,11 @@ def main(args):
     missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
     assert len(unexpected_keys2) == 0
     assert all([k.startswith('clip_model.') for k in missing_keys2])
+    with open('results/contact_model/training.json') as handle:
+        record = json.load(handle)
+    deployment_prior = ContactModel()
+    prior_state = torch.load(record['checkpoints']['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
+    deployment_prior.load_state_dict(prior_state, strict=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     eval_wrapper = Evaluators(args.dataset_name, device=device)
@@ -77,6 +86,7 @@ def main(args):
     ae.to(device)
     ema_mardm.eval()
     ema_mardm.to(device)
+    deployment_prior.to(device).eval()
 
     fid = []
     div = []
@@ -96,7 +106,7 @@ def main(args):
                 best_div=best_div, best_top1=best_top1, best_top2=best_top2, best_top3=best_top3,
                 best_matching=best_matching, eval_wrapper=eval_wrapper, device=device, train_mean=mean, train_std=std,
                 time_steps=args.time_steps, cond_scale=args.cfg, temperature=args.temperature, cal_mm=args.cal_mm,
-                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder)
+                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder, deployment_prior=deployment_prior)
         fid.append(best_fid)
         div.append(best_div)
         top1.append(best_top1)
@@ -135,7 +145,7 @@ if __name__ == "__main__":
     parser.add_argument('--name', type=str, default='MARDM')
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')
-    parser.add_argument('--model', type=str, default='MARDM-SiT-XL')
+    parser.add_argument('--model', type=str, default='MARDM-DDPM-XL')
     parser.add_argument('--dataset_name', type=str, default='t2m')
     parser.add_argument('--dataset_dir', type=str, default='./datasets')
 

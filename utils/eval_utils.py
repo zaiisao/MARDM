@@ -130,10 +130,12 @@ def evaluation_ae(out_dir, val_loader, net, writer, ep, eval_wrapper, num_joint,
 def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, best_div,
                         best_top1, best_top2, best_top3, best_matching, eval_wrapper, device, clip_score_old, time_steps=None,
                         cond_scale=None, temperature=1, cal_mm=False, train_mean=None, train_std=None, plot_func=None,
-                        draw=True, hard_pseudo_reorder=False):
+                        draw=True, hard_pseudo_reorder=False, deployment_prior=None):
 
     ema_mardm.eval()
     ae.eval()
+    if deployment_prior is None:
+        raise ValueError("generation evaluation requires the trained deployment contact prior")
 
     save=False
 
@@ -165,11 +167,14 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
         m_length = m_length.to(device)
 
         bs, seq = pose.shape[:2]
+        text_embedding = ema_mardm.encode_text(clip_text)
         if i < num_mm_batch:
             motion_multimodality_batch = []
             batch_clip_score_pred = 0
             for _ in tqdm(range(30)):
+                geometry, contact_states = deployment_prior.sample_prior(text_embedding, m_length, seq)
                 pred_latents = ema_mardm.generate(clip_text, m_length//4 , time_steps, cond_scale,
+                                                  geometry=geometry, contact_states=contact_states,
                                                   temperature=temperature, hard_pseudo_reorder=hard_pseudo_reorder)
                 pred_motions = ae.decode(pred_latents)
                 pred_motions = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
@@ -189,7 +194,9 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
             clip_score_real += batch_clip_score_pred
 
         else:
+            geometry, contact_states = deployment_prior.sample_prior(text_embedding, m_length, seq)
             pred_latents = ema_mardm.generate(clip_text, m_length//4 , time_steps, cond_scale,
+                                              geometry=geometry, contact_states=contact_states,
                                               temperature=temperature, hard_pseudo_reorder=hard_pseudo_reorder)
 
             pred_motions = ae.decode(pred_latents)

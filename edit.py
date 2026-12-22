@@ -3,12 +3,16 @@ from os.path import join as pjoin
 import torch
 import numpy as np
 import random
+import json
 from models.AE import AE_models
 from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
 from utils.motion_process import recover_from_ric, plot_3d_motion, kit_kinematic_chain, t2m_kinematic_chain
 import argparse
 
 def main(args):
+    if args.dataset_name != 't2m':
+        raise ValueError("the trained foot-contact prior requires HumanML3D (t2m)")
     #################################################################################
     #                                      Seed                                     #
     #################################################################################
@@ -49,6 +53,11 @@ def main(args):
     missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
     assert len(unexpected_keys2) == 0
     assert all([k.startswith('clip_model.') for k in missing_keys2])
+    with open('results/contact_model/training.json') as handle:
+        record = json.load(handle)
+    contact_model = ContactModel()
+    contact_state = torch.load(record['checkpoints']['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
+    contact_model.load_state_dict(contact_state, strict=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     #################################################################################
@@ -67,12 +76,12 @@ def main(args):
 
     ae.to(device)
     ema_mardm.to(device)
+    contact_model.to(device).eval()
 
     ae.eval()
     ema_mardm.eval()
 
-    token_lens = torch.LongTensor(length_list) // 4
-    token_lens = token_lens.to(device).long()
+    token_lens = (torch.LongTensor(length_list) // 4).to(device).long().clamp_min(1)
     m_length = token_lens * 4
     captions = prompt_list
     print_captions = captions[0]
@@ -94,17 +103,6 @@ def main(args):
     seq_len = latents.shape[-1]
     for _start, _end in edit_slice:
         if isinstance(_start, float):
-            _start = int(_start*seq_len)
-            _end = int(_end*seq_len)
-        else:
-            _start //= 4
-            _end //= 4
-        edit_mask[:, _start: _end] = 1
-        print_captions = f'{print_captions} [{_start*4/20.}s - {_end*4/20.}s]'
-    edit_mask = torch.zeros_like(latents)[:, 0, :]
-    seq_len = latents.shape[-1]
-    for _start, _end in edit_slice:
-        if isinstance(_start, float):
             _start = int(_start * seq_len)
             _end = int(_end * seq_len)
         else:
@@ -116,8 +114,12 @@ def main(args):
     for r in range(args.repeat_times):
         print("-->Repeat %d" % r)
         with torch.no_grad():
+            geometry, contact_states = contact_model.sample_prior(
+                ema_mardm.encode_text(captions), m_length, latents.shape[-1] * 4
+            )
             pred_latents = ema_mardm.edit(
                 captions, latents.clone(), m_length // 4, timesteps=args.time_steps, cond_scale=args.cfg,
+                geometry=geometry, contact_states=contact_states,
                 temperature=args.temperature, force_mask=False, edit_mask=edit_mask.clone(),
                 hard_pseudo_reorder=args.hard_pseudo_reorder)
             pred_motions = ae.decode(pred_latents)
@@ -140,7 +142,7 @@ if __name__ == "__main__":
     parser.add_argument('--name', type=str, default='MARDM')
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')
-    parser.add_argument('--model', type=str, default='MARDM-SiT-XL')
+    parser.add_argument('--model', type=str, default='MARDM-DDPM-XL')
     parser.add_argument('--dataset_name', type=str, default='t2m')
     parser.add_argument('--dataset_dir', type=str, default='./datasets')
 
