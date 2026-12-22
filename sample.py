@@ -7,9 +7,11 @@ import numpy as np
 import random
 from models.AE import AE_models
 from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
 from models.LengthEstimator import LengthEstimator
 from utils.motion_process import recover_from_ric, plot_3d_motion, kit_kinematic_chain, t2m_kinematic_chain
 import argparse
+import json
 
 def main(args):
     #################################################################################
@@ -54,6 +56,10 @@ def main(args):
     ckpt = torch.load(pjoin(args.checkpoints_dir, args.dataset_name, 'length_estimator', 'model', 'finest.tar'),
                       map_location='cpu')
     length_estimator.load_state_dict(ckpt['estimator'])
+    contact_model = ContactModel()
+    record = json.load(open('results/contact_model/training.json'))
+    contact_state = torch.load(record['checkpoints']['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
+    contact_model.load_state_dict(contact_state, strict=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     #################################################################################
@@ -86,6 +92,7 @@ def main(args):
     ae.to(device)
     ema_mardm.to(device)
     length_estimator.to(device)
+    contact_model.to(device).eval()
 
     ae.eval()
     ema_mardm.eval()
@@ -109,7 +116,9 @@ def main(args):
     for r in range(args.repeat_times):
         print("-->Repeat %d" % r)
         with torch.no_grad():
+            geometry, states = contact_model.sample_prior(ema_mardm.encode_text(captions), token_lens * 4, int(m_length.max()))
             pred_latents = ema_mardm.generate(captions, token_lens, args.time_steps, args.cfg,
+                                              geometry=geometry, contact_states=states,
                                               temperature=args.temperature, hard_pseudo_reorder=args.hard_pseudo_reorder)
             pred_motions = ae.decode(pred_latents)
             pred_motions = pred_motions.detach().cpu().numpy()
@@ -131,7 +140,7 @@ if __name__ == "__main__":
     parser.add_argument('--name', type=str, default='MARDM')
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')
-    parser.add_argument('--model', type=str, default='MARDM-SiT-XL')
+    parser.add_argument('--model', type=str, default='MARDM-DDPM-XL')
     parser.add_argument('--dataset_name', type=str, default='t2m')
     parser.add_argument('--dataset_dir', type=str, default='./datasets')
 

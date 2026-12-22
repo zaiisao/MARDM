@@ -8,6 +8,9 @@ from torch.utils.tensorboard import SummaryWriter
 import torch.optim as optim
 from models.AE import AE_models
 from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
+from models.physical_likelihood import physical_nll
+from utils.motion_process import recover_from_ric
 from utils.evaluators import Evaluators
 from utils.datasets import Text2MotionDataset, collate_fn
 import time
@@ -16,6 +19,7 @@ from collections import OrderedDict, defaultdict
 from utils.train_utils import update_lr_warm_up, def_value, save, print_current_loss, update_ema
 from utils.eval_utils import evaluation_mardm
 import argparse
+import json
 
 
 def main(args):
@@ -78,6 +82,16 @@ def main(args):
                             'latest.tar' if args.dataset_name == 't2m' else 'net_best_fid.tar'), map_location='cpu')
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
+    ae.requires_grad_(False)
+
+    contact_model = ContactModel()
+    training_record = json.load(open('results/contact_model/training.json'))
+    paths = training_record['checkpoints']
+    posterior_checkpoint = torch.load(paths['posterior']['path'], map_location='cpu', weights_only=True)['state_dict']
+    prior_checkpoint = torch.load(paths['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
+    contact_model.load_state_dict(posterior_checkpoint, strict=True)
+    contact_model.contact_prior.load_state_dict(prior_checkpoint, strict=True)
+    contact_model.requires_grad_(False)
 
     mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
     ema_mardm = copy.deepcopy(mardm)
@@ -100,6 +114,8 @@ def main(args):
     logger = SummaryWriter(model_dir)
     ae.eval()
     ae.to(device)
+    contact_model.to(device)
+    contact_model.eval()
     mardm.to(device)
     ema_mardm.to(device)
 
@@ -145,12 +161,28 @@ def main(args):
             motion = motion.detach().float().to(device)
             m_lens = m_lens.detach().long().to(device)
 
-            latent = ae.encode(motion)
+            with torch.no_grad():
+                latent = ae.encode(motion)
             m_lens = m_lens // 4
 
             conds = conds.to(device).float() if torch.is_tensor(conds) else conds
-
-            loss = mardm.forward_loss(latent, conds, m_lens)
+            with torch.no_grad():
+                joints = recover_from_ric(motion * torch.as_tensor(std, device=device) + torch.as_tensor(mean, device=device), 22)
+                sides = torch.arange(2, device=device).repeat(len(motion))
+                ankle = joints[:, :, [7, 8]].transpose(1, 2).reshape(-1, motion.shape[1], 3)
+                toe = joints[:, :, [10, 11]].transpose(1, 2).reshape(-1, motion.shape[1], 3)
+                geometry, states = contact_model.sample_posterior(ankle, toe, m_lens.repeat_interleave(2) * 4, sides, mardm.encode_text(conds).repeat_interleave(2, 0))
+                geometry = geometry.reshape(len(motion), 12)
+                states = states.reshape(len(motion), 2, -1)
+            recon_loss, predictions = mardm.forward_loss(latent.detach(), conds, m_lens, geometry, states)
+            prediction_by_replica = predictions.reshape(mardm.diffmlps_batch_mul, len(motion), -1, ae.output_emb_width)
+            replica_losses = []
+            for replica in prediction_by_replica:
+                decoded = ae.decode(replica.permute(0, 2, 1))
+                terms = physical_nll(decoded, m_lens * 4, torch.as_tensor(mean, device=device), torch.as_tensor(std, device=device), geometry, states, contact_model.observation_likelihood)
+                replica_losses.append(sum(terms.values()))
+            physics_loss = torch.stack(replica_losses).mean()
+            loss = recon_loss + physics_loss
 
             optimizer.zero_grad()
             loss.backward()
@@ -190,7 +222,21 @@ def main(args):
 
                 conds = conds.to(device).float() if torch.is_tensor(conds) else conds
 
-                loss = mardm.forward_loss(latent, conds, m_lens)
+                with torch.no_grad():
+                    joints = recover_from_ric(motion * torch.as_tensor(std, device=device) + torch.as_tensor(mean, device=device), 22)
+                    sides = torch.arange(2, device=device).repeat(len(motion))
+                    ankle = joints[:, :, [7, 8]].transpose(1, 2).reshape(-1, motion.shape[1], 3)
+                    toe = joints[:, :, [10, 11]].transpose(1, 2).reshape(-1, motion.shape[1], 3)
+                    geometry, states = contact_model.sample_posterior(ankle, toe, m_lens.repeat_interleave(2) * 4, sides, mardm.encode_text(conds).repeat_interleave(2, 0))
+                    geometry = geometry.reshape(len(motion), 12)
+                    states = states.reshape(len(motion), 2, -1)
+                recon_loss, predictions = mardm.forward_loss(latent, conds, m_lens, geometry, states)
+                replica_losses = []
+                for replica in predictions:
+                    decoded = ae.decode(replica.permute(0, 2, 1))
+                    terms = physical_nll(decoded, m_lens * 4, torch.as_tensor(mean, device=device), torch.as_tensor(std, device=device), geometry, states, contact_model.observation_likelihood)
+                    replica_losses.append(sum(terms.values()))
+                loss = recon_loss + torch.stack(replica_losses).mean()
                 val_loss.append(loss.item())
 
         print(f"Validation loss:{np.mean(val_loss):.3f}")
@@ -213,7 +259,7 @@ if __name__ == "__main__":
     parser.add_argument('--name', type=str, default='MARDM')
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')
-    parser.add_argument('--model', type=str, default='MARDM-SiT-XL')
+    parser.add_argument('--model', type=str, default='MARDM-DDPM-XL')
     parser.add_argument('--dataset_name', type=str, default='t2m')
     parser.add_argument('--dataset_dir', type=str, default='./datasets')
     parser.add_argument("--max_motion_length", type=int, default=196)
