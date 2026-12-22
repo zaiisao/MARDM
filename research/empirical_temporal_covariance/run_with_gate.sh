@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage: sh research/correlated_sticking/run_with_gate.sh /new/output/path [cuda:2]
+# Usage: sh research/empirical_temporal_covariance/run_with_gate.sh /new/output/path /path/window_covariances.npz [cuda:2]
 set -u
 out=$1
 cov=$2

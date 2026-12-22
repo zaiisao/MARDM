@@ -1,0 +1,515 @@
+{
+  "definition": "Exploratory proxies only. Jitter dominated when jitter RMS >= low-pass peak; otherwise return if net <= 20% of peak, sustained if net >= 80% of peak and half-peak span >= 0.1 s, mixed otherwise. Five-frame boxcar as in prior evaluation. Short episodes are difficult to classify. Counts are descriptive, not independent samples.",
+  "results": {
+    "00000_raw": {
+      "sustained": {
+        "count": 232,
+        "mean_peak_cm": 20.022359764219058,
+        "mean_net_cm": 19.529919727460335,
+        "mean_duration_s": 1.1189655172413795,
+        "mean_excursion_duration_s": 0.43685344827586203,
+        "mean_jitter_cm": 1.1319534665335924
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.7481999220830082,
+        "mean_net_cm": 1.715518353667861,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.7022767488349909
+      },
+      "mixed": {
+        "count": 110,
+        "mean_peak_cm": 10.493444045151302,
+        "mean_net_cm": 8.445860658887389,
+        "mean_duration_s": 0.5940909090909089,
+        "mean_excursion_duration_s": 0.2722727272727273,
+        "mean_jitter_cm": 1.522611808510353
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.444440763601023,
+        "mean_net_cm": 2.9238778717021474,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.5702812888167488
+      }
+    },
+    "00001_ema": {
+      "sustained": {
+        "count": 232,
+        "mean_peak_cm": 20.0185786763294,
+        "mean_net_cm": 19.525757019111413,
+        "mean_duration_s": 1.1189655172413795,
+        "mean_excursion_duration_s": 0.43620689655172407,
+        "mean_jitter_cm": 1.1318825892217026
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.7482320505582898,
+        "mean_net_cm": 1.7155602881977663,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.7022810487449502
+      },
+      "mixed": {
+        "count": 110,
+        "mean_peak_cm": 10.49242492811217,
+        "mean_net_cm": 8.445218946859747,
+        "mean_duration_s": 0.5940909090909089,
+        "mean_excursion_duration_s": 0.2727272727272727,
+        "mean_jitter_cm": 1.5225129527329364
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.448205064589118,
+        "mean_net_cm": 2.914841077357145,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.5707280113815307
+      }
+    },
+    "00001_raw": {
+      "sustained": {
+        "count": 229,
+        "mean_peak_cm": 16.49276688744256,
+        "mean_net_cm": 16.249059411830522,
+        "mean_duration_s": 1.014410480349345,
+        "mean_excursion_duration_s": 0.4351528384279476,
+        "mean_jitter_cm": 0.9603386070075026
+      },
+      "jitter_dominated": {
+        "count": 42,
+        "mean_peak_cm": 1.3597000147524523,
+        "mean_net_cm": 1.3206484440221484,
+        "mean_duration_s": 0.059523809523809514,
+        "mean_excursion_duration_s": 0.005952380952380952,
+        "mean_jitter_cm": 0.5488908610739625
+      },
+      "mixed": {
+        "count": 110,
+        "mean_peak_cm": 10.536025355352962,
+        "mean_net_cm": 8.110560015355336,
+        "mean_duration_s": 0.8059090909090909,
+        "mean_excursion_duration_s": 0.4181818181818181,
+        "mean_jitter_cm": 1.3549127570678217
+      },
+      "outward_return": {
+        "count": 5,
+        "mean_peak_cm": 16.15489966418231,
+        "mean_net_cm": 2.1146517591717946,
+        "mean_duration_s": 1.31,
+        "mean_excursion_duration_s": 0.56,
+        "mean_jitter_cm": 1.3354837937518704
+      }
+    },
+    "00005_ema": {
+      "sustained": {
+        "count": 232,
+        "mean_peak_cm": 20.011133038172215,
+        "mean_net_cm": 19.517370439635325,
+        "mean_duration_s": 1.1189655172413795,
+        "mean_excursion_duration_s": 0.4366379310344828,
+        "mean_jitter_cm": 1.1317757442920775
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.7496417982439207,
+        "mean_net_cm": 1.7171632186141317,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.7026953493982635
+      },
+      "mixed": {
+        "count": 110,
+        "mean_peak_cm": 10.484525990768208,
+        "mean_net_cm": 8.439541853618433,
+        "mean_duration_s": 0.5940909090909089,
+        "mean_excursion_duration_s": 0.2727272727272727,
+        "mean_jitter_cm": 1.5223726966869535
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.437140294500665,
+        "mean_net_cm": 2.909475159168118,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.3666666666666667,
+        "mean_jitter_cm": 2.5690101715503633
+      }
+    },
+    "00005_raw": {
+      "sustained": {
+        "count": 221,
+        "mean_peak_cm": 19.957201797773475,
+        "mean_net_cm": 19.625084439502764,
+        "mean_duration_s": 1.1470588235294117,
+        "mean_excursion_duration_s": 0.447737556561086,
+        "mean_jitter_cm": 1.0902428421470058
+      },
+      "jitter_dominated": {
+        "count": 42,
+        "mean_peak_cm": 1.6611206609233218,
+        "mean_net_cm": 1.626152369449074,
+        "mean_duration_s": 0.059523809523809514,
+        "mean_excursion_duration_s": 0.005952380952380952,
+        "mean_jitter_cm": 0.6710295957353394
+      },
+      "mixed": {
+        "count": 119,
+        "mean_peak_cm": 10.647829001824432,
+        "mean_net_cm": 8.973336617530027,
+        "mean_duration_s": 0.596218487394958,
+        "mean_excursion_duration_s": 0.31302521008403345,
+        "mean_jitter_cm": 1.4751971113655353
+      },
+      "outward_return": {
+        "count": 4,
+        "mean_peak_cm": 12.869801995005588,
+        "mean_net_cm": 1.0921131320252844,
+        "mean_duration_s": 0.7625000000000001,
+        "mean_excursion_duration_s": 0.47500000000000003,
+        "mean_jitter_cm": 1.3723704512823707
+      }
+    },
+    "00010_ema": {
+      "sustained": {
+        "count": 231,
+        "mean_peak_cm": 19.99000177417216,
+        "mean_net_cm": 19.510120693793787,
+        "mean_duration_s": 1.1181818181818182,
+        "mean_excursion_duration_s": 0.4365800865800867,
+        "mean_jitter_cm": 1.1284829116953932
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.747291799878563,
+        "mean_net_cm": 1.7155398889154854,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.7016951022557835
+      },
+      "mixed": {
+        "count": 111,
+        "mean_peak_cm": 10.550667801428792,
+        "mean_net_cm": 8.494826047876632,
+        "mean_duration_s": 0.6004504504504505,
+        "mean_excursion_duration_s": 0.2756756756756757,
+        "mean_jitter_cm": 1.523106628425383
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.425478524237352,
+        "mean_net_cm": 2.897195033049164,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.5665156897081403
+      }
+    },
+    "00010_raw": {
+      "mixed": {
+        "count": 118,
+        "mean_peak_cm": 7.854384579074018,
+        "mean_net_cm": 6.290835651639552,
+        "mean_duration_s": 0.6800847457627118,
+        "mean_excursion_duration_s": 0.2983050847457626,
+        "mean_jitter_cm": 1.110216208594059
+      },
+      "sustained": {
+        "count": 222,
+        "mean_peak_cm": 13.123896956868442,
+        "mean_net_cm": 12.84952624960104,
+        "mean_duration_s": 1.0563063063063063,
+        "mean_excursion_duration_s": 0.42680180180180183,
+        "mean_jitter_cm": 0.8305499380284656
+      },
+      "jitter_dominated": {
+        "count": 43,
+        "mean_peak_cm": 1.3583568919207993,
+        "mean_net_cm": 1.3057663773039863,
+        "mean_duration_s": 0.06046511627906977,
+        "mean_excursion_duration_s": 0.0069767441860465115,
+        "mean_jitter_cm": 0.5390912307985134
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 7.421334126657793,
+        "mean_net_cm": 1.1793251379421374,
+        "mean_duration_s": 4.216666666666667,
+        "mean_excursion_duration_s": 1.7000000000000002,
+        "mean_jitter_cm": 0.4311729241077163
+      }
+    },
+    "00025_ema": {
+      "sustained": {
+        "count": 230,
+        "mean_peak_cm": 19.97177957296911,
+        "mean_net_cm": 19.489514560180325,
+        "mean_duration_s": 1.1221739130434785,
+        "mean_excursion_duration_s": 0.44086956521739135,
+        "mean_jitter_cm": 1.1270546217273723
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.7413480120732747,
+        "mean_net_cm": 1.7117826131939589,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.6992369274139638
+      },
+      "mixed": {
+        "count": 112,
+        "mean_peak_cm": 10.415292267285391,
+        "mean_net_cm": 8.40332428768465,
+        "mean_duration_s": 0.596875,
+        "mean_excursion_duration_s": 0.2772321428571428,
+        "mean_jitter_cm": 1.5095774292313442
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.352850730870802,
+        "mean_net_cm": 2.9941417800464425,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.5557819890640157
+      }
+    },
+    "00025_raw": {
+      "sustained": {
+        "count": 224,
+        "mean_peak_cm": 13.401404651832962,
+        "mean_net_cm": 13.224481295329085,
+        "mean_duration_s": 1.0781250000000002,
+        "mean_excursion_duration_s": 0.4459821428571429,
+        "mean_jitter_cm": 0.7353992480664583
+      },
+      "mixed": {
+        "count": 119,
+        "mean_peak_cm": 6.465070292240184,
+        "mean_net_cm": 5.7892831614862,
+        "mean_duration_s": 0.7058823529411765,
+        "mean_excursion_duration_s": 0.3306722689075629,
+        "mean_jitter_cm": 0.9688330746772924
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.4805539244658594,
+        "mean_net_cm": 1.4574475422132156,
+        "mean_duration_s": 0.058536585365853655,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.596498772370713
+      },
+      "outward_return": {
+        "count": 2,
+        "mean_peak_cm": 1.8633858475247735,
+        "mean_net_cm": 0.24214978711934962,
+        "mean_duration_s": 1.05,
+        "mean_excursion_duration_s": 0.5750000000000001,
+        "mean_jitter_cm": 0.1438540020806804
+      }
+    },
+    "original_ema": {
+      "sustained": {
+        "count": 229,
+        "mean_peak_cm": 19.96952730007029,
+        "mean_net_cm": 19.49886818947924,
+        "mean_duration_s": 1.1080786026200875,
+        "mean_excursion_duration_s": 0.42641921397379917,
+        "mean_jitter_cm": 1.1295222861259528
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.7400399302389742,
+        "mean_net_cm": 1.7103139820453617,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.6988148270567414
+      },
+      "mixed": {
+        "count": 113,
+        "mean_peak_cm": 10.448752955775568,
+        "mean_net_cm": 8.425897147935512,
+        "mean_duration_s": 0.6300884955752213,
+        "mean_excursion_duration_s": 0.3084070796460177,
+        "mean_jitter_cm": 1.4976321541046744
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.297977106780152,
+        "mean_net_cm": 2.9952355330824303,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.552212843907756
+      }
+    },
+    "original_raw": {
+      "sustained": {
+        "count": 228,
+        "mean_peak_cm": 12.399996917465176,
+        "mean_net_cm": 12.197337378770031,
+        "mean_duration_s": 1.0824561403508774,
+        "mean_excursion_duration_s": 0.4651315789473685,
+        "mean_jitter_cm": 0.6770894848811921
+      },
+      "mixed": {
+        "count": 113,
+        "mean_peak_cm": 5.315098764529699,
+        "mean_net_cm": 4.660348270813857,
+        "mean_duration_s": 0.6876106194690265,
+        "mean_excursion_duration_s": 0.3265486725663716,
+        "mean_jitter_cm": 0.8304943658971743
+      },
+      "jitter_dominated": {
+        "count": 42,
+        "mean_peak_cm": 1.3430455171207047,
+        "mean_net_cm": 1.2798195794716183,
+        "mean_duration_s": 0.06190476190476189,
+        "mean_excursion_duration_s": 0.005952380952380952,
+        "mean_jitter_cm": 0.5390414570243571
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 2.1176693738121783,
+        "mean_net_cm": 0.3421261137086536,
+        "mean_duration_s": 0.9666666666666667,
+        "mean_excursion_duration_s": 0.5333333333333333,
+        "mean_jitter_cm": 0.193933484252519
+      }
+    },
+    "previous_ema": {
+      "sustained": {
+        "count": 232,
+        "mean_peak_cm": 19.970378489785364,
+        "mean_net_cm": 19.47694785870339,
+        "mean_duration_s": 1.1189655172413795,
+        "mean_excursion_duration_s": 0.4396551724137931,
+        "mean_jitter_cm": 1.1290603702508089
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.745214011064948,
+        "mean_net_cm": 1.7155294558895982,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.7007517458225638
+      },
+      "mixed": {
+        "count": 110,
+        "mean_peak_cm": 10.465281486455408,
+        "mean_net_cm": 8.44125954123339,
+        "mean_duration_s": 0.5940909090909089,
+        "mean_excursion_duration_s": 0.27454545454545454,
+        "mean_jitter_cm": 1.5222685465126415
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.531728960441132,
+        "mean_net_cm": 2.8742851062583945,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.5605611760929734
+      }
+    },
+    "previous_raw": {
+      "sustained": {
+        "count": 219,
+        "mean_peak_cm": 16.87623339298394,
+        "mean_net_cm": 16.67029414018173,
+        "mean_duration_s": 1.1031963470319635,
+        "mean_excursion_duration_s": 0.40251141552511416,
+        "mean_jitter_cm": 0.9513867152640486
+      },
+      "mixed": {
+        "count": 125,
+        "mean_peak_cm": 9.97805958580046,
+        "mean_net_cm": 8.598801550775107,
+        "mean_duration_s": 0.6780000000000003,
+        "mean_excursion_duration_s": 0.30999999999999994,
+        "mean_jitter_cm": 1.2944301168795131
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 2.2917347048146244,
+        "mean_net_cm": 2.2770720937770075,
+        "mean_duration_s": 0.056097560975609764,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.9169677480758316
+      },
+      "outward_return": {
+        "count": 1,
+        "mean_peak_cm": 31.572512328760663,
+        "mean_net_cm": 1.4829004003283748,
+        "mean_duration_s": 1.35,
+        "mean_excursion_duration_s": 0.8500000000000001,
+        "mean_jitter_cm": 2.912819272181033
+      }
+    },
+    "reconstruction_ema": {
+      "sustained": {
+        "count": 233,
+        "mean_peak_cm": 19.917919736810003,
+        "mean_net_cm": 19.425088476568313,
+        "mean_duration_s": 1.1150214592274679,
+        "mean_excursion_duration_s": 0.438412017167382,
+        "mean_jitter_cm": 1.1281721289000266
+      },
+      "jitter_dominated": {
+        "count": 41,
+        "mean_peak_cm": 1.7463429307222917,
+        "mean_net_cm": 1.7164253649769532,
+        "mean_duration_s": 0.054878048780487805,
+        "mean_excursion_duration_s": 0.004878048780487805,
+        "mean_jitter_cm": 0.7011539056256888
+      },
+      "mixed": {
+        "count": 109,
+        "mean_peak_cm": 10.565163367327624,
+        "mean_net_cm": 8.523951277464123,
+        "mean_duration_s": 0.5977064220183487,
+        "mean_excursion_duration_s": 0.2761467889908257,
+        "mean_jitter_cm": 1.531175781046384
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 21.606167426863994,
+        "mean_net_cm": 2.8248148207311137,
+        "mean_duration_s": 0.9333333333333332,
+        "mean_excursion_duration_s": 0.38333333333333336,
+        "mean_jitter_cm": 2.5597473347277453
+      }
+    },
+    "reconstruction_raw": {
+      "sustained": {
+        "count": 212,
+        "mean_peak_cm": 19.73690499220981,
+        "mean_net_cm": 19.34935054907309,
+        "mean_duration_s": 1.0719339622641508,
+        "mean_excursion_duration_s": 0.40919811320754723,
+        "mean_jitter_cm": 1.0522766375748338
+      },
+      "mixed": {
+        "count": 132,
+        "mean_peak_cm": 10.429624267051329,
+        "mean_net_cm": 8.850051974574356,
+        "mean_duration_s": 0.7261363636363637,
+        "mean_excursion_duration_s": 0.31742424242424244,
+        "mean_jitter_cm": 1.4103611118003245
+      },
+      "jitter_dominated": {
+        "count": 39,
+        "mean_peak_cm": 2.513143049830592,
+        "mean_net_cm": 2.498225343478803,
+        "mean_duration_s": 0.05384615384615386,
+        "mean_excursion_duration_s": 0.002564102564102564,
+        "mean_jitter_cm": 1.0054730744622915
+      },
+      "outward_return": {
+        "count": 3,
+        "mean_peak_cm": 13.029623302485861,
+        "mean_net_cm": 2.079600359072078,
+        "mean_duration_s": 1.5999999999999999,
+        "mean_excursion_duration_s": 0.7833333333333333,
+        "mean_jitter_cm": 1.0325359356887145
+      }
+    }
+  }
+}

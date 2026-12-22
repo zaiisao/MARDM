@@ -1,0 +1,8 @@
+{
+  "ratios": {
+    "root_speed_m_s": 0.773985699058547,
+    "swing_speed_m_s": 0.8047061963652329
+  },
+  "stop": true,
+  "reason": "Sustained warning after step 10; run ended at requested step 25."
+}

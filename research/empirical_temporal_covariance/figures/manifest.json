@@ -1,0 +1,18 @@
+[
+  {
+    "source": "010390",
+    "selection": "first two fixed-panel sources",
+    "figure": "research/empirical_temporal_covariance/figures/source_0.png",
+    "figure_sha256": "6d281d4114ee865a82ff74efadd285b079f11cb5991ef8381f33374863ccd940",
+    "animation": "/disk1/jaehoon/empirical_temporal_training_20261222/visuals/source_0.gif",
+    "animation_sha256": "e4cac6201f4f1d8e45890a88165ca37994b482d8cc1a9ee2fc43fa602dfb49ea"
+  },
+  {
+    "source": "011754",
+    "selection": "first two fixed-panel sources",
+    "figure": "research/empirical_temporal_covariance/figures/source_1.png",
+    "figure_sha256": "91a43db5b7342e47ec2be510852a981b8cef454e8d8dca09759df6d7ae6a377b",
+    "animation": "/disk1/jaehoon/empirical_temporal_training_20261222/visuals/source_1.gif",
+    "animation_sha256": "40809542b97e6edffadf1ef3115f2bc1a3e16f893ebd0c63366ff3d5104655d3"
+  }
+]

@@ -20,10 +20,17 @@ def main():
         losses=dict(original=sticking_nll(v,m,.032643504440784454,0.),
             previous=sticking_nll(v,m,.032643504440784454,.014039623280147436),
             empirical=cov(v,m,.032643504440784454))
+        zeros=torch.zeros_like(v)
+        constants=dict(original=sticking_nll(zeros,m,.032643504440784454,0.),
+          previous=sticking_nll(zeros,m,.032643504440784454,.014039623280147436),
+          empirical=cov(zeros,m,.032643504440784454))
         vals={}
         for k,loss in losses.items():
             g,=torch.autograd.grad(loss,v,retain_graph=True)
-            vals[k]=dict(nll_historical_offset=float(loss.detach()),full_gaussian_nll=float(loss.detach())+20*math.log(2*math.pi*.032643504440784454**2),velocity_gradient_norm=float(g.norm()))
+            vals[k]=dict(nll_historical_offset=float(loss.detach()),full_gaussian_nll=float(loss.detach())+20*math.log(2*math.pi*.032643504440784454**2),velocity_gradient_norm=float(g.norm()),quadratic=float((loss.detach()-constants[k]).detach()))
+        for k in vals:
+            vals[k]['quadratic_fraction_of_original']=vals[k]['quadratic']/vals['original']['quadratic']
+            vals[k]['gradient_fraction_of_original']=vals[k]['velocity_gradient_norm']/vals['original']['velocity_gradient_norm']
         rows[name]=dict(velocity_rms=float(v.detach().square().sum(-1).mean().sqrt()),
             peak_cm=float(x.abs().max()*100),endpoint_cm=float(x[-1].abs()*100),duration_s=1.,scores=vals)
     a.out.write_text(json.dumps(rows,indent=2)+'\n')

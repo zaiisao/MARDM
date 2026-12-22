@@ -1,0 +1,18 @@
+{
+  "path": "/disk1/jaehoon/empirical_temporal_training_20261222/step_00025.pt",
+  "sha256": "c8d6913a001cb03f324cb061f447c95f59b26de4bf5c8a5f6bd833ff2db25b53",
+  "step": 25,
+  "contents": [
+    "names",
+    "raw",
+    "ema",
+    "objective",
+    "covariance_sha256",
+    "covariance_path"
+  ],
+  "base": "47c897e1c775e12b1d957196648268be9bfce92c",
+  "covariance_manifest": "offline/artifacts.json",
+  "generation_artifacts": "/disk1/jaehoon/empirical_temporal_training_20261222",
+  "training_device": "cuda:2",
+  "vlb_evaluation_device": "cuda:0"
+}
