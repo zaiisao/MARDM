@@ -5,20 +5,20 @@ from torch.nn import functional as F
 from torch.distributions import Normal
 
 from .geometry import (
-    FPS,
     SLIDE,
     STICK,
     classify_contact_transitions,
-    flat_ankle_to_toe_angle,
-    foot_frame,
-    support_point_positions,
+    foot_measurements,
+    horizontal_support_velocities,
+    support_indices,
 )
 
 
-class PhysicalObservationLikelihoodMixin:
-    """Likelihood parameters and methods with checkpoint-compatible root names."""
+class ObservationLikelihood(nn.Module):
+    """Learned observation distributions for contact states and transitions."""
 
-    def _init_physical_observation_likelihood(self):
+    def __init__(self):
+        super().__init__()
         self.raw_air_mean = nn.Parameter(torch.tensor(-2.25))
         self.raw_air_sd = nn.Parameter(torch.tensor(-2.8))
         self.raw_contact_sd = nn.Parameter(torch.tensor(-3.5))
@@ -43,50 +43,44 @@ class PhysicalObservationLikelihoodMixin:
             'stick_speed_sd': stick, 'slide_speed_sd': slide, 'free_speed_sd': free,
         }
 
-    def compatibility(self, ankle, toe, geometry, lengths, scales=None, ground_height=0.0):
-        """Return normalized frame and edge observation log densities for a geometry draw."""
-        if ankle.ndim != 3 or toe.shape != ankle.shape or ankle.shape[-1] != 3:
-            raise ValueError("ankle and toe must have matching [B, F, 3] shapes")
+    def compatibility(self, ankle, toe, geometry, lengths):
+        """Return frame and transition log densities for foot observations."""
         b, t = ankle.shape[:2]
         lengths = torch.as_tensor(lengths, device=ankle.device, dtype=torch.long)
-        if lengths.shape != (b,) or (lengths < 1).any() or (lengths > t).any():
-            raise ValueError("likelihood lengths must be in [1, F]")
-        if geometry.shape != (b, 6):
-            raise ValueError("geometry must have shape [B, 6]")
         valid = torch.arange(t, device=ankle.device)[None] < lengths[:, None]
         safe_ankle = torch.where(valid[..., None], ankle, torch.zeros_like(ankle))
         unit_x = torch.zeros_like(safe_ankle)
         unit_x[..., 0] = 1.0
         safe_toe = torch.where(valid[..., None], toe, safe_ankle + unit_x)
-        points = support_point_positions(safe_ankle, safe_toe, geometry)
-        _, _, _, pitch = foot_frame(safe_ankle, safe_toe)
-        # states 0..4 use ball/pad; states 5..6 use toe tip
-        support_ids = torch.tensor([1, 1, 1, 1, 1, 2, 2], device=ankle.device)
-        heights = points[..., 1][:, :, support_ids] - float(ground_height)
-        sc = self.scales() if scales is None else scales
+        points, pitch, flat_pitch = foot_measurements(safe_ankle, safe_toe, geometry)
+        support_ids = support_indices(torch.arange(7, device=ankle.device))
+        heights = points[..., 1][:, :, support_ids]
+        scales = self.scales()
         state = torch.arange(7, device=ankle.device)
         airborne = state == 0
         flat = (state == 1) | (state == 2)
-        hdist_air = Normal(sc['air_height_mean'], sc['air_height_sd'])
-        hdist_contact = Normal(0., sc['contact_height_sd'])
+        hdist_air = Normal(scales["air_height_mean"], scales["air_height_sd"])
+        hdist_contact = Normal(0.0, scales["contact_height_sd"])
         hll = torch.where(airborne[None, None], hdist_air.log_prob(heights), hdist_contact.log_prob(heights))
-        flat_target = flat_ankle_to_toe_angle(geometry)
-        pflat = Normal(flat_target[:, None, None], sc['flat_pitch_sd']).log_prob(pitch)
-        pother = Normal(sc['other_pitch_mean'], sc['other_pitch_sd']).log_prob(pitch)
+        pflat = Normal(flat_pitch[:, None, None], scales["flat_pitch_sd"]).log_prob(pitch)
+        pother = Normal(scales["other_pitch_mean"], scales["other_pitch_sd"]).log_prob(pitch)
         pll = torch.where(flat[None, None], pflat.expand(-1, -1, 7), pother.expand(-1, -1, 7))
         frame = hll + pll
-        v = (points[:, 1:] - points[:, :-1])[..., [0, 2]] * FPS
-        chosen_point = support_ids[None, None, :].expand(b, t - 1, -1)
-        vi = torch.gather(v[:, :, None].expand(-1, -1, 7, -1, -1), 3,
-                          chosen_point[..., None, None].expand(-1, -1, -1, 1, 2)).squeeze(3)
+        velocities = horizontal_support_velocities(points)[:, :, support_ids]
         prev = torch.arange(7, device=ankle.device)[:, None]
         cur = torch.arange(7, device=ankle.device)[None, :]
         transition_class = classify_contact_transitions(prev, cur)
         stick = transition_class == STICK
         slide = transition_class == SLIDE
-        sd = torch.where(stick, sc['stick_speed_sd'], torch.where(slide, sc['slide_speed_sd'], sc['free_speed_sd']))
-        edge_ll = Normal(0., sd[None, None, :, :, None]).log_prob(vi[:, :, None]).sum(-1)
-        # Zero first-frame velocity is represented by no edge term at t=1.
+        speed_sd = torch.where(
+            stick,
+            scales["stick_speed_sd"],
+            torch.where(slide, scales["slide_speed_sd"], scales["free_speed_sd"]),
+        )
+        edge_ll = Normal(0.0, speed_sd[None, None, :, :, None]).log_prob(
+            velocities[:, :, None]
+        ).sum(-1)
         frame = frame * valid[:, :, None]
-        edge_ll = edge_ll * (torch.arange(t - 1, device=ankle.device)[None, :, None, None] + 1 < lengths[:, None, None, None])
+        valid_edges = torch.arange(t - 1, device=ankle.device)[None] < lengths[:, None] - 1
+        edge_ll = edge_ll * valid_edges[:, :, None, None]
         return frame, edge_ll

@@ -2,15 +2,14 @@ import torch
 from torch.distributions import Normal
 
 from models.foot_contact.geometry import (
-    FPS,
     FootState,
     STICK,
     classify_contact_transitions,
+    foot_measurements,
+    horizontal_support_velocities,
     support_indices,
-    foot_frame,
-    support_point_positions,
-    flat_ankle_to_toe_angle,
 )
+from models.foot_contact.likelihood import ObservationLikelihood
 from utils.motion_process import recover_from_ric
 
 
@@ -20,7 +19,13 @@ def gaussian_nll(residual, std, mask):
 
 
 def physical_nll(
-    decoded, lengths, mean, std, geometry, states, scales
+    decoded,
+    lengths,
+    mean,
+    std,
+    geometry,
+    states,
+    observation_likelihood: ObservationLikelihood,
 ):
     batch, frames, _ = decoded.shape
 
@@ -46,18 +51,18 @@ def physical_nll(
     ankle = ankle.reshape(batch * 2, frames, 3)
     toe = toe.reshape(batch * 2, frames, 3)
 
-    points = support_point_positions(ankle, toe, geometry)
+    points, pitch, flat_pitch = foot_measurements(ankle, toe, geometry)
     points = points.reshape(batch, 2, frames, 3, 3)
 
-    pitch = foot_frame(ankle, toe)[-1].reshape(batch, 2, frames)
-    flat_pitch = flat_ankle_to_toe_angle(geometry).reshape(batch, 2, 1)
+    pitch = pitch.squeeze(-1).reshape(batch, 2, frames)
+    flat_pitch = flat_pitch.reshape(batch, 2, 1)
 
-    # Select the support point corresponding to each contact state
-    indices = support_indices(states)
-    indices = indices[..., None, None].expand(-1, -1, -1, 1, 3)
-    support = points.gather(3, indices).squeeze(3)
+    support_ids = support_indices(states)
+    support = points.gather(
+        3, support_ids[..., None, None].expand(-1, -1, -1, 1, 3)
+    ).squeeze(3)
 
-    # Fixed observation uncertainties
+    scales = observation_likelihood.scales()
     height_sd = torch.as_tensor(
         scales["contact_height_sd"], device=decoded.device
     ).detach()
@@ -69,15 +74,15 @@ def physical_nll(
     ).detach()
 
     # Contact height
-    grounded = states != FootState.AIR
+    grounded = states != FootState.AIRBORNE
     height_nll = gaussian_nll(
         support[..., 1], height_sd, valid & grounded
     )
 
     # Flat-foot pitch
     flat = (
-        (states == FootState.FLAT_STICK)
-        | (states == FootState.FLAT_SLIDE)
+        (states == FootState.FLAT_STICKING)
+        | (states == FootState.FLAT_SLIDING)
     )
     pitch_nll = gaussian_nll(
         pitch - flat_pitch, pitch_sd, valid & flat
@@ -90,11 +95,11 @@ def physical_nll(
     )
 
     # Horizontal velocity of the same support point across each transition
-    destination = indices[:, :, 1:]
-    previous = points[:, :, :-1].gather(3, destination).squeeze(3)
-    current = points[:, :, 1:].gather(3, destination).squeeze(3)
-
-    velocity = (current - previous)[..., [0, 2]] * FPS
+    velocities = horizontal_support_velocities(points)
+    destination = support_ids[:, :, 1:]
+    velocity = velocities.gather(
+        3, destination[..., None, None].expand(-1, -1, -1, 1, 2)
+    ).squeeze(3)
 
     sticking = classify_contact_transitions(
         states[..., :-1], states[..., 1:]

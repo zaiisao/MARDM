@@ -36,7 +36,7 @@ def _factor_log_probs(logits):
 
 class ContactPrior(nn.Module):
     """Factorized time-varying prior over the seven contact states."""
-    def __init__(self, text_dim=512, hidden=256, heads=8, layers=4, max_frames=196):
+    def __init__(self, text_dim=512, hidden=256, heads=8, layers=4):
         super().__init__()
         self.geometry_projection = nn.Linear(6, hidden)
         self.text_projection = nn.Linear(text_dim, hidden)
@@ -46,7 +46,6 @@ class ContactPrior(nn.Module):
         self.encoder = nn.TransformerEncoder(block, layers, enable_nested_tensor=False)
         self.init_head = nn.Linear(hidden, 7)
         self.edge_head = nn.Linear(hidden, 49)
-        self.max_frames = max_frames
 
     def forward(self, text, geometry, sides, frames):
         h = self.text_projection(text) + self.geometry_projection(geometry) + self.side_embedding(sides)

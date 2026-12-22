@@ -7,7 +7,6 @@ import torch
 
 FPS = 20.0
 GEOMETRY_DIM = 6
-GEOMETRY_CACHE = Path(__file__).resolve().parent / "support_geometry.json"
 
 
 class SupportPoint(IntEnum):
@@ -26,7 +25,6 @@ class FootState(IntEnum):
     TOE_TIP_SLIDING = 6
 
 
-NUM_STATES = len(FootState)
 STICK = 0
 SLIDE = 1
 FREE = 2
@@ -97,20 +95,24 @@ def foot_frame(ankle, toe):
     return ankle_to_toe_direction, upward_perpendicular_direction, length, ankle_to_toe_angle
 
 
-def support_point_positions(ankle, toe, geom):
-    """World positions [B,T,3,3] of heel, pad and tip.
-
-    Each geometry point has offsets (ankle-to-toe, upward-perpendicular), measured in foot lengths.
-    """
-    if geom.shape[-1] != GEOMETRY_DIM or not torch.isfinite(geom).all():
+def foot_measurements(ankle, toe, geometry):
+    """Return support points, foot pitch and the geometry's flat-foot pitch."""
+    if geometry.shape[-1] != GEOMETRY_DIM or not torch.isfinite(geometry).all():
         raise ValueError("foot geometry must be finite with six coordinates per foot")
-    ankle_to_toe_direction, upward_perpendicular_direction, length, _ = foot_frame(ankle, toe)
-    coeff = geom.view(-1, 1, 3, 2)
+    direction, perpendicular, length, pitch = foot_frame(ankle, toe)
+    coefficients = geometry.reshape(-1, 1, 3, 2)
     offset = (
-        coeff[..., 0:1] * ankle_to_toe_direction[:, :, None]
-        + coeff[..., 1:2] * upward_perpendicular_direction[:, :, None]
+        coefficients[..., 0:1] * direction[:, :, None]
+        + coefficients[..., 1:2] * perpendicular[:, :, None]
     )
-    return ankle[:, :, None] + length[:, :, None] * offset
+    points = ankle[:, :, None] + length[:, :, None] * offset
+    flat_pitch = flat_ankle_to_toe_angle(geometry)
+    return points, pitch, flat_pitch
+
+
+def horizontal_support_velocities(points):
+    """Return horizontal velocities for each support point between adjacent frames."""
+    return (points[..., 1:, :, :] - points[..., :-1, :, :])[..., [0, 2]] * FPS
 
 
 def flat_ankle_to_toe_angle(geom):
@@ -134,8 +136,8 @@ def flat_ankle_to_toe_angle(geom):
     return torch.atan(-normal_difference / along_difference)
 
 
-def load_support_geometry(cache=GEOMETRY_CACHE):
-    cache = Path(cache)
+def load_support_geometry():
+    cache = Path(__file__).resolve().parent / "support_geometry.json"
     if not cache.exists():
         raise FileNotFoundError(
             f"Support geometry cache not found: {cache}. "
