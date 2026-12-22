@@ -6,15 +6,18 @@
     "duration_s": 1.0,
     "scores": {
       "original": {
-        "nll": 23.460996580118923,
+        "nll_historical_offset": 23.460996580118923,
+        "full_gaussian_nll": -76.66583761985387,
         "velocity_gradient_norm": 209.841532692144
       },
       "previous": {
-        "nll": 97.6290242743793,
+        "nll_historical_offset": 97.6290242743793,
+        "full_gaussian_nll": -2.4978099255935007,
         "velocity_gradient_norm": 72.95779069657267
       },
       "empirical": {
-        "nll": 23.09073230137882,
+        "nll_historical_offset": 23.09073230137882,
+        "full_gaussian_nll": -77.03610189859398,
         "velocity_gradient_norm": 179.1449451773185
       }
     }
@@ -26,15 +29,18 @@
     "duration_s": 1.0,
     "scores": {
       "original": {
-        "nll": 23.46099658011892,
+        "nll_historical_offset": 23.46099658011892,
+        "full_gaussian_nll": -76.66583761985389,
         "velocity_gradient_norm": 209.84153269214397
       },
       "previous": {
-        "nll": 92.30859267629222,
+        "nll_historical_offset": 92.30859267629222,
+        "full_gaussian_nll": -7.818241523680584,
         "velocity_gradient_norm": 23.34164516685518
       },
       "empirical": {
-        "nll": 22.87398355887545,
+        "nll_historical_offset": 22.87398355887545,
+        "full_gaussian_nll": -77.25285064109735,
         "velocity_gradient_norm": 179.12486115609698
       }
     }
@@ -46,15 +52,18 @@
     "duration_s": 1.0,
     "scores": {
       "original": {
-        "nll": 23.460996580118934,
+        "nll_historical_offset": 23.460996580118934,
+        "full_gaussian_nll": -76.66583761985387,
         "velocity_gradient_norm": 209.84153269214406
       },
       "previous": {
-        "nll": 90.63572665662231,
+        "nll_historical_offset": 90.63572665662231,
+        "full_gaussian_nll": -9.491107543350495,
         "velocity_gradient_norm": 12.913228802159276
       },
       "empirical": {
-        "nll": 25.66505620970078,
+        "nll_historical_offset": 25.66505620970078,
+        "full_gaussian_nll": -74.46177799027203,
         "velocity_gradient_norm": 200.71132096692818
       }
     }
@@ -66,15 +75,18 @@
     "duration_s": 1.0,
     "scores": {
       "original": {
-        "nll": 23.460996580118916,
+        "nll_historical_offset": 23.460996580118916,
+        "full_gaussian_nll": -76.66583761985389,
         "velocity_gradient_norm": 209.84153269214397
       },
       "previous": {
-        "nll": 90.05096863903276,
+        "nll_historical_offset": 90.05096863903276,
+        "full_gaussian_nll": -10.075865560940045,
         "velocity_gradient_norm": 0.8174403568446723
       },
       "empirical": {
-        "nll": 23.78059433778637,
+        "nll_historical_offset": 23.78059433778637,
+        "full_gaussian_nll": -76.34623986218644,
         "velocity_gradient_norm": 184.837111915887
       }
     }

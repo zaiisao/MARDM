@@ -1,0 +1,150 @@
+{
+  "metrics": {
+    "u2": 0.009216614067554474,
+    "w2": 0.21285660564899445,
+    "root2": 0.18346790969371796,
+    "swing2": 2.864413261413574,
+    "body2": 0.3632981777191162
+  },
+  "variants": {
+    "original": {
+      "sticking_nll": 339.4825439453125,
+      "sticking_gradient_norm": 4455.095437872221,
+      "joint_gradient_norm": 43845.36328125,
+      "clip": 2.2807429559179582e-05,
+      "adamw_delta_norm": 0.3304829116794442,
+      "directions": {
+        "u2": {
+          "sticking": -538.8630218731462,
+          "physical": -534.9693661829374,
+          "adamw_linear": -0.002141437019231126
+        },
+        "w2": {
+          "sticking": -1314.4852949978235,
+          "physical": -1317.8878265906073,
+          "adamw_linear": -0.0054930110427850185
+        },
+        "root2": {
+          "sticking": -594.838252043194,
+          "physical": -590.6578870721503,
+          "adamw_linear": -0.002339122135733296
+        },
+        "swing2": {
+          "sticking": -4652.658282197562,
+          "physical": -4780.114704847811,
+          "adamw_linear": -0.025895948233582107
+        },
+        "body2": {
+          "sticking": -887.2696617482434,
+          "physical": -891.6668997553196,
+          "adamw_linear": -0.004728739102879828
+        }
+      },
+      "suppression_per_stick_reduction": {
+        "root2": -1.1038765472818526,
+        "swing2": -8.634213322013483,
+        "body2": -1.646558820577441
+      },
+      "adamw_finite_change": {
+        "u2": -0.001745586283504963,
+        "w2": -0.005064487457275391,
+        "root2": -0.002233162522315979,
+        "swing2": -0.025834083557128906,
+        "body2": -0.004495084285736084
+      }
+    },
+    "previous": {
+      "sticking_nll": 373.6175842285156,
+      "sticking_gradient_norm": 657.360039514282,
+      "joint_gradient_norm": 43623.8671875,
+      "clip": 2.292323188157752e-05,
+      "adamw_delta_norm": 0.32781968664592465,
+      "directions": {
+        "u2": {
+          "sticking": -40.923339944452664,
+          "physical": -37.00858167822524,
+          "adamw_linear": -0.00034066356759315184
+        },
+        "w2": {
+          "sticking": -122.38846802722901,
+          "physical": -125.79968311659762,
+          "adamw_linear": -0.000780322703553374
+        },
+        "root2": {
+          "sticking": -84.41322484459431,
+          "physical": -80.22959345851812,
+          "adamw_linear": -0.00028834866476612047
+        },
+        "swing2": {
+          "sticking": -422.60602561884235,
+          "physical": -548.9325951222919,
+          "adamw_linear": -0.010514671899487234
+        },
+        "body2": {
+          "sticking": -101.2146742264799,
+          "physical": -105.53850933086036,
+          "adamw_linear": -0.0016202077846193869
+        }
+      },
+      "suppression_per_stick_reduction": {
+        "root2": -2.062715921016532,
+        "swing2": -10.326772599510868,
+        "body2": -2.4732750152813465
+      },
+      "adamw_finite_change": {
+        "u2": -0.00028709881007671356,
+        "w2": -0.0007275640964508057,
+        "root2": -0.00026351213455200195,
+        "swing2": -0.010539531707763672,
+        "body2": -0.001518160104751587
+      }
+    },
+    "empirical": {
+      "sticking_nll": -114.97050476074219,
+      "sticking_gradient_norm": 3642.750899382929,
+      "joint_gradient_norm": 43772.140625,
+      "clip": 2.2845581042929552e-05,
+      "adamw_delta_norm": 0.33007920601377927,
+      "directions": {
+        "u2": {
+          "sticking": -426.8040383865701,
+          "physical": -422.8597573523214,
+          "adamw_linear": -0.0018594860504670498
+        },
+        "w2": {
+          "sticking": -1062.9674626907583,
+          "physical": -1066.2809593444376,
+          "adamw_linear": -0.004690539178608669
+        },
+        "root2": {
+          "sticking": -487.7998438573666,
+          "physical": -483.57606117168433,
+          "adamw_linear": -0.0019829572244363103
+        },
+        "swing2": {
+          "sticking": -3686.6684182662466,
+          "physical": -3812.23024532922,
+          "adamw_linear": -0.02134598939062234
+        },
+        "body2": {
+          "sticking": -717.0394677751168,
+          "physical": -721.2764870256997,
+          "adamw_linear": -0.004110531686920063
+        }
+      },
+      "suppression_per_stick_reduction": {
+        "root2": -1.142912906122858,
+        "swing2": -8.637848020845372,
+        "body2": -1.6800203449004651
+      },
+      "adamw_finite_change": {
+        "u2": -0.0015188329853117466,
+        "w2": -0.004324093461036682,
+        "root2": -0.0018951892852783203,
+        "swing2": -0.021376371383666992,
+        "body2": -0.0039070844650268555
+      }
+    }
+  },
+  "units": "Squared m/s; u2 is sticking support velocity energy. AdamW uses fresh clipped joint gradients on scratch copies; finite changes replay the same batch noise."
+}

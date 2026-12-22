@@ -1,5 +1,5 @@
 """Equal velocity-RMS trajectory comparisons, with actual frozen scales."""
-import argparse,json
+import argparse,json,math
 from pathlib import Path
 import torch
 from models.empirical_sticking import load_covariance
@@ -23,7 +23,7 @@ def main():
         vals={}
         for k,loss in losses.items():
             g,=torch.autograd.grad(loss,v,retain_graph=True)
-            vals[k]=dict(nll=float(loss.detach()),velocity_gradient_norm=float(g.norm()))
+            vals[k]=dict(nll_historical_offset=float(loss.detach()),full_gaussian_nll=float(loss.detach())+20*math.log(2*math.pi*.032643504440784454**2),velocity_gradient_norm=float(g.norm()))
         rows[name]=dict(velocity_rms=float(v.detach().square().sum(-1).mean().sqrt()),
             peak_cm=float(x.abs().max()*100),endpoint_cm=float(x[-1].abs()*100),duration_s=1.,scores=vals)
     a.out.write_text(json.dumps(rows,indent=2)+'\n')

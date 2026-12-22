@@ -25,6 +25,8 @@ def main():
     parser.add_argument('--covariance', type=Path, required=True)
     parser.add_argument('--reuse-baseline', action='store_true')
     args = parser.parse_args()
+    expected=json.loads(Path('research/empirical_temporal_covariance/offline/artifacts.json').read_text())['covariance_sha256']
+    if sha256(args.covariance)!=expected:raise RuntimeError('Frozen covariance hash mismatch')
     covariance=load_covariance(args.covariance)
     d = torch.device(args.device)
     if d.type != 'cuda' or d.index is None or not torch.cuda.is_available():
@@ -103,11 +105,6 @@ def main():
         row = dict(step=step,total=float(total.detach()),
             **{k:float(terms[k].detach()) for k in
                ('reconstruction','native_mse','physical','height','pitch','velocity','penetration')})
-        if step == 1:
-            archived_batch=json.loads(Path('research/derived_nll_verification/results/train_log.jsonl').read_text().splitlines()[0])
-            for key in ('reconstruction','native_mse','height','pitch','penetration'):
-                if not np.isclose(row[key],archived_batch[key],rtol=3e-5,atol=3e-4):
-                    raise RuntimeError(f'first batch mismatch: {key}')
         if step in (1,5,10,25):
             ga, = torch.autograd.grad(terms['reconstruction'],captured[0],retain_graph=True)
             gb, = torch.autograd.grad(terms['physical'],captured[0],retain_graph=True)
@@ -120,6 +117,11 @@ def main():
                 gd, = torch.autograd.grad(total,direct,retain_graph=True)
                 assert torch.isfinite(gd).all() and gd.abs().sum() > 0
         assert all(np.isfinite(v) for k,v in row.items() if k != 'prediction_gradient')
+        if step == 1:
+            archived_batch=json.loads(Path('research/derived_nll_verification/results/train_log.jsonl').read_text().splitlines()[0])
+            for key in ('reconstruction','native_mse','height','pitch','penetration'):
+                if not np.isclose(row[key],archived_batch[key],rtol=3e-5,atol=3e-4):
+                    raise RuntimeError(f'first batch mismatch: {key}')
         total.backward()
         row['gradient_norm'] = float(torch.nn.utils.clip_grad_norm_(params,1.,error_if_nonfinite=True))
         opt.step()
@@ -137,7 +139,7 @@ def main():
     checkpoint = out/'step_00025.pt'
     atomic(dict(names=s.names,raw=[p.detach().cpu() for p in params],
                 ema=[v.cpu() for v in ema],step=25,
-                objective='correlated_sticking_nll',covariance_sha256=sha256(args.covariance),covariance_path=str(args.covariance)),checkpoint)
+                objective='empirical_temporal_sticking_nll',covariance_sha256=sha256(args.covariance),covariance_path=str(args.covariance)),checkpoint)
     comparisons = {}
     for kind in ('raw','ema'):
         current = panel(25,kind)

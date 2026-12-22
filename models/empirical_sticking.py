@@ -71,7 +71,7 @@ def empirical_derived_nll(model,latents,captions,lengths,geometry,states,*,decod
         terms=generation_regularizers(dec,**kw,scales=scales,sequence_sums=True)
         v,stick=decoded_velocity(dec,**kw)
         terms={k:.5*x for k,x in terms.items() if k!='velocity'}
-        terms['velocity']=covariance(v,stick,scales['stick_speed_sd'])
+        terms['velocity']=covariance(v,stick,scales['stick_speed_sd'],full_normalizer=True)
         rows.append(terms)
     terms={k:torch.stack([r[k] for r in rows]).mean() for k in rows[0]}
     physical=sum(terms.values())
