@@ -12,8 +12,13 @@ def sequence_mean(values, valid):
     return ((values * valid).sum(axes) / valid.sum(axes).clamp_min(1)).mean()
 
 
-def generation_regularizers(decoded, *, lengths, mean, std, geometry, states, scales):
+def generation_regularizers(decoded, *, lengths, mean, std, geometry, states, scales, sequence_sums=False):
     """Fixed-ground RIC measurements. No inference likelihood parameters are fitted."""
+    def reduce(values, valid):
+        if not sequence_sums:
+            return sequence_mean(values, valid)
+        return (values * valid.expand_as(values)).sum(tuple(range(1, values.ndim))).mean()
+
     b, frames, _ = decoded.shape
     device = decoded.device
     lengths = torch.as_tensor(lengths, device=device)
@@ -37,20 +42,20 @@ def generation_regularizers(decoded, *, lengths, mean, std, geometry, states, sc
     hs = torch.as_tensor(scales['contact_height_sd'], device=device).detach()
     ps = torch.as_tensor(scales['flat_pitch_sd'], device=device).detach()
     vs = torch.as_tensor(scales['stick_speed_sd'], device=device).detach()
-    height = sequence_mean((selected[..., 1] / hs).square() * grounded, valid)
+    height = reduce((selected[..., 1] / hs).square() * grounded, valid)
     pitch = foot_frame(ankle.reshape(b*2, frames, 3), toe.reshape(b*2, frames, 3))[-1].reshape(b, 2, frames)
     flat = (states == 1) | (states == 2)
     target = flat_ankle_to_toe_angle(geom).reshape(b, 2, 1)
-    pitch_loss = sequence_mean(((pitch-target)/ps).square() * flat, valid)
+    pitch_loss = reduce(((pitch-target)/ps).square() * flat, valid)
     # Minimum support height is a unilateral ground constraint for every state.
-    penetration = sequence_mean((torch.relu(-points[..., 1].amin(-1))/hs).square(), valid)
+    penetration = reduce((torch.relu(-points[..., 1].amin(-1))/hs).square(), valid)
     if frames > 1:
         dest = support_indices(states[..., 1:])[..., None, None].expand(-1, -1, -1, 1, 3)
         velocity = (points[:, :, 1:].gather(3, dest) - points[:, :, :-1].gather(3, dest)).squeeze(3)[..., [0, 2]] / .05
         stick = classify_contact_transitions(states[..., :-1], states[..., 1:]) == STICK
         step_valid = valid[..., 1:] & valid[..., :-1]
         # Divide by all valid foot transitions, including non-sticking ones.
-        velocity_loss = sequence_mean((velocity / vs).square().sum(-1) * stick, step_valid)
+        velocity_loss = reduce((velocity / vs).square().sum(-1) * stick, step_valid)
     else:
         velocity_loss = decoded.sum() * 0
     return dict(height=height, pitch=pitch_loss, velocity=velocity_loss, penetration=penetration)

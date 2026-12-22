@@ -1,0 +1,8 @@
+{
+  "path": "/disk1/jaehoon/derived_nll_25_20261222/step_00025.pt",
+  "sha256": "c1cc1f87c728f8a1818ca1862f43615cbf2d5027b45768d137d3fa37d4c78a75",
+  "step": 25,
+  "contents": ["raw", "ema", "names"],
+  "base": "64d1fc2d9a8507959ace9bddcfc28a2f2013329e",
+  "server_artifacts": "/disk1/jaehoon/derived_nll_25_20261222"
+}

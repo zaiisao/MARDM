@@ -233,7 +233,9 @@ class MARDM(nn.Module):
     def forward_loss(self, latents, y, m_lens, *, geometry=None, contact_states=None,
                      conditioning_demanding_probability=0.0,
                      diffusion_objective='native', return_diagnostics=False,
-                     return_prediction=False):
+                     return_prediction=False, return_vlb=False):
+        if return_vlb and not return_prediction:
+            raise ValueError("VLB requires prediction capture")
         if return_prediction and (diffusion_objective != 'native'
                 or conditioning_demanding_probability or return_diagnostics
                 or not isinstance(self.DiffMLPs, DiffMLPs_DDPM)):
@@ -318,11 +320,20 @@ class MARDM(nn.Module):
         if demanding is None:
             kwargs = {"s": direct} if direct is not None else {}
             if return_prediction:
-                loss, selected = self.DiffMLPs(z=z, target=target, return_prediction=True, **kwargs)
+                if return_vlb:
+                    loss, selected, token_vlb = self.DiffMLPs(
+                        z=z, target=target, return_prediction=True, return_vlb=True, **kwargs)
+                    from models.nelbo import reduce_sequence_vlb
+                    vlb, _ = reduce_sequence_vlb(token_vlb, sequence_ids, b,
+                        self.diffmlps_batch_mul, self.DiffMLPs.train_diffusion.num_timesteps)
+                else:
+                    loss, selected = self.DiffMLPs(z=z, target=target, return_prediction=True, **kwargs)
                 # Native repeat order is [replica, batch, motion token].
                 full = latents.detach().reshape(b*l, d).repeat(self.diffmlps_batch_mul, 1)
                 full = full.index_copy(0, mask.nonzero(as_tuple=True)[0], selected)
                 full = full.reshape(self.diffmlps_batch_mul, b, l, d).transpose(-1, -2)
+                if return_vlb:
+                    return loss, full, sequence_mask, non_pad_mask, vlb
                 return loss, full, sequence_mask, non_pad_mask
             loss = self.DiffMLPs(z=z, target=target, **kwargs)
         else:

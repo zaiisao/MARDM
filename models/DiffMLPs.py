@@ -56,7 +56,7 @@ class DiffMLPs_DDPM(nn.Module):
             use_kl=use_kl, predict_xstart=predict_xstart,
         )
 
-    def forward(self, target, z, mask=None, t=None, s=None, *, return_prediction=False):
+    def forward(self, target, z, mask=None, t=None, s=None, *, return_prediction=False, return_vlb=False):
         """Native diffusion loss; optionally expose its actual xstart prediction.
 
         Capture only the tensor returned by the existing model call, with no
@@ -66,6 +66,10 @@ class DiffMLPs_DDPM(nn.Module):
                 or self.train_diffusion.loss_type.name != "MSE"
                 or self.train_diffusion.model_var_type.name not in ("FIXED_SMALL", "FIXED_LARGE")):
             raise ValueError("shared prediction requires fixed-variance native xstart MSE")
+        if return_vlb and (not return_prediction
+                or self.train_diffusion.model_var_type.name != "FIXED_SMALL"
+                or self.train_diffusion.model_mean_type.name != "START_X"):
+            raise ValueError("VLB capture requires fixed-small xstart prediction capture")
         if t is None:
             t = torch.randint(0, self.train_diffusion.num_timesteps,
                               (target.shape[0],), device=target.device)
@@ -73,10 +77,13 @@ class DiffMLPs_DDPM(nn.Module):
         if s is not None:
             model_kwargs["s"] = s
         predictions = []
+        noisy_inputs = []
 
         def capture_prediction(*args, **kwargs):
             output = self.net(*args, **kwargs)
             predictions.append(output)
+            if return_vlb:
+                noisy_inputs.append(args[0])
             return output
 
         denoiser = capture_prediction if return_prediction else self.net
@@ -88,6 +95,10 @@ class DiffMLPs_DDPM(nn.Module):
         if return_prediction:
             if len(predictions) != 1 or predictions[0].shape != target.shape:
                 raise RuntimeError("native loss did not produce exactly one xstart tensor")
+            if return_vlb:
+                token_vlb = continuous_token_vlb(target, noisy_inputs[0], predictions[0],
+                                                 t, self.train_diffusion)
+                return loss, predictions[0], token_vlb
             return loss, predictions[0]
         return loss
 

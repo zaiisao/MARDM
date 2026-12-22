@@ -1,0 +1,5 @@
+VLB 50/50 coefficient identity PASS; max absolute difference 2.9103830456733704e-11
+Endpoint weight 421.1605666053716 ; t25 weight 0.0572462375339563 ; first-five share 0.9753580344753372
+Actual scalar 49/49 transition cases PASS; stick/slide/free [3, 9, 37]
+Actual historical NumPy posterior vs enumeration lengths 1–4 PASS; max node difference 5.551115123125783e-15
+Replica/sequence sum arithmetic PASS; result 7.25
