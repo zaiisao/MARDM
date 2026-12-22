@@ -1,0 +1,6037 @@
+{
+  "seed": 3407,
+  "device": "cuda:2",
+  "dt": 0.05,
+  "fit_clips": 1024,
+  "heldout_clips": 128,
+  "mean": [
+    0.00023643715404823257,
+    0.00158375108597323
+  ],
+  "covariance": [
+    [
+      0.00011868125830908548,
+      2.0147773202422358e-05
+    ],
+    [
+      2.0147773202422358e-05,
+      0.00020042705695899737
+    ]
+  ],
+  "eigenvalues": [
+    0.00011398523550234918,
+    0.00020512307976573366
+  ],
+  "condition_number": 1.79955832754766,
+  "convention": "Centered empirical covariance, zero target mean; all valid destination-indexed root velocities in m/s. Heldout uses disjoint training motion IDs.",
+  "fit": {
+    "frames": 140896,
+    "mean": [
+      0.00023643715404823257,
+      0.00158375108597323
+    ],
+    "covariance": [
+      [
+        0.00011868125830908548,
+        2.0147773202422358e-05
+      ],
+      [
+        2.0147773202422358e-05,
+        0.00020042705695899737
+      ]
+    ],
+    "sd": [
+      0.010894092817168624,
+      0.014157226315878214
+    ],
+    "quantiles": [
+      [
+        -0.0279817134141922,
+        -0.029141953215003014
+      ],
+      [
+        -0.009811565279960632,
+        -0.00933007337152958
+      ],
+      [
+        0.0005032320041209459,
+        0.0019039027392864227
+      ],
+      [
+        0.0102616548538208,
+        0.01230910187587142
+      ],
+      [
+        0.027217568457126598,
+        0.029100131988525346
+      ]
+    ],
+    "whitened_mean": [
+      0.021703243952136818,
+      0.10997597743024455
+    ],
+    "whitened_sd": [
+      0.9999964512769195,
+      0.9999964512769188
+    ],
+    "mahalanobis_95_coverage": 0.965187088348853,
+    "autocorrelation": {
+      "1": [
+        0.42918565266058806,
+        0.30811525618041036
+      ],
+      "2": [
+        0.3149500869660402,
+        0.2733695398058379
+      ],
+      "4": [
+        0.4189724582404604,
+        0.17957384881418256
+      ],
+      "8": [
+        0.24822814061513593,
+        0.15024430409241435
+      ],
+      "16": [
+        0.1897273354931272,
+        0.09521232516321498
+      ]
+    },
+    "speed_bins": {
+      "0-0.1": {
+        "n": 73706,
+        "mean": [
+          0.0004431143413455773,
+          0.002290667911618661
+        ],
+        "rms": 0.017892059726269696
+      },
+      "0.1-0.3": {
+        "n": 28195,
+        "mean": [
+          -0.00023286932603543449,
+          0.0016824647610900402
+        ],
+        "rms": 0.013674262558419983
+      },
+      "0.3-0.6": {
+        "n": 18020,
+        "mean": [
+          -0.0006727502942441877,
+          0.00119225221743433
+        ],
+        "rms": 0.014086625912706862
+      },
+      "0.6-1": {
+        "n": 14129,
+        "mean": [
+          0.0001684776943020633,
+          0.000176146853782679
+        ],
+        "rms": 0.016178722512248812
+      },
+      "1-2": {
+        "n": 6255,
+        "mean": [
+          0.0018148407953859067,
+          -0.0009199636545386627
+        ],
+        "rms": 0.02344641026045216
+      },
+      "2-inf": {
+        "n": 591,
+        "mean": [
+          0.009491242039728084,
+          -0.019200780405308388
+        ],
+        "rms": 0.09856988418877577
+      }
+    }
+  },
+  "heldout": {
+    "frames": 17524,
+    "mean": [
+      0.00028420178940027376,
+      0.0016368098397382704
+    ],
+    "covariance": [
+      [
+        0.00011715906452257836,
+        1.0972455759064192e-05
+      ],
+      [
+        1.0972455759064192e-05,
+        0.00016149324488519442
+      ]
+    ],
+    "sd": [
+      0.01082400408917969,
+      0.01270799924792235
+    ],
+    "quantiles": [
+      [
+        -0.028570955991744994,
+        -0.02868473157286644
+      ],
+      [
+        -0.010828527994453907,
+        -0.009213298559188843
+      ],
+      [
+        0.0003485865890979767,
+        0.0017475220374763012
+      ],
+      [
+        0.01177779817953704,
+        0.01233250871300697
+      ],
+      [
+        0.0313511806726456,
+        0.029405194520950355
+      ]
+    ],
+    "whitened_mean": [
+      0.026087696715084284,
+      0.11317848154083904
+    ],
+    "whitened_sd": [
+      0.9935380056611667,
+      0.9043875413776126
+    ],
+    "mahalanobis_95_coverage": 0.9591417484592559,
+    "autocorrelation": {
+      "1": [
+        0.42228692088351094,
+        0.29640595770336575
+      ],
+      "2": [
+        0.36278703781026056,
+        0.22312285551770364
+      ],
+      "4": [
+        0.43893907212696437,
+        0.17794006740165724
+      ],
+      "8": [
+        0.2692762751503875,
+        0.14575110731565466
+      ],
+      "16": [
+        0.20590880977642992,
+        0.09865564344547141
+      ]
+    },
+    "speed_bins": {
+      "0-0.1": {
+        "n": 8534,
+        "mean": [
+          0.0004956312856767162,
+          0.002319103879335575
+        ],
+        "rms": 0.016953504184390105
+      },
+      "0.1-0.3": {
+        "n": 3501,
+        "mean": [
+          -0.0007522314257139829,
+          0.0020291564057181304
+        ],
+        "rms": 0.012783637513163849
+      },
+      "0.3-0.6": {
+        "n": 2280,
+        "mean": [
+          5.483374698087573e-05,
+          0.0014809366969162957
+        ],
+        "rms": 0.011748344475385983
+      },
+      "0.6-1": {
+        "n": 2315,
+        "mean": [
+          0.0005219945997868707,
+          -0.00017817785347898373
+        ],
+        "rms": 0.016712453171433838
+      },
+      "1-2": {
+        "n": 793,
+        "mean": [
+          0.0027256152953149242,
+          -0.0005407053859808105
+        ],
+        "rms": 0.023500465514670128
+      },
+      "2-inf": {
+        "n": 101,
+        "mean": [
+          -0.001095587959383974,
+          -0.007397307110673721
+        ],
+        "rms": 0.07084766196517073
+      }
+    }
+  },
+  "manifest": [
+    {
+      "motion": "003287",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "012074",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M000381",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "002014",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M005161",
+      "start": 1,
+      "frames": 172
+    },
+    {
+      "motion": "M001184",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "M003803",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "013245",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M005756",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "000594",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M001277",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "013622",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "003557",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "005132",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M013176",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "001796",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "004005",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008525",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "009503",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "M014461",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M008992",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M000617",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "M003546",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "001098",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M002756",
+      "start": 2,
+      "frames": 92
+    },
+    {
+      "motion": "M009665",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001310",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M012737",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M003867",
+      "start": 2,
+      "frames": 180
+    },
+    {
+      "motion": "005568",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "M001391",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "M001559",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "014495",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M010607",
+      "start": 0,
+      "frames": 44
+    },
+    {
+      "motion": "006929",
+      "start": 1,
+      "frames": 72
+    },
+    {
+      "motion": "008787",
+      "start": 1,
+      "frames": 92
+    },
+    {
+      "motion": "001923",
+      "start": 1,
+      "frames": 72
+    },
+    {
+      "motion": "M002866",
+      "start": 3,
+      "frames": 112
+    },
+    {
+      "motion": "M001314",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007930",
+      "start": 2,
+      "frames": 116
+    },
+    {
+      "motion": "002983",
+      "start": 3,
+      "frames": 28
+    },
+    {
+      "motion": "008516",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M001301",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M002215",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "007050",
+      "start": 0,
+      "frames": 16
+    },
+    {
+      "motion": "011068",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "011828",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M014204",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M007242",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "004567",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M013387",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M012589",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M004072",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "012500",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008492",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "002700",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "001255",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "003708",
+      "start": 3,
+      "frames": 56
+    },
+    {
+      "motion": "004000",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "008253",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "005515",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M001501",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010118",
+      "start": 0,
+      "frames": 16
+    },
+    {
+      "motion": "M007650",
+      "start": 1,
+      "frames": 80
+    },
+    {
+      "motion": "M007855",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M005164",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "002045",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M005035",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "011079",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M008544",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M012583",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M011578",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "010472",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "005526",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M005110",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M006715",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "013748",
+      "start": 0,
+      "frames": 32
+    },
+    {
+      "motion": "M012085",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M013298",
+      "start": 3,
+      "frames": 112
+    },
+    {
+      "motion": "001116",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "011432",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "M014408",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "007197",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "M013391",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "002062",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M003769",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M012234",
+      "start": 0,
+      "frames": 160
+    },
+    {
+      "motion": "M001834",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "M004497",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010866",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "005651",
+      "start": 0,
+      "frames": 164
+    },
+    {
+      "motion": "007402",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "014556",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "M013360",
+      "start": 2,
+      "frames": 112
+    },
+    {
+      "motion": "M009787",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M000963",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M004890",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M009970",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M009813",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M000062",
+      "start": 1,
+      "frames": 164
+    },
+    {
+      "motion": "014321",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "001830",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "007327",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "M010093",
+      "start": 1,
+      "frames": 64
+    },
+    {
+      "motion": "M011776",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M000309",
+      "start": 3,
+      "frames": 128
+    },
+    {
+      "motion": "M006479",
+      "start": 1,
+      "frames": 88
+    },
+    {
+      "motion": "M005233",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "M011867",
+      "start": 0,
+      "frames": 168
+    },
+    {
+      "motion": "M006749",
+      "start": 3,
+      "frames": 156
+    },
+    {
+      "motion": "002048",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M012327",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "009638",
+      "start": 1,
+      "frames": 72
+    },
+    {
+      "motion": "000944",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "006066",
+      "start": 1,
+      "frames": 88
+    },
+    {
+      "motion": "M013460",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M002109",
+      "start": 1,
+      "frames": 172
+    },
+    {
+      "motion": "M005073",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004985",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M011921",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "012392",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M013653",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "006275",
+      "start": 0,
+      "frames": 40
+    },
+    {
+      "motion": "M002564",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M001552",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "M014266",
+      "start": 3,
+      "frames": 112
+    },
+    {
+      "motion": "M008024",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "M013203",
+      "start": 3,
+      "frames": 28
+    },
+    {
+      "motion": "M006572",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M001456",
+      "start": 2,
+      "frames": 156
+    },
+    {
+      "motion": "009065",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "000051",
+      "start": 2,
+      "frames": 68
+    },
+    {
+      "motion": "M009387",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "012101",
+      "start": 0,
+      "frames": 184
+    },
+    {
+      "motion": "001543",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "010768",
+      "start": 3,
+      "frames": 52
+    },
+    {
+      "motion": "010188",
+      "start": 1,
+      "frames": 88
+    },
+    {
+      "motion": "011983",
+      "start": 2,
+      "frames": 112
+    },
+    {
+      "motion": "M004053",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M002476",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "011695",
+      "start": 3,
+      "frames": 48
+    },
+    {
+      "motion": "M012319",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M003092",
+      "start": 1,
+      "frames": 120
+    },
+    {
+      "motion": "003808",
+      "start": 2,
+      "frames": 80
+    },
+    {
+      "motion": "010977",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "002434",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "M009035",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M011824",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "010581",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M012950",
+      "start": 2,
+      "frames": 64
+    },
+    {
+      "motion": "M003192",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "M005577",
+      "start": 2,
+      "frames": 192
+    },
+    {
+      "motion": "M010364",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M006088",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "008514",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "009679",
+      "start": 2,
+      "frames": 28
+    },
+    {
+      "motion": "M007565",
+      "start": 1,
+      "frames": 152
+    },
+    {
+      "motion": "M013733",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "009959",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "004569",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "M009434",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "M006052",
+      "start": 0,
+      "frames": 168
+    },
+    {
+      "motion": "M012450",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "002177",
+      "start": 1,
+      "frames": 152
+    },
+    {
+      "motion": "010820",
+      "start": 1,
+      "frames": 140
+    },
+    {
+      "motion": "M014140",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "M011393",
+      "start": 2,
+      "frames": 116
+    },
+    {
+      "motion": "M000037",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M003110",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "008962",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "M010353",
+      "start": 0,
+      "frames": 168
+    },
+    {
+      "motion": "006785",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "002515",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M000762",
+      "start": 2,
+      "frames": 96
+    },
+    {
+      "motion": "M012333",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "000499",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "003031",
+      "start": 1,
+      "frames": 172
+    },
+    {
+      "motion": "001954",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M006919",
+      "start": 1,
+      "frames": 116
+    },
+    {
+      "motion": "M006867",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "004044",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "007244",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "003368",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M003521",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M001039",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "011104",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "000182",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "M001491",
+      "start": 2,
+      "frames": 176
+    },
+    {
+      "motion": "003206",
+      "start": 2,
+      "frames": 156
+    },
+    {
+      "motion": "013137",
+      "start": 2,
+      "frames": 88
+    },
+    {
+      "motion": "010398",
+      "start": 2,
+      "frames": 160
+    },
+    {
+      "motion": "011206",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "M009182",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "004610",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "013042",
+      "start": 1,
+      "frames": 48
+    },
+    {
+      "motion": "M002575",
+      "start": 0,
+      "frames": 168
+    },
+    {
+      "motion": "M005727",
+      "start": 2,
+      "frames": 128
+    },
+    {
+      "motion": "013950",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "013166",
+      "start": 0,
+      "frames": 32
+    },
+    {
+      "motion": "003650",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "013556",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "M004546",
+      "start": 1,
+      "frames": 140
+    },
+    {
+      "motion": "M008416",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "007442",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M005812",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "003842",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M002810",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M010513",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M011557",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "M010748",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M004727",
+      "start": 0,
+      "frames": 12
+    },
+    {
+      "motion": "M013744",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "M008325",
+      "start": 0,
+      "frames": 124
+    },
+    {
+      "motion": "007813",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M006099",
+      "start": 1,
+      "frames": 72
+    },
+    {
+      "motion": "M004721",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "007108",
+      "start": 1,
+      "frames": 164
+    },
+    {
+      "motion": "M014286",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "006526",
+      "start": 3,
+      "frames": 40
+    },
+    {
+      "motion": "M011190",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M002068",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M002576",
+      "start": 1,
+      "frames": 172
+    },
+    {
+      "motion": "003775",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "009591",
+      "start": 0,
+      "frames": 16
+    },
+    {
+      "motion": "009684",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "002489",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M012403",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M012806",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "M005559",
+      "start": 2,
+      "frames": 96
+    },
+    {
+      "motion": "013528",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "009375",
+      "start": 2,
+      "frames": 128
+    },
+    {
+      "motion": "M011679",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007268",
+      "start": 1,
+      "frames": 184
+    },
+    {
+      "motion": "005754",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "010942",
+      "start": 2,
+      "frames": 80
+    },
+    {
+      "motion": "M012206",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "M008286",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M008486",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M012648",
+      "start": 3,
+      "frames": 28
+    },
+    {
+      "motion": "000422",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M005394",
+      "start": 3,
+      "frames": 192
+    },
+    {
+      "motion": "M001080",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "000326",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "009557",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "008143",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "M012383",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M002285",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "M009589",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "003201",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "M007081",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "008468",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004599",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "010876",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M009856",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "M011345",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M008414",
+      "start": 1,
+      "frames": 116
+    },
+    {
+      "motion": "010225",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "007094",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M005074",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "M014538",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "009231",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "004541",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "001151",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "013912",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M008316",
+      "start": 1,
+      "frames": 28
+    },
+    {
+      "motion": "M007914",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "014378",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "M004194",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "012058",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "008427",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M002004",
+      "start": 0,
+      "frames": 152
+    },
+    {
+      "motion": "009272",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M000894",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "003444",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "012212",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "000078",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M014421",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "M006956",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "002553",
+      "start": 1,
+      "frames": 192
+    },
+    {
+      "motion": "M004000",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "000043",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "007912",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "012346",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M011836",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "010603",
+      "start": 1,
+      "frames": 92
+    },
+    {
+      "motion": "M012556",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "M005200",
+      "start": 0,
+      "frames": 184
+    },
+    {
+      "motion": "M005055",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "013291",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "M007994",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "M006827",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M006110",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M009040",
+      "start": 1,
+      "frames": 80
+    },
+    {
+      "motion": "M002790",
+      "start": 1,
+      "frames": 140
+    },
+    {
+      "motion": "M003307",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M012096",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M009304",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "014172",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "007795",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M005070",
+      "start": 2,
+      "frames": 52
+    },
+    {
+      "motion": "007205",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "000504",
+      "start": 1,
+      "frames": 80
+    },
+    {
+      "motion": "M011259",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "005551",
+      "start": 2,
+      "frames": 100
+    },
+    {
+      "motion": "M012663",
+      "start": 1,
+      "frames": 140
+    },
+    {
+      "motion": "008321",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M010633",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M013983",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "012457",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "006894",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "002402",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "001435",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "012976",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010723",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M002006",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M009271",
+      "start": 1,
+      "frames": 116
+    },
+    {
+      "motion": "M009412",
+      "start": 2,
+      "frames": 88
+    },
+    {
+      "motion": "M001346",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "014555",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "008829",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M012932",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M009740",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "010583",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "004594",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "007188",
+      "start": 2,
+      "frames": 136
+    },
+    {
+      "motion": "000545",
+      "start": 3,
+      "frames": 92
+    },
+    {
+      "motion": "005842",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M003045",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "012603",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "012651",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "004637",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "006578",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "001422",
+      "start": 2,
+      "frames": 80
+    },
+    {
+      "motion": "014038",
+      "start": 1,
+      "frames": 184
+    },
+    {
+      "motion": "000386",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M012885",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "010008",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M000952",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M003096",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "004223",
+      "start": 1,
+      "frames": 40
+    },
+    {
+      "motion": "000446",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "012091",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008129",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M006506",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M009526",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M010225",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "M001940",
+      "start": 2,
+      "frames": 152
+    },
+    {
+      "motion": "M006232",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M012436",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "010450",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M007526",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "007326",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "010371",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010705",
+      "start": 2,
+      "frames": 168
+    },
+    {
+      "motion": "008650",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M000831",
+      "start": 1,
+      "frames": 160
+    },
+    {
+      "motion": "M001904",
+      "start": 1,
+      "frames": 192
+    },
+    {
+      "motion": "M006208",
+      "start": 2,
+      "frames": 168
+    },
+    {
+      "motion": "M009797",
+      "start": 1,
+      "frames": 88
+    },
+    {
+      "motion": "M009162",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008011",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008096",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "M010102",
+      "start": 1,
+      "frames": 116
+    },
+    {
+      "motion": "011461",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "009701",
+      "start": 1,
+      "frames": 116
+    },
+    {
+      "motion": "002172",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004675",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "M013631",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M000636",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M010953",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M008307",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "006240",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "013425",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "012075",
+      "start": 0,
+      "frames": 20
+    },
+    {
+      "motion": "M009794",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "006751",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M014144",
+      "start": 0,
+      "frames": 184
+    },
+    {
+      "motion": "006682",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "003243",
+      "start": 3,
+      "frames": 48
+    },
+    {
+      "motion": "M006729",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M000042",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M006918",
+      "start": 1,
+      "frames": 120
+    },
+    {
+      "motion": "008836",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "011275",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "010154",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "005689",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M011358",
+      "start": 0,
+      "frames": 40
+    },
+    {
+      "motion": "005389",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "001564",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M008684",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "003507",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "M014055",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M003287",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "011548",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M004359",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "012882",
+      "start": 0,
+      "frames": 28
+    },
+    {
+      "motion": "012375",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M014199",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "001687",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "M000603",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "014505",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "006182",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "M010242",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M002674",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "011142",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "012898",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004824",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M009823",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "008718",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "002132",
+      "start": 1,
+      "frames": 92
+    },
+    {
+      "motion": "004302",
+      "start": 1,
+      "frames": 88
+    },
+    {
+      "motion": "014016",
+      "start": 3,
+      "frames": 76
+    },
+    {
+      "motion": "006435",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "M005464",
+      "start": 3,
+      "frames": 88
+    },
+    {
+      "motion": "002956",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M005997",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M009842",
+      "start": 2,
+      "frames": 100
+    },
+    {
+      "motion": "M006083",
+      "start": 1,
+      "frames": 164
+    },
+    {
+      "motion": "014277",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "004514",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "M004141",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "M010870",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "M011665",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "007978",
+      "start": 2,
+      "frames": 84
+    },
+    {
+      "motion": "011116",
+      "start": 2,
+      "frames": 100
+    },
+    {
+      "motion": "M000709",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "005401",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "M003474",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M007835",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "M010532",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "001559",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "007639",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "011531",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "011300",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "005518",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M011648",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "M011392",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "002386",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "014213",
+      "start": 3,
+      "frames": 136
+    },
+    {
+      "motion": "011513",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M006019",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M004376",
+      "start": 2,
+      "frames": 64
+    },
+    {
+      "motion": "008373",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "013211",
+      "start": 0,
+      "frames": 160
+    },
+    {
+      "motion": "M004069",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M010191",
+      "start": 1,
+      "frames": 64
+    },
+    {
+      "motion": "014005",
+      "start": 0,
+      "frames": 20
+    },
+    {
+      "motion": "M001057",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "M008552",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M004831",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "011140",
+      "start": 0,
+      "frames": 32
+    },
+    {
+      "motion": "M004903",
+      "start": 3,
+      "frames": 84
+    },
+    {
+      "motion": "006387",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M009549",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "M011961",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "010954",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "006598",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "002845",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M012858",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "004839",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "010124",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M013750",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "009409",
+      "start": 1,
+      "frames": 188
+    },
+    {
+      "motion": "013943",
+      "start": 2,
+      "frames": 152
+    },
+    {
+      "motion": "009956",
+      "start": 1,
+      "frames": 192
+    },
+    {
+      "motion": "010323",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "005228",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "001464",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "002157",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "011327",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "003407",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001609",
+      "start": 3,
+      "frames": 180
+    },
+    {
+      "motion": "003377",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M010009",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "000388",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "M014306",
+      "start": 2,
+      "frames": 68
+    },
+    {
+      "motion": "007469",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "013407",
+      "start": 0,
+      "frames": 156
+    },
+    {
+      "motion": "M007208",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "007310",
+      "start": 3,
+      "frames": 144
+    },
+    {
+      "motion": "M007801",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M006370",
+      "start": 2,
+      "frames": 120
+    },
+    {
+      "motion": "M012536",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "006391",
+      "start": 0,
+      "frames": 188
+    },
+    {
+      "motion": "001541",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "012509",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "M012564",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "011082",
+      "start": 1,
+      "frames": 92
+    },
+    {
+      "motion": "M012095",
+      "start": 0,
+      "frames": 36
+    },
+    {
+      "motion": "M010582",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "001292",
+      "start": 2,
+      "frames": 40
+    },
+    {
+      "motion": "M003945",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "007139",
+      "start": 2,
+      "frames": 56
+    },
+    {
+      "motion": "010352",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M012623",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "009737",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M008445",
+      "start": 2,
+      "frames": 112
+    },
+    {
+      "motion": "M007931",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "002044",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M004383",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001405",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M001980",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "M012199",
+      "start": 2,
+      "frames": 164
+    },
+    {
+      "motion": "M007009",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "010590",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "013564",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M013921",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M007943",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "002464",
+      "start": 3,
+      "frames": 100
+    },
+    {
+      "motion": "004310",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "005758",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M008153",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "M008508",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "003720",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M001958",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M003563",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "000894",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "006487",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M003742",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M001337",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "010888",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M013925",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "M012003",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "M007993",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "003643",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "001260",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M003977",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M002655",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M004752",
+      "start": 2,
+      "frames": 128
+    },
+    {
+      "motion": "009141",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M014291",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "M013032",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "006023",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "009792",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "013585",
+      "start": 1,
+      "frames": 28
+    },
+    {
+      "motion": "M011523",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "004109",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M000619",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "012410",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M013121",
+      "start": 1,
+      "frames": 88
+    },
+    {
+      "motion": "M001824",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "000651",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "002467",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M013595",
+      "start": 1,
+      "frames": 140
+    },
+    {
+      "motion": "M002400",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M007334",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "013377",
+      "start": 2,
+      "frames": 144
+    },
+    {
+      "motion": "M003000",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010252",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M005872",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M012563",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M000256",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "M010820",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "002664",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M007613",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "012080",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "M013456",
+      "start": 2,
+      "frames": 140
+    },
+    {
+      "motion": "012123",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M002250",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "M007050",
+      "start": 0,
+      "frames": 16
+    },
+    {
+      "motion": "002010",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "007407",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "M001357",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "011899",
+      "start": 1,
+      "frames": 92
+    },
+    {
+      "motion": "011264",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "006087",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "001659",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "007963",
+      "start": 1,
+      "frames": 164
+    },
+    {
+      "motion": "001928",
+      "start": 2,
+      "frames": 64
+    },
+    {
+      "motion": "M003187",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M010096",
+      "start": 0,
+      "frames": 44
+    },
+    {
+      "motion": "013248",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "004676",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "005444",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M004725",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "010004",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M003184",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "002343",
+      "start": 0,
+      "frames": 44
+    },
+    {
+      "motion": "007631",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M010428",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "011490",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "002705",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "001639",
+      "start": 2,
+      "frames": 104
+    },
+    {
+      "motion": "M009483",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M011475",
+      "start": 0,
+      "frames": 152
+    },
+    {
+      "motion": "M013282",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M001205",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M005488",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "000659",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M009292",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M003974",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "007259",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "M006998",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "005941",
+      "start": 3,
+      "frames": 160
+    },
+    {
+      "motion": "001889",
+      "start": 1,
+      "frames": 148
+    },
+    {
+      "motion": "011070",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M002440",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M006782",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "M007397",
+      "start": 2,
+      "frames": 140
+    },
+    {
+      "motion": "011305",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "012763",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M007788",
+      "start": 0,
+      "frames": 40
+    },
+    {
+      "motion": "013247",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "002481",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M001832",
+      "start": 1,
+      "frames": 188
+    },
+    {
+      "motion": "001204",
+      "start": 0,
+      "frames": 160
+    },
+    {
+      "motion": "M013430",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M002392",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "011161",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "000942",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "003796",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "014154",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "011880",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "000123",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "M005279",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M006103",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M012537",
+      "start": 1,
+      "frames": 116
+    },
+    {
+      "motion": "M008687",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "004979",
+      "start": 1,
+      "frames": 64
+    },
+    {
+      "motion": "003327",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "M013727",
+      "start": 0,
+      "frames": 44
+    },
+    {
+      "motion": "010579",
+      "start": 3,
+      "frames": 32
+    },
+    {
+      "motion": "M002968",
+      "start": 2,
+      "frames": 84
+    },
+    {
+      "motion": "007781",
+      "start": 3,
+      "frames": 36
+    },
+    {
+      "motion": "009087",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "001276",
+      "start": 1,
+      "frames": 120
+    },
+    {
+      "motion": "M005114",
+      "start": 3,
+      "frames": 36
+    },
+    {
+      "motion": "M008699",
+      "start": 1,
+      "frames": 136
+    },
+    {
+      "motion": "M005736",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M013312",
+      "start": 2,
+      "frames": 188
+    },
+    {
+      "motion": "M011891",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M014299",
+      "start": 2,
+      "frames": 64
+    },
+    {
+      "motion": "M006948",
+      "start": 1,
+      "frames": 184
+    },
+    {
+      "motion": "010697",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001167",
+      "start": 0,
+      "frames": 152
+    },
+    {
+      "motion": "009483",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M009451",
+      "start": 2,
+      "frames": 84
+    },
+    {
+      "motion": "M003261",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M003869",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "M009343",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "M010257",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "012846",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M008193",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "011669",
+      "start": 2,
+      "frames": 68
+    },
+    {
+      "motion": "004333",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "M004002",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M013948",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "000852",
+      "start": 1,
+      "frames": 32
+    },
+    {
+      "motion": "M004464",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "M007303",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "002763",
+      "start": 2,
+      "frames": 72
+    },
+    {
+      "motion": "M010809",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "M005323",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007524",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "014099",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M014413",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "012100",
+      "start": 2,
+      "frames": 36
+    },
+    {
+      "motion": "002884",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "011565",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M008709",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "009205",
+      "start": 2,
+      "frames": 144
+    },
+    {
+      "motion": "M000186",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "012847",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M012854",
+      "start": 1,
+      "frames": 164
+    },
+    {
+      "motion": "008176",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "002829",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "006401",
+      "start": 1,
+      "frames": 48
+    },
+    {
+      "motion": "013990",
+      "start": 3,
+      "frames": 96
+    },
+    {
+      "motion": "M012660",
+      "start": 2,
+      "frames": 48
+    },
+    {
+      "motion": "M012194",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "000288",
+      "start": 3,
+      "frames": 116
+    },
+    {
+      "motion": "000375",
+      "start": 3,
+      "frames": 128
+    },
+    {
+      "motion": "001444",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M006818",
+      "start": 1,
+      "frames": 56
+    },
+    {
+      "motion": "M009731",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "009246",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "007694",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "009086",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M010959",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "007185",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "001536",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "008479",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "007391",
+      "start": 1,
+      "frames": 156
+    },
+    {
+      "motion": "005548",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M008404",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M009861",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "000987",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M002081",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "012974",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "004985",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "003253",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "M005930",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "012934",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "005631",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M008901",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "M008760",
+      "start": 3,
+      "frames": 112
+    },
+    {
+      "motion": "002880",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M012565",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "009215",
+      "start": 2,
+      "frames": 180
+    },
+    {
+      "motion": "003181",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "M003258",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M003414",
+      "start": 2,
+      "frames": 160
+    },
+    {
+      "motion": "003568",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M004035",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "012130",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "005171",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M009891",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "012776",
+      "start": 2,
+      "frames": 184
+    },
+    {
+      "motion": "M004135",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M009693",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "003907",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "008080",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M011322",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "005256",
+      "start": 0,
+      "frames": 8
+    },
+    {
+      "motion": "M011919",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M001455",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "012319",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M006855",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M009792",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "000562",
+      "start": 1,
+      "frames": 44
+    },
+    {
+      "motion": "008624",
+      "start": 1,
+      "frames": 92
+    },
+    {
+      "motion": "M010808",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "003390",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M014367",
+      "start": 1,
+      "frames": 172
+    },
+    {
+      "motion": "M007127",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "008812",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "M008890",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "001199",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M010256",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "004249",
+      "start": 3,
+      "frames": 192
+    },
+    {
+      "motion": "002979",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "007594",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M006925",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M012481",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "002165",
+      "start": 1,
+      "frames": 72
+    },
+    {
+      "motion": "M003131",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M010758",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M004118",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M008115",
+      "start": 0,
+      "frames": 164
+    },
+    {
+      "motion": "M012144",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "011753",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "010660",
+      "start": 1,
+      "frames": 44
+    },
+    {
+      "motion": "M001799",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "012152",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M001213",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "M012797",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M009175",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M002630",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "003357",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M014450",
+      "start": 2,
+      "frames": 120
+    },
+    {
+      "motion": "002944",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M013368",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "002659",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "013615",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M006154",
+      "start": 2,
+      "frames": 60
+    },
+    {
+      "motion": "014263",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "010656",
+      "start": 3,
+      "frames": 120
+    },
+    {
+      "motion": "M013999",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "003553",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "010153",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "M008866",
+      "start": 0,
+      "frames": 48
+    },
+    {
+      "motion": "M000546",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008300",
+      "start": 3,
+      "frames": 136
+    },
+    {
+      "motion": "004980",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M013822",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001736",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "001159",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "012487",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "004538",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M011326",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010597",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M002263",
+      "start": 0,
+      "frames": 168
+    },
+    {
+      "motion": "012572",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "010346",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "M000834",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "M003209",
+      "start": 2,
+      "frames": 100
+    },
+    {
+      "motion": "007532",
+      "start": 2,
+      "frames": 156
+    },
+    {
+      "motion": "003340",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "012408",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "M000788",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M000449",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M014196",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "004686",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "M012435",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "008130",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "000907",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "003447",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M013821",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "005111",
+      "start": 0,
+      "frames": 184
+    },
+    {
+      "motion": "M000137",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "008987",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M012180",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "M004772",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "012881",
+      "start": 2,
+      "frames": 88
+    },
+    {
+      "motion": "005563",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "M014346",
+      "start": 2,
+      "frames": 112
+    },
+    {
+      "motion": "M000995",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "008107",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "M014430",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "006478",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "M003396",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "006111",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "002674",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M013270",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "006406",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "M011735",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "M009191",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M005371",
+      "start": 2,
+      "frames": 156
+    },
+    {
+      "motion": "M011346",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "004721",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "M014162",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "004793",
+      "start": 3,
+      "frames": 16
+    },
+    {
+      "motion": "M013355",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "M004341",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "004335",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M001004",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M014449",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M002823",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "006373",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "013266",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "M012693",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "011773",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M007919",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "013384",
+      "start": 1,
+      "frames": 172
+    },
+    {
+      "motion": "M002056",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "M000483",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "004389",
+      "start": 3,
+      "frames": 80
+    },
+    {
+      "motion": "M008186",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "001778",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "M001381",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M009106",
+      "start": 2,
+      "frames": 84
+    },
+    {
+      "motion": "M004635",
+      "start": 1,
+      "frames": 80
+    },
+    {
+      "motion": "M012027",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "009596",
+      "start": 0,
+      "frames": 188
+    },
+    {
+      "motion": "004368",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M013923",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "007158",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "006629",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "014023",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "009269",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M009090",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004874",
+      "start": 1,
+      "frames": 64
+    },
+    {
+      "motion": "008985",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "M008979",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M006269",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "009340",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "M008745",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "013684",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M013625",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M005386",
+      "start": 3,
+      "frames": 168
+    },
+    {
+      "motion": "012858",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M000802",
+      "start": 3,
+      "frames": 152
+    },
+    {
+      "motion": "M002002",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "M000308",
+      "start": 1,
+      "frames": 136
+    },
+    {
+      "motion": "010366",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "000087",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M009243",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "007721",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "010670",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M004576",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M006629",
+      "start": 3,
+      "frames": 116
+    },
+    {
+      "motion": "010455",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "001158",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "M012511",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M009463",
+      "start": 1,
+      "frames": 164
+    },
+    {
+      "motion": "012070",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M005936",
+      "start": 0,
+      "frames": 184
+    },
+    {
+      "motion": "M012345",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007003",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "005093",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M002156",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M008375",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M004849",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "M005426",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "M004741",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "006880",
+      "start": 0,
+      "frames": 36
+    },
+    {
+      "motion": "001163",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004610",
+      "start": 2,
+      "frames": 64
+    },
+    {
+      "motion": "001678",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "010185",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "000752",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "M007087",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "009850",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "013393",
+      "start": 1,
+      "frames": 36
+    },
+    {
+      "motion": "011063",
+      "start": 0,
+      "frames": 124
+    },
+    {
+      "motion": "M011108",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "013734",
+      "start": 1,
+      "frames": 64
+    },
+    {
+      "motion": "003943",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "007222",
+      "start": 0,
+      "frames": 28
+    },
+    {
+      "motion": "M005435",
+      "start": 0,
+      "frames": 184
+    },
+    {
+      "motion": "005414",
+      "start": 1,
+      "frames": 104
+    },
+    {
+      "motion": "002028",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M009746",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M003325",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M001303",
+      "start": 2,
+      "frames": 116
+    },
+    {
+      "motion": "002005",
+      "start": 1,
+      "frames": 136
+    },
+    {
+      "motion": "000896",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "007292",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "006789",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "004253",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M005962",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "013374",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M005705",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "M013418",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M010175",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "009029",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M001678",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M010804",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M009621",
+      "start": 0,
+      "frames": 60
+    },
+    {
+      "motion": "M011739",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M011835",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "011423",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M014452",
+      "start": 2,
+      "frames": 180
+    },
+    {
+      "motion": "M013826",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M002510",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "014001",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M006909",
+      "start": 2,
+      "frames": 116
+    },
+    {
+      "motion": "M010465",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "M007619",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "014291",
+      "start": 1,
+      "frames": 52
+    },
+    {
+      "motion": "M005714",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "M008365",
+      "start": 0,
+      "frames": 160
+    },
+    {
+      "motion": "M013487",
+      "start": 1,
+      "frames": 184
+    },
+    {
+      "motion": "M005289",
+      "start": 0,
+      "frames": 20
+    },
+    {
+      "motion": "011524",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007305",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M009672",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M001845",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "010631",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "001031",
+      "start": 0,
+      "frames": 24
+    },
+    {
+      "motion": "M010806",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "M011389",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "M009073",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004692",
+      "start": 0,
+      "frames": 164
+    },
+    {
+      "motion": "010948",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M001990",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "012209",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "000985",
+      "start": 1,
+      "frames": 40
+    },
+    {
+      "motion": "006565",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "013858",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "012135",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "005028",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "011915",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "M000850",
+      "start": 3,
+      "frames": 128
+    },
+    {
+      "motion": "M012431",
+      "start": 1,
+      "frames": 128
+    },
+    {
+      "motion": "M003445",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "002643",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "007392",
+      "start": 0,
+      "frames": 168
+    },
+    {
+      "motion": "007087",
+      "start": 1,
+      "frames": 176
+    },
+    {
+      "motion": "001546",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M002645",
+      "start": 2,
+      "frames": 104
+    },
+    {
+      "motion": "007009",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M005003",
+      "start": 1,
+      "frames": 152
+    },
+    {
+      "motion": "004860",
+      "start": 1,
+      "frames": 192
+    },
+    {
+      "motion": "004407",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M001701",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M004403",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "M007143",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "005704",
+      "start": 1,
+      "frames": 48
+    },
+    {
+      "motion": "M001017",
+      "start": 2,
+      "frames": 104
+    },
+    {
+      "motion": "M007785",
+      "start": 3,
+      "frames": 140
+    },
+    {
+      "motion": "M009614",
+      "start": 0,
+      "frames": 28
+    },
+    {
+      "motion": "M003554",
+      "start": 3,
+      "frames": 48
+    },
+    {
+      "motion": "012556",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "000053",
+      "start": 0,
+      "frames": 52
+    },
+    {
+      "motion": "000100",
+      "start": 0,
+      "frames": 144
+    },
+    {
+      "motion": "M006697",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "014543",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "008224",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M011856",
+      "start": 0,
+      "frames": 64
+    },
+    {
+      "motion": "M012352",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M009200",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "010075",
+      "start": 0,
+      "frames": 124
+    },
+    {
+      "motion": "M010824",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M012705",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "002792",
+      "start": 1,
+      "frames": 84
+    },
+    {
+      "motion": "M012472",
+      "start": 0,
+      "frames": 180
+    },
+    {
+      "motion": "M009604",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "M007885",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "001987",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "011525",
+      "start": 1,
+      "frames": 68
+    },
+    {
+      "motion": "M008192",
+      "start": 2,
+      "frames": 32
+    },
+    {
+      "motion": "M005957",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "002714",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "M010865",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M010371",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M005126",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "M011431",
+      "start": 2,
+      "frames": 36
+    },
+    {
+      "motion": "M008217",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M008779",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "M011088",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M005029",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M003515",
+      "start": 3,
+      "frames": 156
+    },
+    {
+      "motion": "000460",
+      "start": 0,
+      "frames": 176
+    },
+    {
+      "motion": "000774",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "003265",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M001902",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "013201",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M002113",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "006776",
+      "start": 0,
+      "frames": 56
+    },
+    {
+      "motion": "M002762",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M006519",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M013407",
+      "start": 0,
+      "frames": 156
+    },
+    {
+      "motion": "M013271",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "011417",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "M005010",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "001190",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "010955",
+      "start": 2,
+      "frames": 92
+    },
+    {
+      "motion": "M003804",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "M001870",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "002669",
+      "start": 3,
+      "frames": 72
+    },
+    {
+      "motion": "M007249",
+      "start": 1,
+      "frames": 128
+    },
+    {
+      "motion": "M009983",
+      "start": 2,
+      "frames": 112
+    },
+    {
+      "motion": "M003846",
+      "start": 1,
+      "frames": 120
+    },
+    {
+      "motion": "010108",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "000008",
+      "start": 2,
+      "frames": 40
+    },
+    {
+      "motion": "004131",
+      "start": 1,
+      "frames": 108
+    },
+    {
+      "motion": "M008347",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "010934",
+      "start": 2,
+      "frames": 32
+    },
+    {
+      "motion": "M001883",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "M002586",
+      "start": 0,
+      "frames": 28
+    },
+    {
+      "motion": "000279",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M006750",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "008946",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "011950",
+      "start": 1,
+      "frames": 148
+    },
+    {
+      "motion": "003346",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M002906",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "002697",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "013307",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M006877",
+      "start": 0,
+      "frames": 32
+    },
+    {
+      "motion": "013002",
+      "start": 1,
+      "frames": 136
+    },
+    {
+      "motion": "M002275",
+      "start": 3,
+      "frames": 56
+    },
+    {
+      "motion": "011306",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001780",
+      "start": 1,
+      "frames": 180
+    },
+    {
+      "motion": "001107",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M001415",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M006927",
+      "start": 0,
+      "frames": 128
+    },
+    {
+      "motion": "M004013",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "001236",
+      "start": 0,
+      "frames": 164
+    },
+    {
+      "motion": "M009395",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M014343",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "M005912",
+      "start": 3,
+      "frames": 116
+    },
+    {
+      "motion": "011544",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "011200",
+      "start": 2,
+      "frames": 64
+    },
+    {
+      "motion": "000407",
+      "start": 3,
+      "frames": 120
+    },
+    {
+      "motion": "M008063",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M009032",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "002112",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "013481",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M013399",
+      "start": 0,
+      "frames": 192
+    },
+    {
+      "motion": "M007094",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "001314",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "003185",
+      "start": 0,
+      "frames": 148
+    },
+    {
+      "motion": "M001105",
+      "start": 0,
+      "frames": 124
+    },
+    {
+      "motion": "M010760",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "M014289",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "001668",
+      "start": 3,
+      "frames": 60
+    },
+    {
+      "motion": "010749",
+      "start": 2,
+      "frames": 156
+    },
+    {
+      "motion": "M013731",
+      "start": 2,
+      "frames": 88
+    },
+    {
+      "motion": "M000171",
+      "start": 0,
+      "frames": 156
+    },
+    {
+      "motion": "004380",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M012455",
+      "start": 1,
+      "frames": 48
+    },
+    {
+      "motion": "M013462",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007261",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "M010283",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M009879",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "M012908",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "004700",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M010510",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M007922",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "014141",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M002300",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "013179",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M004561",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "005727",
+      "start": 2,
+      "frames": 128
+    },
+    {
+      "motion": "010624",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "005323",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M008127",
+      "start": 2,
+      "frames": 76
+    },
+    {
+      "motion": "000833",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M001646",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "M012812",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "001966",
+      "start": 0,
+      "frames": 120
+    },
+    {
+      "motion": "M006340",
+      "start": 3,
+      "frames": 104
+    },
+    {
+      "motion": "M001092",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "000364",
+      "start": 2,
+      "frames": 92
+    },
+    {
+      "motion": "M005649",
+      "start": 2,
+      "frames": 68
+    },
+    {
+      "motion": "011837",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M013323",
+      "start": 0,
+      "frames": 116
+    },
+    {
+      "motion": "000032",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "005397",
+      "start": 0,
+      "frames": 28
+    },
+    {
+      "motion": "004824",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "012354",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "M002765",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M010605",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "006174",
+      "start": 0,
+      "frames": 124
+    },
+    {
+      "motion": "003251",
+      "start": 0,
+      "frames": 76
+    },
+    {
+      "motion": "M005288",
+      "start": 0,
+      "frames": 132
+    },
+    {
+      "motion": "M005864",
+      "start": 0,
+      "frames": 124
+    },
+    {
+      "motion": "M013401",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "M002714",
+      "start": 1,
+      "frames": 96
+    },
+    {
+      "motion": "M005387",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "010941",
+      "start": 0,
+      "frames": 104
+    },
+    {
+      "motion": "006566",
+      "start": 1,
+      "frames": 112
+    },
+    {
+      "motion": "002344",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M001796",
+      "start": 2,
+      "frames": 108
+    },
+    {
+      "motion": "007979",
+      "start": 0,
+      "frames": 140
+    },
+    {
+      "motion": "M008878",
+      "start": 0,
+      "frames": 100
+    },
+    {
+      "motion": "M005798",
+      "start": 0,
+      "frames": 108
+    },
+    {
+      "motion": "005160",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "002554",
+      "start": 3,
+      "frames": 128
+    },
+    {
+      "motion": "004840",
+      "start": 0,
+      "frames": 136
+    },
+    {
+      "motion": "010355",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "006299",
+      "start": 0,
+      "frames": 24
+    },
+    {
+      "motion": "M004491",
+      "start": 1,
+      "frames": 132
+    },
+    {
+      "motion": "001445",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M000548",
+      "start": 181,
+      "frames": 196
+    },
+    {
+      "motion": "014275",
+      "start": 0,
+      "frames": 172
+    },
+    {
+      "motion": "009788",
+      "start": 1,
+      "frames": 188
+    },
+    {
+      "motion": "002768",
+      "start": 0,
+      "frames": 84
+    },
+    {
+      "motion": "011336",
+      "start": 0,
+      "frames": 96
+    },
+    {
+      "motion": "M012503",
+      "start": 1,
+      "frames": 160
+    },
+    {
+      "motion": "003399",
+      "start": 1,
+      "frames": 60
+    },
+    {
+      "motion": "010345",
+      "start": 0,
+      "frames": 112
+    },
+    {
+      "motion": "005231",
+      "start": 0,
+      "frames": 80
+    },
+    {
+      "motion": "003358",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "M003253",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "M007460",
+      "start": 0,
+      "frames": 68
+    },
+    {
+      "motion": "M007836",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "M012075",
+      "start": 2,
+      "frames": 20
+    },
+    {
+      "motion": "005505",
+      "start": 2,
+      "frames": 196
+    },
+    {
+      "motion": "014028",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M009157",
+      "start": 1,
+      "frames": 56
+    },
+    {
+      "motion": "011644",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M000286",
+      "start": 1,
+      "frames": 184
+    },
+    {
+      "motion": "011157",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M009190",
+      "start": 3,
+      "frames": 136
+    },
+    {
+      "motion": "004746",
+      "start": 0,
+      "frames": 72
+    },
+    {
+      "motion": "M006537",
+      "start": 0,
+      "frames": 88
+    },
+    {
+      "motion": "000457",
+      "start": 1,
+      "frames": 100
+    },
+    {
+      "motion": "M004061",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "001581",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "002118",
+      "start": 1,
+      "frames": 144
+    },
+    {
+      "motion": "M002220",
+      "start": 1,
+      "frames": 76
+    },
+    {
+      "motion": "M001135",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "004913",
+      "start": 0,
+      "frames": 36
+    },
+    {
+      "motion": "M010973",
+      "start": 0,
+      "frames": 92
+    },
+    {
+      "motion": "000846",
+      "start": 0,
+      "frames": 196
+    },
+    {
+      "motion": "M011107",
+      "start": 1,
+      "frames": 196
+    },
+    {
+      "motion": "M003702",
+      "start": 0,
+      "frames": 188
+    },
+    {
+      "motion": "011293",
+      "start": 3,
+      "frames": 196
+    },
+    {
+      "motion": "008534",
+      "start": 1,
+      "frames": 40
+    },
+    {
+      "motion": "003732",
+      "start": 0,
+      "frames": 96
+    }
+  ]
+}

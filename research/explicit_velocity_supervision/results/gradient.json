@@ -1,0 +1,1873 @@
+{
+  "completed": true,
+  "rows": [
+    {
+      "batch_index": 2964,
+      "seed": 13408,
+      "losses": {
+        "reconstruction": -10383.984375,
+        "velocity": 144.15155029296875,
+        "physical": 449.33135986328125,
+        "reconstruction_velocity": -10239.8330078125,
+        "reconstruction_velocity_physical": -9790.501953125
+      },
+      "metrics": {
+        "root_error": 0.002870535012334585,
+        "root_energy": 0.18810978531837463,
+        "sticking": 0.009618041105568409,
+        "relative_error": 0.009479399770498276,
+        "swing": 2.94400691986084,
+        "relative_body": 0.17061737179756165
+      },
+      "gradient_norms": {
+        "reconstruction": 25502.878268932705,
+        "velocity": 26084.528441204377,
+        "physical": 6356.168342641658,
+        "reconstruction_velocity": 36952.72482510593,
+        "reconstruction_velocity_physical": 37784.278635432485
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0,
+          "velocity": 0.026084508457554615,
+          "physical": 0.0038177811200278636,
+          "reconstruction_velocity": 0.7085614714975946,
+          "reconstruction_velocity_physical": 0.693609885070185
+        },
+        "velocity": {
+          "reconstruction": 0.026084508457554615,
+          "velocity": 1.0,
+          "physical": 0.06183480138700068,
+          "reconstruction_velocity": 0.7238914125691766,
+          "reconstruction_velocity_physical": 0.718364178479792
+        },
+        "physical": {
+          "reconstruction": 0.0038177811200278636,
+          "velocity": 0.06183480138700068,
+          "physical": 1.0000000000000002,
+          "reconstruction_velocity": 0.04628336007290107,
+          "reconstruction_velocity_physical": 0.21348864595356323
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.7085614714975946,
+          "velocity": 0.7238914125691766,
+          "physical": 0.04628336007290107,
+          "reconstruction_velocity": 1.0,
+          "reconstruction_velocity_physical": 0.9857797025113463
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.693609885070185,
+          "velocity": 0.718364178479792,
+          "physical": 0.21348864595356323,
+          "reconstruction_velocity": 0.9857797025113463,
+          "reconstruction_velocity_physical": 1.0000000000000002
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": -73.52456665039062,
+          "velocity": -2847.55517578125,
+          "physical": -53.567535400390625,
+          "reconstruction_velocity": -2921.079345703125,
+          "reconstruction_velocity_physical": -2974.65625
+        },
+        "root_energy": {
+          "reconstruction": -659.3350219726562,
+          "velocity": 4230.52490234375,
+          "physical": -34.28997802734375,
+          "reconstruction_velocity": 3571.190185546875,
+          "reconstruction_velocity_physical": 3536.964599609375
+        },
+        "sticking": {
+          "reconstruction": -48.35723876953125,
+          "velocity": -273.9482116699219,
+          "physical": -1045.6380615234375,
+          "reconstruction_velocity": -322.3055114746094,
+          "reconstruction_velocity_physical": -1367.9522705078125
+        },
+        "relative_error": {
+          "reconstruction": -60.21486282348633,
+          "velocity": -925.6112060546875,
+          "physical": -798.7234497070312,
+          "reconstruction_velocity": -985.826171875,
+          "reconstruction_velocity_physical": -1784.5634765625
+        },
+        "swing": {
+          "reconstruction": -8634.47265625,
+          "velocity": 27569.568359375,
+          "physical": 166.15509033203125,
+          "reconstruction_velocity": 18935.09375,
+          "reconstruction_velocity_physical": 19101.58984375
+        },
+        "relative_body": {
+          "reconstruction": -283.19232177734375,
+          "velocity": 274.24200439453125,
+          "physical": -157.52923583984375,
+          "reconstruction_velocity": -8.950408935546875,
+          "reconstruction_velocity_physical": -166.47747802734375
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 1348,
+          "error": {
+            "reconstruction": -12.859391212463379,
+            "velocity": -150.12599182128906,
+            "physical": -46.989654541015625,
+            "reconstruction_velocity": -162.98541259765625,
+            "reconstruction_velocity_physical": -209.9763641357422
+          },
+          "energy": {
+            "reconstruction": -8.499256134033203,
+            "velocity": -122.63277435302734,
+            "physical": -52.25843811035156,
+            "reconstruction_velocity": -131.13204956054688,
+            "reconstruction_velocity_physical": -183.39108276367188
+          }
+        },
+        "0.1-0.5": {
+          "edges": 348,
+          "error": {
+            "reconstruction": -12.751153945922852,
+            "velocity": -338.34637451171875,
+            "physical": -63.262725830078125,
+            "reconstruction_velocity": -351.0975036621094,
+            "reconstruction_velocity_physical": -414.3756408691406
+          },
+          "energy": {
+            "reconstruction": -95.609375,
+            "velocity": -325.9689025878906,
+            "physical": -100.62155151367188,
+            "reconstruction_velocity": -421.5783996582031,
+            "reconstruction_velocity_physical": -522.1843872070312
+          }
+        },
+        "0.5-1": {
+          "edges": 90,
+          "error": {
+            "reconstruction": -50.845924377441406,
+            "velocity": -1856.4158935546875,
+            "physical": -148.7151336669922,
+            "reconstruction_velocity": -1907.2618408203125,
+            "reconstruction_velocity_physical": -2055.96826171875
+          },
+          "energy": {
+            "reconstruction": -385.2833557128906,
+            "velocity": 7742.3662109375,
+            "physical": 267.26617431640625,
+            "reconstruction_velocity": 7357.08203125,
+            "reconstruction_velocity_physical": 7624.4267578125
+          }
+        },
+        "1-2": {
+          "edges": 102,
+          "error": {
+            "reconstruction": -389.50469970703125,
+            "velocity": -24774.35546875,
+            "physical": -32.50806427001953,
+            "reconstruction_velocity": -25163.86328125,
+            "reconstruction_velocity_physical": -25196.421875
+          },
+          "energy": {
+            "reconstruction": -8555.0908203125,
+            "velocity": 69303.5703125,
+            "physical": -90.13839721679688,
+            "reconstruction_velocity": 60748.4765625,
+            "reconstruction_velocity_physical": 60659.125
+          }
+        },
+        "2-inf": {
+          "edges": 16,
+          "error": {
+            "reconstruction": -4619.8642578125,
+            "velocity": -150491.609375,
+            "physical": 4.351659774780273,
+            "reconstruction_velocity": -155111.5,
+            "reconstruction_velocity_physical": -155107.515625
+          },
+          "energy": {
+            "reconstruction": -18957.283203125,
+            "velocity": 35493.5,
+            "physical": 1582.8201904296875,
+            "reconstruction_velocity": 16536.21484375,
+            "reconstruction_velocity_physical": 18120.951171875
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 25502.87890625,
+          "losses": {
+            "reconstruction": -11021.8681640625,
+            "velocity": 124.38682556152344,
+            "physical": 448.84405517578125
+          },
+          "change": {
+            "root_error": -8.933525532484055e-05,
+            "root_energy": -0.0019512474536895752,
+            "sticking": -5.253031849861145e-05,
+            "relative_error": -3.4158118069171906e-05,
+            "swing": -0.024109363555908203,
+            "relative_body": -0.0005009770393371582
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 36952.72265625,
+          "losses": {
+            "reconstruction": -11010.05078125,
+            "velocity": 268.4932556152344,
+            "physical": 436.5615234375
+          },
+          "change": {
+            "root_error": 0.00026669888757169247,
+            "root_energy": 0.004175752401351929,
+            "sticking": -0.0003675119951367378,
+            "relative_error": 3.910902887582779e-05,
+            "swing": 0.03369569778442383,
+            "relative_body": 0.0005036294460296631
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 37784.27734375,
+          "losses": {
+            "reconstruction": -11002.708984375,
+            "velocity": 254.1020965576172,
+            "physical": 408.3243713378906
+          },
+          "change": {
+            "root_error": 0.00020474032498896122,
+            "root_energy": 0.00389978289604187,
+            "sticking": -0.0010462850332260132,
+            "relative_error": -0.0005228379741311073,
+            "swing": 0.0303497314453125,
+            "relative_body": 0.00013944506645202637
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2965,
+      "seed": 13409,
+      "losses": {
+        "reconstruction": -23935.3125,
+        "velocity": 56262.109375,
+        "physical": 1448.44091796875,
+        "reconstruction_velocity": 32326.796875,
+        "reconstruction_velocity_physical": 33775.23828125
+      },
+      "metrics": {
+        "root_error": 0.07792632281780243,
+        "root_energy": 0.234226793050766,
+        "sticking": 0.007683278527110815,
+        "relative_error": 0.027877628803253174,
+        "swing": 5.195540904998779,
+        "relative_body": 0.20955553650856018
+      },
+      "gradient_norms": {
+        "reconstruction": 72503.45580729238,
+        "velocity": 3198999.928207564,
+        "physical": 8546.116310933288,
+        "reconstruction_velocity": 3202259.2114543132,
+        "reconstruction_velocity_physical": 3202629.8620677353
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0,
+          "velocity": 0.03364128577424048,
+          "physical": 0.03358822563527417,
+          "reconstruction_velocity": 0.05624839490290974,
+          "reconstruction_velocity_physical": 0.056331808559338274
+        },
+        "velocity": {
+          "reconstruction": 0.03364128577424048,
+          "velocity": 1.0,
+          "physical": 0.04492822502274957,
+          "reconstruction_velocity": 0.9997439537904821,
+          "reconstruction_velocity_physical": 0.9997384789078716
+        },
+        "physical": {
+          "reconstruction": 0.03358822563527417,
+          "velocity": 0.04492822502274957,
+          "physical": 1.0,
+          "reconstruction_velocity": 0.0456429792018097,
+          "reconstruction_velocity_physical": 0.048305736903078045
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.05624839490290974,
+          "velocity": 0.9997439537904821,
+          "physical": 0.0456429792018097,
+          "reconstruction_velocity": 1.0,
+          "reconstruction_velocity_physical": 0.9999964281673445
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.056331808559338274,
+          "velocity": 0.9997384789078716,
+          "physical": 0.048305736903078045,
+          "reconstruction_velocity": 0.9999964281673445,
+          "reconstruction_velocity_physical": 0.9999999999999998
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": -10595.8115234375,
+          "velocity": -13819495.0,
+          "physical": -1686.201416015625,
+          "reconstruction_velocity": -13830091.0,
+          "reconstruction_velocity_physical": -13831646.0
+        },
+        "root_energy": {
+          "reconstruction": -171.66458129882812,
+          "velocity": -123764.734375,
+          "physical": -901.2409057617188,
+          "reconstruction_velocity": -123936.4140625,
+          "reconstruction_velocity_physical": -124829.15625
+        },
+        "sticking": {
+          "reconstruction": -167.09521484375,
+          "velocity": -9483.958984375,
+          "physical": -405.6340637207031,
+          "reconstruction_velocity": -9651.0517578125,
+          "reconstruction_velocity_physical": -10056.607421875
+        },
+        "relative_error": {
+          "reconstruction": -2806.398193359375,
+          "velocity": -3485673.0,
+          "physical": -553.6910400390625,
+          "reconstruction_velocity": -3488480.0,
+          "reconstruction_velocity_physical": -3488998.5
+        },
+        "swing": {
+          "reconstruction": -24115.72265625,
+          "velocity": -435371.71875,
+          "physical": -9950.1474609375,
+          "reconstruction_velocity": -459487.4375,
+          "reconstruction_velocity_physical": -469384.03125
+        },
+        "relative_body": {
+          "reconstruction": -1269.91845703125,
+          "velocity": -36565.73828125,
+          "physical": -253.77581787109375,
+          "reconstruction_velocity": -37835.66015625,
+          "reconstruction_velocity_physical": -38089.7890625
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 3234,
+          "error": {
+            "reconstruction": -57.25065231323242,
+            "velocity": 326.8544921875,
+            "physical": -106.46195220947266,
+            "reconstruction_velocity": 269.6041564941406,
+            "reconstruction_velocity_physical": 163.0960693359375
+          },
+          "energy": {
+            "reconstruction": -64.96563720703125,
+            "velocity": -50.55280685424805,
+            "physical": -127.59630584716797,
+            "reconstruction_velocity": -115.5182113647461,
+            "reconstruction_velocity_physical": -243.14271545410156
+          }
+        },
+        "0.1-0.5": {
+          "edges": 1904,
+          "error": {
+            "reconstruction": 467.1182556152344,
+            "velocity": 49543.875,
+            "physical": -146.30218505859375,
+            "reconstruction_velocity": 50010.99609375,
+            "reconstruction_velocity_physical": 49865.4453125
+          },
+          "energy": {
+            "reconstruction": -503.5032958984375,
+            "velocity": -1427.5118408203125,
+            "physical": -581.709716796875,
+            "reconstruction_velocity": -1931.0147705078125,
+            "reconstruction_velocity_physical": -2511.705078125
+          }
+        },
+        "0.5-1": {
+          "edges": 736,
+          "error": {
+            "reconstruction": 22.223438262939453,
+            "velocity": -1335206.125,
+            "physical": -190.94615173339844,
+            "reconstruction_velocity": -1335183.75,
+            "reconstruction_velocity_physical": -1335356.75
+          },
+          "energy": {
+            "reconstruction": -1896.8052978515625,
+            "velocity": -29568.173828125,
+            "physical": -1538.070556640625,
+            "reconstruction_velocity": -31464.986328125,
+            "reconstruction_velocity_physical": -32997.01171875
+          }
+        },
+        "1-2": {
+          "edges": 266,
+          "error": {
+            "reconstruction": -146014.859375,
+            "velocity": -181912352.0,
+            "physical": -21234.98828125,
+            "reconstruction_velocity": -182058352.0,
+            "reconstruction_velocity_physical": -182077904.0
+          },
+          "energy": {
+            "reconstruction": 3455.401611328125,
+            "velocity": -1572932.625,
+            "physical": -7424.29736328125,
+            "reconstruction_velocity": -1569477.125,
+            "reconstruction_velocity_physical": -1576793.625
+          }
+        },
+        "2-inf": {
+          "edges": 100,
+          "error": {
+            "reconstruction": -280003.90625,
+            "velocity": -369601792.0,
+            "physical": -41103.109375,
+            "reconstruction_velocity": -369881856.0,
+            "reconstruction_velocity_physical": -369919296.0
+          },
+          "energy": {
+            "reconstruction": 5747.05517578125,
+            "velocity": -3292669.5,
+            "physical": -9967.046875,
+            "reconstruction_velocity": -3286922.75,
+            "reconstruction_velocity_physical": -3296710.0
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 72503.453125,
+          "losses": {
+            "reconstruction": -25600.234375,
+            "velocity": 48640.421875,
+            "physical": 1435.394775390625
+          },
+          "change": {
+            "root_error": -0.01026848703622818,
+            "root_energy": -0.0003874748945236206,
+            "sticking": -0.00011863699182868004,
+            "relative_error": -0.0026163849979639053,
+            "swing": -0.02730560302734375,
+            "relative_body": -0.001175522804260254
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 3202259.25,
+          "losses": {
+            "reconstruction": -24358.8125,
+            "velocity": 20682.7265625,
+            "physical": 1428.6026611328125
+          },
+          "change": {
+            "root_error": -0.04255019128322601,
+            "root_energy": -0.0025699734687805176,
+            "sticking": -0.0001458912156522274,
+            "relative_error": -0.010191783308982849,
+            "swing": -0.03169965744018555,
+            "relative_body": -0.001094132661819458
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 3202629.75,
+          "losses": {
+            "reconstruction": -24358.9921875,
+            "velocity": 20668.375,
+            "physical": 1423.60791015625
+          },
+          "change": {
+            "root_error": -0.04257510229945183,
+            "root_energy": -0.002599477767944336,
+            "sticking": -0.00017610890790820122,
+            "relative_error": -0.010220233350992203,
+            "swing": -0.0320744514465332,
+            "relative_body": -0.0011085718870162964
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2966,
+      "seed": 13410,
+      "losses": {
+        "reconstruction": -23890.490234375,
+        "velocity": 6667.3837890625,
+        "physical": 1300.2059326171875,
+        "reconstruction_velocity": -17223.10546875,
+        "reconstruction_velocity_physical": -15922.8994140625
+      },
+      "metrics": {
+        "root_error": 0.013907212764024734,
+        "root_energy": 0.09675855934619904,
+        "sticking": 0.005774141289293766,
+        "relative_error": 0.012525521218776703,
+        "swing": 3.5013163089752197,
+        "relative_body": 0.09087951481342316
+      },
+      "gradient_norms": {
+        "reconstruction": 45777.29043969291,
+        "velocity": 513361.5336738817,
+        "physical": 8039.849003557219,
+        "reconstruction_velocity": 514958.57200361276,
+        "reconstruction_velocity_physical": 515543.79982306063
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0000000000000002,
+          "velocity": -0.009644817799527345,
+          "physical": 0.0037870320381883176,
+          "reconstruction_velocity": 0.0792801973682074,
+          "reconstruction_velocity_physical": 0.07924928678495388
+        },
+        "velocity": {
+          "reconstruction": -0.009644817799527345,
+          "velocity": 1.0,
+          "physical": 0.06475082046135427,
+          "reconstruction_velocity": 0.996041513625919,
+          "reconstruction_velocity_physical": 0.995922690732596
+        },
+        "physical": {
+          "reconstruction": 0.0037870320381883176,
+          "velocity": 0.06475082046135427,
+          "physical": 1.0,
+          "reconstruction_velocity": 0.06488664297417131,
+          "reconstruction_velocity_physical": 0.08040953506921215
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.0792801973682074,
+          "velocity": 0.996041513625919,
+          "physical": 0.06488664297417131,
+          "reconstruction_velocity": 0.9999999999999999,
+          "reconstruction_velocity_physical": 0.9998789146214048
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.07924928678495388,
+          "velocity": 0.995922690732596,
+          "physical": 0.08040953506921215,
+          "reconstruction_velocity": 0.9998789146214048,
+          "reconstruction_velocity_physical": 1.0
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": 328.46917724609375,
+          "velocity": -464594.40625,
+          "physical": -517.2427368164062,
+          "reconstruction_velocity": -464265.9375,
+          "reconstruction_velocity_physical": -464784.15625
+        },
+        "root_energy": {
+          "reconstruction": 64.18531799316406,
+          "velocity": -5490.619140625,
+          "physical": -2277.261962890625,
+          "reconstruction_velocity": -5426.43408203125,
+          "reconstruction_velocity_physical": -7704.490234375
+        },
+        "sticking": {
+          "reconstruction": -54.02775573730469,
+          "velocity": -1701.977294921875,
+          "physical": -365.5674743652344,
+          "reconstruction_velocity": -1756.0052490234375,
+          "reconstruction_velocity_physical": -2121.61474609375
+        },
+        "relative_error": {
+          "reconstruction": 86.29124450683594,
+          "velocity": -231809.421875,
+          "physical": -315.69720458984375,
+          "reconstruction_velocity": -231723.140625,
+          "reconstruction_velocity_physical": -232039.265625
+        },
+        "swing": {
+          "reconstruction": 114.61735534667969,
+          "velocity": -190715.28125,
+          "physical": -32522.01171875,
+          "reconstruction_velocity": -190600.671875,
+          "reconstruction_velocity_physical": -223135.25
+        },
+        "relative_body": {
+          "reconstruction": -171.96595764160156,
+          "velocity": -10196.2490234375,
+          "physical": -266.5658874511719,
+          "reconstruction_velocity": -10368.216796875,
+          "reconstruction_velocity_physical": -10634.8505859375
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 4016,
+          "error": {
+            "reconstruction": -21.092750549316406,
+            "velocity": -315.3823547363281,
+            "physical": -130.0306854248047,
+            "reconstruction_velocity": -336.4750671386719,
+            "reconstruction_velocity_physical": -466.5203857421875
+          },
+          "energy": {
+            "reconstruction": -17.344457626342773,
+            "velocity": -280.74530029296875,
+            "physical": -143.5650177001953,
+            "reconstruction_velocity": -298.0897521972656,
+            "reconstruction_velocity_physical": -441.67645263671875
+          }
+        },
+        "0.1-0.5": {
+          "edges": 1354,
+          "error": {
+            "reconstruction": 2.8578388690948486,
+            "velocity": -93989.515625,
+            "physical": -419.6322326660156,
+            "reconstruction_velocity": -93986.6640625,
+            "reconstruction_velocity_physical": -94406.5859375
+          },
+          "energy": {
+            "reconstruction": 117.06285858154297,
+            "velocity": -4843.67041015625,
+            "physical": -2104.601318359375,
+            "reconstruction_velocity": -4726.60693359375,
+            "reconstruction_velocity_physical": -6831.79833984375
+          }
+        },
+        "0.5-1": {
+          "edges": 758,
+          "error": {
+            "reconstruction": 1858.053466796875,
+            "velocity": -2651617.0,
+            "physical": -2016.0601806640625,
+            "reconstruction_velocity": -2649759.0,
+            "reconstruction_velocity_physical": -2651780.5
+          },
+          "energy": {
+            "reconstruction": 323.8457946777344,
+            "velocity": -26438.1875,
+            "physical": -11890.912109375,
+            "reconstruction_velocity": -26114.34375,
+            "reconstruction_velocity_physical": -38009.6953125
+          }
+        },
+        "1-2": {
+          "edges": 88,
+          "error": {
+            "reconstruction": 8117.21533203125,
+            "velocity": -8516628.0,
+            "physical": -6779.91455078125,
+            "reconstruction_velocity": -8508510.0,
+            "reconstruction_velocity_physical": -8515308.0
+          },
+          "energy": {
+            "reconstruction": 734.5382080078125,
+            "velocity": -72781.9375,
+            "physical": -19500.505859375,
+            "reconstruction_velocity": -72047.3984375,
+            "reconstruction_velocity_physical": -91555.71875
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 45777.29296875,
+          "losses": {
+            "reconstruction": -24841.390625,
+            "velocity": 6853.24853515625,
+            "physical": 1297.8702392578125
+          },
+          "change": {
+            "root_error": 0.00018782075494527817,
+            "root_energy": -0.00012265145778656006,
+            "sticking": -4.994682967662811e-05,
+            "relative_error": -1.1323951184749603e-05,
+            "swing": -0.004038095474243164,
+            "relative_body": -0.00026323646306991577
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 514958.5625,
+          "losses": {
+            "reconstruction": -24476.04296875,
+            "velocity": 5399.20751953125,
+            "physical": 1284.745849609375
+          },
+          "change": {
+            "root_error": -0.002990582026541233,
+            "root_energy": -0.0009168833494186401,
+            "sticking": -9.935256093740463e-05,
+            "relative_error": -0.0015125498175621033,
+            "swing": -0.029521703720092773,
+            "relative_body": -0.0008885934948921204
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 515543.84375,
+          "losses": {
+            "reconstruction": -24472.443359375,
+            "velocity": 5361.4970703125,
+            "physical": 1265.1729736328125
+          },
+          "change": {
+            "root_error": -0.0030347630381584167,
+            "root_energy": -0.001329272985458374,
+            "sticking": -0.00021283980458974838,
+            "relative_error": -0.0016006547957658768,
+            "swing": -0.03571200370788574,
+            "relative_body": -0.0009779185056686401
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2967,
+      "seed": 13411,
+      "losses": {
+        "reconstruction": -7942.5830078125,
+        "velocity": 115.29978942871094,
+        "physical": 525.1447143554688,
+        "reconstruction_velocity": -7827.283203125,
+        "reconstruction_velocity_physical": -7302.138671875
+      },
+      "metrics": {
+        "root_error": 0.002634097822010517,
+        "root_energy": 0.04639330133795738,
+        "sticking": 0.00790250115096569,
+        "relative_error": 0.008923718705773354,
+        "swing": 2.6556854248046875,
+        "relative_body": 0.12241117656230927
+      },
+      "gradient_norms": {
+        "reconstruction": 37628.16647140809,
+        "velocity": 19679.260961733293,
+        "physical": 5644.500155018157,
+        "reconstruction_velocity": 42469.61228925925,
+        "reconstruction_velocity_physical": 43043.86748423055
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0,
+          "velocity": 0.0003481172427861262,
+          "physical": -0.004430460371159967,
+          "reconstruction_velocity": 0.8861635150993985,
+          "reconstruction_velocity_physical": 0.8737599652920445
+        },
+        "velocity": {
+          "reconstruction": 0.0003481172427861262,
+          "velocity": 1.0000000000000002,
+          "physical": 0.0860799708267696,
+          "reconstruction_velocity": 0.46368123477576084,
+          "reconstruction_velocity_physical": 0.4687858150342178
+        },
+        "physical": {
+          "reconstruction": -0.004430460371159967,
+          "velocity": 0.0860799708267696,
+          "physical": 1.0000000000000002,
+          "reconstruction_velocity": 0.035961724496812696,
+          "reconstruction_velocity_physical": 0.16661660331475026
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.8861635150993985,
+          "velocity": 0.46368123477576084,
+          "physical": 0.035961724496812696,
+          "reconstruction_velocity": 1.0,
+          "reconstruction_velocity_physical": 0.9913757869831408
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.8737599652920445,
+          "velocity": 0.4687858150342178,
+          "physical": 0.16661660331475026,
+          "reconstruction_velocity": 0.9913757869831408,
+          "reconstruction_velocity_physical": 1.0000000000000002
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": 1.963125228881836,
+          "velocity": -1548.8111572265625,
+          "physical": -38.44285202026367,
+          "reconstruction_velocity": -1546.8482666015625,
+          "reconstruction_velocity_physical": -1585.30078125
+        },
+        "root_energy": {
+          "reconstruction": -61.06694793701172,
+          "velocity": -526.0693359375,
+          "physical": -47.33485412597656,
+          "reconstruction_velocity": -587.1363525390625,
+          "reconstruction_velocity_physical": -634.4902954101562
+        },
+        "sticking": {
+          "reconstruction": 2.7886240482330322,
+          "velocity": -177.9559326171875,
+          "physical": -547.1106567382812,
+          "reconstruction_velocity": -175.16726684570312,
+          "reconstruction_velocity_physical": -722.28271484375
+        },
+        "relative_error": {
+          "reconstruction": -0.9303039908409119,
+          "velocity": -237.5218505859375,
+          "physical": -454.33221435546875,
+          "reconstruction_velocity": -238.45211791992188,
+          "reconstruction_velocity_physical": -692.7901000976562
+        },
+        "swing": {
+          "reconstruction": -2096.26171875,
+          "velocity": -6217.935546875,
+          "physical": -2025.9466552734375,
+          "reconstruction_velocity": -8314.1962890625,
+          "reconstruction_velocity_physical": -10340.5302734375
+        },
+        "relative_body": {
+          "reconstruction": 34.51276779174805,
+          "velocity": -3.7991013526916504,
+          "physical": -141.033203125,
+          "reconstruction_velocity": 30.713699340820312,
+          "reconstruction_velocity_physical": -110.31748962402344
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 1742,
+          "error": {
+            "reconstruction": -4.298499584197998,
+            "velocity": -199.27096557617188,
+            "physical": -48.459354400634766,
+            "reconstruction_velocity": -203.56942749023438,
+            "reconstruction_velocity_physical": -252.0344696044922
+          },
+          "energy": {
+            "reconstruction": 6.654122352600098,
+            "velocity": -157.36557006835938,
+            "physical": -44.720951080322266,
+            "reconstruction_velocity": -150.71142578125,
+            "reconstruction_velocity_physical": -195.43980407714844
+          }
+        },
+        "0.1-0.5": {
+          "edges": 260,
+          "error": {
+            "reconstruction": 10.01278018951416,
+            "velocity": -1930.9327392578125,
+            "physical": -10.025039672851562,
+            "reconstruction_velocity": -1920.920166015625,
+            "reconstruction_velocity_physical": -1930.985107421875
+          },
+          "energy": {
+            "reconstruction": -103.58857727050781,
+            "velocity": -2756.26953125,
+            "physical": -33.73303985595703,
+            "reconstruction_velocity": -2859.85791015625,
+            "reconstruction_velocity_physical": -2893.632568359375
+          }
+        },
+        "0.5-1": {
+          "edges": 100,
+          "error": {
+            "reconstruction": 71.7982406616211,
+            "velocity": -19585.73046875,
+            "physical": 74.05521392822266,
+            "reconstruction_velocity": -19513.935546875,
+            "reconstruction_velocity_physical": -19439.87890625
+          },
+          "energy": {
+            "reconstruction": -677.2034301757812,
+            "velocity": -1297.9261474609375,
+            "physical": -192.3790283203125,
+            "reconstruction_velocity": -1975.130126953125,
+            "reconstruction_velocity_physical": -2167.664794921875
+          }
+        },
+        "1-2": {
+          "edges": 26,
+          "error": {
+            "reconstruction": 72.35929870605469,
+            "velocity": -18772.423828125,
+            "physical": -84.40564727783203,
+            "reconstruction_velocity": -18700.064453125,
+            "reconstruction_velocity_physical": -18784.517578125
+          },
+          "energy": {
+            "reconstruction": -1803.4627685546875,
+            "velocity": 42.29473876953125,
+            "physical": 199.33847045898438,
+            "reconstruction_velocity": -1761.168212890625,
+            "reconstruction_velocity_physical": -1561.8817138671875
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 37628.16796875,
+          "losses": {
+            "reconstruction": -9037.265625,
+            "velocity": 109.68869018554688,
+            "physical": 527.7105102539062
+          },
+          "change": {
+            "root_error": -2.1141720935702324e-05,
+            "root_energy": -0.0001066550612449646,
+            "sticking": 2.2668391466140747e-05,
+            "relative_error": 3.556162118911743e-05,
+            "swing": 0.010583877563476562,
+            "relative_body": 0.0008552521467208862
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 42469.61328125,
+          "losses": {
+            "reconstruction": -9020.0,
+            "velocity": 12.274612426757812,
+            "physical": 516.3779907226562
+          },
+          "change": {
+            "root_error": -0.0004891441203653812,
+            "root_energy": -0.00022511929273605347,
+            "sticking": -0.00016999151557683945,
+            "relative_error": -0.00017863232642412186,
+            "swing": 0.009325504302978516,
+            "relative_body": 0.0007165819406509399
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 43043.8671875,
+          "losses": {
+            "reconstruction": -9007.7939453125,
+            "velocity": 9.687063217163086,
+            "physical": 480.7757568359375
+          },
+          "change": {
+            "root_error": -0.0004939138889312744,
+            "root_energy": -0.00034729018807411194,
+            "sticking": -0.0007684845477342606,
+            "relative_error": -0.0007211770862340927,
+            "swing": -0.0008170604705810547,
+            "relative_body": 0.00014206767082214355
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2968,
+      "seed": 13412,
+      "losses": {
+        "reconstruction": -39053.859375,
+        "velocity": 1954.9166259765625,
+        "physical": 1025.475830078125,
+        "reconstruction_velocity": -37098.94140625,
+        "reconstruction_velocity_physical": -36073.46484375
+      },
+      "metrics": {
+        "root_error": 0.004918370395898819,
+        "root_energy": 0.07878655940294266,
+        "sticking": 0.004703495651483536,
+        "relative_error": 0.007188269402831793,
+        "swing": 3.9878344535827637,
+        "relative_body": 0.11166910827159882
+      },
+      "gradient_norms": {
+        "reconstruction": 54230.07106762815,
+        "velocity": 159150.21693984585,
+        "physical": 5572.027279186634,
+        "reconstruction_velocity": 169851.44229002003,
+        "reconstruction_velocity_physical": 170249.72002326464
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0,
+          "velocity": 0.03359053074936591,
+          "physical": 0.02509708269228209,
+          "reconstruction_velocity": 0.3507536450702948,
+          "reconstruction_velocity_physical": 0.3507546720638588
+        },
+        "velocity": {
+          "reconstruction": 0.03359053074936591,
+          "velocity": 1.0000000000000002,
+          "physical": 0.050529334825670416,
+          "reconstruction_velocity": 0.9477214023605792,
+          "reconstruction_velocity_physical": 0.9471508740185618
+        },
+        "physical": {
+          "reconstruction": 0.02509708269228209,
+          "velocity": 0.050529334825670416,
+          "physical": 1.0,
+          "reconstruction_velocity": 0.05535879343354149,
+          "reconstruction_velocity_physical": 0.08795807937934257
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.3507536450702948,
+          "velocity": 0.9477214023605792,
+          "physical": 0.05535879343354149,
+          "reconstruction_velocity": 0.9999999999999999,
+          "reconstruction_velocity_physical": 0.9994659044263338
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.3507546720638588,
+          "velocity": 0.9471508740185618,
+          "physical": 0.08795807937934257,
+          "reconstruction_velocity": 0.9994659044263338,
+          "reconstruction_velocity_physical": 1.0000000000000002
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": -480.84979248046875,
+          "velocity": -37928.71484375,
+          "physical": -77.45136260986328,
+          "reconstruction_velocity": -38409.5703125,
+          "reconstruction_velocity_physical": -38486.703125
+        },
+        "root_energy": {
+          "reconstruction": -201.97607421875,
+          "velocity": -399.0754699707031,
+          "physical": -288.7826232910156,
+          "reconstruction_velocity": -601.0513916015625,
+          "reconstruction_velocity_physical": -890.04736328125
+        },
+        "sticking": {
+          "reconstruction": -64.42716217041016,
+          "velocity": -315.3751525878906,
+          "physical": -160.7075653076172,
+          "reconstruction_velocity": -379.80230712890625,
+          "reconstruction_velocity_physical": -540.5126953125
+        },
+        "relative_error": {
+          "reconstruction": -285.31494140625,
+          "velocity": -22793.189453125,
+          "physical": -122.2814712524414,
+          "reconstruction_velocity": -23078.50390625,
+          "reconstruction_velocity_physical": -23200.619140625
+        },
+        "swing": {
+          "reconstruction": -9535.4521484375,
+          "velocity": -31121.091796875,
+          "physical": -9127.9306640625,
+          "reconstruction_velocity": -40656.54296875,
+          "reconstruction_velocity_physical": -49790.89453125
+        },
+        "relative_body": {
+          "reconstruction": -270.96533203125,
+          "velocity": -491.9619140625,
+          "physical": -121.22100830078125,
+          "reconstruction_velocity": -762.9273681640625,
+          "reconstruction_velocity_physical": -884.175537109375
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 3794,
+          "error": {
+            "reconstruction": -14.978315353393555,
+            "velocity": -166.41371154785156,
+            "physical": -40.112945556640625,
+            "reconstruction_velocity": -181.3920135498047,
+            "reconstruction_velocity_physical": -221.50831604003906
+          },
+          "energy": {
+            "reconstruction": -0.03698715567588806,
+            "velocity": -175.8811798095703,
+            "physical": -38.729286193847656,
+            "reconstruction_velocity": -175.9181671142578,
+            "reconstruction_velocity_physical": -214.6514129638672
+          }
+        },
+        "0.1-0.5": {
+          "edges": 1868,
+          "error": {
+            "reconstruction": -27.439096450805664,
+            "velocity": -4463.7158203125,
+            "physical": -13.206759452819824,
+            "reconstruction_velocity": -4491.15478515625,
+            "reconstruction_velocity_physical": -4504.3701171875
+          },
+          "energy": {
+            "reconstruction": -5.610505104064941,
+            "velocity": 531.5868530273438,
+            "physical": -79.78463745117188,
+            "reconstruction_velocity": 525.9764404296875,
+            "reconstruction_velocity_physical": 446.1383056640625
+          }
+        },
+        "0.5-1": {
+          "edges": 424,
+          "error": {
+            "reconstruction": -2575.86083984375,
+            "velocity": -348263.28125,
+            "physical": -442.27215576171875,
+            "reconstruction_velocity": -350839.15625,
+            "reconstruction_velocity_physical": -351279.59375
+          },
+          "energy": {
+            "reconstruction": -2337.49853515625,
+            "velocity": -5095.46484375,
+            "physical": -1327.179931640625,
+            "reconstruction_velocity": -7432.9619140625,
+            "reconstruction_velocity_physical": -8761.123046875
+          }
+        },
+        "1-2": {
+          "edges": 138,
+          "error": {
+            "reconstruction": -12990.4248046875,
+            "velocity": -575678.8125,
+            "physical": -852.75927734375,
+            "reconstruction_velocity": -588669.25,
+            "reconstruction_velocity_physical": -589512.8125
+          },
+          "energy": {
+            "reconstruction": -1850.4656982421875,
+            "velocity": -4704.28662109375,
+            "physical": -6802.017578125,
+            "reconstruction_velocity": -6554.7490234375,
+            "reconstruction_velocity_physical": -13362.5458984375
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 54230.0703125,
+          "losses": {
+            "reconstruction": -39823.2421875,
+            "velocity": 1709.2708740234375,
+            "physical": 1024.30712890625
+          },
+          "change": {
+            "root_error": -0.000395200215280056,
+            "root_energy": -0.00040574371814727783,
+            "sticking": -2.1914485841989517e-05,
+            "relative_error": -0.0002161436714231968,
+            "swing": -0.02363133430480957,
+            "relative_body": -0.00041810423135757446
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 169851.453125,
+          "losses": {
+            "reconstruction": -39958.65234375,
+            "velocity": 6610.86181640625,
+            "physical": 1017.9844970703125
+          },
+          "change": {
+            "root_error": 0.007598225027322769,
+            "root_energy": -0.0004376545548439026,
+            "sticking": -5.4807402193546295e-05,
+            "relative_error": 0.003680101130157709,
+            "swing": -0.02739095687866211,
+            "relative_body": -0.0004034563899040222
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 170249.71875,
+          "losses": {
+            "reconstruction": -39950.03125,
+            "velocity": 6579.8837890625,
+            "physical": 999.9215087890625
+          },
+          "change": {
+            "root_error": 0.007544473744928837,
+            "root_energy": -0.0005718469619750977,
+            "sticking": -0.0001550302840769291,
+            "relative_error": 0.0036008362658321857,
+            "swing": -0.031780242919921875,
+            "relative_body": -0.0005132704973220825
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2969,
+      "seed": 13413,
+      "losses": {
+        "reconstruction": -29516.00390625,
+        "velocity": 8092.138671875,
+        "physical": 1570.392578125,
+        "reconstruction_velocity": -21423.865234375,
+        "reconstruction_velocity_physical": -19853.47265625
+      },
+      "metrics": {
+        "root_error": 0.013521834276616573,
+        "root_energy": 0.17961052060127258,
+        "sticking": 0.008945614099502563,
+        "relative_error": 0.015532595105469227,
+        "swing": 3.3788390159606934,
+        "relative_body": 0.19973018765449524
+      },
+      "gradient_norms": {
+        "reconstruction": 101659.08455224255,
+        "velocity": 331990.9303821416,
+        "physical": 7273.443201125585,
+        "reconstruction_velocity": 351081.2271141822,
+        "reconstruction_velocity_physical": 351314.0662142636
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0,
+          "velocity": 0.04008120006252788,
+          "physical": -0.0280153119507593,
+          "reconstruction_velocity": 0.32746175396613403,
+          "reconstruction_velocity_physical": 0.32666417240259216
+        },
+        "velocity": {
+          "reconstruction": 0.04008120006252788,
+          "velocity": 1.0,
+          "physical": 0.03185162087833983,
+          "reconstruction_velocity": 0.9572303314067869,
+          "reconstruction_velocity_physical": 0.9572478546508867
+        },
+        "physical": {
+          "reconstruction": -0.0280153119507593,
+          "velocity": 0.03185162087833983,
+          "physical": 1.0000000000000002,
+          "reconstruction_velocity": 0.02200755412543183,
+          "reconstruction_velocity_physical": 0.042697496108205224
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.32746175396613403,
+          "velocity": 0.9572303314067869,
+          "physical": 0.02200755412543183,
+          "reconstruction_velocity": 1.0000000000000002,
+          "reconstruction_velocity_physical": 0.9997858219758822
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.32666417240259216,
+          "velocity": 0.9572478546508867,
+          "physical": 0.042697496108205224,
+          "reconstruction_velocity": 0.9997858219758822,
+          "reconstruction_velocity_physical": 1.0
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": -2026.9727783203125,
+          "velocity": -148893.34375,
+          "physical": -94.56317138671875,
+          "reconstruction_velocity": -150920.3125,
+          "reconstruction_velocity_physical": -151013.921875
+        },
+        "root_energy": {
+          "reconstruction": 1653.7674560546875,
+          "velocity": 8114.2685546875,
+          "physical": -1065.71533203125,
+          "reconstruction_velocity": 9768.03515625,
+          "reconstruction_velocity_physical": 8701.9208984375
+        },
+        "sticking": {
+          "reconstruction": 115.4017333984375,
+          "velocity": -585.4906616210938,
+          "physical": -349.447998046875,
+          "reconstruction_velocity": -470.0890197753906,
+          "reconstruction_velocity_physical": -819.5584716796875
+        },
+        "relative_error": {
+          "reconstruction": -1374.6400146484375,
+          "velocity": -88505.6640625,
+          "physical": -265.9479675292969,
+          "reconstruction_velocity": -89880.3046875,
+          "reconstruction_velocity_physical": -90145.8359375
+        },
+        "swing": {
+          "reconstruction": 27317.8203125,
+          "velocity": 62008.90234375,
+          "physical": -12590.982421875,
+          "reconstruction_velocity": 89326.71875,
+          "reconstruction_velocity_physical": 76731.1796875
+        },
+        "relative_body": {
+          "reconstruction": 2066.25341796875,
+          "velocity": 1758.4180908203125,
+          "physical": -444.6108703613281,
+          "reconstruction_velocity": 3824.671630859375,
+          "reconstruction_velocity_physical": 3379.712158203125
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 2750,
+          "error": {
+            "reconstruction": 36.31283187866211,
+            "velocity": -689.5875244140625,
+            "physical": -58.296451568603516,
+            "reconstruction_velocity": -653.2747802734375,
+            "reconstruction_velocity_physical": -711.5693359375
+          },
+          "energy": {
+            "reconstruction": 66.3823013305664,
+            "velocity": -473.9281311035156,
+            "physical": -75.83061218261719,
+            "reconstruction_velocity": -407.5458068847656,
+            "reconstruction_velocity_physical": -483.3908386230469
+          }
+        },
+        "0.1-0.5": {
+          "edges": 2276,
+          "error": {
+            "reconstruction": -1051.1563720703125,
+            "velocity": -38391.76171875,
+            "physical": -45.61331558227539,
+            "reconstruction_velocity": -39442.91796875,
+            "reconstruction_velocity_physical": -39488.31640625
+          },
+          "energy": {
+            "reconstruction": 786.0679931640625,
+            "velocity": 1958.8258056640625,
+            "physical": -377.51312255859375,
+            "reconstruction_velocity": 2744.89306640625,
+            "reconstruction_velocity_physical": 2367.37353515625
+          }
+        },
+        "0.5-1": {
+          "edges": 814,
+          "error": {
+            "reconstruction": -8329.4765625,
+            "velocity": -440148.0,
+            "physical": -14.228132247924805,
+            "reconstruction_velocity": -448477.46875,
+            "reconstruction_velocity_physical": -448487.34375
+          },
+          "energy": {
+            "reconstruction": 5204.90283203125,
+            "velocity": 30905.078125,
+            "physical": -3504.94091796875,
+            "reconstruction_velocity": 36109.984375,
+            "reconstruction_velocity_physical": 32603.72265625
+          }
+        },
+        "1-2": {
+          "edges": 392,
+          "error": {
+            "reconstruction": -9080.0380859375,
+            "velocity": -1225406.125,
+            "physical": -800.1143798828125,
+            "reconstruction_velocity": -1234486.125,
+            "reconstruction_velocity_physical": -1235281.125
+          },
+          "energy": {
+            "reconstruction": 10453.568359375,
+            "velocity": 56773.44140625,
+            "physical": -6940.72021484375,
+            "reconstruction_velocity": 67227.015625,
+            "reconstruction_velocity_physical": 60282.8203125
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 101659.0859375,
+          "losses": {
+            "reconstruction": -31070.2578125,
+            "velocity": 7217.5341796875,
+            "physical": 1581.242919921875
+          },
+          "change": {
+            "root_error": -0.0012634657323360443,
+            "root_energy": 0.0008804649114608765,
+            "sticking": 6.343238055706024e-05,
+            "relative_error": -0.0008663758635520935,
+            "swing": 0.018095970153808594,
+            "relative_body": 0.0011174827814102173
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 351081.21875,
+          "losses": {
+            "reconstruction": -31077.12890625,
+            "velocity": 11443.73046875,
+            "physical": 1591.276123046875
+          },
+          "change": {
+            "root_error": 0.006311406381428242,
+            "root_energy": 0.0035410672426223755,
+            "sticking": 0.0001456029713153839,
+            "relative_error": 0.002640307880938053,
+            "swing": 0.03772401809692383,
+            "relative_body": 0.0013725459575653076
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 351314.0625,
+          "losses": {
+            "reconstruction": -31088.4921875,
+            "velocity": 11419.61328125,
+            "physical": 1569.9815673828125
+          },
+          "change": {
+            "root_error": 0.006272767670452595,
+            "root_energy": 0.0032696127891540527,
+            "sticking": -4.357658326625824e-06,
+            "relative_error": 0.0025253398343920708,
+            "swing": 0.03377389907836914,
+            "relative_body": 0.0011666864156723022
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2970,
+      "seed": 13414,
+      "losses": {
+        "reconstruction": -6004.9208984375,
+        "velocity": 2306.898193359375,
+        "physical": 1262.4744873046875,
+        "reconstruction_velocity": -3698.022705078125,
+        "reconstruction_velocity_physical": -2435.54833984375
+      },
+      "metrics": {
+        "root_error": 0.010442770086228848,
+        "root_energy": 0.13886386156082153,
+        "sticking": 0.020139921456575394,
+        "relative_error": 0.022953394800424576,
+        "swing": 3.2071409225463867,
+        "relative_body": 0.24478821456432343
+      },
+      "gradient_norms": {
+        "reconstruction": 137869.9417277022,
+        "velocity": 27492.717872192992,
+        "physical": 9549.63538570976,
+        "reconstruction_velocity": 140909.45563729922,
+        "reconstruction_velocity_physical": 141388.34169760958
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0000000000000002,
+          "velocity": 0.012070408849089994,
+          "physical": -0.005302140977200519,
+          "reconstruction_velocity": 0.9807843796361989,
+          "reconstruction_velocity_physical": 0.9771042796887957
+        },
+        "velocity": {
+          "reconstruction": 0.012070408849089994,
+          "velocity": 1.0,
+          "physical": 0.11033230264545726,
+          "reconstruction_velocity": 0.20691915370714897,
+          "reconstruction_velocity_physical": 0.21367256862919168
+        },
+        "physical": {
+          "reconstruction": -0.005302140977200519,
+          "velocity": 0.11033230264545726,
+          "physical": 1.0,
+          "reconstruction_velocity": 0.016339066377706005,
+          "reconstruction_velocity_physical": 0.08382683743679818
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.9807843796361989,
+          "velocity": 0.20691915370714897,
+          "physical": 0.016339066377706005,
+          "reconstruction_velocity": 1.0000000000000002,
+          "reconstruction_velocity_physical": 0.9977168997392512
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.9771042796887957,
+          "velocity": 0.21367256862919168,
+          "physical": 0.08382683743679818,
+          "reconstruction_velocity": 0.9977168997392512,
+          "reconstruction_velocity_physical": 0.9999999999999998
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": -131.6904296875,
+          "velocity": -2628.2080078125,
+          "physical": -113.8197021484375,
+          "reconstruction_velocity": -2759.89794921875,
+          "reconstruction_velocity_physical": -2873.752685546875
+        },
+        "root_energy": {
+          "reconstruction": 252.61141967773438,
+          "velocity": 1155.617431640625,
+          "physical": -1030.1019287109375,
+          "reconstruction_velocity": 1408.2286376953125,
+          "reconstruction_velocity_physical": 378.1256103515625
+        },
+        "sticking": {
+          "reconstruction": 117.53746032714844,
+          "velocity": -538.56640625,
+          "physical": -1624.6273193359375,
+          "reconstruction_velocity": -421.0289001464844,
+          "reconstruction_velocity_physical": -2045.6861572265625
+        },
+        "relative_error": {
+          "reconstruction": 150.00936889648438,
+          "velocity": -747.2221069335938,
+          "physical": -1211.9739990234375,
+          "reconstruction_velocity": -597.2128295898438,
+          "reconstruction_velocity_physical": -1809.209228515625
+        },
+        "swing": {
+          "reconstruction": 1430.110107421875,
+          "velocity": 10787.8642578125,
+          "physical": -12804.9033203125,
+          "reconstruction_velocity": 12217.9697265625,
+          "reconstruction_velocity_physical": -587.268798828125
+        },
+        "relative_body": {
+          "reconstruction": 212.45870971679688,
+          "velocity": 957.1028442382812,
+          "physical": -761.80908203125,
+          "reconstruction_velocity": 1169.5614013671875,
+          "reconstruction_velocity_physical": 407.745361328125
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 1326,
+          "error": {
+            "reconstruction": -24.073427200317383,
+            "velocity": -351.5475158691406,
+            "physical": -105.54207611083984,
+            "reconstruction_velocity": -375.6209716796875,
+            "reconstruction_velocity_physical": -481.1744689941406
+          },
+          "energy": {
+            "reconstruction": -19.473752975463867,
+            "velocity": -359.6290283203125,
+            "physical": -118.98590850830078,
+            "reconstruction_velocity": -379.1028137207031,
+            "reconstruction_velocity_physical": -498.0994873046875
+          }
+        },
+        "0.1-0.5": {
+          "edges": 944,
+          "error": {
+            "reconstruction": 1.8138601779937744,
+            "velocity": -2097.045166015625,
+            "physical": -204.24024963378906,
+            "reconstruction_velocity": -2095.231201171875,
+            "reconstruction_velocity_physical": -2299.505126953125
+          },
+          "energy": {
+            "reconstruction": 257.6488037109375,
+            "velocity": 499.8302307128906,
+            "physical": -831.7140502929688,
+            "reconstruction_velocity": 757.4789428710938,
+            "reconstruction_velocity_physical": -74.27017211914062
+          }
+        },
+        "0.5-1": {
+          "edges": 360,
+          "error": {
+            "reconstruction": -667.1737060546875,
+            "velocity": -11413.6455078125,
+            "physical": 24.933677673339844,
+            "reconstruction_velocity": -12080.8203125,
+            "reconstruction_velocity_physical": -12055.984375
+          },
+          "energy": {
+            "reconstruction": 1086.4056396484375,
+            "velocity": 6386.99072265625,
+            "physical": -3948.00732421875,
+            "reconstruction_velocity": 7473.3955078125,
+            "reconstruction_velocity_physical": 3525.39453125
+          }
+        },
+        "1-2": {
+          "edges": 88,
+          "error": {
+            "reconstruction": -413.9979553222656,
+            "velocity": -5241.501953125,
+            "physical": 80.78108978271484,
+            "reconstruction_velocity": -5655.49951171875,
+            "reconstruction_velocity_physical": -5574.86474609375
+          },
+          "energy": {
+            "reconstruction": -1366.98046875,
+            "velocity": 4441.0478515625,
+            "physical": -4688.2880859375,
+            "reconstruction_velocity": 3074.066162109375,
+            "reconstruction_velocity_physical": -1613.708984375
+          }
+        },
+        "2-inf": {
+          "edges": 2,
+          "error": {
+            "reconstruction": -25673.146484375,
+            "velocity": -66403.796875,
+            "physical": 3542.041259765625,
+            "reconstruction_velocity": -92076.9453125,
+            "reconstruction_velocity_physical": -88534.5234375
+          },
+          "energy": {
+            "reconstruction": 99419.484375,
+            "velocity": 228997.328125,
+            "physical": -12585.5322265625,
+            "reconstruction_velocity": 328416.78125,
+            "reconstruction_velocity_physical": 315829.875
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 137869.9375,
+          "losses": {
+            "reconstruction": -10439.017578125,
+            "velocity": 2289.0986328125,
+            "physical": 1262.470458984375
+          },
+          "change": {
+            "root_error": -1.8215738236904144e-05,
+            "root_energy": 0.00012245774269104004,
+            "sticking": -2.0757317543029785e-05,
+            "relative_error": 9.307637810707092e-06,
+            "swing": -0.0016901493072509766,
+            "relative_body": 3.1754374504089355e-05
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 140909.453125,
+          "losses": {
+            "reconstruction": -10347.0458984375,
+            "velocity": 1652.716064453125,
+            "physical": 1247.2923583984375
+          },
+          "change": {
+            "root_error": -0.002353501506149769,
+            "root_energy": 0.0034826844930648804,
+            "sticking": -0.00030123814940452576,
+            "relative_error": -0.0007379502058029175,
+            "swing": 0.03570818901062012,
+            "relative_body": 0.0022539347410202026
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 141388.34375,
+          "losses": {
+            "reconstruction": -10330.7919921875,
+            "velocity": 1659.4716796875,
+            "physical": 1171.3966064453125
+          },
+          "change": {
+            "root_error": -0.0023357151076197624,
+            "root_energy": 0.0022237002849578857,
+            "sticking": -0.0016482658684253693,
+            "relative_error": -0.0018102917820215225,
+            "swing": 0.016533374786376953,
+            "relative_body": 0.0009617358446121216
+          }
+        }
+      }
+    },
+    {
+      "batch_index": 2971,
+      "seed": 13415,
+      "losses": {
+        "reconstruction": -20913.521484375,
+        "velocity": 3823.15234375,
+        "physical": 2018.2078857421875,
+        "reconstruction_velocity": -17090.369140625,
+        "reconstruction_velocity_physical": -15072.1611328125
+      },
+      "metrics": {
+        "root_error": 0.008366359397768974,
+        "root_energy": 0.09739911556243896,
+        "sticking": 0.013943713158369064,
+        "relative_error": 0.01799924671649933,
+        "swing": 1.4956402778625488,
+        "relative_body": 0.1054038554430008
+      },
+      "gradient_norms": {
+        "reconstruction": 51552.45685706938,
+        "velocity": 352930.331300669,
+        "physical": 8164.786831265101,
+        "reconstruction_velocity": 355655.43414940254,
+        "reconstruction_velocity_physical": 355921.3144502588
+      },
+      "cosines": {
+        "reconstruction": {
+          "reconstruction": 1.0,
+          "velocity": -0.019970383810507822,
+          "physical": 0.029002466520149983,
+          "reconstruction_velocity": 0.1251332090361508,
+          "reconstruction_velocity_physical": 0.12570563330109574
+        },
+        "velocity": {
+          "reconstruction": -0.019970383810507822,
+          "velocity": 1.0000000000000002,
+          "physical": 0.017786858554948763,
+          "reconstruction_velocity": 0.9894430956691482,
+          "reconstruction_velocity_physical": 0.9890943385062512
+        },
+        "physical": {
+          "reconstruction": 0.029002466520149983,
+          "velocity": 0.017786858554948763,
+          "physical": 0.9999999999999999,
+          "reconstruction_velocity": 0.02185449882139884,
+          "reconstruction_velocity_physical": 0.044778380608048195
+        },
+        "reconstruction_velocity": {
+          "reconstruction": 0.1251332090361508,
+          "velocity": 0.9894430956691482,
+          "physical": 0.02185449882139884,
+          "reconstruction_velocity": 0.9999999999999999,
+          "reconstruction_velocity_physical": 0.99973685588471
+        },
+        "reconstruction_velocity_physical": {
+          "reconstruction": 0.12570563330109574,
+          "velocity": 0.9890943385062512,
+          "physical": 0.044778380608048195,
+          "reconstruction_velocity": 0.99973685588471,
+          "reconstruction_velocity_physical": 1.0
+        }
+      },
+      "directional": {
+        "root_error": {
+          "reconstruction": 609.7806396484375,
+          "velocity": -212344.5625,
+          "physical": -56.805850982666016,
+          "reconstruction_velocity": -211734.75,
+          "reconstruction_velocity_physical": -211787.859375
+        },
+        "root_energy": {
+          "reconstruction": -210.20578002929688,
+          "velocity": -400.5143127441406,
+          "physical": -1852.3126220703125,
+          "reconstruction_velocity": -610.7203369140625,
+          "reconstruction_velocity_physical": -2463.467041015625
+        },
+        "sticking": {
+          "reconstruction": -107.73681640625,
+          "velocity": -360.6836242675781,
+          "physical": -519.39013671875,
+          "reconstruction_velocity": -468.4205627441406,
+          "reconstruction_velocity_physical": -987.8187866210938
+        },
+        "relative_error": {
+          "reconstruction": 352.7813415527344,
+          "velocity": -132591.15625,
+          "physical": -371.65472412109375,
+          "reconstruction_velocity": -132238.390625,
+          "reconstruction_velocity_physical": -132607.6875
+        },
+        "swing": {
+          "reconstruction": -3012.3095703125,
+          "velocity": -66104.375,
+          "physical": -8307.341796875,
+          "reconstruction_velocity": -69116.6796875,
+          "reconstruction_velocity_physical": -77427.796875
+        },
+        "relative_body": {
+          "reconstruction": -244.5033721923828,
+          "velocity": -3730.260986328125,
+          "physical": -197.44000244140625,
+          "reconstruction_velocity": -3974.764404296875,
+          "reconstruction_velocity_physical": -4172.224609375
+        }
+      },
+      "speed_bin_directional": {
+        "0-0.1": {
+          "edges": 2846,
+          "error": {
+            "reconstruction": -23.864072799682617,
+            "velocity": -1127.47265625,
+            "physical": -59.931068420410156,
+            "reconstruction_velocity": -1151.3365478515625,
+            "reconstruction_velocity_physical": -1211.2548828125
+          },
+          "energy": {
+            "reconstruction": -10.5703706741333,
+            "velocity": -134.7813262939453,
+            "physical": -66.79505920410156,
+            "reconstruction_velocity": -145.3517303466797,
+            "reconstruction_velocity_physical": -212.15487670898438
+          }
+        },
+        "0.1-0.5": {
+          "edges": 2214,
+          "error": {
+            "reconstruction": 30.51576805114746,
+            "velocity": -60734.75,
+            "physical": 24.40821075439453,
+            "reconstruction_velocity": -60704.23046875,
+            "reconstruction_velocity_physical": -60678.84375
+          },
+          "energy": {
+            "reconstruction": -141.63348388671875,
+            "velocity": 1216.570556640625,
+            "physical": -1820.449462890625,
+            "reconstruction_velocity": 1074.9366455078125,
+            "reconstruction_velocity_physical": -745.7727661132812
+          }
+        },
+        "0.5-1": {
+          "edges": 522,
+          "error": {
+            "reconstruction": 2382.65185546875,
+            "velocity": -847578.9375,
+            "physical": 231.03077697753906,
+            "reconstruction_velocity": -845196.4375,
+            "reconstruction_velocity_physical": -844951.875
+          },
+          "energy": {
+            "reconstruction": -1397.421630859375,
+            "velocity": 4964.14306640625,
+            "physical": -9317.359375,
+            "reconstruction_velocity": 3566.71875,
+            "reconstruction_velocity_physical": -5752.64697265625
+          }
+        },
+        "1-2": {
+          "edges": 114,
+          "error": {
+            "reconstruction": 19560.6015625,
+            "velocity": -5521012.5,
+            "physical": -2873.879638671875,
+            "reconstruction_velocity": -5501453.0,
+            "reconstruction_velocity_physical": -5504222.0
+          },
+          "energy": {
+            "reconstruction": -1089.597412109375,
+            "velocity": -63006.5859375,
+            "physical": -12864.748046875,
+            "reconstruction_velocity": -64096.1796875,
+            "reconstruction_velocity_physical": -76968.1953125
+          }
+        }
+      },
+      "scratch_adamw": {
+        "reconstruction": {
+          "gradient_norm": 51552.4609375,
+          "losses": {
+            "reconstruction": -22174.08203125,
+            "velocity": 4254.8583984375,
+            "physical": 2002.874755859375
+          },
+          "change": {
+            "root_error": 0.0007476359605789185,
+            "root_energy": -0.0006905645132064819,
+            "sticking": -0.00013695098459720612,
+            "relative_error": 0.00042529404163360596,
+            "swing": -0.008342981338500977,
+            "relative_body": -0.000494539737701416
+          }
+        },
+        "reconstruction_velocity": {
+          "gradient_norm": 355655.4375,
+          "losses": {
+            "reconstruction": -21773.373046875,
+            "velocity": 6493.9794921875,
+            "physical": 2017.633544921875
+          },
+          "change": {
+            "root_error": 0.002846425399184227,
+            "root_energy": -0.0003385692834854126,
+            "sticking": 4.53554093837738e-06,
+            "relative_error": 0.0015701912343502045,
+            "swing": -0.015081524848937988,
+            "relative_body": -0.0004112720489501953
+          }
+        },
+        "reconstruction_velocity_physical": {
+          "gradient_norm": 355921.3125,
+          "losses": {
+            "reconstruction": -21771.396484375,
+            "velocity": 6460.5986328125,
+            "physical": 1988.008544921875
+          },
+          "change": {
+            "root_error": 0.002784784883260727,
+            "root_energy": -0.0007833391427993774,
+            "sticking": -0.0002302052453160286,
+            "relative_error": 0.0013926513493061066,
+            "swing": -0.017026424407958984,
+            "relative_body": -0.0004974156618118286
+          }
+        }
+      }
+    }
+  ],
+  "note": "Directional derivatives along negative raw parameter gradients; energies in (m/s)^2. Scratch steps use fresh AdamW, clipping 1 and two learning rates."
+}

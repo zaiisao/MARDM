@@ -1,0 +1,25 @@
+{"step": 1, "reconstruction": -4347.7802734375, "velocity": 1541.24365234375, "native_mse": 0.009725690819323063, "gradient_norm": 42754.234375, "component_gradient_norms": {"reconstruction": 25486.158203125, "velocity": 34762.7734375}}
+{"step": 2, "reconstruction": -9373.1318359375, "velocity": 1409.460205078125, "native_mse": 0.007392127066850662, "gradient_norm": 104760.3203125, "component_gradient_norms": {}}
+{"step": 3, "reconstruction": -28980.478515625, "velocity": 4750.76513671875, "native_mse": 0.00625369930639863, "gradient_norm": 243818.28125, "component_gradient_norms": {}}
+{"step": 4, "reconstruction": -21686.734375, "velocity": 647.5198364257812, "native_mse": 0.004093238618224859, "gradient_norm": 75718.765625, "component_gradient_norms": {}}
+{"step": 5, "reconstruction": -10450.9013671875, "velocity": 1226.81201171875, "native_mse": 0.008346807211637497, "gradient_norm": 47384.5078125, "component_gradient_norms": {}}
+{"step": 6, "reconstruction": -18744.21484375, "velocity": 4590.916015625, "native_mse": 0.013197320513427258, "gradient_norm": 275706.53125, "component_gradient_norms": {}}
+{"step": 7, "reconstruction": -13584.01953125, "velocity": 933.9774780273438, "native_mse": 0.005366624798625708, "gradient_norm": 92011.8984375, "component_gradient_norms": {}}
+{"step": 8, "reconstruction": -6688.8134765625, "velocity": 469.9163818359375, "native_mse": 0.009316414594650269, "gradient_norm": 63074.71484375, "component_gradient_norms": {}}
+{"step": 9, "reconstruction": -27109.857421875, "velocity": 116.43380737304688, "native_mse": 0.00487878592684865, "gradient_norm": 75034.0078125, "component_gradient_norms": {}}
+{"step": 10, "reconstruction": -5916.62353515625, "velocity": 335.1007995605469, "native_mse": 0.005556178744882345, "gradient_norm": 38888.40625, "component_gradient_norms": {}}
+{"step": 11, "reconstruction": -24293.4296875, "velocity": 825.7860107421875, "native_mse": 0.003093593753874302, "gradient_norm": 92394.8203125, "component_gradient_norms": {}}
+{"step": 12, "reconstruction": -7149.09814453125, "velocity": 1166.07275390625, "native_mse": 0.008630841970443726, "gradient_norm": 42595.765625, "component_gradient_norms": {}}
+{"step": 13, "reconstruction": 4003.930419921875, "velocity": 3068.9931640625, "native_mse": 0.06274285912513733, "gradient_norm": 134424.015625, "component_gradient_norms": {}}
+{"step": 14, "reconstruction": -24862.6484375, "velocity": 13211.58984375, "native_mse": 0.007525885012000799, "gradient_norm": 857360.6875, "component_gradient_norms": {}}
+{"step": 15, "reconstruction": -19348.919921875, "velocity": 2065.05322265625, "native_mse": 0.009966234676539898, "gradient_norm": 94977.0390625, "component_gradient_norms": {}}
+{"step": 16, "reconstruction": -34801.6640625, "velocity": 8087.67333984375, "native_mse": 0.006490067113190889, "gradient_norm": 306715.8125, "component_gradient_norms": {}}
+{"step": 17, "reconstruction": -24097.439453125, "velocity": 6782.640625, "native_mse": 0.00423023896291852, "gradient_norm": 334319.5, "component_gradient_norms": {}}
+{"step": 18, "reconstruction": -7469.99072265625, "velocity": 1106.55224609375, "native_mse": 0.005177751183509827, "gradient_norm": 88456.6328125, "component_gradient_norms": {}}
+{"step": 19, "reconstruction": -25385.1953125, "velocity": 3837.988525390625, "native_mse": 0.004963051062077284, "gradient_norm": 376172.125, "component_gradient_norms": {}}
+{"step": 20, "reconstruction": -23764.52734375, "velocity": 3280.36962890625, "native_mse": 0.005168126430362463, "gradient_norm": 312566.25, "component_gradient_norms": {}}
+{"step": 21, "reconstruction": -119.7784423828125, "velocity": 2823.0869140625, "native_mse": 0.0171365924179554, "gradient_norm": 102254.8203125, "component_gradient_norms": {}}
+{"step": 22, "reconstruction": -35325.73828125, "velocity": 21351.107421875, "native_mse": 0.005773881450295448, "gradient_norm": 1006734.75, "component_gradient_norms": {}}
+{"step": 23, "reconstruction": -13844.4609375, "velocity": 1336.802978515625, "native_mse": 0.010753896087408066, "gradient_norm": 77707.3203125, "component_gradient_norms": {}}
+{"step": 24, "reconstruction": -30642.44921875, "velocity": 5237.572265625, "native_mse": 0.0042322915978729725, "gradient_norm": 805769.5625, "component_gradient_norms": {}}
+{"step": 25, "reconstruction": -26536.79296875, "velocity": 4871.818359375, "native_mse": 0.004506328143179417, "gradient_norm": 277268.875, "component_gradient_norms": {"reconstruction": 44337.10546875, "velocity": 272185.34375}}
