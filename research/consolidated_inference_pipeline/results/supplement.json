@@ -1,0 +1,1058 @@
+[
+  {
+    "case": "000_posterior",
+    "root_angular_speed_deg_s": [
+      23.207298731186096,
+      23.207298731186096
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "000_prior",
+    "root_angular_speed_deg_s": [
+      35.9543591164363,
+      35.94529204031311
+    ],
+    "max_root_yaw_change_deg": 0.13514212291787228,
+    "boundary_support_velocity_change_rms_m_s": 0.06694947928190231,
+    "all_bone_change_max_m": 0.006166636943817139,
+    "all_bone_change_rms_m": 0.00042754196329042315
+  },
+  {
+    "case": "001_posterior",
+    "root_angular_speed_deg_s": [
+      1.8773731427068112,
+      1.8290467528841943
+    ],
+    "max_root_yaw_change_deg": 0.13212141839658126,
+    "boundary_support_velocity_change_rms_m_s": 0.022739047184586525,
+    "all_bone_change_max_m": 0.0031295567750930786,
+    "all_bone_change_rms_m": 0.0003318166418466717
+  },
+  {
+    "case": "001_prior",
+    "root_angular_speed_deg_s": [
+      2.017442713502319,
+      2.017442713502319
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "002_posterior",
+    "root_angular_speed_deg_s": [
+      2.438872188800849,
+      2.4662033508472136
+    ],
+    "max_root_yaw_change_deg": 0.14163421772396942,
+    "boundary_support_velocity_change_rms_m_s": 0.02595355361700058,
+    "all_bone_change_max_m": 0.002454206347465515,
+    "all_bone_change_rms_m": 0.00029119712417013943
+  },
+  {
+    "case": "002_prior",
+    "root_angular_speed_deg_s": [
+      2.9002992251985478,
+      2.9408366647268376
+    ],
+    "max_root_yaw_change_deg": 0.1237374145512435,
+    "boundary_support_velocity_change_rms_m_s": 0.026620810851454735,
+    "all_bone_change_max_m": 0.008950099349021912,
+    "all_bone_change_rms_m": 0.0005883930716663599
+  },
+  {
+    "case": "003_posterior",
+    "root_angular_speed_deg_s": [
+      32.94803641221638,
+      32.94803641221638
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "003_prior",
+    "root_angular_speed_deg_s": [
+      26.555335799581755,
+      26.487708389062167
+    ],
+    "max_root_yaw_change_deg": 0.5725457298181964,
+    "boundary_support_velocity_change_rms_m_s": 0.1285099983215332,
+    "all_bone_change_max_m": 0.009232282638549805,
+    "all_bone_change_rms_m": 0.0008279479807242751
+  },
+  {
+    "case": "004_posterior",
+    "root_angular_speed_deg_s": [
+      12.349841129114594,
+      12.38676043601263
+    ],
+    "max_root_yaw_change_deg": 0.29870466297216763,
+    "boundary_support_velocity_change_rms_m_s": 0.06262313574552536,
+    "all_bone_change_max_m": 0.0065017640590667725,
+    "all_bone_change_rms_m": 0.0005763501394540071
+  },
+  {
+    "case": "004_prior",
+    "root_angular_speed_deg_s": [
+      10.74647983466349,
+      10.765087831283543
+    ],
+    "max_root_yaw_change_deg": 0.4923815070770492,
+    "boundary_support_velocity_change_rms_m_s": 0.054954398423433304,
+    "all_bone_change_max_m": 0.008831113576889038,
+    "all_bone_change_rms_m": 0.0005003457190468907
+  },
+  {
+    "case": "005_posterior",
+    "root_angular_speed_deg_s": [
+      7.025508567891315,
+      7.025508567891315
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "005_prior",
+    "root_angular_speed_deg_s": [
+      14.199584422400985,
+      14.199584422400985
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "006_posterior",
+    "root_angular_speed_deg_s": [
+      3.788603479768523,
+      3.7790409481262404
+    ],
+    "max_root_yaw_change_deg": 0.04938226769919219,
+    "boundary_support_velocity_change_rms_m_s": 0.017164848744869232,
+    "all_bone_change_max_m": 0.003109946846961975,
+    "all_bone_change_rms_m": 0.00023352698190137744
+  },
+  {
+    "case": "006_prior",
+    "root_angular_speed_deg_s": [
+      12.250307130217525,
+      12.250307130217525
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "007_posterior",
+    "root_angular_speed_deg_s": [
+      4.785289763057642,
+      4.785289763057642
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "007_prior",
+    "root_angular_speed_deg_s": [
+      2.167731287832797,
+      2.150474654812201
+    ],
+    "max_root_yaw_change_deg": 0.2845219886040477,
+    "boundary_support_velocity_change_rms_m_s": 0.06581176817417145,
+    "all_bone_change_max_m": 0.007421895861625671,
+    "all_bone_change_rms_m": 0.0005979090346954763
+  },
+  {
+    "case": "008_posterior",
+    "root_angular_speed_deg_s": [
+      3.7120920208511574,
+      3.7120920208511574
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "008_prior",
+    "root_angular_speed_deg_s": [
+      5.861145942955143,
+      5.889482690274233
+    ],
+    "max_root_yaw_change_deg": 0.12618603736869308,
+    "boundary_support_velocity_change_rms_m_s": 0.07416332513093948,
+    "all_bone_change_max_m": 0.008183121681213379,
+    "all_bone_change_rms_m": 0.000639414181932807
+  },
+  {
+    "case": "009_posterior",
+    "root_angular_speed_deg_s": [
+      3.831118472504943,
+      3.831118472504943
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "009_prior",
+    "root_angular_speed_deg_s": [
+      4.195998383746131,
+      4.161383198475918
+    ],
+    "max_root_yaw_change_deg": 0.10047037514359507,
+    "boundary_support_velocity_change_rms_m_s": 0.048463985323905945,
+    "all_bone_change_max_m": 0.008117824792861938,
+    "all_bone_change_rms_m": 0.0009474647813476622
+  },
+  {
+    "case": "010_posterior",
+    "root_angular_speed_deg_s": [
+      2.2077061705694865,
+      2.162604377087056
+    ],
+    "max_root_yaw_change_deg": 0.1526839696971691,
+    "boundary_support_velocity_change_rms_m_s": 0.07897388190031052,
+    "all_bone_change_max_m": 0.005806148052215576,
+    "all_bone_change_rms_m": 0.00060109025798738
+  },
+  {
+    "case": "010_prior",
+    "root_angular_speed_deg_s": [
+      1.5410958492342415,
+      1.5410958492342415
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "011_posterior",
+    "root_angular_speed_deg_s": [
+      2.045767454629509,
+      2.045767454629509
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "011_prior",
+    "root_angular_speed_deg_s": [
+      1.28502525374172,
+      1.28502525374172
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "012_posterior",
+    "root_angular_speed_deg_s": [
+      3.678469347444712,
+      3.678469347444712
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "012_prior",
+    "root_angular_speed_deg_s": [
+      4.9743707436247515,
+      4.926683216613369
+    ],
+    "max_root_yaw_change_deg": 0.04758101874901289,
+    "boundary_support_velocity_change_rms_m_s": 0.033013034611940384,
+    "all_bone_change_max_m": 0.005363091826438904,
+    "all_bone_change_rms_m": 0.0005667313234880567
+  },
+  {
+    "case": "013_posterior",
+    "root_angular_speed_deg_s": [
+      6.226389775213046,
+      6.226389775213046
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "013_prior",
+    "root_angular_speed_deg_s": [
+      5.7083674178266515,
+      5.704926710032257
+    ],
+    "max_root_yaw_change_deg": 0.08344832977252002,
+    "boundary_support_velocity_change_rms_m_s": 0.06818763166666031,
+    "all_bone_change_max_m": 0.009564578533172607,
+    "all_bone_change_rms_m": 0.000774701707996428
+  },
+  {
+    "case": "014_posterior",
+    "root_angular_speed_deg_s": [
+      1.9763441846058827,
+      1.9860824068563077
+    ],
+    "max_root_yaw_change_deg": 0.16741946250123693,
+    "boundary_support_velocity_change_rms_m_s": 0.05008435994386673,
+    "all_bone_change_max_m": 0.0059562623500823975,
+    "all_bone_change_rms_m": 0.00036582571920007467
+  },
+  {
+    "case": "014_prior",
+    "root_angular_speed_deg_s": [
+      2.1832863766568398,
+      2.171490960125345
+    ],
+    "max_root_yaw_change_deg": 0.10916008331514379,
+    "boundary_support_velocity_change_rms_m_s": 0.0706242173910141,
+    "all_bone_change_max_m": 0.007271409034729004,
+    "all_bone_change_rms_m": 0.0005894048372283578
+  },
+  {
+    "case": "015_posterior",
+    "root_angular_speed_deg_s": [
+      2.863108845167828,
+      2.899660495789446
+    ],
+    "max_root_yaw_change_deg": 0.161097695537567,
+    "boundary_support_velocity_change_rms_m_s": 0.0864095389842987,
+    "all_bone_change_max_m": 0.007211253046989441,
+    "all_bone_change_rms_m": 0.0007394300773739815
+  },
+  {
+    "case": "015_prior",
+    "root_angular_speed_deg_s": [
+      3.142874994397137,
+      3.142874994397137
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "016_posterior",
+    "root_angular_speed_deg_s": [
+      8.640874453417247,
+      8.600874090873303
+    ],
+    "max_root_yaw_change_deg": 0.26880124101220554,
+    "boundary_support_velocity_change_rms_m_s": 0.11256707459688187,
+    "all_bone_change_max_m": 0.003289937973022461,
+    "all_bone_change_rms_m": 0.00043093020212836564
+  },
+  {
+    "case": "016_prior",
+    "root_angular_speed_deg_s": [
+      12.79129973394779,
+      12.81610612723963
+    ],
+    "max_root_yaw_change_deg": 0.16045138888735455,
+    "boundary_support_velocity_change_rms_m_s": 0.03879458084702492,
+    "all_bone_change_max_m": 0.00457252562046051,
+    "all_bone_change_rms_m": 0.0003720452659763396
+  },
+  {
+    "case": "017_posterior",
+    "root_angular_speed_deg_s": [
+      3.841818123922327,
+      3.848366834593341
+    ],
+    "max_root_yaw_change_deg": 0.07457904899078079,
+    "boundary_support_velocity_change_rms_m_s": 0.042893875390291214,
+    "all_bone_change_max_m": 0.004694029688835144,
+    "all_bone_change_rms_m": 0.00029719204758293927
+  },
+  {
+    "case": "017_prior",
+    "root_angular_speed_deg_s": [
+      5.132643302166872,
+      5.132643302166872
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "018_posterior",
+    "root_angular_speed_deg_s": [
+      2.882789394930985,
+      2.882789394930985
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "018_prior",
+    "root_angular_speed_deg_s": [
+      3.596641279949579,
+      3.596641279949579
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "019_posterior",
+    "root_angular_speed_deg_s": [
+      2.3740222106742226,
+      2.3740222106742226
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "019_prior",
+    "root_angular_speed_deg_s": [
+      2.8931195224421007,
+      2.8931195224421007
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "020_posterior",
+    "root_angular_speed_deg_s": [
+      3.058838854809386,
+      3.0671922295251646
+    ],
+    "max_root_yaw_change_deg": 0.01867224308693392,
+    "boundary_support_velocity_change_rms_m_s": 0.008468929678201675,
+    "all_bone_change_max_m": 0.0007844120264053345,
+    "all_bone_change_rms_m": 8.73067692737095e-05
+  },
+  {
+    "case": "020_prior",
+    "root_angular_speed_deg_s": [
+      4.243286771577892,
+      4.291770709318668
+    ],
+    "max_root_yaw_change_deg": 0.1250163674733284,
+    "boundary_support_velocity_change_rms_m_s": 0.04554523900151253,
+    "all_bone_change_max_m": 0.0029070377349853516,
+    "all_bone_change_rms_m": 0.0004047504626214504
+  },
+  {
+    "case": "021_posterior",
+    "root_angular_speed_deg_s": [
+      12.201198070085134,
+      12.201198070085134
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "021_prior",
+    "root_angular_speed_deg_s": [
+      13.694327581851638,
+      13.694327581851638
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "022_posterior",
+    "root_angular_speed_deg_s": [
+      17.486620430989028,
+      17.456003040817386
+    ],
+    "max_root_yaw_change_deg": 0.38003172541950947,
+    "boundary_support_velocity_change_rms_m_s": 0.08472148329019547,
+    "all_bone_change_max_m": 0.00561465322971344,
+    "all_bone_change_rms_m": 0.0008007373544387519
+  },
+  {
+    "case": "022_prior",
+    "root_angular_speed_deg_s": [
+      21.49238764098399,
+      21.41415849621207
+    ],
+    "max_root_yaw_change_deg": 0.330506023747747,
+    "boundary_support_velocity_change_rms_m_s": 0.05686067044734955,
+    "all_bone_change_max_m": 0.0050629377365112305,
+    "all_bone_change_rms_m": 0.0006408875342458487
+  },
+  {
+    "case": "023_posterior",
+    "root_angular_speed_deg_s": [
+      1.3248268471086468,
+      1.2860882019313031
+    ],
+    "max_root_yaw_change_deg": 0.18753266205963198,
+    "boundary_support_velocity_change_rms_m_s": 0.09205124527215958,
+    "all_bone_change_max_m": 0.005740106105804443,
+    "all_bone_change_rms_m": 0.0006652213050983846
+  },
+  {
+    "case": "023_prior",
+    "root_angular_speed_deg_s": [
+      1.8547996343041835,
+      1.8185533411632333
+    ],
+    "max_root_yaw_change_deg": 0.2534928927719294,
+    "boundary_support_velocity_change_rms_m_s": 0.17428189516067505,
+    "all_bone_change_max_m": 0.008998006582260132,
+    "all_bone_change_rms_m": 0.0007002606871537864
+  },
+  {
+    "case": "024_posterior",
+    "root_angular_speed_deg_s": [
+      4.198493537227302,
+      4.195143542882822
+    ],
+    "max_root_yaw_change_deg": 0.2076915385081015,
+    "boundary_support_velocity_change_rms_m_s": 0.04857104271650314,
+    "all_bone_change_max_m": 0.008843034505844116,
+    "all_bone_change_rms_m": 0.0006779375253245234
+  },
+  {
+    "case": "024_prior",
+    "root_angular_speed_deg_s": [
+      3.475524150079534,
+      3.4392345012456103
+    ],
+    "max_root_yaw_change_deg": 0.5491638578551271,
+    "boundary_support_velocity_change_rms_m_s": 0.05145149677991867,
+    "all_bone_change_max_m": 0.0062811970710754395,
+    "all_bone_change_rms_m": 0.0009706761920824647
+  },
+  {
+    "case": "025_posterior",
+    "root_angular_speed_deg_s": [
+      2.952059519306815,
+      2.952059519306815
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "025_prior",
+    "root_angular_speed_deg_s": [
+      51.87020679305164,
+      51.87020679305164
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "026_posterior",
+    "root_angular_speed_deg_s": [
+      6.467124061378376,
+      6.467124061378376
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "026_prior",
+    "root_angular_speed_deg_s": [
+      16.505694275601183,
+      16.505694275601183
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "027_posterior",
+    "root_angular_speed_deg_s": [
+      4.004803246187492,
+      4.004803246187492
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "027_prior",
+    "root_angular_speed_deg_s": [
+      27.492990572143455,
+      27.53649247385409
+    ],
+    "max_root_yaw_change_deg": 0.3411406282854569,
+    "boundary_support_velocity_change_rms_m_s": 0.03587593138217926,
+    "all_bone_change_max_m": 0.007018983364105225,
+    "all_bone_change_rms_m": 0.0005887825391255319
+  },
+  {
+    "case": "028_posterior",
+    "root_angular_speed_deg_s": [
+      4.136818263043409,
+      4.136818263043409
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "028_prior",
+    "root_angular_speed_deg_s": [
+      2.7617557747957147,
+      2.7617557747957147
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "029_posterior",
+    "root_angular_speed_deg_s": [
+      6.857658803472368,
+      6.857658803472368
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "029_prior",
+    "root_angular_speed_deg_s": [
+      3.926472448990817,
+      3.926472448990817
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "030_posterior",
+    "root_angular_speed_deg_s": [
+      4.233276542379856,
+      4.233276542379856
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "030_prior",
+    "root_angular_speed_deg_s": [
+      4.864652292344959,
+      4.864652292344959
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "031_posterior",
+    "root_angular_speed_deg_s": [
+      2.831373278323863,
+      2.831373278323863
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "031_prior",
+    "root_angular_speed_deg_s": [
+      6.244584225223196,
+      6.244584225223196
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "032_posterior",
+    "root_angular_speed_deg_s": [
+      10.188134281573161,
+      10.186798125816777
+    ],
+    "max_root_yaw_change_deg": 0.05888647592926493,
+    "boundary_support_velocity_change_rms_m_s": 0.009213170036673546,
+    "all_bone_change_max_m": 0.001882016658782959,
+    "all_bone_change_rms_m": 0.00013041493366472423
+  },
+  {
+    "case": "032_prior",
+    "root_angular_speed_deg_s": [
+      3.779480107945531,
+      3.7942357177911386
+    ],
+    "max_root_yaw_change_deg": 0.10549739437272444,
+    "boundary_support_velocity_change_rms_m_s": 0.0213864054530859,
+    "all_bone_change_max_m": 0.006534874439239502,
+    "all_bone_change_rms_m": 0.0005024048732593656
+  },
+  {
+    "case": "033_posterior",
+    "root_angular_speed_deg_s": [
+      8.9157847650335,
+      8.905077909900976
+    ],
+    "max_root_yaw_change_deg": 0.07276883541731585,
+    "boundary_support_velocity_change_rms_m_s": 0.03749743476510048,
+    "all_bone_change_max_m": 0.008724793791770935,
+    "all_bone_change_rms_m": 0.0004965943517163396
+  },
+  {
+    "case": "033_prior",
+    "root_angular_speed_deg_s": [
+      5.017503921841911,
+      5.017503921841911
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "034_posterior",
+    "root_angular_speed_deg_s": [
+      18.07217254853422,
+      18.07217254853422
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "034_prior",
+    "root_angular_speed_deg_s": [
+      6.3927998638210015,
+      6.3927998638210015
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "035_posterior",
+    "root_angular_speed_deg_s": [
+      4.402799969949721,
+      4.402799969949721
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "035_prior",
+    "root_angular_speed_deg_s": [
+      4.5344766789983115,
+      4.527750543491435
+    ],
+    "max_root_yaw_change_deg": 0.22594180397037555,
+    "boundary_support_velocity_change_rms_m_s": 0.042052268981933594,
+    "all_bone_change_max_m": 0.007747381925582886,
+    "all_bone_change_rms_m": 0.0006324418354779482
+  },
+  {
+    "case": "036_posterior",
+    "root_angular_speed_deg_s": [
+      19.319480350420793,
+      19.319480350420793
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "036_prior",
+    "root_angular_speed_deg_s": [
+      19.822920787537736,
+      19.81522828698501
+    ],
+    "max_root_yaw_change_deg": 0.11845255568094613,
+    "boundary_support_velocity_change_rms_m_s": 0.04313615709543228,
+    "all_bone_change_max_m": 0.008576080203056335,
+    "all_bone_change_rms_m": 0.0005020601092837751
+  },
+  {
+    "case": "037_posterior",
+    "root_angular_speed_deg_s": [
+      17.251546664098342,
+      17.251546664098342
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "037_prior",
+    "root_angular_speed_deg_s": [
+      26.456334341996538,
+      26.452298127083882
+    ],
+    "max_root_yaw_change_deg": 0.07415536381882844,
+    "boundary_support_velocity_change_rms_m_s": 0.05285542830824852,
+    "all_bone_change_max_m": 0.007962316274642944,
+    "all_bone_change_rms_m": 0.0004640837723854929
+  },
+  {
+    "case": "038_posterior",
+    "root_angular_speed_deg_s": [
+      23.34781066345207,
+      23.34781066345207
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "038_prior",
+    "root_angular_speed_deg_s": [
+      11.45636273944407,
+      11.447486695174227
+    ],
+    "max_root_yaw_change_deg": 0.14893910504129804,
+    "boundary_support_velocity_change_rms_m_s": 0.053524356335401535,
+    "all_bone_change_max_m": 0.0016595274209976196,
+    "all_bone_change_rms_m": 0.00025749849737621844
+  },
+  {
+    "case": "039_posterior",
+    "root_angular_speed_deg_s": [
+      22.27725748511485,
+      22.27725748511485
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "039_prior",
+    "root_angular_speed_deg_s": [
+      13.248676948415348,
+      13.248676948415348
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "040_posterior",
+    "root_angular_speed_deg_s": [
+      2.507981963813742,
+      2.5243418677015095
+    ],
+    "max_root_yaw_change_deg": 0.11580201539615806,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.0022553205490112305,
+    "all_bone_change_rms_m": 0.0002914780343417078
+  },
+  {
+    "case": "040_prior",
+    "root_angular_speed_deg_s": [
+      2.7719191496415467,
+      2.7055641286591374
+    ],
+    "max_root_yaw_change_deg": 0.1710428778559287,
+    "boundary_support_velocity_change_rms_m_s": 0.034618720412254333,
+    "all_bone_change_max_m": 0.0028454363346099854,
+    "all_bone_change_rms_m": 0.00046162010403349996
+  },
+  {
+    "case": "041_posterior",
+    "root_angular_speed_deg_s": [
+      10.490794904735235,
+      10.488285877432313
+    ],
+    "max_root_yaw_change_deg": 0.17879386190342378,
+    "boundary_support_velocity_change_rms_m_s": 0.08964784443378448,
+    "all_bone_change_max_m": 0.009076327085494995,
+    "all_bone_change_rms_m": 0.0007828286034055054
+  },
+  {
+    "case": "041_prior",
+    "root_angular_speed_deg_s": [
+      4.305852638396531,
+      4.310942730153777
+    ],
+    "max_root_yaw_change_deg": 0.24398118734202548,
+    "boundary_support_velocity_change_rms_m_s": 0.013301531784236431,
+    "all_bone_change_max_m": 0.008794322609901428,
+    "all_bone_change_rms_m": 0.0006116692675277591
+  },
+  {
+    "case": "042_posterior",
+    "root_angular_speed_deg_s": [
+      3.343796748220698,
+      3.343796748220698
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "042_prior",
+    "root_angular_speed_deg_s": [
+      3.7034384913378684,
+      3.7034384913378684
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "043_posterior",
+    "root_angular_speed_deg_s": [
+      3.09098530022061,
+      3.09098530022061
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "043_prior",
+    "root_angular_speed_deg_s": [
+      7.049348596137304,
+      7.063075675543443
+    ],
+    "max_root_yaw_change_deg": 0.2155752843575887,
+    "boundary_support_velocity_change_rms_m_s": 0.0503959096968174,
+    "all_bone_change_max_m": 0.003428354859352112,
+    "all_bone_change_rms_m": 0.0004194350040052086
+  },
+  {
+    "case": "044_posterior",
+    "root_angular_speed_deg_s": [
+      10.960818641337893,
+      10.960818641337893
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "044_prior",
+    "root_angular_speed_deg_s": [
+      8.935510671521614,
+      8.935510671521614
+    ],
+    "max_root_yaw_change_deg": 0.0,
+    "boundary_support_velocity_change_rms_m_s": 0.0,
+    "all_bone_change_max_m": 0.0,
+    "all_bone_change_rms_m": 0.0
+  },
+  {
+    "case": "045_posterior",
+    "root_angular_speed_deg_s": [
+      6.00202606510606,
+      6.013107513425878
+    ],
+    "max_root_yaw_change_deg": 0.1830109967878042,
+    "boundary_support_velocity_change_rms_m_s": null,
+    "all_bone_change_max_m": 0.003452405333518982,
+    "all_bone_change_rms_m": 0.00046499675954692066
+  },
+  {
+    "case": "045_prior",
+    "root_angular_speed_deg_s": [
+      7.947301826931244,
+      7.984252616732484
+    ],
+    "max_root_yaw_change_deg": 0.33474074103315493,
+    "boundary_support_velocity_change_rms_m_s": 0.06169535964727402,
+    "all_bone_change_max_m": 0.006428644061088562,
+    "all_bone_change_rms_m": 0.0005247505032457411
+  },
+  {
+    "case": "046_posterior",
+    "root_angular_speed_deg_s": [
+      4.457306213547746,
+      4.544860167362318
+    ],
+    "max_root_yaw_change_deg": 0.12558711515584758,
+    "boundary_support_velocity_change_rms_m_s": 0.06751225888729095,
+    "all_bone_change_max_m": 0.005232080817222595,
+    "all_bone_change_rms_m": 0.00069096137303859
+  },
+  {
+    "case": "046_prior",
+    "root_angular_speed_deg_s": [
+      7.43763471189048,
+      7.750979245018335
+    ],
+    "max_root_yaw_change_deg": 0.3141751481639523,
+    "boundary_support_velocity_change_rms_m_s": 0.09163074195384979,
+    "all_bone_change_max_m": 0.004634842276573181,
+    "all_bone_change_rms_m": 0.0007829859969206154
+  },
+  {
+    "case": "047_posterior",
+    "root_angular_speed_deg_s": [
+      6.955205110599256,
+      6.914544140696524
+    ],
+    "max_root_yaw_change_deg": 0.25035546138493986,
+    "boundary_support_velocity_change_rms_m_s": 0.10534559190273285,
+    "all_bone_change_max_m": 0.009543746709823608,
+    "all_bone_change_rms_m": 0.0008426507702097297
+  },
+  {
+    "case": "047_prior",
+    "root_angular_speed_deg_s": [
+      2.5641029068202394,
+      2.5666420830050445
+    ],
+    "max_root_yaw_change_deg": 0.036796483554893324,
+    "boundary_support_velocity_change_rms_m_s": 0.008734742179512978,
+    "all_bone_change_max_m": 0.0007219910621643066,
+    "all_bone_change_rms_m": 0.00011390427243895829
+  }
+]

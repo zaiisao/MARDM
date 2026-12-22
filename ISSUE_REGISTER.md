@@ -550,3 +550,6 @@ LO-04 and LO-07 remain scientifically open. The [correction report](research/can
 ### Upstream-aligned native continuation
 
 The [single continuation](research/upstream_aligned_continuation/REPORT.md) passed native parity and shared-prediction preflight, then stopped at 25 updates for severe raw movement suppression. Moving root and swing speeds fell 66.7% and 63.6%, while contact event F1 deteriorated. LO-04 and LO-07 remain open. The new calibration and paired evidence are recorded with the run.
+
+### Consolidated inference pipeline
+[Frozen matched evaluation](research/consolidated_inference_pipeline/REPORT.md) mitigates sticking speed and excursion without material root/swing suppression, but fails end-to-end acceptance. Prior-plan sticking fell 2.08 cm/s [1.38, 2.85] and peak excursion 0.71 cm [0.46, 0.99]; sliding-state speed rose 1.88 cm/s [0.93, 3.03]. Contact event F1 remains approximately 0.09. LO-04/LO-07 and contact conditioning issues remain open. No historical issue is closed by this bounded correction.

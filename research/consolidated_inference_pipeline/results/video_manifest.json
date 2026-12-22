@@ -1,0 +1,58 @@
+{
+  "walking": {
+    "source": "010390",
+    "caption": "a person slowly walked by making the circle",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/walking_010390.mp4",
+    "sha256": "580963cbda3ce1e2d176106a47de4f7eb848a8ae2cfea9d06f0891237fd85e17",
+    "alpha": 0.125
+  },
+  "running": {
+    "source": "004387",
+    "caption": "a person runs in a forward direction beginning with their right leg and swaying both left and right arms side to side.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/running_004387.mp4",
+    "sha256": "9bb069d21620b8d8b68dce6e56aed5fdb01c176f38f01d7aaebbe0b8dfb7ff0f",
+    "alpha": 0.125
+  },
+  "turning": {
+    "source": "012998",
+    "caption": "a person walks right and then turns around and walks back.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/turning_012998.mp4",
+    "sha256": "836f175516b24014681ecc5fc77f7078555ca3b5a6d958f32f210716d0f9f8e1",
+    "alpha": 0.375
+  },
+  "stationary": {
+    "source": "004792",
+    "caption": "the person is standing by and waving.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/stationary_004792.mp4",
+    "sha256": "8ac73ec09425c84b0be9af93cc4305ec6e1792807c0ea64a8178a19e1bcc5515",
+    "alpha": 0.0
+  },
+  "failure": {
+    "source": "011754",
+    "caption": "a person walks as they rub their hands together.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/failure_011754.mp4",
+    "sha256": "7be29924782e09198536d5eb3cfd96344f6c272c7955bab71881ac5680f96b67",
+    "alpha": 0.0
+  },
+  "sustained_sliding": {
+    "source": "009165",
+    "caption": "a man walks in a straight line leading off with his right foot, replaces one foot in front of the while extending his arms to his side, he then turns towards his and walks a few more steps.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/sustained_sliding_009165.mp4",
+    "sha256": "d41188f9a451a9fadfe864c12b16e0d9cb6fc25ef3376d7def2bb7e80d1cfb00",
+    "alpha": 0.125
+  },
+  "return": {
+    "source": "005358",
+    "caption": "the person is jogging in place.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/return_005358.mp4",
+    "sha256": "dcaaa61c90bc2fb8644d40e016222c7f32516538ef06657ae492f1829b916852",
+    "alpha": 0.125
+  },
+  "alternating": {
+    "source": "005573",
+    "caption": "a man kicks and jumps around as if he is practicing karate.",
+    "path": "/disk3/jaehoon/consolidated_inference_gaussian_20261223/videos/alternating_005573.mp4",
+    "sha256": "daa39a22c18dcd3f39dbf38416baa06327555967783dfc9349fb9cc5430078ef",
+    "alpha": 0.0
+  }
+}
