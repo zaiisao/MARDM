@@ -16,7 +16,7 @@ from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, co
 class MARDM(nn.Module):
     def __init__(self, ae_dim, cond_mode, latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
-                 diffmlps_batch_mul=4, diffmlps_model='SiT-XL', cond_drop_prob=0.1,
+                 diffmlps_batch_mul=4, cond_drop_prob=0.1,
                  clip_version='ViT-B/32', **kargs):
         super(MARDM, self).__init__()
 
@@ -66,7 +66,7 @@ class MARDM(nn.Module):
         # --------------------------------------------------------------------------
         # DiffMLPs
         print('Loading DiffMLPs...')
-        self.DiffMLPs = DiffMLPs_models[diffmlps_model](target_channels=self.ae_dim, z_channels=self.latent_dim)
+        self.DiffMLPs = DiffMLPs_models['DDPM-XL'](target_channels=self.ae_dim, z_channels=self.latent_dim)
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
     def __init_weights(self, module):
@@ -128,6 +128,9 @@ class MARDM(nn.Module):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
+        m_lens = torch.as_tensor(m_lens, device=device, dtype=torch.long)
+        if m_lens.shape != (b,) or (m_lens < 1).any() or (m_lens > l).any():
+            raise ValueError("latent lengths must be in [1, padded token count]")
 
         non_pad_mask = lengths_to_mask(m_lens, l)
         latents = torch.where(non_pad_mask.unsqueeze(-1), latents, torch.zeros_like(latents))
@@ -162,36 +165,41 @@ class MARDM(nn.Module):
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
         z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
-        token_contact = contact_states[:, :, :l * 4].reshape(b, 2, l, 4).permute(0, 2, 1, 3)
-        token_contact = F.one_hot(token_contact.long(), num_classes=7).reshape(b, l, 56).float()
-        token_condition = torch.cat((token_contact, geometry[:, None, :].expand(-1, l, -1)), dim=-1)
-        token_condition = token_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
-        visible_target = target.clone()
-        target = target.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
-        z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
-        recon_losses = []
-        predicted_tokens = []
-        per_replica_mask = mask.reshape(b * l)
-        for replica in range(self.diffmlps_batch_mul):
-            start = replica * b * l
-            stop = start + b * l
-            token_loss, prediction = self.DiffMLPs(
-                z=z[start:stop][per_replica_mask], target=target[start:stop][per_replica_mask],
-                condition=token_condition[start:stop][per_replica_mask]
-            )
-            token_loss_grid = target.new_zeros((b * l,))
-            token_loss_grid[per_replica_mask] = token_loss
-            token_loss_grid = token_loss_grid.reshape(b, l)
-            recon_losses.append(token_loss_grid.sum(dim=1).mean())
-            predicted_tokens.append(prediction)
-        recon_loss = torch.stack(recon_losses).mean()
-        predictions = torch.stack(predicted_tokens)
-        prediction_grid = target.new_zeros((self.diffmlps_batch_mul, b * l, d))
-        prediction_grid[mask.reshape(1, b * l).expand(self.diffmlps_batch_mul, -1)] = predictions.reshape(-1, d)
-        prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
-        prediction_grid = torch.where(mask[None, ..., None], prediction_grid, visible_target[None])
+        token_condition = self.contact_condition(geometry, contact_states, l)
+        flat_mask = mask.flatten()
+        selected = flat_mask.nonzero(as_tuple=True)[0]
+        if selected.numel() == 0:
+            raise ValueError("each training batch must contain a valid masked token")
+        target_flat = target.reshape(b * l, d)
+        z_flat = z.reshape(b * l, -1)
+        condition_flat = token_condition.reshape(b * l, -1)
+        selected = selected.repeat(self.diffmlps_batch_mul)
+        token_loss, predictions = self.DiffMLPs(
+            target_flat.index_select(0, selected), z_flat.index_select(0, selected),
+            condition_flat.index_select(0, selected)
+        )
+        predictions = predictions.reshape(self.diffmlps_batch_mul, -1, d)
+        token_loss = token_loss.reshape(self.diffmlps_batch_mul, -1)
+        loss_grid = target.new_zeros((self.diffmlps_batch_mul, b * l))
+        loss_grid = loss_grid.scatter(1, selected.reshape(self.diffmlps_batch_mul, -1), token_loss)
+        recon_loss = loss_grid.reshape(self.diffmlps_batch_mul, b, l).sum(-1).mean()
+        prediction_grid = target_flat.unsqueeze(0).expand(self.diffmlps_batch_mul, -1, -1).clone()
+        prediction_grid = prediction_grid.index_copy(1, selected[:selected.numel() // self.diffmlps_batch_mul], predictions)
         prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
         return recon_loss, prediction_grid
+
+    @staticmethod
+    def contact_condition(geometry, contact_states, token_count):
+        batch = contact_states.shape[0]
+        if geometry.shape != (batch, 12) or contact_states.ndim != 3 or contact_states.shape[1] != 2:
+            raise ValueError("contact geometry and states must have shapes [B, 12] and [B, 2, frames]")
+        if contact_states.shape[2] < token_count * 4:
+            raise ValueError("contact states must cover all latent-token frames")
+        states = contact_states[:, :, :token_count * 4]
+        states = states.reshape(batch, 2, token_count, 4).permute(0, 2, 1, 3)
+        states = F.one_hot(states.long(), num_classes=7).reshape(batch, token_count, 56).float()
+        geometry = geometry.reshape(batch, 12)
+        return torch.cat((states, geometry[:, None, :].expand(-1, token_count, -1)), dim=-1)
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, geometry, contact_states, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
         if hard_pseudo_reorder:
@@ -211,10 +219,10 @@ class MARDM(nn.Module):
             mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        token_contact = contact_states[:, :, :l * 4].reshape(b, 2, l, 4).permute(0, 2, 1, 3)
-        token_contact = F.one_hot(token_contact.long(), num_classes=7).reshape(b, l, 56).float()
-        token_condition = torch.cat((token_contact, geometry[:, None, :].expand(-1, l, -1)), dim=-1)
-        token_condition = token_condition.reshape(b * l, -1)[mask.reshape(-1)] if mask is not None else token_condition.reshape(b * l, -1)
+        token_condition = self.contact_condition(geometry, contact_states, l)
+        token_condition = token_condition.reshape(latents.shape[0] * l, -1)
+        if mask is not None:
+            token_condition = token_condition[mask.reshape(-1)]
         if do_cfg:
             token_condition = torch.cat((token_condition, token_condition), dim=0)
         output = self.DiffMLPs.sample(mixed_logits, condition=token_condition, temperature=temperature, cfg=cfg if do_cfg else 1)
@@ -243,8 +251,10 @@ class MARDM(nn.Module):
                  hard_pseudo_reorder=False
                  ):
         device = next(self.parameters()).device
-        l = max(m_lens)
+        l = int(m_lens.max())
         b = len(m_lens)
+        if (m_lens < 1).any() or geometry.shape != (b, 12) or contact_states.shape[:2] != (b, 2):
+            raise ValueError("generation requires positive lengths and aligned contact geometry and states")
 
         if self.cond_mode == 'text':
             with torch.no_grad():
@@ -288,12 +298,12 @@ class MARDM(nn.Module):
              m_lens,
              timesteps: int,
              cond_scale: int,
+             geometry,
+             contact_states,
              temperature=1,
              force_mask=False,
              edit_mask=None,
              padding_mask=None,
-             geometry=None,
-             contact_states=None,
              hard_pseudo_reorder=False,
              ):
 
@@ -306,14 +316,14 @@ class MARDM(nn.Module):
         elif self.cond_mode == 'action':
             cond_vector = self.encode_action(conds).to(device=device, dtype=torch.float32)
         elif self.cond_mode == 'uncond':
-            cond_vector = torch.zeros(1, self.latent_dim).float().to(device)
+            cond_vector = torch.zeros(len(m_lens), self.latent_dim, device=device)
         else:
             raise NotImplementedError("Unsupported condition mode!!!")
 
-        if padding_mask == None:
+        if padding_mask is None:
             padding_mask = ~lengths_to_mask(m_lens, l)
 
-        if edit_mask == None:
+        if edit_mask is None:
             mask_free = True
             latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(latents.shape[0], l, self.ae_dim).to(device),
                                   latents.permute(0, 2, 1))
@@ -350,7 +360,6 @@ class MARDM(nn.Module):
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
 
-        latents = torch.where(edit_mask.unsqueeze(-1), latents, latents)
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros_like(latents), latents)
         return latents.permute(0,2,1)
 
@@ -359,13 +368,9 @@ class MARDM(nn.Module):
 #################################################################################
 def mardm_ddpm_xl(**kwargs):
     return MARDM(latent_dim=1024, ff_size=4096, num_layers=1, num_heads=16, dropout=0.2, clip_dim=512,
-                 diffmlps_model="DDPM-XL", diffmlps_batch_mul=4, cond_drop_prob=0.1, **kwargs)
-def mardm_sit_xl(**kwargs):
-    return MARDM(latent_dim=1024, ff_size=4096, num_layers=1, num_heads=16, dropout=0.2, clip_dim=512,
-                 diffmlps_model="SiT-XL", diffmlps_batch_mul=4, cond_drop_prob=0.1, **kwargs)
-
+                 diffmlps_batch_mul=4, cond_drop_prob=0.1, **kwargs)
 MARDM_models = {
-    'MARDM-DDPM-XL': mardm_ddpm_xl, 'MARDM-SiT-XL': mardm_sit_xl,
+    'MARDM-DDPM-XL': mardm_ddpm_xl,
 }
 
 #################################################################################
