@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "observed": {
+    "step": 1,
+    "total": -5825.712890625,
+    "reconstruction": -6307.7275390625,
+    "native_mse": 0.004932592157274485,
+    "height": 20.867219924926758,
+    "pitch": 41.20159912109375,
+    "penetration": 34.907989501953125,
+    "original_stick": 339.4825439453125,
+    "oracle_stick": 385.0376281738281,
+    "actual2": 0.0092166131362319,
+    "oracle2": 0.010453388094902039,
+    "root2": 0.18346789479255676,
+    "swing2": 2.864412784576416,
+    "body2": 0.363298237323761,
+    "root_error2": 0.00530024291947484,
+    "relative_error2": 0.010308015160262585
+  },
+  "reference": "research/oracle_root_velocity/results.json initial/0"
+}

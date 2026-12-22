@@ -1,0 +1,342 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "source": "010390",
+      "motion_id": "010390",
+      "start": 0,
+      "frames": 148,
+      "max_abs_m": 3.5762786865234375e-07
+    },
+    {
+      "source": "011754",
+      "motion_id": "011754",
+      "start": 0,
+      "frames": 60,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "011576",
+      "motion_id": "011576",
+      "start": 0,
+      "frames": 120,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "012998",
+      "motion_id": "012998",
+      "start": 0,
+      "frames": 192,
+      "max_abs_m": 2.980232238769531e-07
+    },
+    {
+      "source": "002589",
+      "motion_id": "002589",
+      "start": 0,
+      "frames": 188,
+      "max_abs_m": 2.682209014892578e-07
+    },
+    {
+      "source": "006574",
+      "motion_id": "006574",
+      "start": 0,
+      "frames": 156,
+      "max_abs_m": 8.940696716308594e-08
+    },
+    {
+      "source": "014146",
+      "motion_id": "M014146",
+      "start": 0,
+      "frames": 144,
+      "max_abs_m": 2.384185791015625e-07
+    },
+    {
+      "source": "000730",
+      "motion_id": "M000730",
+      "start": 0,
+      "frames": 72,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "004387",
+      "motion_id": "004387",
+      "start": 0,
+      "frames": 80,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "007960",
+      "motion_id": "M007960",
+      "start": 0,
+      "frames": 48,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "005359",
+      "motion_id": "M005359",
+      "start": 0,
+      "frames": 84,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "005961",
+      "motion_id": "M005961",
+      "start": 0,
+      "frames": 88,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "005358",
+      "motion_id": "005358",
+      "start": 0,
+      "frames": 32,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "008748",
+      "motion_id": "M008748",
+      "start": 0,
+      "frames": 36,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "011008",
+      "motion_id": "M011008",
+      "start": 0,
+      "frames": 112,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "000814",
+      "motion_id": "000814",
+      "start": 0,
+      "frames": 96,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "014437",
+      "motion_id": "M014437",
+      "start": 0,
+      "frames": 104,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "014047",
+      "motion_id": "M014047",
+      "start": 0,
+      "frames": 152,
+      "max_abs_m": 1.1920928955078125e-07
+    },
+    {
+      "source": "008576",
+      "motion_id": "M008576",
+      "start": 0,
+      "frames": 112,
+      "max_abs_m": 1.4901161193847656e-08
+    },
+    {
+      "source": "008511",
+      "motion_id": "008511",
+      "start": 0,
+      "frames": 56,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "014280",
+      "motion_id": "014280",
+      "start": 0,
+      "frames": 68,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "005573",
+      "motion_id": "005573",
+      "start": 0,
+      "frames": 180,
+      "max_abs_m": 2.384185791015625e-07
+    },
+    {
+      "source": "009058",
+      "motion_id": "009058",
+      "start": 0,
+      "frames": 80,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "012718",
+      "motion_id": "012718",
+      "start": 0,
+      "frames": 100,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "012193",
+      "motion_id": "012193",
+      "start": 0,
+      "frames": 96,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "012471",
+      "motion_id": "M012471",
+      "start": 0,
+      "frames": 120,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "004792",
+      "motion_id": "004792",
+      "start": 0,
+      "frames": 64,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "003113",
+      "motion_id": "003113",
+      "start": 0,
+      "frames": 180,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "001212",
+      "motion_id": "M001212",
+      "start": 0,
+      "frames": 96,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "001735",
+      "motion_id": "M001735",
+      "start": 0,
+      "frames": 160,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "006149",
+      "motion_id": "M006149",
+      "start": 0,
+      "frames": 152,
+      "max_abs_m": 8.940696716308594e-08
+    },
+    {
+      "source": "004801",
+      "motion_id": "M004801",
+      "start": 0,
+      "frames": 108,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "009165",
+      "motion_id": "009165",
+      "start": 0,
+      "frames": 128,
+      "max_abs_m": 2.384185791015625e-07
+    },
+    {
+      "source": "007635",
+      "motion_id": "M007635",
+      "start": 0,
+      "frames": 120,
+      "max_abs_m": 2.384185791015625e-07
+    },
+    {
+      "source": "003488",
+      "motion_id": "003488",
+      "start": 0,
+      "frames": 144,
+      "max_abs_m": 7.450580596923828e-08
+    },
+    {
+      "source": "013171",
+      "motion_id": "013171",
+      "start": 0,
+      "frames": 168,
+      "max_abs_m": 3.5762786865234375e-07
+    },
+    {
+      "source": "007654",
+      "motion_id": "M007654",
+      "start": 0,
+      "frames": 100,
+      "max_abs_m": 1.1920928955078125e-07
+    },
+    {
+      "source": "006974",
+      "motion_id": "006974",
+      "start": 0,
+      "frames": 96,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "003315",
+      "motion_id": "003315",
+      "start": 0,
+      "frames": 72,
+      "max_abs_m": 1.1920928955078125e-07
+    },
+    {
+      "source": "013143",
+      "motion_id": "013143",
+      "start": 0,
+      "frames": 168,
+      "max_abs_m": 4.76837158203125e-07
+    },
+    {
+      "source": "011910",
+      "motion_id": "M011910",
+      "start": 0,
+      "frames": 68,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "014078",
+      "motion_id": "014078",
+      "start": 0,
+      "frames": 160,
+      "max_abs_m": 1.1920928955078125e-07
+    },
+    {
+      "source": "007791",
+      "motion_id": "M007791",
+      "start": 0,
+      "frames": 92,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "003776",
+      "motion_id": "003776",
+      "start": 0,
+      "frames": 132,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "009913",
+      "motion_id": "M009913",
+      "start": 0,
+      "frames": 120,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "006012",
+      "motion_id": "006012",
+      "start": 0,
+      "frames": 104,
+      "max_abs_m": 2.9802322387695312e-08
+    },
+    {
+      "source": "012713",
+      "motion_id": "012713",
+      "start": 0,
+      "frames": 32,
+      "max_abs_m": 5.960464477539063e-08
+    },
+    {
+      "source": "007751",
+      "motion_id": "M007751",
+      "start": 0,
+      "frames": 64,
+      "max_abs_m": 5.960464477539063e-08
+    }
+  ],
+  "max_abs_m": 4.76837158203125e-07
+}
