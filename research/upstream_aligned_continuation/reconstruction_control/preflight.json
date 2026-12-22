@@ -1,0 +1,5 @@
+{
+  "coefficient": 0.0,
+  "source": "../preflight.json",
+  "control": "Native reconstruction only; frozen contact conditioning retained. Same runner, seed, schedule, optimizer, milestones and stop gates."
+}
