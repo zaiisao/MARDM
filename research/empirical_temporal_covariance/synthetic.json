@@ -1,0 +1,82 @@
+{
+  "constant": {
+    "velocity_rms": 0.05,
+    "peak_cm": 5.0,
+    "endpoint_cm": 5.0,
+    "duration_s": 1.0,
+    "scores": {
+      "original": {
+        "nll": 23.460996580118923,
+        "velocity_gradient_norm": 209.841532692144
+      },
+      "previous": {
+        "nll": 97.6290242743793,
+        "velocity_gradient_norm": 72.95779069657267
+      },
+      "empirical": {
+        "nll": 23.09073230137882,
+        "velocity_gradient_norm": 179.1449451773185
+      }
+    }
+  },
+  "parabolic_return": {
+    "velocity_rms": 0.049999999999999996,
+    "peak_cm": 2.1677749238103,
+    "endpoint_cm": 0.0,
+    "duration_s": 1.0,
+    "scores": {
+      "original": {
+        "nll": 23.46099658011892,
+        "velocity_gradient_norm": 209.84153269214397
+      },
+      "previous": {
+        "nll": 92.30859267629222,
+        "velocity_gradient_norm": 23.34164516685518
+      },
+      "empirical": {
+        "nll": 22.87398355887545,
+        "velocity_gradient_norm": 179.12486115609698
+      }
+    }
+  },
+  "brief_return": {
+    "velocity_rms": 0.05000000000000002,
+    "peak_cm": 1.3693063937629157,
+    "endpoint_cm": 0.0,
+    "duration_s": 1.0,
+    "scores": {
+      "original": {
+        "nll": 23.460996580118934,
+        "velocity_gradient_norm": 209.84153269214406
+      },
+      "previous": {
+        "nll": 90.63572665662231,
+        "velocity_gradient_norm": 12.913228802159276
+      },
+      "empirical": {
+        "nll": 25.66505620970078,
+        "velocity_gradient_norm": 200.71132096692818
+      }
+    }
+  },
+  "alternating": {
+    "velocity_rms": 0.049999999999999996,
+    "peak_cm": 0.25,
+    "endpoint_cm": 0.0,
+    "duration_s": 1.0,
+    "scores": {
+      "original": {
+        "nll": 23.460996580118916,
+        "velocity_gradient_norm": 209.84153269214397
+      },
+      "previous": {
+        "nll": 90.05096863903276,
+        "velocity_gradient_norm": 0.8174403568446723
+      },
+      "empirical": {
+        "nll": 23.78059433778637,
+        "velocity_gradient_norm": 184.837111915887
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "method": "2000 held-out source-cluster bootstrap draws; mirrored IDs grouped; predicted covariance held fixed",
+  "source_clusters": 189,
+  "checks": [
+    {
+      "transitions": 1,
+      "windows": 40722,
+      "predicted_trace": 0.003798173640636507,
+      "observed_trace": 0.004085593589448872,
+      "observed_source_bootstrap_ci95": [
+        0.002310122666624145,
+        0.006614014848014934
+      ]
+    },
+    {
+      "transitions": 2,
+      "windows": 39389,
+      "predicted_trace": 0.00512330718239978,
+      "observed_trace": 0.005563916974335617,
+      "observed_source_bootstrap_ci95": [
+        0.00329523632772357,
+        0.008689202310427527
+      ]
+    },
+    {
+      "transitions": 4,
+      "windows": 36928,
+      "predicted_trace": 0.006636282501379818,
+      "observed_trace": 0.007441536698040834,
+      "observed_source_bootstrap_ci95": [
+        0.00444735617081896,
+        0.011486720995643645
+      ]
+    },
+    {
+      "transitions": 8,
+      "windows": 32656,
+      "predicted_trace": 0.008119931568466562,
+      "observed_trace": 0.009202152323816885,
+      "observed_source_bootstrap_ci95": [
+        0.005523383865959742,
+        0.014138129495800456
+      ]
+    },
+    {
+      "transitions": 16,
+      "windows": 26159,
+      "predicted_trace": 0.00912381480308625,
+      "observed_trace": 0.011172744663632654,
+      "observed_source_bootstrap_ci95": [
+        0.006607345627725752,
+        0.01759030078119133
+      ]
+    },
+    {
+      "transitions": 32,
+      "windows": 19513,
+      "predicted_trace": 0.011407991151209483,
+      "observed_trace": 0.014320403133852595,
+      "observed_source_bootstrap_ci95": [
+        0.00816773056535897,
+        0.023135705213229944
+      ]
+    },
+    {
+      "transitions": 64,
+      "windows": 12530,
+      "predicted_trace": 0.014726562498265263,
+      "observed_trace": 0.014062948104656187,
+      "observed_source_bootstrap_ci95": [
+        0.00910726360662075,
+        0.0214094615451371
+      ]
+    },
+    {
+      "transitions": 128,
+      "windows": 4822,
+      "predicted_trace": 0.029154677642787216,
+      "observed_trace": 0.01904171814082508,
+      "observed_source_bootstrap_ci95": [
+        0.014007743271401604,
+        0.02552826342965166
+      ]
+    },
+    {
+      "transitions": 195,
+      "windows": 47,
+      "predicted_trace": 0.025275094497437166,
+      "observed_trace": 0.02280439272237027,
+      "observed_source_bootstrap_ci95": [
+        0.017137492648775364,
+        0.02801368740943132
+      ]
+    }
+  ]
+}

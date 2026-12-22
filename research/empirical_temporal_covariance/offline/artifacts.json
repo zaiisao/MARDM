@@ -1,0 +1,8 @@
+{
+  "covariance": "/disk1/jaehoon/empirical_temporal_windows_20261222/window_covariances.npz",
+  "covariance_sha256": "1d93428938b9aaf0cbf8946ab2e6f4f34c829469554ebacc8357e540189ab6d4",
+  "episode_cache": "/disk1/jaehoon/empirical_temporal_windows_20261222/episodes.npz",
+  "episode_cache_sha256": "307bcd7253cbfb1f1ebd5fafd755f9d18af1d3458f1c07e18fee4ab1a606a064",
+  "base": "47c897e1c775e12b1d957196648268be9bfce92c",
+  "device": "cuda:2"
+}
