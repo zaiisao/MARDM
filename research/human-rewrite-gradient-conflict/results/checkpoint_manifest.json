@@ -54,5 +54,26 @@
     "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/step_0500.pt",
     "bytes": 4696218778,
     "sha256": "b156a261d95a8e940fa31c4f2451f27b28cb41424066fc53fcd910f776ed4437"
+  },
+  {
+    "arm": "control",
+    "step": 1000,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/step_1000.pt",
+    "bytes": 4696218778,
+    "sha256": "6c695da20e1f3803bca5a9874aeeb62a1e114f7551b7cd8c69a6ce994b5539a7"
+  },
+  {
+    "arm": "c_0.0001",
+    "step": 1000,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.0001/step_1000.pt",
+    "bytes": 4696218778,
+    "sha256": "68c058742e91b63da0797bf1245ed1a48ccba130339d8b2097b6604eaa65abc9"
+  },
+  {
+    "arm": "c_0.01",
+    "step": 1000,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/step_1000.pt",
+    "bytes": 4696218778,
+    "sha256": "6d89f1222564d8afe8ea2214f8be80196950df716d68f0ab26672ee853d307b9"
   }
 ]

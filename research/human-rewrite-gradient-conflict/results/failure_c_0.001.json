@@ -1,0 +1,8 @@
+{
+  "last_completed_update": 758,
+  "failed_update": 759,
+  "error": "ValueError: valid ankle and toe coordinates must be finite",
+  "replay_from_update": 500,
+  "replay_matches_losses": true,
+  "checkpoint": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.001/step_0500.pt"
+}

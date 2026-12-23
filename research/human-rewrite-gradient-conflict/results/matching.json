@@ -1,9 +1,20 @@
 {
   "initial_sha256": "e2b5ee457843d32af2929080557b4179606e6bbbb49376122eacdb512180a9d7",
-  "matched_updates": 500,
+  "matched_updates": 758,
   "completed_milestones": [
     100,
-    500
+    500,
+    1000
   ],
-  "contact_plans_equal": true
+  "contact_plans_equal": true,
+  "failures": {
+    "c_0.001": {
+      "last_completed_update": 758,
+      "failed_update": 759,
+      "error": "ValueError: valid ankle and toe coordinates must be finite",
+      "replay_from_update": 500,
+      "replay_matches_losses": true,
+      "checkpoint": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.001/step_0500.pt"
+    }
+  }
 }

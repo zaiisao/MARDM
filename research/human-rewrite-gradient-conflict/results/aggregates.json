@@ -91,6 +91,41 @@
         "jerk_m_s3": 241.92846298217773,
         "bone_length_sd_m": 0.021744289668276906
       }
+    },
+    "1000": {
+      "control": {
+        "sticking_cm_s": 64.42734003067017,
+        "penetration_cm": 2.0477535724639893,
+        "airborne_clearance_cm": -1.9996141365596227,
+        "root_displacement_m": 0.848797257989645,
+        "root_travel_m": 1.5239801108837128,
+        "joint_speed_m_s": 0.515979453921318,
+        "swing_speed_m_s": 0.615330696105957,
+        "jerk_m_s3": 188.84399795532227,
+        "bone_length_sd_m": 0.016218131757341325
+      },
+      "c_0.0001": {
+        "sticking_cm_s": 64.63100337982178,
+        "penetration_cm": 1.4960456788539886,
+        "airborne_clearance_cm": -0.9794908570391792,
+        "root_displacement_m": 0.7939691245555878,
+        "root_travel_m": 1.5270726904273033,
+        "joint_speed_m_s": 0.5276259519159794,
+        "swing_speed_m_s": 0.6138222983905247,
+        "jerk_m_s3": 196.73687553405762,
+        "bone_length_sd_m": 0.01636824128217995
+      },
+      "c_0.01": {
+        "sticking_cm_s": 34.73776578903198,
+        "penetration_cm": 1.8048541843891144,
+        "airborne_clearance_cm": -1.6726653235299247,
+        "root_displacement_m": 0.25485101342201233,
+        "root_travel_m": 0.865573588758707,
+        "joint_speed_m_s": 0.3463427759706974,
+        "swing_speed_m_s": 0.4531132067952837,
+        "jerk_m_s3": 131.57200813293457,
+        "bone_length_sd_m": 0.011697490001097322
+      }
     }
   },
   "gradients": {
@@ -136,6 +171,23 @@
         "cosine": 0.10224251351362773,
         "negative_batches": 0,
         "ratio": 0.1009262445237801
+      }
+    },
+    "1000": {
+      "control": {
+        "cosine": 0.08098372547676577,
+        "negative_batches": 1,
+        "ratio": 0.0016072997087448941
+      },
+      "c_0.0001": {
+        "cosine": 0.046296271369249645,
+        "negative_batches": 1,
+        "ratio": 0.0015870387771981377
+      },
+      "c_0.01": {
+        "cosine": 0.0653302785012328,
+        "negative_batches": 0,
+        "ratio": 0.10337224026164867
       }
     }
   }
