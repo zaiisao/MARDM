@@ -11,5 +11,7 @@
   "init_sha256": "fd7a425b22bd9161099bc307a15b13404768cab22a331bcad497cd003cfe59a0",
   "train": 20942,
   "val": 1300,
-  "data": "/tmp/physmard-gradient-audit/data/HumanML3D"
+  "data": "/tmp/physmard-gradient-audit/data/HumanML3D",
+  "normalizer_sample_sha256": "bcb37f139af067ac3d6cbb79ed87dbd7acd11e25ce3a84c114f3a8dcba479169",
+  "normalizer_sample_crops": 42914
 }

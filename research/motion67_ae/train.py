@@ -27,11 +27,12 @@ def main():
  tr=load('train'); va=load('val');
  rng=np.random.default_rng(SEED); mids=rng.integers(0,len(tr),size=(10000,BATCH)); starts=np.stack([rng.integers(0,len(tr[int(i)][1])-T+1) for i in mids.flat]).reshape(mids.shape)
  np.savez_compressed(out/'stream.npz',motion_index=mids,starts=starts,train_ids=np.array([i for i,_ in tr])); stream_hash=H(np.column_stack([mids.ravel(),starts.ravel()]))
+ stats_ids=[]; stats_starts=[]
  if arm=='motion67':
   stat_rng=np.random.default_rng(SEED); samples=[]
   # Fixed sample of up to three valid training crops per split entry, order preserved.
   for mid,x in tr:
-   ns=min(3,max(1,len(x)//T)); ss=stat_rng.integers(0,len(x)-T+1,size=ns)
+   ns=min(3,max(1,len(x)//T)); ss=stat_rng.integers(0,len(x)-T+1,size=ns); stats_ids.extend([mid]*len(ss)); stats_starts.extend(ss.tolist())
    samples.extend([encode(x[s:s+T]) for s in ss])
   mu,sd=__import__('panel').fit_motion67(samples)
  elif arm=='native':
@@ -40,11 +41,12 @@ def main():
   # CAWD stats use the fixed crop stream, sampled uniformly from eligible training motions.
   from utils.cawd import CAWDNormalizer
   sm=[]; srng=np.random.default_rng(SEED)
-  for _,xx in tr:
-   ns=min(3,max(1,len(xx)//T)); ss=srng.integers(0,len(xx)-T+1,size=ns)
+  for mid,xx in tr:
+   ns=min(3,max(1,len(xx)//T)); ss=srng.integers(0,len(xx)-T+1,size=ns); stats_ids.extend([mid]*len(ss)); stats_starts.extend(ss.tolist())
    for st in ss: sm.append(ric_to_cawd(torch.from_numpy(xx[int(st):int(st)+T]),lam=DEFAULT_LAMBDA).numpy())
   mu=np.stack([np.concatenate([y[:-1] for y in sm]).mean(0),np.stack([y[-1] for y in sm]).mean(0)]);sd=np.stack([np.concatenate([y[:-1] for y in sm]).std(0),np.stack([y[-1] for y in sm]).std(0)]).clip(1e-7)
  np.savez(out/'normalizer.npz',mean=mu,std=sd,representation=arm)
+ if stats_ids: np.savez_compressed(out/'normalizer_sample.npz',motion_ids=np.asarray(stats_ids),starts=np.asarray(stats_starts,dtype=np.int64))
  def transform(raw):
   if arm=='native': y=raw; m=np.broadcast_to(mu[0],y.shape);s=np.broadcast_to(sd[0],y.shape)
   elif arm=='cawd':

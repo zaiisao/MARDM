@@ -10,6 +10,7 @@
 - Training: seed 3407, batch 256, 64-frame windows, 10,000 updates, AdamW `(0.9, 0.99)`, zero weight decay, `2e-4` with 2k warmup, same fresh initialization and sampled stream in every arm.
 - Stream SHA-256 (all arms): `92da7efd563bc4fa707aebe4de857eb974d1bf61d90cf46e04d14288f59ddee3`
 - Initial state SHA-256 (all arms): `fd7a425b22bd9161099bc307a15b13404768cab22a331bcad497cd003cfe59a0`
+- CAWD and motion67 normalizer crop sample: 42,914 train-only `(motion_id, start)` records, SHA-256 `bcb37f139af067ac3d6cbb79ed87dbd7acd11e25ce3a84c114f3a8dcba479169` (saved as `normalizer_sample.npz` in each arm directory).
 
 Train arms independently with:
 
