@@ -1,0 +1,30 @@
+[
+  {
+    "arm": "control",
+    "step": 100,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/step_0100.pt",
+    "bytes": 4696218778,
+    "sha256": "cb435473efa6deac591175fba6714f5f5f7a4b66999cba61f2bf54f62ca1ee07"
+  },
+  {
+    "arm": "c_0.0001",
+    "step": 100,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.0001/step_0100.pt",
+    "bytes": 4696218778,
+    "sha256": "a10feb1d406305cf571b91cb93d545182c2af8503236c7f98e2e1a7d119aac95"
+  },
+  {
+    "arm": "c_0.001",
+    "step": 100,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.001/step_0100.pt",
+    "bytes": 4696218778,
+    "sha256": "d5b938d36487bc5a351a85d7f3d76ed96bae217afc73c34307a4c555a3220393"
+  },
+  {
+    "arm": "c_0.01",
+    "step": 100,
+    "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/step_0100.pt",
+    "bytes": 4696218778,
+    "sha256": "04cd431469754446b4b3b2cdb3d4282c11641e59884d7d79e9e8a53f47f27245"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "c_pidm": 0.0001,
+  "seed": 3407,
+  "batch_size": 64,
+  "lr": 0.0002,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "weight_decay": 1e-05,
+  "warmup": 2000,
+  "ema": 0.9999,
+  "init_sha256": "e2b5ee457843d32af2929080557b4179606e6bbbb49376122eacdb512180a9d7",
+  "train_size": 24546,
+  "val_size": 1530,
+  "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "posterior": "/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt",
+  "prior": "/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt",
+  "device": "cuda:0",
+  "steps": 5000,
+  "checkpoint_steps": [
+    100,
+    500,
+    1000,
+    5000
+  ],
+  "control_diagnostic_c": 0.0001,
+  "training_rng": "per-step data and forward seeds; native losses",
+  "source_commit": "1a120eb1689bb58ca184cfc91d2141b981e8abc3"
+}
