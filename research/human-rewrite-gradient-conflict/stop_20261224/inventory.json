@@ -1,0 +1,231 @@
+[
+  {
+    "arm": "control",
+    "log_lines": 1976,
+    "last_record": {
+      "step": 1976,
+      "reconstruction": -18020.4453125,
+      "physical": 664.5153198242188,
+      "components": {
+        "height": 33.388832092285156,
+        "pitch": 325.5775451660156,
+        "velocity": 269.6427917480469,
+        "penetration": 35.90620422363281
+      },
+      "data_sha256": "aa6807f7c566568152db95843d40094d5e2331fd028cc0fc831010036c87c0dd",
+      "indices_sha256": "3b22f21a01f1e820447480ca2c4b347b39e38508adc855779919de760c561365",
+      "timestep_sha256": "4a392b90fc7e42f29fe5c11b08f4b548bc07bca86cc5f28f585b18bbd7f3bb44",
+      "elapsed": 5678.169135093689
+    },
+    "checkpoints": [
+      {
+        "arm": "control",
+        "step": 100,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/step_0100.pt",
+        "bytes": 4696218778,
+        "sha256": "cb435473efa6deac591175fba6714f5f5f7a4b66999cba61f2bf54f62ca1ee07"
+      },
+      {
+        "arm": "control",
+        "step": 500,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/step_0500.pt",
+        "bytes": 4696218778,
+        "sha256": "93a9d64b928d871cd6246945f6be599fd8aee15f31388699428365879194f703"
+      },
+      {
+        "arm": "control",
+        "step": 1000,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/step_1000.pt",
+        "bytes": 4696218778,
+        "sha256": "6c695da20e1f3803bca5a9874aeeb62a1e114f7551b7cd8c69a6ce994b5539a7"
+      }
+    ],
+    "files": [
+      "config.json",
+      "generated_0100.npz",
+      "generated_0500.npz",
+      "generated_1000.npz",
+      "grad_0100.json",
+      "grad_0500.json",
+      "grad_1000.json",
+      "metrics_0100.json",
+      "metrics_0500.json",
+      "metrics_1000.json",
+      "process.log",
+      "step_0100.pt",
+      "step_0500.pt",
+      "step_1000.pt",
+      "training.jsonl"
+    ]
+  },
+  {
+    "arm": "c_0.0001",
+    "log_lines": 1968,
+    "last_record": {
+      "step": 1968,
+      "reconstruction": 27254.134765625,
+      "physical": 621.5267333984375,
+      "components": {
+        "height": 29.25872039794922,
+        "pitch": 301.17413330078125,
+        "velocity": 258.39300537109375,
+        "penetration": 32.700843811035156
+      },
+      "data_sha256": "d3d9b7bac399a72ae2ca36f881887eb57d853c769f90b1f6d9d5b0c42b14042e",
+      "indices_sha256": "20fd956041287c4420bf7ccc629c328b81812c2062f59f30c0c576219e22ce03",
+      "timestep_sha256": "35f8cf752e59a210f16a3d69afdfa7fe73b1a07f682d3bc6313460d79c8499fe",
+      "elapsed": 5676.936217308044
+    },
+    "checkpoints": [
+      {
+        "arm": "c_0.0001",
+        "step": 100,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.0001/step_0100.pt",
+        "bytes": 4696218778,
+        "sha256": "a10feb1d406305cf571b91cb93d545182c2af8503236c7f98e2e1a7d119aac95"
+      },
+      {
+        "arm": "c_0.0001",
+        "step": 500,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.0001/step_0500.pt",
+        "bytes": 4696218778,
+        "sha256": "799d206f5d9e98108c3bd4881cd34641f15ed348d5bf87d162c6577854f30e6c"
+      },
+      {
+        "arm": "c_0.0001",
+        "step": 1000,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.0001/step_1000.pt",
+        "bytes": 4696218778,
+        "sha256": "68c058742e91b63da0797bf1245ed1a48ccba130339d8b2097b6604eaa65abc9"
+      }
+    ],
+    "files": [
+      "config.json",
+      "generated_0100.npz",
+      "generated_0500.npz",
+      "generated_1000.npz",
+      "grad_0100.json",
+      "grad_0500.json",
+      "grad_1000.json",
+      "metrics_0100.json",
+      "metrics_0500.json",
+      "metrics_1000.json",
+      "process.log",
+      "step_0100.pt",
+      "step_0500.pt",
+      "step_1000.pt",
+      "training.jsonl"
+    ]
+  },
+  {
+    "arm": "c_0.001",
+    "log_lines": 758,
+    "last_record": {
+      "step": 758,
+      "reconstruction": 122.9237060546875,
+      "physical": -312.70440673828125,
+      "components": {
+        "height": -237.68515014648438,
+        "pitch": 96.39220428466797,
+        "velocity": 127.72139739990234,
+        "penetration": -299.13287353515625
+      },
+      "data_sha256": "605e0dbbed069fc6290bc42af555d39b158aa75174a18e2dc3e096039678f7ba",
+      "indices_sha256": "505a1ff2120396d255cc2540edc2dc4b85d3cb0a425c26de81c818c37adbb4b7",
+      "timestep_sha256": "95e994db2afb880e65268d33a1257a1e56c9568258b5135e1bd4484c01346b53",
+      "elapsed": 799.3869478702545
+    },
+    "checkpoints": [
+      {
+        "arm": "c_0.001",
+        "step": 100,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.001/step_0100.pt",
+        "bytes": 4696218778,
+        "sha256": "d5b938d36487bc5a351a85d7f3d76ed96bae217afc73c34307a4c555a3220393"
+      },
+      {
+        "arm": "c_0.001",
+        "step": 500,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.001/step_0500.pt",
+        "bytes": 4696218778,
+        "sha256": "643beac966e4840663535e2d2d5b11b1704ddefb91e5dcb71eec59d911ae284f"
+      }
+    ],
+    "files": [
+      "config.json",
+      "failure.json",
+      "generated_0100.npz",
+      "generated_0500.npz",
+      "grad_0100.json",
+      "grad_0500.json",
+      "metrics_0100.json",
+      "metrics_0500.json",
+      "process.log",
+      "step_0100.pt",
+      "step_0500.pt",
+      "training.jsonl",
+      "training_failed_0758.jsonl"
+    ]
+  },
+  {
+    "arm": "c_0.01",
+    "log_lines": 1042,
+    "last_record": {
+      "step": 1042,
+      "reconstruction": 13086.6796875,
+      "physical": 23.32586669921875,
+      "components": {
+        "height": -434.18670654296875,
+        "pitch": -54.87364959716797,
+        "velocity": 1046.2696533203125,
+        "penetration": -533.8834228515625
+      },
+      "data_sha256": "7323cec1c44a55849f7206a043fdf3af891e35cb6af4d0ccae16fcd569ba61aa",
+      "indices_sha256": "c249fb2ef055d4dfe4970716d0abc5ec8f4c4bbaee88ffe1d43b074f69ede27e",
+      "timestep_sha256": "3cddb302db0dc2161d8da21cee1f55937150670a87f47f6ff1ee5cc95035556a",
+      "elapsed": 130.1841127872467
+    },
+    "checkpoints": [
+      {
+        "arm": "c_0.01",
+        "step": 100,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/step_0100.pt",
+        "bytes": 4696218778,
+        "sha256": "04cd431469754446b4b3b2cdb3d4282c11641e59884d7d79e9e8a53f47f27245"
+      },
+      {
+        "arm": "c_0.01",
+        "step": 500,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/step_0500.pt",
+        "bytes": 4696218778,
+        "sha256": "b156a261d95a8e940fa31c4f2451f27b28cb41424066fc53fcd910f776ed4437"
+      },
+      {
+        "arm": "c_0.01",
+        "step": 1000,
+        "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/step_1000.pt",
+        "bytes": 4696218778,
+        "sha256": "6d89f1222564d8afe8ea2214f8be80196950df716d68f0ab26672ee853d307b9"
+      }
+    ],
+    "files": [
+      "config.json",
+      "failure.json",
+      "generated_0100.npz",
+      "generated_0500.npz",
+      "generated_1000.npz",
+      "grad_0100.json",
+      "grad_0500.json",
+      "grad_1000.json",
+      "metrics_0100.json",
+      "metrics_0500.json",
+      "metrics_1000.json",
+      "process.log",
+      "step_0100.pt",
+      "step_0500.pt",
+      "step_1000.pt",
+      "training.jsonl",
+      "training_failed_1042.jsonl"
+    ]
+  }
+]
