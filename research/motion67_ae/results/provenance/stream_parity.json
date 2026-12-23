@@ -1,0 +1,8 @@
+{
+  "all_arrays_identical": true,
+  "paths": [
+    "/disk2/janine/sogang_motion67_ae_20261224/native_trainonly/run/native/stream.npz",
+    "/disk2/janine/sogang_motion67_ae_20261224/matched_archive/cawd/stream.npz",
+    "/disk2/janine/sogang_motion67_ae_20261224/matched_archive/motion67/stream.npz"
+  ]
+}

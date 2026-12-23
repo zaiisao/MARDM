@@ -13,7 +13,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--dir',required=True);p.add_argument('--steps',type=int,nargs='+',required=True);p.add_argument('--native-dir');p.add_argument('--out',required=True);a=p.parse_args()
  root=Path(a.dir);result={'steps':a.steps,'means':[],'paired':[],'note':'Mean per source; paired source-cluster bootstrap 2000 resamples, seed 3407. Units follow panel.py.'}
  rng=np.random.default_rng(3407)
- train_ids=set(x.lstrip('M') for x in (Path('/tmp/physmard-gradient-audit/data/HumanML3D')/'train.txt').read_text().splitlines())
+ train_ids=set(x.lstrip('M') for x in (Path('/disk1/jaehoon/motion-diffusion-model-dataset/HumanML3D')/'train.txt').read_text().splitlines())
  for step in a.steps:
   for panel in ['primary','secondary']:
    data={}

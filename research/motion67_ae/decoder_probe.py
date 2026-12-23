@@ -145,9 +145,9 @@ def run(arm,step,device,out):
      if v>=val:break
      if v<=target:
       for _ in range(12):
-       mid=(lo+hi)/2;vv=float(objective(cur.detach()+mid*d,kind))
-       if vv>target:lo=mid
-       else:hi=mid
+       alpha=(lo+hi)/2;vv=float(objective(cur.detach()+alpha*d,kind))
+       if vv>target:lo=alpha
+       else:hi=alpha
       trial=cur.detach()+hi*d;v=float(objective(trial,kind))
      cur=trial;val=v
     pred=decode(cur.detach()).detach().cpu().numpy()
@@ -171,4 +171,6 @@ def run(arm,step,device,out):
  with path.open('x') as f:json.dump(rows,f,indent=2,allow_nan=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--arm',required=True);p.add_argument('--step',type=int,default=10000);p.add_argument('--device',default='cuda:0');p.add_argument('--out',required=True);a=p.parse_args()
+ if Path(a.out).exists():
+  print('Existing probe retained:',a.out,flush=True);sys.exit(0)
  torch.set_num_threads(1);run(a.arm,a.step,a.device,a.out)

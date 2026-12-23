@@ -45,3 +45,12 @@ Training-only statistics and split provenance are in the adjacent
 `native_trainonly` directory. To reproduce, set `PYTHONPATH=.`,
 `MOTION67_RUN_DIR` to a fresh directory and `MOTION67_NATIVE_STATS` to
 the output of `native_stats.py` when running the native arm.
+
+## Decoder probe correction
+
+The earlier decoder probe files named `*_fp64.json`, `decoder_native.json`,
+`decoder_cawd.json` and `*step02000.json` contain incorrect motion IDs
+because a line-search variable shadowed the ID. Preserve them as historical
+outputs. Use the `*_v2.json` probes and `decoder_summary_v2.json` for the
+paired results. The corrected probe was rerun without changing model weights.
+The final report uses only the corrected IDs.

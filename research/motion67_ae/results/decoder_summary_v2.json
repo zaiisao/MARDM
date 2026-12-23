@@ -1,0 +1,812 @@
+[
+  {
+    "arm": "native",
+    "kind": "speed",
+    "mask": 1.0,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10005982538322519,
+    "max_fd_relative_error": 1.5406862192824064e-09,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.00456660404413213,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.0008448637283119537,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -0.0003152307702984497,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.0012711464488661672,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.44419917247977797,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.0922138284123718,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.10757804046576301,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.0001312951790217315,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "native",
+    "kind": "speed",
+    "mask": 0.5,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10004410516856066,
+    "max_fd_relative_error": 6.736926907428873e-10,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.009996210859895362,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.0012629929762926206,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -0.0007485347636920769,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.001103055128946151,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.4686927547230578,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.11217710294284812,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.09322830733260344,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -8.310581805510281e-05,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "native",
+    "kind": "speed",
+    "mask": 0.25,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10001159136597179,
+    "max_fd_relative_error": 6.260223000515565e-10,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.0027706640884312614,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.0006321471039651659,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -0.00016014081066087482,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.00023889200708526737,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.3902725561238237,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.0690816573088138,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.10007626898013482,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -7.557124314296754e-05,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "native",
+    "kind": "endpoint",
+    "mask": 1.0,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10014753768786686,
+    "max_fd_relative_error": 1.2405005768722739e-06,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.004853832533075413,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.0004653451959258856,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -0.00021434868075398406,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.0002391629139661955,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.18120192580208783,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.11173686735439606,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.008921979077258974,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -4.056704430058233e-05,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "native",
+    "kind": "endpoint",
+    "mask": 0.5,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.1001076983665686,
+    "max_fd_relative_error": 1.0372291597500102e-06,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 0.005555846611432061,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00018446452549187448,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -4.8831916992814195e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.00035998814210458363,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.18114718856800632,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.07533231313045985,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.014124330822725684,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 0.00023651905672560786,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "native",
+    "kind": "endpoint",
+    "mask": 0.25,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10009410517633946,
+    "max_fd_relative_error": 4.648708935098648e-07,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.00362030873619993,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00033691594176543313,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -7.517238847934427e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.0002842973208845301,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.15821166276337195,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.10330038111657361,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.0034322596029195823,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -3.087287268222633e-05,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "cawd",
+    "kind": "speed",
+    "mask": 1.0,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10004757744400522,
+    "max_fd_relative_error": 2.081404248632457e-11,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.0007760730085083316,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00037543131434567695,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -4.528538172524077e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.00039325789826705204,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.3717555285286115,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.10502153263994753,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.047544976451336075,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.0006989334710529732,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "cawd",
+    "kind": "speed",
+    "mask": 0.5,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10004661872903226,
+    "max_fd_relative_error": 6.205925082821983e-11,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.001820057500484567,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.0004292834787236466,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -0.00014138868189173676,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.0002799042990642153,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.34456541619610276,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.10912066301855775,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.02161688609334024,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.0010204520078216373,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "cawd",
+    "kind": "speed",
+    "mask": 0.25,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.1000148711371884,
+    "max_fd_relative_error": 3.0992080199557465e-11,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.0009160552429722316,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00040575992215185694,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -6.712195440279622e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -8.421064594288374e-05,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.3163815355863485,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.08681925049860344,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.03946856798309106,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.0006261800251131933,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "cawd",
+    "kind": "endpoint",
+    "mask": 1.0,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10009910081272808,
+    "max_fd_relative_error": 8.793085541125884e-12,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 0.0013908865309514885,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -8.921899069180145e-05,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": 3.688790298514433e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": 0.0003810060155302608,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.22826842226447186,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.05900759868817393,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.01124657514408553,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.0005624321812386229,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "cawd",
+    "kind": "endpoint",
+    "mask": 0.5,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10008486501072805,
+    "max_fd_relative_error": 8.743290510012197e-12,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.0010487384718247325,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.0001846447694392843,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -1.71651854385807e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": 0.0004248759325025109,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.1852258207275577,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.10162086895152445,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.008288929152017621,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.000267495209446883,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "cawd",
+    "kind": "endpoint",
+    "mask": 0.25,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10006843598063003,
+    "max_fd_relative_error": 6.36044916414344e-11,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 0.0008695691276920936,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00011778824077744027,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -3.710777127940296e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": 0.0003079920026927141,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.16822650726610555,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.1051006632118427,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": 0.011661152275605935,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": -0.0003902649435825606,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "motion67",
+    "kind": "speed",
+    "mask": 1.0,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.1001189283921105,
+    "max_fd_relative_error": 8.668781984847034e-08,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": -0.00013945537770760144,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00027655977847232394,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -8.167783067283135e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.000833733355669608,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.19757947333635617,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.04725935978623118,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.014239989605953587,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 9.649818520847397e-05,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "motion67",
+    "kind": "speed",
+    "mask": 0.5,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10008888961169818,
+    "max_fd_relative_error": 3.104460935253682e-09,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 4.751003618355329e-05,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00025385628962423454,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -7.683856783637782e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -0.0004242361857249577,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.17953645065185217,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.04339931402301291,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.011844921410354186,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 0.0006560304879490858,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "motion67",
+    "kind": "speed",
+    "mask": 0.25,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10004799904253062,
+    "max_fd_relative_error": 2.792003692989233e-09,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 0.0005720549726618424,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00024073761744953723,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -0.00010066519077289032,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": 0.0005589460367636523,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.17864062921589283,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.027461428667824354,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": 0.00668337993404846,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 0.0014814700360612498,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "motion67",
+    "kind": "endpoint",
+    "mask": 1.0,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.1000464386322143,
+    "max_fd_relative_error": 1.4450770667790308e-06,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 6.149856206550883e-05,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00017726088312069663,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -7.513253122536784e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": -1.621985798383463e-05,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.14476374819653431,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.05885775371105806,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.008265124262806643,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 4.936816334581706e-05,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "motion67",
+    "kind": "endpoint",
+    "mask": 0.5,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10008743854300839,
+    "max_fd_relative_error": 1.4187390958535873e-08,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 0.00037430324642220847,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00015323139870115215,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -7.09256510797035e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": 0.0005586134331949655,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.13395544170495854,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.05533393180499252,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.005275451048038875,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 0.0002929992588982938,
+        "n": 4
+      }
+    }
+  },
+  {
+    "arm": "motion67",
+    "kind": "endpoint",
+    "mask": 0.25,
+    "n": 4,
+    "reached": 4,
+    "near_zero": 0,
+    "common_success": 4,
+    "mean_target_rms_reduction": 0.10004380100352495,
+    "max_fd_relative_error": 8.762171011366439e-09,
+    "metrics": {
+      "root_travel_m": {
+        "mean_delta": 0.001132310043587298,
+        "n": 4
+      },
+      "body_speed_m_s": {
+        "mean_delta": -0.00013705082306514002,
+        "n": 4
+      },
+      "upper_speed_m_s": {
+        "mean_delta": -6.358238976054281e-05,
+        "n": 4
+      },
+      "swing_speed_m_s": {
+        "mean_delta": 0.0010853688887237922,
+        "n": 1
+      },
+      "stick": {
+        "mean_delta": -0.13784314143520576,
+        "n": 4
+      },
+      "drift_err": {
+        "mean_delta": -0.04443317393499195,
+        "n": 4
+      },
+      "jitter_err": {
+        "mean_delta": -0.0021955509407519877,
+        "n": 4
+      },
+      "bone": {
+        "mean_delta": 0.0005416202591871366,
+        "n": 4
+      }
+    }
+  }
+]

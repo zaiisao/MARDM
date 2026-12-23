@@ -1,0 +1,15 @@
+{
+  "base": "3a925722dd2e4a8a249fcea9d15e35d0a075f692",
+  "arm": "cawd",
+  "seed": 3407,
+  "batch": 256,
+  "window": 64,
+  "steps": 10000,
+  "gpu": 2,
+  "device": "cuda:2",
+  "stream_sha256": "92da7efd563bc4fa707aebe4de857eb974d1bf61d90cf46e04d14288f59ddee3",
+  "init_sha256": "fd7a425b22bd9161099bc307a15b13404768cab22a331bcad497cd003cfe59a0",
+  "train": 20942,
+  "val": 1300,
+  "data": "/tmp/physmard-gradient-audit/data/HumanML3D"
+}

@@ -7,7 +7,7 @@ from utils.cawd import ric_to_cawd, cawd_to_ric, DEFAULT_LAMBDA
 from motion67 import encode
 
 ROOT=Path(__file__).resolve().parents[2]
-DATA=Path('/tmp/physmard-gradient-audit/data/HumanML3D')
+DATA=Path(os.environ.get('MOTION67_DATA_ROOT','/disk1/jaehoon/motion-diffusion-model-dataset/HumanML3D'))
 OUT=Path(os.environ['MOTION67_RUN_DIR'])
 SEED=3407; BATCH=256; T=64; STEPS=(1000,2000,5000,10000)
 
@@ -38,7 +38,7 @@ def main():
   if os.environ.get('MOTION67_NATIVE_STATS'):
    with np.load(os.environ['MOTION67_NATIVE_STATS']) as z:mu=z['mean'][None,:];sd=z['std'][None,:]
   else:
-   mu=np.load(DATA/'Mean.npy').astype(np.float64)[None,:];sd=np.load(DATA/'Std.npy').astype(np.float64)[None,:]
+   mu=np.load(DATA/'Mean.npy')[:67].astype(np.float64)[None,:];sd=np.load(DATA/'Std.npy')[:67].astype(np.float64)[None,:]
  else:
   # CAWD stats use the fixed crop stream, sampled uniformly from eligible training motions.
   from utils.cawd import CAWDNormalizer
