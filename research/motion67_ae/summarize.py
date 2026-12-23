@@ -10,7 +10,7 @@ def finite(v):
  except (ValueError,TypeError):return np.nan
 def source(mid):return mid[1:] if mid.startswith('M') else mid
 def main():
- p=argparse.ArgumentParser();p.add_argument('--dir',required=True);p.add_argument('--steps',type=int,nargs='+',required=True);p.add_argument('--out',required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--dir',required=True);p.add_argument('--steps',type=int,nargs='+',required=True);p.add_argument('--native-dir');p.add_argument('--out',required=True);a=p.parse_args()
  root=Path(a.dir);result={'steps':a.steps,'means':[],'paired':[],'note':'Mean per source; paired source-cluster bootstrap 2000 resamples, seed 3407. Units follow panel.py.'}
  rng=np.random.default_rng(3407)
  train_ids=set(x.lstrip('M') for x in (Path('/tmp/physmard-gradient-audit/data/HumanML3D')/'train.txt').read_text().splitlines())
@@ -18,10 +18,11 @@ def main():
   for panel in ['primary','secondary']:
    data={}
    for arm in ['native','cawd','motion67']:
-    f=root/f'{arm}_{step:05d}_{panel}.csv'
+    armroot=Path(a.native_dir) if arm=='native' and a.native_dir else root
+    f=armroot/f'{arm}_{step:05d}_{panel}.csv'
     if not f.exists():continue
     with f.open() as h: rows=list(csv.DictReader(h))
-    mf=root/f'movement_{arm}_{step:05d}_{panel}.csv'
+    mf=armroot/f'movement_{arm}_{step:05d}_{panel}.csv'
     if mf.exists():
      with mf.open() as h: extra={r['motion_id']:r for r in csv.DictReader(h)}
      for r in rows:

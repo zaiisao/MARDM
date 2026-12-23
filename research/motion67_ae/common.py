@@ -16,8 +16,12 @@ def panels():
   with np.load(path) as a:
    yield name,[(str(mid),a[key][i,:int(n)].copy()) for i,(mid,n) in enumerate(zip(a['motion_ids'],a['lengths'])) if name=='primary' or str(mid) in panel.EXTRA_IDS]
 
+def arm_dir(arm):
+ if arm=='native':return Path(os.environ.get('MOTION67_NATIVE_RUN_DIR',str(BASE/'native_trainonly/run/native')))
+ return SOURCE/arm
+
 def stats(arm):
- with np.load(SOURCE/arm/'normalizer.npz') as a:return a['mean'].copy(),a['std'].copy()
+ with np.load(arm_dir(arm)/'normalizer.npz') as a:return a['mean'].copy(),a['std'].copy()
 
 def normalized(raw,arm,mu,sd,device):
  n=len(raw);x=torch.as_tensor(raw,device=device,dtype=torch.float32)[None]
@@ -38,7 +42,7 @@ def unnormalize(y,arm,mu,sd):
 
 def load_model(arm,step,device):
  model=AE_models['AE_Model'](input_width=67).to(device).eval()
- ck=torch.load(SOURCE/arm/f'ae_step{step:05d}.pt',map_location='cpu',weights_only=False)
+ ck=torch.load(arm_dir(arm)/f'ae_step{step:05d}.pt',map_location='cpu',weights_only=False)
  model.load_state_dict(ck['model']);return model
 
 def world(y,arm):

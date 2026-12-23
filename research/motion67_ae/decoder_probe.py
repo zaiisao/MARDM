@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from models.AE import AE_models
 from utils.cawd import cawd_to_world_joints
 from utils.motion_process import recover_from_ric
-from common import SOURCE,panels,stats,normalized,unnormalize
+from common import SOURCE,arm_dir,panels,stats,normalized,unnormalize
 import motion67 as m
 import panel
 
@@ -68,6 +68,17 @@ def world67(y):
  root=torch.stack((rr[:,0],h[:,0],rr[:,1]),-1)
  return torch.cat([root[:,None],q2],dim=1)
 
+def world_native(x):
+ n=len(x)
+ a=torch.cat([x.new_zeros(1),2*x[:-1,0].cumsum(0)])
+ c=torch.cos(a);sn=torch.sin(a)
+ d=torch.stack((c[1:]*x[:-1,1]-sn[1:]*x[:-1,2],sn[1:]*x[:-1,1]+c[1:]*x[:-1,2]),-1)
+ r=torch.cat([x.new_zeros((1,2)),d.cumsum(0)],0)
+ q=x[:,4:].reshape(n,21,3)
+ joints=torch.stack((c[:,None]*q[...,0]-sn[:,None]*q[...,2]+r[:,None,0],q[...,1],sn[:,None]*q[...,0]+c[:,None]*q[...,2]+r[:,None,1]),-1)
+ root=torch.stack((r[:,0],x[:,3],r[:,1]),-1)
+ return torch.cat([root[:,None],joints],1)
+
 def support(w):
  v=w[:,panel.TOE]-w[:,panel.ANK]
  rr=torch.sqrt(v[...,0]**2+v[...,2]**2+1e-16)
@@ -76,8 +87,8 @@ def support(w):
  return w[:,panel.ANK]+co[:,0,None]*v+co[:,1,None]*up
 
 def run(arm,step,device,out):
- ck=torch.load(SOURCE/arm/f'ae_step{step:05d}.pt',map_location='cpu',weights_only=False)
- ae=AE_models['AE_Model'](input_width=67).to(device);ae.load_state_dict(ck['model']);ae.eval().requires_grad_(False)
+ ck=torch.load(arm_dir(arm)/f'ae_step{step:05d}.pt',map_location='cpu',weights_only=False)
+ ae=AE_models['AE_Model'](input_width=67).to(device);ae.load_state_dict(ck['model']);ae.eval().double().requires_grad_(False)
  norm=stats(arm); rows=[]
  name,records=next(panels())
  for mid,raw in records[:4]:
@@ -85,12 +96,12 @@ def run(arm,step,device,out):
   edges=panel.mask_plant(p)
   if not edges.any(): continue
   x=normalized(raw,arm,*norm,device)
-  with torch.no_grad(): z=ae.encode(x).detach().requires_grad_(True)
+  with torch.no_grad(): z=ae.encoder(x.double().permute(0,2,1)).detach().requires_grad_(True)
   def decode(z):
    y=unnormalize(ae.decode(z),arm,*norm)
    if arm=='motion67':return world67(y[0].double())
    if arm=='cawd':return cawd_to_world_joints(y.double())[0]
-   return recover_from_ric(y,22)[0]
+   return world_native(y[0])
   w=decode(z)
   if arm=='motion67':
    yn=unnormalize(ae.decode(z),arm,*norm)[0].detach().cpu().numpy()
@@ -116,7 +127,7 @@ def run(arm,step,device,out):
      rows.append(dict(motion_id=mid,kind=kind,mask=ratio,status='near_zero'));continue
     f=objective(zz,kind);g=torch.autograd.grad(f,zz)[0]*allowed
     direction=-g/(g.norm()+1e-20)
-    eps=1e-3
+    eps=1e-4
     fd=(float(objective(zz.detach()+eps*direction,kind))-float(objective(zz.detach()-eps*direction,kind)))/(2*eps)
     analytic=float((g*direction).sum())
     # Backtrack each step and bisect the last step to reach the same 10% RMS target.
@@ -141,9 +152,20 @@ def run(arm,step,device,out):
      cur=trial;val=v
     pred=decode(cur.detach()).detach().cpu().numpy()
     before=panel.score(base,ref);after=panel.score(pred,ref)
+    def movement(w):
+     v=np.diff(w,axis=0)*20
+     swing=panel.refdata(ref)[-1]
+     sv=np.linalg.norm(np.diff(panel.support(w)[...,[0,2]],axis=0),axis=-1)*20
+     return dict(root_travel_m=np.linalg.norm(v[:,0][:,[0,2]],axis=-1).sum()/20,
+                 body_speed_m_s=np.linalg.norm(v,axis=-1).mean(),
+                 upper_speed_m_s=np.linalg.norm(v[:,12:22],axis=-1).mean(),
+                 swing_speed_m_s=sv[swing].mean() if swing.any() else np.nan)
     row=dict(motion_id=mid,kind=kind,mask=ratio,status='reached' if val<=target*1.001 else 'unattained',initial=initial,final=val,analytic=analytic,finite_difference=fd)
     for k in ['stick','drift','drift_err','jitter_err','speed','rootchange','viswing','bchange','bone']:
      row[k+'_before']=before.get(k);row[k+'_after']=after.get(k)
+    for key,value in movement(base).items():row[key+'_before']=value
+    for key,value in movement(pred).items():row[key+'_after']=value
+    row['bone_change_cm']=panel.rms(panel.bones(pred)-panel.bones(base))*100
     rows.append(row)
  path=Path(out)
  with path.open('x') as f:json.dump(rows,f,indent=2,allow_nan=True)

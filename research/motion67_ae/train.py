@@ -35,7 +35,10 @@ def main():
    samples.extend([encode(x[s:s+T]) for s in ss])
   mu,sd=__import__('panel').fit_motion67(samples)
  elif arm=='native':
-  mu=np.load(DATA/'Mean.npy').astype(np.float64)[None,:];sd=np.load(DATA/'Std.npy').astype(np.float64)[None,:]
+  if os.environ.get('MOTION67_NATIVE_STATS'):
+   with np.load(os.environ['MOTION67_NATIVE_STATS']) as z:mu=z['mean'][None,:];sd=z['std'][None,:]
+  else:
+   mu=np.load(DATA/'Mean.npy').astype(np.float64)[None,:];sd=np.load(DATA/'Std.npy').astype(np.float64)[None,:]
  else:
   # CAWD stats use the fixed crop stream, sampled uniformly from eligible training motions.
   from utils.cawd import CAWDNormalizer

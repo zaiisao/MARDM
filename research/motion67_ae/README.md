@@ -29,3 +29,19 @@ Scores are averaged per clip, then by source after removing leading M.
 Training-source overlaps are excluded from summaries. Bootstrap intervals
 resample paired source clusters; one training seed does not measure training
 variance. The decoder probe holds weights fixed and optimizes only latents.
+
+## Native normalization correction
+
+The first native run used the provided HumanML3D normalization. To meet the
+training-only requirement, a second native control was started with moments
+fitted on train.txt only, retaining the feature-group standard deviations in
+utils/cal_mean_std.py. Its crop stream and initialization match the other two
+arms. The original native run remains archived as a historical reference.
+The final summary uses the training-only native control; the earlier
+summary_early.json and summary_5000.json use the provided normalization.
+
+Native train-only checkpoints: `/disk2/janine/sogang_motion67_ae_20261224/native_trainonly/run/native`.
+Training-only statistics and split provenance are in the adjacent
+`native_trainonly` directory. To reproduce, set `PYTHONPATH=.`,
+`MOTION67_RUN_DIR` to a fresh directory and `MOTION67_NATIVE_STATS` to
+the output of `native_stats.py` when running the native arm.
