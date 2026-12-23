@@ -178,6 +178,14 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
         for k,v in terms.items():
             g=torch.autograd.grad(v,decoded,retain_graph=True,allow_unused=True)[0] if v.requires_grad else None
             component_world[k]=float(g.detach().norm()) if g is not None else 0.
+        timestep_bins=[]
+        for lo,hi in ((0,249),(250,499),(500,749),(750,999)):
+            sel=(times>=lo)&(times<=hi)
+            if sel.any():
+                a=gr_lat[sel];b=gp_lat[sel];na=float(a.norm());nb=float(b.norm())
+                timestep_bins.append(dict(low=lo,high=hi,count=int(sel.sum()),
+                    reconstruction_latent_gradient_norm=na,physics_latent_gradient_norm=nb,
+                    cosine=float((a*b).sum())/(na*nb) if na*nb else None))
         rr=pp=dot=0.
         groups={k:[0.,0.,0.] for k in ('DiffMLPs','MARTransformer','other')}
         for a,b in zip(rg,pg):
@@ -197,6 +205,7 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
             predicted_clean_latent_reconstruction_gradient_norm=float(gr_lat.norm()),
             predicted_clean_latent_physics_gradient_norm=float(gp_lat.norm()),
             decoded_world_component_gradient_norms=component_world,
+            timestep_bin_gradient_norms=timestep_bins,
             generator_group_gradient_norms={k:dict(reconstruction=v[0]**.5,physics=v[1]**.5,
                 cosine=v[2]/(v[0]*v[1])**.5 if v[0]*v[1]>0 else None) for k,v in groups.items()},
             physical_gradient_in_training=bool(c),diagnostic_c_pidm=c or .0001))
