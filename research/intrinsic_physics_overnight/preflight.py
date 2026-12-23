@@ -6,7 +6,7 @@ from models.AE import AE_models
 from utils.motion_process import recover_from_ric
 import candidate, fixed_lengths
 from panel import levels
-from run import physical_nll_world
+from run import physical_nll_world,encode_intrinsic
 from models.physical_likelihood import physical_nll
 from models.foot_contact import ContactModel
 from models.foot_contact.geometry import FootState
@@ -15,6 +15,12 @@ hash0=hashlib.sha256(ck.read_bytes()).hexdigest(); expected={f:h for h,f in (x.s
 D='cuda:0'; torch.set_num_threads(2);torch.cuda.set_device(0)
 model=AE_models['AE_Model'](input_width=67).to(D).eval();model.load_state_dict(torch.load(ck,map_location=D,weights_only=False)['model']);model.requires_grad_(False)
 N=np.load(art/'normalizer.npz'); data=Path('/tmp/physmard-gradient-audit/data/HumanML3D/new_joint_vecs/013022.npy');raw=np.load(data)[:128,:67].astype(np.float64)
+native_mean=np.load('/tmp/physmard-gradient-audit/data/HumanML3D/Mean.npy').astype('float32');native_std=np.load('/tmp/physmard-gradient-audit/data/HumanML3D/Std.npy').astype('float32')
+motion=torch.zeros(2,128,67,device=D);motion[0,:96]=torch.as_tensor((raw[:96]-native_mean)/native_std,device=D);motion[1]=torch.as_tensor((raw-native_mean)/native_std,device=D)
+packed,lens=encode_intrinsic(motion,torch.tensor([96,128],device=D),N,D,native_mean,native_std)
+raw96=motion[0,:96].detach().cpu().numpy().astype(np.float64)*native_std.astype(np.float64)+native_mean.astype(np.float64)
+expected96=((candidate.encode(raw96)-levels(N['mean'],96))/levels(N['std'],96)).astype(np.float32)
+assert np.max(np.abs(packed[0,:96].cpu().numpy()-expected96))<1e-6 and float(packed[0,96:].abs().max())==0
 code=candidate.encode(raw); mu=levels(N['mean'],len(raw));sd=levels(N['std'],len(raw)); x=torch.tensor(((code-mu)/sd)[None],device=D,dtype=torch.float32)
 with torch.no_grad(): z=model.encode(x); dec=model.decode(z)[0].double()*torch.tensor(sd,device=D)+torch.tensor(mu,device=D)
 y=candidate.world(dec); diff=float((candidate.encode(raw)-code).max()); lengths=torch.stack([torch.linalg.vector_norm(y[:,j]-y[:,fixed_lengths.PARENT[j]],dim=-1) for j in range(1,22)],dim=0);templ=torch.tensor(fixed_lengths.LENGTHS,device=D)[:,None]

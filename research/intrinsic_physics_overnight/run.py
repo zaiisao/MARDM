@@ -75,20 +75,21 @@ def encode_intrinsic(motion,lengths,norm,device,native_mean,native_std):
     from panel import levels
     mean,std=native_mean,native_std
     out=[];lens=[]
-    native_mean=torch.as_tensor(native_mean).detach().cpu().numpy()
-    native_std=torch.as_tensor(native_std).detach().cpu().numpy()
-    raw=motion.detach().cpu().numpy()*native_std.reshape(1,1,-1)+native_mean.reshape(1,1,-1)
+    intrinsic_mean,intrinsic_std=norm['mean'],norm['std']
+    native_mean=np.asarray(torch.as_tensor(native_mean).detach().cpu().numpy(),dtype=np.float64)
+    native_std=np.asarray(torch.as_tensor(native_std).detach().cpu().numpy(),dtype=np.float64)
+    raw=motion.detach().cpu().numpy().astype(np.float64)*native_std.reshape(1,1,-1)+native_mean.reshape(1,1,-1)
     for i,n0 in enumerate(lengths.detach().cpu().tolist()):
         n=max(1,min(int(n0),raw.shape[1]))
         # Data padding is not motion. Only valid frames are passed to the
         # representation. Pad encoded codes to the batch maximum afterward.
         code=encode(raw[i,:n].astype(np.float64))
+        # Terminal statistics belong to this clip's actual last frame.
+        code=(code-levels(intrinsic_mean,n))/levels(intrinsic_std,n)
         out.append(torch.as_tensor(code,device=device,dtype=torch.float32));lens.append(n)
     maxf=max(x.shape[0] for x in out); batch=torch.zeros(len(out),maxf,67,device=device)
     for i,x in enumerate(out): batch[i,:len(x)]=x
-    mu=torch.as_tensor(norm['mean'],device=device,dtype=batch.dtype)
-    sd=torch.as_tensor(norm['std'],device=device,dtype=batch.dtype)
-    return batch,torch.as_tensor(lens,device=device),mu,sd
+    return batch,torch.as_tensor(lens,device=device)
 
 def physical_nll_world(decoded,lengths,geometry,states,observation_likelihood,posterior_variance,c_pidm):
     # World-space parity adapter for models.physical_likelihood.physical_nll.
@@ -143,9 +144,7 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,norm):
     diff=model.DiffMLPs.train_diffusion
     times=torch.randint(diff.num_timesteps,(model.diffmlps_batch_mul,b),device=device)
     with torch.no_grad():
-        enc,lens_i,im,is_=encode_intrinsic(motion,lens,norm,device,mean,std)
-        il=levels(is_.detach().cpu().numpy(),enc.shape[1]); iu=levels(im.detach().cpu().numpy(),enc.shape[1])
-        enc=(enc-torch.as_tensor(iu,device=device,dtype=enc.dtype))/torch.as_tensor(il,device=device,dtype=enc.dtype).clamp_min(1e-7)
+        enc,lens_i=encode_intrinsic(motion,lens,norm,device,mean,std)
         lat=ae.encode(enc)
         joints=recover_from_ric(motion*std+mean,22)
         sides=torch.arange(2,device=device).repeat(b)
