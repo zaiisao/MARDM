@@ -103,8 +103,8 @@ def main():
                          f"update {fail['failed_update']} failed with {fail['error']}. "
                          "Later milestones are unavailable.")
     for arm in ARMS:
-        failure=a.root/arm/'training_failed_0758.jsonl'
-        if failure.exists():
+        failure=next(iter((a.root/arm).glob('training_failed_*.jsonl')),None)
+        if failure is not None:
             import gzip
             old=[json.loads(x) for x in failure.read_text().splitlines()]
             new=[json.loads(x) for x in (a.root/arm/'training.jsonl').read_text().splitlines()]
@@ -115,7 +115,7 @@ def main():
                 f.write(failure.read_text())
             lines+=['','## Interrupted attempt','',
                 f'{arm} stopped after {len(old)} updates when decoded ankle/toe coordinates became nonfinite. '
-                f'The run resumed from its update-500 checkpoint with optimizer and EMA state. '
+                f'The run resumed from its latest checkpoint with optimizer and EMA state. '
                 f'Data and timestep hashes agree for {overlap} overlapping updates: {matched}. '
                 'The original attempt log is preserved. CUDA arithmetic may differ after replay.']
     (a.results/'REPORT.md').write_text('\n'.join(lines)+'\n')
