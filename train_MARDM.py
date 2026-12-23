@@ -9,7 +9,6 @@ import torch.optim as optim
 from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
-from models.foot_contact.geometry import FootState
 from models.physical_likelihood import physical_nll
 from utils.motion_process import recover_from_ric
 from utils.evaluators import Evaluators
@@ -20,7 +19,6 @@ from collections import OrderedDict, defaultdict
 from utils.train_utils import update_lr_warm_up, def_value, save, print_current_loss, update_ema
 from utils.eval_utils import evaluation_mardm
 import argparse
-import json
 
 
 def main(args):
@@ -87,24 +85,20 @@ def main(args):
     ae.load_state_dict(ckpt[model_key])
     ae.requires_grad_(False)
 
-    with open('results/contact_model/training.json') as handle:
-        training_record = json.load(handle)
-    paths = training_record['checkpoints']
-    posterior_checkpoint = torch.load(paths['posterior']['path'], map_location='cpu', weights_only=True)['state_dict']
-    prior_checkpoint = torch.load(paths['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
     posterior_model = ContactModel()
     deployment_prior = ContactModel()
-    posterior_model.load_state_dict(posterior_checkpoint, strict=True)
-    deployment_prior.load_state_dict(prior_checkpoint, strict=True)
+    posterior_model.load_state_dict(
+        torch.load(args.posterior_contact_checkpoint, map_location='cpu', weights_only=True)['state_dict'], strict=True
+    )
+    deployment_prior.load_state_dict(
+        torch.load(args.prior_contact_checkpoint, map_location='cpu', weights_only=True)['state_dict'], strict=True
+    )
     posterior_model.requires_grad_(False)
     deployment_prior.requires_grad_(False)
 
-    num_feet, geometry_dim = posterior_model.smpl_mean.shape
-    num_states = len(FootState)
-    physical_dim = num_feet * (ae.temporal_stride * num_states + geometry_dim)
     mardm = MARDM_models[args.model](
-        ae_dim=ae.output_emb_width, cond_mode='text', physical_dim=physical_dim,
-        temporal_stride=ae.temporal_stride, num_feet=num_feet, geometry_dim=geometry_dim, num_states=num_states
+        ae_dim=ae.output_emb_width, cond_mode='text', temporal_stride=ae.temporal_stride,
+        contact_model=posterior_model
     )
     ema_mardm = copy.deepcopy(mardm)
     ema_mardm.eval()
@@ -290,6 +284,8 @@ if __name__ == "__main__":
     parser.add_argument("--num_workers", type=int, default=4)
     parser.add_argument('--is_continue', action="store_true")
     parser.add_argument('--checkpoints_dir', type=str, default='./checkpoints')
+    parser.add_argument('--posterior_contact_checkpoint', type=str, required=True)
+    parser.add_argument('--prior_contact_checkpoint', type=str, required=True)
 
     parser.add_argument('--log_every', default=50, type=int)
 

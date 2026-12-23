@@ -7,6 +7,7 @@ import math
 from functools import partial
 from timm.models.vision_transformer import Mlp
 from models.DiffMLPs import DiffMLPs_models
+from models.foot_contact.geometry import FootState
 from utils.eval_utils import eval_decorator
 from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, cosine_schedule
 
@@ -14,7 +15,7 @@ from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, co
 #                                      MARDM                                    #
 #################################################################################
 class MARDM(nn.Module):
-    def __init__(self, ae_dim, cond_mode, physical_dim, temporal_stride, num_feet, geometry_dim, num_states,
+    def __init__(self, ae_dim, cond_mode, temporal_stride, contact_model,
                  latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, cond_drop_prob=0.1,
@@ -22,11 +23,10 @@ class MARDM(nn.Module):
         super(MARDM, self).__init__()
 
         self.ae_dim = ae_dim
-        self.physical_dim = physical_dim
         self.temporal_stride = temporal_stride
-        self.num_feet = num_feet
-        self.geometry_dim = geometry_dim
-        self.num_states = num_states
+        self.num_feet, self.geometry_dim = map(int, contact_model.smpl_mean.shape)
+        self.num_states = len(FootState)
+        self.physical_dim = self.num_feet * (self.temporal_stride * self.num_states + self.geometry_dim)
         self.latent_dim = latent_dim
         self.clip_dim = clip_dim
         self.dropout = dropout

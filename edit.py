@@ -3,11 +3,9 @@ from os.path import join as pjoin
 import torch
 import numpy as np
 import random
-import json
 from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
-from models.foot_contact.geometry import FootState
 from utils.motion_process import recover_from_ric, plot_3d_motion, kit_kinematic_chain, t2m_kinematic_chain
 import argparse
 
@@ -49,22 +47,18 @@ def main(args):
     ae.load_state_dict(ckpt[model_key])
 
     contact_model = ContactModel()
-    num_feet, geometry_dim = contact_model.smpl_mean.shape
-    num_states = len(FootState)
-    physical_dim = num_feet * (ae.temporal_stride * num_states + geometry_dim)
     ema_mardm = MARDM_models[args.model](
-        ae_dim=ae.output_emb_width, cond_mode='text', physical_dim=physical_dim,
-        temporal_stride=ae.temporal_stride, num_feet=num_feet, geometry_dim=geometry_dim, num_states=num_states
+        ae_dim=ae.output_emb_width, cond_mode='text', temporal_stride=ae.temporal_stride,
+        contact_model=contact_model
     )
     model_dir = pjoin(model_dir, 'latest.tar')
     checkpoint = torch.load(model_dir, map_location='cpu')
     missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
     assert len(unexpected_keys2) == 0
     assert all([k.startswith('clip_model.') for k in missing_keys2])
-    with open('results/contact_model/training.json') as handle:
-        record = json.load(handle)
-    contact_state = torch.load(record['checkpoints']['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
-    contact_model.load_state_dict(contact_state, strict=True)
+    contact_model.load_state_dict(
+        torch.load(args.prior_contact_checkpoint, map_location='cpu', weights_only=True)['state_dict'], strict=True
+    )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     #################################################################################
@@ -155,6 +149,7 @@ if __name__ == "__main__":
 
     parser.add_argument("--seed", type=int, default=3407)
     parser.add_argument('--checkpoints_dir', type=str, default='./checkpoints')
+    parser.add_argument('--prior_contact_checkpoint', type=str, required=True)
     parser.add_argument("--time_steps", default=18, type=int)
     parser.add_argument("--cfg", default=4.5, type=float)
     parser.add_argument("--temperature", default=1, type=float)
