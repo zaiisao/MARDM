@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2]; P=ROOT/'research/motion67_ae/results'
 def main():
- rows=list(csv.DictReader((P/'per_motion.csv').open())); metrics=['drift_err','jitter_err','rootvel','footvel','allvel','bone','shin','footbone','viswing','rootchange','speed','bchange','upper_speed','phase0','phase1','phase2','phase3']
+ rows=list(csv.DictReader((P/'per_motion.csv').open())); metrics=['drift','drift_err','jitter','jitter_err','rootvel','footvel','allvel','bone','shin','footbone','viswing','rootchange','speed','bchange','upper_speed','total_speed','root_travel','phase0','phase1','phase2','phase3']
  summary={}; paired=[]; rng=np.random.default_rng(3407)
  for panel in sorted(set(r['panel'] for r in rows)):
   for step in sorted(set(int(r['step']) for r in rows)):

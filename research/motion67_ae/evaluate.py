@@ -39,7 +39,7 @@ def main():
        yp=z*s+m; pred=cawd_to_world_joints(yp)[0].cpu().numpy()
       else: pred= recover_from_ric(z*torch.as_tensor(sd[0],device=device,dtype=z.dtype)+torch.as_tensor(mu[0],device=device,dtype=z.dtype),22)[0].cpu().numpy()
      ref=panel.ric(raw)
-     row=panel.score(pred,ref);row.update(arm=arm,step=step,panel=panel_name,motion_id=str(mid),n=n,train_overlap=str(mid).lstrip('M') in trids)
+     row=panel.score(pred,ref); row.update(upper_speed=float(np.linalg.norm(np.diff(pred[:,12:],axis=0),axis=-1).mean()*20),total_speed=float(np.linalg.norm(np.diff(pred,axis=0),axis=-1).mean()*20),root_travel=float(np.linalg.norm(np.diff(pred[:,0][:,[0,2]],axis=0),axis=-1).sum()),arm=arm,step=step,panel=panel_name,motion_id=str(mid),n=n,train_overlap=str(mid).lstrip('M') in trids)
      rows.append(row)
   print(arm,'evaluated',len(rows),flush=True)
  out=ROOT/'research/motion67_ae/results'; keys=sorted(set().union(*(r.keys() for r in rows)))
@@ -49,6 +49,6 @@ def main():
  for arm in ['native','cawd','motion67']:
   for pn in ['primary','secondary']:
    aa=[r for r in rows if r['arm']==arm and r['step']==10000 and r['panel']==pn]
-   if aa: summary[arm+'/'+pn]={k:float(np.nanmean([r[k] for r in aa])) for k in ['drift_err','jitter_err','rootvel','bone','shin','footbone','viswing','rootchange','speed'] if k in aa[0]};summary[arm+'/'+pn]['n']=len(aa);summary[arm+'/'+pn]['train_overlap']=sum(r['train_overlap']=='True' for r in aa)
+   if aa: summary[arm+'/'+pn]={k:float(np.nanmean([r[k] for r in aa])) for k in ['drift','drift_err','jitter','jitter_err','rootvel','footvel','bone','shin','footbone','viswing','rootchange','speed','total_speed','upper_speed','root_travel'] if k in aa[0]};summary[arm+'/'+pn]['n']=len(aa);summary[arm+'/'+pn]['train_overlap']=sum(r['train_overlap']=='True' for r in aa)
  (out/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=True)+'\n'); print(json.dumps(summary,indent=2,allow_nan=True))
 if __name__=='__main__':main()
