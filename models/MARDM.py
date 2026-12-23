@@ -250,10 +250,8 @@ class MARDM(nn.Module):
                  hard_pseudo_reorder=False
                  ):
         device = next(self.parameters()).device
-        l = int(m_lens.max())
+        l = max(m_lens)
         b = len(m_lens)
-        if (m_lens < 1).any() or geometry.shape != (b, 12) or contact_states.shape[:2] != (b, 2):
-            raise ValueError("generation requires positive lengths and aligned contact geometry and states")
 
         if self.cond_mode == 'text':
             with torch.no_grad():
