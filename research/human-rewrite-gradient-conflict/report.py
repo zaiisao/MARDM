@@ -55,6 +55,29 @@ def main():
                 f"sticking {delta('sticking_cm_s')} cm/s, root travel {delta('root_travel_m')} m, "
                 f"joint speed {delta('joint_speed_m_s')} m/s versus control")
         lines.append(f"- Update {s}: "+'; '.join(parts)+'.')
+    last=steps[-1]
+    base=m[str(last)]['control']
+    lines+=['',f'### Movement tradeoff at update {last}','']
+    for arm in ARMS[1:]:
+        v=m[str(last)][arm];gg=g[str(last)][arm]
+        def pct(k):
+            return 100*(v[k]/base[k]-1) if v[k] is not None and base[k] else float('nan')
+        lines.append(f"- {arm}: sticking {pct('sticking_cm_s'):+.1f}%, "
+            f"root travel {pct('root_travel_m'):+.1f}%, joint speed {pct('joint_speed_m_s'):+.1f}%, "
+            f"swing {pct('swing_speed_m_s'):+.1f}%, penetration {pct('penetration_cm'):+.1f}% "
+            f"versus control. Mean cosine {gg['cosine']:+.3f}.")
+    if len(steps)>1:
+        lines+=['','### Conflict and suppression','']
+        for arm in ARMS[1:]:
+            cs=[g[str(s)][arm]['cosine'] for s in steps]
+            rs=[m[str(s)][arm]['root_travel_m']/m[str(s)]['control']['root_travel_m'] for s in steps]
+            corr=float(np.corrcoef(cs,rs)[0,1]) if np.std(cs)>0 and np.std(rs)>0 else None
+            lines.append(f"- {arm}: mean cosine from {cs[0]:+.3f} to {cs[-1]:+.3f}; "
+                f"root travel ratio from {rs[0]:.3f} to {rs[-1]:.3f}. "
+                + (f"Across these {len(steps)} checkpoints, descriptive Pearson r = {corr:+.3f}."
+                   if corr is not None else 'Correlation undefined.'))
+        lines.append('These checkpoints are dependent and few in number. Coefficient, gradient magnitude, '
+                     'and training progress change together, so the correlations cannot identify a causal effect.')
     lines+=['','A negative cosine measures local gradient opposition on these batches. '
       'The coefficient also changes the physical variance and its gradient scale. '
       'Comparisons across four arms and checkpoints from one initialization cannot establish '
