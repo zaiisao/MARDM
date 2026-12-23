@@ -9,6 +9,7 @@ import torch.optim as optim
 from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
+from models.foot_contact.geometry import FootState
 from models.physical_likelihood import physical_nll
 from utils.motion_process import recover_from_ric
 from utils.evaluators import Evaluators
@@ -98,7 +99,13 @@ def main(args):
     posterior_model.requires_grad_(False)
     deployment_prior.requires_grad_(False)
 
-    mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
+    num_feet, geometry_dim = posterior_model.smpl_mean.shape
+    num_states = len(FootState)
+    physical_dim = num_feet * (ae.temporal_stride * num_states + geometry_dim)
+    mardm = MARDM_models[args.model](
+        ae_dim=ae.output_emb_width, cond_mode='text', physical_dim=physical_dim,
+        temporal_stride=ae.temporal_stride, num_feet=num_feet, geometry_dim=geometry_dim, num_states=num_states
+    )
     ema_mardm = copy.deepcopy(mardm)
     ema_mardm.eval()
     for param in ema_mardm.parameters():

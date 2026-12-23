@@ -8,6 +8,7 @@ from torch.utils.data import DataLoader
 from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
+from models.foot_contact.geometry import FootState
 from utils.evaluators import Evaluators
 from utils.datasets import Text2MotionDataset, collate_fn
 from utils.eval_utils import evaluation_mardm
@@ -61,7 +62,14 @@ def main(args):
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
 
-    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
+    deployment_prior = ContactModel()
+    num_feet, geometry_dim = deployment_prior.smpl_mean.shape
+    num_states = len(FootState)
+    physical_dim = num_feet * (ae.temporal_stride * num_states + geometry_dim)
+    ema_mardm = MARDM_models[args.model](
+        ae_dim=ae.output_emb_width, cond_mode='text', physical_dim=physical_dim,
+        temporal_stride=ae.temporal_stride, num_feet=num_feet, geometry_dim=geometry_dim, num_states=num_states
+    )
     model_dir = os.path.join(model_dir, 'latest.tar')
     checkpoint = torch.load(model_dir, map_location='cpu')
     missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
@@ -69,7 +77,6 @@ def main(args):
     assert all([k.startswith('clip_model.') for k in missing_keys2])
     with open('results/contact_model/training.json') as handle:
         record = json.load(handle)
-    deployment_prior = ContactModel()
     prior_state = torch.load(record['checkpoints']['prior']['path'], map_location='cpu', weights_only=True)['state_dict']
     deployment_prior.load_state_dict(prior_state, strict=True)
 

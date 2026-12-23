@@ -9,6 +9,7 @@ class AE(nn.Module):
                  dilation_growth_rate=3, activation='relu', norm=None):
         super().__init__()
         self.output_emb_width = output_emb_width
+        self.temporal_stride = stride_t ** down_t
         self.encoder = Encoder(input_width, output_emb_width, down_t, stride_t, width, depth,
                                dilation_growth_rate, activation=activation, norm=norm)
         self.decoder = Decoder(input_width, output_emb_width, down_t, stride_t, width, depth,

@@ -8,7 +8,7 @@ from diffusions.diffusion import create_diffusion
 #                                     DiffMLPs                                  #
 #################################################################################
 class DiffMLPs_DDPM(nn.Module):
-    def __init__(self, target_channels, z_channels, depth, width, num_sampling_steps, learn_sigma=False):
+    def __init__(self, target_channels, z_channels, physical_dim, depth, width, num_sampling_steps, learn_sigma=False):
         super(DiffMLPs_DDPM, self).__init__()
         self.in_channels = target_channels
         self.net = SimpleMLPAdaLN(
@@ -17,6 +17,7 @@ class DiffMLPs_DDPM(nn.Module):
             out_channels=target_channels * 2 if learn_sigma else target_channels,
             z_channels=z_channels,
             num_res_blocks=depth,
+            physical_dim=physical_dim,
         )
 
         self.train_diffusion = create_diffusion(
@@ -183,6 +184,7 @@ class SimpleMLPAdaLN(nn.Module):
         out_channels,
         z_channels,
         num_res_blocks,
+        physical_dim,
         grad_checkpointing=False
     ):
         super().__init__()
@@ -195,7 +197,7 @@ class SimpleMLPAdaLN(nn.Module):
 
         self.time_embed = TimestepEmbedder(model_channels)
         self.cond_embed = nn.Linear(z_channels, model_channels)
-        self.contact_embed = nn.Linear(68, model_channels, bias=False)
+        self.physical_embed = nn.Linear(physical_dim, model_channels, bias=False)
 
         self.input_proj = nn.Linear(in_channels, model_channels)
 
@@ -245,7 +247,7 @@ class SimpleMLPAdaLN(nn.Module):
         t = self.time_embed(t)
         c = self.cond_embed(c)
         if contact is not None:
-            c = c + self.contact_embed(contact)
+            c = c + self.physical_embed(contact)
 
         y = t + c
 

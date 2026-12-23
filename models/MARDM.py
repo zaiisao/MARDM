@@ -14,13 +14,19 @@ from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, co
 #                                      MARDM                                    #
 #################################################################################
 class MARDM(nn.Module):
-    def __init__(self, ae_dim, cond_mode, latent_dim=256, ff_size=1024, num_layers=8,
+    def __init__(self, ae_dim, cond_mode, physical_dim, temporal_stride, num_feet, geometry_dim, num_states,
+                 latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, cond_drop_prob=0.1,
                  clip_version='ViT-B/32', **kargs):
         super(MARDM, self).__init__()
 
         self.ae_dim = ae_dim
+        self.physical_dim = physical_dim
+        self.temporal_stride = temporal_stride
+        self.num_feet = num_feet
+        self.geometry_dim = geometry_dim
+        self.num_states = num_states
         self.latent_dim = latent_dim
         self.clip_dim = clip_dim
         self.dropout = dropout
@@ -66,7 +72,9 @@ class MARDM(nn.Module):
         # --------------------------------------------------------------------------
         # DiffMLPs
         print('Loading DiffMLPs...')
-        self.DiffMLPs = DiffMLPs_models['DDPM-XL'](target_channels=self.ae_dim, z_channels=self.latent_dim)
+        self.DiffMLPs = DiffMLPs_models['DDPM-XL'](
+            target_channels=self.ae_dim, z_channels=self.latent_dim, physical_dim=self.physical_dim
+        )
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
     def __init_weights(self, module):
@@ -188,17 +196,20 @@ class MARDM(nn.Module):
         prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
         return recon_loss, prediction_grid
 
-    @staticmethod
-    def contact_condition(geometry, contact_states, token_count):
+    def contact_condition(self, geometry, contact_states, token_count):
         batch = contact_states.shape[0]
-        if geometry.shape != (batch, 12) or contact_states.ndim != 3 or contact_states.shape[1] != 2:
-            raise ValueError("contact geometry and states must have shapes [B, 12] and [B, 2, frames]")
-        if contact_states.shape[2] < token_count * 4:
+        geometry_shape = (batch, self.num_feet * self.geometry_dim)
+        if (geometry.shape != geometry_shape or contact_states.ndim != 3
+                or contact_states.shape[1] != self.num_feet):
+            raise ValueError("contact geometry and states have incompatible shapes")
+        if contact_states.shape[2] < token_count * self.temporal_stride:
             raise ValueError("contact states must cover all latent-token frames")
-        states = contact_states[:, :, :token_count * 4]
-        states = states.reshape(batch, 2, token_count, 4).permute(0, 2, 1, 3)
-        states = F.one_hot(states.long(), num_classes=7).reshape(batch, token_count, 56).float()
-        geometry = geometry.reshape(batch, 12)
+        states = contact_states[:, :, :token_count * self.temporal_stride]
+        states = states.reshape(batch, self.num_feet, token_count, self.temporal_stride).permute(0, 2, 1, 3)
+        states = F.one_hot(states.long(), num_classes=self.num_states).reshape(
+            batch, token_count, self.num_feet * self.temporal_stride * self.num_states
+        ).float()
+        geometry = geometry.reshape(batch, self.num_feet * self.geometry_dim)
         return torch.cat((states, geometry[:, None, :].expand(-1, token_count, -1)), dim=-1)
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, geometry, contact_states, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
