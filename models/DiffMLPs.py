@@ -21,7 +21,8 @@ class DiffMLPs_DDPM(nn.Module):
         )
 
         self.train_diffusion = create_diffusion(
-            timestep_respacing="", noise_schedule="cosine", predict_xstart=True, learn_sigma=learn_sigma
+            timestep_respacing="", noise_schedule="cosine", use_kl=True,
+            predict_xstart=True, learn_sigma=learn_sigma
         )
         self.gen_diffusion = create_diffusion(
             timestep_respacing=num_sampling_steps, noise_schedule="cosine", predict_xstart=True,
@@ -31,12 +32,8 @@ class DiffMLPs_DDPM(nn.Module):
     def forward(self, z_0, mar_context, physical_condition):
         t = torch.randint(0, self.train_diffusion.num_timesteps, (z_0.shape[0],), device=z_0.device)
         model_kwargs = dict(mar_context=mar_context, physical_condition=physical_condition)
-        z_t = self.train_diffusion.q_sample(z_0, t)
-        terms = self.train_diffusion._vb_terms_bpd(
-            self.net, z_0, z_t, t, clip_denoised=False, model_kwargs=model_kwargs
-        )
-        # Restore the channel sum and correct the uniform timestep estimate.
-        loss = terms["output"] * math.log(2.0) * z_0.shape[-1] * self.train_diffusion.num_timesteps
+        terms = self.train_diffusion.training_losses(self.net, z_0, t, model_kwargs=model_kwargs)
+        loss = terms["loss"] * math.log(2.0) * z_0.shape[-1]
         prediction = terms["pred_xstart"]
         return loss, prediction
 
