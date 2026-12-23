@@ -1,0 +1,199 @@
+"""Matched native PhysMARD training, with isolated RNG streams and milestone audits."""
+import argparse, csv, hashlib, json, os, random, time
+from pathlib import Path
+import numpy as np
+import torch
+from torch.utils.data._utils.collate import default_collate
+from models.AE import AE_models
+from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
+from models.physical_likelihood import physical_nll
+from utils.datasets import Text2MotionDataset
+from utils.motion_process import recover_from_ric
+from utils.train_utils import update_ema
+
+DATA=Path('/tmp/physmard-gradient-audit/data/HumanML3D')
+AE='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar'
+POST='/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt'
+PRIOR='/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt'
+STEPS=(100,500,1000,5000)
+PROMPTS=['a person walks forward','a person runs forward','a person walks in a circle',
+         'a person stands and waves their arms','a person jumps in place',
+         'a person dances and steps side to side','a person walks backwards',
+         'a person slides sideways along the floor']
+LENGTHS=[120,100,140,100,80,140,120,100]
+
+def seed(s):
+    random.seed(s);np.random.seed(s);torch.manual_seed(s);torch.cuda.manual_seed_all(s)
+
+def write_json(p,x):
+    tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(x,indent=2,allow_nan=False)+'\n');tmp.replace(p)
+
+def digest_state(model):
+    h=hashlib.sha256()
+    for n,p in model.named_parameters():
+        if p.requires_grad:
+            h.update(n.encode());h.update(p.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+def compact_state(model):
+    return {k:v for k,v in model.state_dict().items() if not k.startswith('clip_model.')}
+
+def dataset(split,mean,std):
+    return Text2MotionDataset(mean,std,str(DATA/(split+'.txt')),'t2m',
+        str(DATA/'new_joint_vecs'),str(DATA/'texts'),4,196,20,evaluation=False)
+
+def batch_at(ds,indices,random_seed,device):
+    seed(random_seed)
+    captions,motion,lengths=default_collate([ds[int(i)] for i in indices])
+    h=hashlib.sha256(motion.numpy().tobytes())
+    h.update(lengths.numpy().tobytes());h.update(json.dumps(captions).encode())
+    return captions,motion.float().to(device),lengths.long().to(device),h.hexdigest()
+
+def objective(model,ae,post,batch,mean,std,c,random_seed):
+    captions,motion,lens,_=batch;device=motion.device
+    seed(random_seed)
+    b,f=motion.shape[:2]
+    diff=model.DiffMLPs.train_diffusion
+    times=torch.randint(diff.num_timesteps,(model.diffmlps_batch_mul,b),device=device)
+    with torch.no_grad():
+        lat=ae.encode(motion)
+        joints=recover_from_ric(motion*std+mean,22)
+        sides=torch.arange(2,device=device).repeat(b)
+        text=model.encode_text(captions)
+        geom,states=post.sample_posterior(
+            joints[:,:,[7,8]].transpose(1,2).reshape(2*b,f,3),
+            joints[:,:,[10,11]].transpose(1,2).reshape(2*b,f,3),
+            lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
+        geom=geom.reshape(b,12);states=states.reshape(b,2,f)
+    recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,states,times,cond_vector=text)
+    r,_,l,d=pred.shape
+    decoded=ae.decode(pred.reshape(r*b,l,d).transpose(1,2))
+    variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=device,dtype=torch.float32))
+    terms=physical_nll(decoded,lens.repeat(r),mean,std,geom.repeat(r,1),states.repeat(r,1,1),
+                       post.observation_likelihood,variance[times.reshape(-1)],c if c else .0001)
+    return recon,terms,times
+
+def grad_audit(model,ae,post,ds,mean,std,c,step,device):
+    params=[p for p in model.parameters() if p.requires_grad]
+    rows=[]
+    # Four fixed validation batches, mixed native timesteps and matched noise across runs.
+    for j in range(4):
+        ix=np.random.default_rng(8500+j).choice(len(ds),8,replace=False)
+        batch=batch_at(ds,ix,9000+j,device)
+        recon,terms,times=objective(model,ae,post,batch,mean,std,c,19000+j)
+        phys=sum(terms.values())
+        rg=torch.autograd.grad(recon,params,retain_graph=True,allow_unused=True)
+        pg=torch.autograd.grad(phys,params,allow_unused=True)
+        rr=pp=dot=0.
+        for a,b in zip(rg,pg):
+            if a is not None:rr+=float(a.detach().square().sum())
+            if b is not None:pp+=float(b.detach().square().sum())
+            if a is not None and b is not None:dot+=float((a.detach()*b.detach()).sum())
+        rows.append(dict(batch=j,source_indices=ix.tolist(),batch_sha256=batch[3],
+            timesteps=times.cpu().tolist(),reconstruction=float(recon.detach()),
+            physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
+            reconstruction_gradient_norm=rr**.5,physical_gradient_norm=pp**.5,
+            cosine=dot/(rr*pp)**.5 if rr*pp>0 else None,
+            physical_gradient_in_training=bool(c),diagnostic_c_pidm=c or .0001))
+        del rg,pg,recon,terms,phys
+    return rows
+
+@torch.no_grad()
+def generate(model,ae,prior,mean,std,step,device,out):
+    seed(40000)
+    lens=torch.tensor(LENGTHS,device=device)
+    text=model.encode_text(PROMPTS)
+    geom,states=prior.sample_prior(text,lens,int(lens.max()))
+    # Reset after contact sampling to match native generation randomness across arms.
+    seed(41000)
+    z=model.generate(PROMPTS,lens//4,18,1.,geometry=geom,contact_states=states)
+    decoded=ae.decode(z).float()*std+mean
+    world=recover_from_ric(decoded,22)
+    rows=[]
+    for i,n in enumerate(LENGTHS):
+        w=world[i,:n];st=states[i,:,:n]
+        from models.foot_contact.geometry import support_point_positions,support_indices,classify_contact_transitions,STICK
+        pts=support_point_positions(w[:,[7,8]].transpose(0,1),w[:,[10,11]].transpose(0,1),geom[i].reshape(2,6))
+        ix=support_indices(st[:,1:])[...,None,None].expand(-1,-1,1,3)
+        vel=(pts[:,1:].gather(2,ix)-pts[:,:-1].gather(2,ix)).squeeze(2)*20
+        stick=classify_contact_transitions(st[:,:-1],st[:,1:])==STICK
+        swing=(st[:,:-1]==0)&(st[:,1:]==0)
+        jointvel=torch.diff(w,dim=0)*20
+        footvel=jointvel[:,[7,8]].transpose(0,1)
+        rows.append(dict(prompt=PROMPTS[i],length=n,
+            sticking_cm_s=float(vel[stick][:,[0,2]].norm(dim=-1).mean()*100) if stick.any() else None,
+            penetration_cm=float((-pts[...,1].amin(-1)).relu().mean()*100),
+            airborne_clearance_cm=float(pts[:,1:,:,1].amin(-1)[swing].mean()*100) if swing.any() else None,
+            root_displacement_m=float((w[-1,0,[0,2]]-w[0,0,[0,2]]).norm()),
+            root_travel_m=float(jointvel[:,0,[0,2]].norm(dim=-1).sum()/20),
+            joint_speed_m_s=float(jointvel.norm(dim=-1).mean()),
+            swing_speed_m_s=float(footvel[swing].norm(dim=-1).mean()) if swing.any() else None))
+    np.savez_compressed(out/f'generated_{step:04d}.npz',world=world.cpu().numpy(),
+                        states=states.cpu().numpy(),geometry=geom.cpu().numpy(),lengths=LENGTHS)
+    return rows
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--c',type=float,required=True);ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
+    a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    device=torch.device(a.device);torch.cuda.set_device(device);torch.set_num_threads(2)
+    torch.backends.cudnn.benchmark=False
+    torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
+    seed(3407)
+    mean_np=np.load(DATA/'Mean.npy').astype('float32');std_np=np.load(DATA/'Std.npy').astype('float32')
+    train=dataset('train',mean_np,std_np);val=dataset('val',mean_np,std_np)
+    mean=torch.tensor(mean_np,device=device);std=torch.tensor(std_np,device=device)
+    seed(3407)
+    ae=AE_models['AE_Model'](input_width=67)
+    ae.load_state_dict(torch.load(AE,map_location='cpu',weights_only=False)['ae'],strict=True)
+    ae.to(device).eval().requires_grad_(False)
+    post=ContactModel();post.load_state_dict(torch.load(POST,map_location='cpu',weights_only=True)['state_dict'],strict=True)
+    post.to(device).eval().requires_grad_(False)
+    prior=ContactModel();prior.load_state_dict(torch.load(PRIOR,map_location='cpu',weights_only=True)['state_dict'],strict=True)
+    prior.to(device).eval().requires_grad_(False)
+    model=MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width,cond_mode='text',
+        temporal_stride=ae.temporal_stride,contact_model=post).to(device)
+    import copy
+    ema=copy.deepcopy(model).eval().requires_grad_(False)
+    opt=torch.optim.AdamW(model.parameters(),lr=2e-4,betas=(.9,.99),weight_decay=1e-5)
+    sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
+    init_hash=digest_state(model)
+    write_json(a.out/'config.json',dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
+        lr=2e-4,betas=[.9,.99],weight_decay=1e-5,warmup=2000,ema=.9999,
+        init_sha256=init_hash,train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
+        prior=PRIOR,device=str(device),steps=5000,checkpoint_steps=STEPS,
+        control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
+        source_commit='1a120eb1689bb58ca184cfc91d2141b981e8abc3'))
+    order=None;epoch=0;offset=0;t0=time.time()
+    with (a.out/'training.jsonl').open('w',buffering=1) as log:
+      for step in range(1,5001):
+        if order is None or offset+a.batch_size>len(train):
+            order=np.random.default_rng(3407+epoch).permutation(len(train));epoch+=1;offset=0
+        ix=order[offset:offset+a.batch_size];offset+=a.batch_size
+        batch=batch_at(train,ix,100000+step,device)
+        model.train();model.clip_model.eval()
+        for group in opt.param_groups:group['lr']=2e-4*min(1.,(step+1)/2001)
+        opt.zero_grad(set_to_none=True)
+        recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
+        phys=sum(terms.values());loss=recon+phys if a.c else recon
+        if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
+        loss.backward();opt.step();sched.step();update_ema(model,ema,.9999)
+        log.write(json.dumps(dict(step=step,reconstruction=float(recon.detach()),
+            physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
+            data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
+            timestep_sha256=hashlib.sha256(times.cpu().numpy().tobytes()).hexdigest(),
+            elapsed=time.time()-t0))+'\n')
+        if step%50==0:print(f'c={a.c} step={step} elapsed={time.time()-t0:.1f}',flush=True)
+        if step in STEPS:
+            torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
+                opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step,
+                epoch=epoch,offset=offset),a.out/f'step_{step:04d}.pt')
+            model.eval()
+            audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device)
+            write_json(a.out/f'grad_{step:04d}.json',audits)
+            samples=generate(model,ae,prior,mean,std,step,device,a.out)
+            write_json(a.out/f'metrics_{step:04d}.json',samples)
+            print(f'completed checkpoint and evaluation {step}',flush=True)
+if __name__=='__main__':main()
