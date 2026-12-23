@@ -132,7 +132,7 @@ class MARDM(nn.Module):
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
 
-    def forward_loss(self, latents, y, m_lens, geometry, contact_states):
+    def forward_loss(self, latents, y, m_lens, geometry, contact_states, cond_vector=None):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -148,8 +148,9 @@ class MARDM(nn.Module):
 
         force_mask = False
         if self.cond_mode == 'text':
-            with torch.no_grad():
-                cond_vector = self.encode_text(y)
+            if cond_vector is None:
+                with torch.no_grad():
+                    cond_vector = self.encode_text(y)
         elif self.cond_mode == 'action':
             cond_vector = self.encode_action(y).to(device=device, dtype=torch.float32)
         elif self.cond_mode == 'uncond':

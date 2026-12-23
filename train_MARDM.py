@@ -135,16 +135,16 @@ def main(args):
             sides = torch.arange(2, device=device).repeat(batch)
             ankle = joints[:, :, [7, 8]].transpose(1, 2).reshape(batch * 2, frames, 3)
             toe = joints[:, :, [10, 11]].transpose(1, 2).reshape(batch * 2, frames, 3)
-            text = mardm.encode_text(conds).repeat_interleave(2, dim=0)
+            cond_vector = mardm.encode_text(conds)
             geometry, states = posterior_model.sample_posterior(
-                ankle, toe, frame_lengths.repeat_interleave(2), sides, text
+                ankle, toe, frame_lengths.repeat_interleave(2), sides, cond_vector.repeat_interleave(2, dim=0)
             )
-            geometry = geometry.reshape(batch, 12)
+            geometry = geometry.reshape(batch, -1)
             states = states.reshape(batch, 2, frames)
 
-        token_lengths = frame_lengths // 4
+        token_lengths = frame_lengths // ae.temporal_stride
         recon_nll, predictions = mardm.forward_loss(
-            latents, conds, token_lengths, geometry, states
+            latents, conds, token_lengths, geometry, states, cond_vector=cond_vector
         )
         replicas, _, tokens, channels = predictions.shape
         decoded = ae.decode(predictions.reshape(replicas * batch, tokens, channels).transpose(1, 2))
@@ -211,6 +211,8 @@ def main(args):
             scheduler.step()
 
             logs['loss'] += loss.item()
+            logs['recon_loss'] += recon_loss.item()
+            logs['physics_loss'] += physics_loss.item()
             logs['lr'] += optimizer.param_groups[0]['lr']
             update_ema(mardm, ema_mardm, 0.9999)
 
@@ -232,6 +234,8 @@ def main(args):
         ae.eval()
         mardm.eval()
         val_loss = []
+        val_recon_loss = []
+        val_physics_loss = []
         with torch.no_grad():
             for i, batch_data in enumerate(val_loader):
                 conds, motion, m_lens = batch_data
@@ -243,9 +247,16 @@ def main(args):
                 recon_loss, physics_loss = compute_objective(motion, conds, m_lens)
                 loss = recon_loss + physics_loss
                 val_loss.append(loss.item())
+                val_recon_loss.append(recon_loss.item())
+                val_physics_loss.append(physics_loss.item())
 
-        print(f"Validation loss:{np.mean(val_loss):.3f}")
+        print(
+            f"Validation loss:{np.mean(val_loss):.3f} "
+            f"(recon: {np.mean(val_recon_loss):.3f}, physics: {np.mean(val_physics_loss):.3f})"
+        )
         logger.add_scalar('Val/loss', np.mean(val_loss), epoch)
+        logger.add_scalar('Val/recon_loss', np.mean(val_recon_loss), epoch)
+        logger.add_scalar('Val/physics_loss', np.mean(val_physics_loss), epoch)
         if np.mean(val_loss) < worst_loss:
             print(f"Improved loss from {worst_loss:.02f} to {np.mean(val_loss)}!!!")
             worst_loss = np.mean(val_loss)
