@@ -14,6 +14,9 @@ def main():
   ws={arm:arrays[arm]['world'][idx,:int(arrays[arm]['lengths'][idx])] for arm in ARMS}
   n=min(map(len,ws.values())); allw=np.concatenate([w[:n] for w in ws.values()]); xx=.87*allw[...,0]+.5*allw[...,2]
   lo,hi=float(xx.min())-.25,float(xx.max())+.25; ymax=max(1.8,float(allw[...,1].max())+.2)
+  feet_all=np.concatenate([w[:n,[7,8,10,11]] for w in ws.values()]); feet_proj=.87*feet_all[...,0]+.5*feet_all[...,2]
+  flo,fhi=float(feet_proj.min())-.08,float(feet_proj.max())+.08; fylo=float(feet_all[...,1].min())-.03; fyhi=float(feet_all[...,1].max())+.08
+  fscale=min(360/max(fhi-flo,.1),260/max(fyhi-fylo,.15))
   scale=min(360/max(hi-lo,.1),260/ymax); full=[]; close=[]
   for t in range(0,n,2):
    im=Image.new('RGB',(4*400,340),'#f4f5f7');draw=ImageDraw.Draw(im)
@@ -26,8 +29,8 @@ def main():
     for k in (7,8,10,11):draw.ellipse((px[k]-4,py[k]-4,px[k]+4,py[k]+4),fill='#dc7b29')
     # Close view uses identical scale/camera for all four, centered on the shared feet envelope.
     feet=w[t,[7,8,10,11]]; fx=.87*feet[:,0]+.5*feet[:,2]; fy=feet[:,1]
-    f_lo=float(xx.min()); f_hi=float(xx.max()); feet_x=x0+20+(fx-lo)*scale
-    feet_y=315-fy*scale
+    feet_x=x0+20+(fx-flo)*fscale
+    feet_y=315-(fy-fylo)*fscale
     dc.text((x0+10,8),arm+' feet',fill='#202632');dc.line((x0+8,315,x0+392,315),fill='#818894',width=2)
     for q,(u,v) in enumerate(((0,2),(1,3))):
      dc.line((feet_x[u],feet_y[u],feet_x[v],feet_y[v]),fill=COLORS[arm],width=7)
