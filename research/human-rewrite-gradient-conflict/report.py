@@ -102,6 +102,18 @@ def main():
             lines.append(f"- {arm}: stopped after update {fail['last_completed_update']}; "
                          f"update {fail['failed_update']} failed with {fail['error']}. "
                          "Later milestones are unavailable.")
+    lines+=['','### Interpretation of gradient conflict','']
+    for arm in ARMS:
+        observed=[(s,g[str(s)][arm]) for s in steps if arm in g[str(s)]]
+        neg=sum(v['negative_batches'] for _,v in observed)
+        means=', '.join(f"{s}: {v['cosine']:+.3f}" for s,v in observed)
+        lines.append(f"- {arm}: {neg}/{4*len(observed)} audit batches had negative cosine. "
+                     f"Checkpoint mean cosines were {means}.")
+    lines+=['The measured suppression at the larger coefficients must be read alongside '
+            'these local gradients. A positive mean cosine can coexist with lower generated '
+            'movement. This experiment changes the physical scale and its gradient together, '
+            'so it cannot isolate gradient conflict as the cause. Four validation batches '
+            'and one training seed limit the inference.']
     for arm in ARMS:
         failure=next(iter((a.root/arm).glob('training_failed_*.jsonl')),None)
         if failure is not None:
