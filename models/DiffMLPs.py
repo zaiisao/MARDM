@@ -8,14 +8,14 @@ from diffusions.diffusion import create_diffusion
 #                                     DiffMLPs                                  #
 #################################################################################
 class DiffMLPs_DDPM(nn.Module):
-    def __init__(self, target_channels, z_channels, physical_dim, depth, width, num_sampling_steps, learn_sigma=False):
+    def __init__(self, target_channels, mar_context_dim, physical_dim, depth, width, num_sampling_steps, learn_sigma=False):
         super(DiffMLPs_DDPM, self).__init__()
         self.in_channels = target_channels
         self.net = SimpleMLPAdaLN(
             in_channels=target_channels,
             model_channels=width,
             out_channels=target_channels * 2 if learn_sigma else target_channels,
-            z_channels=z_channels,
+            mar_context_dim=mar_context_dim,
             num_res_blocks=depth,
             physical_dim=physical_dim,
         )
@@ -28,28 +28,28 @@ class DiffMLPs_DDPM(nn.Module):
             learn_sigma=learn_sigma
         )
 
-    def forward(self, target, z, condition):
-        t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
-        model_kwargs = dict(c=z, contact=condition)
-        x_t = self.train_diffusion.q_sample(target, t)
+    def forward(self, z_0, mar_context, physical_condition):
+        t = torch.randint(0, self.train_diffusion.num_timesteps, (z_0.shape[0],), device=z_0.device)
+        model_kwargs = dict(mar_context=mar_context, physical_condition=physical_condition)
+        z_t = self.train_diffusion.q_sample(z_0, t)
         terms = self.train_diffusion._vb_terms_bpd(
-            self.net, target, x_t, t, clip_denoised=False, model_kwargs=model_kwargs
+            self.net, z_0, z_t, t, clip_denoised=False, model_kwargs=model_kwargs
         )
         # Restore the channel sum and correct the uniform timestep estimate.
-        loss = terms["output"] * math.log(2.0) * target.shape[-1] * self.train_diffusion.num_timesteps
+        loss = terms["output"] * math.log(2.0) * z_0.shape[-1] * self.train_diffusion.num_timesteps
         prediction = terms["pred_xstart"]
         return loss, prediction
 
-    def sample(self, z, condition=None, temperature=1.0, cfg=1.0):
-        device = z.device
+    def sample(self, mar_context, physical_condition=None, temperature=1.0, cfg=1.0):
+        device = mar_context.device
         if not cfg == 1.0:
-            noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
+            noise = torch.randn(mar_context.shape[0] // 2, self.in_channels).to(device)
             noise = torch.cat([noise, noise], dim=0)
-            model_kwargs = dict(c=z, contact=condition, cfg_scale=cfg)
+            model_kwargs = dict(mar_context=mar_context, physical_condition=physical_condition, cfg_scale=cfg)
             sample_fn = self.net.forward_with_cfg
         else:
-            noise = torch.randn(z.shape[0], self.in_channels).to(device)
-            model_kwargs = dict(c=z, contact=condition)
+            noise = torch.randn(mar_context.shape[0], self.in_channels).to(device)
+            model_kwargs = dict(mar_context=mar_context, physical_condition=physical_condition)
             sample_fn = self.net.forward
 
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
@@ -173,7 +173,7 @@ class SimpleMLPAdaLN(nn.Module):
     :param in_channels: channels in the input Tensor.
     :param model_channels: base channel count for the model.
     :param out_channels: channels in the output Tensor.
-    :param z_channels: channels in the condition.
+    :param mar_context_dim: channels in the MAR context.
     :param num_res_blocks: number of residual blocks per downsample.
     """
 
@@ -182,7 +182,7 @@ class SimpleMLPAdaLN(nn.Module):
         in_channels,
         model_channels,
         out_channels,
-        z_channels,
+        mar_context_dim,
         num_res_blocks,
         physical_dim,
         grad_checkpointing=False
@@ -196,7 +196,7 @@ class SimpleMLPAdaLN(nn.Module):
         self.grad_checkpointing = grad_checkpointing
 
         self.time_embed = TimestepEmbedder(model_channels)
-        self.cond_embed = nn.Linear(z_channels, model_channels)
+        self.cond_embed = nn.Linear(mar_context_dim, model_channels)
         self.physical_embed = nn.Linear(physical_dim, model_channels, bias=False)
 
         self.input_proj = nn.Linear(in_channels, model_channels)
@@ -235,35 +235,35 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.constant_(self.final_layer.linear.weight, 0)
         nn.init.constant_(self.final_layer.linear.bias, 0)
 
-    def forward(self, x, t, c, contact=None, cfg_scale=None):
+    def forward(self, z_t, t, mar_context, physical_condition=None, cfg_scale=None):
         """
         Apply the model to an input batch.
-        :param x: an [N x C x ...] Tensor of inputs.
+        :param z_t: an [N x C x ...] noisy latent Tensor.
         :param t: a 1-D batch of timesteps.
-        :param c: conditioning from AR transformer.
+        :param mar_context: conditioning from the MAR transformer.
         :return: an [N x C x ...] Tensor of outputs.
         """
-        x = self.input_proj(x)
+        z_t = self.input_proj(z_t)
         t = self.time_embed(t)
-        c = self.cond_embed(c)
-        if contact is not None:
-            c = c + self.physical_embed(contact)
+        mar_context = self.cond_embed(mar_context)
+        if physical_condition is not None:
+            mar_context = mar_context + self.physical_embed(physical_condition)
 
-        y = t + c
+        y = t + mar_context
 
         if self.grad_checkpointing and not torch.jit.is_scripting():
             for block in self.res_blocks:
-                x = checkpoint(block, x, y)
+                z_t = checkpoint(block, z_t, y)
         else:
             for block in self.res_blocks:
-                x = block(x, y)
+                z_t = block(z_t, y)
 
-        return self.final_layer(x, y)
+        return self.final_layer(z_t, y)
 
-    def forward_with_cfg(self, x, t, c, contact=None, cfg_scale=1.0):
-        half = x[: len(x) // 2]
+    def forward_with_cfg(self, z_t, t, mar_context, physical_condition=None, cfg_scale=1.0):
+        half = z_t[: len(z_t) // 2]
         combined = torch.cat([half, half], dim=0)
-        model_out = self.forward(combined, t, c, contact)
+        model_out = self.forward(combined, t, mar_context, physical_condition)
         cond, uncond = model_out.chunk(2, dim=0)
         cond_pred, cond_var = cond[:, :self.in_channels], cond[:, self.in_channels:]
         uncond_pred = uncond[:, :self.in_channels]

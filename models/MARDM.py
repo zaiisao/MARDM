@@ -73,7 +73,7 @@ class MARDM(nn.Module):
         # DiffMLPs
         print('Loading DiffMLPs...')
         self.DiffMLPs = DiffMLPs_models['DDPM-XL'](
-            target_channels=self.ae_dim, z_channels=self.latent_dim, physical_dim=self.physical_dim
+            target_channels=self.ae_dim, mar_context_dim=self.latent_dim, physical_dim=self.physical_dim
         )
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
@@ -143,7 +143,7 @@ class MARDM(nn.Module):
         non_pad_mask = lengths_to_mask(m_lens, l)
         latents = torch.where(non_pad_mask.unsqueeze(-1), latents, torch.zeros_like(latents))
 
-        target = latents.clone().detach()
+        z_0 = latents.clone().detach()
         input = latents.clone()
 
         force_mask = False
@@ -172,26 +172,26 @@ class MARDM(nn.Module):
         mask_mlatents = get_mask_subset_prob(mask & ~mask_rlatents, 0.88)
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
-        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
-        token_condition = self.contact_condition(geometry, contact_states, l)
+        mar_context = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
+        physical_condition = self.contact_condition(geometry, contact_states, l)
         flat_mask = mask.flatten()
         selected = flat_mask.nonzero(as_tuple=True)[0]
         if selected.numel() == 0:
             raise ValueError("each training batch must contain a valid masked token")
-        target_flat = target.reshape(b * l, d)
-        z_flat = z.reshape(b * l, -1)
-        condition_flat = token_condition.reshape(b * l, -1)
+        z_0_flat = z_0.reshape(b * l, d)
+        mar_context_flat = mar_context.reshape(b * l, -1)
+        physical_condition_flat = physical_condition.reshape(b * l, -1)
         selected = selected.repeat(self.diffmlps_batch_mul)
         token_loss, predictions = self.DiffMLPs(
-            target_flat.index_select(0, selected), z_flat.index_select(0, selected),
-            condition_flat.index_select(0, selected)
+            z_0_flat.index_select(0, selected), mar_context_flat.index_select(0, selected),
+            physical_condition_flat.index_select(0, selected)
         )
         predictions = predictions.reshape(self.diffmlps_batch_mul, -1, d)
         token_loss = token_loss.reshape(self.diffmlps_batch_mul, -1)
-        loss_grid = target.new_zeros((self.diffmlps_batch_mul, b * l))
+        loss_grid = z_0.new_zeros((self.diffmlps_batch_mul, b * l))
         loss_grid = loss_grid.scatter(1, selected.reshape(self.diffmlps_batch_mul, -1), token_loss)
         recon_loss = loss_grid.reshape(self.diffmlps_batch_mul, b, l).sum(-1).mean()
-        prediction_grid = target_flat.unsqueeze(0).expand(self.diffmlps_batch_mul, -1, -1).clone()
+        prediction_grid = z_0_flat.unsqueeze(0).expand(self.diffmlps_batch_mul, -1, -1).clone()
         prediction_grid = prediction_grid.index_copy(1, selected[:selected.numel() // self.diffmlps_batch_mul], predictions)
         prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
         return recon_loss, prediction_grid
@@ -230,13 +230,15 @@ class MARDM(nn.Module):
             mixed_logits = mixed_logits.reshape(b * l, d)[mask2.reshape(-1)]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        token_condition = self.contact_condition(geometry, contact_states, l)
-        token_condition = token_condition.reshape(latents.shape[0] * l, -1)
+        physical_condition = self.contact_condition(geometry, contact_states, l)
+        physical_condition = physical_condition.reshape(latents.shape[0] * l, -1)
         if mask is not None:
-            token_condition = token_condition[mask.reshape(-1)]
+            physical_condition = physical_condition[mask.reshape(-1)]
         if do_cfg:
-            token_condition = torch.cat((token_condition, token_condition), dim=0)
-        output = self.DiffMLPs.sample(mixed_logits, condition=token_condition, temperature=temperature, cfg=cfg if do_cfg else 1)
+            physical_condition = torch.cat((physical_condition, physical_condition), dim=0)
+        output = self.DiffMLPs.sample(
+            mixed_logits, physical_condition=physical_condition, temperature=temperature, cfg=cfg if do_cfg else 1
+        )
         if do_cfg:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
