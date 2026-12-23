@@ -1,0 +1,14 @@
+{
+  "motions": [
+    "013022",
+    "008859",
+    "005095",
+    "012044"
+  ],
+  "pure_sticking_steps": 60,
+  "preserve_steps": 40,
+  "lambda_recon": 1.0,
+  "learning_rate": 0.03,
+  "optimizer": "Adam latent only; AE frozen",
+  "matched_mask": "3407+motion ID deterministic cosine-time/priority mask"
+}

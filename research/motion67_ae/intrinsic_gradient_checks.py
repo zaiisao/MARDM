@@ -18,7 +18,7 @@ def main():
   def decode(zz):
    q=m.decode(zz)[0].double()*torch.as_tensor(scale,device=dev,dtype=torch.float64)+torch.as_tensor(lev,device=dev,dtype=torch.float64);return q,candidate.world(q)
   _,w=decode(z);gen=torch.Generator(device=dev).manual_seed(9821+int(mid));weight=torch.randn(w.shape,device=dev,dtype=w.dtype,generator=gen);weight=weight/weight.norm();f=(w*weight).sum();g,=torch.autograd.grad(f,z);direction=torch.randn(z.shape,device=dev,generator=gen);direction=direction/direction.norm();ad=float((g*direction).sum())
-  for eps in (1e-2,3e-3,1e-3,3e-4):
+  for eps in (3e-1,1e-1,3e-2,1e-2,3e-3,1e-3,3e-4):
    with torch.no_grad():wp=decode(z0+eps*direction)[1];wm=decode(z0-eps*direction)[1];fd=float(((wp-wm)*weight).sum()/(2*eps))
    result['finite_difference'].append(dict(motion_id=mid,epsilon=eps,analytic=ad,finite_difference=fd,absolute_error=abs(fd-ad),relative_error=abs(fd-ad)/max(abs(fd),abs(ad),1e-10),finite=bool(np.isfinite(fd) and np.isfinite(ad))))
   # Root-only perturbation in unnormalized Motion67 root channels [1:4].

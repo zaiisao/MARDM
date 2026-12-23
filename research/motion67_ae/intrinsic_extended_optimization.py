@@ -12,7 +12,8 @@ PURE=60;TRADE=40;LR=.03;MOTIONS=('013022','008859','005095','012044')
 def norm(x):return np.linalg.norm(x,axis=-1)
 def stats(y):
  c=candidate.CONFIG;p=chain.unpack(y,c);root,point,v,u,_=p;L=root.new_tensor([0.,*fixed_lengths.LENGTHS]);a,foot,R=chain.endpoints(point,v,L,c);pre=chain.preferred(root,u,L,c,len(root));actual=chain.pelvis(pre,a,R,c,len(root));d=torch.linalg.vector_norm(actual-pre,dim=-1);span=torch.linalg.vector_norm(a[:,1]-a[:,0],dim=-1)
- return dict(reach_corrected_frames=int((d>1e-6).sum()),reach_shift_max_mm=float(d.max()*1000),ankle_span_constrained_frames=int((span>R.sum()+1e-8).sum()),ankle_span_excess_max_mm=float((span-R.sum()).clamp_min(0).max()*1000))
+ pd=torch.linalg.vector_norm(pre-root,dim=-1)
+ return dict(reach_corrected_frames=int((d>1e-6).sum()),reach_shift_max_mm=float(d.max()*1000),ankle_span_constrained_frames=int((span>R.sum()+1e-8).sum()),ankle_span_excess_max_mm=float((span-R.sum()).clamp_min(0).max()*1000),preferred_pelvis_shift_frames=int((pd>1e-6).sum()),preferred_pelvis_shift_max_mm=float(pd.max()*1000))
 def main():
  dev=torch.device('cuda:0' if torch.cuda.is_available() else 'cpu');hist=np.load(HIST);where={str(x):i for i,x in enumerate(hist['motion_ids'])};s=np.load(OUT/'normalizer.npz');mu,sd=s['mean'],s['std'];model=AE_models['AE_Model'](input_width=67).to(dev).eval();model.load_state_dict(torch.load(OUT/'ae_step10000.pt',map_location=dev,weights_only=False)['model']);model.requires_grad_(False);rows=[]
  for mid in MOTIONS:

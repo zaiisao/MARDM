@@ -1,0 +1,13 @@
+state_class,geometry,contrast,n,n_families,mean_difference_cm_s,ci95_low,ci95_high
+stick,pad,intrinsic-native,29,29,-2.8207849566335885,-3.8281096143982465,-1.813294736951131
+stick,pad,intrinsic-cawd,29,29,-1.1272222042905549,-1.5969432877638943,-0.7050801185670723
+stick,pad,intrinsic-motion67,29,29,-0.47237011740400664,-0.9530731675987548,-0.08981987789337328
+stick,toe_tip,intrinsic-native,29,29,-4.157994118047549,-5.762430290724669,-2.724327790616496
+stick,toe_tip,intrinsic-cawd,29,29,-1.4877468225252832,-1.9636579175457998,-1.0571259963124153
+stick,toe_tip,intrinsic-motion67,29,29,-0.6338543964440583,-1.1533803949907615,-0.19694596346450763
+slide,pad,intrinsic-native,0,0,nan,nan,nan
+slide,pad,intrinsic-cawd,0,0,nan,nan,nan
+slide,pad,intrinsic-motion67,0,0,nan,nan,nan
+slide,toe_tip,intrinsic-native,0,0,nan,nan,nan
+slide,toe_tip,intrinsic-cawd,0,0,nan,nan,nan
+slide,toe_tip,intrinsic-motion67,0,0,nan,nan,nan

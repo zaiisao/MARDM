@@ -4,18 +4,24 @@ from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'research/motion67_ae/results/intrinsic';BASE=ROOT/'research/motion67_ae/results/per_motion.csv'
 ARMS=('native','cawd','motion67','intrinsic');CONTRASTS=('intrinsic-native','intrinsic-cawd','intrinsic-motion67')
-METRICS=('rootvel','drift_err','jitter_err','bone','shin','footbone','footvel','allvel','viswing','rootchange','speed','total_speed','upper_speed','root_travel','world','rel','root_speed_bias_cm_s','direction_error_deg','root_displacement_error_cm','fixed_length_max_abs_mm','planted_speed_rms_cm_s','planted_disp_cm','planted_jitter_mm','airborne_foot_speed_m_s','airborne_lift_cm','ground_penetration_mean_mm','whole_body_speed_m_s','hip_velocity_error_cm_s','knee_velocity_error_cm_s')
+METRICS=('rootvel','drift_err','jitter_err','bone','shin','footbone','footvel','allvel','viswing','rootchange','speed','total_speed','upper_speed','root_travel','world','rel','root_speed_bias_cm_s','root_speed_ratio','direction_error_deg','root_displacement_error_cm','fixed_length_max_abs_mm','planted_speed_rms_cm_s','planted_disp_cm','planted_jitter_mm','airborne_foot_speed_m_s','airborne_lift_cm','ground_penetration_mean_mm','whole_body_speed_m_s','hip_velocity_error_cm_s','knee_velocity_error_cm_s','root_velocity_rmse_horizontal_cm_s','root_velocity_rmse_vertical_cm_s','gt_root_speed_m_s','pred_root_speed_m_s','gt_root_velocity_jitter_cm_s','pred_root_velocity_jitter_cm_s','root_velocity_jitter_error_cm_s')
 def load(p):return list(csv.DictReader(p.open()))
 def val(r,k):
  try:x=float(r[k]);return x if np.isfinite(x) else np.nan
  except (KeyError,ValueError):return np.nan
 def main():
- old=load(BASE);new=load(OUT/'per_motion.csv');rows=[]
+ old=load(BASE);new=load(OUT/'per_motion.csv');offline=load(ROOT/'research/motion67_ae/results/offline/per_motion.csv');phys={(r['panel'],int(r['step']),r['motion_id'],r['arm']):r for r in offline};rows=[]
  for arm in ('native','cawd','motion67'):
   for r in old:
    if r['arm']==arm:
-    z=dict(r);z['representation']=arm;rows.append(z)
- rows.extend([{**r,'representation':'intrinsic'} for r in new])
+    z=dict(r);z['representation']=arm
+    p=phys.get((r['panel'],int(r['step']),r['motion_id'],arm))
+    if p:
+     for k,v in p.items():
+      if k not in z:z[k]=v
+     z.update(root_speed_bias_cm_s=p['signed_root_speed_bias_cm_s'],root_speed_ratio=p['root_speed_ratio'],direction_error_deg=p['directional_error_deg'],root_displacement_error_cm=p['root_displacement_error_cm'],planted_speed_rms_cm_s=float(p['planted_speed_pred_rms_cm_s'])*100,planted_disp_cm=p['planted_displacement_pred_cm'],planted_jitter_mm=p['planted_jitter_pred_mm'],airborne_foot_speed_m_s=p['air_speed_pred_m_s'],airborne_lift_cm=p['air_lift_pred_cm'],ground_penetration_mean_mm=p['penetration_mean_mm'],whole_body_speed_m_s=p['total_joint_speed_m_s'])
+    rows.append(z)
+ rows.extend([{**r,'representation':'intrinsic','root_travel':r.get('root_travel_m',np.nan)} for r in new])
  # Full four-arm means by panel and checkpoint.
  summaries=[]
  for pn in ('primary','secondary'):

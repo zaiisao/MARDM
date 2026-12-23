@@ -1,15 +1,14 @@
 {
-  "base": "3352e9b17cab891cdfc5e6aaa9b0b02e3c8f3036",
-  "arm": "intrinsic",
-  "seed": 3407,
-  "batch": 256,
-  "window": 64,
-  "steps": 10000,
-  "gpu": 1,
-  "device": "cuda:1",
-  "stream_sha256": "92da7efd563bc4fa707aebe4de857eb974d1bf61d90cf46e04d14288f59ddee3",
-  "init_sha256": "fd7a425b22bd9161099bc307a15b13404768cab22a331bcad497cd003cfe59a0",
-  "train": 20942,
-  "val": 1300,
-  "data": "/tmp/physmard-gradient-audit/data/HumanML3D"
+  "device": "cuda:0",
+  "primary": 128,
+  "secondary": 45,
+  "steps": [
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "decoder": "candidate.CONFIG; constrained world output; no postprojection",
+  "fixed_template": "candidate fixed_lengths.LENGTHS",
+  "bootstrap": "see paired_summary.csv; source families pair mirrored IDs"
 }

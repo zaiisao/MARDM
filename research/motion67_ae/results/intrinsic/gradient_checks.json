@@ -1,0 +1,548 @@
+{
+  "device": "cuda:0",
+  "finite_difference": [
+    {
+      "motion_id": "013022",
+      "epsilon": 0.3,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": 0.0016084967840695134,
+      "absolute_error": 4.1749774641419365e-05,
+      "relative_error": 0.025299113287672374,
+      "finite": true
+    },
+    {
+      "motion_id": "013022",
+      "epsilon": 0.1,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": 0.002328262740525902,
+      "absolute_error": 0.0006780161818149694,
+      "relative_error": 0.2912111979517487,
+      "finite": true
+    },
+    {
+      "motion_id": "013022",
+      "epsilon": 0.03,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": 0.0017545304343420448,
+      "absolute_error": 0.00010428387563111204,
+      "relative_error": 0.05943691462395115,
+      "finite": true
+    },
+    {
+      "motion_id": "013022",
+      "epsilon": 0.01,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": -0.0006995378330981866,
+      "absolute_error": 0.0023497843918091196,
+      "relative_error": 1.4238989800679367,
+      "finite": true
+    },
+    {
+      "motion_id": "013022",
+      "epsilon": 0.003,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": -0.020867251387465046,
+      "absolute_error": 0.02251749794617598,
+      "relative_error": 1.0790830822933506,
+      "finite": true
+    },
+    {
+      "motion_id": "013022",
+      "epsilon": 0.001,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": 0.0024345507531893635,
+      "absolute_error": 0.0007843041944784307,
+      "relative_error": 0.32215561472725895,
+      "finite": true
+    },
+    {
+      "motion_id": "013022",
+      "epsilon": 0.0003,
+      "analytic": 0.0016502465587109327,
+      "finite_difference": -0.0197992289958202,
+      "absolute_error": 0.021449475554531132,
+      "relative_error": 1.0833490313718437,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.3,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": -0.0006882601650492287,
+      "absolute_error": 1.9657227682415312e-05,
+      "relative_error": 0.028560751705002864,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.1,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": -0.0008317839540995257,
+      "absolute_error": 0.0001631810167327123,
+      "relative_error": 0.19618197240817073,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.03,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": -0.0009123162446297139,
+      "absolute_error": 0.00024371330726290046,
+      "relative_error": 0.2671368713398472,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.01,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": 0.0005384815967239957,
+      "absolute_error": 0.001207084534090809,
+      "relative_error": 1.8053832351450922,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.003,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": 0.004567933715226202,
+      "absolute_error": 0.005236536652593015,
+      "relative_error": 1.146368791459949,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.001,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": -0.012997917508296288,
+      "absolute_error": 0.012329314570929475,
+      "relative_error": 0.9485607646809531,
+      "finite": true
+    },
+    {
+      "motion_id": "008859",
+      "epsilon": 0.0003,
+      "analytic": -0.0006686029373668134,
+      "finite_difference": 0.07142954630010723,
+      "absolute_error": 0.07209814923747404,
+      "relative_error": 1.0093603133716924,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.3,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": -0.0004365848182920928,
+      "absolute_error": 0.00014993059832943629,
+      "relative_error": 0.3434168849845958,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.1,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": -0.0005411919657567291,
+      "absolute_error": 0.00025453774579407265,
+      "relative_error": 0.4703280201844123,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.03,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": -0.0012229819339273321,
+      "absolute_error": 0.0009363277139646756,
+      "relative_error": 0.7656104215357207,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.01,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": 0.0013259161428226078,
+      "absolute_error": 0.0016125703627852643,
+      "relative_error": 1.2161933252825685,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.003,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": 0.008803813497549034,
+      "absolute_error": 0.00909046771751169,
+      "relative_error": 1.0325602331356134,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.001,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": -0.010898737811846023,
+      "absolute_error": 0.010612083591883367,
+      "relative_error": 0.9736984020616509,
+      "finite": true
+    },
+    {
+      "motion_id": "005095",
+      "epsilon": 0.0003,
+      "analytic": -0.0002866542199626565,
+      "finite_difference": -0.00036409973387847475,
+      "absolute_error": 7.744551391581825e-05,
+      "relative_error": 0.21270412117814724,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.3,
+      "analytic": 0.001306762802414596,
+      "finite_difference": 0.001348728871965614,
+      "absolute_error": 4.196606955101799e-05,
+      "relative_error": 0.031115274851243727,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.1,
+      "analytic": 0.001306762802414596,
+      "finite_difference": 0.00157743703658799,
+      "absolute_error": 0.00027067423417339383,
+      "relative_error": 0.1715911493740914,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.03,
+      "analytic": 0.001306762802414596,
+      "finite_difference": 0.00027489594357768543,
+      "absolute_error": 0.0010318668588369106,
+      "relative_error": 0.7896359285176,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.01,
+      "analytic": 0.001306762802414596,
+      "finite_difference": 0.001587541375739769,
+      "absolute_error": 0.0002807785733251729,
+      "relative_error": 0.1768637829639776,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.003,
+      "analytic": 0.001306762802414596,
+      "finite_difference": -0.0075103417928072055,
+      "absolute_error": 0.008817104595221802,
+      "relative_error": 1.1739951174613794,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.001,
+      "analytic": 0.001306762802414596,
+      "finite_difference": 0.02869995139671136,
+      "absolute_error": 0.027393188594296763,
+      "relative_error": 0.9544681179298327,
+      "finite": true
+    },
+    {
+      "motion_id": "012044",
+      "epsilon": 0.0003,
+      "analytic": 0.001306762802414596,
+      "finite_difference": -0.0690896747171353,
+      "absolute_error": 0.0703964375195499,
+      "relative_error": 1.0189140100567082,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.3,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": 0.0017767269511471525,
+      "absolute_error": 0.0001954669479976431,
+      "relative_error": 0.11001518712340065,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.1,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": 0.0019325010081702664,
+      "absolute_error": 0.000351241005020757,
+      "relative_error": 0.181754629640954,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.03,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": 0.0021560001543957266,
+      "absolute_error": 0.0005747401512462172,
+      "relative_error": 0.2665770454952971,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.01,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": 0.0011915291274441344,
+      "absolute_error": 0.000389730875705375,
+      "relative_error": 0.2464685598378002,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.003,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": 0.01219976135688232,
+      "absolute_error": 0.010618501353732811,
+      "relative_error": 0.8703859889638362,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.001,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": 0.019022777107663324,
+      "absolute_error": 0.017441517104513814,
+      "relative_error": 0.9168754386281224,
+      "finite": true
+    },
+    {
+      "motion_id": "005264",
+      "epsilon": 0.0003,
+      "analytic": 0.0015812600031495094,
+      "finite_difference": -0.0005601656559628729,
+      "absolute_error": 0.0021414256591123825,
+      "relative_error": 1.3542527192537286,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.3,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": 0.000932973926444875,
+      "absolute_error": 0.00017941807212807422,
+      "relative_error": 0.1923077023296376,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.1,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": 0.0009083250630130015,
+      "absolute_error": 0.00015476920869620064,
+      "relative_error": 0.17038967105324201,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.03,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": -7.80780212926854e-05,
+      "absolute_error": 0.0008316338756094862,
+      "relative_error": 1.1036127857615459,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.01,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": -0.0006638007268660591,
+      "absolute_error": 0.00141735658118286,
+      "relative_error": 1.8808912080815605,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.003,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": 0.007934979902850463,
+      "absolute_error": 0.007181424048533662,
+      "relative_error": 0.9050336782773574,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.001,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": -0.026052492141276622,
+      "absolute_error": 0.026806047995593423,
+      "relative_error": 1.0289245209337534,
+      "finite": true
+    },
+    {
+      "motion_id": "010288",
+      "epsilon": 0.0003,
+      "analytic": 0.0007535558543168008,
+      "finite_difference": -0.014531168394152565,
+      "absolute_error": 0.015284724248469366,
+      "relative_error": 1.0518578984068505,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.3,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": 0.000544842211637377,
+      "absolute_error": 7.427192303883958e-05,
+      "relative_error": 0.13631822471250027,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.1,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": -0.00020207580802215303,
+      "absolute_error": 0.0006726460966206904,
+      "relative_error": 1.4294274690057027,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.03,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": 8.001083786675158e-05,
+      "absolute_error": 0.00039055945073178584,
+      "relative_error": 0.8299704851637753,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.01,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": -0.0042787826286694855,
+      "absolute_error": 0.004749352917268023,
+      "relative_error": 1.1099776103243797,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.003,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": -0.01877140199481948,
+      "absolute_error": 0.019241972283418018,
+      "relative_error": 1.0250684679134998,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.001,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": -0.06807916886789285,
+      "absolute_error": 0.06854973915649139,
+      "relative_error": 1.0069121038993833,
+      "finite": true
+    },
+    {
+      "motion_id": "010711",
+      "epsilon": 0.0003,
+      "analytic": 0.00047057028859853745,
+      "finite_difference": 0.022889308120076106,
+      "absolute_error": 0.02241873783147757,
+      "relative_error": 0.9794414804444962,
+      "finite": true
+    }
+  ],
+  "root_only": [
+    {
+      "motion_id": "013022",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 9.847006367882788,
+      "foot_velocity_change_max_mm_s": 4.965068306494546e-12
+    },
+    {
+      "motion_id": "008859",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 19.061089437005194,
+      "foot_velocity_change_max_mm_s": 6.661338147750939e-12
+    },
+    {
+      "motion_id": "005095",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 11.103792726805803,
+      "foot_velocity_change_max_mm_s": 3.553147333202946e-11
+    },
+    {
+      "motion_id": "012044",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 22.184558121736295,
+      "foot_velocity_change_max_mm_s": 1.336885555457667e-11
+    },
+    {
+      "motion_id": "005264",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 16.614763777849216,
+      "foot_velocity_change_max_mm_s": 4.5775667985222374e-12
+    },
+    {
+      "motion_id": "010288",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 10.52625906697913,
+      "foot_velocity_change_max_mm_s": 9.036560719766055e-12
+    },
+    {
+      "motion_id": "010711",
+      "root_channel_perturbation_sd_m": 0.001,
+      "root_position_change_max_mm": 12.231815843645514,
+      "foot_velocity_change_max_mm_s": 1.831026719408895e-11
+    }
+  ],
+  "foot_edit": [
+    {
+      "motion_id": "013022",
+      "frame": 57,
+      "baseline_reach_shift_mm": 2.3531141367428137,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 0.27051467536780455,
+      "foot_change_mm": 0.7381948571144551
+    },
+    {
+      "motion_id": "008859",
+      "frame": 183,
+      "baseline_reach_shift_mm": 3.6533107134116567,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 0.14956050117349148,
+      "foot_change_mm": 0.9801177547685167
+    },
+    {
+      "motion_id": "005095",
+      "frame": 40,
+      "baseline_reach_shift_mm": 18.236605301335082,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 0.03774323252424036,
+      "foot_change_mm": 0.7493245327793415
+    },
+    {
+      "motion_id": "012044",
+      "frame": 29,
+      "baseline_reach_shift_mm": 17.374459832280603,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 0.11403483781678905,
+      "foot_change_mm": 0.6932388490010576
+    },
+    {
+      "motion_id": "005264",
+      "frame": 79,
+      "baseline_reach_shift_mm": 116.68397932806909,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 0.09909857780353082,
+      "foot_change_mm": 0.8531763875467324
+    },
+    {
+      "motion_id": "010288",
+      "frame": 89,
+      "baseline_reach_shift_mm": 209.79235076719718,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 0.3200125323094461,
+      "foot_change_mm": 0.7281942670110658
+    },
+    {
+      "motion_id": "010711",
+      "frame": 33,
+      "baseline_reach_shift_mm": 155.96050699826057,
+      "edit": "left ankle local-x +1 mm in unnormalized code",
+      "pelvis_change_mm": 4.577566798522238e-13,
+      "foot_change_mm": 0.8115786076204079
+    }
+  ]
+}
