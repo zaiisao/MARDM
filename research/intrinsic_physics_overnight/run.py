@@ -364,8 +364,14 @@ def main():
                 opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step,
                 epoch=epoch,offset=offset),a.out/f'step_{step:04d}.pt')
             model.eval()
-            audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device,norm_np)
-            write_json(a.out/f'grad_{step:04d}.json',audits)
+            try:
+                audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device,norm_np)
+                write_json(a.out/f'grad_{step:04d}.json',audits)
+            except Exception as exc:
+                # Preserve training and the raw checkpoint if a diagnostic-only
+                # gradient query fails. The exact exception remains reviewable.
+                write_json(a.out/f'grad_failure_{step:04d}.json',
+                           dict(type=type(exc).__name__,message=str(exc)))
             samples=generate(model,ae,prior,mean,std,step,device,a.out)
             write_json(a.out/f'metrics_{step:04d}.json',samples)
             print(f'completed checkpoint and evaluation {step}',flush=True)
