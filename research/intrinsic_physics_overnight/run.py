@@ -24,6 +24,21 @@ PROMPTS=['a person walks forward','a person runs forward','a person walks in a c
          'a person dances and steps side to side','a person walks backwards',
          'a person slides sideways along the floor']
 LENGTHS=[120,100,140,100,80,140,120,100]
+PROMPTS_32=PROMPTS+[
+ 'a person walks slowly forward','a person walks quickly forward','a person jogs forward then stops',
+ 'a person runs in place','a person walks in a circle to the left','a person walks in a circle to the right',
+ 'a person turns around and walks away','a person walks backward slowly','a person walks sideways to the left',
+ 'a person walks sideways to the right','a person takes two steps then stands still','a person stands still and raises both arms',
+ 'a person waves one hand while standing','a person bends forward and straightens up','a person crouches down and stands up',
+ 'a person kneels and gets back up','a person jumps once and lands','a person hops forward repeatedly',
+ 'a person takes a long stride forward','a person marches in place','a person dances with large steps',
+ 'a person dances with small steps','a person steps left and right','a person kicks one leg forward',
+ 'a person swings both arms while walking','a person walks and makes a sharp turn',
+ 'a person starts running from a standstill','a person stops after walking','a person walks on tiptoes',
+ 'a person walks with a limp','a person sways gently while standing','a person takes several quick steps'
+]
+LENGTHS_32=(LENGTHS+[100,100,120,100,140,140,120,120,100,100,80,100,100,100,100,120,
+ 80,120,100,100,140,140,120,100,120,120,120,100,100,120,100,120])
 
 def seed(s):
     random.seed(s);np.random.seed(s);torch.manual_seed(s);torch.cuda.manual_seed_all(s)
@@ -148,7 +163,7 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,norm):
     # joints. Reuse exact native likelihood geometry/component equations.
     terms=physical_nll_world(decoded,lens.repeat(r),geom.repeat(r,1),states.repeat(r,1,1),
                        post.observation_likelihood,variance[times.reshape(-1)],c if c else .0001)
-    return recon,terms,times
+    return recon,terms,times,pred,decoded
 
 def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
     params=[p for p in model.parameters() if p.requires_grad]
@@ -157,67 +172,111 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
     for j in range(4):
         ix=np.random.default_rng(8500+j).choice(len(ds),8,replace=False)
         batch=batch_at(ds,ix,9000+j,device)
-        recon,terms,times=objective(model,ae,post,batch,mean,std,c,19000+j,norm)
+        recon,terms,times,pred,decoded=objective(model,ae,post,batch,mean,std,c,19000+j,norm)
         phys=sum(terms.values())
         rg=torch.autograd.grad(recon,params,retain_graph=True,allow_unused=True)
-        pg=torch.autograd.grad(phys,params,allow_unused=True)
+        pg=torch.autograd.grad(phys,params,retain_graph=True,allow_unused=True)
+        gr_lat=torch.autograd.grad(recon,pred,retain_graph=True)[0]
+        gp_lat=torch.autograd.grad(phys,pred,retain_graph=True)[0]
+        component_world={}
+        for k,v in terms.items():
+            g=torch.autograd.grad(v,decoded,retain_graph=True,allow_unused=True)[0] if v.requires_grad else None
+            component_world[k]=float(g.detach().norm()) if g is not None else 0.
         rr=pp=dot=0.
+        groups={k:[0.,0.,0.] for k in ('DiffMLPs','MARTransformer','other')}
         for a,b in zip(rg,pg):
             if a is not None:rr+=float(a.detach().square().sum())
             if b is not None:pp+=float(b.detach().square().sum())
             if a is not None and b is not None:dot+=float((a.detach()*b.detach()).sum())
+        for (name,_),a,b in zip(((n,p) for n,p in model.named_parameters() if p.requires_grad),rg,pg):
+            group='DiffMLPs' if name.startswith('DiffMLPs.') else ('MARTransformer' if name.startswith('MARTransformer.') else 'other')
+            if a is not None:groups[group][0]+=float(a.detach().square().sum())
+            if b is not None:groups[group][1]+=float(b.detach().square().sum())
+            if a is not None and b is not None:groups[group][2]+=float((a.detach()*b.detach()).sum())
         rows.append(dict(batch=j,source_indices=ix.tolist(),batch_sha256=batch[3],
             timesteps=times.cpu().tolist(),reconstruction=float(recon.detach()),
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
             reconstruction_gradient_norm=rr**.5,physical_gradient_norm=pp**.5,
             cosine=dot/(rr*pp)**.5 if rr*pp>0 else None,
+            predicted_clean_latent_reconstruction_gradient_norm=float(gr_lat.norm()),
+            predicted_clean_latent_physics_gradient_norm=float(gp_lat.norm()),
+            decoded_world_component_gradient_norms=component_world,
+            generator_group_gradient_norms={k:dict(reconstruction=v[0]**.5,physics=v[1]**.5,
+                cosine=v[2]/(v[0]*v[1])**.5 if v[0]*v[1]>0 else None) for k,v in groups.items()},
             physical_gradient_in_training=bool(c),diagnostic_c_pidm=c or .0001))
         del rg,pg,recon,terms,phys
     return rows
 
 @torch.no_grad()
 def generate(model,ae,prior,mean,std,step,device,out):
-    seed(40000)
-    lens=torch.tensor(LENGTHS,device=device)
-    text=model.encode_text(PROMPTS)
-    geom,states=prior.sample_prior(text,lens,int(lens.max()))
-    # Reset after contact sampling to match native generation randomness across arms.
-    seed(41000)
-    z=model.generate(PROMPTS,lens//4,18,1.,geometry=geom,contact_states=states)
-    decoded=ae.decode(z)
-    norm=np.load(NORM)
-    from panel import levels
+    import candidate
     from candidate import world as intrinsic_world
-    worlds=[]
-    for i,n in enumerate(LENGTHS):
-        intrinsic=decoded[i,:n].double()
-        im=torch.as_tensor(levels(norm['mean'],n),device=device,dtype=torch.float64)
-        is_=torch.as_tensor(levels(norm['std'],n),device=device,dtype=torch.float64)
-        worlds.append(intrinsic_world(intrinsic*is_+im))
-    world=torch.zeros(len(LENGTHS),decoded.shape[-1],22,3,device=device)
-    for i,w in enumerate(worlds):world[i,:len(w)]=w
-    rows=[]
-    for i,n in enumerate(LENGTHS):
-        w=world[i,:n];st=states[i,:,:n]
-        from models.foot_contact.geometry import foot_measurements,support_indices,classify_contact_transitions,STICK
-        pts,_,_=foot_measurements(w[:,[7,8]].transpose(0,1),w[:,[10,11]].transpose(0,1),geom[i].reshape(2,6))
-        ix=support_indices(st[:,1:])[...,None,None].expand(-1,-1,1,3)
-        vel=(pts[:,1:].gather(2,ix)-pts[:,:-1].gather(2,ix)).squeeze(2)*20
-        stick=classify_contact_transitions(st[:,:-1],st[:,1:])==STICK
-        swing=(st[:,:-1]==0)&(st[:,1:]==0)
-        jointvel=torch.diff(w,dim=0)*20
-        footvel=jointvel[:,[7,8]].transpose(0,1)
-        rows.append(dict(prompt=PROMPTS[i],length=n,
-            sticking_cm_s=float(vel[stick][:,[0,2]].norm(dim=-1).mean()*100) if stick.any() else None,
-            penetration_cm=float((-pts[...,1].amin(-1)).relu().mean()*100),
-            airborne_clearance_cm=float(pts[:,1:,:,1].amin(-1)[swing].mean()*100) if swing.any() else None,
-            root_displacement_m=float((w[-1,0,[0,2]]-w[0,0,[0,2]]).norm()),
-            root_travel_m=float(jointvel[:,0,[0,2]].norm(dim=-1).sum()/20),
-            joint_speed_m_s=float(jointvel.norm(dim=-1).mean()),
-            swing_speed_m_s=float(footvel[swing].norm(dim=-1).mean()) if swing.any() else None))
-    np.savez_compressed(out/f'generated_{step:04d}.npz',world=world.cpu().numpy(),
-                        states=states.cpu().numpy(),geometry=geom.cpu().numpy(),lengths=LENGTHS)
-    return rows
+    from models.foot_contact.geometry import (foot_measurements,support_indices,
+        classify_contact_transitions,STICK,SLIDE)
+    import chain as intrinsic_chain, fixed_lengths
+    norm=np.load(NORM); allrows=[]
+    for panel_name,prompts,lengths,seed_offset in [('historical8',PROMPTS,LENGTHS,0),
+            ('expanded32',PROMPTS_32,LENGTHS_32,1000)]:
+        seed(40000+seed_offset)
+        lens=torch.tensor(lengths,device=device); text=model.encode_text(prompts)
+        geom,states=prior.sample_prior(text,lens,int(lens.max()))
+        seed(41000+seed_offset)
+        z=model.generate(prompts,lens//4,18,1.,geometry=geom,contact_states=states)
+        decoded=ae.decode(z)
+        world=torch.zeros(len(lengths),decoded.shape[1],22,3,device=device); rows=[]
+        for i,n in enumerate(lengths):
+            intrinsic=decoded[i,:n].double()
+            im=torch.as_tensor(levels(norm['mean'],n),device=device,dtype=torch.float64)
+            is_=torch.as_tensor(levels(norm['std'],n),device=device,dtype=torch.float64)
+            code=intrinsic*is_+im; w=intrinsic_world(code); world[i,:n]=w
+            st=states[i,:,:n]
+            pts,_,_=foot_measurements(w[:,[7,8]].transpose(0,1),w[:,[10,11]].transpose(0,1),geom[i].reshape(2,6))
+            ix=support_indices(st[:,1:])[...,None,None].expand(-1,-1,1,3)
+            vel=(pts[:,1:].gather(2,ix)-pts[:,:-1].gather(2,ix)).squeeze(2)*20
+            cls=classify_contact_transitions(st[:,:-1],st[:,1:]); stick=cls==STICK; sliding=cls==SLIDE
+            swing=(st[:,:-1]==0)&(st[:,1:]==0); jointvel=torch.diff(w,dim=0)*20
+            footvel=jointvel[:,[7,8]].transpose(0,1)
+            # Contiguous STICK displacement intervals, separately per foot.
+            displacements=[]
+            for f in range(2):
+                q=stick[f].detach().cpu().numpy(); ix0=np.flatnonzero(q)
+                if len(ix0):
+                    starts=np.r_[0,np.flatnonzero(np.diff(ix0)>1)+1]
+                    for z0,z1 in zip(starts,np.r_[starts[1:],len(ix0)]):
+                        edges=ix0[z0:z1]
+                        if len(edges)>=2:
+                            displacements.append(float((pts[f,edges[-1]+1,[0,2]]-pts[f,edges[0],[0,2]]).norm()*100))
+            root0, pads, direction, hints, _=intrinsic_chain.unpack(code,candidate.CONFIG)
+            L=code.new_tensor([0.,*fixed_lengths.LENGTHS]);ankles,vec,radii=intrinsic_chain.endpoints(pads,direction,L,candidate.CONFIG)
+            uncapped=pads-intrinsic_chain.anchor(vec,candidate.CONFIG)
+            excess=(torch.linalg.vector_norm(uncapped[:,1]-uncapped[:,0],dim=-1)-radii.sum()).clamp_min(0)
+            pref=intrinsic_chain.preferred(root0,hints,L,candidate.CONFIG,n)
+            shift=torch.linalg.vector_norm(w[:,0]-pref,dim=-1)
+            bl=torch.stack([torch.linalg.vector_norm(w[:,j]-w[:,fixed_lengths.PARENT[j]],dim=-1) for j in range(1,22)])
+            penetration=(-pts[...,1].amin(-1)).relu()
+            rows.append(dict(panel=panel_name,prompt=prompts[i],length=n,
+                sticking_speed_cm_s=float(vel[stick][:,[0,2]].norm(dim=-1).mean()*100) if stick.any() else None,
+                sticking_speed_rms_cm_s=float(vel[stick][:,[0,2]].norm(dim=-1).square().mean().sqrt()*100) if stick.any() else None,
+                sticking_edges=int(stick.sum()),sliding_edges=int(sliding.sum()),
+                sustained_stick_displacement_cm=float(np.mean(displacements)) if displacements else None,
+                planted_jitter_cm_s=float((vel[stick]-vel[stick].mean(0)).square().mean().sqrt()*100) if stick.any() else None,
+                penetration_mean_cm=float(penetration.mean()*100),penetration_peak_cm=float(penetration.max()*100),
+                clearance_air_cm=float(pts[:,1:,:,1][swing].mean()*100) if swing.any() else None,
+                root_displacement_m=float((w[-1,0,[0,2]]-w[0,0,[0,2]]).norm()),
+                root_travel_m=float(jointvel[:,0,[0,2]].norm(dim=-1).sum()/20),
+                root_speed_m_s=float(jointvel[:,0,[0,2]].norm(dim=-1).mean()),
+                whole_body_speed_m_s=float(jointvel.norm(dim=-1).mean()),
+                upper_body_speed_m_s=float(jointvel[:,12:].norm(dim=-1).mean()),
+                swing_speed_m_s=float(footvel[swing].norm(dim=-1).mean()) if swing.any() else None,
+                swing_height_cm=float(pts[:,1:,:,1][swing].mean()*100) if swing.any() else None,
+                max_bone_deviation_mm=float((bl-L[1:,None]).abs().max()*1000),
+                reach_active_frames=int((shift>1e-6).sum()),max_reach_correction_mm=float(shift.max()*1000),
+                ankle_span_cap_frames=int((excess>1e-9).sum()),max_uncapped_span_excess_mm=float(excess.max()*1000)))
+        np.savez_compressed(out/f'generated_{panel_name}_{step:04d}.npz',world=world.cpu().numpy(),
+                            states=states.cpu().numpy(),geometry=geom.cpu().numpy(),lengths=lengths)
+        allrows.extend(rows)
+        write_json(out/f'metrics_{panel_name}_{step:04d}.json',rows)
+    return allrows
 
 def main():
     ap=argparse.ArgumentParser()
@@ -278,7 +337,7 @@ def main():
         model.train();model.clip_model.eval()
         for group in opt.param_groups:group['lr']=2e-4*min(1.,(step+1)/2001)
         opt.zero_grad(set_to_none=True)
-        recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step,norm_np)
+        recon,terms,times,_,_=objective(model,ae,post,batch,mean,std,a.c,200000+step,norm_np)
         phys=sum(terms.values());loss=recon+phys if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
         loss.backward();opt.step();sched.step();update_ema(model,ema,.9999)
