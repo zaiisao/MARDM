@@ -11,7 +11,7 @@ EXTRA=Path('/home/sogang/jaehoon/MARDM/cawd_bottleneck_workspace/research/cawd_c
 def main():
  device='cuda:0' if torch.cuda.is_available() else 'cpu'
  prim=np.load(HIST); extra=np.load(EXTRA)
- panels=[('primary',prim['motion_ids'],prim['reference'],prim['lengths']),('secondary',extra['motion_ids'],extra['ric'],extra['lengths'])]
+ keep=np.array([str(mid) in set(panel.EXTRA_IDS) for mid in extra['motion_ids']]); panels=[('primary',prim['motion_ids'],prim['reference'],prim['lengths']),('secondary',extra['motion_ids'][keep],extra['ric'][keep],extra['lengths'][keep])]
  trids=set(x.strip().lstrip('M') for x in (DATA/'train.txt').read_text().splitlines() if x.strip())
  rows=[]
  for arm in ['native','cawd','motion67']:
