@@ -143,7 +143,7 @@ class MARDM(nn.Module):
         non_pad_mask = lengths_to_mask(m_lens, l)
         latents = torch.where(non_pad_mask.unsqueeze(-1), latents, torch.zeros_like(latents))
 
-        z_0 = latents.clone().detach()
+        target = latents.clone().detach()
         input = latents.clone()
 
         force_mask = False
@@ -172,29 +172,24 @@ class MARDM(nn.Module):
         mask_mlatents = get_mask_subset_prob(mask & ~mask_rlatents, 0.88)
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
-        mar_context = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
+        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
         physical_condition = self.contact_condition(geometry, contact_states, l)
-        flat_mask = mask.flatten()
-        selected = flat_mask.nonzero(as_tuple=True)[0]
-        if selected.numel() == 0:
+        if not mask.any():
             raise ValueError("each training batch must contain a valid masked token")
-        z_0_flat = z_0.reshape(b * l, d)
-        mar_context_flat = mar_context.reshape(b * l, -1)
-        physical_condition_flat = physical_condition.reshape(b * l, -1)
-        selected = selected.repeat(self.diffmlps_batch_mul)
-        token_loss, predictions = self.DiffMLPs(
-            z_0_flat.index_select(0, selected), mar_context_flat.index_select(0, selected),
-            physical_condition_flat.index_select(0, selected)
-        )
-        predictions = predictions.reshape(self.diffmlps_batch_mul, -1, d)
-        token_loss = token_loss.reshape(self.diffmlps_batch_mul, -1)
-        loss_grid = z_0.new_zeros((self.diffmlps_batch_mul, b * l))
-        loss_grid = loss_grid.scatter(1, selected.reshape(self.diffmlps_batch_mul, -1), token_loss)
-        recon_loss = loss_grid.reshape(self.diffmlps_batch_mul, b, l).sum(-1).mean()
-        prediction_grid = z_0_flat.unsqueeze(0).expand(self.diffmlps_batch_mul, -1, -1).clone()
-        prediction_grid = prediction_grid.index_copy(1, selected[:selected.numel() // self.diffmlps_batch_mul], predictions)
-        prediction_grid = prediction_grid.reshape(self.diffmlps_batch_mul, b, l, d)
-        return recon_loss, prediction_grid
+        target = target.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)
+        z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
+        physical_condition = physical_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
+        mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
+        target = target[mask]
+        z = z[mask]
+        physical_condition = physical_condition[mask]
+        token_loss, predictions = self.DiffMLPs(target, z, physical_condition)
+        recon_loss = token_loss.sum() / (b * self.diffmlps_batch_mul)
+
+        prediction = latents.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)
+        prediction[mask] = predictions
+        prediction = prediction.reshape(self.diffmlps_batch_mul, b, l, d)
+        return recon_loss, prediction
 
     def contact_condition(self, geometry, contact_states, token_count):
         batch = contact_states.shape[0]
@@ -206,10 +201,7 @@ class MARDM(nn.Module):
             raise ValueError("contact states must cover all latent-token frames")
         states = contact_states[:, :, :token_count * self.temporal_stride]
         states = states.reshape(batch, self.num_feet, token_count, self.temporal_stride).permute(0, 2, 1, 3)
-        states = F.one_hot(states.long(), num_classes=self.num_states).reshape(
-            batch, token_count, self.num_feet * self.temporal_stride * self.num_states
-        ).float()
-        geometry = geometry.reshape(batch, self.num_feet * self.geometry_dim)
+        states = F.one_hot(states.long(), num_classes=self.num_states).reshape(batch, token_count, -1).float()
         return torch.cat((states, geometry[:, None, :].expand(-1, token_count, -1)), dim=-1)
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, geometry, contact_states, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False, temperature=1):
