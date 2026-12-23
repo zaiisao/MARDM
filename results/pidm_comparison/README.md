@@ -17,4 +17,4 @@ At update 20, the unweighted arm had reconstruction NLL `389661.69` and physical
 | 20 | Unweighted | 0.03191 / 0.01213 | 0.02093 / 0.08061 | 0.05233 / 0.86536 |
 | 20 | PIDM | 0.00174 / 0.06467 | 0.00141 / 0.09348 | 0.00182 / 0.85178 |
 
-The PIDM variance schedule substantially reduced physical gradient norms relative to reconstruction gradients in all groups. MAR gradients were zero at initialization and update 1, then finite and aligned at updates 5 and 20. All measured gradient norms were finite; cosine is undefined when both norms are zero. Update 100 comparison remains in progress.
+The PIDM variance schedule substantially reduced physical gradient norms relative to reconstruction gradients in all groups. MAR gradients were zero at initialization and update 1, then finite and aligned at updates 5 and 20. All measured gradient norms were finite; cosine is undefined when both norms are zero. The one-arm update-100 capture was reused for the later calibration-only sweep; a paired unweighted update-100 run was not launched.
