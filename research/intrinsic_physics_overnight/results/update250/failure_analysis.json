@@ -1,0 +1,28 @@
+{
+  "arm": "c_0.0001",
+  "failed_update": 241,
+  "last_valid_checkpoint": 100,
+  "replay": {
+    "checkpoint": 100,
+    "input_hashes_matched_original_updates": [101, 240],
+    "matching_data_indices_and_timestep_hashes": true,
+    "same_failure": true
+  },
+  "exception": "ValueError: array must not contain infs or NaNs",
+  "first_reported_operation": "motion67.py centre_vjp -> scipy.linalg.solve_banded, called by chain._Point.backward",
+  "failure_tensors": {
+    "prediction_all_finite": true,
+    "decoded_world_all_finite": true,
+    "implicit_centre_all_finite": true,
+    "implicit_inverse_cotangent_nonfinite_count": 6,
+    "location": "frame 125, both feet, xyz components",
+    "finite_cotangent_max_abs": 0.1280924231
+  },
+  "physical_components_at_failure": {
+    "height": 22.8611907959,
+    "pitch": 315.8259277344,
+    "velocity": 229.9920501709,
+    "penetration": 25.0256233215
+  },
+  "large_failure_snapshot": "retained on research server; not stored in Git"
+}
