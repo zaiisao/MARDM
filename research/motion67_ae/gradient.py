@@ -55,9 +55,9 @@ def main():
  for arm in __import__('os').environ.get('MOTION67_AUDIT_ARMS','native,cawd,motion67').split(','):
   d=ROOT/'research/motion67_ae/results'/arm;stats=np.load(d/'normalizer.npz');mu=stats['mean'];sd=stats['std']; model=AE_models['AE_Model'](input_width=67).to(dev).eval(); ck=torch.load(d/'ae_step10000.pt',map_location=dev,weights_only=False);model.load_state_dict(ck['model']);model.requires_grad_(False)
   for mid,raw,mask in candidates:
-   n=len(raw);ref=panel.ric(raw); plant_windows=panel.clipwindow(panel.support(ref),10)[mask]; edge=np.zeros(n-1,bool)
+   n=len(raw);ref=panel.ric(raw); plant_windows=panel.clipwindow(panel.support(ref),10)[mask]; edge=np.zeros((n-1,2),bool)
    for j,ok in enumerate(mask):
-    if np.any(ok): edge[j:j+10]=True
+    for foot in np.where(ok)[0]: edge[j:j+10,foot]=True
    with torch.no_grad():
     xt=torch.as_tensor(raw[None],device=dev,dtype=torch.float32)
     if arm=='native': x=(xt-torch.as_tensor(mu[0],device=dev))/torch.as_tensor(sd[0],device=dev)

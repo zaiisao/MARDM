@@ -1,0 +1,21 @@
+{
+  "device": "cuda:0",
+  "panels": {
+    "primary": 128,
+    "secondary": 45
+  },
+  "steps": [
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "contact_definition": "shared ground-truth panel.plant pad windows (11 frames); airborne support-pad edges: GT pad height > 8 cm at both endpoints and not planted; separate panel.refdata swing mask is also reported",
+  "speed_strata": [
+    "<0.1",
+    "0.1-0.3",
+    "0.3-0.6",
+    ">=0.6"
+  ],
+  "bootstrap": "10,000 paired source resamples, seed 3407"
+}

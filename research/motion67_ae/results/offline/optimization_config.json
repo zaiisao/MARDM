@@ -1,0 +1,24 @@
+{
+  "motions": [
+    "013022",
+    "008859",
+    "005095",
+    "012044"
+  ],
+  "all_masks": "all valid latent tokens",
+  "mar_mask": "same deterministic current-MAR cosine-time and priority-rank mask across arms",
+  "pure_sticking_steps": 60,
+  "preservation_steps": 40,
+  "tradeoff_lambdas": [
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0
+  ],
+  "objective": "stick_rms/max(baseline_stick,0.01 cm/s) + lambda*world_rmse/max(baseline_world_rmse,0.01 cm)",
+  "optimizer": "Adam on latent only",
+  "lr": 0.03,
+  "ae_weights_frozen": true
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "case": "largest_planted_speed_gain",
+    "motion_id": "001401",
+    "path": "research/motion67_ae/results/offline/animations/largest_planted_speed_gain_001401.mp4",
+    "frames": 64,
+    "fps": 20,
+    "largest_foot_gain_cm_s": 0.03568755381096122,
+    "root_velocity_regression_cm_s": 0.8992590770533941,
+    "bone_rmse_regression_cm": 0.08216673225517601,
+    "camera": "elev 16, azim -72; shared fixed world limits across all arms",
+    "ground_y": 0
+  },
+  {
+    "case": "largest_root_velocity_regression",
+    "motion_id": "010288",
+    "path": "research/motion67_ae/results/offline/animations/largest_root_velocity_regression_010288.mp4",
+    "frames": 100,
+    "fps": 20,
+    "largest_foot_gain_cm_s": null,
+    "root_velocity_regression_cm_s": 24.418906132071186,
+    "bone_rmse_regression_cm": 0.3500715098152365,
+    "camera": "elev 16, azim -72; shared fixed world limits across all arms",
+    "ground_y": 0
+  },
+  {
+    "case": "largest_bone_regression",
+    "motion_id": "010711",
+    "path": "research/motion67_ae/results/offline/animations/largest_bone_regression_010711.mp4",
+    "frames": 196,
+    "fps": 20,
+    "largest_foot_gain_cm_s": 0.014047618782864965,
+    "root_velocity_regression_cm_s": 4.836054572445815,
+    "bone_rmse_regression_cm": 1.9471295925044692,
+    "camera": "elev 16, azim -72; shared fixed world limits across all arms",
+    "ground_y": 0
+  },
+  {
+    "case": "median_paired_case",
+    "motion_id": "000139",
+    "path": "research/motion67_ae/results/offline/animations/median_paired_case_000139.mp4",
+    "frames": 160,
+    "fps": 20,
+    "largest_foot_gain_cm_s": 0.009150619909949,
+    "root_velocity_regression_cm_s": 2.069568995722175,
+    "bone_rmse_regression_cm": 0.2826179644073663,
+    "camera": "elev 16, azim -72; shared fixed world limits across all arms",
+    "ground_y": 0
+  }
+]
