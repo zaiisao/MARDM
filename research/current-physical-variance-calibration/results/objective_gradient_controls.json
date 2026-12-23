@@ -1,0 +1,1002 @@
+{
+  "tested_checkpoint": "/tmp/pidm-paired-audit/pidm/snapshots/update_0100.pt",
+  "base_commit": "db1abc0c5a30bc85df424c1a149663730f7357cd",
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 8,
+  "replicas": 4,
+  "diffusion_timesteps": 50,
+  "c_pidm": 0.0003890523122530724,
+  "ae_frozen": true,
+  "contact_posterior_frozen": true,
+  "mature_checkpoint_compatibility": {
+    "path": "/disk4/jaehoon/MARDM/analysis/xstart_pilot/runs/xstart_ext2/init_z0_48k_ema.tar",
+    "step": 48000,
+    "source": "xstart_ext2/step48000.tar ema_mardm (decay 0.9995)",
+    "prediction": "xstart",
+    "checkpoint_state_keys": 160,
+    "current_update100_keys": 161,
+    "missing_from_mature": [
+      "DiffMLPs.net.physical_embed.weight"
+    ],
+    "extra_in_mature": [],
+    "shape_mismatches": [],
+    "strictly_compatible": false,
+    "conditioning_difference": "Mature 48k has no DiffMLPs.net.physical_embed.weight; current PhysMARD directly embeds geometry/contact conditioning. No missing tensor was initialized."
+  },
+  "objective_pair_controls": [
+    {
+      "mode": "timestep_0",
+      "timestep": 0,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2375084161758423,
+        "current_vlb": 11273420.0
+      }
+    },
+    {
+      "mode": "timestep_1",
+      "timestep": 1,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2393324375152588,
+        "current_vlb": 6156294.0
+      }
+    },
+    {
+      "mode": "timestep_2",
+      "timestep": 2,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2452805042266846,
+        "current_vlb": 1490765.5
+      }
+    },
+    {
+      "mode": "timestep_3",
+      "timestep": 3,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2550784349441528,
+        "current_vlb": 589334.75
+      }
+    },
+    {
+      "mode": "timestep_4",
+      "timestep": 4,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2676115036010742,
+        "current_vlb": 293972.3125
+      }
+    },
+    {
+      "mode": "timestep_5",
+      "timestep": 5,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2816178798675537,
+        "current_vlb": 168406.375
+      }
+    },
+    {
+      "mode": "timestep_6",
+      "timestep": 6,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.2964345216751099,
+        "current_vlb": 105809.28125
+      }
+    },
+    {
+      "mode": "timestep_7",
+      "timestep": 7,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.3121711015701294,
+        "current_vlb": 71053.25
+      }
+    },
+    {
+      "mode": "timestep_8",
+      "timestep": 8,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.3293490409851074,
+        "current_vlb": 50194.09765625
+      }
+    },
+    {
+      "mode": "timestep_9",
+      "timestep": 9,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.348413109779358,
+        "current_vlb": 36909.34765625
+      }
+    },
+    {
+      "mode": "timestep_10",
+      "timestep": 10,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.3693872690200806,
+        "current_vlb": 28034.68359375
+      }
+    },
+    {
+      "mode": "timestep_11",
+      "timestep": 11,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.3918445110321045,
+        "current_vlb": 21864.671875
+      }
+    },
+    {
+      "mode": "timestep_12",
+      "timestep": 12,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.4153114557266235,
+        "current_vlb": 17428.9296875
+      }
+    },
+    {
+      "mode": "timestep_13",
+      "timestep": 13,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.4396305084228516,
+        "current_vlb": 14151.830078125
+      }
+    },
+    {
+      "mode": "timestep_14",
+      "timestep": 14,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.4648997783660889,
+        "current_vlb": 11674.83984375
+      }
+    },
+    {
+      "mode": "timestep_15",
+      "timestep": 15,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.4910616874694824,
+        "current_vlb": 9764.865234375
+      }
+    },
+    {
+      "mode": "timestep_16",
+      "timestep": 16,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.5177431106567383,
+        "current_vlb": 8263.8701171875
+      }
+    },
+    {
+      "mode": "timestep_17",
+      "timestep": 17,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.5444157123565674,
+        "current_vlb": 7064.12841796875
+      }
+    },
+    {
+      "mode": "timestep_18",
+      "timestep": 18,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.5707453489303589,
+        "current_vlb": 6090.4375
+      }
+    },
+    {
+      "mode": "timestep_19",
+      "timestep": 19,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.5967686176300049,
+        "current_vlb": 5291.1650390625
+      }
+    },
+    {
+      "mode": "timestep_20",
+      "timestep": 20,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.6227936744689941,
+        "current_vlb": 4628.67529296875
+      }
+    },
+    {
+      "mode": "timestep_21",
+      "timestep": 21,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.649118423461914,
+        "current_vlb": 4075.204833984375
+      }
+    },
+    {
+      "mode": "timestep_22",
+      "timestep": 22,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.6757439374923706,
+        "current_vlb": 3607.93310546875
+      }
+    },
+    {
+      "mode": "timestep_23",
+      "timestep": 23,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.7022719383239746,
+        "current_vlb": 3209.9091796875
+      }
+    },
+    {
+      "mode": "timestep_24",
+      "timestep": 24,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.7280960083007812,
+        "current_vlb": 2866.91064453125
+      }
+    },
+    {
+      "mode": "timestep_25",
+      "timestep": 25,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.752865195274353,
+        "current_vlb": 2568.830078125
+      }
+    },
+    {
+      "mode": "timestep_26",
+      "timestep": 26,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.7767568826675415,
+        "current_vlb": 2308.364013671875
+      }
+    },
+    {
+      "mode": "timestep_27",
+      "timestep": 27,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.8002808094024658,
+        "current_vlb": 2079.966064453125
+      }
+    },
+    {
+      "mode": "timestep_28",
+      "timestep": 28,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.823866844177246,
+        "current_vlb": 1878.91552734375
+      }
+    },
+    {
+      "mode": "timestep_29",
+      "timestep": 29,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.8476393222808838,
+        "current_vlb": 1700.978515625
+      }
+    },
+    {
+      "mode": "timestep_30",
+      "timestep": 30,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.8714678287506104,
+        "current_vlb": 1542.4521484375
+      }
+    },
+    {
+      "mode": "timestep_31",
+      "timestep": 31,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.8950726985931396,
+        "current_vlb": 1400.1953125
+      }
+    },
+    {
+      "mode": "timestep_32",
+      "timestep": 32,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.9183111190795898,
+        "current_vlb": 1271.7376708984375
+      }
+    },
+    {
+      "mode": "timestep_33",
+      "timestep": 33,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.9411900043487549,
+        "current_vlb": 1155.1185302734375
+      }
+    },
+    {
+      "mode": "timestep_34",
+      "timestep": 34,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.9637705087661743,
+        "current_vlb": 1048.707763671875
+      }
+    },
+    {
+      "mode": "timestep_35",
+      "timestep": 35,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.9860999584197998,
+        "current_vlb": 951.1019287109375
+      }
+    },
+    {
+      "mode": "timestep_36",
+      "timestep": 36,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.0082578659057617,
+        "current_vlb": 861.1049194335938
+      }
+    },
+    {
+      "mode": "timestep_37",
+      "timestep": 37,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.030294895172119,
+        "current_vlb": 777.66357421875
+      }
+    },
+    {
+      "mode": "timestep_38",
+      "timestep": 38,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.0521697998046875,
+        "current_vlb": 699.8243408203125
+      }
+    },
+    {
+      "mode": "timestep_39",
+      "timestep": 39,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.073854446411133,
+        "current_vlb": 626.709228515625
+      }
+    },
+    {
+      "mode": "timestep_40",
+      "timestep": 40,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.0953891277313232,
+        "current_vlb": 557.8089599609375
+      }
+    },
+    {
+      "mode": "timestep_41",
+      "timestep": 41,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.1168198585510254,
+        "current_vlb": 492.1832580566406
+      }
+    },
+    {
+      "mode": "timestep_42",
+      "timestep": 42,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.1382083892822266,
+        "current_vlb": 429.50616455078125
+      }
+    },
+    {
+      "mode": "timestep_43",
+      "timestep": 43,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.1595897674560547,
+        "current_vlb": 369.0382080078125
+      }
+    },
+    {
+      "mode": "timestep_44",
+      "timestep": 44,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.1809613704681396,
+        "current_vlb": 310.37347412109375
+      }
+    },
+    {
+      "mode": "timestep_45",
+      "timestep": 45,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.2023041248321533,
+        "current_vlb": 253.13658142089844
+      }
+    },
+    {
+      "mode": "timestep_46",
+      "timestep": 46,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.223644256591797,
+        "current_vlb": 196.7295684814453
+      }
+    },
+    {
+      "mode": "timestep_47",
+      "timestep": 47,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.2450361251831055,
+        "current_vlb": 140.77047729492188
+      }
+    },
+    {
+      "mode": "timestep_48",
+      "timestep": 48,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.2665467262268066,
+        "current_vlb": 84.83001708984375
+      }
+    },
+    {
+      "mode": "timestep_49",
+      "timestep": 49,
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 2.2875404357910156,
+        "current_vlb": 28.43624496459961
+      }
+    },
+    {
+      "mode": "mixed",
+      "timestep": "mixed",
+      "input_and_prediction_max_abs_diff": {
+        "target": 0.0,
+        "t": 0.0,
+        "noise": 0.0,
+        "x_t": 0.0,
+        "mar_context": 0.0,
+        "physical_condition": 0.0,
+        "prediction": 0.0,
+        "sequence_prediction": 0.0
+      },
+      "physics_loss_abs_diff": 0.0,
+      "reconstruction_losses": {
+        "native_z0_mse": 1.8293445110321045,
+        "current_vlb": 92918.5234375
+      }
+    }
+  ],
+  "physical_gradient_objective_invariance_max_abs": 0.0,
+  "physical_loss_objective_invariance_max_abs": 0.0,
+  "prediction_parameterization": "direct z_0 / START_X",
+  "all_matched_pair_input_prediction_differences_exactly_zero": true,
+  "objective_only_physics_loss_and_gradients_exactly_invariant": true
+}

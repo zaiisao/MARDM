@@ -1,0 +1,15 @@
+{
+  "path": "/disk4/jaehoon/MARDM/analysis/xstart_pilot/runs/xstart_ext2/init_z0_48k_ema.tar",
+  "step": 48000,
+  "source": "xstart_ext2/step48000.tar ema_mardm (decay 0.9995)",
+  "prediction": "xstart",
+  "checkpoint_state_keys": 160,
+  "current_update100_keys": 161,
+  "missing_from_mature": [
+    "DiffMLPs.net.physical_embed.weight"
+  ],
+  "extra_in_mature": [],
+  "shape_mismatches": [],
+  "strictly_compatible": false,
+  "conditioning_difference": "Mature 48k has no DiffMLPs.net.physical_embed.weight; current PhysMARD directly embeds geometry/contact conditioning. No missing tensor was initialized."
+}
