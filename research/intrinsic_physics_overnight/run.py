@@ -152,6 +152,9 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,norm):
             lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
         geom=geom.reshape(b,12);states=states.reshape(b,2,f)
     recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,states,times,cond_vector=text)
+    # Keep the exact tensor returned by forward_loss for gradient diagnostics.
+    # A reshaped/transposed view is needed by the decoder, but recon is not
+    # connected to that view as an autograd output target.
     r,_,l,d=pred.shape
     decoded=decode_intrinsic(ae,pred.reshape(r*b,l,d).transpose(1,2),norm['mean'],norm['std'],lens)
     variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=device,dtype=torch.float32))
@@ -172,8 +175,12 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
         phys=sum(terms.values())
         rg=torch.autograd.grad(recon,params,retain_graph=True,allow_unused=True)
         pg=torch.autograd.grad(phys,params,retain_graph=True,allow_unused=True)
-        gr_lat=torch.autograd.grad(recon,pred,retain_graph=True)[0]
-        gp_lat=torch.autograd.grad(phys,pred,retain_graph=True)[0]
+        # Reconstruction NLL is computed directly on the sampled masked-token
+        # predictions inside forward_loss. Its returned clean-latent tensor is
+        # a separate scatter output, so this gradient is intentionally absent.
+        # Physics does flow through that output and the complete frozen decoder.
+        gr_lat=torch.autograd.grad(recon,pred,retain_graph=True,allow_unused=True)[0]
+        gp_lat=torch.autograd.grad(phys,pred,retain_graph=True,allow_unused=True)[0]
         component_world={}
         for k,v in terms.items():
             g=torch.autograd.grad(v,decoded,retain_graph=True,allow_unused=True)[0] if v.requires_grad else None
@@ -181,7 +188,7 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
         timestep_bins=[]
         for lo,hi in ((0,249),(250,499),(500,749),(750,999)):
             sel=(times>=lo)&(times<=hi)
-            if sel.any():
+            if sel.any() and gr_lat is not None:
                 a=gr_lat[sel];b=gp_lat[sel];na=float(a.norm());nb=float(b.norm())
                 timestep_bins.append(dict(low=lo,high=hi,count=int(sel.sum()),
                     reconstruction_latent_gradient_norm=na,physics_latent_gradient_norm=nb,
@@ -202,8 +209,8 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device,norm):
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
             reconstruction_gradient_norm=rr**.5,physical_gradient_norm=pp**.5,
             cosine=dot/(rr*pp)**.5 if rr*pp>0 else None,
-            predicted_clean_latent_reconstruction_gradient_norm=float(gr_lat.norm()),
-            predicted_clean_latent_physics_gradient_norm=float(gp_lat.norm()),
+            predicted_clean_latent_reconstruction_gradient_norm=float(gr_lat.norm()) if gr_lat is not None else None,
+            predicted_clean_latent_physics_gradient_norm=float(gp_lat.norm()) if gp_lat is not None else None,
             decoded_world_component_gradient_norms=component_world,
             timestep_bin_gradient_norms=timestep_bins,
             generator_group_gradient_norms={k:dict(reconstruction=v[0]**.5,physics=v[1]**.5,
