@@ -4,7 +4,6 @@ import numpy as np, torch
 import torch.nn.functional as F
 from models.AE import AE_models
 from utils.cawd import ric_to_cawd, cawd_to_ric, DEFAULT_LAMBDA
-from motion67 import encode
 
 ROOT=Path(__file__).resolve().parents[2]
 DATA=Path('/tmp/physmard-gradient-audit/data/HumanML3D')
@@ -21,14 +20,18 @@ def load(split):
    if len(x)>=T: rows.append((mid,x))
  return rows
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=['native','cawd','motion67'],required=True); ap.add_argument('--gpu',type=int,required=True); a=ap.parse_args(); arm=a.arm
+ ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=['native','cawd','motion67','intrinsic'],required=True); ap.add_argument('--gpu',type=int,required=True); a=ap.parse_args(); arm=a.arm
+ if arm=='intrinsic':
+  from candidate import encode
+ else:
+  from motion67 import encode
  out=OUT/arm;out.mkdir(parents=True,exist_ok=True); device=torch.device(f'cuda:{a.gpu}'); torch.cuda.set_device(device); torch.set_num_threads(2)
  random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);torch.cuda.manual_seed_all(SEED)
  tr=load('train'); va=load('val');
  rng=np.random.default_rng(SEED); mids=rng.integers(0,len(tr),size=(10000,BATCH)); starts=np.stack([rng.integers(0,len(tr[int(i)][1])-T+1) for i in mids.flat]).reshape(mids.shape)
  np.savez_compressed(out/'stream.npz',motion_index=mids,starts=starts,train_ids=np.array([i for i,_ in tr])); stream_hash=H(np.column_stack([mids.ravel(),starts.ravel()]))
  stats_ids=[]; stats_starts=[]
- if arm=='motion67':
+ if arm in ('motion67','intrinsic'):
   stat_rng=np.random.default_rng(SEED); samples=[]
   # Fixed sample of up to three valid training crops per split entry, order preserved.
   for mid,x in tr:
@@ -58,7 +61,10 @@ def main():
  random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);torch.cuda.manual_seed_all(SEED)
  model=AE_models['AE_Model'](input_width=67).to(device); init={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}; ih=H(torch.cat([v.flatten() for v in init.values()]).numpy())
  opt=torch.optim.AdamW(model.parameters(),lr=2e-4,betas=(.9,.99),weight_decay=0.)
- cfg=dict(base='3a925722dd2e4a8a249fcea9d15e35d0a075f692',arm=arm,seed=SEED,batch=BATCH,window=T,steps=10000,gpu=a.gpu,device=str(device),stream_sha256=stream_hash,init_sha256=ih,train=len(tr),val=len(va),data=str(DATA)); (out/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
+ cfg=dict(base='3a925722dd2e4a8a249fcea9d15e35d0a075f692',arm=arm,seed=SEED,batch=BATCH,window=T,steps=10000,gpu=a.gpu,device=str(device),stream_sha256=stream_hash,init_sha256=ih,train=len(tr),val=len(va),data=str(DATA))
+ if arm=='intrinsic':
+  cfg['base']='3352e9b17cab891cdfc5e6aaa9b0b02e3c8f3036'
+ (out/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
  # matched deterministic first 128 val clips, cropped to protocol length
  evalrows=va[:128]; model.train(); t0=time.time(); log=(out/'train.jsonl').open('w')
  for step in range(1,10001):
