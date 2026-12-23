@@ -1,0 +1,12 @@
+{
+  "source_id": "013022",
+  "frames": 64,
+  "world_max_abs_m": 3.3681030298104986e-08,
+  "panel_ric_world_max_abs_m": 9.992007221626409e-16,
+  "pad_world_max_abs_m": 1.2676763971875005e-08,
+  "directional_autograd": 0.15153320232819822,
+  "directional_finite_difference": 0.1515332018042076,
+  "relative_error": 3.4579261998419414e-09,
+  "epsilon": 1e-05,
+  "custom_inverse_centre": "centre_vjp"
+}

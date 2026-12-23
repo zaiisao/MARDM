@@ -49,8 +49,8 @@ def main():
  # audit a fixed small subset with at least one planted 11-frame window
  candidates=[]
  for i,(mid,raw,n) in enumerate(zip(zhist['motion_ids'],zhist['reference'],zhist['lengths'])):
-  n=int(n)//4*4;rr=raw[:n];p=panel.support(panel.ric(rr));m=panel.plant(p,10)
-  if m.any(): candidates.append((str(mid),rr,m))
+  n=int(n)//4*4;rr=raw[:n];p=panel.support(panel.ric(rr));m=panel.plant(p,10); _,_,_,_,swing_mask=panel.refdata(panel.ric(rr))
+  if m.any() and swing_mask.any(): candidates.append((str(mid),rr,m))
   if len(candidates)==4:break
  for arm in __import__('os').environ.get('MOTION67_AUDIT_ARMS','native,cawd,motion67').split(','):
   d=ROOT/'research/motion67_ae/results'/arm;stats=np.load(d/'normalizer.npz');mu=stats['mean'];sd=stats['std']; model=AE_models['AE_Model'](input_width=67).to(dev).eval(); ck=torch.load(d/'ae_step10000.pt',map_location=dev,weights_only=False);model.load_state_dict(ck['model']);model.requires_grad_(False)
@@ -66,27 +66,40 @@ def main():
     else:
      lev=panel.levels(mu,n);scale=panel.levels(sd,n);x=torch.as_tensor((np.stack([motion67.encode(raw)])-lev[None])/scale[None],device=dev,dtype=torch.float32)
     z0=model.encode(x).detach()
-   for objective in ['speed','endpoint']:
-    zz=z0.detach().clone().requires_grad_(True); basew=world(arm,model.decode(zz),mu,sd); basep=supports(basew)
-    def metric(p):
-     if objective=='speed':
-      v=(p[:,1:,...][:,:,:,[0,2]]-p[:,:-1,...][:,:,:,[0,2]])*20;sel=torch.as_tensor(edge,device=dev);return v[:,sel].square().sum(-1).mean().sqrt()
-     wi,wf=np.where(mask); ep=torch.stack([p[0,int(j)+10,int(f),[0,2]]-p[0,int(j),int(f),[0,2]] for j,f in zip(wi,wf)]); return ep.square().sum(-1).mean().sqrt()
-    base=metric(basep); g=torch.autograd.grad(base,zz)[0]
-    if not torch.isfinite(g).all(): raise RuntimeError('nonfinite latent gradient')
-    # Search a one-dimensional latent descent ray for 10% reduction.
-    direction=-g/(g.norm()+1e-12); chosen=0.; achieved=float(base.detach()); target=float(base.detach())*.9; best=z0
-    for alpha in [0.01,.03,.1,.3,1.,3.,10.]:
-     candidate=z0+alpha*direction
-     with torch.no_grad(): val=float(metric(supports(world(arm,model.decode(candidate),mu,sd))).detach())
-     if val<=target: chosen=alpha;achieved=val;best=candidate;break
-     if val<achieved: chosen=alpha;achieved=val;best=candidate
-    with torch.no_grad(): beforew=basew[0].detach().cpu().numpy(); afterw=world(arm,model.decode(best),mu,sd)[0].detach().cpu().numpy()
-    bs=panel.score(beforew,ref); af=panel.score(afterw,ref)
-    ancillary=['rootvel','footvel','allvel','bone','shin','footbone','viswing','rootchange','speed','bchange','drift_err','jitter_err','phase0','phase1','phase2','phase3']
-    extra={k+'_before':float(bs[k]) for k in ancillary if k in bs}; extra.update({k+'_after':float(af[k]) for k in ancillary if k in af})
-    extra['upper_speed_before']=float(np.linalg.norm(np.diff(beforew[:,12:],axis=0),axis=-1).mean()*20);extra['upper_speed_after']=float(np.linalg.norm(np.diff(afterw[:,12:],axis=0),axis=-1).mean()*20)
-    out.append(dict(arm=arm,motion_id=mid,objective=objective,baseline=float(base.detach()),after=achieved,relative_reduction=1-achieved/max(float(base.detach()),1e-12),target_reached=achieved<=target,near_zero=float(base.detach())<1e-5,step=chosen,gradient_norm=float(g.norm().detach()),decoder_frozen=True,mask_mode='all valid tokens',**extra))
+   # Reproduce the MAR token mask once per motion and reuse it across arms.
+   latent_len=z0.shape[-1]; gen=torch.Generator(device='cpu').manual_seed(3407+int(mid.lstrip('M')))
+   mask_prob=float(torch.cos(torch.rand(1,generator=gen)*np.pi/2).item()); nmask=max(1,min(latent_len,round(latent_len*mask_prob)))
+   priority=torch.rand(latent_len,generator=gen); ranks=torch.argsort(torch.argsort(priority)); mar_mask=(ranks<nmask).to(device=dev).reshape(1,1,latent_len)
+   for mask_mode in ['all_valid_tokens','mar_mask']:
+    allowed=torch.ones_like(z0) if mask_mode=='all_valid_tokens' else mar_mask.expand_as(z0).to(z0.dtype)
+    for objective in ['speed','endpoint']:
+     zz=z0.detach().clone().requires_grad_(True); basew=world(arm,model.decode(zz),mu,sd); basep=supports(basew)
+     def metric(p):
+      if objective=='speed':
+       v=(p[:,1:,...][:,:,:,[0,2]]-p[:,:-1,...][:,:,:,[0,2]])*20;sel=torch.as_tensor(edge,device=dev);return v[:,sel].square().sum(-1).mean().sqrt()
+      wi,wf=np.where(mask); ep=torch.stack([p[0,int(j)+10,int(f),[0,2]]-p[0,int(j),int(f),[0,2]] for j,f in zip(wi,wf)]); return ep.square().sum(-1).mean().sqrt()
+     base=metric(basep); g=torch.autograd.grad(base,zz)[0]*allowed
+     if not torch.isfinite(g).all(): raise RuntimeError('nonfinite latent gradient')
+     direction=-g/(g.norm()+1e-12); chosen=0.; achieved=float(base.detach()); target=float(base.detach())*.9; best=z0; lo=0.; hi=None
+     for alpha in [0.001,.003,.01,.03,.1,.3,1.,3.,10.]:
+      candidate=z0+alpha*direction
+      with torch.no_grad(): val=float(metric(supports(world(arm,model.decode(candidate),mu,sd))).detach())
+      if val<=target: hi=alpha;chosen=alpha;achieved=val;best=candidate;break
+      lo=alpha
+      if val<achieved: chosen=alpha;achieved=val;best=candidate
+     if hi is not None:
+      for _ in range(10):
+       alpha=(lo+hi)/2;candidate=z0+alpha*direction
+       with torch.no_grad(): val=float(metric(supports(world(arm,model.decode(candidate),mu,sd))).detach())
+       if abs(val-target)<abs(achieved-target): chosen=alpha;achieved=val;best=candidate
+       if val<=target: hi=alpha
+       else: lo=alpha
+     with torch.no_grad(): beforew=basew[0].detach().cpu().numpy(); afterw=world(arm,model.decode(best),mu,sd)[0].detach().cpu().numpy()
+     bs=panel.score(beforew,ref); af=panel.score(afterw,ref)
+     ancillary=['rootvel','footvel','allvel','bone','shin','footbone','viswing','rootchange','speed','bchange','drift_err','jitter_err','phase0','phase1','phase2','phase3']
+     extra={k+'_before':float(bs[k]) for k in ancillary if k in bs}; extra.update({k+'_after':float(af[k]) for k in ancillary if k in af})
+     extra['upper_speed_before']=float(np.linalg.norm(np.diff(beforew[:,12:],axis=0),axis=-1).mean()*20);extra['upper_speed_after']=float(np.linalg.norm(np.diff(afterw[:,12:],axis=0),axis=-1).mean()*20);extra['root_travel_before']=float(np.linalg.norm(np.diff(beforew[:,0][:,[0,2]],axis=0),axis=-1).sum());extra['root_travel_after']=float(np.linalg.norm(np.diff(afterw[:,0][:,[0,2]],axis=0),axis=-1).sum())
+     out.append(dict(arm=arm,motion_id=mid,objective=objective,baseline=float(base.detach()),after=achieved,relative_reduction=1-achieved/max(float(base.detach()),1e-12),target_reached=achieved<=target*1.001,near_zero=float(base.detach())<1e-5,step=chosen,gradient_norm=float(g.norm().detach()),decoder_frozen=True,mask_mode=mask_mode,mar_mask_seed=3407+int(mid.lstrip('M')),mar_mask_probability=mask_prob,mar_mask_token_indices=torch.where(mar_mask[0,0])[0].cpu().tolist(),**extra))
   print('gradient audited',arm,flush=True)
  (ROOT/'research/motion67_ae/results/frozen_decoder_gradient.json').write_text(json.dumps(out,indent=2)+'\n'); print('wrote',len(out))
 if __name__=='__main__':main()
