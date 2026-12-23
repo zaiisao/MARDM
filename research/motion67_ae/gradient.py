@@ -71,7 +71,7 @@ def main():
     def metric(p):
      if objective=='speed':
       v=(p[:,1:,...][:,:,:,[0,2]]-p[:,:-1,...][:,:,:,[0,2]])*20;sel=torch.as_tensor(edge,device=dev);return v[:,sel].square().sum(-1).mean().sqrt()
-     ep=p[:,torch.as_tensor(np.where(mask)[0],device=dev)][:, :, -1,[0,2]]-p[:,torch.as_tensor(np.where(mask)[0],device=dev)][:, :, 0,[0,2]];return ep.square().sum(-1).mean().sqrt()
+     idx=torch.as_tensor(np.where(mask)[0],device=dev); ep=p[:,idx,-1,:][...,[0,2]]-p[:,idx,0,:][...,[0,2]];return ep.square().sum(-1).mean().sqrt()
     base=metric(basep); g=torch.autograd.grad(base,zz)[0]
     if not torch.isfinite(g).all(): raise RuntimeError('nonfinite latent gradient')
     # Search a one-dimensional latent descent ray for 10% reduction.

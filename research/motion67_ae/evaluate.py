@@ -37,7 +37,7 @@ def main():
       if arm=='motion67': pred=motion67.decode((z.cpu().numpy()[0]*scale)+lev,world=True)
       elif arm=='cawd':
        yp=z*s+m; pred=cawd_to_world_joints(yp)[0].cpu().numpy()
-      else: pred= recover_from_ric(z*torch.as_tensor(sd[0],device=device)+torch.as_tensor(mu[0],device=device),22)[0].cpu().numpy()
+      else: pred= recover_from_ric(z*torch.as_tensor(sd[0],device=device,dtype=z.dtype)+torch.as_tensor(mu[0],device=device,dtype=z.dtype),22)[0].cpu().numpy()
      ref=panel.ric(raw)
      row=panel.score(pred,ref);row.update(arm=arm,step=step,panel=panel_name,motion_id=str(mid),n=n,train_overlap=str(mid).lstrip('M') in trids)
      rows.append(row)
