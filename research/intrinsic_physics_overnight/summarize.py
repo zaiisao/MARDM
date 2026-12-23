@@ -11,7 +11,7 @@ def write(p,rows):
  with p.open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 def main():
- metric_rows=[];paired=[];gradient=[];updates=set()
+ metric_rows=[];paired=[];gradient=[];updates=set();trainlogs={};matching=[]
  for arm in ARMS:
   d=ROOT/arm
   for p in d.glob('metrics_*.json'):
@@ -42,7 +42,21 @@ def main():
  logs=[]
  for arm in ARMS:
   for line in (ROOT/arm/'training.jsonl').read_text().splitlines():
-   x=json.loads(line);logs.append(dict(arm=arm,**{k:v for k,v in x.items() if k!='components'},**{'component_'+k:v for k,v in x['components'].items()}))
+   x=json.loads(line);trainlogs.setdefault(x['step'],{})[arm]=x
+   logs.append(dict(arm=arm,**{k:v for k,v in x.items() if k!='components'},**{'component_'+k:v for k,v in x['components'].items()}))
  write(ROOT/'training_metrics.csv',logs)
+ for step,arms in sorted(trainlogs.items()):
+  if len(arms)==4:
+   fields=('data_sha256','indices_sha256','timestep_sha256')
+   equal=all(len({arms[a][k] for a in ARMS})==1 for k in fields)
+   matching.append(dict(step=step,all_four=True,matched=equal,**{k:arms[ARMS[0]][k] for k in fields}))
+ for step in sorted(updates):
+  for panel in ('historical8','expanded32'):
+   paths=[ROOT/a/f'generated_{panel}_{step:04d}.npz' for a in ARMS]
+   if all(p.exists() for p in paths):
+    arr=[np.load(p) for p in paths]
+    equal=all(np.array_equal(arr[0][k],q[k]) for q in arr[1:] for k in ('states','geometry','lengths'))
+    matching.append(dict(step=step,panel=panel,matched=equal))
+ (ROOT/'matching.json').write_text(json.dumps(matching,indent=2)+'\n')
  print('metrics',len(metric_rows),'gradient batches',len(gradient),'paired rows',len(paired),'completed eval updates',sorted(updates))
 if __name__=='__main__':main()
