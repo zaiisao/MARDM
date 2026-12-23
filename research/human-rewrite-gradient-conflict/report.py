@@ -19,7 +19,7 @@ def main():
     for s in steps:
         for arm in ARMS:
             f=a.root/arm/f'step_{s:04d}.pt'
-            manifest.append(dict(arm=arm,step=s,path=str(f),bytes=f.stat().st_size,sha256=sha(f)))
+            if f.exists():manifest.append(dict(arm=arm,step=s,path=str(f),bytes=f.stat().st_size,sha256=sha(f)))
     (a.results/'checkpoint_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     lines=['# Matched reconstruction and physics experiment','',
       'Base: `human-rewrite` at `1a120eb1689bb58ca184cfc91d2141b981e8abc3`. '
@@ -39,6 +39,7 @@ def main():
       '|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for s in steps:
       for arm in ARMS:
+        if arm not in g[str(s)]:continue
         x=g[str(s)][arm];y=m[str(s)][arm]
         def fmt(v):return 'n/a' if v is None else f'{v:.3f}'
         lines.append(f"| {s} | {arm} | {x['cosine']:.3f} | {x['negative_batches']} | {x['ratio']:.3f} | "+
@@ -48,6 +49,7 @@ def main():
         c=g[str(s)]['control'];base=m[str(s)]['control']
         parts=[]
         for arm in ARMS[1:]:
+            if arm not in g[str(s)]:continue
             v=g[str(s)][arm];y=m[str(s)][arm]
             def delta(k):
                 return 'n/a' if y[k] is None or base[k] is None else f'{y[k]-base[k]:+.3f}'
@@ -59,6 +61,7 @@ def main():
     base=m[str(last)]['control']
     lines+=['',f'### Movement tradeoff at update {last}','']
     for arm in ARMS[1:]:
+        if arm not in m[str(last)]:continue
         v=m[str(last)][arm];gg=g[str(last)][arm]
         def pct(k):
             return 100*(v[k]/base[k]-1) if v[k] is not None and base[k] else float('nan')
@@ -69,12 +72,14 @@ def main():
     if len(steps)>1:
         lines+=['','### Conflict and suppression','']
         for arm in ARMS[1:]:
-            cs=[g[str(s)][arm]['cosine'] for s in steps]
-            rs=[m[str(s)][arm]['root_travel_m']/m[str(s)]['control']['root_travel_m'] for s in steps]
+            present=[s for s in steps if arm in g[str(s)]]
+            if len(present)<2:continue
+            cs=[g[str(s)][arm]['cosine'] for s in present]
+            rs=[m[str(s)][arm]['root_travel_m']/m[str(s)]['control']['root_travel_m'] for s in present]
             corr=float(np.corrcoef(cs,rs)[0,1]) if np.std(cs)>0 and np.std(rs)>0 else None
             lines.append(f"- {arm}: mean cosine from {cs[0]:+.3f} to {cs[-1]:+.3f}; "
                 f"root travel ratio from {rs[0]:.3f} to {rs[-1]:.3f}. "
-                + (f"Across these {len(steps)} checkpoints, descriptive Pearson r = {corr:+.3f}."
+                + (f"Across these {len(present)} checkpoints, descriptive Pearson r = {corr:+.3f}."
                    if corr is not None else 'Correlation undefined.'))
         lines.append('These checkpoints are dependent and few in number. Coefficient, gradient magnitude, '
                      'and training progress change together, so the correlations cannot identify a causal effect.')
@@ -91,6 +96,12 @@ def main():
       'the same camera across arms. Full training logs, raw and EMA weights, optimizer states and '
       'generated arrays are stored under '+str(a.root)+'.',
       '', 'Reproduce with the MARDM environment and the commands in the experiment README.']
+    if matching.get('failures'):
+        lines+=['','## Missing milestones','']
+        for arm,fail in matching['failures'].items():
+            lines.append(f"- {arm}: stopped after update {fail['last_completed_update']}; "
+                         f"update {fail['failed_update']} failed with {fail['error']}. "
+                         "Later milestones are unavailable.")
     for arm in ARMS:
         failure=a.root/arm/'training_failed_0758.jsonl'
         if failure.exists():

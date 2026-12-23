@@ -10,6 +10,7 @@ def main():
     p.add_argument('--out',type=Path,required=True);p.add_argument('--step',type=int,default=5000)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     arms=['control','c_0.0001','c_0.001','c_0.01']
+    arms=[x for x in arms if (a.root/x/f'generated_{a.step:04d}.npz').exists()]
     arrays=[np.load(a.root/x/f'generated_{a.step:04d}.npz') for x in arms]
     for i in (0,1,4,5):
         worlds=[z['world'][i,:int(z['lengths'][i])] for z in arrays]
@@ -18,7 +19,7 @@ def main():
         scale=min(360/max(hi-lo,.1),260/max(float(allw[...,1].max())+.2,1.8))
         frames=[]
         for t in range(0,len(worlds[0]),2):
-            im=Image.new('RGB',(1600,340),'#f4f5f7');d=ImageDraw.Draw(im)
+            im=Image.new('RGB',(400*len(arms),340),'#f4f5f7');d=ImageDraw.Draw(im)
             for j,w in enumerate(worlds):
                 x=j*400;d.text((x+10,8),arms[j],fill='#202632')
                 xx=x+20+(.87*w[t,:,0]+.5*w[t,:,2]-lo)*scale

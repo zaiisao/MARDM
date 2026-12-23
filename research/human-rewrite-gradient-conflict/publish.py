@@ -13,8 +13,12 @@ def main():
     p.add_argument('--push',action='store_true');a=p.parse_args()
     results=HERE/'results';results.mkdir(exist_ok=True)
     for step in STEPS:
-        while not all((a.root/arm/f'metrics_{step:04d}.json').exists() and
-                      (a.root/arm/f'grad_{step:04d}.json').exists() for arm in ARMS):
+        def resolved(arm):
+            f=a.root/arm/'failure.json'
+            return ((a.root/arm/f'metrics_{step:04d}.json').exists() and
+                    (a.root/arm/f'grad_{step:04d}.json').exists()) or (
+                    f.exists() and json.loads(f.read_text())['failed_update']<=step)
+        while not all(resolved(arm) for arm in ARMS):
             time.sleep(30)
         run(HERE/'analyze.py','--root',a.root,'--out',results)
         run(HERE/'report.py','--root',a.root,'--results',results)
@@ -25,6 +29,9 @@ def main():
                     for i,line in enumerate(src):
                         if i>=step:break
                         out.write(line)
+        for arm in ARMS:
+            f=a.root/arm/'failure.json'
+            if f.exists():(results/f'failure_{arm}.json').write_text(f.read_text())
         if step in (100,5000):
             run(HERE/'render.py','--root',a.root,'--out',HERE/'videos','--step',step)
         if a.push:

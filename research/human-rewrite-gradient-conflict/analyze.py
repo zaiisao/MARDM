@@ -14,8 +14,12 @@ KEYS=['sticking_cm_s','penetration_cm','airborne_clearance_cm','root_displacemen
 def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-    steps=[s for s in STEPS if all((a.root/x/f'metrics_{s:04d}.json').exists() and
-           (a.root/x/f'grad_{s:04d}.json').exists() for x in ARMS)]
+    def complete(arm,step):
+        return (a.root/arm/f'metrics_{step:04d}.json').exists() and (a.root/arm/f'grad_{step:04d}.json').exists()
+    def failed(arm,step):
+        f=a.root/arm/'failure.json'
+        return f.exists() and json.loads(f.read_text())['failed_update']<=step
+    steps=[s for s in STEPS if all(complete(x,s) or failed(x,s) for x in ARMS)]
     assert steps,'no common complete milestone'
     configs=[json.loads((a.root/x/'config.json').read_text()) for x in ARMS]
     assert len({x['init_sha256'] for x in configs})==1
@@ -28,6 +32,7 @@ def main():
     for s in steps:
         means[s]={};grmeans[s]={};control=None;ref=None
         for arm in ARMS:
+            if not complete(arm,s):continue
             with np.load(a.root/arm/f'generated_{s:04d}.npz') as f:
                 world=f['world'];states=f['states'];geom=f['geometry'];lengths=f['lengths']
             if ref is None:ref=(states,geom)
@@ -64,13 +69,14 @@ def main():
         with (a.out/(name+'.csv')).open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
     (a.out/'matching.json').write_text(json.dumps(dict(initial_sha256=configs[0]['init_sha256'],
-        matched_updates=common,completed_milestones=steps,contact_plans_equal=True),indent=2)+'\n')
+        matched_updates=common,completed_milestones=steps,contact_plans_equal=True,
+        failures={x:json.loads((a.root/x/'failure.json').read_text()) for x in ARMS if (a.root/x/'failure.json').exists()}),indent=2)+'\n')
     (a.out/'aggregates.json').write_text(json.dumps(dict(generation=means,gradients=grmeans),indent=2)+'\n')
     fig,axes=plt.subplots(1,3,figsize=(13,3.6))
     for arm in ARMS:
         for ax,key in zip(axes,['cosine','sticking_cm_s','root_travel_m']):
-            vals=[grmeans[s][arm][key] if key=='cosine' else means[s][arm][key] for s in steps]
-            ax.plot(steps,vals,marker='o',label=arm)
+            vals=[grmeans[s][arm][key] if key=='cosine' else means[s][arm][key] for s in steps if arm in means[s]]
+            ax.plot([s for s in steps if arm in means[s]],vals,marker='o',label=arm)
             ax.set_xscale('log');ax.set_xlabel('Updates');ax.set_title(key);ax.grid(alpha=.3)
     axes[0].legend(fontsize=8);fig.tight_layout();fig.savefig(a.out/'progress.png',dpi=150);plt.close(fig)
 if __name__=='__main__':main()
