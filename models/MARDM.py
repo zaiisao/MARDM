@@ -193,12 +193,6 @@ class MARDM(nn.Module):
 
     def contact_condition(self, geometry, contact_states, token_count):
         batch = contact_states.shape[0]
-        geometry_shape = (batch, self.num_feet * self.geometry_dim)
-        if (geometry.shape != geometry_shape or contact_states.ndim != 3
-                or contact_states.shape[1] != self.num_feet):
-            raise ValueError("contact geometry and states have incompatible shapes")
-        if contact_states.shape[2] < token_count * self.temporal_stride:
-            raise ValueError("contact states must cover all latent-token frames")
         states = contact_states[:, :, :token_count * self.temporal_stride]
         states = states.reshape(batch, self.num_feet, token_count, self.temporal_stride).permute(0, 2, 1, 3)
         states = F.one_hot(states.long(), num_classes=self.num_states).reshape(batch, token_count, -1).float()
