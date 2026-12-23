@@ -132,7 +132,7 @@ class MARDM(nn.Module):
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
 
-    def forward_loss(self, latents, y, m_lens, geometry, contact_states, cond_vector=None):
+    def forward_loss(self, latents, y, m_lens, geometry, contact_states, diffusion_timesteps, cond_vector=None):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -175,16 +175,18 @@ class MARDM(nn.Module):
 
         z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
         physical_condition = self.contact_condition(geometry, contact_states, l)
+        diffusion_timesteps = diffusion_timesteps.unsqueeze(-1).expand(-1, -1, l).reshape(-1)
         if not mask.any():
             raise ValueError("each training batch must contain a valid masked token")
         target = target.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         physical_condition = physical_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
+        diffusion_timesteps = diffusion_timesteps[mask]
         target = target[mask]
         z = z[mask]
         physical_condition = physical_condition[mask]
-        token_loss, predictions = self.DiffMLPs(target, z, physical_condition)
+        token_loss, predictions = self.DiffMLPs(target, z, physical_condition, diffusion_timesteps)
         recon_loss = token_loss.sum() / (b * self.diffmlps_batch_mul)
 
         prediction = latents.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)

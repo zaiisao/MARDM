@@ -129,6 +129,10 @@ def main(args):
 
     def compute_objective(motion, conds, frame_lengths):
         batch, frames = motion.shape[:2]
+        diffusion = mardm.DiffMLPs.train_diffusion
+        diffusion_timesteps = torch.randint(
+            diffusion.num_timesteps, (mardm.diffmlps_batch_mul, batch), device=device
+        )
         with torch.no_grad():
             latents = ae.encode(motion)
             joints = recover_from_ric(motion * std_tensor + mean_tensor, 22)
@@ -144,10 +148,14 @@ def main(args):
 
         token_lengths = frame_lengths // ae.temporal_stride
         recon_nll, predictions = mardm.forward_loss(
-            latents, conds, token_lengths, geometry, states, cond_vector=cond_vector
+            latents, conds, token_lengths, geometry, states,
+            diffusion_timesteps=diffusion_timesteps, cond_vector=cond_vector
         )
         replicas, _, tokens, channels = predictions.shape
         decoded = ae.decode(predictions.reshape(replicas * batch, tokens, channels).transpose(1, 2))
+        clipped_posterior_variance = torch.exp(torch.as_tensor(
+            diffusion.posterior_log_variance_clipped, device=device, dtype=torch.float32
+        ))
         terms = physical_nll(
             decoded,
             frame_lengths.repeat(replicas),
@@ -156,6 +164,8 @@ def main(args):
             geometry.repeat(replicas, 1),
             states.repeat(replicas, 1, 1),
             posterior_model.observation_likelihood,
+            clipped_posterior_variance[diffusion_timesteps.reshape(-1)],
+            args.c_pidm,
         )
         return recon_nll, sum(terms.values())
 
@@ -297,6 +307,7 @@ if __name__ == "__main__":
     parser.add_argument('--checkpoints_dir', type=str, default='./checkpoints')
     parser.add_argument('--posterior_contact_checkpoint', type=str, required=True)
     parser.add_argument('--prior_contact_checkpoint', type=str, required=True)
+    parser.add_argument('--c_pidm', type=float, default=0.0003890523122530724)
 
     parser.add_argument('--log_every', default=50, type=int)
 

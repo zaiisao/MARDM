@@ -30,8 +30,9 @@ class DiffMLPs_DDPM(nn.Module):
             learn_sigma=learn_sigma
         )
 
-    def forward(self, target, z, physical_condition):
-        t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
+    def forward(self, target, z, physical_condition, t=None):
+        if t is None:
+            t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
         model_kwargs = dict(c=z, physical_condition=physical_condition)
         terms = self.train_diffusion.training_losses(self.net, target, t, model_kwargs=model_kwargs)
         loss = terms["loss"] * math.log(2.0) * target.shape[-1]

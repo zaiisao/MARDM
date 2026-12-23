@@ -13,7 +13,10 @@ from models.foot_contact.likelihood import ObservationLikelihood
 from utils.motion_process import recover_from_ric
 
 
-def gaussian_nll(residual, std, mask):
+def gaussian_nll(residual, std, mask, variance_scale):
+    while variance_scale.ndim < residual.ndim:
+        variance_scale = variance_scale.unsqueeze(-1)
+    std = std * variance_scale
     nll = -Normal(0, std).log_prob(residual)
     return (nll * mask).sum() / residual.shape[0]
 
@@ -26,6 +29,8 @@ def physical_nll(
     geometry,
     states,
     observation_likelihood: ObservationLikelihood,
+    posterior_variance,
+    c_pidm,
 ):
     batch, frames, _ = decoded.shape
 
@@ -72,11 +77,12 @@ def physical_nll(
     speed_sd = torch.as_tensor(
         scales["stick_speed_sd"], device=decoded.device
     ).detach()
+    variance_scale = torch.sqrt(posterior_variance / c_pidm)
 
     # Contact height
     grounded = states != FootState.AIRBORNE
     height_nll = gaussian_nll(
-        support[..., 1], height_sd, valid & grounded
+        support[..., 1], height_sd, valid & grounded, variance_scale
     )
 
     # Flat-foot pitch
@@ -85,13 +91,13 @@ def physical_nll(
         | (states == FootState.FLAT_SLIDING)
     )
     pitch_nll = gaussian_nll(
-        pitch - flat_pitch, pitch_sd, valid & flat
+        pitch - flat_pitch, pitch_sd, valid & flat, variance_scale
     )
 
     # Ground penetration
     penetration = (-points[..., 1].amin(dim=-1)).relu()
     penetration_nll = gaussian_nll(
-        penetration, height_sd, valid
+        penetration, height_sd, valid, variance_scale
     )
 
     # Horizontal velocity of the same support point across each transition
@@ -108,7 +114,7 @@ def physical_nll(
     valid_edges = valid[..., :-1] & valid[..., 1:]
 
     velocity_nll = gaussian_nll(
-        velocity, speed_sd, (valid_edges & sticking)[..., None]
+        velocity, speed_sd, (valid_edges & sticking)[..., None], variance_scale
     )
 
     return {
