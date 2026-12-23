@@ -113,8 +113,8 @@ def generate(model,ae,prior,mean,std,step,device,out):
     rows=[]
     for i,n in enumerate(LENGTHS):
         w=world[i,:n];st=states[i,:,:n]
-        from models.foot_contact.geometry import support_point_positions,support_indices,classify_contact_transitions,STICK
-        pts=support_point_positions(w[:,[7,8]].transpose(0,1),w[:,[10,11]].transpose(0,1),geom[i].reshape(2,6))
+        from models.foot_contact.geometry import foot_measurements,support_indices,classify_contact_transitions,STICK
+        pts,_,_=foot_measurements(w[:,[7,8]].transpose(0,1),w[:,[10,11]].transpose(0,1),geom[i].reshape(2,6))
         ix=support_indices(st[:,1:])[...,None,None].expand(-1,-1,1,3)
         vel=(pts[:,1:].gather(2,ix)-pts[:,:-1].gather(2,ix)).squeeze(2)*20
         stick=classify_contact_transitions(st[:,:-1],st[:,1:])==STICK
@@ -136,7 +136,7 @@ def generate(model,ae,prior,mean,std,step,device,out):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--c',type=float,required=True);ap.add_argument('--out',type=Path,required=True)
-    ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
+    ap.add_argument('--resume',type=Path);ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     device=torch.device(a.device);torch.cuda.set_device(device);torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False
@@ -166,9 +166,23 @@ def main():
         prior=PRIOR,device=str(device),steps=5000,checkpoint_steps=STEPS,
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
         source_commit='1a120eb1689bb58ca184cfc91d2141b981e8abc3'))
-    order=None;epoch=0;offset=0;t0=time.time()
-    with (a.out/'training.jsonl').open('w',buffering=1) as log:
-      for step in range(1,5001):
+    order=None;epoch=0;offset=0;start=0;t0=time.time()
+    if a.resume:
+        ck=torch.load(a.resume,map_location='cpu',weights_only=False)
+        for module,key in ((model,'mardm'),(ema,'ema_mardm')):
+            missing,unexpected=module.load_state_dict(ck[key],strict=False)
+            assert not unexpected and all(n.startswith('clip_model.') for n in missing)
+        opt.load_state_dict(ck['opt_mardm']);sched.load_state_dict(ck['scheduler'])
+        start=ck['total_it'];epoch=ck['epoch'];offset=ck['offset']
+        order=np.random.default_rng(3407+epoch-1).permutation(len(train))
+        del ck
+        model.eval()
+        if not (a.out/f'metrics_{start:04d}.json').exists():
+            samples=generate(model,ae,prior,mean,std,start,device,a.out)
+            write_json(a.out/f'metrics_{start:04d}.json',samples)
+        print(f'resumed from {start}',flush=True)
+    with (a.out/'training.jsonl').open('a' if a.resume else 'w',buffering=1) as log:
+      for step in range(start+1,5001):
         if order is None or offset+a.batch_size>len(train):
             order=np.random.default_rng(3407+epoch).permutation(len(train));epoch+=1;offset=0
         ix=order[offset:offset+a.batch_size];offset+=a.batch_size
