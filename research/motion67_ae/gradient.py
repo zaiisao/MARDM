@@ -52,12 +52,12 @@ def main():
   n=int(n)//4*4;rr=raw[:n];p=panel.support(panel.ric(rr));m=panel.plant(p,10)
   if m.any(): candidates.append((str(mid),rr,m))
   if len(candidates)==4:break
- for arm in ['native','cawd','motion67']:
+ for arm in __import__('os').environ.get('MOTION67_AUDIT_ARMS','native,cawd,motion67').split(','):
   d=ROOT/'research/motion67_ae/results'/arm;stats=np.load(d/'normalizer.npz');mu=stats['mean'];sd=stats['std']; model=AE_models['AE_Model'](input_width=67).to(dev).eval(); ck=torch.load(d/'ae_step10000.pt',map_location=dev,weights_only=False);model.load_state_dict(ck['model']);model.requires_grad_(False)
   for mid,raw,mask in candidates:
    n=len(raw);ref=panel.ric(raw); plant_windows=panel.clipwindow(panel.support(ref),10)[mask]; edge=np.zeros(n-1,bool)
    for j,ok in enumerate(mask):
-    if ok: edge[j:j+10]=True
+    if np.any(ok): edge[j:j+10]=True
    with torch.no_grad():
     xt=torch.as_tensor(raw[None],device=dev,dtype=torch.float32)
     if arm=='native': x=(xt-torch.as_tensor(mu[0],device=dev))/torch.as_tensor(sd[0],device=dev)
@@ -71,16 +71,22 @@ def main():
     def metric(p):
      if objective=='speed':
       v=(p[:,1:,...][:,:,:,[0,2]]-p[:,:-1,...][:,:,:,[0,2]])*20;sel=torch.as_tensor(edge,device=dev);return v[:,sel].square().sum(-1).mean().sqrt()
-     idx=torch.as_tensor(np.where(mask)[0],device=dev); ep=p[:,idx,-1,:][...,[0,2]]-p[:,idx,0,:][...,[0,2]];return ep.square().sum(-1).mean().sqrt()
+     wi,wf=np.where(mask); ep=torch.stack([p[0,int(j)+10,int(f),[0,2]]-p[0,int(j),int(f),[0,2]] for j,f in zip(wi,wf)]); return ep.square().sum(-1).mean().sqrt()
     base=metric(basep); g=torch.autograd.grad(base,zz)[0]
     if not torch.isfinite(g).all(): raise RuntimeError('nonfinite latent gradient')
     # Search a one-dimensional latent descent ray for 10% reduction.
-    direction=-g/(g.norm()+1e-12); chosen=0.; achieved=float(base.detach()); target=float(base.detach())*.9
+    direction=-g/(g.norm()+1e-12); chosen=0.; achieved=float(base.detach()); target=float(base.detach())*.9; best=z0
     for alpha in [0.01,.03,.1,.3,1.,3.,10.]:
-     with torch.no_grad(): val=float(metric(supports(world(arm,model.decode(z0+alpha*direction),mu,sd))).detach())
-     if val<=target: chosen=alpha;achieved=val;break
-     if val<achieved: chosen=alpha;achieved=val
-    out.append(dict(arm=arm,motion_id=mid,objective=objective,baseline=float(base.detach()),after=achieved,relative_reduction=1-achieved/max(float(base.detach()),1e-12),target_reached=achieved<=target,step=chosen,gradient_norm=float(g.norm().detach()),decoder_frozen=True,mask_mode='all valid tokens'))
+     candidate=z0+alpha*direction
+     with torch.no_grad(): val=float(metric(supports(world(arm,model.decode(candidate),mu,sd))).detach())
+     if val<=target: chosen=alpha;achieved=val;best=candidate;break
+     if val<achieved: chosen=alpha;achieved=val;best=candidate
+    with torch.no_grad(): beforew=basew[0].detach().cpu().numpy(); afterw=world(arm,model.decode(best),mu,sd)[0].detach().cpu().numpy()
+    bs=panel.score(beforew,ref); af=panel.score(afterw,ref)
+    ancillary=['rootvel','footvel','allvel','bone','shin','footbone','viswing','rootchange','speed','bchange','drift_err','jitter_err','phase0','phase1','phase2','phase3']
+    extra={k+'_before':float(bs[k]) for k in ancillary if k in bs}; extra.update({k+'_after':float(af[k]) for k in ancillary if k in af})
+    extra['upper_speed_before']=float(np.linalg.norm(np.diff(beforew[:,12:],axis=0),axis=-1).mean()*20);extra['upper_speed_after']=float(np.linalg.norm(np.diff(afterw[:,12:],axis=0),axis=-1).mean()*20)
+    out.append(dict(arm=arm,motion_id=mid,objective=objective,baseline=float(base.detach()),after=achieved,relative_reduction=1-achieved/max(float(base.detach()),1e-12),target_reached=achieved<=target,near_zero=float(base.detach())<1e-5,step=chosen,gradient_norm=float(g.norm().detach()),decoder_frozen=True,mask_mode='all valid tokens',**extra))
   print('gradient audited',arm,flush=True)
  (ROOT/'research/motion67_ae/results/frozen_decoder_gradient.json').write_text(json.dumps(out,indent=2)+'\n'); print('wrote',len(out))
 if __name__=='__main__':main()
