@@ -1,0 +1,72 @@
+"""Write an evidence based report for every completed matched milestone."""
+import argparse,json,hashlib
+from pathlib import Path
+import numpy as np
+ARMS=['control','c_0.0001','c_0.001','c_0.01']
+STEPS=[100,500,1000,5000]
+def sha(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for block in iter(lambda:f.read(8*1024*1024),b''):h.update(block)
+    return h.hexdigest()
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True)
+    p.add_argument('--results',type=Path,required=True);a=p.parse_args()
+    agg=json.loads((a.results/'aggregates.json').read_text())
+    matching=json.loads((a.results/'matching.json').read_text())
+    steps=matching['completed_milestones'];g=agg['gradients'];m=agg['generation']
+    manifest=[]
+    for s in steps:
+        for arm in ARMS:
+            f=a.root/arm/f'step_{s:04d}.pt'
+            manifest.append(dict(arm=arm,step=s,path=str(f),bytes=f.stat().st_size,sha256=sha(f)))
+    (a.results/'checkpoint_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    lines=['# Matched reconstruction and physics experiment','',
+      'Base: `human-rewrite` at `1a120eb1689bb58ca184cfc91d2141b981e8abc3`. '
+      'Four generators trained from identical random initialization on HumanML3D. '
+      'Native direct z0 DDPM, reconstruction VLB, PIDM variance, frozen AE and contact models. '
+      'AdamW, batch 64, learning rate 2e-4, betas 0.9 and 0.99, weight decay 1e-5, '
+      '2,000-update warmup and EMA 0.9999. Evaluation uses raw weights, CFG 1, '
+      '18 MAR iterations and 50 DDPM steps. Four fixed validation batches of eight '
+      'use mixed native timesteps in evaluation mode. Gradient norms cover all trainable '
+      'generator parameters. The control measures the hypothetical c=0.0001 physics gradient; '
+      'its training gradient excludes physics.','',
+      f"Initialization and data, index and timestep hashes agree for {matching['matched_updates']} shared updates. "
+      'Generated geometry and contact paths match across arms. Generation uses eight fixed prompts and one seed; '
+      'paired bootstrap intervals over prompts are exploratory and do not capture training seed variation.','',
+      '## Gradient and generation results','',
+      '| Update | Arm | Mean cosine | Negative batches / 4 | Physics / recon norm | Stick cm/s | Penetration cm | Root travel m | Joint speed m/s | Swing m/s |',
+      '|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for s in steps:
+      for arm in ARMS:
+        x=g[str(s)][arm];y=m[str(s)][arm]
+        def fmt(v):return 'n/a' if v is None else f'{v:.3f}'
+        lines.append(f"| {s} | {arm} | {x['cosine']:.3f} | {x['negative_batches']} | {x['ratio']:.3f} | "+
+          ' | '.join(fmt(y[k]) for k in ['sticking_cm_s','penetration_cm','root_travel_m','joint_speed_m_s','swing_speed_m_s'])+' |')
+    lines+=['','## Interpretation','']
+    for s in steps:
+        c=g[str(s)]['control'];base=m[str(s)]['control']
+        parts=[]
+        for arm in ARMS[1:]:
+            v=g[str(s)][arm];y=m[str(s)][arm]
+            def delta(k):
+                return 'n/a' if y[k] is None or base[k] is None else f'{y[k]-base[k]:+.3f}'
+            parts.append(f"{arm}: cosine {v['cosine']:+.3f} ({v['negative_batches']}/4 negative), "
+                f"sticking {delta('sticking_cm_s')} cm/s, root travel {delta('root_travel_m')} m, "
+                f"joint speed {delta('joint_speed_m_s')} m/s versus control")
+        lines.append(f"- Update {s}: "+'; '.join(parts)+'.')
+    lines+=['','A negative cosine measures local gradient opposition on these batches. '
+      'The coefficient also changes the physical variance and its gradient scale. '
+      'Comparisons across four arms and checkpoints from one initialization cannot establish '
+      'that gradient conflict causes suppression. Use the paired intervals and motion quality '
+      'proxies in the CSV files to assess movement alongside sliding. Jerk and bone-length '
+      'variation are limited proxies for motion quality. Airborne clearance is measured on '
+      'the prescribed airborne transitions, with missing values when none exist.','',
+      '## Artifacts','',
+      'Gradient components, per-prompt metrics and paired bootstrap intervals are in the CSV files. '
+      'The checkpoint manifest records server paths and hashes. Matched skeleton animations use '
+      'the same camera across arms. Full training logs, raw and EMA weights, optimizer states and '
+      'generated arrays are stored under '+str(a.root)+'.',
+      '', 'Reproduce with the MARDM environment and the commands in the experiment README.']
+    (a.results/'REPORT.md').write_text('\n'.join(lines)+'\n')
+if __name__=='__main__':main()
