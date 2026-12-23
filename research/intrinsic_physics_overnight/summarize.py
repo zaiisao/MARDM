@@ -1,7 +1,8 @@
 import csv,json,math
 from pathlib import Path
+import os
 import numpy as np
-ROOT=Path('/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v2')
+ROOT=Path(os.environ.get('OVERNIGHT_RUNS','/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4'))
 ARMS=['control','c_0.0001','c_0.001','c_0.01']
 BASE=Path('/home/sogang/jaehoon/MARDM/research/human-rewrite-gradient-conflict/results/REPORT.md')
 

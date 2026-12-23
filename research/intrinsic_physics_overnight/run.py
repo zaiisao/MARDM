@@ -32,13 +32,10 @@ PROMPTS_32=PROMPTS+[
  'a person waves one hand while standing','a person bends forward and straightens up','a person crouches down and stands up',
  'a person kneels and gets back up','a person jumps once and lands','a person hops forward repeatedly',
  'a person takes a long stride forward','a person marches in place','a person dances with large steps',
- 'a person dances with small steps','a person steps left and right','a person kicks one leg forward',
- 'a person swings both arms while walking','a person walks and makes a sharp turn',
- 'a person starts running from a standstill','a person stops after walking','a person walks on tiptoes',
- 'a person walks with a limp','a person sways gently while standing','a person takes several quick steps'
+ 'a person dances with small steps','a person steps left and right','a person kicks one leg forward'
 ]
 LENGTHS_32=(LENGTHS+[100,100,120,100,140,140,120,120,100,100,80,100,100,100,100,120,
- 80,120,100,100,140,140,120,100,120,120,120,100,100,120,100,120])
+ 80,120,100,100,140,140,120,100])
 
 def seed(s):
     random.seed(s);np.random.seed(s);torch.manual_seed(s);torch.cuda.manual_seed_all(s)
