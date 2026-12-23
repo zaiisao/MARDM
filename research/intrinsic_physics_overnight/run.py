@@ -349,10 +349,27 @@ def main():
         model.train();model.clip_model.eval()
         for group in opt.param_groups:group['lr']=2e-4*min(1.,(step+1)/2001)
         opt.zero_grad(set_to_none=True)
-        recon,terms,times,_,_=objective(model,ae,post,batch,mean,std,a.c,200000+step,norm_np)
+        recon,terms,times,pred,decoded=objective(model,ae,post,batch,mean,std,a.c,200000+step,norm_np)
         phys=sum(terms.values());loss=recon+phys if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
-        loss.backward();opt.step();sched.step();update_ema(model,ema,.9999)
+        try:
+            loss.backward()
+        except Exception as exc:
+            # Last valid milestone contains model/optimizer/scheduler/offset.
+            # Save the exact failing batch and intermediate tensors for replay.
+            torch.save(dict(step=step,indices=ix.copy(),batch_motion=batch[1].detach().cpu(),
+                lengths=batch[2].detach().cpu(),batch_sha256=batch[3],timesteps=times.detach().cpu(),
+                prediction=pred.detach().cpu(),decoded_world=decoded.detach().cpu(),
+                reconstruction=float(recon.detach()),physical=float(phys.detach()),
+                components={k:float(v.detach()) for k,v in terms.items()},
+                torch_rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state_all()),
+                a.out/f'failure_snapshot_{step:04d}.pt')
+            write_json(a.out/f'failure_{step:04d}.json',dict(type=type(exc).__name__,message=str(exc),
+                step=step,batch_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
+                timestep_sha256=hashlib.sha256(times.cpu().numpy().tobytes()).hexdigest(),
+                last_valid_checkpoint=str(a.out/f'step_{max(s for s in STEPS if s < step):04d}.pt')))
+            raise
+        opt.step();sched.step();update_ema(model,ema,.9999)
         log.write(json.dumps(dict(step=step,reconstruction=float(recon.detach()),
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
             data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
