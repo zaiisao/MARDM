@@ -91,5 +91,21 @@ def main():
       'the same camera across arms. Full training logs, raw and EMA weights, optimizer states and '
       'generated arrays are stored under '+str(a.root)+'.',
       '', 'Reproduce with the MARDM environment and the commands in the experiment README.']
+    for arm in ARMS:
+        failure=a.root/arm/'training_failed_0758.jsonl'
+        if failure.exists():
+            import gzip
+            old=[json.loads(x) for x in failure.read_text().splitlines()]
+            new=[json.loads(x) for x in (a.root/arm/'training.jsonl').read_text().splitlines()]
+            overlap=min(len(old),len(new))
+            matched=all(old[i]['data_sha256']==new[i]['data_sha256'] and
+                        old[i]['timestep_sha256']==new[i]['timestep_sha256'] for i in range(overlap))
+            with gzip.open(a.results/f'original_attempt_{arm}.jsonl.gz','wt') as f:
+                f.write(failure.read_text())
+            lines+=['','## Interrupted attempt','',
+                f'{arm} stopped after {len(old)} updates when decoded ankle/toe coordinates became nonfinite. '
+                f'The run resumed from its update-500 checkpoint with optimizer and EMA state. '
+                f'Data and timestep hashes agree for {overlap} overlapping updates: {matched}. '
+                'The original attempt log is preserved. CUDA arithmetic may differ after replay.']
     (a.results/'REPORT.md').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':main()
