@@ -49,7 +49,12 @@ Reproduce with the MARDM environment and the commands in the experiment README.
 ## Missing milestones
 
 - c_0.001: stopped after update 758; update 759 failed with ValueError: valid ankle and toe coordinates must be finite. Later milestones are unavailable.
+- c_0.01: stopped after update 1042; update 1043 failed with ValueError: valid ankle and toe coordinates must be finite. Later milestones are unavailable.
 
 ## Interrupted attempt
 
-c_0.001 stopped after 758 updates when decoded ankle/toe coordinates became nonfinite. The run resumed from its update-500 checkpoint with optimizer and EMA state. Data and timestep hashes agree for 758 overlapping updates: True. The original attempt log is preserved. CUDA arithmetic may differ after replay.
+c_0.001 stopped after 758 updates when decoded ankle/toe coordinates became nonfinite. The run resumed from its latest checkpoint with optimizer and EMA state. Data and timestep hashes agree for 758 overlapping updates: True. The original attempt log is preserved. CUDA arithmetic may differ after replay.
+
+## Interrupted attempt
+
+c_0.01 stopped after 1042 updates when decoded ankle/toe coordinates became nonfinite. The run resumed from its latest checkpoint with optimizer and EMA state. Data and timestep hashes agree for 1042 overlapping updates: True. The original attempt log is preserved. CUDA arithmetic may differ after replay.
