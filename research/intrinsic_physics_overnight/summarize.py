@@ -17,7 +17,7 @@ def main():
   for p in d.glob('metrics_*.json'):
    step=int(p.stem.split('_')[-1]);updates.add(step)
    panel=p.stem.split('_')[1]
-   for r in json.loads(p.read_text()):metric_rows.append(dict(arm=arm,step=step,panel=panel,**r))
+   for r in json.loads(p.read_text()):metric_rows.append(dict(arm=arm,step=step,**r))
   for p in d.glob('grad_*.json'):
    step=int(p.stem.split('_')[-1]);updates.add(step)
    for r in json.loads(p.read_text()):gradient.append(dict(arm=arm,step=step,**r))
