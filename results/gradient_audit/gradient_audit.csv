@@ -1,0 +1,2 @@
+record_type,training_updates,checkpoint_captured,split,batch_size,elapsed_seconds,total_loss,reconstruction_nll,physical_nll,gradient_group,reconstruction_grad_norm,physical_grad_norm,ratio,cosine_similarity
+training_log,100,true,train,64,328,527566.9655,524980.7208,2586.2451,,,,,
