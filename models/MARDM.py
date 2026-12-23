@@ -73,7 +73,7 @@ class MARDM(nn.Module):
         # DiffMLPs
         print('Loading DiffMLPs...')
         self.DiffMLPs = DiffMLPs_models['DDPM-XL'](
-            target_channels=self.ae_dim, mar_context_dim=self.latent_dim, physical_dim=self.physical_dim
+            target_channels=self.ae_dim, z_channels=self.latent_dim, physical_dim=self.physical_dim
         )
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
