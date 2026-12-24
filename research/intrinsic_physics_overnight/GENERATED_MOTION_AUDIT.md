@@ -57,7 +57,7 @@ Both arms reduce articulation speed; intrinsic Motion67 does not eliminate the m
 
 ## Synchronized generated-motion A/B videos
 
-Each video uses the preserved diffusion outputs, synchronized frame-by-frame, common camera limits within the pair, and a ground plane. The upper panels show full-body skeletons; the lower panels show foot close-ups.
+Each video uses the preserved diffusion outputs, synchronized frame-by-frame, common camera limits within the pair, and a ground plane. World height is mapped to the upright plot axis. In each foot close-up, a segment connects ankle to toe; circles mark ankles, triangles mark toes, blue is left, and orange is right.
 
 ### Intrinsic Motion67: control vs `c_PIDM=0.001`
 
