@@ -25,8 +25,16 @@ def make_one(tag,label,pa,pb,left,right,j):
     # 12x6.4 at 95 dpi yields even H.264 dimensions.
     fig=plt.figure(figsize=(12,6.4));axs=[];footaxs=[];lines=[];footlines=[];scats=[]
     for k,(w,arm,col) in enumerate(zip(ws,[left,right],COLORS)):
-        ax=fig.add_subplot(2,2,k+1,projection='3d');axs.append(ax);ax.set_title(arm);ax.set_xlim(lo[0],hi[0]);ax.set_ylim(lo[1],hi[1]);ax.set_zlim(lo[2],hi[2]);ax.set_box_aspect(np.maximum(hi-lo,.1));ax.view_init(elev=16,azim=-72);ax.set_xlabel('X');ax.set_ylabel('Y');ax.set_zlabel('Z');ax.plot([lo[0],hi[0]],[0,0],[lo[2],lo[2]],color='#888',lw=.6)
-        plane=Poly3DCollection([[(lo[0],0,lo[2]),(hi[0],0,lo[2]),(hi[0],0,hi[2]),(lo[0],0,hi[2])]],alpha=.10,facecolor='#888',edgecolor='none');ax.add_collection3d(plane)
+        # Matplotlib's vertical screen axis is Z. Map world (X,Y,Z) to
+        # plotting (X,Z,Y), so physical height Y is upright and the ground is
+        # the plotting z=0 plane.
+        ax=fig.add_subplot(2,2,k+1,projection='3d');axs.append(ax);ax.set_title(arm)
+        ax.set_xlim(lo[0],hi[0]);ax.set_ylim(lo[2],hi[2]);ax.set_zlim(lo[1],hi[1])
+        ax.set_box_aspect(np.maximum([hi[0]-lo[0],hi[2]-lo[2],hi[1]-lo[1]],.1))
+        ax.view_init(elev=18,azim=-72);ax.set_xlabel('');ax.set_ylabel('');ax.set_zlabel('')
+        ax.set_xticks([]);ax.set_yticks([]);ax.set_zticks([]);ax.grid(False)
+        ax.plot([lo[0],hi[0]],[lo[2],lo[2]],[0,0],color='#888',lw=.6)
+        plane=Poly3DCollection([[(lo[0],lo[2],0),(hi[0],lo[2],0),(hi[0],hi[2],0),(lo[0],hi[2],0)]],alpha=.10,facecolor='#888',edgecolor='none');ax.add_collection3d(plane)
         ls=[ax.plot([],[],[],color=col,lw=2.3)[0] for _ in BONES];sc=ax.scatter([],[],[],color=col,s=12);lines.append(ls);scats.append(sc)
         ax2=fig.add_subplot(2,2,k+3);footaxs.append(ax2);ax2.set_xlim(*fx);ax2.set_ylim(*fy);ax2.axhline(0,color='#555',lw=1);ax2.grid(alpha=.2);ax2.set_xlabel('Forward displacement (m)');ax2.set_ylabel('Foot height (m)');ax2.set_title('Foot close-up; recent 0.6 s trail')
         fl=[ax2.plot([],[],marker='o',ms=3,lw=2,color=col)[0] for _ in range(4)];footlines.append(fl)
@@ -35,13 +43,13 @@ def make_one(tag,label,pa,pb,left,right,j):
         title.set_text(f'{label} — prompt: “a person {PROMPTS[j]}” — generated frame {t}/{n-1}')
         for k,w in enumerate(ws):
             for line,(u,v) in zip(lines[k],BONES):
-                seg=w[t,[u,v]];line.set_data(seg[:,0],seg[:,1]);line.set_3d_properties(seg[:,2])
-            scats[k]._offsets3d=(w[t,:,0],w[t,:,1],w[t,:,2])
+                seg=w[t,[u,v]];line.set_data(seg[:,0],seg[:,2]);line.set_3d_properties(seg[:,1])
+            scats[k]._offsets3d=(w[t,:,0],w[t,:,2],w[t,:,1])
             for z,joint in enumerate([7,10,8,11]):
                 start=max(0,t-12);part=w[start:t+1,joint];x=(part[:,[0,2]]-origin)@forward;footlines[k][z].set_data(x,part[:,1])
         return []
     ani=FuncAnimation(fig,update,frames=n,interval=50,blit=False);path=OUT/f'{tag}_prompt{j:02d}_{PROMPTS[j].replace(" ","_")}.mp4';ani.save(path,writer=FFMpegWriter(fps=20,codec='libx264',extra_args=['-pix_fmt','yuv420p']),dpi=95);plt.close(fig)
-    return dict(comparison=tag,label=label,prompt_index=j,prompt=PROMPTS[j],frames=n,fps=20,path=str(path.name),video='actual diffusion-generated world coordinates',camera='shared within A/B pair: elev 16, azim -72, fixed limits',ground_y_m=0)
+    return dict(comparison=tag,label=label,prompt_index=j,prompt=PROMPTS[j],frames=n,fps=20,path=str(path.name),video='actual diffusion-generated world coordinates',camera='shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y',ground_y_m=0)
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True);manifest=[]

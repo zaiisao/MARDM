@@ -8,7 +8,7 @@
     "fps": 20,
     "path": "intrinsic_c001_prompt01_run_forward.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -20,7 +20,7 @@
     "fps": 20,
     "path": "intrinsic_c001_prompt03_stand_and_wave_arms.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -32,7 +32,7 @@
     "fps": 20,
     "path": "intrinsic_c001_prompt04_jump_in_place.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -44,7 +44,7 @@
     "fps": 20,
     "path": "intrinsic_c001_prompt05_dance_and_step_side_to_side.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -56,7 +56,7 @@
     "fps": 20,
     "path": "native_c01_prompt01_run_forward.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -68,7 +68,7 @@
     "fps": 20,
     "path": "native_c01_prompt03_stand_and_wave_arms.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -80,7 +80,7 @@
     "fps": 20,
     "path": "native_c01_prompt04_jump_in_place.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   },
   {
@@ -92,7 +92,7 @@
     "fps": 20,
     "path": "native_c01_prompt05_dance_and_step_side_to_side.mp4",
     "video": "actual diffusion-generated world coordinates",
-    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "camera": "shared within A/B pair: elev 18, azim -72, fixed limits; plotted as X,Z,height-Y",
     "ground_y_m": 0
   }
 ]
