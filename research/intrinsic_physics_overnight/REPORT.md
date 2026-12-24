@@ -65,3 +65,15 @@ The gradient-audit script had an autograd query error at update 100; those audit
 ## Next steps
 
 Continue the c=0.001 and c=0.01 runs through 1k, 2k and 5k as throughput allows; preserve and publish each checkpoint and panel. The c=0.0001 deterministic replay is complete and the failure tensors are captured. Rerun update-100 gradient diagnostics if practical. Add ground-truth rows to matched renders and compare later results directly with the historical native PIDM outcomes. No production changes are planned.
+
+## Matched diffusion, update 1,000
+
+The control, c=0.001 and c=0.01 arms completed both panels and the parameter-gradient audit. On the expanded 32-prompt panel, c=0.001 reduced sticking speed from 61.35 to 32.29 cm/s (−47.4%; paired difference −29.06 cm/s, 95% prompt-bootstrap interval −31.22 to −26.87), but root travel fell from 1.579 to 1.071 m (−32.2%; difference −0.509 m, interval −0.612 to −0.410), swing speed from 0.689 to 0.379 m/s (−45.1%; difference −0.311, interval −0.354 to −0.267), and whole-body speed from 0.518 to 0.317 m/s (−38.7%; difference −0.201, interval −0.221 to −0.181). Mean penetration fell from 2.687 to 0.518 cm (−80.7%). This is strong sticking reduction with equally strong motion suppression, although grounding improved relative to the badly penetrating control.
+
+At c=0.01, sticking fell 8.6% (61.35 to 56.06 cm/s; paired interval for difference −6.50 to −4.02 cm/s), while root travel changed −0.4% (interval −0.051 to +0.040 m), swing speed −5.2% (−0.064 to −0.007 m/s), and whole-body speed −1.4% (interval −0.018 to +0.004 m/s). Penetration increased 45.2% from 2.687 to 3.900 cm (difference +1.214 cm, interval +0.814 to +1.653). Thus this setting preserves most motion at this checkpoint but has only a modest slip improvement and worse grounding. The historical eight-prompt panel agrees qualitatively: c=0.001 reduces sticking 47.2%, root travel 28.6%, swing 47.8%, and whole-body speed 36.5%; c=0.01 reduces sticking 10.1%, root travel 4.1%, swing 1.9%, and whole-body speed 0.2% while increasing penetration 63.4%. These are paired prompt intervals and do not quantify seed uncertainty.
+
+Mean parameter-gradient cosine was 0.030 at c=0.001 and 0.133 at c=0.01. Physical/reconstruction gradient norm ratios were 0.00141 and 0.0157. As at earlier checkpoints, modest positive cosine does not prevent clear movement suppression at c=0.001. Update-1,000 absolute metrics, per-prompt rows and paired intervals are in `results/update1000/`.
+
+## Training progress update
+
+At the latest server log check, the reconstruction-only control had reached update 1,909; c=0.001 and c=0.01 had resumed after their update-1,000 audits and reached updates 1,006 and 1,007. The c=0.0001 arm remains stopped at update 241 with the reproducible decoder backward failure described above. No 2,000-step result is claimed yet.
