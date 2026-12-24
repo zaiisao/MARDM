@@ -1,0 +1,98 @@
+[
+  {
+    "comparison": "intrinsic_c001",
+    "label": "Intrinsic Motion67 MARDM",
+    "prompt_index": 1,
+    "prompt": "run forward",
+    "frames": 100,
+    "fps": 20,
+    "path": "intrinsic_c001_prompt01_run_forward.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "intrinsic_c001",
+    "label": "Intrinsic Motion67 MARDM",
+    "prompt_index": 3,
+    "prompt": "stand and wave arms",
+    "frames": 100,
+    "fps": 20,
+    "path": "intrinsic_c001_prompt03_stand_and_wave_arms.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "intrinsic_c001",
+    "label": "Intrinsic Motion67 MARDM",
+    "prompt_index": 4,
+    "prompt": "jump in place",
+    "frames": 80,
+    "fps": 20,
+    "path": "intrinsic_c001_prompt04_jump_in_place.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "intrinsic_c001",
+    "label": "Intrinsic Motion67 MARDM",
+    "prompt_index": 5,
+    "prompt": "dance and step side to side",
+    "frames": 140,
+    "fps": 20,
+    "path": "intrinsic_c001_prompt05_dance_and_step_side_to_side.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "native_c01",
+    "label": "Native MARDM",
+    "prompt_index": 1,
+    "prompt": "run forward",
+    "frames": 100,
+    "fps": 20,
+    "path": "native_c01_prompt01_run_forward.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "native_c01",
+    "label": "Native MARDM",
+    "prompt_index": 3,
+    "prompt": "stand and wave arms",
+    "frames": 100,
+    "fps": 20,
+    "path": "native_c01_prompt03_stand_and_wave_arms.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "native_c01",
+    "label": "Native MARDM",
+    "prompt_index": 4,
+    "prompt": "jump in place",
+    "frames": 80,
+    "fps": 20,
+    "path": "native_c01_prompt04_jump_in_place.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  },
+  {
+    "comparison": "native_c01",
+    "label": "Native MARDM",
+    "prompt_index": 5,
+    "prompt": "dance and step side to side",
+    "frames": 140,
+    "fps": 20,
+    "path": "native_c01_prompt05_dance_and_step_side_to_side.mp4",
+    "video": "actual diffusion-generated world coordinates",
+    "camera": "shared within A/B pair: elev 16, azim -72, fixed limits",
+    "ground_y_m": 0
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "source": "preserved generated world-coordinate arrays; no model inference or training",
+  "fps": 20,
+  "prompts": [
+    "walk forward",
+    "run forward",
+    "walk in a circle",
+    "stand and wave arms",
+    "jump in place",
+    "dance and step side to side",
+    "walk backwards",
+    "slide sideways"
+  ],
+  "comparisons": [
+    {
+      "name": "intrinsic_c001",
+      "control": "/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4/control/generated_historical8_1000.npz",
+      "physics": "/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4/c_0.001/generated_historical8_1000.npz"
+    },
+    {
+      "name": "native_c01",
+      "control": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/generated_1000.npz",
+      "physics": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/generated_1000.npz"
+    }
+  ],
+  "ground_truth": "HumanML3D validation clips grouped by caption keyword cohort; these are distribution comparisons, not prompt-instance paired references",
+  "high_frequency": "five-frame moving-average residual on velocity at 20 Hz; sustained is RMS of corresponding low-pass component",
+  "bootstrap": "10,000 resamples over eight matched prompts, seed 3407",
+  "inputs": [
+    {
+      "path": "/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4/control/generated_historical8_1000.npz",
+      "sha256": "69437f227d8412503be2cfc149c2c5197b57a24d664b3928461ea6e26d9b2cf5",
+      "bytes": 220036
+    },
+    {
+      "path": "/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4/c_0.001/generated_historical8_1000.npz",
+      "sha256": "40189a4dced306103e4e37a432b32448ed94713e611a3f8fc88ea35f4373125c",
+      "bytes": 219148
+    },
+    {
+      "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/control/generated_1000.npz",
+      "sha256": "ae1f5dd6abff19f517b36d5e054524705bccffb1c9f40f9cc807d881c87b73b2",
+      "bytes": 271738
+    },
+    {
+      "path": "/disk2/janine/sogang_human_rewrite_gradient_conflict_20261224/c_0.01/generated_1000.npz",
+      "sha256": "87d83ec85e3f53050c9bcfd5d4b43d4195bdfcab24a38f4270111e373677f5c7",
+      "bytes": 273894
+    }
+  ]
+}

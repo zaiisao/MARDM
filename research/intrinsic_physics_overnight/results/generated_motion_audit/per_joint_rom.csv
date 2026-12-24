@@ -1,0 +1,673 @@
+comparison,arm,prompt_index,prompt,joint_index,rom_5_95_m
+intrinsic_c001,control,0,walk forward,1,0.14269778856824153
+intrinsic_c001,control,0,walk forward,2,0.14108360153151378
+intrinsic_c001,control,0,walk forward,3,0.12077117172713939
+intrinsic_c001,control,0,walk forward,4,0.3914562594279607
+intrinsic_c001,control,0,walk forward,5,0.3858367205429148
+intrinsic_c001,control,0,walk forward,6,0.1751128957520795
+intrinsic_c001,control,0,walk forward,7,0.530154584271054
+intrinsic_c001,control,0,walk forward,8,0.40815504053012863
+intrinsic_c001,control,0,walk forward,9,0.19234767635000363
+intrinsic_c001,control,0,walk forward,10,0.528632160533893
+intrinsic_c001,control,0,walk forward,11,0.4151400450126607
+intrinsic_c001,control,0,walk forward,12,0.2373346775272216
+intrinsic_c001,control,0,walk forward,13,0.22746004220964144
+intrinsic_c001,control,0,walk forward,14,0.2218554700871111
+intrinsic_c001,control,0,walk forward,15,0.2785236081556602
+intrinsic_c001,control,0,walk forward,16,0.3175500460323066
+intrinsic_c001,control,0,walk forward,17,0.2454864932335429
+intrinsic_c001,control,0,walk forward,18,0.42959215291377323
+intrinsic_c001,control,0,walk forward,19,0.3441816904469766
+intrinsic_c001,control,0,walk forward,20,0.5415039270771069
+intrinsic_c001,control,0,walk forward,21,0.6736801918772156
+intrinsic_c001,physics,0,walk forward,1,0.1259585860135994
+intrinsic_c001,physics,0,walk forward,2,0.12271148225678609
+intrinsic_c001,physics,0,walk forward,3,0.1104020035428617
+intrinsic_c001,physics,0,walk forward,4,0.2843658858075893
+intrinsic_c001,physics,0,walk forward,5,0.37728110669002135
+intrinsic_c001,physics,0,walk forward,6,0.18554492390735638
+intrinsic_c001,physics,0,walk forward,7,0.3302671729358529
+intrinsic_c001,physics,0,walk forward,8,0.4384647635074135
+intrinsic_c001,physics,0,walk forward,9,0.20378310866344176
+intrinsic_c001,physics,0,walk forward,10,0.3154570849136105
+intrinsic_c001,physics,0,walk forward,11,0.4424827528884942
+intrinsic_c001,physics,0,walk forward,12,0.2206604451103841
+intrinsic_c001,physics,0,walk forward,13,0.21323175481814283
+intrinsic_c001,physics,0,walk forward,14,0.21082983725064974
+intrinsic_c001,physics,0,walk forward,15,0.24958953515284393
+intrinsic_c001,physics,0,walk forward,16,0.22352150426116685
+intrinsic_c001,physics,0,walk forward,17,0.20073922591707727
+intrinsic_c001,physics,0,walk forward,18,0.2863380080502137
+intrinsic_c001,physics,0,walk forward,19,0.2768722279389351
+intrinsic_c001,physics,0,walk forward,20,0.3370747904774947
+intrinsic_c001,physics,0,walk forward,21,0.47738582177862565
+intrinsic_c001,control,1,run forward,1,0.17212670859668108
+intrinsic_c001,control,1,run forward,2,0.24622220256354077
+intrinsic_c001,control,1,run forward,3,0.12001522485166385
+intrinsic_c001,control,1,run forward,4,0.40065650201437886
+intrinsic_c001,control,1,run forward,5,0.5398056224125827
+intrinsic_c001,control,1,run forward,6,0.19120762179000397
+intrinsic_c001,control,1,run forward,7,0.7045884357737032
+intrinsic_c001,control,1,run forward,8,0.7992361850673773
+intrinsic_c001,control,1,run forward,9,0.21969025475641865
+intrinsic_c001,control,1,run forward,10,0.7153310301920388
+intrinsic_c001,control,1,run forward,11,0.816167583237349
+intrinsic_c001,control,1,run forward,12,0.2942592563369589
+intrinsic_c001,control,1,run forward,13,0.2646938165772371
+intrinsic_c001,control,1,run forward,14,0.2741129991583174
+intrinsic_c001,control,1,run forward,15,0.3438417248407373
+intrinsic_c001,control,1,run forward,16,0.3223145615703159
+intrinsic_c001,control,1,run forward,17,0.3137161672941392
+intrinsic_c001,control,1,run forward,18,0.6536835327032577
+intrinsic_c001,control,1,run forward,19,0.5999388099429244
+intrinsic_c001,control,1,run forward,20,0.9008998627631396
+intrinsic_c001,control,1,run forward,21,0.7186504279614058
+intrinsic_c001,physics,1,run forward,1,0.16097969224067218
+intrinsic_c001,physics,1,run forward,2,0.20483923181480765
+intrinsic_c001,physics,1,run forward,3,0.16636870436655446
+intrinsic_c001,physics,1,run forward,4,0.4934628357778533
+intrinsic_c001,physics,1,run forward,5,0.4171501722729676
+intrinsic_c001,physics,1,run forward,6,0.2931017057843551
+intrinsic_c001,physics,1,run forward,7,0.759912319555125
+intrinsic_c001,physics,1,run forward,8,0.5426450909288212
+intrinsic_c001,physics,1,run forward,9,0.32777487970736957
+intrinsic_c001,physics,1,run forward,10,0.7307185244782968
+intrinsic_c001,physics,1,run forward,11,0.5149105812876463
+intrinsic_c001,physics,1,run forward,12,0.37724867242670224
+intrinsic_c001,physics,1,run forward,13,0.36396004897005474
+intrinsic_c001,physics,1,run forward,14,0.3810453490987793
+intrinsic_c001,physics,1,run forward,15,0.3759050386563484
+intrinsic_c001,physics,1,run forward,16,0.3815001544680596
+intrinsic_c001,physics,1,run forward,17,0.4132684119119201
+intrinsic_c001,physics,1,run forward,18,0.45147856666834785
+intrinsic_c001,physics,1,run forward,19,0.5242602087704421
+intrinsic_c001,physics,1,run forward,20,0.7059595730351604
+intrinsic_c001,physics,1,run forward,21,0.6564501860278629
+intrinsic_c001,control,2,walk in a circle,1,0.17831393194062348
+intrinsic_c001,control,2,walk in a circle,2,0.24095357245256946
+intrinsic_c001,control,2,walk in a circle,3,0.2221800427642739
+intrinsic_c001,control,2,walk in a circle,4,0.3540664942005051
+intrinsic_c001,control,2,walk in a circle,5,0.46761381317222755
+intrinsic_c001,control,2,walk in a circle,6,0.29152118197398225
+intrinsic_c001,control,2,walk in a circle,7,0.4835238746204633
+intrinsic_c001,control,2,walk in a circle,8,0.5270878544913721
+intrinsic_c001,control,2,walk in a circle,9,0.3035303854758283
+intrinsic_c001,control,2,walk in a circle,10,0.5137745562045138
+intrinsic_c001,control,2,walk in a circle,11,0.5442957466935802
+intrinsic_c001,control,2,walk in a circle,12,0.3215270437652445
+intrinsic_c001,control,2,walk in a circle,13,0.31144531079529114
+intrinsic_c001,control,2,walk in a circle,14,0.32180683222536427
+intrinsic_c001,control,2,walk in a circle,15,0.33717676711168765
+intrinsic_c001,control,2,walk in a circle,16,0.34609173371034363
+intrinsic_c001,control,2,walk in a circle,17,0.3670132216518106
+intrinsic_c001,control,2,walk in a circle,18,0.5316289503451659
+intrinsic_c001,control,2,walk in a circle,19,0.5669402614716996
+intrinsic_c001,control,2,walk in a circle,20,0.8694686872654621
+intrinsic_c001,control,2,walk in a circle,21,0.7898236821253932
+intrinsic_c001,physics,2,walk in a circle,1,0.17063161668832402
+intrinsic_c001,physics,2,walk in a circle,2,0.16288137418260926
+intrinsic_c001,physics,2,walk in a circle,3,0.15208747717746035
+intrinsic_c001,physics,2,walk in a circle,4,0.4546109933621338
+intrinsic_c001,physics,2,walk in a circle,5,0.33541022394619807
+intrinsic_c001,physics,2,walk in a circle,6,0.18944748614448423
+intrinsic_c001,physics,2,walk in a circle,7,0.7838168573348023
+intrinsic_c001,physics,2,walk in a circle,8,0.7519432747890754
+intrinsic_c001,physics,2,walk in a circle,9,0.19312593864399477
+intrinsic_c001,physics,2,walk in a circle,10,0.8230448476548724
+intrinsic_c001,physics,2,walk in a circle,11,0.7732755753516616
+intrinsic_c001,physics,2,walk in a circle,12,0.2159900779865428
+intrinsic_c001,physics,2,walk in a circle,13,0.22810664033766276
+intrinsic_c001,physics,2,walk in a circle,14,0.1961558498410992
+intrinsic_c001,physics,2,walk in a circle,15,0.2558918036910641
+intrinsic_c001,physics,2,walk in a circle,16,0.29568097305104224
+intrinsic_c001,physics,2,walk in a circle,17,0.20810723753540053
+intrinsic_c001,physics,2,walk in a circle,18,0.3531795326068731
+intrinsic_c001,physics,2,walk in a circle,19,0.34121552985984355
+intrinsic_c001,physics,2,walk in a circle,20,0.6475040309156376
+intrinsic_c001,physics,2,walk in a circle,21,0.6148850158231168
+intrinsic_c001,control,3,stand and wave arms,1,0.1319022865185132
+intrinsic_c001,control,3,stand and wave arms,2,0.13351847629960611
+intrinsic_c001,control,3,stand and wave arms,3,0.13366589756477906
+intrinsic_c001,control,3,stand and wave arms,4,0.36132608676470096
+intrinsic_c001,control,3,stand and wave arms,5,0.3058171568220044
+intrinsic_c001,control,3,stand and wave arms,6,0.19226439613647175
+intrinsic_c001,control,3,stand and wave arms,7,0.5974790473150439
+intrinsic_c001,control,3,stand and wave arms,8,0.4322279802024618
+intrinsic_c001,control,3,stand and wave arms,9,0.20293673568617787
+intrinsic_c001,control,3,stand and wave arms,10,0.6462953514201145
+intrinsic_c001,control,3,stand and wave arms,11,0.40522947582145885
+intrinsic_c001,control,3,stand and wave arms,12,0.2003823233079257
+intrinsic_c001,control,3,stand and wave arms,13,0.20607084772766024
+intrinsic_c001,control,3,stand and wave arms,14,0.1993784041567327
+intrinsic_c001,control,3,stand and wave arms,15,0.21949966370250337
+intrinsic_c001,control,3,stand and wave arms,16,0.2527101777247584
+intrinsic_c001,control,3,stand and wave arms,17,0.24925058245791962
+intrinsic_c001,control,3,stand and wave arms,18,0.3959930136532232
+intrinsic_c001,control,3,stand and wave arms,19,0.4826445355784141
+intrinsic_c001,control,3,stand and wave arms,20,0.5857939769025026
+intrinsic_c001,control,3,stand and wave arms,21,0.864320437626719
+intrinsic_c001,physics,3,stand and wave arms,1,0.12361622337766287
+intrinsic_c001,physics,3,stand and wave arms,2,0.15443384612647448
+intrinsic_c001,physics,3,stand and wave arms,3,0.10931993795987463
+intrinsic_c001,physics,3,stand and wave arms,4,0.36010764356003033
+intrinsic_c001,physics,3,stand and wave arms,5,0.32899832821470026
+intrinsic_c001,physics,3,stand and wave arms,6,0.15556531877068508
+intrinsic_c001,physics,3,stand and wave arms,7,0.6748253237861468
+intrinsic_c001,physics,3,stand and wave arms,8,0.36096480261295716
+intrinsic_c001,physics,3,stand and wave arms,9,0.1788658279197643
+intrinsic_c001,physics,3,stand and wave arms,10,0.6651033387391134
+intrinsic_c001,physics,3,stand and wave arms,11,0.3688637507961892
+intrinsic_c001,physics,3,stand and wave arms,12,0.14979797861917862
+intrinsic_c001,physics,3,stand and wave arms,13,0.1366807614682062
+intrinsic_c001,physics,3,stand and wave arms,14,0.17146066615686656
+intrinsic_c001,physics,3,stand and wave arms,15,0.16978979616296197
+intrinsic_c001,physics,3,stand and wave arms,16,0.14310231987942362
+intrinsic_c001,physics,3,stand and wave arms,17,0.21291857321414093
+intrinsic_c001,physics,3,stand and wave arms,18,0.20310589204667187
+intrinsic_c001,physics,3,stand and wave arms,19,0.30932809157706076
+intrinsic_c001,physics,3,stand and wave arms,20,0.3520110922124597
+intrinsic_c001,physics,3,stand and wave arms,21,0.5477307393967834
+intrinsic_c001,control,4,jump in place,1,0.12477784743335175
+intrinsic_c001,control,4,jump in place,2,0.14008138005123166
+intrinsic_c001,control,4,jump in place,3,0.1422749001776663
+intrinsic_c001,control,4,jump in place,4,0.29218816966701766
+intrinsic_c001,control,4,jump in place,5,0.47705995507234467
+intrinsic_c001,control,4,jump in place,6,0.2459479207552319
+intrinsic_c001,control,4,jump in place,7,0.5390625927469561
+intrinsic_c001,control,4,jump in place,8,0.8065819730341007
+intrinsic_c001,control,4,jump in place,9,0.2761626659900216
+intrinsic_c001,control,4,jump in place,10,0.4610229591912566
+intrinsic_c001,control,4,jump in place,11,0.8137198240887632
+intrinsic_c001,control,4,jump in place,12,0.34524751782421226
+intrinsic_c001,control,4,jump in place,13,0.30972531407889664
+intrinsic_c001,control,4,jump in place,14,0.3313006708029356
+intrinsic_c001,control,4,jump in place,15,0.40055992432526627
+intrinsic_c001,control,4,jump in place,16,0.3509284401083314
+intrinsic_c001,control,4,jump in place,17,0.3877595550246725
+intrinsic_c001,control,4,jump in place,18,0.38304716085510027
+intrinsic_c001,control,4,jump in place,19,0.44138798787991385
+intrinsic_c001,control,4,jump in place,20,0.9079354946177481
+intrinsic_c001,control,4,jump in place,21,0.5880883905920162
+intrinsic_c001,physics,4,jump in place,1,0.18802925660888545
+intrinsic_c001,physics,4,jump in place,2,0.2247973606965534
+intrinsic_c001,physics,4,jump in place,3,0.17226882671428
+intrinsic_c001,physics,4,jump in place,4,0.5246039186203726
+intrinsic_c001,physics,4,jump in place,5,0.4200592402961322
+intrinsic_c001,physics,4,jump in place,6,0.26750910303047964
+intrinsic_c001,physics,4,jump in place,7,0.6505724077442794
+intrinsic_c001,physics,4,jump in place,8,0.4820696094719521
+intrinsic_c001,physics,4,jump in place,9,0.298895003896751
+intrinsic_c001,physics,4,jump in place,10,0.6983623487047211
+intrinsic_c001,physics,4,jump in place,11,0.46468388317010434
+intrinsic_c001,physics,4,jump in place,12,0.35580549135338657
+intrinsic_c001,physics,4,jump in place,13,0.3445439330205148
+intrinsic_c001,physics,4,jump in place,14,0.33156176370241647
+intrinsic_c001,physics,4,jump in place,15,0.38041519881353475
+intrinsic_c001,physics,4,jump in place,16,0.4057328839914377
+intrinsic_c001,physics,4,jump in place,17,0.36262232974759523
+intrinsic_c001,physics,4,jump in place,18,0.38705935590067864
+intrinsic_c001,physics,4,jump in place,19,0.3833485130270326
+intrinsic_c001,physics,4,jump in place,20,0.7074282102961169
+intrinsic_c001,physics,4,jump in place,21,0.510354923587204
+intrinsic_c001,control,5,dance and step side to side,1,0.1980119338228553
+intrinsic_c001,control,5,dance and step side to side,2,0.29746658260740544
+intrinsic_c001,control,5,dance and step side to side,3,0.25261079823365173
+intrinsic_c001,control,5,dance and step side to side,4,0.5366630884347233
+intrinsic_c001,control,5,dance and step side to side,5,0.5979229277167477
+intrinsic_c001,control,5,dance and step side to side,6,0.393697540883416
+intrinsic_c001,control,5,dance and step side to side,7,0.8458062069543674
+intrinsic_c001,control,5,dance and step side to side,8,0.7799849130284503
+intrinsic_c001,control,5,dance and step side to side,9,0.43127802766909035
+intrinsic_c001,control,5,dance and step side to side,10,0.8712990615774572
+intrinsic_c001,control,5,dance and step side to side,11,0.8262059668654341
+intrinsic_c001,control,5,dance and step side to side,12,0.5012391647397154
+intrinsic_c001,control,5,dance and step side to side,13,0.45902484664415416
+intrinsic_c001,control,5,dance and step side to side,14,0.5118301196978045
+intrinsic_c001,control,5,dance and step side to side,15,0.5539022947910391
+intrinsic_c001,control,5,dance and step side to side,16,0.49358076117835237
+intrinsic_c001,control,5,dance and step side to side,17,0.5848148509061071
+intrinsic_c001,control,5,dance and step side to side,18,0.6901954149658
+intrinsic_c001,control,5,dance and step side to side,19,0.8896103488467554
+intrinsic_c001,control,5,dance and step side to side,20,1.0423105490726572
+intrinsic_c001,control,5,dance and step side to side,21,1.0308378698976217
+intrinsic_c001,physics,5,dance and step side to side,1,0.15743750354108316
+intrinsic_c001,physics,5,dance and step side to side,2,0.23538444491478297
+intrinsic_c001,physics,5,dance and step side to side,3,0.1770381133941152
+intrinsic_c001,physics,5,dance and step side to side,4,0.5061886313162727
+intrinsic_c001,physics,5,dance and step side to side,5,0.5475214159503133
+intrinsic_c001,physics,5,dance and step side to side,6,0.27726119194857907
+intrinsic_c001,physics,5,dance and step side to side,7,0.7203349129528603
+intrinsic_c001,physics,5,dance and step side to side,8,0.7600144765225335
+intrinsic_c001,physics,5,dance and step side to side,9,0.3016619822736405
+intrinsic_c001,physics,5,dance and step side to side,10,0.7257139843088378
+intrinsic_c001,physics,5,dance and step side to side,11,0.7228360405016683
+intrinsic_c001,physics,5,dance and step side to side,12,0.33266342291850454
+intrinsic_c001,physics,5,dance and step side to side,13,0.32454188779483323
+intrinsic_c001,physics,5,dance and step side to side,14,0.3375140372285383
+intrinsic_c001,physics,5,dance and step side to side,15,0.3455481484965865
+intrinsic_c001,physics,5,dance and step side to side,16,0.3547829674996298
+intrinsic_c001,physics,5,dance and step side to side,17,0.3956792433396233
+intrinsic_c001,physics,5,dance and step side to side,18,0.43242812780605033
+intrinsic_c001,physics,5,dance and step side to side,19,0.5515982106786058
+intrinsic_c001,physics,5,dance and step side to side,20,0.7074689019817636
+intrinsic_c001,physics,5,dance and step side to side,21,0.6929381429459385
+intrinsic_c001,control,6,walk backwards,1,0.17136447917109357
+intrinsic_c001,control,6,walk backwards,2,0.16325413190170376
+intrinsic_c001,control,6,walk backwards,3,0.12149441067605936
+intrinsic_c001,control,6,walk backwards,4,0.5289713320102012
+intrinsic_c001,control,6,walk backwards,5,0.6546613560482912
+intrinsic_c001,control,6,walk backwards,6,0.2092570594878134
+intrinsic_c001,control,6,walk backwards,7,0.6519533735250528
+intrinsic_c001,control,6,walk backwards,8,1.0069131216510574
+intrinsic_c001,control,6,walk backwards,9,0.24757098963770244
+intrinsic_c001,control,6,walk backwards,10,0.604772117162531
+intrinsic_c001,control,6,walk backwards,11,0.9460296551995447
+intrinsic_c001,control,6,walk backwards,12,0.2618364450937181
+intrinsic_c001,control,6,walk backwards,13,0.25893307753224354
+intrinsic_c001,control,6,walk backwards,14,0.28533427004773904
+intrinsic_c001,control,6,walk backwards,15,0.30458972363775855
+intrinsic_c001,control,6,walk backwards,16,0.3258071440320688
+intrinsic_c001,control,6,walk backwards,17,0.33607082275732775
+intrinsic_c001,control,6,walk backwards,18,0.5253257033619563
+intrinsic_c001,control,6,walk backwards,19,0.5282936852421246
+intrinsic_c001,control,6,walk backwards,20,0.815580259253397
+intrinsic_c001,control,6,walk backwards,21,0.7346785130293659
+intrinsic_c001,physics,6,walk backwards,1,0.15051565355839386
+intrinsic_c001,physics,6,walk backwards,2,0.18026226128059616
+intrinsic_c001,physics,6,walk backwards,3,0.12960146687360258
+intrinsic_c001,physics,6,walk backwards,4,0.4426369643728816
+intrinsic_c001,physics,6,walk backwards,5,0.5619554742682369
+intrinsic_c001,physics,6,walk backwards,6,0.20775395879300212
+intrinsic_c001,physics,6,walk backwards,7,0.5331042341301157
+intrinsic_c001,physics,6,walk backwards,8,0.7684352605575341
+intrinsic_c001,physics,6,walk backwards,9,0.2272749262118572
+intrinsic_c001,physics,6,walk backwards,10,0.5247030991035229
+intrinsic_c001,physics,6,walk backwards,11,0.768502854207642
+intrinsic_c001,physics,6,walk backwards,12,0.2500654890373049
+intrinsic_c001,physics,6,walk backwards,13,0.2460543783586199
+intrinsic_c001,physics,6,walk backwards,14,0.2398276544170624
+intrinsic_c001,physics,6,walk backwards,15,0.2750672221219787
+intrinsic_c001,physics,6,walk backwards,16,0.28981607369584633
+intrinsic_c001,physics,6,walk backwards,17,0.2888299519337002
+intrinsic_c001,physics,6,walk backwards,18,0.3911437641427133
+intrinsic_c001,physics,6,walk backwards,19,0.35346831066657397
+intrinsic_c001,physics,6,walk backwards,20,0.5260003654512037
+intrinsic_c001,physics,6,walk backwards,21,0.5999130885346475
+intrinsic_c001,control,7,slide sideways,1,0.07526864645437317
+intrinsic_c001,control,7,slide sideways,2,0.2952495980552232
+intrinsic_c001,control,7,slide sideways,3,0.1628520577230243
+intrinsic_c001,control,7,slide sideways,4,0.29627286862371804
+intrinsic_c001,control,7,slide sideways,5,0.5364776838323778
+intrinsic_c001,control,7,slide sideways,6,0.2558174015109049
+intrinsic_c001,control,7,slide sideways,7,0.5308315250119809
+intrinsic_c001,control,7,slide sideways,8,0.6723371869353255
+intrinsic_c001,control,7,slide sideways,9,0.28302649938006125
+intrinsic_c001,control,7,slide sideways,10,0.46595444341565107
+intrinsic_c001,control,7,slide sideways,11,0.6568229246572146
+intrinsic_c001,control,7,slide sideways,12,0.33209373363818967
+intrinsic_c001,control,7,slide sideways,13,0.32283940468422756
+intrinsic_c001,control,7,slide sideways,14,0.3332961385222917
+intrinsic_c001,control,7,slide sideways,15,0.3466790267556443
+intrinsic_c001,control,7,slide sideways,16,0.33613537917199815
+intrinsic_c001,control,7,slide sideways,17,0.3832016590754316
+intrinsic_c001,control,7,slide sideways,18,0.5092806801342664
+intrinsic_c001,control,7,slide sideways,19,0.5589924851719847
+intrinsic_c001,control,7,slide sideways,20,0.9745071063261093
+intrinsic_c001,control,7,slide sideways,21,0.92480852735534
+intrinsic_c001,physics,7,slide sideways,1,0.1808026703672556
+intrinsic_c001,physics,7,slide sideways,2,0.22064945343394832
+intrinsic_c001,physics,7,slide sideways,3,0.1642131109190838
+intrinsic_c001,physics,7,slide sideways,4,0.5057980814777923
+intrinsic_c001,physics,7,slide sideways,5,0.4227548079312561
+intrinsic_c001,physics,7,slide sideways,6,0.2661945782700371
+intrinsic_c001,physics,7,slide sideways,7,0.6361539313797038
+intrinsic_c001,physics,7,slide sideways,8,0.48991566493604366
+intrinsic_c001,physics,7,slide sideways,9,0.2997727020115975
+intrinsic_c001,physics,7,slide sideways,10,0.6798250375841509
+intrinsic_c001,physics,7,slide sideways,11,0.5149500631967437
+intrinsic_c001,physics,7,slide sideways,12,0.36122027198116935
+intrinsic_c001,physics,7,slide sideways,13,0.3411888217566589
+intrinsic_c001,physics,7,slide sideways,14,0.34018838658595446
+intrinsic_c001,physics,7,slide sideways,15,0.389094048209214
+intrinsic_c001,physics,7,slide sideways,16,0.43267846136226434
+intrinsic_c001,physics,7,slide sideways,17,0.39240626194560235
+intrinsic_c001,physics,7,slide sideways,18,0.4596010785755592
+intrinsic_c001,physics,7,slide sideways,19,0.5277702292756458
+intrinsic_c001,physics,7,slide sideways,20,0.6599204152169275
+intrinsic_c001,physics,7,slide sideways,21,0.9095369094551109
+native_c01,control,0,walk forward,1,0.07150285441543477
+native_c01,control,0,walk forward,2,0.06278825160092641
+native_c01,control,0,walk forward,3,0.07734995004159646
+native_c01,control,0,walk forward,4,0.21929287558378383
+native_c01,control,0,walk forward,5,0.2231119951314647
+native_c01,control,0,walk forward,6,0.11583134053313753
+native_c01,control,0,walk forward,7,0.31528826540489757
+native_c01,control,0,walk forward,8,0.3363740703820891
+native_c01,control,0,walk forward,9,0.1381244249545165
+native_c01,control,0,walk forward,10,0.4085368575309751
+native_c01,control,0,walk forward,11,0.4064402753034066
+native_c01,control,0,walk forward,12,0.2331471886353774
+native_c01,control,0,walk forward,13,0.19705825858635484
+native_c01,control,0,walk forward,14,0.1996596625781938
+native_c01,control,0,walk forward,15,0.253667229262749
+native_c01,control,0,walk forward,16,0.2834209713057728
+native_c01,control,0,walk forward,17,0.26801007893336687
+native_c01,control,0,walk forward,18,0.3432615678632646
+native_c01,control,0,walk forward,19,0.36770418960155554
+native_c01,control,0,walk forward,20,0.5312178640916416
+native_c01,control,0,walk forward,21,0.5409473092474315
+native_c01,physics,0,walk forward,1,0.0519425791894003
+native_c01,physics,0,walk forward,2,0.04254440562136174
+native_c01,physics,0,walk forward,3,0.04892806342381681
+native_c01,physics,0,walk forward,4,0.20488672328455274
+native_c01,physics,0,walk forward,5,0.17031640701839773
+native_c01,physics,0,walk forward,6,0.11081777815895469
+native_c01,physics,0,walk forward,7,0.2288980383341754
+native_c01,physics,0,walk forward,8,0.20915901930866937
+native_c01,physics,0,walk forward,9,0.13465273545785583
+native_c01,physics,0,walk forward,10,0.27898414794779935
+native_c01,physics,0,walk forward,11,0.19120583505761568
+native_c01,physics,0,walk forward,12,0.2600066470183074
+native_c01,physics,0,walk forward,13,0.21149333689717756
+native_c01,physics,0,walk forward,14,0.20547023883828178
+native_c01,physics,0,walk forward,15,0.2894150775027223
+native_c01,physics,0,walk forward,16,0.2809076786087608
+native_c01,physics,0,walk forward,17,0.24681809668513183
+native_c01,physics,0,walk forward,18,0.37451090104520285
+native_c01,physics,0,walk forward,19,0.3252913823095175
+native_c01,physics,0,walk forward,20,0.5353406213928034
+native_c01,physics,0,walk forward,21,0.511155405747805
+native_c01,control,1,run forward,1,0.06135445431131355
+native_c01,control,1,run forward,2,0.056783988016300704
+native_c01,control,1,run forward,3,0.05398804420822187
+native_c01,control,1,run forward,4,0.23345205193157084
+native_c01,control,1,run forward,5,0.1697213288277758
+native_c01,control,1,run forward,6,0.08412161617174013
+native_c01,control,1,run forward,7,0.3400302541260188
+native_c01,control,1,run forward,8,0.2570326033978255
+native_c01,control,1,run forward,9,0.08753499981697074
+native_c01,control,1,run forward,10,0.3378044380794835
+native_c01,control,1,run forward,11,0.3337430719572465
+native_c01,control,1,run forward,12,0.1195928258217169
+native_c01,control,1,run forward,13,0.11431609402349398
+native_c01,control,1,run forward,14,0.12459051985276046
+native_c01,control,1,run forward,15,0.15360292198084066
+native_c01,control,1,run forward,16,0.20623595695708843
+native_c01,control,1,run forward,17,0.2045097080353094
+native_c01,control,1,run forward,18,0.27543251778378564
+native_c01,control,1,run forward,19,0.33442880093079774
+native_c01,control,1,run forward,20,0.5534262845054543
+native_c01,control,1,run forward,21,0.44217797960774086
+native_c01,physics,1,run forward,1,0.0430017068429721
+native_c01,physics,1,run forward,2,0.03669424369326249
+native_c01,physics,1,run forward,3,0.03856176494176917
+native_c01,physics,1,run forward,4,0.13083150232232182
+native_c01,physics,1,run forward,5,0.15621075374729576
+native_c01,physics,1,run forward,6,0.07091302588706837
+native_c01,physics,1,run forward,7,0.22371784243060833
+native_c01,physics,1,run forward,8,0.211149970972749
+native_c01,physics,1,run forward,9,0.09594519369108692
+native_c01,physics,1,run forward,10,0.25115921157729365
+native_c01,physics,1,run forward,11,0.22793953950376328
+native_c01,physics,1,run forward,12,0.16907336462418326
+native_c01,physics,1,run forward,13,0.11942937571383538
+native_c01,physics,1,run forward,14,0.13759774800540775
+native_c01,physics,1,run forward,15,0.20680525604389766
+native_c01,physics,1,run forward,16,0.17079144794719484
+native_c01,physics,1,run forward,17,0.205615773877509
+native_c01,physics,1,run forward,18,0.23762845810350466
+native_c01,physics,1,run forward,19,0.2717445378842495
+native_c01,physics,1,run forward,20,0.5342430853184862
+native_c01,physics,1,run forward,21,0.45855896773213783
+native_c01,control,2,walk in a circle,1,0.08380317067092263
+native_c01,control,2,walk in a circle,2,0.08402038293530101
+native_c01,control,2,walk in a circle,3,0.08078047000646672
+native_c01,control,2,walk in a circle,4,0.35387085462280854
+native_c01,control,2,walk in a circle,5,0.25673202280363194
+native_c01,control,2,walk in a circle,6,0.08145875507023013
+native_c01,control,2,walk in a circle,7,0.36321155230471347
+native_c01,control,2,walk in a circle,8,0.31945877765407116
+native_c01,control,2,walk in a circle,9,0.09147085920677554
+native_c01,control,2,walk in a circle,10,0.43304831113004427
+native_c01,control,2,walk in a circle,11,0.3771100567530388
+native_c01,control,2,walk in a circle,12,0.11660271926542874
+native_c01,control,2,walk in a circle,13,0.11594517987616136
+native_c01,control,2,walk in a circle,14,0.17041627455403488
+native_c01,control,2,walk in a circle,15,0.19022610895469252
+native_c01,control,2,walk in a circle,16,0.24695568339090176
+native_c01,control,2,walk in a circle,17,0.28747293473741187
+native_c01,control,2,walk in a circle,18,0.37253777413344574
+native_c01,control,2,walk in a circle,19,0.3614751950387464
+native_c01,control,2,walk in a circle,20,0.5696916942729804
+native_c01,control,2,walk in a circle,21,0.47121182301541353
+native_c01,physics,2,walk in a circle,1,0.05360836353689204
+native_c01,physics,2,walk in a circle,2,0.05330187188247564
+native_c01,physics,2,walk in a circle,3,0.048682079669460206
+native_c01,physics,2,walk in a circle,4,0.2053873832468068
+native_c01,physics,2,walk in a circle,5,0.21304984786393183
+native_c01,physics,2,walk in a circle,6,0.05277266240617701
+native_c01,physics,2,walk in a circle,7,0.20503253512608133
+native_c01,physics,2,walk in a circle,8,0.2545312776867413
+native_c01,physics,2,walk in a circle,9,0.057513066475750343
+native_c01,physics,2,walk in a circle,10,0.24072628661914058
+native_c01,physics,2,walk in a circle,11,0.29494249941578715
+native_c01,physics,2,walk in a circle,12,0.09660530290770157
+native_c01,physics,2,walk in a circle,13,0.09192450433271124
+native_c01,physics,2,walk in a circle,14,0.12096854107295138
+native_c01,physics,2,walk in a circle,15,0.1460193021043841
+native_c01,physics,2,walk in a circle,16,0.19311009731951978
+native_c01,physics,2,walk in a circle,17,0.20385362782831837
+native_c01,physics,2,walk in a circle,18,0.32219362156861253
+native_c01,physics,2,walk in a circle,19,0.2826094305953531
+native_c01,physics,2,walk in a circle,20,0.4839356130533579
+native_c01,physics,2,walk in a circle,21,0.4127737873401204
+native_c01,control,3,stand and wave arms,1,0.04614888402065128
+native_c01,control,3,stand and wave arms,2,0.054295522141826244
+native_c01,control,3,stand and wave arms,3,0.05101481324225284
+native_c01,control,3,stand and wave arms,4,0.22928233420796543
+native_c01,control,3,stand and wave arms,5,0.22710138756288561
+native_c01,control,3,stand and wave arms,6,0.07380436452661845
+native_c01,control,3,stand and wave arms,7,0.37757842168328176
+native_c01,control,3,stand and wave arms,8,0.33087806442410184
+native_c01,control,3,stand and wave arms,9,0.08562609634008167
+native_c01,control,3,stand and wave arms,10,0.4132387751697298
+native_c01,control,3,stand and wave arms,11,0.3375167753778543
+native_c01,control,3,stand and wave arms,12,0.12058779209055225
+native_c01,control,3,stand and wave arms,13,0.1210882194033557
+native_c01,control,3,stand and wave arms,14,0.11194425917207973
+native_c01,control,3,stand and wave arms,15,0.15641091477207722
+native_c01,control,3,stand and wave arms,16,0.19009724883035906
+native_c01,control,3,stand and wave arms,17,0.17490665147054169
+native_c01,control,3,stand and wave arms,18,0.3352107456001975
+native_c01,control,3,stand and wave arms,19,0.356512900457062
+native_c01,control,3,stand and wave arms,20,0.4864862287275861
+native_c01,control,3,stand and wave arms,21,0.5343127142425089
+native_c01,physics,3,stand and wave arms,1,0.030503503386164553
+native_c01,physics,3,stand and wave arms,2,0.03441132915041725
+native_c01,physics,3,stand and wave arms,3,0.027717145665311107
+native_c01,physics,3,stand and wave arms,4,0.14902738349969594
+native_c01,physics,3,stand and wave arms,5,0.17159411135580407
+native_c01,physics,3,stand and wave arms,6,0.049194115793680576
+native_c01,physics,3,stand and wave arms,7,0.22955093564750803
+native_c01,physics,3,stand and wave arms,8,0.25495716180254613
+native_c01,physics,3,stand and wave arms,9,0.0609709944146761
+native_c01,physics,3,stand and wave arms,10,0.22599563219778068
+native_c01,physics,3,stand and wave arms,11,0.26154697420271533
+native_c01,physics,3,stand and wave arms,12,0.0903843876667822
+native_c01,physics,3,stand and wave arms,13,0.08557411951802979
+native_c01,physics,3,stand and wave arms,14,0.0734506023644706
+native_c01,physics,3,stand and wave arms,15,0.11151731216830373
+native_c01,physics,3,stand and wave arms,16,0.14627889575808475
+native_c01,physics,3,stand and wave arms,17,0.11229643685475257
+native_c01,physics,3,stand and wave arms,18,0.24776433103140225
+native_c01,physics,3,stand and wave arms,19,0.25485528249409584
+native_c01,physics,3,stand and wave arms,20,0.4065395785930645
+native_c01,physics,3,stand and wave arms,21,0.48948351410040325
+native_c01,control,4,jump in place,1,0.039173277881333284
+native_c01,control,4,jump in place,2,0.05946891035528994
+native_c01,control,4,jump in place,3,0.04276288011585591
+native_c01,control,4,jump in place,4,0.15431118186633588
+native_c01,control,4,jump in place,5,0.2777701433410321
+native_c01,control,4,jump in place,6,0.07518655348651493
+native_c01,control,4,jump in place,7,0.31015254218770494
+native_c01,control,4,jump in place,8,0.2924542346786733
+native_c01,control,4,jump in place,9,0.08388010696110874
+native_c01,control,4,jump in place,10,0.3056783507145566
+native_c01,control,4,jump in place,11,0.3387268901382249
+native_c01,control,4,jump in place,12,0.14055970111411709
+native_c01,control,4,jump in place,13,0.11530356931233786
+native_c01,control,4,jump in place,14,0.1147934731666651
+native_c01,control,4,jump in place,15,0.18680128867287538
+native_c01,control,4,jump in place,16,0.16089540558798773
+native_c01,control,4,jump in place,17,0.16888778601712348
+native_c01,control,4,jump in place,18,0.3056302261482021
+native_c01,control,4,jump in place,19,0.2771124119649656
+native_c01,control,4,jump in place,20,0.46814268278372617
+native_c01,control,4,jump in place,21,0.4537359583903184
+native_c01,physics,4,jump in place,1,0.03532739731356137
+native_c01,physics,4,jump in place,2,0.03685378434241216
+native_c01,physics,4,jump in place,3,0.03344583866923874
+native_c01,physics,4,jump in place,4,0.19818014006459558
+native_c01,physics,4,jump in place,5,0.23969804607158005
+native_c01,physics,4,jump in place,6,0.0596758577486698
+native_c01,physics,4,jump in place,7,0.3526676621414197
+native_c01,physics,4,jump in place,8,0.28592762490089735
+native_c01,physics,4,jump in place,9,0.07967915120380012
+native_c01,physics,4,jump in place,10,0.31890152415046974
+native_c01,physics,4,jump in place,11,0.2727301180838428
+native_c01,physics,4,jump in place,12,0.12491782269285541
+native_c01,physics,4,jump in place,13,0.09886619818323794
+native_c01,physics,4,jump in place,14,0.10156786440733398
+native_c01,physics,4,jump in place,15,0.18159393066073418
+native_c01,physics,4,jump in place,16,0.14958603097764883
+native_c01,physics,4,jump in place,17,0.13120555782934937
+native_c01,physics,4,jump in place,18,0.26854466022207213
+native_c01,physics,4,jump in place,19,0.2631807478671705
+native_c01,physics,4,jump in place,20,0.46511588451848884
+native_c01,physics,4,jump in place,21,0.464871322403926
+native_c01,control,5,dance and step side to side,1,0.06888058081547563
+native_c01,control,5,dance and step side to side,2,0.05425903154073767
+native_c01,control,5,dance and step side to side,3,0.06721911723860342
+native_c01,control,5,dance and step side to side,4,0.2501511518276073
+native_c01,control,5,dance and step side to side,5,0.2636431337291743
+native_c01,control,5,dance and step side to side,6,0.07928459468562954
+native_c01,control,5,dance and step side to side,7,0.3520691474280158
+native_c01,control,5,dance and step side to side,8,0.35315413215266983
+native_c01,control,5,dance and step side to side,9,0.0861205776911645
+native_c01,control,5,dance and step side to side,10,0.3914318033986027
+native_c01,control,5,dance and step side to side,11,0.3902517153578294
+native_c01,control,5,dance and step side to side,12,0.12600924346581843
+native_c01,control,5,dance and step side to side,13,0.12002715816059768
+native_c01,control,5,dance and step side to side,14,0.12640041531679966
+native_c01,control,5,dance and step side to side,15,0.17325070329795225
+native_c01,control,5,dance and step side to side,16,0.2526386558890236
+native_c01,control,5,dance and step side to side,17,0.18667826493430317
+native_c01,control,5,dance and step side to side,18,0.39590477628613496
+native_c01,control,5,dance and step side to side,19,0.2902700140861171
+native_c01,control,5,dance and step side to side,20,0.62063075971735
+native_c01,control,5,dance and step side to side,21,0.470072310871511
+native_c01,physics,5,dance and step side to side,1,0.06063542321162401
+native_c01,physics,5,dance and step side to side,2,0.037852438555422925
+native_c01,physics,5,dance and step side to side,3,0.05479018769250437
+native_c01,physics,5,dance and step side to side,4,0.2233630568088481
+native_c01,physics,5,dance and step side to side,5,0.22917262097942528
+native_c01,physics,5,dance and step side to side,6,0.10047350470935597
+native_c01,physics,5,dance and step side to side,7,0.2560697365219101
+native_c01,physics,5,dance and step side to side,8,0.19506799077152762
+native_c01,physics,5,dance and step side to side,9,0.10532685652857322
+native_c01,physics,5,dance and step side to side,10,0.28597599253217715
+native_c01,physics,5,dance and step side to side,11,0.20352511400314804
+native_c01,physics,5,dance and step side to side,12,0.1689657761337583
+native_c01,physics,5,dance and step side to side,13,0.12731861539465894
+native_c01,physics,5,dance and step side to side,14,0.16994018355567356
+native_c01,physics,5,dance and step side to side,15,0.20069184356251363
+native_c01,physics,5,dance and step side to side,16,0.1896041323044844
+native_c01,physics,5,dance and step side to side,17,0.1915980549475522
+native_c01,physics,5,dance and step side to side,18,0.3242465549880512
+native_c01,physics,5,dance and step side to side,19,0.31614345239490105
+native_c01,physics,5,dance and step side to side,20,0.5550265858184148
+native_c01,physics,5,dance and step side to side,21,0.5668030705038551
+native_c01,control,6,walk backwards,1,0.06804562484758153
+native_c01,control,6,walk backwards,2,0.0528776258775802
+native_c01,control,6,walk backwards,3,0.05310833916819381
+native_c01,control,6,walk backwards,4,0.30929479128597787
+native_c01,control,6,walk backwards,5,0.23561634668644152
+native_c01,control,6,walk backwards,6,0.08991164691807287
+native_c01,control,6,walk backwards,7,0.4125920879775513
+native_c01,control,6,walk backwards,8,0.3625111598539678
+native_c01,control,6,walk backwards,9,0.1059613280923881
+native_c01,control,6,walk backwards,10,0.4308094035929269
+native_c01,control,6,walk backwards,11,0.42168165187590195
+native_c01,control,6,walk backwards,12,0.15203511910977732
+native_c01,control,6,walk backwards,13,0.1343310450135352
+native_c01,control,6,walk backwards,14,0.16069944603139083
+native_c01,control,6,walk backwards,15,0.2160142834344784
+native_c01,control,6,walk backwards,16,0.21287370911520967
+native_c01,control,6,walk backwards,17,0.24809670516747886
+native_c01,control,6,walk backwards,18,0.3593134438892736
+native_c01,control,6,walk backwards,19,0.28676637093382157
+native_c01,control,6,walk backwards,20,0.5698738684465592
+native_c01,control,6,walk backwards,21,0.4592360305423478
+native_c01,physics,6,walk backwards,1,0.032336070788589244
+native_c01,physics,6,walk backwards,2,0.026265436387136354
+native_c01,physics,6,walk backwards,3,0.02569680273333201
+native_c01,physics,6,walk backwards,4,0.19490712688563022
+native_c01,physics,6,walk backwards,5,0.17940281490599208
+native_c01,physics,6,walk backwards,6,0.059357697968344204
+native_c01,physics,6,walk backwards,7,0.2421495241379256
+native_c01,physics,6,walk backwards,8,0.1964399007662266
+native_c01,physics,6,walk backwards,9,0.07129953194958225
+native_c01,physics,6,walk backwards,10,0.2713134934306661
+native_c01,physics,6,walk backwards,11,0.2068033178933814
+native_c01,physics,6,walk backwards,12,0.12295948973677226
+native_c01,physics,6,walk backwards,13,0.09726443796661295
+native_c01,physics,6,walk backwards,14,0.10666480578374399
+native_c01,physics,6,walk backwards,15,0.16181005400098494
+native_c01,physics,6,walk backwards,16,0.137154769778736
+native_c01,physics,6,walk backwards,17,0.16529543836436658
+native_c01,physics,6,walk backwards,18,0.20665810472617424
+native_c01,physics,6,walk backwards,19,0.28226241719552014
+native_c01,physics,6,walk backwards,20,0.35339139415302323
+native_c01,physics,6,walk backwards,21,0.4128403863957121
+native_c01,control,7,slide sideways,1,0.06711910195810776
+native_c01,control,7,slide sideways,2,0.07132535777087966
+native_c01,control,7,slide sideways,3,0.05438392699558236
+native_c01,control,7,slide sideways,4,0.23215409687401037
+native_c01,control,7,slide sideways,5,0.28129677772972583
+native_c01,control,7,slide sideways,6,0.13102071156318612
+native_c01,control,7,slide sideways,7,0.4127032752518724
+native_c01,control,7,slide sideways,8,0.4834702774174411
+native_c01,control,7,slide sideways,9,0.1361636667686506
+native_c01,control,7,slide sideways,10,0.42639756528224243
+native_c01,control,7,slide sideways,11,0.48926494485276945
+native_c01,control,7,slide sideways,12,0.21111326228295607
+native_c01,control,7,slide sideways,13,0.21669885439600547
+native_c01,control,7,slide sideways,14,0.1726569908367087
+native_c01,control,7,slide sideways,15,0.26838796953387395
+native_c01,control,7,slide sideways,16,0.26810716456855704
+native_c01,control,7,slide sideways,17,0.23206343968198018
+native_c01,control,7,slide sideways,18,0.2840283768622979
+native_c01,control,7,slide sideways,19,0.3119218546380867
+native_c01,control,7,slide sideways,20,0.44632140110202695
+native_c01,control,7,slide sideways,21,0.4068354409578219
+native_c01,physics,7,slide sideways,1,0.051947365318782524
+native_c01,physics,7,slide sideways,2,0.03249516234719294
+native_c01,physics,7,slide sideways,3,0.04407586123201553
+native_c01,physics,7,slide sideways,4,0.18049219796728674
+native_c01,physics,7,slide sideways,5,0.23227913471187991
+native_c01,physics,7,slide sideways,6,0.06329693924909784
+native_c01,physics,7,slide sideways,7,0.231318669117164
+native_c01,physics,7,slide sideways,8,0.2779502607267636
+native_c01,physics,7,slide sideways,9,0.07460881118581941
+native_c01,physics,7,slide sideways,10,0.2510418525178448
+native_c01,physics,7,slide sideways,11,0.29531781355914877
+native_c01,physics,7,slide sideways,12,0.1337918867295791
+native_c01,physics,7,slide sideways,13,0.08602098229770162
+native_c01,physics,7,slide sideways,14,0.12313806425582875
+native_c01,physics,7,slide sideways,15,0.1798547632620289
+native_c01,physics,7,slide sideways,16,0.14493741868800986
+native_c01,physics,7,slide sideways,17,0.18771393155592558
+native_c01,physics,7,slide sideways,18,0.305518295923613
+native_c01,physics,7,slide sideways,19,0.34026699881131356
+native_c01,physics,7,slide sideways,20,0.519482595401866
+native_c01,physics,7,slide sideways,21,0.632870655226218

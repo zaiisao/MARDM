@@ -9,6 +9,8 @@ This audit combines two distinct studies already run on frozen outputs:
 1. The paired Native, CAWD and Motion67 **autoencoder reconstruction** audit at 1k/2k/5k/10k over 128 primary and 45 secondary clips. Its full methods, absolute metrics, paired source bootstrap intervals, stratifications and limitations are in [`motion67_ae/DETAILED_OFFLINE_REPORT.md`](../motion67_ae/DETAILED_OFFLINE_REPORT.md).
 2. The historical Native **MARDM physical-likelihood training** experiment, and the current Intrinsic Motion67 MARDM campaign through its saved 1k panels. Full source reports are [`human-rewrite-gradient-conflict/results/REPORT.md`](../human-rewrite-gradient-conflict/results/REPORT.md) and [`REPORT.md`](REPORT.md).
 
+The requested diffusion-generated-motion decomposition is now available in [`GENERATED_MOTION_AUDIT.md`](GENERATED_MOTION_AUDIT.md). It measures the saved native and intrinsic update-1,000 control/physics world arrays directly and includes synchronized generated A/B videos. That new analysis should be used for claims about whether diffusion-generated velocity reductions are smoothing or motion loss; the AE-only videos later in this file do not answer that question.
+
 There is no matched CAWD MARDM diffusion training arm in these artifacts. CAWD is included in the matched AE audit. Therefore the AE comparison cannot be treated as a CAWD diffusion result, and the physics-training comparison cannot isolate representation effects across three otherwise identical denoisers.
 
 ## Autoencoder comparison: Motion67 versus Native and CAWD
