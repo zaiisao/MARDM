@@ -1,0 +1,207 @@
+{
+  "48k EMA": {
+    "n256": {
+      "fid_dev_diagnostic": 0.8101287376754982,
+      "r_precision_top1_top2_top3": [
+        0.76953125,
+        0.953125,
+        0.98046875
+      ],
+      "matching_distance": 3.0541075107175857,
+      "diversity": 9.326410293579102,
+      "clip_alignment": 0.6559913508390309
+    },
+    "n768_extension": {
+      "fid_dev_diagnostic": 0.6918398263097174,
+      "r_precision_top1_top2_top3": [
+        0.7252604166666666,
+        0.89453125,
+        0.94921875
+      ],
+      "matching_distance": 3.478584604958693,
+      "diversity": 10.038509368896484,
+      "clip_alignment": 0.6278395770738522
+    },
+    "protocol": {
+      "generation_seconds_total": 1850.9989838509937,
+      "generation_seconds_per_batch": 19.281239415114516,
+      "generation_seconds_per_item": 2.4101549268893145,
+      "ae_decode_seconds_total": 1.381179834021168,
+      "ae_decode_seconds_per_batch": 0.014387289937720501,
+      "evaluator_embedding_seconds_total": 3.198509824989742,
+      "evaluator_embedding_seconds_per_batch": 0.03331781067697648,
+      "gpu_peak_allocated_bytes": 2109678592,
+      "gpu_peak_reserved_bytes": 2638217216,
+      "cuda_device": "NVIDIA RTX A6000",
+      "batch_size": 8,
+      "ddim_steps": 18,
+      "cfg": 4.5,
+      "temperature": 1.0,
+      "multimodality": "disabled"
+    }
+  },
+  "A control": {
+    "n256": {
+      "fid_dev_diagnostic": 1.2048545975920035,
+      "r_precision_top1_top2_top3": [
+        0.7734375,
+        0.92578125,
+        0.95703125
+      ],
+      "matching_distance": 3.1417022065725178,
+      "diversity": 9.076953887939453,
+      "clip_alignment": 0.6631878433545353
+    },
+    "n768_extension": {
+      "fid_dev_diagnostic": 1.0889949618175336,
+      "r_precision_top1_top2_top3": [
+        0.6953125,
+        0.8802083333333334,
+        0.9440104166666666
+      ],
+      "matching_distance": 3.4687347672879696,
+      "diversity": 9.996671676635742,
+      "clip_alignment": 0.6306165267402927
+    },
+    "protocol": {
+      "generation_seconds_total": 1483.9059640650012,
+      "generation_seconds_per_batch": 15.457353792343762,
+      "generation_seconds_per_item": 1.9321692240429702,
+      "ae_decode_seconds_total": 0.881850586978544,
+      "ae_decode_seconds_per_batch": 0.009185943614359834,
+      "evaluator_embedding_seconds_total": 2.6295221250002214,
+      "evaluator_embedding_seconds_per_batch": 0.027390855468752306,
+      "gpu_peak_allocated_bytes": 2109678592,
+      "gpu_peak_reserved_bytes": 2638217216,
+      "cuda_device": "NVIDIA RTX A6000",
+      "batch_size": 8,
+      "ddim_steps": 18,
+      "cfg": 4.5,
+      "temperature": 1.0,
+      "multimodality": "disabled"
+    }
+  },
+  "B r=0.1": {
+    "n256": {
+      "fid_dev_diagnostic": 1.1954624613076845,
+      "r_precision_top1_top2_top3": [
+        0.7578125,
+        0.921875,
+        0.95703125
+      ],
+      "matching_distance": 3.2287251073867083,
+      "diversity": 9.365365028381348,
+      "clip_alignment": 0.660063075600192
+    },
+    "n768_extension": {
+      "fid_dev_diagnostic": 1.2174559472143187,
+      "r_precision_top1_top2_top3": [
+        0.7096354166666666,
+        0.8893229166666666,
+        0.9544270833333334
+      ],
+      "matching_distance": 3.477575575311979,
+      "diversity": 10.03141975402832,
+      "clip_alignment": 0.6327226956685384
+    },
+    "protocol": {
+      "generation_seconds_total": 1697.754071420004,
+      "generation_seconds_per_batch": 17.684938243958374,
+      "generation_seconds_per_item": 2.2106172804947968,
+      "ae_decode_seconds_total": 0.3483642730061547,
+      "ae_decode_seconds_per_batch": 0.003628794510480778,
+      "evaluator_embedding_seconds_total": 2.944136635011091,
+      "evaluator_embedding_seconds_per_batch": 0.0306680899480322,
+      "gpu_peak_allocated_bytes": 2109678592,
+      "gpu_peak_reserved_bytes": 2638217216,
+      "cuda_device": "NVIDIA RTX A6000",
+      "batch_size": 8,
+      "ddim_steps": 18,
+      "cfg": 4.5,
+      "temperature": 1.0,
+      "multimodality": "disabled"
+    }
+  },
+  "C r=0.3": {
+    "n256": {
+      "fid_dev_diagnostic": 1.5010608782377801,
+      "r_precision_top1_top2_top3": [
+        0.75390625,
+        0.88671875,
+        0.94921875
+      ],
+      "matching_distance": 3.2524284468963742,
+      "diversity": 9.473464012145996,
+      "clip_alignment": 0.6576126127692987
+    },
+    "n768_extension": {
+      "fid_dev_diagnostic": 1.4919670852686409,
+      "r_precision_top1_top2_top3": [
+        0.71875,
+        0.8802083333333334,
+        0.9440104166666666
+      ],
+      "matching_distance": 3.478965940574805,
+      "diversity": 10.032509803771973,
+      "clip_alignment": 0.6319899124403795
+    },
+    "protocol": {
+      "generation_seconds_total": 1798.138194069994,
+      "generation_seconds_per_batch": 18.730606188229103,
+      "generation_seconds_per_item": 2.341325773528638,
+      "ae_decode_seconds_total": 0.43672137299654423,
+      "ae_decode_seconds_per_batch": 0.004549180968714002,
+      "evaluator_embedding_seconds_total": 3.1910894110042136,
+      "evaluator_embedding_seconds_per_batch": 0.033240514697960556,
+      "gpu_peak_allocated_bytes": 2109678592,
+      "gpu_peak_reserved_bytes": 2638217216,
+      "cuda_device": "NVIDIA RTX A6000",
+      "batch_size": 8,
+      "ddim_steps": 18,
+      "cfg": 4.5,
+      "temperature": 1.0,
+      "multimodality": "disabled"
+    }
+  },
+  "D r=1.0": {
+    "n256": {
+      "fid_dev_diagnostic": 2.167396594134601,
+      "r_precision_top1_top2_top3": [
+        0.75390625,
+        0.90234375,
+        0.9609375
+      ],
+      "matching_distance": 3.3328102244995534,
+      "diversity": 9.489179611206055,
+      "clip_alignment": 0.6540456496295519
+    },
+    "n768_extension": {
+      "fid_dev_diagnostic": 2.2360915681417595,
+      "r_precision_top1_top2_top3": [
+        0.7018229166666666,
+        0.8776041666666666,
+        0.9427083333333334
+      ],
+      "matching_distance": 3.590294866512219,
+      "diversity": 9.78360366821289,
+      "clip_alignment": 0.6286405644689997
+    },
+    "protocol": {
+      "generation_seconds_total": 1312.8329046340368,
+      "generation_seconds_per_batch": 13.67534275660455,
+      "generation_seconds_per_item": 1.7094178445755688,
+      "ae_decode_seconds_total": 0.32876214795396663,
+      "ae_decode_seconds_per_batch": 0.0034246057078538192,
+      "evaluator_embedding_seconds_total": 2.334140194012434,
+      "evaluator_embedding_seconds_per_batch": 0.02431396035429619,
+      "gpu_peak_allocated_bytes": 2109678592,
+      "gpu_peak_reserved_bytes": 2638217216,
+      "cuda_device": "NVIDIA RTX A6000",
+      "batch_size": 8,
+      "ddim_steps": 18,
+      "cfg": 4.5,
+      "temperature": 1.0,
+      "multimodality": "disabled"
+    }
+  }
+}

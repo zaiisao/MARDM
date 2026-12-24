@@ -1,0 +1,38 @@
+[
+  {
+    "path": "B_id_M007353.mp4",
+    "arm": "B r=0.1",
+    "motion_id": "M007353",
+    "caption": "a person hopping around and using both of his/her hand to hit the drum like object in a festive way.",
+    "frames": 196,
+    "fps": 20,
+    "views": "shared camera full-body world view and ankle-to-toe detail for GT, A, physics; Y is vertical; fixed ground y=0"
+  },
+  {
+    "path": "B_id_M009433.mp4",
+    "arm": "B r=0.1",
+    "motion_id": "M009433",
+    "caption": "a person walks casually forward.",
+    "frames": 96,
+    "fps": 20,
+    "views": "shared camera full-body world view and ankle-to-toe detail for GT, A, physics; Y is vertical; fixed ground y=0"
+  },
+  {
+    "path": "C_id_M013763.mp4",
+    "arm": "C r=0.3",
+    "motion_id": "M013763",
+    "caption": "a figure walks forward calmly",
+    "frames": 88,
+    "fps": 20,
+    "views": "shared camera full-body world view and ankle-to-toe detail for GT, A, physics; Y is vertical; fixed ground y=0"
+  },
+  {
+    "path": "D_id_M012187.mp4",
+    "arm": "D r=1.0",
+    "motion_id": "M012187",
+    "caption": "the person is doing the salsa dance.",
+    "frames": 196,
+    "fps": 20,
+    "views": "shared camera full-body world view and ankle-to-toe detail for GT, A, physics; Y is vertical; fixed ground y=0"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "source": "saved diffusion-generated normalized RIC arrays from recovery closeout; decoded with matching 67D HumanML3D Mean/Std and recover_from_ric",
+  "arms": {
+    "48k EMA": "xstart_48k_ema",
+    "A control": "z0u_A_control",
+    "B r=0.1": "z0u_B_r0.1",
+    "C r=0.3": "z0u_C_r0.3",
+    "D r=1.0": "z0u_D_r1.0"
+  },
+  "panel_n": 1024,
+  "alignment": "all arm motion_ids and lengths verified against same 1024 validation reference panel; 256 base + 768 extension concatenated; duplicate motion IDs retained as duplicated caption records",
+  "dt_s": 0.05,
+  "contact_mask": "paired GT toe height <=0.08m and horizontal toe speed <=0.20m/s; same mask applied to all outputs; reference phase need not match generated phase",
+  "bootstrap": "5000 paired cluster resamples over unique motion IDs, preserving duplicated panel rows within cluster; RNG seed 3407",
+  "quality_note": "existing dev diagnostic FID/R-Precision/matching-distance/diversity/CLIP profiles retained; CFG4.5, DDIM18; not recomputed",
+  "normalization_files": {
+    "Mean.npy": "/tmp/physmard-gradient-audit/data/HumanML3D/Mean.npy",
+    "Std.npy": "/tmp/physmard-gradient-audit/data/HumanML3D/Std.npy"
+  },
+  "inputs": {
+    "48k EMA": [
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/xstart_48k_ema/generated_dev_panel_256.npz",
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/xstart_48k_ema/generated_dev_panel_1024_extension_from_256.npz"
+    ],
+    "A control": [
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_A_control/generated_dev_panel_256.npz",
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_A_control/generated_dev_panel_1024_extension_from_256.npz"
+    ],
+    "B r=0.1": [
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_B_r0.1/generated_dev_panel_256.npz",
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_B_r0.1/generated_dev_panel_1024_extension_from_256.npz"
+    ],
+    "C r=0.3": [
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_C_r0.3/generated_dev_panel_256.npz",
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_C_r0.3/generated_dev_panel_1024_extension_from_256.npz"
+    ],
+    "D r=1.0": [
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_D_r1.0/generated_dev_panel_256.npz",
+      "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/z0u_D_r1.0/generated_dev_panel_1024_extension_from_256.npz"
+    ]
+  }
+}
