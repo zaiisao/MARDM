@@ -24,6 +24,7 @@ The separate S7/PIDM-related items located in that snapshot are:
 
 - S7 direct-x0 reports and 200-case timestep gradient records under `fatcat_import/data/ssd0/jaehoon/physmard_recovery/direct_z0_20261125/results/s7_direct_x0/` and `s7_direct_x0_1200/`.
 - Their evaluated 1,200-update direct-x0 base checkpoint is `.../checkpoints/t2m/direct_x0_base_1200/model/stage_001200.tar` (4.69 GB). The report describes a timestep-gradient diagnostic, not a trained Nov 21–22 z0u A/B/C/D generator.
+- The S7 300-update analysis/report is present, but a matching 300-update generator checkpoint was not found in the recovered checkpoint inventory.
 - Separate direct-x0 1,200-update ablation checkpoints are present under `.../results/ablation_direct_x0_1200/checkpoints/seed3407/` (A reused, C coupled, and E data-only, among other seeds/arms).
 - A `PIDM_J3_EMA` generated 256-panel file exists in `evaluation_assets/dev_generated/`, but a matching checkpoint is not included in this recovered snapshot. It is not treated as the mature direct-x0 checkpoint.
 
