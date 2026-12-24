@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This is an interim research report. The matched four-arm experiment is still running on the research server under `/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4`. Large model/optimizer checkpoints remain on that server and are intentionally not in Git. This branch does not modify the production pipeline.
+This campaign was interrupted at the user's request after publishing the 1,000-step results. The last complete checkpoints and all logs/arrays remain on the research server under `/disk2/janine/sogang_intrinsic_physics_overnight_20261224/runs_v4`; see [`INTERRUPTION_REPORT.md`](INTERRUPTION_REPORT.md) for checkpoint and log-tail steps. The retrospective cross-representation interpretation is in [`RETROSPECTIVE_AUDIT.md`](RETROSPECTIVE_AUDIT.md). Large model/optimizer checkpoints remain on the server and are intentionally not in Git. This branch does not modify the production pipeline.
 
 Sources: intrinsic representation and AE from `research/motion67-intrinsic-ae@8aa2e1f`; historical matched training design from `research/human-rewrite-gradient-conflict@96993b5`. AE checkpoint SHA-256 is `07db6c29a90b9868450aeaed4164f74e623e62b312c1eaa2f9babb436b04dbf2`. Diffusion initial generator hash is `e2b5ee457843d32af2929080557b4179606e6bbbb49376122eacdb512180a9d7`. All arms use seed 3407, batch 64, same first-update inputs and independent A6000 GPUs. The three physics arms matched data, indices and timestep hashes through the shared update-100 checkpoint; update-100 generation contact states and geometry also match exactly.
 
@@ -52,19 +52,19 @@ The c=0.0001 arm stopped during backward at update 241. The first reported inval
 
 ## Training and audit status
 
-All four arms reached update 100. Control, c=0.001 and c=0.01 reached updates 250 and 500. Physics training took about 2,150 seconds per arm to reach update 100 and about 2 hours 50 minutes to reach update 500. Runs resumed from saved update-100 optimizer/EMA checkpoints after an evaluation-only gradient audit error. c=0.0001 then failed in decoder backward at update 241 as documented above; c=0.001 and c=0.01 remain active past update 500. Control also remains active. Checkpoint metrics and gradients are in `results/update100/`, `results/update250/` and `results/update500/`.
+All four arms reached update 100. Control, c=0.001 and c=0.01 reached updates 250, 500 and 1,000; the control also reached 2,000. Physics training took about 2,150 seconds per arm to reach update 100 and about 2 hours 50 minutes to reach update 500. c=0.0001 failed in decoder backward at update 241 as documented above. The remaining active workers were later stopped at the user's request; see `INTERRUPTION_REPORT.md`. Checkpoint metrics and gradients are in the corresponding `results/update*/` directories.
 
 The gradient-audit script had an autograd query error at update 100; those audits were not recovered. Update-250 audits succeeded for control, c=0.001 and c=0.01. No update-250 audit exists for c=0.0001. The recurrent decoder failure at update 241 confirms that the numerical instability class is still present for at least one arm.
 
 ## Current interpretation
 
-**Observed:** intrinsic Motion67 does not eliminate the physical-likelihood movement-suppression failure. At update 250 c=0.001 yielded a small slip reduction with slight swing loss and stable root travel, but substantial penetration. By update 500 both c=0.001 and c=0.01 strongly reduced sticking speed together with swing and whole-body movement, and both substantially worsened penetration. c=0.0001 has a reproducible nonfinite decoder-gradient failure. The AE reach audit independently identifies large pelvis-related velocity disagreement on a small outlier set and penetration before final geometric rendering.
+**Observed:** intrinsic Motion67 does not eliminate the physical-likelihood movement-suppression pattern. At update 1,000 c=0.001 sharply reduced sticking together with root, swing and whole-body speeds; c=0.01 preserved most movement but gave only modest sticking improvement and worsened penetration. c=0.0001 has a reproducible nonfinite decoder-gradient failure. The AE reach audit independently identifies large pelvis-related velocity disagreement on a small outlier set and penetration before final geometric rendering. See `RETROSPECTIVE_AUDIT.md` for the distinction between these generated-motion results and the AE reconstruction evidence, where planted-foot gains did not reduce average root or airborne speed.
 
-**Not established:** whether intrinsic representation avoids the native representation’s severe suppression at later training, whether any setting obtains substantial slip reduction while preserving locomotion, whether gradient alignment is improved, and whether numerical instabilities recur. The observed early movement changes cannot distinguish representation limitations from the physical likelihood’s objective or later training dynamics.
+**Not established:** whether later training would change these trade-offs; whether any setting obtains substantial generated-motion slip reduction while preserving locomotion; whether gradient alignment is improved; or whether reduced generated velocity is desirable smoothing versus semantic motion loss. The available evidence cannot isolate representation effects from the physical objective and training dynamics.
 
 ## Next steps
 
-Continue the c=0.001 and c=0.01 runs through 1k, 2k and 5k as throughput allows; preserve and publish each checkpoint and panel. The c=0.0001 deterministic replay is complete and the failure tensors are captured. Rerun update-100 gradient diagnostics if practical. Add ground-truth rows to matched renders and compare later results directly with the historical native PIDM outcomes. No production changes are planned.
+Training is stopped. The latest complete saved states are control update 2,000, c=0.001 update 1,000, c=0.01 update 1,000 and c=0.0001 update 100. The c=0.0001 deterministic replay and failure capture are complete. Ground truth/native/CAWD/Motion67 synchronized A/B visuals already exist for the retrospective AE comparison and are linked from `RETROSPECTIVE_AUDIT.md`. No production changes were made.
 
 ## Matched diffusion, update 1,000
 
