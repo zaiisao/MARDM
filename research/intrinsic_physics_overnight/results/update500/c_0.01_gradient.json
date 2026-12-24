@@ -1,0 +1,382 @@
+[
+  {
+    "batch": 0,
+    "source_indices": [
+      1009,
+      715,
+      411,
+      460,
+      766,
+      1416,
+      83,
+      706
+    ],
+    "batch_sha256": "e12b1a5f6d6d130f0c3601284338be3a9cbcbf166afdd9a54ec62b5eaae30c21",
+    "timesteps": [
+      [
+        41,
+        6,
+        43,
+        22,
+        23,
+        3,
+        0,
+        39
+      ],
+      [
+        31,
+        5,
+        38,
+        48,
+        19,
+        31,
+        32,
+        23
+      ],
+      [
+        17,
+        32,
+        13,
+        47,
+        42,
+        5,
+        15,
+        32
+      ],
+      [
+        35,
+        39,
+        42,
+        35,
+        13,
+        19,
+        25,
+        19
+      ]
+    ],
+    "reconstruction": 253110.21875,
+    "physical": -1282.74267578125,
+    "components": {
+      "height": -573.256103515625,
+      "pitch": -2.1826367378234863,
+      "velocity": -86.43251037597656,
+      "penetration": -620.8715209960938
+    },
+    "reconstruction_gradient_norm": 11321985.580887938,
+    "physical_gradient_norm": 59936.26075341721,
+    "cosine": 0.19147252950304836,
+    "predicted_clean_latent_reconstruction_gradient_norm": null,
+    "predicted_clean_latent_physics_gradient_norm": 195.26699829101562,
+    "decoded_world_component_gradient_norms": {
+      "height": 180.9314422607422,
+      "pitch": 657.205810546875,
+      "velocity": 5290.9912109375,
+      "penetration": 339.2215576171875
+    },
+    "timestep_bin_gradient_norms": [],
+    "generator_group_gradient_norms": {
+      "DiffMLPs": {
+        "reconstruction": 11321446.679322414,
+        "physics": 59935.72474003035,
+        "cosine": 0.1914454648857425
+      },
+      "MARTransformer": {
+        "reconstruction": 76274.44373377608,
+        "physics": 161.24276408631252,
+        "cosine": 0.8698864379577183
+      },
+      "other": {
+        "reconstruction": 79904.88299847514,
+        "physics": 195.58568445566067,
+        "cosine": 0.9606271992617484
+      }
+    },
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.01
+  },
+  {
+    "batch": 1,
+    "source_indices": [
+      750,
+      1004,
+      260,
+      80,
+      472,
+      155,
+      143,
+      1093
+    ],
+    "batch_sha256": "db58700feb9d0855a94193f3291440020dc99ddee85a46e89856e9fb82db696d",
+    "timesteps": [
+      [
+        20,
+        3,
+        13,
+        32,
+        35,
+        28,
+        16,
+        0
+      ],
+      [
+        23,
+        41,
+        38,
+        5,
+        0,
+        44,
+        29,
+        39
+      ],
+      [
+        48,
+        6,
+        47,
+        4,
+        38,
+        14,
+        35,
+        21
+      ],
+      [
+        48,
+        30,
+        22,
+        22,
+        19,
+        15,
+        29,
+        43
+      ]
+    ],
+    "reconstruction": 767328.0,
+    "physical": -709.6529541015625,
+    "components": {
+      "height": -405.8314208984375,
+      "pitch": 28.747425079345703,
+      "velocity": 92.94892883300781,
+      "penetration": -425.5179138183594
+    },
+    "reconstruction_gradient_norm": 16504931.711411478,
+    "physical_gradient_norm": 82649.75872293251,
+    "cosine": 0.09801411234050435,
+    "predicted_clean_latent_reconstruction_gradient_norm": null,
+    "predicted_clean_latent_physics_gradient_norm": 185.87725830078125,
+    "decoded_world_component_gradient_norms": {
+      "height": 289.54534912109375,
+      "pitch": 657.3739013671875,
+      "velocity": 6047.9521484375,
+      "penetration": 534.4242553710938
+    },
+    "timestep_bin_gradient_norms": [],
+    "generator_group_gradient_norms": {
+      "DiffMLPs": {
+        "reconstruction": 16503790.447915714,
+        "physics": 82649.54866424654,
+        "cosine": 0.09803343252713227
+      },
+      "MARTransformer": {
+        "reconstruction": 54201.4101915446,
+        "physics": 142.67798949346837,
+        "cosine": -0.5127336740116676
+      },
+      "other": {
+        "reconstruction": 186370.21429268143,
+        "physics": 119.85635826900437,
+        "cosine": -0.5731664373382388
+      }
+    },
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.01
+  },
+  {
+    "batch": 2,
+    "source_indices": [
+      707,
+      231,
+      143,
+      1460,
+      266,
+      684,
+      960,
+      561
+    ],
+    "batch_sha256": "9cb1c4a243bd57d385defafe3275ece14c27bc88c694c266f501874be63e0625",
+    "timesteps": [
+      [
+        38,
+        19,
+        20,
+        15,
+        27,
+        20,
+        25,
+        5
+      ],
+      [
+        6,
+        3,
+        26,
+        46,
+        15,
+        28,
+        46,
+        47
+      ],
+      [
+        48,
+        33,
+        5,
+        2,
+        4,
+        39,
+        21,
+        40
+      ],
+      [
+        41,
+        15,
+        40,
+        6,
+        15,
+        4,
+        8,
+        7
+      ]
+    ],
+    "reconstruction": 119478.890625,
+    "physical": -1235.06298828125,
+    "components": {
+      "height": -466.06512451171875,
+      "pitch": -73.66858673095703,
+      "velocity": -209.21144104003906,
+      "penetration": -486.117919921875
+    },
+    "reconstruction_gradient_norm": 1501156.6059698842,
+    "physical_gradient_norm": 71449.4373119569,
+    "cosine": 0.06128326161946054,
+    "predicted_clean_latent_reconstruction_gradient_norm": null,
+    "predicted_clean_latent_physics_gradient_norm": 101.09683227539062,
+    "decoded_world_component_gradient_norms": {
+      "height": 138.9341583251953,
+      "pitch": 266.80633544921875,
+      "velocity": 2604.435546875,
+      "penetration": 255.8709259033203
+    },
+    "timestep_bin_gradient_norms": [],
+    "generator_group_gradient_norms": {
+      "DiffMLPs": {
+        "reconstruction": 1499914.0734785802,
+        "physics": 71449.0601318081,
+        "cosine": 0.06132217931620005
+      },
+      "MARTransformer": {
+        "reconstruction": 33325.27014766048,
+        "physics": 215.26486381651708,
+        "cosine": 0.1749246174143655
+      },
+      "other": {
+        "reconstruction": 51169.856336519064,
+        "physics": 86.94547104099094,
+        "cosine": 0.011174068177000071
+      }
+    },
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.01
+  },
+  {
+    "batch": 3,
+    "source_indices": [
+      1489,
+      588,
+      449,
+      655,
+      623,
+      897,
+      432,
+      387
+    ],
+    "batch_sha256": "338fcb0852141ae906a1daf154e8c305aaea5db9188d931daad16e8e50bf3631",
+    "timesteps": [
+      [
+        8,
+        9,
+        7,
+        22,
+        0,
+        14,
+        23,
+        0
+      ],
+      [
+        29,
+        33,
+        19,
+        20,
+        1,
+        0,
+        23,
+        44
+      ],
+      [
+        10,
+        14,
+        47,
+        46,
+        34,
+        38,
+        2,
+        24
+      ],
+      [
+        46,
+        48,
+        46,
+        2,
+        16,
+        35,
+        7,
+        17
+      ]
+    ],
+    "reconstruction": 776406.375,
+    "physical": -951.7406616210938,
+    "components": {
+      "height": -333.9039306640625,
+      "pitch": -74.91465759277344,
+      "velocity": -56.50750732421875,
+      "penetration": -486.41455078125
+    },
+    "reconstruction_gradient_norm": 20173776.9612512,
+    "physical_gradient_norm": 127327.47019880175,
+    "cosine": 0.12100574826472951,
+    "predicted_clean_latent_reconstruction_gradient_norm": null,
+    "predicted_clean_latent_physics_gradient_norm": 266.6357421875,
+    "decoded_world_component_gradient_norms": {
+      "height": 689.463134765625,
+      "pitch": 621.9737548828125,
+      "velocity": 10887.27734375,
+      "penetration": 738.515380859375
+    },
+    "timestep_bin_gradient_norms": [],
+    "generator_group_gradient_norms": {
+      "DiffMLPs": {
+        "reconstruction": 20173410.521333348,
+        "physics": 127327.2244820618,
+        "cosine": 0.12100612845932475
+      },
+      "MARTransformer": {
+        "reconstruction": 74090.9754875717,
+        "physics": 199.62471848158475,
+        "cosine": -0.29078665017791594
+      },
+      "other": {
+        "reconstruction": 96412.38207823723,
+        "physics": 150.74114620089296,
+        "cosine": 0.6584844007827612
+      }
+    },
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.01
+  }
+]
