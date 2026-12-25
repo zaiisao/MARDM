@@ -165,7 +165,7 @@ def generate(model,ae,prior,mean,std,step,device,out):
             for start,end in zip(np.flatnonzero(edges==1),np.flatnonzero(edges==-1)):
                 disp=vel[side,start:end][:,[0,2]].sum(0)/20
                 stick_runs.append(float(disp.norm()*100))
-        toevel=torch.diff(w[:,[7,8,10,11]],dim=0)*20
+        toevel=torch.diff(w[:,[7,8,10,11]],dim=0).permute(1,0,2)*20
         airmask=torch.cat([swing,swing],dim=0)
         rel=w-w[:,0:1]
         relvel=torch.diff(rel,dim=0)*20
