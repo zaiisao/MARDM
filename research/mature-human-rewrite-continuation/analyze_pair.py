@@ -14,6 +14,8 @@ METRICS=['sticking_cm_s','sticking_interval_mean_net_cm','sticking_high_frequenc
          'root_displacement_m','root_travel_m','root_speed_m_s','sustained_root_speed_m_s',
          'high_frequency_root_velocity_rms_m_s','joint_speed_m_s','root_relative_joint_speed_m_s',
          'root_relative_joint_rom_m','swing_speed_m_s','jerk_m_s3','bone_length_sd_m']
+REFERENCE_PROMPTS={0:'walking',1:'running',4:'jumping',5:'dancing',8:'stationary'}
+REFERENCE_METRICS=['root_speed_m_s','root_relative_joint_speed_m_s','root_relative_joint_rom_m']
 
 def mean_defined(rows,key):
     v=[x[key] for x in rows if x.get(key) is not None and np.isfinite(x[key])]
@@ -29,7 +31,8 @@ def main():
     for i in range(common):
         for key in ('step','indices_sha256','data_sha256','timestep_sha256'):
             if logs[0][i][key]!=logs[1][i][key]:raise RuntimeError(f'RNG/data mismatch at row {i}: {key}')
-    done=[];rows=[];paired=[];aggregates={}
+    done=[];rows=[];paired=[];reference_rows=[];aggregates={}
+    reference=json.loads((a.out/'ground_truth_distribution.json').read_text())['caption_keyword_groups']
     for step in STEPS:
         if not all((a.root/arm/f'metrics_{step:04d}.json').exists() for arm in arms):continue
         arrays={};metrics={}
@@ -49,6 +52,13 @@ def main():
                 r['jerk_m_s3']=float(np.linalg.norm(np.diff(w,n=3,axis=0)*8000,axis=-1).mean()) if len(w)>3 else None
                 r['bone_length_sd_m']=float(lengths_b.std(axis=0).mean())
                 rows.append(dict(step=step,arm=arm,prompt_index=i,**r))
+                if i in REFERENCE_PROMPTS:
+                    group=REFERENCE_PROMPTS[i]
+                    for metric in REFERENCE_METRICS:
+                        reference_rows.append(dict(step=step,arm=arm,prompt=r['prompt'],
+                            reference_group=group,metric=metric,generated_value=r[metric],
+                            gt_n=reference[group][metric]['n'],gt_median=reference[group][metric]['median'],
+                            gt_p05=reference[group][metric]['p05'],gt_p95=reference[group][metric]['p95']))
         aggregates[step]={}
         for arm in arms:aggregates[step][arm]={k:mean_defined(metrics[arm],k) for k in METRICS}
         for key in METRICS:
@@ -65,6 +75,9 @@ def main():
         if data:
             with (a.out/f'{name}.csv').open('w',newline='') as f:
                 w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
+    if reference_rows:
+        with (a.out/'action_reference_comparison.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(reference_rows[0]));w.writeheader();w.writerows(reference_rows)
     out=dict(initial_sha256=configs[0]['init_sha256'],matched_updates=common,completed_generation_steps=done,
              contact_states_and_geometry_equal=True,aggregates=aggregates)
     (a.out/'summary.json').write_text(json.dumps(out,indent=2)+'\n')

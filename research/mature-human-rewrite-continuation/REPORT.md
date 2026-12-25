@@ -6,7 +6,7 @@ The isolated branch is based on `research/human-rewrite-gradient-conflict` at `9
 
 The canonical HumanML3D training/AE statistics are used for AE inputs and `physical_nll`. The previously used temporary statistics differ by up to 0.02759 in mean and 0.0007455 in standard deviation. A numeric round-trip through canonical normalized RIC, native RIC, then evaluator normalization is accurate to 4.8e-7. The frozen AE reconstruction on a preflight batch has 3.90% relative RIC RMSE (it is a lossy AE, so this is not a coordinate identity test). A physical-likelihood backward pass gave a finite gradient of norm 19.35 on the zero-initialized physical projection; AE parameters had no gradients.
 
-The project environment sees four RTX A6000s and CUDA 12.1. A and B run on GPUs 0 and 1, while fixed-panel quality evaluation uses GPUs 2 and 3. Both start from identical weights and seed 3407, and all 223 completed training updates checked at this report revision have matching selected-motion, mask/timestep and diffusion RNG hashes. Raw and EMA states plus optimizer state are saved at updates 0, 100, 500, 1,000, 2,000 and 5,000 on `/disk2`; large checkpoint files are intentionally excluded from Git.
+The project environment sees four RTX A6000s and CUDA 12.1. A and B run on GPUs 0 and 1, while fixed-panel quality evaluation uses GPUs 2 and 3. Both start from identical weights and seed 3407, and all 365 completed training updates checked at this report revision have matching selected-motion, mask/timestep and diffusion RNG hashes. Raw and EMA states plus optimizer state are saved at updates 0, 100, 500, 1,000, 2,000 and 5,000 on `/disk2`; large checkpoint files are intentionally excluded from Git.
 
 ## Initial quality (update 0)
 
@@ -30,7 +30,7 @@ At update 100, the physics arm has 1.6% lower sticking speed, 1.2% lower root tr
 
 ## Ground-truth movement context
 
-The held-out HumanML3D test split contains 4,384 motions. Across the split, median root speed is 0.208 m/s (5th–95th percentile 0.013–0.963), median root-relative joint speed is 0.238 m/s (0.052–0.620), and median root-relative joint ROM is 0.296 m (0.077–0.601). Caption-keyword groups provide an action reference: walking median root speed 0.526 m/s, running 0.788 m/s, jumping 0.218 m/s, dancing 0.332 m/s, and stationary 0.113 m/s. The generated prompts are compared to these broad group distributions; the groups are not paired individual mocap examples.
+The held-out HumanML3D test split contains 4,384 motions. Across the split, median root speed is 0.208 m/s (5th–95th percentile 0.013–0.963), median root-relative joint speed is 0.238 m/s (0.052–0.620), and median root-relative joint ROM is 0.296 m (0.077–0.601). Caption-keyword groups provide an action reference: walking median root speed 0.526 m/s, running 0.788 m/s, jumping 0.218 m/s, dancing 0.332 m/s, and stationary 0.113 m/s. Per-prompt generated values against the matching keyword-group median and 5th–95th percentile are in `results/action_reference_comparison.csv`. The generated prompts are compared to these broad group distributions; the groups are not paired individual mocap examples.
 
 ## Matched generated-motion animations
 
