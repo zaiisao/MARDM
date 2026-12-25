@@ -56,5 +56,9 @@
   ],
   "control_diagnostic_c": 0.0001,
   "training_rng": "per-step data and forward seeds; native losses",
-  "source_commit": "19e76cd99910dfba85b8dbc1086fed068a534015"
+  "source_commit": "19e76cd99910dfba85b8dbc1086fed068a534015",
+  "continuation_source_commit": "84cf766",
+  "failure_recovery_checkpoint": "/disk2/janine/mardm_mature_human_rewrite_20261225/physics_c_0.0003890523122530724/failure_preoptimizer_0477.pt",
+  "likelihood_implementation_note": "Mathematically equivalent masked pitch derivative fix: compute asin only on valid flat-sticking/sliding frames; inactive pitch values remain outside the pitch NLL mask. Exact forward component parity and finite gradient verified on the replayed update-477 batch.",
+  "replay_resume_update": 476
 }

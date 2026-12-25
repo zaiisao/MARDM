@@ -1,0 +1,51 @@
+{
+  "original_failure": {
+    "failed_forward_update": 478,
+    "corrupting_optimizer_update": 477,
+    "first_nonfinite_stage": "backward gradient before optimizer step 477",
+    "nonfinite_trainable_parameter_gradients": 160,
+    "component_gradients_before_fix": {
+      "reconstruction": 0,
+      "height": 0,
+      "pitch": 160,
+      "velocity": 0,
+      "penetration": 0
+    },
+    "geometric_cause": "asin(direction_y) was evaluated on an exactly vertical airborne foot (direction_y=-1, state=airborne), although pitch likelihood was masked out for that frame. The inactive asin derivative was undefined and contaminated the masked gradient.",
+    "batch_sha256": "e42d6f1b19f85885cb7e1e7dc88ca2113ba596c11f9bdb246e75e7b8468c7708",
+    "timestep_sha256": "9fce11e0a8f5426d0ca4bb34a35722cf19f81708169ea3fe91017216f853f334"
+  },
+  "fix": "Pass valid flat-contact frames as a pitch mask and replace direction_y with zero before asin on excluded frames. Active flat pitch values and likelihood remain unchanged.",
+  "captured_batch_forward_values_before_and_after_fix": {
+    "reconstruction": -38194.875,
+    "height": -137.0132598876953,
+    "pitch": 194.74105834960938,
+    "velocity": -17.850772857666016,
+    "penetration": -159.96640014648438,
+    "physical_total": -120.08937072753906,
+    "max_absolute_value_difference": 0.0
+  },
+  "post_fix_gradient_norms": {
+    "reconstruction": 115915.2315,
+    "height": 22.2624,
+    "pitch": 55.2674,
+    "velocity": 193.6614,
+    "penetration": 77.3233,
+    "physical_total": 223.2175
+  },
+  "post_fix_nonfinite_parameter_gradient_counts": {
+    "reconstruction": 0,
+    "height": 0,
+    "pitch": 0,
+    "velocity": 0,
+    "penetration": 0,
+    "physical_total": 0
+  },
+  "resume": {
+    "source_checkpoint_update": 476,
+    "pre_update_477_model_ema_optimizer_state_preserved": true,
+    "resumed_update_477_batch_hash_matches_failure_batch": true,
+    "loss_weight_optimizer_and_batch_order_changed": false,
+    "fix_commit": "84cf766"
+  }
+}
