@@ -1,10 +1,11 @@
 {
   "initial_sha256": "dc656d060535e6554969a2e6882b364c021ae385664651f48395c495d3901a7e",
-  "matched_updates": 563,
+  "matched_updates": 1047,
   "completed_generation_steps": [
     0,
     100,
-    500
+    500,
+    1000
   ],
   "contact_states_and_geometry_equal": true,
   "aggregates": {
@@ -126,6 +127,46 @@
         "swing_speed_m_s": 1.0035692283085413,
         "jerk_m_s3": 55.57796181572808,
         "bone_length_sd_m": 0.003042620968901449
+      }
+    },
+    "1000": {
+      "reconstruction": {
+        "sticking_cm_s": 36.62737952338325,
+        "sticking_interval_mean_net_cm": 27.29250752582088,
+        "sticking_high_frequency_velocity_rms_cm_s": 17.104559739430744,
+        "penetration_cm": 0.8108265697956085,
+        "airborne_clearance_cm": 1.3955997281840868,
+        "airborne_ankle_toe_speed_m_s": 1.2411887219973974,
+        "root_displacement_m": 1.4768323368496366,
+        "root_travel_m": 2.3057541930013232,
+        "root_speed_m_s": 0.4039199869665835,
+        "sustained_root_speed_m_s": 0.39761942625045776,
+        "high_frequency_root_velocity_rms_m_s": 0.04556801894472705,
+        "joint_speed_m_s": 0.5466718508137597,
+        "root_relative_joint_speed_m_s": 0.27777084956566495,
+        "root_relative_joint_rom_m": 0.27315406252940494,
+        "swing_speed_m_s": 1.2143780887126923,
+        "jerk_m_s3": 73.20480516221788,
+        "bone_length_sd_m": 0.004324598108521766
+      },
+      "physics_c_0.0003890523122530724": {
+        "sticking_cm_s": 34.60993846257528,
+        "sticking_interval_mean_net_cm": 25.758795920051178,
+        "sticking_high_frequency_velocity_rms_cm_s": 16.174544228447807,
+        "penetration_cm": 0.8746165898111131,
+        "airborne_clearance_cm": 1.0907700530120306,
+        "airborne_ankle_toe_speed_m_s": 1.1338175407477789,
+        "root_displacement_m": 1.3149617123934958,
+        "root_travel_m": 2.212863261500994,
+        "root_speed_m_s": 0.38611549304591286,
+        "sustained_root_speed_m_s": 0.3798030966685878,
+        "high_frequency_root_velocity_rms_m_s": 0.04436849823428525,
+        "joint_speed_m_s": 0.5181772096289529,
+        "root_relative_joint_speed_m_s": 0.261085311571757,
+        "root_relative_joint_rom_m": 0.2664983363615142,
+        "swing_speed_m_s": 1.1056126930883952,
+        "jerk_m_s3": 69.90239800347223,
+        "bone_length_sd_m": 0.004146835650317371
       }
     }
   }

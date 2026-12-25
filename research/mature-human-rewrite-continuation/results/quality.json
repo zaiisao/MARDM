@@ -64,5 +64,27 @@
       "multimodality": 0.0,
       "clip_score": 0.5166891514963936
     }
+  },
+  "1000": {
+    "reconstruction": {
+      "fid": 1.1454776105164228,
+      "diversity": 8.574935913085938,
+      "r_precision_top1": 0.3125,
+      "r_precision_top2": 0.5078125,
+      "r_precision_top3": 0.59375,
+      "matching_score": 4.421899139881134,
+      "multimodality": 0.0,
+      "clip_score": 0.5179576788432314
+    },
+    "physics_c_0.0003890523122530724": {
+      "fid": 1.1676128699418058,
+      "diversity": 8.55196762084961,
+      "r_precision_top1": 0.30859375,
+      "r_precision_top2": 0.50390625,
+      "r_precision_top3": 0.59375,
+      "matching_score": 4.418871134519577,
+      "multimodality": 0.0,
+      "clip_score": 0.5184242481882393
+    }
   }
 }
