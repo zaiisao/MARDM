@@ -1,0 +1,33 @@
+# Mature initialization continuation: interim report
+
+## Setup and checks
+
+The isolated branch is based on `research/human-rewrite-gradient-conflict` at `96993b5`. The recovered `z0u_A_control/model/latest.tar` is the reconstruction-only EMA at update 12,000. The new optional initialization path checks tensor names and shapes before copying all 160 common non-CLIP tensors. It permits exactly seven source-only `contact_adapter.*` tensors and one target-only current `DiffMLPs.net.physical_embed.weight`; that current projection is set to zero before EMA is copied. There are no shape mismatches. The current implementation’s direct-x0 VLB, physical likelihood, posterior/prior separation, conditioning, masks and gradient path were left intact.
+
+The canonical HumanML3D training/AE statistics are used for AE inputs and `physical_nll`. The previously used temporary statistics differ by up to 0.02759 in mean and 0.0007455 in standard deviation. A numeric round-trip through canonical normalized RIC, native RIC, then evaluator normalization is accurate to 4.8e-7. The frozen AE reconstruction on a preflight batch has 3.90% relative RIC RMSE (it is a lossy AE, so this is not a coordinate identity test). A physical-likelihood backward pass gave a finite gradient of norm 19.35 on the zero-initialized physical projection; AE parameters had no gradients.
+
+The project environment sees four RTX A6000s and CUDA 12.1. A and B run on GPUs 0 and 1, while fixed-panel quality evaluation uses GPUs 2 and 3. Both start from identical weights and seed 3407, and the first 125 training updates currently have matching selected motion, mask/timestep and diffusion RNG hashes. Raw and EMA states plus optimizer state are saved at updates 0, 100, 500, 1,000, 2,000 and 5,000 on `/disk2`; large checkpoint files are intentionally excluded from Git.
+
+## Initial quality (update 0)
+
+The existing evaluator scored the same 256 length-stratified HumanML3D test motions with CFG 1, 18 MAR iterations and 50 DDPM steps. Reconstruction-only and physics arms are bit-identical at initialization:
+
+| Metric | A and B |
+|---|---:|
+| FID | 1.2515 |
+| Diversity | 8.5471 |
+| R-Precision top 1 / 2 / 3 | 0.3086 / 0.4844 / 0.5898 |
+| Matching score | 4.4763 |
+| CLIP score | 0.5166 |
+
+This confirms the transfer retains the same generator output for the two arms under the current inference path. It is not yet a comparison to the historical generator under matched CFG: the historical published panel used a different inference configuration and evaluation panel.
+
+## Early physical panel
+
+The nine paired prompts cover forward walking, running, turning, waving, jumping, dancing, backward walking, lateral sliding and standing still. At update 0 the generated arrays, prior contact states and geometry match exactly. Mean values across the nine motions are: persistent sticking speed 31.26 cm/s, mean net displacement over a sticking interval 22.20 cm, penetration 0.95 cm, airborne ankle/toe speed 1.05 m/s, root travel 1.95 m, root-relative joint speed 0.228 m/s and root-relative joint ROM 0.246 m.
+
+At update 100, the physics arm has 1.6% lower sticking speed, 1.2% lower root travel, 1.3% lower airborne ankle/toe speed, 1.2% lower root-relative joint speed, and 1.2% lower root-relative ROM than A. This is a small early change and does not yet establish useful slip reduction or motion suppression. The paired prompt bootstrap and all later milestones remain in progress. Update-100 quality metrics are pending.
+
+## Current status and next work
+
+Both arms are training without observed numerical failures. Update 100 has been saved and evaluated with the generated-motion audit. The fixed-panel evaluator is queued for all remaining milestones. The completed campaign will add paired confidence intervals, per-prompt results, ground-truth movement distributions, synchronized A/B full-body and ankle-to-toe animations for walk/run/jump/dance/stationary prompts, and conclusions only after update 5,000.

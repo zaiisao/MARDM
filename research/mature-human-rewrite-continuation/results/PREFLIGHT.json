@@ -1,0 +1,27 @@
+{
+  "initializer": "/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_A_control/model/latest.tar",
+  "initializer_sha256": "97dd32760f3ea6a6fc273b973f8f761d627c71112a850b41419b1772760a7503",
+  "initializer_checkpoint_update": 12000,
+  "transferred_non_clip_tensors": 160,
+  "discarded_historical_tensors": [
+    "contact_adapter.geometry.0.weight",
+    "contact_adapter.geometry.0.bias",
+    "contact_adapter.geometry.2.weight",
+    "contact_adapter.geometry.2.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias"
+  ],
+  "zero_initialized_current_tensor": "DiffMLPs.net.physical_embed.weight [1792,68]",
+  "shape_mismatches": 0,
+  "canonical_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "canonical_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "evaluator_roundtrip_max_abs": 4.76837158203125e-7,
+  "canonical_to_native_max_abs": 2.9802322387695312e-8,
+  "physical_likelihood_gradient": {
+    "finite": true,
+    "physical_embed_gradient_norm": 19.34794044494629,
+    "frozen_ae_has_gradients": false
+  },
+  "project_environment": "PhysMARD torch 2.2.0+cu121, CUDA 12.1; four RTX A6000 GPUs visible"
+}

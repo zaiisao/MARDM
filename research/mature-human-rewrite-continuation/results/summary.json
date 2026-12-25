@@ -1,0 +1,91 @@
+{
+  "initial_sha256": "dc656d060535e6554969a2e6882b364c021ae385664651f48395c495d3901a7e",
+  "matched_updates": 125,
+  "completed_generation_steps": [
+    0,
+    100
+  ],
+  "contact_states_and_geometry_equal": true,
+  "aggregates": {
+    "0": {
+      "reconstruction": {
+        "sticking_cm_s": 31.260222805870903,
+        "sticking_interval_mean_net_cm": 22.20294687467064,
+        "sticking_high_frequency_velocity_rms_cm_s": 15.086758507622612,
+        "penetration_cm": 0.9531373282273611,
+        "airborne_clearance_cm": 0.9636560593332563,
+        "airborne_ankle_toe_speed_m_s": 1.051232744540487,
+        "root_displacement_m": 1.4251734928952322,
+        "root_travel_m": 1.9506784892744489,
+        "root_speed_m_s": 0.33774280009998214,
+        "sustained_root_speed_m_s": 0.3320499273637931,
+        "high_frequency_root_velocity_rms_m_s": 0.036863004685276084,
+        "joint_speed_m_s": 0.4819006721178691,
+        "root_relative_joint_speed_m_s": 0.22758406069543627,
+        "root_relative_joint_rom_m": 0.24629826264248955,
+        "swing_speed_m_s": 1.0413876197167806,
+        "jerk_m_s3": 55.253588358561196,
+        "bone_length_sd_m": 0.0027640017991264663
+      },
+      "physics_c_0.0003890523122530724": {
+        "sticking_cm_s": 31.260222805870903,
+        "sticking_interval_mean_net_cm": 22.20294687467064,
+        "sticking_high_frequency_velocity_rms_cm_s": 15.086758507622612,
+        "penetration_cm": 0.9531373282273611,
+        "airborne_clearance_cm": 0.9636560593332563,
+        "airborne_ankle_toe_speed_m_s": 1.051232744540487,
+        "root_displacement_m": 1.4251734928952322,
+        "root_travel_m": 1.9506784892744489,
+        "root_speed_m_s": 0.33774280009998214,
+        "sustained_root_speed_m_s": 0.3320499273637931,
+        "high_frequency_root_velocity_rms_m_s": 0.036863004685276084,
+        "joint_speed_m_s": 0.4819006721178691,
+        "root_relative_joint_speed_m_s": 0.22758406069543627,
+        "root_relative_joint_rom_m": 0.24629826264248955,
+        "swing_speed_m_s": 1.0413876197167806,
+        "jerk_m_s3": 55.253588358561196,
+        "bone_length_sd_m": 0.0027640017991264663
+      }
+    },
+    "100": {
+      "reconstruction": {
+        "sticking_cm_s": 31.230720678965252,
+        "sticking_interval_mean_net_cm": 19.791159724025633,
+        "sticking_high_frequency_velocity_rms_cm_s": 15.45458067788018,
+        "penetration_cm": 1.088119003507826,
+        "airborne_clearance_cm": 1.1012552385883672,
+        "airborne_ankle_toe_speed_m_s": 0.9953465738466808,
+        "root_displacement_m": 1.1424197148945596,
+        "root_travel_m": 1.989205809103118,
+        "root_speed_m_s": 0.3416949092513985,
+        "sustained_root_speed_m_s": 0.33543254021141267,
+        "high_frequency_root_velocity_rms_m_s": 0.03621015097532007,
+        "joint_speed_m_s": 0.4721669885847304,
+        "root_relative_joint_speed_m_s": 0.22240004936854044,
+        "root_relative_joint_rom_m": 0.25307801696989274,
+        "swing_speed_m_s": 0.9854100900036948,
+        "jerk_m_s3": 54.115615632798935,
+        "bone_length_sd_m": 0.0026798952862413395
+      },
+      "physics_c_0.0003890523122530724": {
+        "sticking_cm_s": 30.724258104960125,
+        "sticking_interval_mean_net_cm": 19.41939273188695,
+        "sticking_high_frequency_velocity_rms_cm_s": 15.300878630744087,
+        "penetration_cm": 1.0883935425016615,
+        "airborne_clearance_cm": 1.0760197469166346,
+        "airborne_ankle_toe_speed_m_s": 0.9822612191949572,
+        "root_displacement_m": 1.127477070523633,
+        "root_travel_m": 1.9649891240729227,
+        "root_speed_m_s": 0.3378027333981461,
+        "sustained_root_speed_m_s": 0.33155987163384754,
+        "high_frequency_root_velocity_rms_m_s": 0.0358761650406652,
+        "joint_speed_m_s": 0.46669163306554157,
+        "root_relative_joint_speed_m_s": 0.21976636681291792,
+        "root_relative_joint_rom_m": 0.2500140128864182,
+        "swing_speed_m_s": 0.9727832462106433,
+        "jerk_m_s3": 53.55948978000217,
+        "bone_length_sd_m": 0.002636423334479332
+      }
+    }
+  }
+}
