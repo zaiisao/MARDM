@@ -1,0 +1,7 @@
+# Mature pretrained human-rewrite continuation
+
+This research run compares reconstruction-only continuation (A) with the current PIDM physical likelihood (B, `c_pidm=0.0003890523122530724`). Both start from the November `z0u_A_control` reconstruction-only EMA at update 12,000, transfer all 160 matching non-CLIP state tensors, explicitly omit its seven `contact_adapter.*` tensors, and zero the current `DiffMLPs.net.physical_embed.weight` before copying the initial EMA.
+
+The training entry point remains `research/human-rewrite-gradient-conflict/run.py`. Its optional `--init-checkpoint` path is guarded by exact names, counts, and shapes. AE/training/physical-likelihood data use canonical HumanML3D `Mean.npy` and `Std.npy` under `/home/sogang/jaehoon/MARDM/datasets/HumanML3D`. The evaluator has a separate evaluation-normalized contract: generated canonical-normalized RIC is decoded to native RIC, then passed through the evaluator dataset's `transform` using `utils/eval_mean_std/t2m/eval_mean.npy` and `eval_std.npy`.
+
+Run artifacts, including raw and EMA checkpoints, remain on the research server under `/disk2/janine/mardm_mature_human_rewrite_20261225/`; this repository stores compact configs, metrics, plots, animations, and reports only. Both arms use seed 3407, batch 64, AdamW `(lr=2e-4, betas=(0.9,0.99), weight_decay=1e-5)`, 2,000-update linear warmup, EMA 0.9999, identical per-update data order and RNG seeds. Checkpoints are evaluated at 0, 100, 500, 1,000, 2,000, and 5,000 updates.

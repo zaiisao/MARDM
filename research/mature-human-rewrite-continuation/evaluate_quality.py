@@ -1,0 +1,80 @@
+"""Evaluate one continuation EMA with the repository's canonical MARDM evaluator."""
+import argparse, json, random, sys
+from pathlib import Path
+import numpy as np
+import torch
+from torch.utils.data import DataLoader, Subset
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from models.AE import AE_models
+from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
+from utils.datasets import Text2MotionDataset, collate_fn
+from utils.evaluators import Evaluators
+from utils.eval_utils import evaluation_mardm
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--checkpoint', type=Path, required=True)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--seed', type=int, default=58021)
+    ap.add_argument('--device', default='cuda:0')
+    a = ap.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
+    random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed); torch.cuda.manual_seed_all(a.seed)
+    device = torch.device(a.device)
+    torch.cuda.set_device(device)
+    torch.set_num_threads(2)
+
+    data = Path('/tmp/physmard-gradient-audit/data/HumanML3D')
+    normalizer = Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
+    mean = np.load(normalizer / 'Mean.npy').astype('float32')
+    std = np.load(normalizer / 'Std.npy').astype('float32')
+    eval_mean = np.load(ROOT / 'utils/eval_mean_std/t2m/eval_mean.npy').astype('float32')
+    eval_std = np.load(ROOT / 'utils/eval_mean_std/t2m/eval_std.npy').astype('float32')
+    ds = Text2MotionDataset(eval_mean, eval_std, str(data / 'test.txt'), 't2m',
+                            str(data / 'new_joint_vecs'), str(data / 'texts'), 4, 196, 20,
+                            evaluation=True)
+    # Stratify over the length-sorted test set; 256 rows gives eight full evaluator batches.
+    indices = np.linspace(0, len(ds) - 1, 256, dtype=int).tolist()
+    loader = DataLoader(Subset(ds, indices), batch_size=32, shuffle=False,
+                        num_workers=0, drop_last=True, collate_fn=collate_fn)
+
+    ae = AE_models['AE_Model'](input_width=67)
+    ae_ck = torch.load('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar',
+                       map_location='cpu', weights_only=False)
+    ae.load_state_dict(ae_ck['ae'], strict=True)
+    ae.to(device).eval()
+    prior = ContactModel()
+    prior.load_state_dict(torch.load('/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt',
+                                     map_location='cpu', weights_only=True)['state_dict'], strict=True)
+    prior.to(device).eval()
+    model = MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width, cond_mode='text',
+                                          temporal_stride=ae.temporal_stride, contact_model=ContactModel())
+    ck = torch.load(a.checkpoint, map_location='cpu', weights_only=False)
+    missing, unexpected = model.load_state_dict(ck['ema_mardm'], strict=False)
+    assert not unexpected and all(k.startswith('clip_model.') for k in missing), (missing, unexpected)
+    model.to(device).eval()
+    evaluator = Evaluators('t2m', device=device)
+    with torch.no_grad():
+        result = evaluation_mardm(str(a.checkpoint), loader, model, ae, None, ck['total_it'],
+                                  best_fid=1000, best_div=0, best_top1=0, best_top2=0,
+                                  best_top3=0, best_matching=100, eval_wrapper=evaluator,
+                                  device=device, clip_score_old=-1, time_steps=18, cond_scale=1.0,
+                                  temperature=1.0, cal_mm=False, train_mean=mean, train_std=std,
+                                  draw=False, deployment_prior=prior)
+    names = ['fid', 'diversity', 'r_precision_top1', 'r_precision_top2', 'r_precision_top3',
+             'matching_score', 'multimodality', 'clip_score']
+    out = dict(step=int(ck['total_it']), seed=a.seed, panel='256 length-stratified test motions',
+               cfg=1.0, mar_iterations=18, ddpm_steps=50, values=dict(zip(names, map(float, result[:8]))))
+    a.out.write_text(json.dumps(out, indent=2) + '\n')
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == '__main__':
+    main()

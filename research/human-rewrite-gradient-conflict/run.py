@@ -1,5 +1,5 @@
 """Matched native PhysMARD training, with isolated RNG streams and milestone audits."""
-import argparse, csv, hashlib, json, os, random, time
+import argparse, csv, hashlib, json, os, random, subprocess, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -13,21 +13,28 @@ from utils.motion_process import recover_from_ric
 from utils.train_utils import update_ema
 
 DATA=Path('/tmp/physmard-gradient-audit/data/HumanML3D')
+NORMALIZER=Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
 AE='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar'
 POST='/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt'
 PRIOR='/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt'
-STEPS=(100,500,1000,5000)
+STEPS=(100,500,1000,2000,5000)
 PROMPTS=['a person walks forward','a person runs forward','a person walks in a circle',
          'a person stands and waves their arms','a person jumps in place',
          'a person dances and steps side to side','a person walks backwards',
-         'a person slides sideways along the floor']
-LENGTHS=[120,100,140,100,80,140,120,100]
+         'a person slides sideways along the floor','a person stands still in place']
+LENGTHS=[120,100,140,100,80,140,120,100,100]
 
 def seed(s):
     random.seed(s);np.random.seed(s);torch.manual_seed(s);torch.cuda.manual_seed_all(s)
 
 def write_json(p,x):
     tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(x,indent=2,allow_nan=False)+'\n');tmp.replace(p)
+
+def sha256_file(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for block in iter(lambda:f.read(8*1024*1024),b''):h.update(block)
+    return h.hexdigest()
 
 def digest_state(model):
     h=hashlib.sha256()
@@ -38,6 +45,31 @@ def digest_state(model):
 
 def compact_state(model):
     return {k:v for k,v in model.state_dict().items() if not k.startswith('clip_model.')}
+
+def initialize_from_ema(model,path):
+    ck=torch.load(str(path),map_location='cpu',weights_only=False,mmap=True)
+    source=ck['ema_mardm'];target=model.state_dict()
+    target_names={k for k in target if not k.startswith('clip_model.')}
+    common=sorted(set(source)&target_names)
+    source_only=sorted(set(source)-target_names)
+    target_only=sorted(target_names-set(source))
+    bad_shapes=[(k,tuple(source[k].shape),tuple(target[k].shape))
+                for k in common if source[k].shape!=target[k].shape]
+    expected_source=sorted(k for k in source if k.startswith('contact_adapter.'))
+    expected_target=['DiffMLPs.net.physical_embed.weight']
+    if (len(common)!=160 or source_only!=expected_source or len(source_only)!=7 or
+        target_only!=expected_target or bad_shapes):
+        raise RuntimeError(f'initializer mismatch: common={len(common)}, source_only={source_only}, '
+                           f'target_only={target_only}, shape_mismatches={bad_shapes}')
+    for k in common:target[k]=source[k]
+    target[expected_target[0]]=torch.zeros_like(target[expected_target[0]])
+    model.load_state_dict(target,strict=True)
+    info=dict(path=str(path.resolve()),checkpoint_sha256=sha256_file(path),
+              total_it=int(ck.get('total_it',-1)),prediction=ck.get('prediction','xstart'),
+              shared_non_clip_tensors=len(common),discarded_source_tensors=source_only,
+              zeroed_target_tensors={expected_target[0]:list(target[expected_target[0]].shape)})
+    del ck
+    return info
 
 def dataset(split,mean,std):
     return Text2MotionDataset(mean,std,str(DATA/(split+'.txt')),'t2m',
@@ -121,13 +153,39 @@ def generate(model,ae,prior,mean,std,step,device,out):
         swing=(st[:,:-1]==0)&(st[:,1:]==0)
         jointvel=torch.diff(w,dim=0)*20
         footvel=jointvel[:,[7,8]].transpose(0,1)
+        rootvel=jointvel[:,0][:,[0,2]]
+        root_smooth=torch.nn.functional.avg_pool1d(rootvel.T[None],5,1,2,count_include_pad=False)[0].T
+        supportvel=vel[:,:,[0,2]].permute(0,2,1)
+        support_smooth=torch.nn.functional.avg_pool1d(supportvel,5,1,2,count_include_pad=False)
+        support_hf=(supportvel-support_smooth).permute(0,2,1)
+        stick_runs=[]
+        stick_np=stick.cpu().numpy()
+        for side in range(2):
+            edges=np.diff(np.r_[False,stick_np[side],False].astype(np.int8))
+            for start,end in zip(np.flatnonzero(edges==1),np.flatnonzero(edges==-1)):
+                disp=vel[side,start:end][:,[0,2]].sum(0)/20
+                stick_runs.append(float(disp.norm()*100))
+        toevel=torch.diff(w[:,[7,8,10,11]],dim=0)*20
+        airmask=torch.cat([swing,swing],dim=0)
+        rel=w-w[:,0:1]
+        relvel=torch.diff(rel,dim=0)*20
+        q05=torch.quantile(rel[:,1:],.05,dim=0);q95=torch.quantile(rel[:,1:],.95,dim=0)
         rows.append(dict(prompt=PROMPTS[i],length=n,
             sticking_cm_s=float(vel[stick][:,[0,2]].norm(dim=-1).mean()*100) if stick.any() else None,
+            sticking_interval_count=len(stick_runs),
+            sticking_interval_mean_net_cm=float(np.mean(stick_runs)) if stick_runs else None,
+            sticking_high_frequency_velocity_rms_cm_s=float(support_hf[stick].norm(dim=-1).square().mean().sqrt()*100) if stick.any() else None,
             penetration_cm=float((-pts[...,1].amin(-1)).relu().mean()*100),
             airborne_clearance_cm=float(pts[:,1:,:,1].amin(-1)[swing].mean()*100) if swing.any() else None,
+            airborne_ankle_toe_speed_m_s=float(toevel[airmask].norm(dim=-1).mean()) if airmask.any() else None,
             root_displacement_m=float((w[-1,0,[0,2]]-w[0,0,[0,2]]).norm()),
             root_travel_m=float(jointvel[:,0,[0,2]].norm(dim=-1).sum()/20),
+            root_speed_m_s=float(rootvel.norm(dim=-1).mean()),
+            sustained_root_speed_m_s=float(root_smooth.norm(dim=-1).mean()),
+            high_frequency_root_velocity_rms_m_s=float((rootvel-root_smooth).square().sum(-1).mean().sqrt()),
             joint_speed_m_s=float(jointvel.norm(dim=-1).mean()),
+            root_relative_joint_speed_m_s=float(relvel[:,1:].norm(dim=-1).mean()),
+            root_relative_joint_rom_m=float((q95-q05).norm(dim=-1).mean()),
             swing_speed_m_s=float(footvel[swing].norm(dim=-1).mean()) if swing.any() else None))
     np.savez_compressed(out/f'generated_{step:04d}.npz',world=world.cpu().numpy(),
                         states=states.cpu().numpy(),geometry=geom.cpu().numpy(),lengths=LENGTHS)
@@ -136,13 +194,15 @@ def generate(model,ae,prior,mean,std,step,device,out):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--c',type=float,required=True);ap.add_argument('--out',type=Path,required=True)
-    ap.add_argument('--resume',type=Path);ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
+    ap.add_argument('--init-checkpoint',type=Path);ap.add_argument('--resume',type=Path)
+    ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    if a.init_checkpoint and a.resume:raise ValueError('--init-checkpoint and --resume are mutually exclusive')
     device=torch.device(a.device);torch.cuda.set_device(device);torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False
     torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
     seed(3407)
-    mean_np=np.load(DATA/'Mean.npy').astype('float32');std_np=np.load(DATA/'Std.npy').astype('float32')
+    mean_np=np.load(NORMALIZER/'Mean.npy').astype('float32');std_np=np.load(NORMALIZER/'Std.npy').astype('float32')
     train=dataset('train',mean_np,std_np);val=dataset('val',mean_np,std_np)
     mean=torch.tensor(mean_np,device=device);std=torch.tensor(std_np,device=device)
     seed(3407)
@@ -155,17 +215,22 @@ def main():
     prior.to(device).eval().requires_grad_(False)
     model=MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width,cond_mode='text',
         temporal_stride=ae.temporal_stride,contact_model=post).to(device)
+    init_info=initialize_from_ema(model,a.init_checkpoint) if a.init_checkpoint else None
     import copy
     ema=copy.deepcopy(model).eval().requires_grad_(False)
     opt=torch.optim.AdamW(model.parameters(),lr=2e-4,betas=(.9,.99),weight_decay=1e-5)
     sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
     init_hash=digest_state(model)
+    source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip()
     write_json(a.out/'config.json',dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
         lr=2e-4,betas=[.9,.99],weight_decay=1e-5,warmup=2000,ema=.9999,
         init_sha256=init_hash,train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
-        prior=PRIOR,device=str(device),steps=5000,checkpoint_steps=STEPS,
+        ae_sha256=sha256_file(AE),posterior_sha256=sha256_file(POST),prior_sha256=sha256_file(PRIOR),
+        normalizer=str(NORMALIZER),mean_sha256=sha256_file(NORMALIZER/'Mean.npy'),
+        std_sha256=sha256_file(NORMALIZER/'Std.npy'),initialization=init_info,
+        prior=PRIOR,device=str(device),steps=5000,checkpoint_steps=(0,)+STEPS,
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
-        source_commit='1a120eb1689bb58ca184cfc91d2141b981e8abc3'))
+        source_commit=source_commit))
     order=None;epoch=0;offset=0;start=0;t0=time.time()
     if a.resume:
         ck=torch.load(a.resume,map_location='cpu',weights_only=False)
@@ -181,6 +246,16 @@ def main():
             samples=generate(model,ae,prior,mean,std,start,device,a.out)
             write_json(a.out/f'metrics_{start:04d}.json',samples)
         print(f'resumed from {start}',flush=True)
+    elif a.init_checkpoint:
+        torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
+            opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=0,epoch=0,offset=0),
+            a.out/'step_0000.pt')
+        model.eval()
+        audits=grad_audit(model,ae,post,val,mean,std,a.c,0,device)
+        write_json(a.out/'grad_0000.json',audits)
+        samples=generate(model,ae,prior,mean,std,0,device,a.out)
+        write_json(a.out/'metrics_0000.json',samples)
+        print('completed checkpoint and evaluation 0',flush=True)
     with (a.out/'training.jsonl').open('a' if a.resume else 'w',buffering=1) as log:
       for step in range(start+1,5001):
         if order is None or offset+a.batch_size>len(train):
