@@ -1,5 +1,5 @@
 """Evaluate one continuation EMA with the repository's canonical MARDM evaluator."""
-import argparse, json, random, sys
+import argparse, json, os, random, sys
 from pathlib import Path
 import numpy as np
 import torch
@@ -23,6 +23,8 @@ def main():
     ap.add_argument('--device', default='cuda:0')
     a = ap.parse_args()
     a.out.parent.mkdir(parents=True, exist_ok=True)
+    # The repository evaluator resolves GloVe and evaluator checkpoints from cwd.
+    os.chdir('/home/sogang/jaehoon/MARDM')
     torch.backends.cudnn.benchmark = False
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
