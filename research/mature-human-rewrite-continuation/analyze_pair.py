@@ -31,6 +31,9 @@ def main():
     for i in range(common):
         for key in ('step','indices_sha256','data_sha256','timestep_sha256'):
             if logs[0][i][key]!=logs[1][i][key]:raise RuntimeError(f'RNG/data mismatch at row {i}: {key}')
+    training_rows=[]
+    for i in range(common):
+        for arm,log in zip(arms,logs):training_rows.append(dict(arm=arm,**log[i]))
     done=[];rows=[];paired=[];reference_rows=[];aggregates={}
     reference=json.loads((a.out/'ground_truth_distribution.json').read_text())['caption_keyword_groups']
     for step in STEPS:
@@ -78,6 +81,11 @@ def main():
     if reference_rows:
         with (a.out/'action_reference_comparison.csv').open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=list(reference_rows[0]));w.writeheader();w.writerows(reference_rows)
+    if training_rows:
+        flat=[{k:(json.dumps(v,sort_keys=True) if isinstance(v,(dict,list)) else v)
+               for k,v in row.items()} for row in training_rows]
+        with (a.out/'training_losses.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(flat[0]));w.writeheader();w.writerows(flat)
     out=dict(initial_sha256=configs[0]['init_sha256'],matched_updates=common,completed_generation_steps=done,
              contact_states_and_geometry_equal=True,aggregates=aggregates)
     (a.out/'summary.json').write_text(json.dumps(out,indent=2)+'\n')
@@ -97,6 +105,14 @@ def main():
             axis.plot(xs,ys,marker='o',label=label,color=color)
             axis.set_xscale('symlog',linthresh=100);axis.set_xlabel('Updates');axis.set_title(key);axis.grid(alpha=.25)
     ax[0,0].legend();fig.tight_layout();fig.savefig(a.out/'physical_progress.png',dpi=160);plt.close(fig)
+    fig,axes=plt.subplots(1,2,figsize=(10,3.5))
+    for arm,label,color in [(A,'Reconstruction only','#2b6cb0'),(B,'Physics','#c05621')]:
+        j=0 if arm==A else 1;x=logs[j][:common]
+        axes[0].plot([r['step'] for r in x],[r['reconstruction'] for r in x],label=label,color=color,alpha=.85)
+        axes[1].plot([r['step'] for r in x],[r['physical'] for r in x],label=label,color=color,alpha=.85)
+    for axis,title in zip(axes,['Reconstruction objective','Physical NLL diagnostic (c-specific)']):
+        axis.set_xlabel('Updates');axis.set_title(title);axis.grid(alpha=.25)
+    axes[0].legend();fig.tight_layout();fig.savefig(a.out/'training_progress.png',dpi=160);plt.close(fig)
     print(json.dumps({'steps':done,'matched_updates':common,'output':str(a.out)},indent=2))
 
 if __name__=='__main__':main()

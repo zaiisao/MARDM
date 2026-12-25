@@ -1,0 +1,60 @@
+{
+  "c_pidm": 0.0003890523122530724,
+  "seed": 3407,
+  "batch_size": 64,
+  "lr": 0.0002,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "weight_decay": 1e-05,
+  "warmup": 2000,
+  "ema": 0.9999,
+  "init_sha256": "dc656d060535e6554969a2e6882b364c021ae385664651f48395c495d3901a7e",
+  "train_size": 24546,
+  "val_size": 1530,
+  "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "posterior": "/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "posterior_sha256": "d3ad55d42fc491ee0ae9a4147f49edbbece3b62d2ac681bb2c0266b59350b434",
+  "prior_sha256": "6d82e98facc74707e1afa6879b0c85d12c36aa124c64451f2d48f70e979c7918",
+  "normalizer": "/home/sogang/jaehoon/MARDM/datasets/HumanML3D",
+  "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "initialization": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_A_control/model/latest.tar",
+    "checkpoint_sha256": "97dd32760f3ea6a6fc273b973f8f761d627c71112a850b41419b1772760a7503",
+    "total_it": 12000,
+    "prediction": "xstart",
+    "shared_non_clip_tensors": 160,
+    "discarded_source_tensors": [
+      "contact_adapter.geometry.0.bias",
+      "contact_adapter.geometry.0.weight",
+      "contact_adapter.geometry.2.bias",
+      "contact_adapter.geometry.2.weight",
+      "contact_adapter.state_embedding.weight",
+      "contact_adapter.state_projection.bias",
+      "contact_adapter.state_projection.weight"
+    ],
+    "zeroed_target_tensors": {
+      "DiffMLPs.net.physical_embed.weight": [
+        1792,
+        68
+      ]
+    }
+  },
+  "prior": "/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt",
+  "device": "cuda:1",
+  "steps": 5000,
+  "checkpoint_steps": [
+    0,
+    100,
+    500,
+    1000,
+    2000,
+    5000
+  ],
+  "control_diagnostic_c": 0.0001,
+  "training_rng": "per-step data and forward seeds; native losses",
+  "source_commit": "19e76cd99910dfba85b8dbc1086fed068a534015"
+}
