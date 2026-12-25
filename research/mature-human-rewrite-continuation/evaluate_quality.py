@@ -3,7 +3,7 @@ import argparse, json, random, sys
 from pathlib import Path
 import numpy as np
 import torch
-from torch.utils.data import DataLoader, Subset
+from torch.utils.data import DataLoader
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -42,7 +42,8 @@ def main():
                             evaluation=True)
     # Stratify over the length-sorted test set; 256 rows gives eight full evaluator batches.
     indices = np.linspace(0, len(ds) - 1, 256, dtype=int).tolist()
-    loader = DataLoader(Subset(ds, indices), batch_size=32, shuffle=False,
+    # Keep the concrete dataset visible: evaluation_mardm calls its transform methods.
+    loader = DataLoader(ds, batch_size=32, sampler=indices,
                         num_workers=0, drop_last=True, collate_fn=collate_fn)
 
     ae = AE_models['AE_Model'](input_width=67)
