@@ -23,6 +23,7 @@ PROMPTS=['a person walks forward','a person runs forward','a person walks in a c
          'a person dances and steps side to side','a person walks backwards',
          'a person slides sideways along the floor','a person stands still in place']
 LENGTHS=[120,100,140,100,80,140,120,100,100]
+FAILURE_CAPTURE_DIR=None
 
 def seed(s):
     random.seed(s);np.random.seed(s);torch.manual_seed(s);torch.cuda.manual_seed_all(s)
@@ -102,8 +103,16 @@ def objective(model,ae,post,batch,mean,std,c,random_seed):
     r,_,l,d=pred.shape
     decoded=ae.decode(pred.reshape(r*b,l,d).transpose(1,2))
     variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=device,dtype=torch.float32))
-    terms=physical_nll(decoded,lens.repeat(r),mean,std,geom.repeat(r,1),states.repeat(r,1,1),
-                       post.observation_likelihood,variance[times.reshape(-1)],c if c else .0001)
+    try:
+        terms=physical_nll(decoded,lens.repeat(r),mean,std,geom.repeat(r,1),states.repeat(r,1,1),
+                           post.observation_likelihood,variance[times.reshape(-1)],c if c else .0001)
+    except Exception as exc:
+        if FAILURE_CAPTURE_DIR is not None:
+            torch.save(dict(error=repr(exc),predicted_clean_latents=pred.detach().cpu(),
+                decoded_normalized_ric=decoded.detach().cpu(),times=times.detach().cpu(),
+                lengths=lens.detach().cpu(),geometry=geom.detach().cpu(),states=states.detach().cpu()),
+                FAILURE_CAPTURE_DIR/'failure_forward_tensors.pt')
+        raise
     return recon,terms,times
 
 def grad_audit(model,ae,post,ds,mean,std,c,step,device):
@@ -197,6 +206,8 @@ def main():
     ap.add_argument('--init-checkpoint',type=Path);ap.add_argument('--resume',type=Path)
     ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    global FAILURE_CAPTURE_DIR
+    FAILURE_CAPTURE_DIR=a.out
     if a.init_checkpoint and a.resume:raise ValueError('--init-checkpoint and --resume are mutually exclusive')
     device=torch.device(a.device);torch.cuda.set_device(device);torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False
@@ -222,7 +233,7 @@ def main():
     sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
     init_hash=digest_state(model)
     source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip()
-    write_json(a.out/'config.json',dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
+    config=dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
         lr=2e-4,betas=[.9,.99],weight_decay=1e-5,warmup=2000,ema=.9999,
         init_sha256=init_hash,train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
         ae_sha256=sha256_file(AE),posterior_sha256=sha256_file(POST),prior_sha256=sha256_file(PRIOR),
@@ -230,7 +241,8 @@ def main():
         std_sha256=sha256_file(NORMALIZER/'Std.npy'),initialization=init_info,
         prior=PRIOR,device=str(device),steps=5000,checkpoint_steps=(0,)+STEPS,
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
-        source_commit=source_commit))
+        source_commit=source_commit)
+    if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
     order=None;epoch=0;offset=0;start=0;t0=time.time()
     if a.resume:
         ck=torch.load(a.resume,map_location='cpu',weights_only=False)
@@ -260,12 +272,26 @@ def main():
       for step in range(start+1,5001):
         if order is None or offset+a.batch_size>len(train):
             order=np.random.default_rng(3407+epoch).permutation(len(train));epoch+=1;offset=0
+        offset_before=offset
         ix=order[offset:offset+a.batch_size];offset+=a.batch_size
         batch=batch_at(train,ix,100000+step,device)
         model.train();model.clip_model.eval()
         for group in opt.param_groups:group['lr']=2e-4*min(1.,(step+1)/2001)
         opt.zero_grad(set_to_none=True)
-        recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
+        try:
+            recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
+        except Exception as exc:
+            finite=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())]
+            fail_ckpt=a.out/f'failure_before_update_{step:04d}.pt'
+            torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
+                opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step-1,
+                epoch=epoch,offset=offset_before),fail_ckpt)
+            write_json(a.out/'failure.json',dict(failed_update=step,last_completed_update=step-1,
+                exception=repr(exc),batch_sha256=batch[3],indices=ix.tolist(),
+                indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
+                timestep_values_if_available='captured in failure_forward_tensors.pt',
+                nonfinite_parameter_names=finite,recovery_checkpoint=str(fail_ckpt)))
+            raise
         phys=sum(terms.values());loss=recon+phys if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
         loss.backward();opt.step();sched.step();update_ema(model,ema,.9999)
