@@ -1,0 +1,11 @@
+{
+  "arm": "physics_c_0.0003890523122530724",
+  "failed_update": 478,
+  "last_logged_update": 477,
+  "failure_stage": "physical_nll -> foot_measurements -> foot_frame",
+  "exception": "ValueError: valid ankle and toe coordinates must be finite",
+  "last_regular_checkpoint": 100,
+  "archived_server_log": "/disk2/janine/mardm_mature_human_rewrite_20261225/physics_c_0.0003890523122530724/failure_initial_478.log",
+  "archived_server_loss_hash_log": "/disk2/janine/mardm_mature_human_rewrite_20261225/physics_c_0.0003890523122530724/training_failed_to_477.jsonl",
+  "replay": "in progress from update 100 with unchanged objective and optimizer, and failure-only tensor/checkpoint capture enabled"
+}

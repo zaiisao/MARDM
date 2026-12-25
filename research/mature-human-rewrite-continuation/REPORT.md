@@ -36,6 +36,10 @@ The held-out HumanML3D test split contains 4,384 motions. Across the split, medi
 
 Update-100 side-by-side videos use the actual diffusion-generated world-joint arrays, the same prompt/seed, synchronized 10 fps playback, identical camera bounds, a full-body X/Y view, and a close-up X/Z foot view. The close-up connects each ankle to its toe and marks ankles with circles and toes with triangles. Both GIF and MP4 versions are in `results/videos/` for walking, running, jumping, dancing, and stationary prompts.
 
+## Numerical failure and replay
+
+The first physics run raised `ValueError: valid ankle and toe coordinates must be finite` in `physical_nll -> foot_measurements -> foot_frame` at update 478. No optimizer step was applied at that update. The run had saved a regular optimizer/model/EMA checkpoint at update 100; its update-101–477 loss and RNG/hash log and full traceback are preserved on `/disk2`. The physics arm is being replayed deterministically from update 100. The replay changes no loss, optimizer, clipping or data-order setting; it adds only a failure-path dump of decoded tensors and the pre-update state so the first invalid values can be identified. The initial failure record is in `results/INITIAL_FAILURE.json`.
+
 ## Current status and next work
 
-Both arms are training without observed numerical failures. Update 100 has been saved and evaluated with the generated-motion audit. The fixed-panel evaluator is queued for all remaining milestones. The completed campaign will add paired confidence intervals, per-prompt results, ground-truth movement distributions, synchronized A/B full-body and ankle-to-toe animations for walk/run/jump/dance/stationary prompts, and conclusions only after update 5,000.
+The reconstruction-only arm has passed update 500. The physics arm is replaying toward its first update-478 failure with diagnostic capture enabled. Update 100 has been saved and evaluated with the generated-motion audit. The fixed-panel evaluator is queued for all remaining milestones. The completed campaign will add paired confidence intervals, per-prompt results, ground-truth movement distributions, synchronized A/B full-body and ankle-to-toe animations for walk/run/jump/dance/stationary prompts, and conclusions only after update 5,000.
