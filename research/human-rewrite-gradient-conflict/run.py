@@ -47,6 +47,31 @@ def digest_state(model):
 def compact_state(model):
     return {k:v for k,v in model.state_dict().items() if not k.startswith('clip_model.')}
 
+def finite_gradient_summary(model):
+    bad=[]
+    for name,p in model.named_parameters():
+        if p.grad is None:continue
+        finite=torch.isfinite(p.grad)
+        if not bool(finite.all()):
+            values=p.grad[finite]
+            bad.append(dict(name=name,shape=list(p.grad.shape),finite=int(finite.sum()),
+                nan=int(torch.isnan(p.grad).sum()),inf=int(torch.isinf(p.grad).sum()),
+                finite_abs_max=float(values.abs().max()) if values.numel() else None))
+    return bad
+
+def save_failure_state(out,step,model,ema,opt,sched,epoch,offset,batch,ix,stage,details):
+    ckpt=out/f'failure_{stage}_{step:04d}.pt'
+    torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
+        opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),
+        total_it=step if stage=='after_optimizer' else step-1,
+        epoch=epoch,offset=offset),ckpt)
+    torch.save(dict(captions=batch[0],motion=batch[1].detach().cpu(),lengths=batch[2].detach().cpu(),
+        batch_sha256=batch[3],indices=ix.tolist()),out/f'failure_batch_{step:04d}.pt')
+    write_json(out/'failure.json',dict(failed_update=step,last_completed_update=step-1,
+        failure_stage=stage,batch_sha256=batch[3],indices=ix.tolist(),
+        indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),details=details,
+        recovery_checkpoint=str(ckpt)))
+
 def initialize_from_ema(model,path):
     ck=torch.load(str(path),map_location='cpu',weights_only=False,mmap=True)
     source=ck['ema_mardm'];target=model.state_dict()
@@ -294,7 +319,20 @@ def main():
             raise
         phys=sum(terms.values());loss=recon+phys if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
-        loss.backward();opt.step();sched.step();update_ema(model,ema,.9999)
+        loss.backward()
+        bad_gradients=finite_gradient_summary(model) if step>=470 else []
+        if bad_gradients:
+            save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset_before,batch,ix,
+                'before_optimizer',dict(nonfinite_gradient_count=len(bad_gradients),
+                                        nonfinite_gradients=bad_gradients))
+            raise RuntimeError(f'nonfinite gradients before optimizer step {step}')
+        opt.step()
+        bad_parameters=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())] if step>=470 else []
+        if bad_parameters:
+            save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset,batch,ix,
+                'after_optimizer',dict(nonfinite_parameters=bad_parameters))
+            raise RuntimeError(f'nonfinite parameters after optimizer step {step}')
+        sched.step();update_ema(model,ema,.9999)
         log.write(json.dumps(dict(step=step,reconstruction=float(recon.detach()),
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
             data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
