@@ -32,7 +32,7 @@ def main():
         allw=np.concatenate(world,axis=0)
         xmin,xmax=float(allw[...,0].min())-.25,float(allw[...,0].max())+.25
         ymin,ymax=0.,max(1.8,float(allw[...,1].max())+.15)
-        W,H=960,760;panel=480;top0,top1=50,390;bot0,bot1=435,705
+        W,H=960,760;panel=480;top0,top1=55,385;bot0,bot1=455,685
         full_scale=min(420/max(xmax-xmin,.5),290/max(ymax-ymin,.5))
         frames=[]
         for t in range(0,n,2):
@@ -49,41 +49,45 @@ def main():
                     val=xmin+(xmax-xmin)*k/4;px=fx(val)
                     d.line((px,fy(0),px,fy(0)+5),fill='#50565e')
                     draw_text(d,(px,fy(0)+9),f'{val:.1f}',fill='#50565e',anchor='ma')
-                draw_text(d,(ox+445,fy(0)+10),'X (m)',fill='#50565e',anchor='ra')
                 draw_text(d,(ox+12,top0),'Y (m)',fill='#50565e')
+                draw_text(d,(ox+410,top0),'X (m)',fill='#50565e',anchor='ra')
                 xy=[(fx(float(v[0])),fy(float(v[1]))) for v in w[t]]
-                for u,v in BONES:d.line((xy[u],xy[v]),fill='#344b68',width=4)
-                for u,v,color in [(7,10,C['left']),(8,11,C['right'])]:
-                    d.line((*xy[u],*xy[v]),fill=color,width=6)
-                    d.ellipse((xy[u][0]-5,xy[u][1]-5,xy[u][0]+5,xy[u][1]+5),fill=C['ankle'],outline='#30343b')
-                    x,y=xy[v];d.polygon([(x,y-6),(x-5,y+4),(x+5,y+4)],fill=C['toe'])
+                for u,v in BONES:
+                    if (u,v) not in ((7,10),(8,11)):
+                        d.line((xy[u],xy[v]),fill='#344b68',width=4)
                 for jn,(x,y) in enumerate(xy):
+                    if jn in (7,8,10,11):continue
                     rad=3 if jn not in (7,8,10,11) else 5
                     d.ellipse((x-rad,y-rad,x+rad,y+rad),fill='#223b57')
-                draw_text(d,(ox+18,top1+18),'Full body — X/Y side view',fill='#4f5864')
+                for u,v,color in [(7,10,C['left']),(8,11,C['right'])]:
+                    d.line((*xy[u],*xy[v]),fill=color,width=6)
+                    d.ellipse((xy[u][0]-5,xy[u][1]-5,xy[u][0]+5,xy[u][1]+5),fill=C['ankle'],outline=color,width=2)
+                    x,y=xy[v];d.polygon([(x,y-6),(x-5,y+4),(x+5,y+4)],fill=C['toe'])
 
                 # Foot close-up top view follows the pair-mean pelvis, preserving matched camera.
                 cx=float((world[0][t,0,0]+world[1][t,0,0])/2)
                 cz=float((world[0][t,0,2]+world[1][t,0,2])/2)
                 xlo,xhi=cx-.75,cx+.75;zlo,zhi=cz-.85,cz+.85
-                left,right=ox+55,ox+430;up,down=bot0+10,bot1-20
+                left,right=ox+55,ox+430;up,down=bot0+15,bot1-38
                 def px(x):return mapped(x,xlo,xhi,left,right)
                 def py(z):return down-mapped(z,zlo,zhi,0,down-up)
                 d.rectangle((left,up,right,down),outline='#aeb4bc',width=1)
                 d.line((left,py(cz),right,py(cz)),fill='#d2d6db',width=1)
                 d.line((px(cx),up,px(cx),down),fill='#d2d6db',width=1)
-                draw_text(d,(left,bot1),'Foot close-up — X/Z top view (m)',fill='#4f5864')
+                draw_text(d,(left,bot0-4),'Foot close-up - X/Z top view',fill='#4f5864')
+                draw_text(d,(left,up-3),'Z (m)',fill='#50565e')
+                for k in range(3):
+                    xv=xlo+(xhi-xlo)*k/2;xp=px(xv)
+                    d.line((xp,down,xp,down+4),fill='#50565e')
+                    draw_text(d,(xp,down+6),f'{xv:.1f}',fill='#50565e',anchor='ma')
                 for ankle,toe,color,tagfoot in [(7,10,C['left'],'L'),(8,11,C['right'],'R')]:
                     ax,az=w[t,ankle,[0,2]];tx,tz=w[t,toe,[0,2]]
                     p1=(px(float(ax)),py(float(az)));p2=(px(float(tx)),py(float(tz)))
                     d.line((*p1,*p2),fill=color,width=5)
                     d.ellipse((p1[0]-6,p1[1]-6,p1[0]+6,p1[1]+6),fill=C['ankle'],outline=color,width=2)
                     d.polygon([(p2[0],p2[1]-7),(p2[0]-6,p2[1]+5),(p2[0]+6,p2[1]+5)],fill=C['toe'])
-                    draw_text(d,(p1[0]+8,p1[1]-12),f'{tagfoot} ankle',fill=color)
-                    draw_text(d,(p2[0]+8,p2[1]+5),f'{tagfoot} toe',fill=color)
-                d.line((ox+330,bot1+28,ox+355,bot1+28),fill=C['left'],width=5);draw_text(d,(ox+361,bot1+23),'Left',fill=C['left'])
-                d.line((ox+405,bot1+28,ox+430,bot1+28),fill=C['right'],width=5);draw_text(d,(ox+436,bot1+23),'Right',fill=C['right'])
-            draw_text(d,(W/2,H-12),f'Frame {t+1}/{n}  •  {a.fps} fps',anchor='mm',fill='#59616a')
+                draw_text(d,(ox+18,710),'Left red / right blue; circle = ankle, triangle = toe',fill='#4f5864')
+            draw_text(d,(W/2,H-12),f'Frame {t+1}/{n}  |  {a.fps} fps',anchor='mm',fill='#59616a')
             frames.append(im)
         out=a.out/f'{tag}_step_{a.step:04d}.gif'
         frames[0].save(out,save_all=True,append_images=frames[1:],duration=round(1000/a.fps),loop=0,optimize=False)

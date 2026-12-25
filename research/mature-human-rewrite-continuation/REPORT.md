@@ -32,6 +32,10 @@ At update 100, the physics arm has 1.6% lower sticking speed, 1.2% lower root tr
 
 The held-out HumanML3D test split contains 4,384 motions. Across the split, median root speed is 0.208 m/s (5th–95th percentile 0.013–0.963), median root-relative joint speed is 0.238 m/s (0.052–0.620), and median root-relative joint ROM is 0.296 m (0.077–0.601). Caption-keyword groups provide an action reference: walking median root speed 0.526 m/s, running 0.788 m/s, jumping 0.218 m/s, dancing 0.332 m/s, and stationary 0.113 m/s. The generated prompts are compared to these broad group distributions; the groups are not paired individual mocap examples.
 
+## Matched generated-motion animations
+
+Update-100 side-by-side videos use the actual diffusion-generated world-joint arrays, the same prompt/seed, synchronized 10 fps playback, identical camera bounds, a full-body X/Y view, and a close-up X/Z foot view. The close-up connects each ankle to its toe and marks ankles with circles and toes with triangles. Both GIF and MP4 versions are in `results/videos/` for walking, running, jumping, dancing, and stationary prompts.
+
 ## Current status and next work
 
 Both arms are training without observed numerical failures. Update 100 has been saved and evaluated with the generated-motion audit. The fixed-panel evaluator is queued for all remaining milestones. The completed campaign will add paired confidence intervals, per-prompt results, ground-truth movement distributions, synchronized A/B full-body and ankle-to-toe animations for walk/run/jump/dance/stationary prompts, and conclusions only after update 5,000.
