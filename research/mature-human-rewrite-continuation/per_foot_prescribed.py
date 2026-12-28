@@ -105,29 +105,40 @@ def main():
                 for geo in ('any','ground','air'):
                     if name=='ALL' and geo=='any': continue
                     selections=[p & a[geo] for a in masks]
-                    shared=selections[0]&selections[1]
-                    for arm,j,m in [('A',0,selections[0]),('B',1,selections[1]),
-                                    ('GT',2,selections[2]),('A_matched',0,shared),('B_matched',1,shared)]:
-                        if arm=='GT' and name!='ALL': continue
-                        row=dict(source=i,sd=sd,plan=name,observed=geo,arm=arm,
-                                 eligible_edges=int(p.sum()),edges=int(m.sum()),
-                                 left_edges=int(m[0].sum()),right_edges=int(m[1].sum()))
-                        if m.any(): row.update(measure(fs[j],m,name))
-                        rows.append(row)
+                    for foot,side in (('left',0),('right',1),('both',None)):
+                        eligible=p.copy()
+                        if side is not None:
+                            eligible[1-side]=False
+                        selected=[]
+                        for mask in selections:
+                            m=mask.copy()
+                            if side is not None:
+                                m[1-side]=False
+                            selected.append(m)
+                        shared=selected[0]&selected[1]
+                        for arm,j,m in [('A',0,selected[0]),('B',1,selected[1]),
+                                        ('GT',2,selected[2]),('A_matched',0,shared),
+                                        ('B_matched',1,shared)]:
+                            if arm=='GT' and name!='ALL': continue
+                            row=dict(source=i,sd=sd,plan=name,observed=geo,foot=foot,arm=arm,
+                                     eligible_edges=int(eligible.sum()),edges=int(m.sum()),
+                                     left_edges=int(m[0].sum()),right_edges=int(m[1].sum()))
+                            if m.any(): row.update(measure(fs[j],m,name))
+                            rows.append(row)
     args.out.mkdir(exist_ok=True,parents=True)
     write(args.out/'per_source.csv',rows)
     rng=np.random.default_rng(3407)
     summaries=[]
-    for sd,name,geo in sorted({(r['sd'],r['plan'],r['observed']) for r in rows}):
-        group=[r for r in rows if (r['sd'],r['plan'],r['observed'])==(sd,name,geo)]
+    for sd,name,geo,foot in sorted({(r['sd'],r['plan'],r['observed'],r['foot']) for r in rows}):
+        group=[r for r in rows if (r['sd'],r['plan'],r['observed'],r['foot'])==(sd,name,geo,foot)]
         data={arm:[r for r in group if r['arm']==arm] for arm in {r['arm'] for r in group}}
-        metrics=sorted({k for r in group for k in r} - {'source','sd','plan','observed','arm','eligible_edges','edges','left_edges','right_edges'})
+        metrics=sorted({k for r in group for k in r} - {'source','sd','plan','observed','foot','arm','eligible_edges','edges','left_edges','right_edges'})
         for metric in ['edge_fraction']+metrics:
             def series(rr):
                 return np.array([r['edges']/r['eligible_edges'] if metric=='edge_fraction' and r['eligible_edges']
                                  else r.get(metric,np.nan) for r in rr])
             v={k:series(rr) for k,rr in data.items()}
-            rec=dict(sd=sd,plan=name,observed=geo,metric=metric)
+            rec=dict(sd=sd,plan=name,observed=geo,foot=foot,metric=metric)
             for k in sorted(v):
                 x=v[k]
                 rec[k+'_n']=int(np.isfinite(x).sum())
