@@ -86,8 +86,11 @@ generated-height filter is applied to the primary prescribed-state results.
 | SLIDE horizontal support speed (m/s) | 0.889 | 0.601 | −0.289 [−0.480, −0.124] (−32.5%) | 19 sources |
 | AIR horizontal foot speed (m/s) | 0.522 | 0.404 | −0.119 [−0.169, −0.075] (−22.7%) | 22 sources |
 | Root travel (m) | 2.110 | 1.584 | −0.526 [−0.818, −0.268] (−24.9%) | 9 prompts |
+| Root speed (m/s) | 0.368 | 0.278 | −0.090 [−0.133, −0.049] (−24.4%) | 9 prompts |
+| Whole-body joint speed (m/s) | 0.514 | 0.399 | −0.116 [−0.160, −0.072] (−22.5%) | 9 prompts |
 | Root-relative joint speed (m/s) | 0.257 | 0.202 | −0.055 [−0.079, −0.031] (−21.3%) | 9 prompts |
 | Airborne ankle/toe speed (m/s) | 1.152 | 0.792 | −0.361 [−0.602, −0.129] (−31.3%) | 7 prompts |
+| Swing-foot speed (m/s) | 1.131 | 0.796 | −0.335 [−0.559, −0.116] (−29.6%) | 7 prompts |
 
 The stronger Gaussian G step also reduced movement broadly: STICK support
 speed −48.6%, SLIDE −56.4%, AIR horizontal foot speed −38.3%, and root travel
@@ -144,12 +147,141 @@ substantially, so raw gradient norm is not a sufficient account of optimizer
 behavior; however, those differences did not yield meaningful contact
 selectivity in this evaluation.
 
+The reconstructed cosine of the raw combined M/T gradients was 0.930–0.960;
+the measured AdamW update cosine was 0.802–0.848. Per-group values are in
+[`stage1_gradient_pairwise.csv`](results/stage1_gradient_pairwise.csv).
+
 This is not evidence that Student's t is mathematically invalid or could never
 help after training. It is evidence against spending a matched 100-update
 continuation on the present `nu=3` setting without a new hypothesis. The
 predeclared continuation gate was credible selective improvement over M; it
-was not met. The handoff-requested velocity-only versus non-velocity component
-replay is being completed before the final report is frozen.
+was not met.
+
+### Velocity-only versus the other physical terms
+
+I separated the Student velocity gradient `V` from the unchanged
+height+pitch+penetration gradient `N` on the same three update-zero batches.
+Each was combined with the same reconstruction gradient, and one actual AdamW
+step was applied from the same restored optimizer state. `T` is their sum.
+This is a temporary attribution diagnostic, not a new training objective.
+
+| Metric | R | V only | N only | Full T |
+|---|---:|---:|---:|---:|
+| STICK support speed (m/s) | 0.401 | 0.268 | 0.380 | 0.263 |
+| SLIDE support speed (m/s) | 0.889 | 0.607 | 0.855 | 0.601 |
+| AIR horizontal foot speed (m/s) | 0.522 | 0.426 | 0.508 | 0.404 |
+| Root travel (m) | 2.110 | 1.648 | 1.995 | 1.584 |
+| Root-relative joint speed (m/s) | 0.257 | 0.207 | 0.245 | 0.202 |
+
+For V versus R, the paired changes were STICK support −0.133 m/s
+[−0.186, −0.087] (−33.2%), SLIDE support −0.282 [−0.483, −0.110]
+(−31.8%), AIR horizontal speed −0.096 [−0.143, −0.053] (−18.4%), root travel
+−0.462 m [−0.723, −0.230] (−21.9%), and root-relative joint speed −0.050 m/s
+[−0.071, −0.029] (−19.4%). These intervals use 32, 19, 22, 9, and 9 paired
+sources/prompts, respectively.
+
+For N versus R, corresponding changes were −5.3% STICK, −3.9% SLIDE, −2.8%
+AIR, −5.5% root travel, and −4.4% root-relative joint speed. This supports the
+conclusion that the sticking-velocity term is the dominant source of the
+one-step movement change in this replay. Its shared generator gradient also
+reduces AIR, root, and articulation movement even though AIR is not directly
+in the velocity mask. It does not establish how individual components behave
+after multiple training steps.
+
+The decomposed velocity and non-velocity parameter gradients were not
+consistently aligned: their global cosine was +0.485, +0.050, and −0.109 across
+the three batches. Group-level norms and cosines are in
+[`stage3_components_gradient_decomposition.csv`](results/stage3_components_gradient_decomposition.csv).
+The component replay identity and matching batches are in
+[`stage3_components_provenance.json`](results/stage3_components_provenance.json).
+The component motion tables are in
+[`stage3_components_perfoot.csv`](results/stage3_components_perfoot.csv),
+[`stage3_components_prompt.csv`](results/stage3_components_prompt.csv), and
+[`stage3_components_interventions.csv`](results/stage3_components_interventions.csv).
+The overview plot is
+[`stage3_component_attribution.png`](results/stage3_component_attribution.png).
+At the target-foot interior, V changed STICK→SLIDE support speed by only
++0.000027 m/s [−0.000020, +0.000080] and SLIDE→STICK by −0.000121
+[−0.000635, +0.000207]. N produced +0.000058 m/s [+0.000014, +0.000110]
+for STICK→SLIDE, but +0.000129 m/s [−0.000016, +0.000308] for SLIDE→STICK,
+which has the wrong sign. These are negligible changes beside the state-speed
+reductions and do not establish useful contact control.
+
+### Physical projection versus shared generator parameters
+
+To locate where the broad velocity-only response enters, I split the same
+Student velocity gradient into `P` (only `physical_embed` parameters) and `S`
+(all other generator parameters). Each candidate started from the same
+update-zero model and optimizer state, used the same batch and generation
+randomness as its unchanged reference, and made exactly one temporary AdamW
+update. Three independent training-batch/noise replays and the two fixed
+generation seeds were used. The per-foot table averages both seeds and all
+three replays within each source before source-level paired bootstrap.
+
+| Candidate | Metric | Unchanged | After update | Paired change (95% CI) | Sources |
+|---|---|---:|---:|---:|---:|
+| P | STICK support speed (m/s) | 0.324 | 0.401 | +0.077 [+0.047, +0.114] | 32 |
+| P | SLIDE support speed (m/s) | 0.769 | 0.889 | +0.119 [+0.041, +0.218] | 19 |
+| P | AIR horizontal foot speed (m/s) | 0.494 | 0.522 | +0.028 [−0.016, +0.068] | 22 |
+| S | STICK support speed (m/s) | 0.324 | 0.268 | −0.056 [−0.080, −0.034] | 32 |
+| S | SLIDE support speed (m/s) | 0.769 | 0.611 | −0.159 [−0.277, −0.056] | 19 |
+| S | AIR horizontal foot speed (m/s) | 0.494 | 0.426 | −0.068 [−0.109, −0.032] | 22 |
+
+The projection-only update did not reduce prescribed STICK or SLIDE movement;
+it increased both in this one-step replay. Its generation-panel movement
+changes were noisy and generally small. The shared-parameter update reduced
+STICK, SLIDE, and AIR speeds, matching the broad response seen in the full
+velocity-only update. It also reduced root travel in all three replay means
+(mean paired change −0.302 m); the individual nine-prompt bootstrap intervals
+were broad and varied in magnitude. Thus the measured broad suppression is
+carried by the gradient on shared generator weights, not by `physical_embed`
+alone. This does not prove that a trained conditioning projection could never
+learn contact selectivity; one-step effects and the small prompt panel cannot
+answer that.
+
+Localized counterfactual contact-plan changes remained very small for both
+splits. Across three independent replays, target-interior support-speed
+changes were near zero and their source-bootstrap intervals generally crossed
+zero. The split therefore did not reveal useful per-foot contact
+responsiveness hidden in the original full-gradient result. Full per-replay
+prompt and intervention tables are in
+[`stage4_projection_prompt_replicates.csv`](results/stage4_projection_prompt_replicates.csv)
+and [`stage4_projection_interventions.csv`](results/stage4_projection_interventions.csv);
+gradient and AdamW group diagnostics are in
+[`stage4_projection_gradients.csv`](results/stage4_projection_gradients.csv).
+See [`stage4_projection_attribution.png`](results/stage4_projection_attribution.png)
+for the per-foot comparison and
+[`stage4_projection_provenance.json`](results/stage4_projection_provenance.json)
+for checkpoint, panel, and replay identities.
+
+## Hypotheses
+
+- **H1, excessive Gaussian precision:** full-strength G is more suppressive
+  than T, but M reproduces T's motion effect after matching the Student
+  gradient norm. This does not support Student's t as a better first-step
+  trade-off than simply reducing Gaussian gradient magnitude.
+- **H2, unfavorable physical-gradient direction:** supported for this
+  update-zero setup. The Student velocity-only gradient reduces AIR movement,
+  root travel, and articulation along with prescribed STICK speed. The other
+  terms are much smaller on average. The projection/shared split further
+  localizes the broad response to updates on shared generator weights. This is
+  consistent with shared-parameter redistribution, not direct AIR velocity
+  supervision. It does not imply that every reduction in travel is
+  undesirable.
+- **H3, optimizer transformation:** also supported locally. Raw combined M/T
+  gradients had cosine 0.930–0.960, while their actual AdamW updates had
+  cosine 0.802–0.848 and relative vector differences 0.551–0.630. Global
+  clipping applies a scalar, but AdamW's adaptive coordinate scaling changes
+  the direction. The one-step motion endpoints remained close despite that
+  parameter-space difference.
+
+No follow-on training was run. The Stage 2 gate required credible selective
+improvement over M; neither the full Student step nor its velocity-only
+component demonstrated it. A further experiment should test a distinct
+hypothesis about changing the physical gradient direction or its interaction
+with the optimizer, rather than repeat a coefficient or distribution sweep.
+The projection/shared split does not change that decision: the projection-only
+step did not reduce sticking speed or improve contact-plan responsiveness.
 
 ## Reproduction and limits
 
@@ -167,7 +299,8 @@ The remaining replay indices substitute `1` and `2` in the command and output
 path. The separate gradient audit reran those commands with `--skip-motion`
 after adding direct T/G gradient cosine and T/M AdamW comparisons. The component
 replay uses `--student-replay --component-replay` and the same checkpoint,
-indices, and seeds.
+indices, and seeds. All three component replays completed without OOM or
+nonfinite gradients; their generated arrays remain on the server.
 
 Compact numerical outputs are committed; generated world arrays and logs stay
 on the research server under `/disk2/janine/physmard_robust_physics/`. This

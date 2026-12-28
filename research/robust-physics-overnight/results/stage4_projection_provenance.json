@@ -1,0 +1,18 @@
+{
+  "base_commit": "459be2d40e1f75f6031d1c64b8278ec28ca122f2",
+  "implementation_commit": "4d5bec092fbb607aedfe08b41a5b1727a749736f",
+  "checkpoint_sha256": "8315048ff45398dd899debb8a973a0f94764e01cf0b5b07aeaf030476d1e52ec",
+  "checkpoint_update": 0,
+  "student_nu": 3,
+  "sampler": "18 MAR x 50 native stochastic DDPM, trimmed masks, activation checkpointing",
+  "candidate_P": "Student-t velocity gradient applied only to physical_embed parameters",
+  "candidate_S": "same Student-t velocity gradient applied to all generator parameters except physical_embed",
+  "replays": 3,
+  "generation_seeds": [
+    2026121501,
+    2026121502
+  ],
+  "posterior_panel_sha256": "22bae0e5612c5d243fc5bcc6201407b2b546658f857c2a22a45076a268544c1c",
+  "bootstrap_unit": "source motion; two generation seeds and three training-batch replays averaged within source",
+  "frozen_models_clean": true
+}

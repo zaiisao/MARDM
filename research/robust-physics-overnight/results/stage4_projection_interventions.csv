@@ -1,0 +1,13 @@
+replicate,checkpoint_update,multiplier,location,direction,metric,eligible_sources,paired_delta_mean,ci95_low,ci95_high
+0,0,P,target_interior,slide_to_stick,support_horizontal_speed_m_s,13,0.00025168768703364406,-3.586229957783451e-06,0.0007059215881431903
+0,0,P,target_interior,stick_to_slide,support_horizontal_speed_m_s,19,-4.0503708939803274e-05,-0.00011551392718071216,2.002240906126399e-05
+0,0,S,target_interior,slide_to_stick,support_horizontal_speed_m_s,13,-5.720810105021183e-05,-0.00013278300712744775,1.7625020028879906e-05
+0,0,S,target_interior,stick_to_slide,support_horizontal_speed_m_s,19,-8.867845233333738e-06,-4.987822275755829e-05,3.286906346482664e-05
+1,0,P,target_interior,slide_to_stick,support_horizontal_speed_m_s,13,4.107508665094009e-05,-0.00012591812544717238,0.00028016977012157424
+1,0,P,target_interior,stick_to_slide,support_horizontal_speed_m_s,19,6.919028237462044e-05,-5.313967305578683e-05,0.00024080367170666386
+1,0,S,target_interior,slide_to_stick,support_horizontal_speed_m_s,13,-0.00017463372877010933,-0.0004956187734093803,5.940644321246762e-05
+1,0,S,target_interior,stick_to_slide,support_horizontal_speed_m_s,19,-8.569331839680672e-06,-0.00014037072756572773,0.00011439326733938927
+2,0,P,target_interior,slide_to_stick,support_horizontal_speed_m_s,13,-0.00036706485284062533,-0.0010439894394949079,0.00011820754466148515
+2,0,P,target_interior,stick_to_slide,support_horizontal_speed_m_s,19,1.3266873889063535e-05,-5.5029665083183274e-05,6.843869127088079e-05
+2,0,S,target_interior,slide_to_stick,support_horizontal_speed_m_s,13,0.0007676290204891792,-5.652552219824149e-05,0.0023393532700048615
+2,0,S,target_interior,stick_to_slide,support_horizontal_speed_m_s,19,1.608332815138917e-05,-3.850272562550871e-05,6.675281819250238e-05

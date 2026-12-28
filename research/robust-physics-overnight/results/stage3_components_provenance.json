@@ -1,0 +1,90 @@
+{
+  "source_commit": "459be2d40e1f75f6031d1c64b8278ec28ca122f2",
+  "implementation_commit": "b4fb43d8e95cd2b610e8e4ef04d735763b868972",
+  "checkpoint_sha256": "8315048ff45398dd899debb8a973a0f94764e01cf0b5b07aeaf030476d1e52ec",
+  "checkpoint_path": "/disk2/janine/mardm_diffgen_physics_100/C/step_0000.pt",
+  "panel_path": "/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/contact_panels/panel_A2_2000.npz",
+  "panel_sha256": "22bae0e5612c5d243fc5bcc6201407b2b546658f857c2a22a45076a268544c1c",
+  "posterior_path": "/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/contact_panels/posterior_plans_2000.npz",
+  "posterior_sha256": "82a384d59b24784222a486691c32644c619b736524201bb355963e5c24adb1d2",
+  "student_nu": 3,
+  "component_definition": {
+    "V": "Student-t sticking velocity component only",
+    "N": "Gaussian height + flat pitch + penetration components"
+  },
+  "sampler": "18 MAR x 50 DDPM, trimmed nested masks, checkpointed differentiable rollout",
+  "replicates": [
+    {
+      "replicate": 0,
+      "batch_sha256": "bcd6ee958c62b35e03c9432bac5c8c3db254c6873875e8bb30fa2358700cb93a",
+      "physics_micro_indices": [
+        16,
+        49,
+        56,
+        12,
+        8,
+        52,
+        4,
+        2
+      ],
+      "optimizer_candidates_restored": true,
+      "frozen_models_clean": true,
+      "candidate_labels": [
+        "R",
+        "G",
+        "M",
+        "T",
+        "V",
+        "N"
+      ]
+    },
+    {
+      "replicate": 1,
+      "batch_sha256": "018263b756c4c1b5a93e4ea30f74e41d72123df4e9f6ad669c37dd9dfae94fb9",
+      "physics_micro_indices": [
+        50,
+        32,
+        14,
+        5,
+        49,
+        23,
+        3,
+        61
+      ],
+      "optimizer_candidates_restored": true,
+      "frozen_models_clean": true,
+      "candidate_labels": [
+        "R",
+        "G",
+        "M",
+        "T",
+        "V",
+        "N"
+      ]
+    },
+    {
+      "replicate": 2,
+      "batch_sha256": "fcbe7df85fa8f0152d1d6953dc030f0413d33327be2e976e3e11401c569cc545",
+      "physics_micro_indices": [
+        7,
+        44,
+        30,
+        25,
+        5,
+        8,
+        59,
+        6
+      ],
+      "optimizer_candidates_restored": true,
+      "frozen_models_clean": true,
+      "candidate_labels": [
+        "R",
+        "G",
+        "M",
+        "T",
+        "V",
+        "N"
+      ]
+    }
+  ]
+}
