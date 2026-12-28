@@ -1,0 +1,37 @@
+{
+  "A_reconstruction": {
+    "updates": 1000,
+    "clipping_count": 1000,
+    "clipping_fraction": 1.0,
+    "preclip_grad_norm_mean": 34980.103151367184,
+    "preclip_grad_norm_median": 31310.8203125,
+    "update_1000": {
+      "reconstruction": -30521.65234375,
+      "physical": 650.079833984375,
+      "components": {
+        "height": 37.64000701904297,
+        "pitch": 319.0205078125,
+        "velocity": 249.65570068359375,
+        "penetration": 43.76362609863281
+      }
+    }
+  },
+  "B_physics": {
+    "updates": 1000,
+    "clipping_count": 1000,
+    "clipping_fraction": 1.0,
+    "preclip_grad_norm_mean": 34988.17963623047,
+    "preclip_grad_norm_median": 31317.501953125,
+    "update_1000": {
+      "reconstruction": -30521.6953125,
+      "physical": -87.05735778808594,
+      "components": {
+        "height": -130.02256774902344,
+        "pitch": 191.7040557861328,
+        "velocity": -5.107131004333496,
+        "penetration": -143.6317138671875
+      }
+    }
+  },
+  "randomness_hashes_match_through_1000": true
+}
