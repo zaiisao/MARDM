@@ -297,6 +297,11 @@ def main():
     if a.init_checkpoint and a.resume:raise ValueError('--init-checkpoint and --resume are mutually exclusive')
     if a.generated_physics and (a.init_checkpoint is not None or a.resume is None):
         raise ValueError('Arm C requires --resume from the common update-0 A/B checkpoint')
+    if a.generated_physics:
+        if a.c!=0.0003890523122530724:
+            raise ValueError('Arm C keeps the historical B c_PIDM exactly')
+        if sha256_file(a.resume)!='0acda170e41491c02f027722bd7d2f6088a2dba98428e8a06c515879ba0c21f1':
+            raise ValueError('Arm C must resume from the verified common A/B update-0 checkpoint')
     if a.generated_physics and a.batch_size!=64:
         raise ValueError('Arm C preserves the matched reconstruction batch size 64')
     if not 1<=a.physics_microbatch<=a.batch_size:raise ValueError('invalid physics microbatch')
@@ -350,7 +355,7 @@ def main():
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
     order=None;epoch=0;offset=0;start=0;t0=time.time()
     if a.resume:
-        ck=torch.load(a.resume,map_location='cpu',weights_only=False)
+        ck=torch.load(a.resume,map_location='cpu',weights_only=False,mmap=True)
         for module,key in ((model,'mardm'),(ema,'ema_mardm')):
             missing,unexpected=module.load_state_dict(ck[key],strict=False)
             assert not unexpected and all(n.startswith('clip_model.') for n in missing)
@@ -446,8 +451,9 @@ def main():
                     diagnostics=selected_gradient_diagnostics(model,rec_grads,diagnostic_names)
                     diagnostics['reconstruction_global_gradient_norm']=reconstruction_global_norm
                     if step==1:
-                        for name,value in diagnostics.items():
-                            if name in diagnostic_names and value['physics_norm'] is not None and not value['physics_norm']>0:
+                        for name in diagnostic_names:
+                            value=diagnostics[name]
+                            if value['physics_norm'] is None or not np.isfinite(value['physics_norm']) or value['physics_norm']<=0:
                                 raise RuntimeError(f'physical gradient failed to reach {name}')
                         if any(p.grad is not None for p in ae.parameters()):
                             raise RuntimeError('frozen AE received parameter gradients')
