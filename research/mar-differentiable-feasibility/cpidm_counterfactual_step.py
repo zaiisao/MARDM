@@ -177,6 +177,8 @@ def main():
     ap.add_argument('--skip-motion', action='store_true', help='gradient/optimizer-only diagnostic')
     ap.add_argument('--student-replay', action='store_true',
                     help='compare R/G/norm-matched-G/Student-t at the common update-0 state')
+    ap.add_argument('--component-replay', action='store_true',
+                    help='also isolate Student velocity-only and non-velocity one-step candidates')
     args = ap.parse_args()
     args.updates = tuple(int(x) for x in args.updates.split(','))
     if not args.updates or any(x not in (0,10,25,50,100) for x in args.updates):
@@ -184,6 +186,8 @@ def main():
     if args.replicate < 0: ap.error('--replicate must be nonnegative')
     if args.student_replay and args.updates != (0,):
         ap.error('--student-replay is defined only at the common update-0 checkpoint')
+    if args.component_replay and not args.student_replay:
+        ap.error('--component-replay requires --student-replay')
     device = torch.device(args.device)
     torch.cuda.set_device(device); torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
@@ -251,6 +255,8 @@ def main():
         optimizer.zero_grad(set_to_none=True)
         base_gradient_stats = norms_and_pairs(rec_grads, phys_grads, names, 0.)
         student_grads = None
+        student_velocity_grads = None
+        student_nonvelocity_grads = None
         student_terms_values = None
         student_norm_match = None
         student_gaussian_cosines = {}
@@ -270,8 +276,22 @@ def main():
                 raise RuntimeError('Student physical components contain nonfinite values')
             gaussian_values = {k: float(v.detach()) for k, v in terms.items()}
             student_terms_values = {k: float(v.detach()) for k, v in student_terms.items()}
-            sum(student_terms.values()).backward()
-            student_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
+            if args.component_replay:
+                pvalues = tuple(p for _,p in params)
+                velocity = torch.autograd.grad(student_terms['velocity'], pvalues,
+                                               retain_graph=True, allow_unused=True)
+                nonvelocity = torch.autograd.grad(student_terms['height'] + student_terms['pitch'] +
+                                                  student_terms['penetration'], pvalues,
+                                                  retain_graph=False, allow_unused=True)
+                student_velocity_grads = [None if g is None else g.detach().cpu().clone() for g in velocity]
+                student_nonvelocity_grads = [None if g is None else g.detach().cpu().clone() for g in nonvelocity]
+                student_grads = [None if a is None and b is None else
+                                 (torch.zeros_like(b) if a is None else a) +
+                                 (torch.zeros_like(a) if b is None else b)
+                                 for a,b in zip(student_velocity_grads,student_nonvelocity_grads)]
+            else:
+                sum(student_terms.values()).backward()
+                student_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
             optimizer.zero_grad(set_to_none=True)
             if (any(p.grad is not None for p in ae.parameters()) or
                 any(p.grad is not None for p in post.parameters()) or
@@ -323,6 +343,9 @@ def main():
         if args.student_replay:
             candidate_specs = [('R', 0.0, phys_grads), ('G', 1.0, phys_grads),
                                ('M', student_norm_match, phys_grads), ('T', 1.0, student_grads)]
+            if args.component_replay:
+                candidate_specs.extend([('V', 1.0, student_velocity_grads),
+                                        ('N', 1.0, student_nonvelocity_grads)])
         else:
             candidate_specs = [(str(a), a, phys_grads) for a in MULTIPLIERS]
         if not args.skip_motion:
@@ -331,7 +354,7 @@ def main():
             original_pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, eval_dir)
             for r in original_pilot:
                 motion_metrics.append(dict(checkpoint_update=prior_step, multiplier='unchanged', **r))
-            if prior_step == 0:
+            if prior_step == 0 and not args.component_replay:
                 for seed in cc.SEEDS:
                     worlds = {}
                     for condition, states in (('original',original_states),('localized',localized_states)):
@@ -344,6 +367,10 @@ def main():
                                     panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
                                     target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
                     panel_npz(args.out/f'perfoot_u0000_initial_seed{seed}.npz',worlds['original'],panel_base)
+            elif prior_step == 0:
+                for seed in cc.SEEDS:
+                    world=model_motion(model,ae,captions,lengths,geometry,original_states,mean,std,seed)
+                    panel_npz(args.out/f'perfoot_u0000_initial_seed{seed}.npz',world,panel_base)
         for label, alpha, candidate_phys_grads in candidate_specs:
             with torch.no_grad():
                 for n,p in params: p.copy_(base_state[n].to(device))
@@ -396,7 +423,7 @@ def main():
                                    for k,v in matched_update_diag[group].items()})
             record['actual_global_preclip_norm'] = float(preclip)
             rows.append(record); group_rows[label]=record
-            if not args.skip_motion:
+            if not args.skip_motion and (not args.component_replay or label in ('V', 'N')):
                 # Deployment-prior prompt panel, same text/length and RNG for every candidate.
                 model.eval()
                 eval_dir=args.out/f'nine_u{prior_step:04d}_{label}'; eval_dir.mkdir(parents=True,exist_ok=True)
@@ -453,11 +480,13 @@ def main():
         evaluator=ROOT/'research/mature-human-rewrite-continuation/per_foot_prescribed.py'
         recon_label = 'R' if args.student_replay else '0.0'
         for label, alpha, _ in candidate_specs:
+            if args.component_replay and label not in ('V','N'): continue
             for seed in (2026121501,2026121502):
                 base=args.out/f'perfoot_u0000_initial_seed{seed}.npz'
                 rec=args.out/f'perfoot_u0000_{recon_label}_seed{seed}.npz'
                 cand=args.out/f'perfoot_u0000_{label}_seed{seed}.npz'
-                for reference_label,ref in (('vs_initial',base),('vs_reconstruction_step',rec)):
+                refs=(('vs_initial',base),) if args.component_replay else (('vs_initial',base),('vs_reconstruction_step',rec))
+                for reference_label,ref in refs:
                     out=args.out/f'perfoot_u0000_{label}_{reference_label}_seed{seed}'
                     subprocess.run([sys.executable,str(evaluator),str(ref),str(cand),'--out',str(out)],check=True)
     args.out.joinpath('gradient_optimizer.json').write_text(json.dumps(dict(
