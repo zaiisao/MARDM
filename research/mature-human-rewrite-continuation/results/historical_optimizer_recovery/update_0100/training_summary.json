@@ -1,48 +1,48 @@
 {
   "A": {
-    "updates": 118,
-    "clipping_activated": 118,
+    "updates": 100,
+    "clipping_activated": 100,
     "clipping_fraction": 1.0,
-    "preclip_norm_mean": 34564.390219478286,
-    "preclip_norm_median": 31234.064453125,
+    "preclip_norm_mean": 34781.189560546874,
+    "preclip_norm_median": 31370.525390625,
     "last_update": {
-      "step": 118,
-      "reconstruction": -20953.626953125,
-      "physical": 605.5009155273438,
+      "step": 100,
+      "reconstruction": -39438.8828125,
+      "physical": 543.8267822265625,
       "components": {
-        "height": 31.608272552490234,
-        "pitch": 307.9490051269531,
-        "velocity": 229.044189453125,
-        "penetration": 36.899452209472656
+        "height": 24.926040649414062,
+        "pitch": 280.1171569824219,
+        "velocity": 209.00772094726562,
+        "penetration": 29.775909423828125
       },
-      "preclip_grad_norm": 23946.669921875,
+      "preclip_grad_norm": 41502.6953125,
       "clipping_activated": true,
-      "data_sha256": "2b722e60f9f95e7160637e425dd254644d47086f03feed9b88425b55b4caec0d",
-      "indices_sha256": "6c46f99c7b1faa44b669df2083bec9cb3e85bbee499aefa47f1f7d0a1789047d",
-      "timestep_sha256": "7a050360a34175a95d5e998487bd55f75f97c4e4d90a018f1113b9dd62898f43"
+      "data_sha256": "7da50b33a88313004e730bff590e01ba22e95f4b0feee0a42473eeeabe014ea0",
+      "indices_sha256": "0c47831febedbe6adfb580bfbc2f5e706a4ca640cc80150167a23429a71c5cba",
+      "timestep_sha256": "58ad346d5d962938e6278a3a421f87c50cf8a2ad980df42ca937886e235be0ff"
     }
   },
   "B": {
-    "updates": 118,
-    "clipping_activated": 118,
+    "updates": 100,
+    "clipping_activated": 100,
     "clipping_fraction": 1.0,
-    "preclip_norm_mean": 34572.40239340572,
-    "preclip_norm_median": 31224.857421875,
+    "preclip_norm_mean": 34788.94046875,
+    "preclip_norm_median": 31413.2421875,
     "last_update": {
-      "step": 118,
-      "reconstruction": -20953.8203125,
-      "physical": -77.17823791503906,
+      "step": 100,
+      "reconstruction": -39439.109375,
+      "physical": -109.97624206542969,
       "components": {
-        "height": -119.62188720703125,
-        "pitch": 184.4508056640625,
-        "velocity": -2.545557975769043,
-        "penetration": -139.4615936279297
+        "height": -120.97940063476562,
+        "pitch": 166.71640014648438,
+        "velocity": -19.002090454101562,
+        "penetration": -136.71115112304688
       },
-      "preclip_grad_norm": 23953.82421875,
+      "preclip_grad_norm": 41520.39453125,
       "clipping_activated": true,
-      "data_sha256": "2b722e60f9f95e7160637e425dd254644d47086f03feed9b88425b55b4caec0d",
-      "indices_sha256": "6c46f99c7b1faa44b669df2083bec9cb3e85bbee499aefa47f1f7d0a1789047d",
-      "timestep_sha256": "7a050360a34175a95d5e998487bd55f75f97c4e4d90a018f1113b9dd62898f43"
+      "data_sha256": "7da50b33a88313004e730bff590e01ba22e95f4b0feee0a42473eeeabe014ea0",
+      "indices_sha256": "0c47831febedbe6adfb580bfbc2f5e706a4ca640cc80150167a23429a71c5cba",
+      "timestep_sha256": "58ad346d5d962938e6278a3a421f87c50cf8a2ad980df42ca937886e235be0ff"
     }
   },
   "matched_randomness_through_100": true
