@@ -53,7 +53,9 @@ def ckpt_for(root, step):
     return p
 
 
-def next_batch_indices(ds, ck, next_step):
+def next_batch_indices(ds, ck, next_step, replicate=0):
+    if replicate:
+        return np.random.default_rng(6407 + replicate).choice(len(ds), 64, replace=False)
     epoch, offset = int(ck['epoch']), int(ck['offset'])
     order_seed = 3407 if epoch == 0 else 3407 + epoch - 1
     order = np.random.default_rng(order_seed).permutation(len(ds))
@@ -152,12 +154,15 @@ def main():
     ap.add_argument('--device', default='cuda:2')
     ap.add_argument('--updates', default='0,10,25,50,100',
                     help='comma-separated saved checkpoint updates to process independently')
+    ap.add_argument('--replicate', type=int, default=0,
+                    help='independent training batch/noise realization; zero exactly reproduces the original step-1 stream')
     ap.add_argument('--panel-dir', type=Path, default=Path('/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/contact_panels'))
     ap.add_argument('--skip-motion', action='store_true', help='gradient/optimizer-only diagnostic')
     args = ap.parse_args()
     args.updates = tuple(int(x) for x in args.updates.split(','))
     if not args.updates or any(x not in (0,10,25,50,100) for x in args.updates):
         ap.error('--updates must contain a subset of 0,10,25,50,100')
+    if args.replicate < 0: ap.error('--replicate must be nonnegative')
     device = torch.device(args.device)
     torch.cuda.set_device(device); torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
@@ -200,10 +205,11 @@ def main():
         scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[50000], gamma=.1)
         scheduler.load_state_dict(ck['scheduler'])
         step = prior_step + 1
-        ix = next_batch_indices(train, ck, step)
-        batch = runner.batch_at(train, ix, 100000 + step, device)
+        stochastic_step = step + 100000 * args.replicate
+        ix = next_batch_indices(train, ck, step, args.replicate)
+        batch = runner.batch_at(train, ix, 100000 + stochastic_step, device)
         recon, conditioning, times = runner.objective(model, ae, post, batch, mean, std, C0,
-                                                       200000 + step, generated=True)
+                                                       200000 + stochastic_step, generated=True)
         recon.backward()
         params = [(n,p) for n,p in model.named_parameters() if p.requires_grad]
         names = [n for n,p in params]
@@ -213,7 +219,7 @@ def main():
         terms, micro_indices, token_predictions, net_calls = runner.generated_physics(
             model, ae, post, batch, conditioning, mean, std,
             float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
-                                              dtype=torch.float64)).reciprocal().mean()), C0, step, 8)
+                                              dtype=torch.float64)).reciprocal().mean()), C0, stochastic_step, 8)
         physics = sum(terms.values()); physics.backward()
         frozen_models_clean = (not any(p.grad is not None for p in ae.parameters()) and
                                not any(p.grad is not None for p in post.parameters()) and
@@ -225,7 +231,7 @@ def main():
         base_gradient_stats = norms_and_pairs(rec_grads, phys_grads, names, 0.)
         timestep_values = times.detach().cpu().tolist()
         timestep_hash = hashlib.sha256(times.detach().cpu().numpy().tobytes()).hexdigest()
-        if prior_step == 0:
+        if prior_step == 0 and args.replicate == 0:
             # Direct full-generation derivative at one nontrivial multiplier.
             direct_terms, _, _, _ = runner.generated_physics(model, ae, post, batch, conditioning, mean, std,
                 float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
@@ -289,7 +295,7 @@ def main():
             delta = [None if p.grad is None else p.detach().cpu()-base_state[n] for n,p in params]
             if alpha == 0.: base_delta = [None if d is None else d.clone() for d in delta]
             update_diag = aggregate_delta(delta, base_delta if base_delta is not None else [torch.zeros_like(x) if x is not None else None for x in delta], names)
-            record = dict(checkpoint_update=prior_step, optimizer_step=prior_step,
+            record = dict(checkpoint_update=prior_step, replicate=args.replicate, optimizer_step=prior_step,
                           counterfactual_update=prior_step + 1,
                           candidate_multiplier=float(alpha), c_pidm=float(alpha*C0),
                           batch_sha256=batch[3], batch_indices=ix.tolist(),
@@ -333,7 +339,7 @@ def main():
                         panel_npz(dest,worlds['original'],panel_base)
             del delta
         reproduction = None
-        if prior_step == 0:
+        if prior_step == 0 and args.replicate == 0:
             log_path = args.checkpoint_dir/'training.jsonl'
             if log_path.is_file():
                 actual = next((json.loads(line) for line in log_path.read_text().splitlines()
@@ -374,7 +380,7 @@ def main():
         source_commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         c0=C0,multipliers=MULTIPLIERS,panel_path=str(panel_path),panel_sha256=sha(panel_path),
         posterior_plan_path=str(posterior_path),posterior_plan_sha256=sha(posterior_path),
-        checkpoints=checkpoint_summary,rows=rows),indent=2)+'\n')
+        replicate=args.replicate,checkpoints=checkpoint_summary,rows=rows),indent=2)+'\n')
     for path, records in ((args.out/'gradient_optimizer.csv', rows),):
         with path.open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in records for k in r)));w.writeheader();w.writerows(records)
