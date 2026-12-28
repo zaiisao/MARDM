@@ -1,0 +1,111 @@
+{
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "weights": "raw",
+  "panel_ids": [
+    0
+  ],
+  "captions": [
+    "a person stands, bent slightly forward, holds onto something with both hands and swings their arms as if they were hitting a golf ball."
+  ],
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "batch": 1,
+  "frames": 56,
+  "outer": 4,
+  "inner": 4,
+  "method": "ddim",
+  "contact_source": "posterior",
+  "trim": true,
+  "activation_checkpoint": true,
+  "token_predictions": 14,
+  "diffusion_network_calls": 56,
+  "forward_seconds": 0.6963158549988293,
+  "backward_seconds": 0.2518897650006693,
+  "total_seconds": 0.9482056199994986,
+  "motions_per_second": 1.054623574157395,
+  "peak_allocated_mib": 2427.06591796875,
+  "peak_reserved_mib": 2972.0,
+  "loss": 9678.1630859375,
+  "components": {
+    "height": -289.4119567871094,
+    "pitch": 480.74920654296875,
+    "velocity": 9771.9580078125,
+    "penetration": -285.13214111328125
+  },
+  "unweighted_residuals": {
+    "root_horizontal_speed_m_s": 0.1204337552189827,
+    "root_horizontal_travel_m_mean": 0.33119282126426697,
+    "root_horizontal_displacement_m_mean": 0.025387268513441086,
+    "root_3d_speed_m_s": 0.13723739981651306,
+    "root_high_frequency_velocity_rms_m_s": 0.034681856632232666,
+    "whole_body_joint_speed_m_s": 0.2647243142127991,
+    "root_relative_joint_speed_m_s": 0.2501305937767029,
+    "root_relative_joint_rom_m_mean": 0.3686867654323578,
+    "max_ground_penetration_m": 0.007717909291386604,
+    "mean_ground_penetration_m": 0.00024297484196722507,
+    "support_height_ground_mean_m": -0.017802203074097633,
+    "airborne_support_height_mean_m": null,
+    "stick_support_horizontal_speed_m_s": 0.2590685784816742,
+    "stick_support_horizontal_speed_edges": 92,
+    "slide_support_horizontal_speed_m_s": 0.3851394057273865,
+    "slide_support_horizontal_speed_edges": 14
+  },
+  "native_latent_max_abs_error": 1.430511474609375e-06,
+  "native_decoded_max_abs_error": 0.0007145404815673828,
+  "native_physical_component_abs_error": {
+    "height": 0.010528564453125,
+    "pitch": 0.027862548828125,
+    "velocity": 0.2626953125,
+    "penetration": 0.00341796875
+  },
+  "native_reference_seconds": 0.060662193995085545,
+  "trim_full_reference_seconds": 1.1384710479978821,
+  "trim_full_latent_max_abs_error": 1.430511474609375e-06,
+  "trim_full_physical_component_abs_error": {
+    "height": 0.010528564453125,
+    "pitch": 0.027862548828125,
+    "velocity": 0.2626953125,
+    "penetration": 0.00341796875
+  },
+  "trim_full_gradient_comparison": {
+    "generator": {
+      "relative_error": 0.00090776170026619,
+      "cosine": 0.9999996364253209,
+      "full_norm": 769282.8441454011,
+      "trimmed_norm": 769656.7826470303
+    },
+    "diffusion_mlp": {
+      "relative_error": 0.0010188710810463783,
+      "cosine": 0.9999995017634671,
+      "full_norm": 593419.7190420432,
+      "trimmed_norm": 593651.169903318
+    },
+    "physical_embed": {
+      "relative_error": 0.000805202777952609,
+      "cosine": 0.9999998966177961,
+      "full_norm": 57635.22256398426,
+      "trimmed_norm": 57675.43060957586
+    },
+    "mar_transformer": {
+      "relative_error": 0.0007910359719529911,
+      "cosine": 0.9999999011288775,
+      "full_norm": 237879.4990840951,
+      "trimmed_norm": 238045.5671904016
+    }
+  },
+  "generated_latent_grad_norm": 7393.306640625,
+  "final_round_to_first_round_grad_norm": 0.14873415231704712,
+  "frozen_ae_and_contact_gradients_absent": true,
+  "round_output_grad_norms": [
+    15159.388671875,
+    5757.271484375,
+    3923.116455078125,
+    2981.010986328125
+  ],
+  "parameter_grad_norms": {
+    "DiffMLPs.net.physical_embed.weight": 57675.4296875,
+    "input_process.poseEmbedding.weight": 137437.921875,
+    "MARTransformer.0.adaLN_modulation.1.weight": 148647.296875
+  },
+  "all_grads_finite": true
+}

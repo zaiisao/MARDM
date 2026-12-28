@@ -1,0 +1,113 @@
+{
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "weights": "raw",
+  "panel_ids": [
+    161
+  ],
+  "captions": [
+    "a person ducks down to walk underneath a bar or fence in front of them. they then turn left, walk around something, then turn left again to climb up a ladder or something."
+  ],
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "batch": 1,
+  "frames": 196,
+  "outer": 4,
+  "inner": 4,
+  "method": "ddim",
+  "contact_source": "posterior",
+  "trim": true,
+  "activation_checkpoint": true,
+  "token_predictions": 49,
+  "diffusion_network_calls": 196,
+  "forward_seconds": 0.3083219780019135,
+  "backward_seconds": 0.2502318889964954,
+  "total_seconds": 0.5585538669984089,
+  "motions_per_second": 1.7903376184178286,
+  "peak_allocated_mib": 2529.00537109375,
+  "peak_reserved_mib": 3252.0,
+  "loss": 12653.134765625,
+  "components": {
+    "height": 1003.1525268554688,
+    "pitch": -58.214195251464844,
+    "velocity": 12857.7470703125,
+    "penetration": -1149.551025390625
+  },
+  "unweighted_residuals": {
+    "root_horizontal_speed_m_s": 0.20594358444213867,
+    "root_horizontal_travel_m_mean": 2.0079498291015625,
+    "root_horizontal_displacement_m_mean": 0.7747136354446411,
+    "root_3d_speed_m_s": 0.3169534504413605,
+    "root_high_frequency_velocity_rms_m_s": 0.031663231551647186,
+    "whole_body_joint_speed_m_s": 0.39893484115600586,
+    "root_relative_joint_speed_m_s": 0.24774689972400665,
+    "root_relative_joint_rom_m_mean": 0.3830990493297577,
+    "max_ground_penetration_m": 0.023659266531467438,
+    "mean_ground_penetration_m": 0.0005572547670453787,
+    "support_height_ground_mean_m": 0.0525665320456028,
+    "airborne_support_height_mean_m": 0.13516341149806976,
+    "stick_support_horizontal_speed_m_s": 0.2936200797557831,
+    "stick_support_horizontal_speed_edges": 93,
+    "slide_support_horizontal_speed_m_s": 0.6293740272521973,
+    "slide_support_horizontal_speed_edges": 15,
+    "air_ankle_toe_speed_m_s": 0.4278377294540405,
+    "airborne_edges": 254
+  },
+  "native_latent_max_abs_error": 3.337860107421875e-06,
+  "native_decoded_max_abs_error": 0.0007938742637634277,
+  "native_physical_component_abs_error": {
+    "height": 0.00970458984375,
+    "pitch": 8.392333984375e-05,
+    "velocity": 1.146484375,
+    "penetration": 0.0028076171875
+  },
+  "native_reference_seconds": 0.0649683159936103,
+  "trim_full_reference_seconds": 1.2661394980023033,
+  "trim_full_latent_max_abs_error": 3.337860107421875e-06,
+  "trim_full_physical_component_abs_error": {
+    "height": 0.00970458984375,
+    "pitch": 8.392333984375e-05,
+    "velocity": 1.146484375,
+    "penetration": 0.0028076171875
+  },
+  "trim_full_gradient_comparison": {
+    "generator": {
+      "relative_error": 0.0012667143465310603,
+      "cosine": 0.99999922161535,
+      "full_norm": 1838459.5841592748,
+      "trimmed_norm": 1839022.2485836819
+    },
+    "diffusion_mlp": {
+      "relative_error": 0.0013916239891798618,
+      "cosine": 0.999999060127809,
+      "full_norm": 1616767.1393262215,
+      "trimmed_norm": 1617273.5281229583
+    },
+    "physical_embed": {
+      "relative_error": 0.0009470323052961429,
+      "cosine": 0.9999997656702879,
+      "full_norm": 96274.22699767575,
+      "trimmed_norm": 96302.06344622113
+    },
+    "mar_transformer": {
+      "relative_error": 0.0008371803344676582,
+      "cosine": 0.99999970817893,
+      "full_norm": 388392.28351500497,
+      "trimmed_norm": 388492.9914663841
+    }
+  },
+  "generated_latent_grad_norm": 10502.3779296875,
+  "final_round_to_first_round_grad_norm": 0.6043727397918701,
+  "frozen_ae_and_contact_gradients_absent": true,
+  "round_output_grad_norms": [
+    107124.078125,
+    30629.041015625,
+    9587.220703125,
+    4.253134250640869
+  ],
+  "parameter_grad_norms": {
+    "DiffMLPs.net.physical_embed.weight": 96302.0703125,
+    "input_process.poseEmbedding.weight": 323659.90625,
+    "MARTransformer.0.adaLN_modulation.1.weight": 245056.5625
+  },
+  "all_grads_finite": true
+}

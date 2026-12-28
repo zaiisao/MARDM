@@ -64,9 +64,42 @@ PYTHONPATH=. python research/mar-differentiable-feasibility/mar_probe.py \
   --weights raw --training-baseline --batch 64 --c-pidm 0.0003890523122530724
 ```
 
-## Results
+## Initial measured results
 
-No runtime, memory, native-parity, gradient-connectivity or sampler-fidelity
-values are reported yet. The checked-in JSON/CSV result files will be added as
-stages complete. Results from synthetic models are not substituted for trained
-checkpoint measurements.
+All values below use the actual B physics update-2000 raw checkpoint, GPU 2
+(RTX A6000), one real validation motion (panel row 161, 196 frames), a sampled
+posterior contact path, and the shared unit likelihood scale. Each timing is a
+single diagnostic run, not a repeated-run median.
+
+| Configuration | Total time | Peak allocated / reserved | Token predictions | Diffusion calls |
+|---|---:|---:|---:|---:|
+| 4 MAR × 4 DDIM, trimmed + activation checkpointing | 0.559 s | 2,529 / 3,252 MiB | 49 | 196 |
+| 18 MAR × 4 DDIM, trimmed + activation checkpointing | 2.560 s | 2,482 / 2,750 MiB | 49 | 196 |
+
+For 4×4 DDIM, the trimmed path matched both the production outer loop and the
+untrimmed differentiable reference under replayed common noise. Maximum latent
+discrepancy was `3.34e-6`; maximum decoded RIC discrepancy was `7.94e-4`. The
+absolute physical component differences were 0.0097 (height), 0.000084
+(pitch), 1.1465 (velocity), and 0.0028 (penetration) at component values on the
+order of 58–12,858. The residuals are floating point differences; the largest
+relative component difference was below `9e-5`.
+
+The full-generator gradient relative error between untrimmed and trimmed runs
+was `1.27e-3` with cosine `0.9999992`. By group, the relative errors were
+`1.39e-3` for the DiffMLP, `9.47e-4` for `physical_embed`, and `8.37e-4` for the
+MAR transformer; cosines were at least `0.9999990`. Gradients were finite,
+frozen AE/contact parameters had no gradients, and a final-round-only loss
+reached the first retained outer prediction with nonzero gradient norm 0.604.
+This is strong directional agreement, though the full-generator difference is
+slightly above a strict `1e-3` threshold.
+
+At 18×4 the generated motion had root horizontal speed 0.221 m/s, travel
+2.151 m, root-relative joint speed 0.211 m/s, sticking support speed 0.508 m/s,
+sliding support speed 0.685 m/s, airborne ankle/toe speed 0.355 m/s, and maximum
+ground penetration 3.82 cm. These are one-motion measurements and are not a
+sampler-quality conclusion.
+
+The compact observations are in `results/runtime_memory.csv`; detailed per-run
+JSONs are alongside it. This initial stage is complete. Repeated timing medians,
+the remaining DDIM/DDPM matrix, batch scaling, the batch-64 training baseline,
+secondary A/EMA verification, and the 32-motion fidelity panel remain pending.

@@ -48,7 +48,7 @@ def load_models(checkpoint_path, weight_kind, device, load_clip=False):
     model = MARDM_models['MARDM-DDPM-XL'](
         ae_dim=512, cond_mode='text', temporal_stride=4, contact_model=contact
     )
-    ck = torch.load(checkpoint_path, map_location='cpu', weights_only=False, mmap=True)
+    ck = torch.load(str(checkpoint_path), map_location='cpu', weights_only=False, mmap=True)
     key = 'mardm' if weight_kind == 'raw' else 'ema_mardm'
     missing, unexpected = model.load_state_dict(ck[key], strict=False)
     if unexpected or any(not k.startswith('clip_model.') for k in missing):
@@ -94,7 +94,7 @@ def training_baseline(args, device):
     model, ae, posterior, _prior = load_models(args.checkpoint, args.weights, device, load_clip=True)
     model.train(); model.clip_model.eval()
     ema = copy.deepcopy(model).eval().requires_grad_(False)
-    ck = torch.load(args.checkpoint, map_location='cpu', weights_only=False, mmap=True)
+    ck = torch.load(str(args.checkpoint), map_location='cpu', weights_only=False, mmap=True)
     ema.load_state_dict(ck['ema_mardm'], strict=False)
     del ck
     optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad),
@@ -152,7 +152,7 @@ def training_baseline(args, device):
         split_grad = named[name].grad
         if split_grad is not None:
             split_error[name] = float((split_grad - base_grad).norm() / base_grad.norm().clamp_min(1e-12))
-    row = dict(kind='existing_runner_objective_no_optimizer_step', checkpoint=str(args.checkpoint),
+    row = dict(run_id=str(time.time_ns()), kind='existing_runner_objective_no_optimizer_step', checkpoint=str(args.checkpoint),
                weights=args.weights, device=str(device), gpu=torch.cuda.get_device_name(device),
                batch_size=args.batch, data_indices=list(range(args.batch)), seed=args.seed,
                c_pidm=args.c_pidm, reconstruction=combined_recon_value,
@@ -291,14 +291,14 @@ def ranked_masks(lengths, max_len, outer, device, seed):
 
 
 def append_runtime_csv(path, row, kind):
-    fields = ['kind', 'checkpoint', 'weights', 'device', 'gpu', 'batch', 'frames',
+    fields = ['run_id', 'kind', 'checkpoint', 'weights', 'device', 'gpu', 'batch', 'frames',
               'outer', 'inner', 'method', 'contact_source', 'trim', 'activation_checkpoint',
               'forward_seconds', 'backward_seconds', 'total_seconds', 'motions_per_second',
               'peak_allocated_mib', 'peak_reserved_mib', 'token_predictions',
               'diffusion_network_calls', 'gradients_finite', 'split_backward_seconds',
               'split_peak_allocated_mib', 'split_peak_reserved_mib',
               'split_gradient_error_json', 'native_reference_seconds', 'loss_components_json']
-    values = dict(kind=kind, checkpoint=row.get('checkpoint'), weights=row.get('weights'),
+    values = dict(run_id=row.get('run_id'), kind=kind, checkpoint=row.get('checkpoint'), weights=row.get('weights'),
                   device=row.get('device'), gpu=row.get('gpu'), batch=row.get('batch_size', row.get('batch')),
                   frames=row.get('frames'), outer=row.get('outer'), inner=row.get('inner'),
                   method=row.get('method'), contact_source=row.get('contact_source'), trim=row.get('trim'),
@@ -314,6 +314,18 @@ def append_runtime_csv(path, row, kind):
                   split_gradient_error_json=json.dumps(row.get('split_vs_combined_relative_gradient_error', {}), sort_keys=True),
                   native_reference_seconds=row.get('native_reference_seconds'),
                   loss_components_json=json.dumps(row.get('components', {}), sort_keys=True))
+    existing_rows = []
+    if path.exists():
+        with path.open(newline='') as f:
+            reader = csv.DictReader(f)
+            old_fields = reader.fieldnames or []
+            existing_rows = list(reader)
+        if old_fields != fields:
+            temporary = path.with_suffix('.csv.tmp')
+            with temporary.open('w', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=fields)
+                writer.writeheader(); writer.writerows(existing_rows)
+            temporary.replace(path)
     exists = path.exists()
     with path.open('a', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields)
@@ -344,9 +356,9 @@ def differentiable_rollout(model, text, lengths, geometry, states, masks, diff,
         noise_shape = (int(active.sum()), model.ae_dim)
         select = keep[active]
         # Dedicated generator makes common random numbers independent of token trimming.
-        def chain(cond_c, cond_p):
-            gen = torch.Generator(device=dev).manual_seed(seed + i * 1009)
-            x = torch.randn(noise_shape, device=dev, generator=gen)[select]
+        def chain(cond_c, cond_p, round_index=i, full_noise_shape=noise_shape, row_select=select):
+            gen = torch.Generator(device=dev).manual_seed(seed + round_index * 1009)
+            x = torch.randn(full_noise_shape, device=dev, generator=gen)[row_select]
             kwargs = dict(c=cond_c, physical_condition=cond_p)
             for j in reversed(range(diff.num_timesteps)):
                 t = torch.full((len(x),), j, device=dev, dtype=torch.long)
@@ -357,7 +369,7 @@ def differentiable_rollout(model, text, lengths, geometry, states, masks, diff,
                 else:
                     out = diff.p_mean_variance(model.DiffMLPs.net, x, t,
                                                clip_denoised=False, model_kwargs=kwargs)
-                    eps = torch.randn(noise_shape, device=dev, generator=gen)[select]
+                    eps = torch.randn(full_noise_shape, device=dev, generator=gen)[row_select]
                     x = out['mean'] + (t != 0).float()[:, None] * torch.exp(.5 * out['log_variance']) * eps
             return x
 
@@ -380,7 +392,8 @@ def native_generate_with_replayed_noise(model, text, lengths, geometry, states,
         i = calls[0]; calls[0] += 1
         dev = z.device
         gen = torch.Generator(device=dev).manual_seed(2901 + i * 1009)
-        x = torch.randn(z.shape, device=dev, generator=gen)
+        noise_shape = (z.shape[0], model.ae_dim)
+        x = torch.randn(noise_shape, device=dev, generator=gen)
         kwargs = dict(c=z, physical_condition=physical_condition)
         for j in reversed(range(diff.num_timesteps)):
             t = torch.full((len(x),), j, device=dev, dtype=torch.long)
@@ -390,7 +403,7 @@ def native_generate_with_replayed_noise(model, text, lengths, geometry, states,
             else:
                 out = diff.p_mean_variance(model.DiffMLPs.net, x, t,
                                            clip_denoised=False, model_kwargs=kwargs)
-                eps = torch.randn(z.shape, device=dev, generator=gen)
+                eps = torch.randn(noise_shape, device=dev, generator=gen)
                 x = out['mean'] + (t != 0).float()[:, None] * torch.exp(.5 * out['log_variance']) * eps
         return x
 
@@ -398,7 +411,7 @@ def native_generate_with_replayed_noise(model, text, lengths, geometry, states,
     model.encode_text = lambda _unused: text
     try:
         torch.manual_seed(seed)
-        return model.generate(None, lengths, outer, 1., geometry, states)
+        return model.generate(None, lengths, outer, 1., geometry, states).transpose(1, 2)
     finally:
         model.DiffMLPs.sample = original_sample
         model.encode_text = original_encode
@@ -417,6 +430,8 @@ def main():
     p.add_argument('--trim', action='store_true')
     p.add_argument('--native-parity', action='store_true',
                    help='compare against production MARDM.generate with replayed common noise')
+    p.add_argument('--trim-parity', action='store_true',
+                   help='compare trimmed outputs and full-generator gradients against an untrimmed reference')
     p.add_argument('--training-baseline', action='store_true',
                    help='measure the existing batch objective with no optimizer step')
     p.add_argument('--c-pidm', type=float, default=0.0003890523122530724)
@@ -468,7 +483,34 @@ def main():
     diff = create_diffusion(timestep_respacing=str(a.inner), noise_schedule='cosine',
                             predict_xstart=True, learn_sigma=False)
     pad, masks = ranked_masks(lengths_tok, token_len, a.outer, dev, seed=192)
+    mean = torch.as_tensor(np.load(NORM / 'Mean.npy'), device=dev, dtype=torch.float32)
+    std = torch.as_tensor(np.load(NORM / 'Std.npy'), device=dev, dtype=torch.float32)
     model.zero_grad(set_to_none=True)
+    full_reference = None
+    full_reference_components = None
+    full_reference_seconds = None
+    if a.trim_parity:
+        if not a.trim:
+            p.error('--trim-parity requires --trim')
+        if a.outer > 8 or a.inner > 16 or a.batch > 2:
+            p.error('use the smaller reference config for --trim-parity: outer<=8, inner<=16, batch<=2')
+        if dev.type == 'cuda': torch.cuda.synchronize()
+        ref_start = time.perf_counter()
+        ref_z, _, _, _ = differentiable_rollout(
+            model, text, lengths_tok, geometry, states, masks, diff, False, False, a.method)
+        ref_decoded = ae.decode(ref_z.transpose(1, 2))
+        ref_terms = physical_nll(ref_decoded, lengths, mean, std, geometry, states,
+                                 posterior.observation_likelihood,
+                                 torch.ones(len(lengths), device=dev), 1.0)
+        sum(ref_terms.values()).backward()
+        full_reference = {name: (param.grad.detach().cpu().clone() if param.grad is not None else None)
+                          for name, param in model.named_parameters() if param.requires_grad}
+        full_reference_components = {k:float(v.detach()) for k, v in ref_terms.items()}
+        full_reference_z = ref_z.detach().cpu()
+        model.zero_grad(set_to_none=True)
+        del ref_z, ref_decoded, ref_terms
+        if dev.type == 'cuda': torch.cuda.synchronize()
+        full_reference_seconds = time.perf_counter() - ref_start
     native_z = None
     native_seconds = None
     if a.native_parity:
@@ -494,9 +536,7 @@ def main():
         cross = torch.autograd.grad(rounds[-1].square().mean(), rounds[0], retain_graph=True,
                                     allow_unused=True)[0]
         cross_round_grad = float(cross.norm()) if cross is not None else 0.0
-    decoded = ae.decode(z.transpose(1, 2)).transpose(1, 2)
-    mean = torch.as_tensor(np.load(NORM / 'Mean.npy'), device=dev, dtype=torch.float32)
-    std = torch.as_tensor(np.load(NORM / 'Std.npy'), device=dev, dtype=torch.float32)
+    decoded = ae.decode(z.transpose(1, 2))
     # Fixed common scale 1.0: posterior_variance == c_pidm. Residual terms are
     # reported individually; no timestep-dependent variance is selected.
     terms = physical_nll(decoded, lengths, mean, std, geometry, states,
@@ -504,7 +544,7 @@ def main():
     loss = sum(terms.values())
     if a.native_parity:
         with torch.no_grad():
-            native_decoded = ae.decode(native_z.transpose(1, 2)).transpose(1, 2)
+            native_decoded = ae.decode(native_z.transpose(1, 2))
             native_terms = physical_nll(
                 native_decoded, lengths, mean, std, geometry, states,
                 posterior.observation_likelihood, torch.ones(len(lengths), device=dev), 1.0)
@@ -523,7 +563,39 @@ def main():
     grad_names = ['DiffMLPs.net.physical_embed.weight', 'input_process.poseEmbedding.weight',
                   'MARTransformer.0.adaLN_modulation.1.weight']
     grads = {n: float(named[n].grad.norm()) if named[n].grad is not None else None for n in grad_names}
-    row = dict(checkpoint=str(a.checkpoint), weights=a.weights, panel_ids=ids, captions=captions,
+    trim_gradient_comparison = None
+    trim_component_comparison = None
+    trim_latent_error = None
+    if a.trim_parity:
+        groups = {'generator': [0., 0., 0., 0.], 'diffusion_mlp': [0., 0., 0., 0.],
+                  'physical_embed': [0., 0., 0., 0.], 'mar_transformer': [0., 0., 0., 0.]}
+        for name, parameter in named.items():
+            if not parameter.requires_grad:
+                continue
+            g0, g1 = full_reference.get(name), parameter.grad
+            if g0 is None and g1 is None:
+                continue
+            a0 = torch.zeros_like(g1, device='cpu') if g0 is None else g0
+            a1 = torch.zeros_like(a0) if g1 is None else g1.detach().cpu()
+            vals = (float((a0 * a0).sum()), float((a1 * a1).sum()),
+                    float((a0 * a1).sum()), float(((a1 - a0) ** 2).sum()))
+            for group in groups:
+                if group == 'generator' or (group == 'diffusion_mlp' and name.startswith('DiffMLPs.')) or \
+                   (group == 'physical_embed' and name == 'DiffMLPs.net.physical_embed.weight') or \
+                   (group == 'mar_transformer' and name.startswith('MARTransformer.')):
+                    accum = groups[group]
+                    for j, value in enumerate(vals):
+                        accum[j] += value
+        trim_gradient_comparison = {}
+        for group, (n0, n1, dot, err) in groups.items():
+            trim_gradient_comparison[group] = dict(
+                relative_error=(err ** .5) / max(n0 ** .5, 1e-20),
+                cosine=dot / max((n0 * n1) ** .5, 1e-20),
+                full_norm=n0 ** .5, trimmed_norm=n1 ** .5)
+        trim_component_comparison = {k:abs(terms[k].item() - full_reference_components[k]) for k in terms}
+        trim_latent_error = float((z.detach().cpu() - full_reference_z).abs().max())
+    run_id = str(time.time_ns())
+    row = dict(run_id=run_id, checkpoint=str(a.checkpoint), weights=a.weights, panel_ids=ids, captions=captions,
                device=str(dev), gpu=torch.cuda.get_device_name(dev) if dev.type == 'cuda' else 'cpu',
                batch=a.batch, frames=max_frames, outer=a.outer, inner=a.inner, method=a.method,
                contact_source=a.contact_source,
@@ -539,12 +611,16 @@ def main():
                native_decoded_max_abs_error=native_decoded_delta,
                native_physical_component_abs_error=native_component_delta,
                native_reference_seconds=native_seconds,
+               trim_full_reference_seconds=full_reference_seconds,
+               trim_full_latent_max_abs_error=trim_latent_error,
+               trim_full_physical_component_abs_error=trim_component_comparison,
+               trim_full_gradient_comparison=trim_gradient_comparison,
                generated_latent_grad_norm=float(z.grad.norm()) if z.grad is not None else None,
                final_round_to_first_round_grad_norm=cross_round_grad,
                frozen_ae_and_contact_gradients_absent=all(p.grad is None for p in list(ae.parameters()) + list(posterior.parameters()) + list(prior.parameters())),
                round_output_grad_norms=[float(y.grad.norm()) if y.grad is not None else None for y in rounds],
                parameter_grad_norms=grads, all_grads_finite=all(v is not None and np.isfinite(v) for v in grads.values()))
-    name = f"{a.weights}_{a.method}_o{a.outer}_i{a.inner}_b{a.batch}_{'trim' if a.trim else 'full'}_{'ckpt' if a.checkpoint_activations else 'plain'}.json"
+    name = f"panel{plan_key}_{a.weights}_{a.method}_o{a.outer}_i{a.inner}_b{a.batch}_{'trim' if a.trim else 'full'}_{'ckpt' if a.checkpoint_activations else 'plain'}_{run_id}.json"
     (a.output / name).write_text(json.dumps(row, indent=2) + '\n')
     append_runtime_csv(a.output / 'runtime_memory.csv', row, 'differentiable_generation')
     print(json.dumps(row, indent=2), flush=True)
