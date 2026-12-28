@@ -72,23 +72,34 @@ def norms_and_pairs(rec, phys, names, alpha):
         r2 = p2 = dot = t2 = 0.
         for i in ids:
             r, p = rec[i], phys[i]
-            if r is not None: r2 += float(r.double().square().sum())
-            if p is not None: p2 += float(p.double().square().sum())
-            if r is not None and p is not None: dot += float((r.double() * p.double()).sum())
+            if r is not None: r2 += float(r.square().sum())
+            if p is not None: p2 += float(p.square().sum())
+            if r is not None and p is not None: dot += float((r * p).sum())
             if r is not None or p is not None:
                 x = (r if r is not None else torch.zeros_like(p)) + alpha * (p if p is not None else torch.zeros_like(r))
                 t2 += float(x.double().square().sum())
         nr, np_, nt = r2**.5, p2**.5, t2**.5
         cosine = dot / (nr * np_) if nr and np_ else None
-        angle = None
-        if nr and nt:
-            d2 = sum(float(((alpha * (phys[i] if phys[i] is not None else torch.zeros_like(rec[i]))).double().square().sum()))
-                     for i in ids if rec[i] is not None or phys[i] is not None)
-            cross = alpha * dot
-            angle = float(np.degrees(np.arccos(np.clip((nr*nr + cross) / (nr*nt), -1, 1))))
+        angle = (float(np.degrees(np.arccos(np.clip((nr*nr + alpha*dot)/(nr*nt),-1,1))))
+                 if nr and nt else None)
         out[group] = dict(reconstruction_norm=nr, physics_norm=np_, combined_preclip_norm=nt,
                           physics_to_reconstruction_ratio=np_ / nr if nr else None,
-                          gradient_cosine=cosine, combined_vs_reconstruction_angle_deg=angle)
+                          gradient_cosine=cosine, combined_vs_reconstruction_angle_deg=angle,
+                          _rec_sq=r2,_phys_sq=p2,_dot=dot)
+    return out
+
+
+def combine_gradient_stats(base, alpha):
+    out={}
+    for group,v in base.items():
+        r2,p2,dot=v['_rec_sq'],v['_phys_sq'],v['_dot']
+        nr,np_=r2**.5,p2**.5
+        nt=max(0.,r2+2*alpha*dot+alpha*alpha*p2)**.5
+        out[group]=dict(reconstruction_norm=nr,physics_norm=np_,combined_preclip_norm=nt,
+            physics_to_reconstruction_ratio=np_/nr if nr else None,
+            gradient_cosine=dot/(nr*np_) if nr and np_ else None,
+            combined_vs_reconstruction_angle_deg=(float(np.degrees(np.arccos(np.clip((r2+alpha*dot)/(nr*nt),-1,1))))
+                if nr and nt else None),_rec_sq=r2,_phys_sq=p2,_dot=dot)
     return out
 
 
@@ -102,13 +113,13 @@ def aggregate_delta(delta, reference, names):
         for i in ids:
             d, r = delta[i], reference[i]
             if d is None or r is None: continue
-            d2 += float(d.double().square().sum()); r2 += float(r.double().square().sum())
-            dot += float((d.double() * r.double()).sum())
+            d2 += float(d.square().sum()); r2 += float(r.square().sum())
+            dot += float((d * r).sum())
             mismatch += int((torch.sign(d) != torch.sign(r)).sum())
             denom += d.numel()
         nd, nr = d2**.5, r2**.5
         result[group] = dict(update_norm=nd, update_cosine_to_reconstruction_only=dot/(nd*nr) if nd and nr else None,
-                             relative_update_difference=(sum(float((delta[i]-reference[i]).double().square().sum())
+                             relative_update_difference=(sum(float((delta[i]-reference[i]).square().sum())
                                  for i in ids if delta[i] is not None and reference[i] is not None)**.5 / nr) if nr else None,
                              update_sign_mismatch_fraction=mismatch/denom if denom else None)
     return result
@@ -211,6 +222,7 @@ def main():
             raise RuntimeError('a frozen AE/contact module received parameter gradients')
         phys_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
         optimizer.zero_grad(set_to_none=True)
+        base_gradient_stats = norms_and_pairs(rec_grads, phys_grads, names, 0.)
         timestep_values = times.detach().cpu().tolist()
         timestep_hash = hashlib.sha256(times.detach().cpu().numpy().tobytes()).hexdigest()
         if prior_step == 0:
@@ -270,7 +282,7 @@ def main():
                     if rg is None: rg=torch.zeros_like(pg)
                     if pg is None: pg=torch.zeros_like(rg)
                     p.grad=(rg + float(alpha)*pg).to(device, non_blocking=True)
-            gdiag = norms_and_pairs(rec_grads, phys_grads, names, float(alpha))
+            gdiag = combine_gradient_stats(base_gradient_stats, float(alpha))
             preclip = torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
             clip_scale = min(1., 1./float(preclip)) if float(preclip)>0 else 1.
             optimizer.step(); scheduler.step()
@@ -286,7 +298,7 @@ def main():
                           physics_diffusion_network_calls=net_calls, direct_derivative_scale_error=direct_scale_error,
                           clipping_scale=float(clip_scale), scheduler_lr=float(optimizer.param_groups[0]['lr']))
             for group in gdiag:
-                record.update({f'{group}_{k}':v for k,v in gdiag[group].items()})
+                record.update({f'{group}_{k}':v for k,v in gdiag[group].items() if not k.startswith('_')})
                 record.update({f'{group}_{k}':v for k,v in update_diag[group].items()})
                 record[f'{group}_weighted_physics_gradient_norm'] = float(alpha) * gdiag[group]['physics_norm']
                 record[f'{group}_weighted_physics_to_reconstruction_ratio'] = (
