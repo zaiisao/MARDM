@@ -1,0 +1,278 @@
+[
+  {
+    "batch": 0,
+    "source_indices": [
+      1009,
+      715,
+      411,
+      460,
+      766,
+      1416,
+      83,
+      706
+    ],
+    "batch_sha256": "9f6ee9074fddbbc1fa9ac39d1548903675becd037d75f5142cace130b7451f55",
+    "timesteps": [
+      [
+        41,
+        6,
+        43,
+        22,
+        23,
+        3,
+        0,
+        39
+      ],
+      [
+        31,
+        5,
+        38,
+        48,
+        19,
+        31,
+        32,
+        23
+      ],
+      [
+        17,
+        32,
+        13,
+        47,
+        42,
+        5,
+        15,
+        32
+      ],
+      [
+        35,
+        39,
+        42,
+        35,
+        13,
+        19,
+        25,
+        19
+      ]
+    ],
+    "reconstruction": -56165.1796875,
+    "physical": -86.43450927734375,
+    "components": {
+      "height": -157.26397705078125,
+      "pitch": 252.96856689453125,
+      "velocity": -10.628691673278809,
+      "penetration": -171.51040649414062
+    },
+    "reconstruction_gradient_norm": 81732.10102508108,
+    "physical_gradient_norm": 178.0887538403902,
+    "cosine": 0.0740198342954789,
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.0003890523122530724
+  },
+  {
+    "batch": 1,
+    "source_indices": [
+      750,
+      1004,
+      260,
+      80,
+      472,
+      155,
+      143,
+      1093
+    ],
+    "batch_sha256": "363952134c7f464317845c0bfd4755e6171d7f64fc46f56a3b9c3b357fb094be",
+    "timesteps": [
+      [
+        20,
+        3,
+        13,
+        32,
+        35,
+        28,
+        16,
+        0
+      ],
+      [
+        23,
+        41,
+        38,
+        5,
+        0,
+        44,
+        29,
+        39
+      ],
+      [
+        48,
+        6,
+        47,
+        4,
+        38,
+        14,
+        35,
+        21
+      ],
+      [
+        48,
+        30,
+        22,
+        22,
+        19,
+        15,
+        29,
+        43
+      ]
+    ],
+    "reconstruction": -81824.328125,
+    "physical": -9.4561767578125,
+    "components": {
+      "height": -102.11546325683594,
+      "pitch": 188.49920654296875,
+      "velocity": 26.032245635986328,
+      "penetration": -121.87216186523438
+    },
+    "reconstruction_gradient_norm": 295525.5520146514,
+    "physical_gradient_norm": 693.2184432787668,
+    "cosine": 0.06058344916522098,
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.0003890523122530724
+  },
+  {
+    "batch": 2,
+    "source_indices": [
+      707,
+      231,
+      143,
+      1460,
+      266,
+      684,
+      960,
+      561
+    ],
+    "batch_sha256": "12554df2c6a35546ead6cf93ea0b8276324073c1b5f1ef99430f047bda4dabc1",
+    "timesteps": [
+      [
+        38,
+        19,
+        20,
+        15,
+        27,
+        20,
+        25,
+        5
+      ],
+      [
+        6,
+        3,
+        26,
+        46,
+        15,
+        28,
+        46,
+        47
+      ],
+      [
+        48,
+        33,
+        5,
+        2,
+        4,
+        39,
+        21,
+        40
+      ],
+      [
+        41,
+        15,
+        40,
+        6,
+        15,
+        4,
+        8,
+        7
+      ]
+    ],
+    "reconstruction": 4653.56787109375,
+    "physical": -193.9840850830078,
+    "components": {
+      "height": -151.81460571289062,
+      "pitch": 173.95758056640625,
+      "velocity": -49.58830261230469,
+      "penetration": -166.53875732421875
+    },
+    "reconstruction_gradient_norm": 14812.872577689346,
+    "physical_gradient_norm": 226.15858323804048,
+    "cosine": 0.02728485472801521,
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.0003890523122530724
+  },
+  {
+    "batch": 3,
+    "source_indices": [
+      1489,
+      588,
+      449,
+      655,
+      623,
+      897,
+      432,
+      387
+    ],
+    "batch_sha256": "ade6668fc0e15dc8a8954c699ca621ab54978e5b5f0ba0acdc296c7e8951f288",
+    "timesteps": [
+      [
+        8,
+        9,
+        7,
+        22,
+        0,
+        14,
+        23,
+        0
+      ],
+      [
+        29,
+        33,
+        19,
+        20,
+        1,
+        0,
+        23,
+        44
+      ],
+      [
+        10,
+        14,
+        47,
+        46,
+        34,
+        38,
+        2,
+        24
+      ],
+      [
+        46,
+        48,
+        46,
+        2,
+        16,
+        35,
+        7,
+        17
+      ]
+    ],
+    "reconstruction": -130011.484375,
+    "physical": -350.864501953125,
+    "components": {
+      "height": -191.99179077148438,
+      "pitch": 167.08831787109375,
+      "velocity": -93.70472717285156,
+      "penetration": -232.25628662109375
+    },
+    "reconstruction_gradient_norm": 202822.87447278312,
+    "physical_gradient_norm": 592.4958437624736,
+    "cosine": 0.11142795770214937,
+    "physical_gradient_in_training": true,
+    "diagnostic_c_pidm": 0.0003890523122530724
+  }
+]
