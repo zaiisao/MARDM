@@ -41,6 +41,10 @@ Root speed uses the existing evaluator convention (mean horizontal XZ root speed
 |---|---|---:|---:|---:|---|
 | 0 / raw | root_horizontal_speed_m_s | 0.292 | 0.292 | 0.351 | +0.000 (+0.0%; [+0.000, +0.000]) |
 | 0 / raw | root_travel_m | 1.870 | 1.870 | 2.287 | +0.000 (+0.0%; [+0.000, +0.000]) |
+| 500 / raw | root_horizontal_speed_m_s | 0.330 | 0.304 | 0.351 | -0.026 (-8.0%; [-0.033, -0.021]) |
+| 500 / raw | root_travel_m | 1.984 | 1.796 | 2.287 | -0.188 (-9.5%; [-0.238, -0.144]) |
+| 500 / ema | root_horizontal_speed_m_s | 0.304 | 0.297 | 0.351 | -0.006 (-2.1%; [-0.008, -0.005]) |
+| 500 / ema | root_travel_m | 1.900 | 1.858 | 2.287 | -0.042 (-2.2%; [-0.053, -0.032]) |
 | 1000 / raw | root_horizontal_speed_m_s | 0.315 | 0.282 | 0.351 | -0.034 (-10.6%; [-0.045, -0.024]) |
 | 1000 / raw | root_travel_m | 1.879 | 1.645 | 2.287 | -0.233 (-12.4%; [-0.306, -0.173]) |
 | 1000 / ema | root_horizontal_speed_m_s | 0.309 | 0.293 | 0.351 | -0.016 (-5.2%; [-0.021, -0.012]) |
@@ -52,6 +56,6 @@ Root speed uses the existing evaluator convention (mean horizontal XZ root speed
 
 The measured effect is not selective to planted feet. At every available trained checkpoint, speed decreases in AIR, SLIDE, and MIXED as well as STICK; the category-specific paired intervals for the horizontal speed and support speed rows exclude zero at the trained steps. The 2,000-update raw panel shows approximately 9–11% reductions across all four states. This establishes broad prescribed-state movement reduction in the generated panels, but speed alone does not establish unacceptable motion suppression; compare root travel with the recorded distribution and inspect the synchronized generation panels already in the results tree.
 
-Initialization is exactly matched (A=B). Available saved 256-motion panels cover initialization, 500, and 1,000 for raw/EMA, and 2,000 raw. Although update-100 and update-1,500 checkpoints exist, matched quality-panel NPZs were unavailable in the recovered results directory. At the time of this audit, `nvidia-smi` returned “couldn’t communicate with the NVIDIA driver”; no regeneration was substituted with CPU. Update-2,000 EMA panel evaluation was already running separately and will be appended when it finishes. No training was run.
+Initialization is exactly matched (A=B). Available saved 256-motion panels cover initialization, 500, and 1,000 for raw/EMA, and 2,000 raw. Although update-100 and update-1,500 checkpoints exist, matched quality-panel NPZs were unavailable in the recovered results directory. At the time of this audit, `nvidia-smi` returned “couldn’t communicate with the NVIDIA driver”; no regeneration was substituted with CPU. The attempted update-2,000 EMA panel evaluation did not finish: CUDA became unavailable (`torch.cuda.is_available() == False`, zero visible devices; `nvidia-smi` could not communicate with the driver). No 2,000 EMA NPZ was produced, so it is omitted. No training was run.
 
 Detailed source-row results and all plan/observation strata are in the adjacent `step*_*/per_source.csv` files; full summary files are adjacent `summary.csv` files.
