@@ -1,0 +1,247 @@
+{
+  "run_id": "1798468503634097717",
+  "phase": "measured",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "weights": "raw",
+  "panel_ids": [
+    161,
+    162,
+    163,
+    164
+  ],
+  "captions": [
+    "a person ducks down to walk underneath a bar or fence in front of them. they then turn left, walk around something, then turn left again to climb up a ladder or something.",
+    "a person slowly walks forward with spine slightly hunched forward,  turns around to their right and walks forward some more in the other direction, and then turns around to their right and walks forward again",
+    "a man steps in a circular motion using both hands simultaneously to point at someone as if they are having a conversation.",
+    "a person moves forward then right while making the motion of shaking the hands with the left arm, both arms and then the left arm again."
+  ],
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "batch": 4,
+  "frames": 196,
+  "outer": 18,
+  "inner": 4,
+  "method": "ddim",
+  "contact_source": "posterior",
+  "generated_array_path": null,
+  "trim": true,
+  "activation_checkpoint": true,
+  "token_predictions": 196,
+  "diffusion_network_calls": 784,
+  "forward_seconds": 1.1824585249996744,
+  "backward_seconds": 1.0777579349960433,
+  "total_seconds": 2.2602164599957177,
+  "motions_per_second": 1.7697420007319027,
+  "peak_allocated_mib": 2752.75390625,
+  "peak_reserved_mib": 4234.0,
+  "loss": 23394.9765625,
+  "components": {
+    "height": 2086.5009765625,
+    "pitch": -81.76089477539062,
+    "velocity": 22431.404296875,
+    "penetration": -1041.1689453125
+  },
+  "unweighted_residuals": {
+    "root_horizontal_speed_m_s": 0.15942664444446564,
+    "root_horizontal_travel_m_mean": 1.5544096231460571,
+    "root_horizontal_displacement_m_mean": 1.353611707687378,
+    "root_3d_speed_m_s": 0.1830386519432068,
+    "root_high_frequency_velocity_rms_m_s": 0.01535306591540575,
+    "whole_body_joint_speed_m_s": 0.22224277257919312,
+    "root_relative_joint_speed_m_s": 0.12565194070339203,
+    "root_relative_joint_rom_m_mean": 0.22263075411319733,
+    "max_ground_penetration_m": 0.038256846368312836,
+    "mean_ground_penetration_m": 0.0002871960459742695,
+    "support_height_ground_mean_m": 0.01060053426772356,
+    "airborne_support_height_mean_m": 0.7282999157905579,
+    "stick_support_horizontal_speed_m_s": 0.18552057445049286,
+    "stick_support_horizontal_speed_edges": 1057,
+    "slide_support_horizontal_speed_m_s": 0.48281800746917725,
+    "slide_support_horizontal_speed_edges": 77,
+    "air_ankle_toe_speed_m_s": 0.3419087529182434,
+    "airborne_edges": 272,
+    "per_source": [
+      {
+        "root_horizontal_speed_m_s": 0.22061309218406677,
+        "root_horizontal_travel_m_mean": 2.150977611541748,
+        "root_horizontal_displacement_m_mean": 1.8111993074417114,
+        "root_3d_speed_m_s": 0.3087453246116638,
+        "root_high_frequency_velocity_rms_m_s": 0.023068830370903015,
+        "whole_body_joint_speed_m_s": 0.370743989944458,
+        "root_relative_joint_speed_m_s": 0.21088659763336182,
+        "root_relative_joint_rom_m_mean": 0.3938922584056854,
+        "max_ground_penetration_m": 0.038256846368312836,
+        "mean_ground_penetration_m": 0.0006479084840975702,
+        "support_height_ground_mean_m": 0.20651744306087494,
+        "airborne_support_height_mean_m": 0.8038172721862793,
+        "stick_support_horizontal_speed_m_s": 0.5075371861457825,
+        "stick_support_horizontal_speed_edges": 93,
+        "slide_support_horizontal_speed_m_s": 0.6855109333992004,
+        "slide_support_horizontal_speed_edges": 15,
+        "air_ankle_toe_speed_m_s": 0.3551291823387146,
+        "airborne_edges": 254
+      },
+      {
+        "root_horizontal_speed_m_s": 0.35995569825172424,
+        "root_horizontal_travel_m_mean": 3.509567975997925,
+        "root_horizontal_displacement_m_mean": 3.3348512649536133,
+        "root_3d_speed_m_s": 0.3619573414325714,
+        "root_high_frequency_velocity_rms_m_s": 0.016927942633628845,
+        "whole_body_joint_speed_m_s": 0.37816593050956726,
+        "root_relative_joint_speed_m_s": 0.16348882019519806,
+        "root_relative_joint_rom_m_mean": 0.28394001722335815,
+        "max_ground_penetration_m": 0.019868433475494385,
+        "mean_ground_penetration_m": 0.000423282413976267,
+        "support_height_ground_mean_m": -0.0011878600344061852,
+        "airborne_support_height_mean_m": -0.009271400980651379,
+        "stick_support_horizontal_speed_m_s": 0.43711474537849426,
+        "stick_support_horizontal_speed_edges": 279,
+        "slide_support_horizontal_speed_m_s": 0.7435555458068848,
+        "slide_support_horizontal_speed_edges": 35,
+        "air_ankle_toe_speed_m_s": 0.16880042850971222,
+        "airborne_edges": 16
+      },
+      {
+        "root_horizontal_speed_m_s": 0.043107155710458755,
+        "root_horizontal_travel_m_mean": 0.42029476165771484,
+        "root_horizontal_displacement_m_mean": 0.19296978414058685,
+        "root_3d_speed_m_s": 0.04520370811223984,
+        "root_high_frequency_velocity_rms_m_s": 0.009268874302506447,
+        "whole_body_joint_speed_m_s": 0.0766933411359787,
+        "root_relative_joint_speed_m_s": 0.06492837518453598,
+        "root_relative_joint_rom_m_mean": 0.1401926577091217,
+        "max_ground_penetration_m": 0.0,
+        "mean_ground_penetration_m": 0.0,
+        "support_height_ground_mean_m": 0.00011170002107974142,
+        "airborne_support_height_mean_m": 0.03368294984102249,
+        "stick_support_horizontal_speed_m_s": 0.05512246489524841,
+        "stick_support_horizontal_speed_edges": 364,
+        "slide_support_horizontal_speed_m_s": 0.044373493641614914,
+        "slide_support_horizontal_speed_edges": 10,
+        "air_ankle_toe_speed_m_s": 0.0477830246090889,
+        "airborne_edges": 2
+      },
+      {
+        "root_horizontal_speed_m_s": 0.014030588790774345,
+        "root_horizontal_travel_m_mean": 0.13679824769496918,
+        "root_horizontal_displacement_m_mean": 0.07542677968740463,
+        "root_3d_speed_m_s": 0.016248295083642006,
+        "root_high_frequency_velocity_rms_m_s": 0.006182904355227947,
+        "whole_body_joint_speed_m_s": 0.0633678212761879,
+        "root_relative_joint_speed_m_s": 0.06330399960279465,
+        "root_relative_joint_rom_m_mean": 0.07249812036752701,
+        "max_ground_penetration_m": 0.003601611591875553,
+        "mean_ground_penetration_m": 7.759327854728326e-05,
+        "support_height_ground_mean_m": -0.03289669752120972,
+        "airborne_support_height_mean_m": null,
+        "stick_support_horizontal_speed_m_s": 0.02141648158431053,
+        "stick_support_horizontal_speed_edges": 321,
+        "slide_support_horizontal_speed_m_s": 0.02506699413061142,
+        "slide_support_horizontal_speed_edges": 17
+      }
+    ]
+  },
+  "native_latent_max_abs_error": null,
+  "native_decoded_max_abs_error": null,
+  "native_physical_component_abs_error": null,
+  "native_reference_seconds": null,
+  "reference_configuration": {
+    "outer": 18,
+    "inner": 50,
+    "method": "ddim",
+    "trim": true,
+    "checkpoint": true
+  },
+  "reference_seconds": 21.190846223995322,
+  "reference_latent_max_abs_error": 2.416412353515625,
+  "reference_physical_component_abs_error": {
+    "height": 3341.7255859375,
+    "pitch": 469.4468078613281,
+    "velocity": 49704.251953125,
+    "penetration": 67.8505859375
+  },
+  "reference_gradient_comparison": {
+    "generator": {
+      "relative_error": 0.9567075368519536,
+      "cosine": 0.34047396685419323,
+      "full_norm": 16447634.342590304,
+      "trimmed_norm": 2694205.991745179
+    },
+    "diffusion_mlp": {
+      "relative_error": 0.9588688593817153,
+      "cosine": 0.3273231628391012,
+      "full_norm": 15436784.92969323,
+      "trimmed_norm": 2536573.534601673
+    },
+    "physical_embed": {
+      "relative_error": 0.9458217799926593,
+      "cosine": 0.47109941015024676,
+      "full_norm": 960985.0604790899,
+      "trimmed_norm": 124696.17835362878
+    },
+    "mar_transformer": {
+      "relative_error": 0.9475095624020103,
+      "cosine": 0.4078171547692236,
+      "full_norm": 3212094.0272663254,
+      "trimmed_norm": 496778.46344019385
+    }
+  },
+  "trim_full_reference_seconds": null,
+  "trim_full_latent_max_abs_error": null,
+  "trim_full_physical_component_abs_error": null,
+  "trim_full_gradient_comparison": null,
+  "gradient_reference_comparison": {
+    "generator": {
+      "relative_error": 0.9567075368519536,
+      "cosine": 0.34047396685419323,
+      "full_norm": 16447634.342590304,
+      "trimmed_norm": 2694205.991745179
+    },
+    "diffusion_mlp": {
+      "relative_error": 0.9588688593817153,
+      "cosine": 0.3273231628391012,
+      "full_norm": 15436784.92969323,
+      "trimmed_norm": 2536573.534601673
+    },
+    "physical_embed": {
+      "relative_error": 0.9458217799926593,
+      "cosine": 0.47109941015024676,
+      "full_norm": 960985.0604790899,
+      "trimmed_norm": 124696.17835362878
+    },
+    "mar_transformer": {
+      "relative_error": 0.9475095624020103,
+      "cosine": 0.4078171547692236,
+      "full_norm": 3212094.0272663254,
+      "trimmed_norm": 496778.46344019385
+    }
+  },
+  "generated_latent_grad_norm": 5837.41748046875,
+  "final_round_to_first_round_grad_norm": 0.7079007625579834,
+  "frozen_ae_and_contact_gradients_absent": true,
+  "round_output_grad_norms": [
+    157465.515625,
+    103544.625,
+    67032.9921875,
+    35269.046875,
+    64199.23828125,
+    23299.94921875,
+    28648.7109375,
+    25989.77734375,
+    1185.487060546875,
+    16049.2783203125,
+    4991.30908203125,
+    10919.830078125,
+    9378.333984375,
+    3399.00537109375,
+    3406.752685546875,
+    2275.94287109375,
+    92.28630065917969
+  ],
+  "parameter_grad_norms": {
+    "DiffMLPs.net.physical_embed.weight": 124696.1796875,
+    "input_process.poseEmbedding.weight": 521701.34375,
+    "MARTransformer.0.adaLN_modulation.1.weight": 276045.8125
+  },
+  "all_grads_finite": true
+}

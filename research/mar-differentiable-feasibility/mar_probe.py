@@ -152,7 +152,7 @@ def training_baseline(args, device):
         split_grad = named[name].grad
         if split_grad is not None:
             split_error[name] = float((split_grad - base_grad).norm() / base_grad.norm().clamp_min(1e-12))
-    row = dict(run_id=str(time.time_ns()), kind='existing_runner_objective_no_optimizer_step', checkpoint=str(args.checkpoint),
+    row = dict(run_id=str(time.time_ns()), phase=args.phase, kind='existing_runner_objective_no_optimizer_step', checkpoint=str(args.checkpoint),
                weights=args.weights, device=str(device), gpu=torch.cuda.get_device_name(device),
                batch_size=args.batch, data_indices=list(range(args.batch)), seed=args.seed,
                c_pidm=args.c_pidm, reconstruction=combined_recon_value,
@@ -206,7 +206,7 @@ def contact_condition(source, posterior, prior, text, lengths, geometry, states,
     return geom.reshape(b, 12), st.reshape(b, 2, frames)
 
 
-def physical_residuals(decoded, lengths, mean, std, geometry, states):
+def physical_residuals(decoded, lengths, mean, std, geometry, states, include_per_source=True):
     """Unweighted physical measurements; bins use the prescribed contact plan."""
     b, frames, _ = decoded.shape
     world = recover_from_ric(decoded.float() * std + mean, 22)
@@ -275,6 +275,12 @@ def physical_residuals(decoded, lengths, mean, std, geometry, states):
             av_speed = av.norm(dim=-1)
             result['air_ankle_toe_speed_m_s'] = float(av_speed[mask[:, :, None, :].expand(-1, -1, 2, -1)].mean())
             result['airborne_edges'] = int(mask.sum())
+    if include_per_source and b > 1:
+        result['per_source'] = [
+            physical_residuals(decoded[i:i+1], lengths[i:i+1], mean, std,
+                               geometry[i:i+1], states[i:i+1], include_per_source=False)
+            for i in range(b)
+        ]
     return result
 
 
@@ -291,14 +297,14 @@ def ranked_masks(lengths, max_len, outer, device, seed):
 
 
 def append_runtime_csv(path, row, kind):
-    fields = ['run_id', 'kind', 'checkpoint', 'weights', 'device', 'gpu', 'batch', 'frames',
+    fields = ['run_id', 'phase', 'kind', 'checkpoint', 'weights', 'device', 'gpu', 'batch', 'frames',
               'outer', 'inner', 'method', 'contact_source', 'trim', 'activation_checkpoint',
               'forward_seconds', 'backward_seconds', 'total_seconds', 'motions_per_second',
               'peak_allocated_mib', 'peak_reserved_mib', 'token_predictions',
               'diffusion_network_calls', 'gradients_finite', 'split_backward_seconds',
               'split_peak_allocated_mib', 'split_peak_reserved_mib',
               'split_gradient_error_json', 'native_reference_seconds', 'loss_components_json']
-    values = dict(run_id=row.get('run_id'), kind=kind, checkpoint=row.get('checkpoint'), weights=row.get('weights'),
+    values = dict(run_id=row.get('run_id'), phase=row.get('phase'), kind=kind, checkpoint=row.get('checkpoint'), weights=row.get('weights'),
                   device=row.get('device'), gpu=row.get('gpu'), batch=row.get('batch_size', row.get('batch')),
                   frames=row.get('frames'), outer=row.get('outer'), inner=row.get('inner'),
                   method=row.get('method'), contact_source=row.get('contact_source'), trim=row.get('trim'),
@@ -323,12 +329,12 @@ def append_runtime_csv(path, row, kind):
         if old_fields != fields:
             temporary = path.with_suffix('.csv.tmp')
             with temporary.open('w', newline='') as f:
-                writer = csv.DictWriter(f, fieldnames=fields)
+                writer = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
                 writer.writeheader(); writer.writerows(existing_rows)
             temporary.replace(path)
     exists = path.exists()
     with path.open('a', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
         if not exists:
             writer.writeheader()
         writer.writerow(values)
@@ -432,10 +438,15 @@ def main():
                    help='compare against production MARDM.generate with replayed common noise')
     p.add_argument('--trim-parity', action='store_true',
                    help='compare trimmed outputs and full-generator gradients against an untrimmed reference')
+    p.add_argument('--gradient-reference-method', choices=('ddim', 'ddpm'),
+                   help='compare generator gradients against an 18×50 full-sampler reference')
     p.add_argument('--training-baseline', action='store_true',
                    help='measure the existing batch objective with no optimizer step')
     p.add_argument('--c-pidm', type=float, default=0.0003890523122530724)
     p.add_argument('--seed', type=int, default=3407)
+    p.add_argument('--phase', choices=('warmup', 'measured'), default='measured')
+    p.add_argument('--save-generated', action='store_true',
+                   help='save compact world-coordinate panel arrays on the server (ignored by Git)')
     p.add_argument('--indices', type=int, nargs='*')
     p.add_argument('--contact-source', choices=('saved', 'posterior', 'prior'), default='posterior')
     p.add_argument('--output', type=Path, default=ROOT / 'research/mar-differentiable-feasibility/results')
@@ -489,15 +500,29 @@ def main():
     full_reference = None
     full_reference_components = None
     full_reference_seconds = None
-    if a.trim_parity:
+    reference_kind = None
+    if a.trim_parity or a.gradient_reference_method:
         if not a.trim:
-            p.error('--trim-parity requires --trim')
-        if a.outer > 8 or a.inner > 16 or a.batch > 2:
+            p.error('gradient reference comparisons require --trim')
+        if a.trim_parity and (a.outer > 8 or a.inner > 16 or a.batch > 2):
             p.error('use the smaller reference config for --trim-parity: outer<=8, inner<=16, batch<=2')
+        if a.gradient_reference_method and (a.outer != 18 or a.batch > 4):
+            p.error('18×50 gradient reference comparisons require outer=18 and batch<=4')
+        if a.gradient_reference_method and a.trim_parity:
+            p.error('choose one reference mode per run')
+        reference_inner = 50 if a.gradient_reference_method else a.inner
+        reference_method = a.gradient_reference_method or a.method
+        reference_trim = False if a.trim_parity else True
+        reference_checkpoint = False if a.trim_parity else a.checkpoint_activations
+        reference_kind = dict(outer=a.outer, inner=reference_inner, method=reference_method,
+                              trim=reference_trim, checkpoint=reference_checkpoint)
+        reference_diff = create_diffusion(timestep_respacing=str(reference_inner), noise_schedule='cosine',
+                                          predict_xstart=True, learn_sigma=False)
         if dev.type == 'cuda': torch.cuda.synchronize()
         ref_start = time.perf_counter()
         ref_z, _, _, _ = differentiable_rollout(
-            model, text, lengths_tok, geometry, states, masks, diff, False, False, a.method)
+            model, text, lengths_tok, geometry, states, masks, reference_diff,
+            reference_trim, reference_checkpoint, reference_method)
         ref_decoded = ae.decode(ref_z.transpose(1, 2))
         ref_terms = physical_nll(ref_decoded, lengths, mean, std, geometry, states,
                                  posterior.observation_likelihood,
@@ -566,7 +591,8 @@ def main():
     trim_gradient_comparison = None
     trim_component_comparison = None
     trim_latent_error = None
-    if a.trim_parity:
+    gradient_reference_comparison = None
+    if a.trim_parity or a.gradient_reference_method:
         groups = {'generator': [0., 0., 0., 0.], 'diffusion_mlp': [0., 0., 0., 0.],
                   'physical_embed': [0., 0., 0., 0.], 'mar_transformer': [0., 0., 0., 0.]}
         for name, parameter in named.items():
@@ -595,10 +621,18 @@ def main():
         trim_component_comparison = {k:abs(terms[k].item() - full_reference_components[k]) for k in terms}
         trim_latent_error = float((z.detach().cpu() - full_reference_z).abs().max())
     run_id = str(time.time_ns())
-    row = dict(run_id=run_id, checkpoint=str(a.checkpoint), weights=a.weights, panel_ids=ids, captions=captions,
+    generated_path = None
+    if a.save_generated:
+        generated_path = a.output / f'generated_{run_id}.npz'
+        world = recover_from_ric(decoded.detach().float() * std + mean, 22)
+        np.savez_compressed(generated_path, world=world.cpu().numpy(),
+                            states=states.cpu().numpy(), geometry=geometry.cpu().numpy(),
+                            lengths=lengths.cpu().numpy(), panel_ids=np.asarray(ids))
+    row = dict(run_id=run_id, phase=a.phase, checkpoint=str(a.checkpoint), weights=a.weights, panel_ids=ids, captions=captions,
                device=str(dev), gpu=torch.cuda.get_device_name(dev) if dev.type == 'cuda' else 'cpu',
                batch=a.batch, frames=max_frames, outer=a.outer, inner=a.inner, method=a.method,
                contact_source=a.contact_source,
+               generated_array_path=str(generated_path) if generated_path else None,
                trim=a.trim, activation_checkpoint=a.checkpoint_activations,
                token_predictions=token_predictions, diffusion_network_calls=network_calls,
                forward_seconds=forward_end-start, backward_seconds=end-forward_end,
@@ -611,10 +645,16 @@ def main():
                native_decoded_max_abs_error=native_decoded_delta,
                native_physical_component_abs_error=native_component_delta,
                native_reference_seconds=native_seconds,
-               trim_full_reference_seconds=full_reference_seconds,
-               trim_full_latent_max_abs_error=trim_latent_error,
-               trim_full_physical_component_abs_error=trim_component_comparison,
-               trim_full_gradient_comparison=trim_gradient_comparison,
+               reference_configuration=reference_kind,
+               reference_seconds=full_reference_seconds,
+               reference_latent_max_abs_error=trim_latent_error,
+               reference_physical_component_abs_error=trim_component_comparison,
+               reference_gradient_comparison=trim_gradient_comparison,
+               trim_full_reference_seconds=full_reference_seconds if a.trim_parity else None,
+               trim_full_latent_max_abs_error=trim_latent_error if a.trim_parity else None,
+               trim_full_physical_component_abs_error=trim_component_comparison if a.trim_parity else None,
+               trim_full_gradient_comparison=trim_gradient_comparison if a.trim_parity else None,
+               gradient_reference_comparison=trim_gradient_comparison if a.gradient_reference_method else None,
                generated_latent_grad_norm=float(z.grad.norm()) if z.grad is not None else None,
                final_round_to_first_round_grad_norm=cross_round_grad,
                frozen_ae_and_contact_gradients_absent=all(p.grad is None for p in list(ae.parameters()) + list(posterior.parameters()) + list(prior.parameters())),

@@ -13,14 +13,16 @@ steps and writes no model checkpoints.
 | A reconstruction-only update-2000 checkpoint | `edcceb9acfe651519e6861017987a36260c0b2689b7f359372b5b2648e235787` |
 | Checkpoint contents | raw and EMA model states, optimizer/scheduler, update position and Python/NumPy/Torch/CUDA RNG states |
 | Saved panel | 256 rows, `[256,196,22,3]` generated and GT world coordinates; `[256,2,196]` contact states; `[256,12]` geometry; lengths 36–196; 44 motions have length 196 |
-| Project environment | `/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python`, PyTorch 2.2.0, CUDA available, four visible devices |
+| Project environment | `/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python`, PyTorch 2.2.0, CUDA 12.1, four visible devices in the host execution context |
 
 ## GPU status at preflight
 
-All four A6000s were occupied by four `jaesik` Python workers using about
-2.2–2.4 GiB each and reporting 98–99% utilization. No unrelated process was
-interrupted and no benchmark was started on those devices. The probe and static
-checks are ready; measured GPU rows will be added only when a device is free.
+Measurements were run on GPU 2, an RTX A6000. GPUs 0 and 1 were occupied by
+unrelated workers; GPU 3 was idle. No unrelated process was interrupted. The
+host `nvidia-smi` reported GPU 2 idle before the final gradient and batch
+scaling checks. The sandboxed shell did not expose CUDA to PyTorch, so GPU
+commands ran in the approved host context. The project interpreter then
+reported CUDA available and four visible devices.
 
 ## Probe choices
 
@@ -31,5 +33,8 @@ posterior path sampled from the saved real validation motion's world-space
 ankle/toe observations; `--contact-source prior` uses the frozen deployment
 prior, and `saved` uses the panel's existing plan.
 
-The code is only statically checked at this stage. Numerical parity,
-full-sampler fidelity, memory, timing and gradient results remain pending.
+The final benchmark reports numerical parity, sampler fidelity, gradient
+connectivity, runtime, memory and the training-objective baseline in
+[`BENCHMARK.md`](BENCHMARK.md). The trained weights were only loaded for
+inference and gradient measurement; no optimizer step, EMA update, training,
+or checkpoint save occurred.

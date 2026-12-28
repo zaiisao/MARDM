@@ -1,0 +1,32 @@
+{
+  "source_experiment": "/disk2/janine/mardm_historical_optimizer_recovery_2k/fixed_panel/",
+  "existing_files": {
+    "A_reconstruction_only_raw_update_2000": "quality_A_raw_2000.json",
+    "B_physics_raw_update_2000": "quality_B_raw_2000.json"
+  },
+  "protocol": {
+    "panel_size": 256,
+    "seed": 58021,
+    "cfg": 1,
+    "mar_iterations": 18,
+    "ddpm_steps": 50,
+    "regenerated": false
+  },
+  "metrics": {
+    "A_reconstruction_only_raw_update_2000": {
+      "fid": 0.9811067,
+      "r_precision": {"top1": 0.30078125, "top2": 0.4765625, "top3": 0.59375},
+      "matching_distance": 4.30294,
+      "clip_alignment": 0.527748,
+      "diversity": 8.91318
+    },
+    "B_physics_raw_update_2000": {
+      "fid": 1.3578855,
+      "r_precision": {"top1": 0.3046875, "top2": 0.44921875, "top3": 0.55859375},
+      "matching_distance": 4.38236,
+      "clip_alignment": 0.524324,
+      "diversity": 8.90045
+    }
+  },
+  "note": "Existing fixed-panel EMA quality evaluations at update 2000 were unavailable."
+}

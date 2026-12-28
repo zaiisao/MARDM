@@ -1,0 +1,85 @@
+{
+  "run_id": "1798467261934205784",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/A_reconstruction/step_2000.pt",
+  "weights": "raw",
+  "panel_ids": [
+    161
+  ],
+  "captions": [
+    "a person ducks down to walk underneath a bar or fence in front of them. they then turn left, walk around something, then turn left again to climb up a ladder or something."
+  ],
+  "device": "cuda:2",
+  "gpu": "NVIDIA RTX A6000",
+  "batch": 1,
+  "frames": 196,
+  "outer": 4,
+  "inner": 4,
+  "method": "ddim",
+  "contact_source": "posterior",
+  "generated_array_path": "/tmp/mardm-mature-continuation/research/mar-differentiable-feasibility/results/generated_1798467261934205784.npz",
+  "trim": true,
+  "activation_checkpoint": true,
+  "token_predictions": 49,
+  "diffusion_network_calls": 196,
+  "forward_seconds": 0.533712240998284,
+  "backward_seconds": 0.2910008629987715,
+  "total_seconds": 0.8247131039970554,
+  "motions_per_second": 1.2125428772180276,
+  "peak_allocated_mib": 2528.21630859375,
+  "peak_reserved_mib": 2796.0,
+  "loss": 16055.408203125,
+  "components": {
+    "height": 1244.135498046875,
+    "pitch": -56.35157012939453,
+    "velocity": 16015.150390625,
+    "penetration": -1147.525634765625
+  },
+  "unweighted_residuals": {
+    "root_horizontal_speed_m_s": 0.24074606597423553,
+    "root_horizontal_travel_m_mean": 2.3472740650177,
+    "root_horizontal_displacement_m_mean": 0.9079424142837524,
+    "root_3d_speed_m_s": 0.3423634469509125,
+    "root_high_frequency_velocity_rms_m_s": 0.03289954736828804,
+    "whole_body_joint_speed_m_s": 0.42729902267456055,
+    "root_relative_joint_speed_m_s": 0.258375346660614,
+    "root_relative_joint_rom_m_mean": 0.38640767335891724,
+    "max_ground_penetration_m": 0.028725698590278625,
+    "mean_ground_penetration_m": 0.000753141357563436,
+    "support_height_ground_mean_m": 0.056170977652072906,
+    "airborne_support_height_mean_m": 0.14365531504154205,
+    "stick_support_horizontal_speed_m_s": 0.32977673411369324,
+    "stick_support_horizontal_speed_edges": 93,
+    "slide_support_horizontal_speed_m_s": 0.7277320027351379,
+    "slide_support_horizontal_speed_edges": 15,
+    "air_ankle_toe_speed_m_s": 0.4718037247657776,
+    "airborne_edges": 254
+  },
+  "native_latent_max_abs_error": 3.337860107421875e-06,
+  "native_decoded_max_abs_error": 0.0006771087646484375,
+  "native_physical_component_abs_error": {
+    "height": 0.0562744140625,
+    "pitch": 0.003063201904296875,
+    "velocity": 1.005859375,
+    "penetration": 0.001708984375
+  },
+  "native_reference_seconds": 0.11712172799889231,
+  "trim_full_reference_seconds": null,
+  "trim_full_latent_max_abs_error": null,
+  "trim_full_physical_component_abs_error": null,
+  "trim_full_gradient_comparison": null,
+  "generated_latent_grad_norm": 11609.51171875,
+  "final_round_to_first_round_grad_norm": 0.7315150499343872,
+  "frozen_ae_and_contact_gradients_absent": true,
+  "round_output_grad_norms": [
+    87222.984375,
+    31855.423828125,
+    10567.20703125,
+    5.106237411499023
+  ],
+  "parameter_grad_norms": {
+    "DiffMLPs.net.physical_embed.weight": 82571.109375,
+    "input_process.poseEmbedding.weight": 275368.09375,
+    "MARTransformer.0.adaLN_modulation.1.weight": 213566.875
+  },
+  "all_grads_finite": true
+}
