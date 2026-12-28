@@ -1,0 +1,46 @@
+{
+  "step": 2000,
+  "arms": {
+    "A_reconstruction": {
+      "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/A_reconstruction/step_2000.pt",
+      "size_bytes": 4696233174,
+      "sha256": "edcceb9acfe651519e6861017987a36260c0b2689b7f359372b5b2648e235787",
+      "updates_logged": 2000,
+      "clipping_count": 2000,
+      "clipping_fraction": 1.0,
+      "preclip_grad_norm_mean": 33749.047734863285,
+      "preclip_grad_norm_median": 30572.75,
+      "update_2000": {
+        "reconstruction": -14887.7578125,
+        "physical": 534.8705444335938,
+        "components": {
+          "height": 23.659852981567383,
+          "pitch": 264.0277099609375,
+          "velocity": 218.03924560546875,
+          "penetration": 29.14373016357422
+        }
+      }
+    },
+    "B_physics": {
+      "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+      "size_bytes": 4696233174,
+      "sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+      "updates_logged": 2000,
+      "clipping_count": 2000,
+      "clipping_fraction": 1.0,
+      "preclip_grad_norm_mean": 33757.04569775391,
+      "preclip_grad_norm_median": 30589.333984375,
+      "update_2000": {
+        "reconstruction": -14887.8681640625,
+        "physical": -108.39100646972656,
+        "components": {
+          "height": -126.92478942871094,
+          "pitch": 158.1090087890625,
+          "velocity": 6.794247627258301,
+          "penetration": -146.36947631835938
+        }
+      }
+    }
+  },
+  "paired_hashes_match_through_2000": true
+}
