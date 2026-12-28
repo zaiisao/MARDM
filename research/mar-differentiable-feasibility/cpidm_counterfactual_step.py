@@ -239,18 +239,18 @@ def main():
             original_pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, eval_dir)
             for r in original_pilot:
                 motion_metrics.append(dict(checkpoint_update=prior_step, multiplier='unchanged', **r))
-            for seed in cc.SEEDS:
-                worlds = {}
-                for condition, states in (('original',original_states),('localized',localized_states)):
-                    worlds[condition]=model_motion(model,ae,captions,lengths,geometry,states,mean,std,seed)
-                for condition,states in (('original',original_states),('localized',localized_states)):
-                    for location in INTERVENTION_LOCATIONS:
-                        ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
-                        for source,(episode,m) in enumerate(zip(episodes,ms)):
-                            intervention_rows.append(dict(checkpoint_update=prior_step,multiplier='unchanged',
-                                panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
-                                target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
-                if prior_step == 0:
+            if prior_step == 0:
+                for seed in cc.SEEDS:
+                    worlds = {}
+                    for condition, states in (('original',original_states),('localized',localized_states)):
+                        worlds[condition]=model_motion(model,ae,captions,lengths,geometry,states,mean,std,seed)
+                    for condition,states in (('original',original_states),('localized',localized_states)):
+                        for location in INTERVENTION_LOCATIONS:
+                            ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
+                            for source,(episode,m) in enumerate(zip(episodes,ms)):
+                                intervention_rows.append(dict(checkpoint_update=prior_step,multiplier='unchanged',
+                                    panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
+                                    target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
                     panel_npz(args.out/f'perfoot_u0000_initial_seed{seed}.npz',worlds['original'],panel_base)
         for alpha in MULTIPLIERS:
             with torch.no_grad():
@@ -299,19 +299,19 @@ def main():
                     motion_metrics.append(dict(checkpoint_update=prior_step, multiplier=alpha, **r))
                 # Existing localized contact counterfactual: same posterior-plan panel, geometry,
                 # selected episode, and common stochastic seeds for all coefficient candidates.
-                for seed in cc.SEEDS:
-                    worlds={}
-                    for condition, states in (('original',original_states),('localized',localized_states)):
-                        worlds[condition]=model_motion(model,ae,captions,lengths,geometry,states,mean,std,seed)
-                    for condition,states in (('original',original_states),('localized',localized_states)):
-                        for location in INTERVENTION_LOCATIONS:
-                            ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
-                            for source,(episode,m) in enumerate(zip(episodes,ms)):
-                                intervention_rows.append(dict(checkpoint_update=prior_step,multiplier=alpha,
-                                    panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
-                                    target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
-                    # Save actual generated motions for the existing per-foot evaluator.
-                    if prior_step == 0:
+                if prior_step == 0:
+                    for seed in cc.SEEDS:
+                        worlds={}
+                        for condition, states in (('original',original_states),('localized',localized_states)):
+                            worlds[condition]=model_motion(model,ae,captions,lengths,geometry,states,mean,std,seed)
+                        for condition,states in (('original',original_states),('localized',localized_states)):
+                            for location in INTERVENTION_LOCATIONS:
+                                ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
+                                for source,(episode,m) in enumerate(zip(episodes,ms)):
+                                    intervention_rows.append(dict(checkpoint_update=prior_step,multiplier=alpha,
+                                        panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
+                                        target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
+                        # Save actual generated motions for the existing per-foot evaluator.
                         dest=args.out/f'perfoot_u0000_a{alpha:g}_seed{seed}.npz'
                         panel_npz(dest,worlds['original'],panel_base)
             del delta
