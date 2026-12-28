@@ -26,6 +26,8 @@ def main():
     ap.add_argument('--motion-out', type=Path)
     ap.add_argument('--contact-plan-states', type=Path,
                     help='optional saved [256,2,196] schedules; prior sampling still runs to preserve its RNG consumption')
+    ap.add_argument('--weights', choices=('ema', 'raw'), default='ema',
+                    help='select the saved EMA generator (default) or raw generator weights')
     ap.add_argument('--seed', type=int, default=58021)
     ap.add_argument('--device', default='cuda:0')
     a = ap.parse_args()
@@ -83,7 +85,8 @@ def main():
     model = MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width, cond_mode='text',
                                           temporal_stride=ae.temporal_stride, contact_model=ContactModel())
     ck = torch.load(a.checkpoint, map_location='cpu', weights_only=False)
-    missing, unexpected = model.load_state_dict(ck['ema_mardm'], strict=False)
+    weights_key = 'ema_mardm' if a.weights == 'ema' else 'mardm'
+    missing, unexpected = model.load_state_dict(ck[weights_key], strict=False)
     assert not unexpected and all(k.startswith('clip_model.') for k in missing), (missing, unexpected)
     model.to(device).eval()
     evaluator = Evaluators('t2m', device=device)
@@ -117,7 +120,7 @@ def main():
                                   generated_motion_callback=capture_motion if a.motion_out else None)
     names = ['fid', 'diversity', 'r_precision_top1', 'r_precision_top2', 'r_precision_top3',
              'matching_score', 'multimodality', 'clip_score']
-    out = dict(step=int(ck['total_it']), seed=a.seed, panel='256 length-stratified test motions',
+    out = dict(step=int(ck['total_it']), weights=a.weights, seed=a.seed, panel='256 length-stratified test motions',
                cfg=1.0, mar_iterations=18, ddpm_steps=50, values=dict(zip(names, map(float, result[:8]))))
     if a.motion_out:
         a.motion_out.parent.mkdir(parents=True, exist_ok=True)

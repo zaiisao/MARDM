@@ -28,3 +28,22 @@ The near-identical early A/B magnitudes and the sizeable raw/EMA gap motivate th
 ## Stage 2 status
 
 Functional sensitivity is being measured on the first 32 motions from the existing update-2,000 validation panel, with matched latent inputs, masks, text context, timesteps, and diffusion noise. It compares posterior, one-token-shifted, left/right-swapped, STICK/SLIDE-swapped, zero-state-with-geometry, and disabled-physical-conditioning inputs for both raw and EMA checkpoints at updates 0, 100, 500, 1,000 and 2,000.
+
+## Stage 2: matched denoiser sensitivity
+
+Completed on the first 32 rows of the saved panel. The replayed unnormalized ground-truth world motions match the saved panel to maximum absolute error `9.54e-7 m`; captions and valid lengths match exactly. Each plan intervention uses the same AE latent, mask, MAR input, timestep, and fixed diffusion noise. The two mask cases are a deterministic half-valid-token mask and a full-valid-token mask; diffusion indices 2, 25 and 47 are the low, middle and high noise cases in this 50-step training diffusion.
+
+At update 0, all contact-plan interventions produce exactly zero change in predicted clean latent (`max RMS delta = 0`). At update 2,000, the raw model has materially larger response than EMA:
+
+| Arm / weights | State projection RMS | Geometry projection RMS | MAR projection RMS | State / MAR RMS | STICK↔SLIDE swap Δx0 RMS | Shift Δx0 RMS | Left/right swap Δx0 RMS | Zero-state vs disabled Δx0 RMS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A raw | 0.04759 | 0.03030 | 0.82499 | 5.90% | 0.01707 | 0.01077 | 0.01489 | 0.00611 |
+| A EMA | 0.00345 | 0.00205 | 1.77087 | 0.20% | 0.00061 | 0.00028 | 0.00034 | 0.00018 |
+| B raw | 0.04844 | 0.03121 | 0.90713 | 5.44% | 0.01867 | 0.01215 | 0.01712 | 0.00611 |
+| B EMA | 0.00353 | 0.00206 | 1.76920 | 0.20% | 0.00062 | 0.00028 | 0.00036 | 0.00018 |
+
+Values average the six mask/timestep combinations. `Δx0 RMS` is measured against the original posterior-plan output. The last column compares the zeroed-state/kept-geometry prediction directly with the fully disabled prediction. Thus the update-2,000 raw models respond to contact-state edits, and geometry also has a smaller distinct contribution. The update-2,000 EMA responses are around 28–50 times smaller for the plan edits shown. This supports A as a parameter and denoiser-sensitivity finding: EMA has substantially attenuated learned contact conditioning.
+
+Response is not the same as successful adherence. For the STICK/SLIDE swap, latent RMSE to the recorded target rises from 0.12453 to 0.12612 for A raw and from 0.13447 to 0.13678 for B raw; EMA changes are much smaller (A 0.11294 to 0.11300, B 0.11292 to 0.11299). These are reconstruction-error effects, not physical measurements. Stages 3–4 test whether the raw response moves generated support points in the instructed direction and how that affects physical execution and motion quality.
+
+Full checkpoint-by-mask-by-timestep-by-intervention rows and configuration are in `raw_ema_contact_sensitivity.{json,csv}`. The reproducible script is `raw_ema_contact_sensitivity.py`.

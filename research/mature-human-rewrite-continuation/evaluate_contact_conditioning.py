@@ -184,11 +184,14 @@ def main():
     p.add_argument('--root', type=Path, required=True)
     p.add_argument('--step', type=int, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--weights', choices=('ema', 'raw'), default='ema')
     p.add_argument('--posterior', type=Path, default=Path('/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt'))
     p.add_argument('--device', default='cuda:0')
     a = p.parse_args()
     panel_dir = a.root / 'contact_panels'
-    names = {'A1': 'panel_A', 'A2': 'panel_A2', 'B1': 'panel_B', 'B2': 'panel_B2'}
+    suffix = '_raw' if a.weights == 'raw' else ''
+    names = {'A1': f'panel_A{suffix}', 'A2': f'panel_A2{suffix}',
+             'B1': f'panel_B{suffix}', 'B2': f'panel_B2{suffix}'}
     arrays = {}
     for name, prefix in names.items():
         with np.load(panel_dir / f'{prefix}_{a.step:04d}.npz', allow_pickle=False) as z:
@@ -224,7 +227,8 @@ def main():
                 extra = extra_plan_metrics(x['world'], states, x['geometry'], x['lengths'])
                 plan_rows[tolerance][f'{name}|{plan}'] = [{**r, **q} for r, q in zip(rows, extra)]
         gt_independent[tolerance] = independent_metrics(base['gt_world'], base['geometry'], base['lengths'], mult*sd)
-    quality_names = {'A1': 'A', 'A2': 'A2', 'B1': 'B', 'B2': 'B2'}
+    quality_names = {'A1': f'A{suffix}', 'A2': f'A2{suffix}',
+                     'B1': f'B{suffix}', 'B2': f'B2{suffix}'}
     quality = {name: json.loads((panel_dir / f'quality_{quality_names[name]}_{a.step:04d}.json').read_text())['values']
                for name in names}
 
@@ -268,7 +272,7 @@ def main():
                 interaction[tolerance][key] = {'n': 0, 'difference_in_differences': None, 'ci95': [None, None]}
     checkpoint_paths = {name: a.root / ('reconstruction' if name.startswith('A') else 'physics_c_0.0003890523122530724') / f'step_{a.step:04d}.pt' for name in names}
     posterior_plans = panel_dir / f'posterior_plans_{a.step:04d}.npz'
-    result = dict(step=a.step, weights='EMA (same convention as prior fixed-panel contact audit)',
+    result = dict(step=a.step, weights=a.weights,
         checkpoint_paths={name: str(path) for name, path in checkpoint_paths.items()},
         checkpoint_sha256={name: sha256(path) for name, path in checkpoint_paths.items()},
         contact_plan_posterior=str(a.posterior), contact_posterior_sha256=sha256(a.posterior),
