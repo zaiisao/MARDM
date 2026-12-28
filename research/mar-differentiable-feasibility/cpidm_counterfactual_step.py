@@ -177,8 +177,9 @@ def main():
         ck = torch.load(str(ck_path), map_location='cpu', weights_only=False, mmap=True)
         model, ae, post, prior = mar_probe.load_models(ck_path, 'raw', device, load_clip=True)
         model.train(); model.clip_model.eval()
-        optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad),
-                                      lr=2e-5, betas=(.9,.99), weight_decay=0.)
+        # Keep the runner's complete parameter group, including frozen CLIP
+        # parameters; optimizer state dicts are positional over that group.
+        optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5, betas=(.9,.99), weight_decay=0.)
         optimizer.load_state_dict(ck['opt_mardm'])
         scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[50000], gamma=.1)
         scheduler.load_state_dict(ck['scheduler'])
