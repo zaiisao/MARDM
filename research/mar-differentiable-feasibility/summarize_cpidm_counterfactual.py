@@ -107,6 +107,8 @@ for ax, (metric, title) in zip(axes.flat, focus.items()):
     ax.set_title(title)
     ax.set_xlabel(r'$c_{PIDM}/c_0$')
     ax.set_ylabel('Change vs reconstruction-only step')
+    ax.set_xticks([0, .001, .003, .01, .03, .1, .3, 1.0],
+                  ['0', '.001', '.003', '.01', '.03', '.1', '.3', '1'])
     ax.grid(alpha=.25)
 axes[0, 0].legend(title='batch replicate', fontsize=8)
 fig.suptitle('One-step motion trade-off at common initialization')
