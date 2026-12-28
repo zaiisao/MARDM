@@ -94,20 +94,21 @@ focus = {'sticking_cm_s': 'Sticking speed (cm/s)',
          'root_travel_m': 'Root travel (m)',
          'airborne_ankle_toe_speed_m_s': 'Airborne ankle/toe speed (m/s)',
          'root_relative_joint_speed_m_s': 'Root-relative joint speed (m/s)'}
+coefficient_grid = [0, .001, .003, .01, .03, .1, .3, 1.]
+x_position = {v: i for i, v in enumerate(coefficient_grid)}
 rows0 = [r for r in motion_rows if r['checkpoint'] == 0 and r['metric'] in focus]
 fig, axes = plt.subplots(2, 2, figsize=(10, 7), constrained_layout=True)
 for ax, (metric, title) in zip(axes.flat, focus.items()):
     rs = [r for r in rows0 if r['metric'] == metric]
     for rep in sorted({r['replicate'] for r in rs}):
         rr = sorted((r for r in rs if r['replicate'] == rep), key=lambda x: x['multiplier'])
-        ax.plot([r['multiplier'] for r in rr], [r['mean_delta'] for r in rr], 'o-',
+        ax.plot([x_position[r['multiplier']] for r in rr], [r['mean_delta'] for r in rr], 'o-',
                 alpha=.7, linewidth=1, markersize=4, label=rep.replace('u0000_', ''))
     ax.axhline(0, color='black', linewidth=.7)
-    ax.set_xscale('symlog', linthresh=.001)
     ax.set_title(title)
     ax.set_xlabel(r'$c_{PIDM}/c_0$')
     ax.set_ylabel('Change vs reconstruction-only step')
-    ax.set_xticks([0, .001, .003, .01, .03, .1, .3, 1.0],
+    ax.set_xticks(range(len(coefficient_grid)),
                   ['0', '.001', '.003', '.01', '.03', '.1', '.3', '1'])
     ax.grid(alpha=.25)
 axes[0, 0].legend(title='batch replicate', fontsize=8)
