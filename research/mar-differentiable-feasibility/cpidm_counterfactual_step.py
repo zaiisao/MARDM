@@ -1,0 +1,446 @@
+"""One-step counterfactual c_PIDM audit; all optimizer updates are discarded.
+
+This imports the existing Arm C objective/sampler and the existing localized
+contact intervention/evaluator. It does not launch a training loop or write a
+model checkpoint. Output should live on the research server.
+"""
+import argparse
+import copy
+import csv
+import hashlib
+import importlib.util
+import json
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'research/mar-differentiable-feasibility'))
+import run as runner
+import mar_probe
+
+C0 = 0.0003890523122530724
+MULTIPLIERS = (0., .001, .003, .01, .03, .1, .3, 1.)
+GROUPS = {
+    'contact_embedding': lambda n: 'physical_embed' in n,
+    'diffusion_mlp': lambda n: 'DiffMLPs' in n,
+    'mar_transformer': lambda n: 'MARTransformer' in n,
+    'pose_embedding': lambda n: 'input_process.poseEmbedding' in n,
+}
+INTERVENTION_LOCATIONS = ('target_interior', 'target_boundary', 'target_outside',
+                         'opposite_interior', 'root_interior', 'root_boundary', 'root_outside')
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(8 * 1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def ckpt_for(root, step):
+    p = Path(root) / f'step_{step:04d}.pt'
+    if not p.is_file():
+        raise FileNotFoundError(p)
+    return p
+
+
+def next_batch_indices(ds, ck, next_step):
+    epoch, offset = int(ck['epoch']), int(ck['offset'])
+    order_seed = 3407 if epoch == 0 else 3407 + epoch - 1
+    order = np.random.default_rng(order_seed).permutation(len(ds))
+    if offset + 64 > len(ds):
+        order = np.random.default_rng(3407 + epoch).permutation(len(ds))
+        offset = 0
+    return order[offset:offset + 64]
+
+
+def norms_and_pairs(rec, phys, names, alpha):
+    groups = {'global': list(range(len(names)))}
+    for group, predicate in GROUPS.items():
+        groups[group] = [i for i, name in enumerate(names) if predicate(name)]
+    out = {}
+    for group, ids in groups.items():
+        r2 = p2 = dot = t2 = 0.
+        for i in ids:
+            r, p = rec[i], phys[i]
+            if r is not None: r2 += float(r.double().square().sum())
+            if p is not None: p2 += float(p.double().square().sum())
+            if r is not None and p is not None: dot += float((r.double() * p.double()).sum())
+            if r is not None or p is not None:
+                x = (r if r is not None else torch.zeros_like(p)) + alpha * (p if p is not None else torch.zeros_like(r))
+                t2 += float(x.double().square().sum())
+        nr, np_, nt = r2**.5, p2**.5, t2**.5
+        cosine = dot / (nr * np_) if nr and np_ else None
+        angle = None
+        if nr and nt:
+            d2 = sum(float(((alpha * (phys[i] if phys[i] is not None else torch.zeros_like(rec[i]))).double().square().sum()))
+                     for i in ids if rec[i] is not None or phys[i] is not None)
+            cross = alpha * dot
+            angle = float(np.degrees(np.arccos(np.clip((nr*nr + cross) / (nr*nt), -1, 1))))
+        out[group] = dict(reconstruction_norm=nr, physics_norm=np_, combined_preclip_norm=nt,
+                          physics_to_reconstruction_ratio=np_ / nr if nr else None,
+                          gradient_cosine=cosine, combined_vs_reconstruction_angle_deg=angle)
+    return out
+
+
+def aggregate_delta(delta, reference, names):
+    ids_by_group = {'global': list(range(len(names)))}
+    for group, predicate in GROUPS.items():
+        ids_by_group[group] = [i for i, n in enumerate(names) if predicate(n)]
+    result = {}
+    for group, ids in ids_by_group.items():
+        d2 = r2 = dot = mismatch = denom = 0.
+        for i in ids:
+            d, r = delta[i], reference[i]
+            if d is None or r is None: continue
+            d2 += float(d.double().square().sum()); r2 += float(r.double().square().sum())
+            dot += float((d.double() * r.double()).sum())
+            mismatch += int((torch.sign(d) != torch.sign(r)).sum())
+            denom += d.numel()
+        nd, nr = d2**.5, r2**.5
+        result[group] = dict(update_norm=nd, update_cosine_to_reconstruction_only=dot/(nd*nr) if nd and nr else None,
+                             relative_update_difference=(sum(float((delta[i]-reference[i]).double().square().sum())
+                                 for i in ids if delta[i] is not None and reference[i] is not None)**.5 / nr) if nr else None,
+                             update_sign_mismatch_fraction=mismatch/denom if denom else None)
+    return result
+
+
+def model_motion(model, ae, captions, lengths, geometry, states, mean, std, seed):
+    device = next(model.parameters()).device
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    with torch.no_grad():
+        z = model.generate(captions, torch.as_tensor(lengths // 4, device=device), 18, 1.,
+                           geometry=torch.as_tensor(geometry, device=device, dtype=torch.float32),
+                           contact_states=torch.as_tensor(states, device=device, dtype=torch.long), temperature=1.)
+        ric = ae.decode(z).float() * std + mean
+        world = runner.recover_from_ric(ric, 22).cpu().numpy()
+    target = 196
+    if world.shape[1] < target:
+        world = np.pad(world, ((0,0),(0,target-world.shape[1]),(0,0),(0,0)), mode='edge')
+    return world
+
+
+def panel_npz(path, world, base):
+    np.savez_compressed(path, world=world, gt_world=base['gt_world'], states=base['states'],
+                        geometry=base['geometry'], lengths=base['lengths'], captions=base['captions'])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--checkpoint-dir', type=Path, required=True)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--device', default='cuda:2')
+    ap.add_argument('--panel-dir', type=Path, default=Path('/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/contact_panels'))
+    ap.add_argument('--skip-motion', action='store_true', help='gradient/optimizer-only diagnostic')
+    args = ap.parse_args()
+    device = torch.device(args.device)
+    torch.cuda.set_device(device); torch.set_num_threads(2)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
+    args.out.mkdir(parents=True, exist_ok=True)
+    normalizer = runner.NORMALIZER
+    mean_np = np.load(normalizer/'Mean.npy').astype('float32')
+    std_np = np.load(normalizer/'Std.npy').astype('float32')
+    mean, std = torch.as_tensor(mean_np, device=device), torch.as_tensor(std_np, device=device)
+    train = runner.dataset('train', mean_np, std_np)
+    panel_path = args.panel_dir/'panel_A2_2000.npz'
+    with np.load(panel_path, allow_pickle=False) as f:
+        panel = {k: f[k].copy() for k in f.files}
+    import controlled_contact_generation as cc
+    idx = np.asarray(cc.INDICES, dtype=int)
+    captions = panel['captions'][idx].tolist()
+    lengths = panel['lengths'][idx].astype(np.int64)
+    original_states = panel['states'][idx].astype(np.int64)
+    geometry = panel['geometry'][idx].astype(np.float32)
+    localized_states, episodes = cc.choose_local_episodes(original_states, lengths)
+    panel_base = dict(gt_world=panel['gt_world'][idx], states=original_states, geometry=geometry,
+                      lengths=lengths, captions=np.asarray(captions, dtype='U'))
+
+    rows, motion_metrics, intervention_rows = [], [], []
+    checkpoint_summary = []
+    for prior_step in (0, 10, 25, 50, 100):
+        ck_path = ckpt_for(args.checkpoint_dir, prior_step)
+        ck = torch.load(str(ck_path), map_location='cpu', weights_only=False, mmap=True)
+        model, ae, post, prior = mar_probe.load_models(ck_path, 'raw', device, load_clip=True)
+        model.train(); model.clip_model.eval()
+        optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad),
+                                      lr=2e-5, betas=(.9,.99), weight_decay=0.)
+        optimizer.load_state_dict(ck['opt_mardm'])
+        scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[50000], gamma=.1)
+        scheduler.load_state_dict(ck['scheduler'])
+        step = prior_step + 1
+        ix = next_batch_indices(train, ck, step)
+        batch = runner.batch_at(train, ix, 100000 + step, device)
+        recon, conditioning, times = runner.objective(model, ae, post, batch, mean, std, C0,
+                                                       200000 + step, generated=True)
+        recon.backward()
+        params = [(n,p) for n,p in model.named_parameters() if p.requires_grad]
+        names = [n for n,p in params]
+        rec_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
+        optimizer.zero_grad(set_to_none=True)
+        del recon
+        terms, micro_indices, token_predictions, net_calls = runner.generated_physics(
+            model, ae, post, batch, conditioning, mean, std,
+            float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
+                                              dtype=torch.float64)).reciprocal().mean()), C0, step, 8)
+        physics = sum(terms.values()); physics.backward()
+        phys_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
+        optimizer.zero_grad(set_to_none=True)
+        timestep_values = times.detach().cpu().tolist()
+        timestep_hash = hashlib.sha256(times.detach().cpu().numpy().tobytes()).hexdigest()
+        if prior_step == 0:
+            # Direct full-generation derivative at one nontrivial multiplier.
+            direct_terms, _, _, _ = runner.generated_physics(model, ae, post, batch, conditioning, mean, std,
+                float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
+                                                  dtype=torch.float64)).reciprocal().mean()), C0*.1, step, 8)
+            sum(direct_terms.values()).backward()
+            direct = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
+            errors = []
+            for d,g in zip(direct, phys_grads):
+                if d is not None and g is not None:
+                    errors.append(float((d-.1*g).norm()/d.norm().clamp_min(1e-12)))
+            direct_scale_error = max(errors) if errors else None
+            optimizer.zero_grad(set_to_none=True)
+            del direct_terms, direct
+        else:
+            direct_scale_error = None
+        del physics, terms, conditioning, times
+
+        base_state = {n:p.detach().cpu().clone() for n,p in params}
+        base_opt = ck['opt_mardm']
+        base_sched = ck['scheduler']
+        base_delta = None
+        candidate_worlds = {}
+        metrics_by_candidate = {}
+        group_rows = {}
+        if not args.skip_motion:
+            model.eval()
+            original_pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, args.out/'unused')
+            for r in original_pilot:
+                motion_metrics.append(dict(checkpoint_update=prior_step, multiplier='unchanged', **r))
+            for seed in cc.SEEDS:
+                worlds = {}
+                for condition, states in (('original',original_states),('localized',localized_states)):
+                    worlds[condition]=model_motion(model,ae,captions,lengths,geometry,states,mean,std,seed)
+                for condition,states in (('original',original_states),('localized',localized_states)):
+                    for location in INTERVENTION_LOCATIONS:
+                        ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
+                        for source,(episode,m) in enumerate(zip(episodes,ms)):
+                            intervention_rows.append(dict(checkpoint_update=prior_step,multiplier='unchanged',
+                                panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
+                                target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
+                if prior_step == 0:
+                    panel_npz(args.out/f'perfoot_u0000_initial_seed{seed}.npz',worlds['original'],panel_base)
+        for alpha in MULTIPLIERS:
+            with torch.no_grad():
+                for n,p in params: p.copy_(base_state[n].to(device))
+            optimizer.load_state_dict(copy.deepcopy(base_opt))
+            scheduler.load_state_dict(copy.deepcopy(base_sched))
+            optimizer.zero_grad(set_to_none=True)
+            for i,(name,p) in enumerate(params):
+                rg, pg = rec_grads[i], phys_grads[i]
+                if rg is None and pg is None: p.grad=None
+                else:
+                    if rg is None: rg=torch.zeros_like(pg)
+                    if pg is None: pg=torch.zeros_like(rg)
+                    p.grad=(rg + float(alpha)*pg).to(device, non_blocking=True)
+            gdiag = norms_and_pairs(rec_grads, phys_grads, names, float(alpha))
+            preclip = torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
+            clip_scale = min(1., 1./float(preclip)) if float(preclip)>0 else 1.
+            optimizer.step(); scheduler.step()
+            delta = [None if p.grad is None else p.detach().cpu()-base_state[n] for n,p in params]
+            if alpha == 0.: base_delta = [None if d is None else d.clone() for d in delta]
+            update_diag = aggregate_delta(delta, base_delta if base_delta is not None else [torch.zeros_like(x) if x is not None else None for x in delta], names)
+            record = dict(checkpoint_update=prior_step, optimizer_step=prior_step,
+                          counterfactual_update=prior_step + 1,
+                          candidate_multiplier=float(alpha), c_pidm=float(alpha*C0),
+                          batch_sha256=batch[3], batch_indices=ix.tolist(),
+                          timestep_sha256=timestep_hash,
+                          physics_micro_indices=micro_indices, physics_token_predictions=token_predictions,
+                          physics_diffusion_network_calls=net_calls, direct_derivative_scale_error=direct_scale_error,
+                          clipping_scale=float(clip_scale), scheduler_lr=float(optimizer.param_groups[0]['lr']))
+            for group in gdiag:
+                record.update({f'{group}_{k}':v for k,v in gdiag[group].items()})
+                record.update({f'{group}_{k}':v for k,v in update_diag[group].items()})
+                record[f'{group}_weighted_physics_gradient_norm'] = float(alpha) * gdiag[group]['physics_norm']
+                record[f'{group}_weighted_physics_to_reconstruction_ratio'] = (
+                    float(alpha) * gdiag[group]['physics_to_reconstruction_ratio']
+                    if gdiag[group]['physics_to_reconstruction_ratio'] is not None else None)
+            record['actual_global_preclip_norm'] = float(preclip)
+            rows.append(record); group_rows[alpha]=record
+            if not args.skip_motion:
+                # Deployment-prior prompt panel, same text/length and RNG for every candidate.
+                model.eval()
+                pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, args.out/'unused')
+                metrics_by_candidate[alpha] = pilot
+                for i,r in enumerate(pilot):
+                    motion_metrics.append(dict(checkpoint_update=prior_step, multiplier=alpha, **r))
+                # Existing localized contact counterfactual: same posterior-plan panel, geometry,
+                # selected episode, and common stochastic seeds for all coefficient candidates.
+                for seed in cc.SEEDS:
+                    worlds={}
+                    for condition, states in (('original',original_states),('localized',localized_states)):
+                        worlds[condition]=model_motion(model,ae,captions,lengths,geometry,states,mean,std,seed)
+                    for condition,states in (('original',original_states),('localized',localized_states)):
+                        for location in INTERVENTION_LOCATIONS:
+                            ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
+                            for source,(episode,m) in enumerate(zip(episodes,ms)):
+                                intervention_rows.append(dict(checkpoint_update=prior_step,multiplier=alpha,
+                                    panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
+                                    target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
+                    # Save actual generated motions for the existing per-foot evaluator.
+                    if prior_step == 0:
+                        dest=args.out/f'perfoot_u0000_a{alpha:g}_seed{seed}.npz'
+                        panel_npz(dest,worlds['original'],panel_base)
+            del delta
+        reproduction = None
+        if prior_step == 0:
+            log_path = args.checkpoint_dir/'training.jsonl'
+            if log_path.is_file():
+                actual = next((json.loads(line) for line in log_path.read_text().splitlines()
+                               if json.loads(line).get('step') == 1), None)
+                ours = group_rows[1.]
+                if actual is not None:
+                    rel = abs(ours['actual_global_preclip_norm']-actual['preclip_grad_norm']) / max(abs(actual['preclip_grad_norm']),1e-12)
+                    reproduction = dict(batch_sha256_match=ours['batch_sha256']==actual['data_sha256'],
+                        timestep_sha256_match=ours['timestep_sha256']==actual['timestep_sha256'],
+                        microbatch_indices_match=ours['physics_micro_indices']==actual['physics_micro_indices'],
+                        preclip_norm_reproduction_relative_error=rel,
+                        actual_run_preclip_norm=actual['preclip_grad_norm'],
+                        counterfactual_preclip_norm=ours['actual_global_preclip_norm'])
+        checkpoint_summary.append(dict(update=prior_step,checkpoint=str(ck_path),checkpoint_sha256=sha(ck_path),
+            optimizer_step=int(ck['opt_mardm']['state'][next(iter(ck['opt_mardm']['state']))]['step']) if ck['opt_mardm']['state'] else 0,
+            training_batch_indices=ix.tolist(),training_batch_sha256=batch[3],
+            timestep_values=timestep_values,
+            all_optimizer_candidates_restored=True, direct_scale_error=direct_scale_error,
+            actual_first_update_reproduction=reproduction))
+        del ck, model, ae, post, prior, optimizer, scheduler, rec_grads, phys_grads
+        torch.cuda.empty_cache()
+
+    # Compare update-0 generated prescribed-contact panels with both unchanged and
+    # one-step reconstruction-only outputs via the established per-foot evaluator.
+    if not args.skip_motion:
+        evaluator=ROOT/'research/mature-human-rewrite-continuation/per_foot_prescribed.py'
+        for alpha in MULTIPLIERS:
+            for seed in (2026121501,2026121502):
+                base=args.out/f'perfoot_u0000_initial_seed{seed}.npz'
+                rec=args.out/f'perfoot_u0000_a0_seed{seed}.npz'
+                cand=args.out/f'perfoot_u0000_a{alpha:g}_seed{seed}.npz'
+                for label,ref in (('vs_initial',base),('vs_reconstruction_step',rec)):
+                    if label=='vs_reconstruction_step': ref=rec
+                    out=args.out/f'perfoot_u0000_a{alpha:g}_{label}_seed{seed}'
+                    subprocess.run([sys.executable,str(evaluator),str(ref),str(cand),'--out',str(out)],check=True)
+    args.out.joinpath('gradient_optimizer.json').write_text(json.dumps(dict(
+        source_commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        c0=C0,multipliers=MULTIPLIERS,checkpoints=checkpoint_summary,rows=rows),indent=2)+'\n')
+    for path, records in ((args.out/'gradient_optimizer.csv', rows),):
+        with path.open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in records for k in r)));w.writeheader();w.writerows(records)
+    with (args.out/'nine_prompt_metrics.csv').open('w',newline='') as f:
+        if motion_metrics:
+            w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in motion_metrics for k in r)));w.writeheader();w.writerows(motion_metrics)
+    if motion_metrics:
+        mm={(r['checkpoint_update'],str(r['multiplier']),r['prompt']):r for r in motion_metrics}
+        per_prompt=[]; motion_summaries=[]
+        numeric=[k for k in motion_metrics[0] if k not in ('checkpoint_update','multiplier','prompt','length')]
+        for upd in (0,10,25,50,100):
+            for alpha in MULTIPLIERS:
+                for reference in ('unchanged','0.0'):
+                    diffs={key:[] for key in numeric}
+                    for prompt in sorted({r['prompt'] for r in motion_metrics if r['checkpoint_update']==upd}):
+                        arow=mm.get((upd,str(alpha),prompt)); brow=mm.get((upd,reference,prompt))
+                        if arow is None or brow is None: continue
+                        for metric in numeric:
+                            a,b=arow.get(metric),brow.get(metric)
+                            if isinstance(a,(int,float)) and isinstance(b,(int,float)):
+                                delta=float(a-b); diffs[metric].append(delta)
+                                per_prompt.append(dict(checkpoint_update=upd,multiplier=alpha,reference=reference,
+                                    prompt=prompt,metric=metric,candidate=float(a),reference_value=float(b),delta=delta))
+                    for metric,values in diffs.items():
+                        if not values: continue
+                        boot=cc.bootstrap(values,83000+upd+int(alpha*1000)+len(motion_summaries))
+                        motion_summaries.append(dict(checkpoint_update=upd,multiplier=alpha,reference=reference,
+                            metric=metric,paired_prompts=len(values),paired_delta_mean=boot['mean'],
+                            ci95_low=boot['ci95'][0],ci95_high=boot['ci95'][1]))
+        with (args.out/'paired_motion_per_prompt.csv').open('w',newline='') as f:
+            if per_prompt:
+                w=csv.DictWriter(f,fieldnames=list(per_prompt[0]));w.writeheader();w.writerows(per_prompt)
+        with (args.out/'paired_motion_summary.csv').open('w',newline='') as f:
+            if motion_summaries:
+                w=csv.DictWriter(f,fieldnames=list(motion_summaries[0]));w.writeheader();w.writerows(motion_summaries)
+    with (args.out/'localized_interventions.csv').open('w',newline='') as f:
+        if intervention_rows:
+            w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in intervention_rows for k in r)));w.writeheader();w.writerows(intervention_rows)
+    if intervention_rows:
+        keyed={(r['checkpoint_update'],str(r['multiplier']),r['panel_index'],r['seed'],r['location'],r['condition']):r
+               for r in intervention_rows}
+        contrasts=[]
+        for key,row in list(keyed.items()):
+            if row['condition']!='original': continue
+            upd,mult,source,seed,location,_=key
+            changed=keyed.get((upd,mult,source,seed,location,'localized'))
+            if changed is None: continue
+            for metric in ('support_horizontal_speed_m_s','ankle_speed_m_s','toe_speed_m_s',
+                           'support_height_m','net_support_displacement_m','root_speed_m_s','root_travel_m'):
+                a,b=row.get(metric),changed.get(metric)
+                if a is not None and b is not None:
+                    contrasts.append(dict(checkpoint_update=upd,multiplier=mult,panel_index=source,
+                        seed=seed,location=location,direction=row['direction'],metric=metric,
+                        original=float(a),localized=float(b),delta=float(b-a)))
+        with (args.out/'localized_intervention_contrasts.csv').open('w',newline='') as f:
+            if contrasts:
+                w=csv.DictWriter(f,fieldnames=list(contrasts[0]));w.writeheader();w.writerows(contrasts)
+        summaries=[]
+        buckets={}
+        for row in contrasts:
+            key=(row['checkpoint_update'],row['multiplier'],row['location'],row['direction'],row['metric'])
+            buckets.setdefault(key,{}).setdefault(row['panel_index'],[]).append(row['delta'])
+        for j,(key,by_source) in enumerate(sorted(buckets.items(),key=lambda kv:str(kv[0]))):
+            vals=[float(np.mean(v)) for v in by_source.values()]
+            boot=cc.bootstrap(vals,81000+j)
+            summaries.append(dict(checkpoint_update=key[0],multiplier=key[1],location=key[2],
+                direction=key[3],metric=key[4],eligible_sources=len(vals),
+                paired_delta_mean=boot['mean'],ci95_low=boot['ci95'][0],ci95_high=boot['ci95'][1]))
+        with (args.out/'localized_intervention_source_bootstrap.csv').open('w',newline='') as f:
+            if summaries:
+                w=csv.DictWriter(f,fieldnames=list(summaries[0]));w.writeheader();w.writerows(summaries)
+        responses={}
+        for r in contrasts:
+            key=(r['checkpoint_update'],str(r['multiplier']),r['panel_index'],r['location'],r['direction'],r['metric'])
+            responses.setdefault(key,[]).append(r['delta'])
+        response_mean={k:float(np.mean(v)) for k,v in responses.items()}
+        intervention_comparisons=[]
+        for upd in (0,10,25,50,100):
+            candidate_mults=['unchanged']+[str(a) for a in MULTIPLIERS]
+            for mult in candidate_mults:
+                for ref in ('unchanged','0.0'):
+                    if mult==ref: continue
+                    metrics_keys={(k[3],k[4],k[5]) for k in response_mean if k[0]==upd}
+                    for location,direction,metric in metrics_keys:
+                        source_delta=[]
+                        for source in sorted({k[2] for k in response_mean if k[0]==upd and k[3:]==(location,direction,metric)}):
+                            akey=(upd,mult,source,location,direction,metric)
+                            bkey=(upd,ref,source,location,direction,metric)
+                            if akey in response_mean and bkey in response_mean:
+                                source_delta.append(response_mean[akey]-response_mean[bkey])
+                        if source_delta:
+                            boot=cc.bootstrap(source_delta,84500+upd+len(intervention_comparisons))
+                            intervention_comparisons.append(dict(checkpoint_update=upd,multiplier=mult,reference=ref,
+                                location=location,direction=direction,metric=metric,paired_sources=len(source_delta),
+                                response_delta_mean=boot['mean'],ci95_low=boot['ci95'][0],ci95_high=boot['ci95'][1]))
+        with (args.out/'localized_intervention_candidate_comparisons.csv').open('w',newline='') as f:
+            if intervention_comparisons:
+                w=csv.DictWriter(f,fieldnames=list(intervention_comparisons[0]));w.writeheader();w.writerows(intervention_comparisons)
+    print(json.dumps({'checkpoints':checkpoint_summary,'gradient_rows':len(rows),
+                      'motion_rows':len(motion_metrics),'intervention_rows':len(intervention_rows)},indent=2))
+
+
+if __name__ == '__main__':
+    main()
