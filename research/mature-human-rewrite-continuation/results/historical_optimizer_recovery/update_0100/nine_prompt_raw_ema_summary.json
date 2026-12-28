@@ -1,0 +1,273 @@
+{
+  "source": "existing nine-prompt generation diagnostic; same prompts, lengths and prior seed across raw/EMA",
+  "arms": {
+    "A": {
+      "raw": {
+        "sticking_cm_s": {
+          "mean": 36.87727578481039,
+          "n": 9
+        },
+        "sticking_interval_count": {
+          "mean": 9.222222222222221,
+          "n": 9
+        },
+        "sticking_interval_mean_net_cm": {
+          "mean": 24.879277646856636,
+          "n": 9
+        },
+        "sticking_high_frequency_velocity_rms_cm_s": {
+          "mean": 17.42144971423679,
+          "n": 9
+        },
+        "penetration_cm": {
+          "mean": 1.1880100303226047,
+          "n": 9
+        },
+        "airborne_clearance_cm": {
+          "mean": 0.7095232009887695,
+          "n": 7
+        },
+        "airborne_ankle_toe_speed_m_s": {
+          "mean": 0.9756773901837212,
+          "n": 7
+        },
+        "root_displacement_m": {
+          "mean": 1.2126754609247048,
+          "n": 9
+        },
+        "root_travel_m": {
+          "mean": 2.2010448541906147,
+          "n": 9
+        },
+        "root_speed_m_s": {
+          "mean": 0.377097531946169,
+          "n": 9
+        },
+        "sustained_root_speed_m_s": {
+          "mean": 0.3696447501165999,
+          "n": 9
+        },
+        "high_frequency_root_velocity_rms_m_s": {
+          "mean": 0.040642152850826584,
+          "n": 9
+        },
+        "joint_speed_m_s": {
+          "mean": 0.5267768734031253,
+          "n": 9
+        },
+        "root_relative_joint_speed_m_s": {
+          "mean": 0.2476374680797259,
+          "n": 9
+        },
+        "root_relative_joint_rom_m": {
+          "mean": 0.26743632968929076,
+          "n": 9
+        },
+        "swing_speed_m_s": {
+          "mean": 0.957138112613133,
+          "n": 7
+        }
+      },
+      "ema": {
+        "sticking_cm_s": {
+          "mean": 31.143149905734592,
+          "n": 9
+        },
+        "sticking_interval_count": {
+          "mean": 9.222222222222221,
+          "n": 9
+        },
+        "sticking_interval_mean_net_cm": {
+          "mean": 21.634533092555486,
+          "n": 9
+        },
+        "sticking_high_frequency_velocity_rms_cm_s": {
+          "mean": 15.077776855892605,
+          "n": 9
+        },
+        "penetration_cm": {
+          "mean": 0.971406016084883,
+          "n": 9
+        },
+        "airborne_clearance_cm": {
+          "mean": 0.9721598731619971,
+          "n": 7
+        },
+        "airborne_ankle_toe_speed_m_s": {
+          "mean": 1.0467489500130926,
+          "n": 7
+        },
+        "root_displacement_m": {
+          "mean": 1.368140464855565,
+          "n": 9
+        },
+        "root_travel_m": {
+          "mean": 1.9448758678303824,
+          "n": 9
+        },
+        "root_speed_m_s": {
+          "mean": 0.3366159651842382,
+          "n": 9
+        },
+        "sustained_root_speed_m_s": {
+          "mean": 0.33067936781379914,
+          "n": 9
+        },
+        "high_frequency_root_velocity_rms_m_s": {
+          "mean": 0.037117381683654256,
+          "n": 9
+        },
+        "joint_speed_m_s": {
+          "mean": 0.48497996230920154,
+          "n": 9
+        },
+        "root_relative_joint_speed_m_s": {
+          "mean": 0.2278098546796375,
+          "n": 9
+        },
+        "root_relative_joint_rom_m": {
+          "mean": 0.2496163464254803,
+          "n": 9
+        },
+        "swing_speed_m_s": {
+          "mean": 1.0367511734366417,
+          "n": 7
+        }
+      }
+    },
+    "B": {
+      "raw": {
+        "sticking_cm_s": {
+          "mean": 35.16037925084432,
+          "n": 9
+        },
+        "sticking_interval_count": {
+          "mean": 9.222222222222221,
+          "n": 9
+        },
+        "sticking_interval_mean_net_cm": {
+          "mean": 23.997572178535027,
+          "n": 9
+        },
+        "sticking_high_frequency_velocity_rms_cm_s": {
+          "mean": 17.169499768151177,
+          "n": 9
+        },
+        "penetration_cm": {
+          "mean": 1.1762788825564914,
+          "n": 9
+        },
+        "airborne_clearance_cm": {
+          "mean": 0.6822136512824467,
+          "n": 7
+        },
+        "airborne_ankle_toe_speed_m_s": {
+          "mean": 0.9561015729393277,
+          "n": 7
+        },
+        "root_displacement_m": {
+          "mean": 1.2581260543730524,
+          "n": 9
+        },
+        "root_travel_m": {
+          "mean": 2.113477578593625,
+          "n": 9
+        },
+        "root_speed_m_s": {
+          "mean": 0.3636578578088019,
+          "n": 9
+        },
+        "sustained_root_speed_m_s": {
+          "mean": 0.35607973030871815,
+          "n": 9
+        },
+        "high_frequency_root_velocity_rms_m_s": {
+          "mean": 0.039565956530471645,
+          "n": 9
+        },
+        "joint_speed_m_s": {
+          "mean": 0.5104651368326611,
+          "n": 9
+        },
+        "root_relative_joint_speed_m_s": {
+          "mean": 0.2405837583873007,
+          "n": 9
+        },
+        "root_relative_joint_rom_m": {
+          "mean": 0.2591627910733223,
+          "n": 9
+        },
+        "swing_speed_m_s": {
+          "mean": 0.9378942634378161,
+          "n": 7
+        }
+      },
+      "ema": {
+        "sticking_cm_s": {
+          "mean": 31.07586850060357,
+          "n": 9
+        },
+        "sticking_interval_count": {
+          "mean": 9.222222222222221,
+          "n": 9
+        },
+        "sticking_interval_mean_net_cm": {
+          "mean": 21.5453031342948,
+          "n": 9
+        },
+        "sticking_high_frequency_velocity_rms_cm_s": {
+          "mean": 15.066612614525688,
+          "n": 9
+        },
+        "penetration_cm": {
+          "mean": 0.9721091588338217,
+          "n": 9
+        },
+        "airborne_clearance_cm": {
+          "mean": 0.9608190208673477,
+          "n": 7
+        },
+        "airborne_ankle_toe_speed_m_s": {
+          "mean": 1.043410184127944,
+          "n": 7
+        },
+        "root_displacement_m": {
+          "mean": 1.365713458094332,
+          "n": 9
+        },
+        "root_travel_m": {
+          "mean": 1.942225072118971,
+          "n": 9
+        },
+        "root_speed_m_s": {
+          "mean": 0.3361595455143187,
+          "n": 9
+        },
+        "sustained_root_speed_m_s": {
+          "mean": 0.33023061437739265,
+          "n": 9
+        },
+        "high_frequency_root_velocity_rms_m_s": {
+          "mean": 0.03705275927980741,
+          "n": 9
+        },
+        "joint_speed_m_s": {
+          "mean": 0.4841583768526713,
+          "n": 9
+        },
+        "root_relative_joint_speed_m_s": {
+          "mean": 0.22740886277622646,
+          "n": 9
+        },
+        "root_relative_joint_rom_m": {
+          "mean": 0.24921715921825832,
+          "n": 9
+        },
+        "swing_speed_m_s": {
+          "mean": 1.0338059376393045,
+          "n": 7
+        }
+      }
+    }
+  }
+}
