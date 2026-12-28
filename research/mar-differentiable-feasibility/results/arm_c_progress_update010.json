@@ -1,0 +1,50 @@
+{
+  "step": 10,
+  "initialization_state_sha256": "dc656d060535e6554969a2e6882b364c021ae385664651f48395c495d3901a7e",
+  "checkpoint_sha256": "978acfab87474a8cd7d7df345a68005e9a32309d82a5df4b71c258a404be9bff",
+  "training_through_10": {
+    "reconstruction": -22570.220271183895,
+    "physical": -607.0745509221003,
+    "total_loss": -23177.294822105996,
+    "update_seconds": 24.422111951387844,
+    "clipped_updates": 13,
+    "updates": 13,
+    "peak_allocated_mib": 13736.7705078125
+  },
+  "last_update": {
+    "reconstruction": -14543.0361328125,
+    "physical": -709.6187133789062,
+    "total_loss": -15252.654846191406,
+    "components": {
+      "height": -270.81109619140625,
+      "pitch": 56.481449127197266,
+      "velocity": -168.16966247558594,
+      "penetration": -327.119384765625
+    },
+    "preclip_grad_norm": 43241.36328125,
+    "clipping_activated": true,
+    "update_seconds": 24.492327213287354,
+    "peak_allocated_mib": 12258.9482421875
+  },
+  "nine_prompt_raw_mean_metrics": {
+    "sticking_cm_s": 13.192629019419352,
+    "sticking_interval_mean_net_cm": 8.833290003447644,
+    "airborne_ankle_toe_speed_m_s": 0.573924929435764,
+    "root_travel_m": 0.8631403264072206,
+    "sustained_root_speed_m_s": 0.15342341425518194,
+    "root_relative_joint_speed_m_s": 0.12837750961383185,
+    "root_relative_joint_rom_m": 0.13878519046637747,
+    "high_frequency_root_velocity_rms_m_s": 0.021142995088464685
+  },
+  "nine_prompt_ema_mean_metrics": {
+    "sticking_cm_s": 30.76697455512153,
+    "sticking_interval_mean_net_cm": 21.69114011877251,
+    "airborne_ankle_toe_speed_m_s": 1.0306735975401742,
+    "root_travel_m": 1.9347899854183197,
+    "sustained_root_speed_m_s": 0.32936832143200767,
+    "root_relative_joint_speed_m_s": 0.22518313924471536,
+    "root_relative_joint_rom_m": 0.24623370750082862,
+    "high_frequency_root_velocity_rms_m_s": 0.036345043840507664
+  },
+  "comparison_limit": "A and B do not have update-10 checkpoints; update-10 values are compared only to C update 0, whose generation exactly matches A/B update 0."
+}
