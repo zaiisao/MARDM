@@ -1,0 +1,49 @@
+{
+  "A": {
+    "updates": 118,
+    "clipping_activated": 118,
+    "clipping_fraction": 1.0,
+    "preclip_norm_mean": 34564.390219478286,
+    "preclip_norm_median": 31234.064453125,
+    "last_update": {
+      "step": 118,
+      "reconstruction": -20953.626953125,
+      "physical": 605.5009155273438,
+      "components": {
+        "height": 31.608272552490234,
+        "pitch": 307.9490051269531,
+        "velocity": 229.044189453125,
+        "penetration": 36.899452209472656
+      },
+      "preclip_grad_norm": 23946.669921875,
+      "clipping_activated": true,
+      "data_sha256": "2b722e60f9f95e7160637e425dd254644d47086f03feed9b88425b55b4caec0d",
+      "indices_sha256": "6c46f99c7b1faa44b669df2083bec9cb3e85bbee499aefa47f1f7d0a1789047d",
+      "timestep_sha256": "7a050360a34175a95d5e998487bd55f75f97c4e4d90a018f1113b9dd62898f43"
+    }
+  },
+  "B": {
+    "updates": 118,
+    "clipping_activated": 118,
+    "clipping_fraction": 1.0,
+    "preclip_norm_mean": 34572.40239340572,
+    "preclip_norm_median": 31224.857421875,
+    "last_update": {
+      "step": 118,
+      "reconstruction": -20953.8203125,
+      "physical": -77.17823791503906,
+      "components": {
+        "height": -119.62188720703125,
+        "pitch": 184.4508056640625,
+        "velocity": -2.545557975769043,
+        "penetration": -139.4615936279297
+      },
+      "preclip_grad_norm": 23953.82421875,
+      "clipping_activated": true,
+      "data_sha256": "2b722e60f9f95e7160637e425dd254644d47086f03feed9b88425b55b4caec0d",
+      "indices_sha256": "6c46f99c7b1faa44b669df2083bec9cb3e85bbee499aefa47f1f7d0a1789047d",
+      "timestep_sha256": "7a050360a34175a95d5e998487bd55f75f97c4e4d90a018f1113b9dd62898f43"
+    }
+  },
+  "matched_randomness_through_100": true
+}
