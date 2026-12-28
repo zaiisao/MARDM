@@ -47,3 +47,49 @@ Values average the six mask/timestep combinations. `Δx0 RMS` is measured agains
 Response is not the same as successful adherence. For the STICK/SLIDE swap, latent RMSE to the recorded target rises from 0.12453 to 0.12612 for A raw and from 0.13447 to 0.13678 for B raw; EMA changes are much smaller (A 0.11294 to 0.11300, B 0.11292 to 0.11299). These are reconstruction-error effects, not physical measurements. Stages 3–4 test whether the raw response moves generated support points in the instructed direction and how that affects physical execution and motion quality.
 
 Full checkpoint-by-mask-by-timestep-by-intervention rows and configuration are in `raw_ema_contact_sensitivity.{json,csv}`. The reproducible script is `raw_ema_contact_sensitivity.py`.
+
+## Stage 3: raw-weight four-way generation audit
+
+The raw update-2,000 A/B generators were evaluated on the same 256 prompts and source motions as the saved EMA A1/A2/B1/B2 panels. Prior and posterior plans, geometry, seed 58021, CFG 1, 18 MAR iterations, 50 DDPM steps, AE and normalizer were held fixed. The evaluator verified matching source motion, caption, length and geometry across all four raw conditions. Generated arrays remain in the server's `contact_panels` directory; compact results and source-paired intervals are in `prior_posterior_contact_step_2000_raw.{json,csv}` and `raw_minus_ema_contact_step_2000.json`.
+
+### Generation quality (256-motion point estimates)
+
+| Condition | Weights | FID | Diversity | R-Precision top 1 | Matching distance | CLIP |
+|---|---|---:|---:|---:|---:|---:|
+| A1 prior | EMA | 1.230 | 8.523 | 0.301 | 4.396 | 0.521 |
+| A1 prior | raw | 2.874 | 8.270 | 0.301 | 4.564 | 0.514 |
+| A2 posterior | EMA | 1.261 | 8.536 | 0.301 | 4.401 | 0.522 |
+| A2 posterior | raw | 2.907 | 8.496 | 0.281 | 4.501 | 0.523 |
+| B1 prior | EMA | 1.247 | 8.517 | 0.320 | 4.435 | 0.520 |
+| B1 prior | raw | 7.224 | 7.949 | 0.211 | 5.369 | 0.437 |
+| B2 posterior | EMA | 1.258 | 8.519 | 0.309 | 4.441 | 0.517 |
+| B2 posterior | raw | 6.402 | 8.036 | 0.227 | 5.211 | 0.452 |
+
+These are fixed-panel point estimates. The raw physics-trained generator has a large quality regression relative to its EMA; the raw reconstruction-only generator also has higher FID. The EMA generator's quality therefore cannot be read as simply hiding an otherwise equivalent raw generator.
+
+### Physical motion and contact
+
+At 2 SD height tolerance, paired source means are:
+
+| Condition | Weights | Near-ground support speed (m/s) | Ground-contact coverage | Root travel (m) | Root-relative joint speed (m/s) | Airborne foot speed (m/s) | Penetration (mm) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A1 prior | EMA | 0.314 | 0.962 | 1.845 | 0.212 | 1.047 | 5.1 |
+| A1 prior | raw | 0.514 | 0.761 | 2.641 | 0.323 | 1.268 | 8.9 |
+| A2 posterior | EMA | 0.314 | 0.962 | 1.849 | 0.212 | 1.062 | 5.1 |
+| A2 posterior | raw | 0.525 | 0.760 | 2.782 | 0.330 | 1.355 | 8.9 |
+| B1 prior | EMA | 0.314 | 0.962 | 1.834 | 0.212 | 1.065 | 5.3 |
+| B1 prior | raw | 0.485 | 0.782 | 2.932 | 0.345 | 0.999 | 5.5 |
+| B2 posterior | EMA | 0.316 | 0.963 | 1.842 | 0.213 | 1.076 | 5.3 |
+| B2 posterior | raw | 0.490 | 0.786 | 3.053 | 0.346 | 1.023 | 5.6 |
+
+The recorded-motion references at the same 2 SD tolerance are 0.252 m/s near-ground support speed, 2.287 m root travel, 0.261 m/s root-relative joint speed and 1.210 m/s airborne foot speed. Raw weights are not a physical improvement over EMA in absolute sticking: raw contact-conditioned support speed is about 0.38–0.50 m/s versus about 0.286–0.291 m/s for EMA. Raw has substantially more motion and lower near-ground coverage, so its reduced compliance cannot be attributed to an across-the-board loss of movement. It also has higher near-ground jitter and penetration, and its lower contact coverage leaves open how much is airborne execution versus missing support.
+
+Physics versus its matched raw control is mixed. On geometry-selected near-ground support speed, B1−A1 is −0.0271 m/s (95% paired CI −0.0565 to +0.0008, n=253); B2−A2 is −0.0376 m/s (−0.0682 to −0.0089, n=254). Root travel moves in the opposite direction: +0.291 m (95% CI +0.100 to +0.475) and +0.271 m (+0.069 to +0.474). Root-relative joint speed rises by +0.0220 m/s (+0.0098 to +0.0340) and +0.0165 m/s (+0.0043 to +0.0283). Thus this raw B-vs-A change is not general motion suppression. However, airborne foot speed falls by 0.170/0.218 m/s and clearance by 3.8/5.6 cm, with paired intervals excluding zero; this is a material swing-foot trade-off, not evidence of preserved gait.
+
+For prescribed sticking intervals, B−A raw differences in support speed conditioned on realized contact are −0.0131 m/s on prior plans (95% CI −0.0449 to +0.0163) and −0.0171 m/s on posterior plans (−0.0490 to +0.0108): neither resolves from zero. Mean net displacement per prescribed STICK interval increases by 7.9 cm (+5.1 to +10.9) and 8.6 cm (+5.7 to +11.6). B raw also reduces mean penetration by about 3.4 mm relative to A raw. The evidence does not show reliable sticking improvement, even though the plan-independent speed point estimates are lower.
+
+Raw-versus-EMA paired source intervals are included for both height tolerances and all conditions. At 2 SD, raw-minus-EMA near-ground speed is +0.171 to +0.209 m/s, root travel +0.795 to +1.211 m, and ground-contact coverage −0.177 to −0.202 (all 95% CIs exclude zero). The complete raw and EMA four-way contrasts and source-paired raw-minus-EMA contrast interactions are retained in the JSON artifacts. No confidence interval is reported for FID or other aggregate evaluator metrics.
+
+## Interim interpretation
+
+The evidence supports A for parameter magnitude and direct denoiser sensitivity: raw weights have learned a contact-dependent pathway that EMA has substantially attenuated by update 2,000. Stage 3 does not show that raw responsiveness is physically successful. Raw weights sharply degrade generation quality and, despite higher overall root/articulation motion, still have worse absolute near-ground support speed and contact coverage than EMA. The raw physics arm lowers penetration and slightly lowers near-ground speed versus its raw control, but sticking-interval displacement rises and swing-foot motion/clearance fall. This rules out simple whole-body motion suppression as the only explanation, but leaves a plausible local swing-motion trade-off. Stage 4 tests the contact edits on matched generated clips and checks whether a STICK instruction changes the requested foot at the requested times.
