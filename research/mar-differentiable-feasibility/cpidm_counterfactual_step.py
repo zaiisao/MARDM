@@ -155,12 +155,17 @@ def main():
     panel_path = args.panel_dir/'panel_A2_2000.npz'
     with np.load(panel_path, allow_pickle=False) as f:
         panel = {k: f[k].copy() for k in f.files}
+    posterior_path=args.panel_dir/'posterior_plans_2000.npz'
+    with np.load(posterior_path,allow_pickle=False) as f:
+        posterior_states=f['states'].copy(); posterior_geometry=f['geometry'].copy()
     import controlled_contact_generation as cc
     idx = np.asarray(cc.INDICES, dtype=int)
     captions = panel['captions'][idx].tolist()
     lengths = panel['lengths'][idx].astype(np.int64)
-    original_states = panel['states'][idx].astype(np.int64)
-    geometry = panel['geometry'][idx].astype(np.float32)
+    original_states = posterior_states[idx].astype(np.int64)
+    geometry = posterior_geometry[idx].astype(np.float32)
+    if not np.array_equal(panel['states'][idx],original_states) or not np.array_equal(panel['geometry'][idx],geometry):
+        raise RuntimeError('selected A2 panel and saved posterior plans do not match')
     localized_states, episodes = cc.choose_local_episodes(original_states, lengths)
     panel_base = dict(gt_world=panel['gt_world'][idx], states=original_states, geometry=geometry,
                       lengths=lengths, captions=np.asarray(captions, dtype='U'))
@@ -193,6 +198,11 @@ def main():
             float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
                                               dtype=torch.float64)).reciprocal().mean()), C0, step, 8)
         physics = sum(terms.values()); physics.backward()
+        frozen_models_clean = (not any(p.grad is not None for p in ae.parameters()) and
+                               not any(p.grad is not None for p in post.parameters()) and
+                               not any(p.grad is not None for p in prior.parameters()))
+        if not frozen_models_clean:
+            raise RuntimeError('a frozen AE/contact module received parameter gradients')
         phys_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
         optimizer.zero_grad(set_to_none=True)
         timestep_values = times.detach().cpu().tolist()
@@ -322,6 +332,7 @@ def main():
             training_batch_indices=ix.tolist(),training_batch_sha256=batch[3],
             timestep_values=timestep_values,
             all_optimizer_candidates_restored=True, direct_scale_error=direct_scale_error,
+            frozen_models_received_no_parameter_gradients=frozen_models_clean,
             actual_first_update_reproduction=reproduction))
         del ck, model, ae, post, prior, optimizer, scheduler, rec_grads, phys_grads
         torch.cuda.empty_cache()
@@ -341,7 +352,9 @@ def main():
                     subprocess.run([sys.executable,str(evaluator),str(ref),str(cand),'--out',str(out)],check=True)
     args.out.joinpath('gradient_optimizer.json').write_text(json.dumps(dict(
         source_commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-        c0=C0,multipliers=MULTIPLIERS,checkpoints=checkpoint_summary,rows=rows),indent=2)+'\n')
+        c0=C0,multipliers=MULTIPLIERS,panel_path=str(panel_path),panel_sha256=sha(panel_path),
+        posterior_plan_path=str(posterior_path),posterior_plan_sha256=sha(posterior_path),
+        checkpoints=checkpoint_summary,rows=rows),indent=2)+'\n')
     for path, records in ((args.out/'gradient_optimizer.csv', rows),):
         with path.open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in records for k in r)));w.writeheader();w.writerows(records)
