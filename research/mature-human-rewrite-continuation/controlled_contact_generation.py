@@ -185,6 +185,307 @@ def audit_saved_interventions(panel_dir, motion_path, out_json):
     return result
 
 
+def choose_local_episodes(states, lengths, min_frames=4, max_frames=20):
+    """Choose one persistent episode per motion, preferring sliding when present.
+
+    If a source has any same-state sliding run of at least min_frames, choose
+    its longest one; otherwise choose its longest sticking run. Keep a centered
+    max_frames segment so the intervention remains temporally localized. Ties
+    prefer the left foot and then the earliest interval.
+    """
+    selections = []
+    changed = states.copy()
+    for i, length in enumerate(lengths):
+        candidates = {STICK: [], SLIDE: []}
+        n = int(length)
+        for side in range(2):
+            row = states[i, side, :n]
+            start = 0
+            for end in range(1, n + 1):
+                if end == n or row[end] != row[start]:
+                    state = int(row[start]); frames = end - start
+                    if state in (1, 2, 3, 4, 5, 6) and frames >= min_frames:
+                        mode = STICK if state % 2 else SLIDE
+                        candidates[mode].append((frames, -side, -start, side, start, end, state))
+                    start = end
+        eligible = candidates[SLIDE] if candidates[SLIDE] else candidates[STICK]
+        if not eligible:
+            continue
+        run_frames, _, _, side, run_start, run_end, state = max(eligible)
+        frames = min(run_frames, max_frames)
+        start = run_start + (run_frames - frames) // 2
+        end = start + frames
+        after = state - 1 if state % 2 == 0 else state + 1
+        changed[i, side, start:end] = after
+        selections.append({
+            'local_row': i, 'original_plan_index': int(INDICES[i]), 'side': side,
+            'start_frame': start, 'end_frame_exclusive': end, 'frames': frames,
+            'source_run_start': run_start, 'source_run_end_exclusive': run_end,
+            'source_run_frames': run_frames,
+            'original_state': state, 'intervened_state': after,
+            'direction': 'slide_to_stick' if state % 2 == 0 else 'stick_to_slide',
+            'region': ('flat', 'forefoot', 'toe_tip')[(state - 1) // 2],
+        })
+    return changed, selections
+
+
+def localized_motion_metrics(world, states, geometry, lengths, episodes, location):
+    """Existing foot geometry with unfiltered prescribed temporal masks."""
+    w = np.asarray(world, dtype=np.float32)
+    st = np.asarray(states, dtype=np.int64)
+    geom = torch.as_tensor(geometry, dtype=torch.float32).reshape(len(w) * 2, 6)
+    wt = torch.as_tensor(w, dtype=torch.float32)
+    ankle = wt[:, :, [7, 8]].transpose(1, 2).reshape(len(w) * 2, 196, 3)
+    toe = wt[:, :, [10, 11]].transpose(1, 2).reshape(len(w) * 2, 196, 3)
+    points, _, _ = foot_measurements(ankle, toe, geom)
+    points = points.reshape(len(w), 2, 196, 3, 3)
+    idx = support_indices(torch.as_tensor(st, dtype=torch.long))
+    support = points.gather(3, idx[..., None, None].expand(-1, -1, -1, 1, 3)).squeeze(3).numpy()
+    ankles = w[:, :, [7, 8], :]
+    toes = w[:, :, [10, 11], :]
+    out = []
+    for i, n_value in enumerate(lengths):
+        episode = episodes[i]
+        n = int(n_value); start = int(episode['start_frame']); end = int(episode['end_frame_exclusive'])
+        if location == 'target_interior':
+            use_side = int(episode['side']); edge_mask = np.zeros(max(n - 1, 0), dtype=bool)
+            edge_mask[start:max(start, end - 1)] = True
+        elif location == 'target_boundary':
+            use_side = int(episode['side']); edge_mask = np.zeros(max(n - 1, 0), dtype=bool)
+            if start > 0: edge_mask[start - 1] = True
+            if end < n: edge_mask[end - 1] = True
+        elif location == 'target_outside':
+            use_side = int(episode['side']); edge_mask = np.ones(max(n - 1, 0), dtype=bool)
+            edge_mask[start:max(start, end - 1)] = False
+            if start > 0: edge_mask[start - 1] = False
+            if end < n: edge_mask[end - 1] = False
+        elif location == 'opposite_interior':
+            use_side = 1 - int(episode['side']); edge_mask = np.zeros(max(n - 1, 0), dtype=bool)
+            edge_mask[start:max(start, end - 1)] = True
+        elif location == 'root_interior':
+            use_side = -1; edge_mask = np.zeros(max(n - 1, 0), dtype=bool)
+            edge_mask[start:max(start, end - 1)] = True
+        elif location == 'root_boundary':
+            use_side = -1; edge_mask = np.zeros(max(n - 1, 0), dtype=bool)
+            if start > 0: edge_mask[start - 1] = True
+            if end < n: edge_mask[end - 1] = True
+        elif location == 'root_outside':
+            use_side = -1; edge_mask = np.ones(max(n - 1, 0), dtype=bool)
+            edge_mask[start:max(start, end - 1)] = False
+            if start > 0: edge_mask[start - 1] = False
+            if end < n: edge_mask[end - 1] = False
+        else:
+            raise ValueError(location)
+        selected_edges = np.flatnonzero(edge_mask)
+        metric = {k: None for k in ('support_horizontal_speed_m_s', 'ankle_speed_m_s', 'toe_speed_m_s',
+                                    'support_height_m', 'net_support_displacement_m', 'root_speed_m_s',
+                                    'root_travel_m', 'edge_count', 'interval_count')}
+        metric['edge_count'] = int(len(selected_edges))
+        if len(selected_edges):
+            if use_side >= 0:
+                sv = np.diff(support[i, use_side, :n], axis=0)
+                ah = np.diff(ankles[i, :n, use_side], axis=0)
+                th = np.diff(toes[i, :n, use_side], axis=0)
+                metric['support_horizontal_speed_m_s'] = float(np.linalg.norm(sv[selected_edges][:, [0, 2]], axis=-1).mean() * 20.0)
+                metric['ankle_speed_m_s'] = float(np.linalg.norm(ah[selected_edges], axis=-1).mean() * 20.0)
+                metric['toe_speed_m_s'] = float(np.linalg.norm(th[selected_edges], axis=-1).mean() * 20.0)
+                metric['support_height_m'] = float(((support[i, use_side, :n-1, 1] + support[i, use_side, 1:n, 1]) / 2)[selected_edges].mean())
+                changes = np.diff(np.r_[False, edge_mask, False].astype(np.int8))
+                intervals = list(zip(np.flatnonzero(changes == 1), np.flatnonzero(changes == -1)))
+                displacements = [np.linalg.norm((support[i, use_side, b] - support[i, use_side, a])[[0, 2]]) for a, b in intervals]
+                metric['interval_count'] = len(intervals)
+                metric['net_support_displacement_m'] = float(np.mean(displacements)) if displacements else None
+            else:
+                root = w[i, :n, 0][:, [0, 2]]
+                rv = np.diff(root, axis=0)[selected_edges] * 20.0
+                metric['root_speed_m_s'] = float(np.linalg.norm(rv, axis=-1).mean())
+                metric['root_travel_m'] = float(np.linalg.norm(rv, axis=-1).sum() / 20.0)
+                metric['interval_count'] = int(np.sum(np.diff(np.r_[False, edge_mask, False].astype(np.int8)) == 1))
+        out.append(metric)
+    return out
+
+
+def run_localized_current(a):
+    os.chdir('/home/sogang/jaehoon/MARDM')
+    device = torch.device(a.device); torch.cuda.set_device(device); torch.set_num_threads(2)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
+    panel_path = a.panel_dir / 'panel_A2_2000.npz'
+    posterior_path = a.panel_dir / 'posterior_plans_2000.npz'
+    with np.load(panel_path, allow_pickle=False) as z:
+        panel = {k: z[k].copy() for k in z.files}
+    with np.load(posterior_path, allow_pickle=False) as z:
+        states_all, geometry_all = z['states'], z['geometry']
+    idx = np.asarray(INDICES, dtype=int)
+    captions = panel['captions'][idx].tolist()
+    lengths = panel['lengths'][idx].astype(np.int64)
+    original_states = states_all[idx].astype(np.int64)
+    geometry = geometry_all[idx].astype(np.float32)
+    if not np.array_equal(panel['states'][idx], original_states):
+        raise RuntimeError('saved posterior plans differ from the selected A2 evaluation panel')
+    if not np.array_equal(panel['geometry'][idx], geometry):
+        raise RuntimeError('saved posterior geometry differs from the selected A2 evaluation panel')
+    localized_states, episodes = choose_local_episodes(original_states, lengths)
+    if len(episodes) != len(idx):
+        raise RuntimeError(f'localized intervention has only {len(episodes)}/{len(idx)} eligible sources')
+
+    normalizer = Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
+    train_mean = np.load(normalizer / 'Mean.npy').astype(np.float32)
+    train_std = np.load(normalizer / 'Std.npy').astype(np.float32)
+    ae_path = Path('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar')
+    ae = AE_models['AE_Model'](input_width=67)
+    ae_ck = torch.load(str(ae_path), map_location='cpu', weights_only=False)
+    ae.load_state_dict(ae_ck['ae'], strict=True); ae.to(device).eval()
+    model = MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width, cond_mode='text',
+        temporal_stride=ae.temporal_stride, contact_model=ContactModel()).to(device).eval()
+    generated = {}
+    records = []
+    checkpoint_hashes = {}
+    locs = ('target_interior', 'target_boundary', 'target_outside', 'opposite_interior',
+            'root_interior', 'root_boundary', 'root_outside')
+    original_tensor = torch.as_tensor(original_states, device=device, dtype=torch.long)
+    localized_tensor = torch.as_tensor(localized_states, device=device, dtype=torch.long)
+    geometry_tensor = torch.as_tensor(geometry, device=device, dtype=torch.float32)
+    m_lens = torch.as_tensor(lengths // 4, device=device, dtype=torch.long)
+    for arm in ('A', 'B'):
+        if (a.root / 'A_reconstruction').exists():
+            subdir = 'A_reconstruction' if arm == 'A' else 'B_physics'
+        else:
+            subdir = 'reconstruction' if arm == 'A' else 'physics_c_0.0003890523122530724'
+        checkpoint = a.root / subdir / 'step_2000.pt'
+        checkpoint_hashes[arm] = sha256(checkpoint)
+        ck = torch.load(str(checkpoint), map_location='cpu', weights_only=False, mmap=True)
+        for weight_name, state_key in (('raw', 'mardm'), ('ema', 'ema_mardm')):
+            missing, unexpected = model.load_state_dict(ck[state_key], strict=False)
+            if unexpected or any(not k.startswith('clip_model.') for k in missing):
+                raise RuntimeError(f'checkpoint mismatch: {missing}, {unexpected}')
+            model.eval()
+            for seed in SEEDS:
+                for condition, cond_states in (('original', original_tensor), ('localized', localized_tensor)):
+                    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+                    with torch.no_grad():
+                        pred_latents = model.generate(captions, m_lens, 18, 1.0,
+                            geometry=geometry_tensor, contact_states=cond_states, temperature=1.0)
+                        world = padded_world(pred_latents, ae, train_mean, train_std)
+                    generated[(arm, weight_name, seed, condition)] = world
+                    cond_np = original_states if condition == 'original' else localized_states
+                    for loc in locs:
+                        metrics = localized_motion_metrics(world, cond_np, geometry, lengths, episodes, loc)
+                        # The helper evaluates all source rows; retain only their selected episode metadata.
+                        for i, (episode, metric) in enumerate(zip(episodes, metrics)):
+                            records.append({
+                                'panel_index': int(idx[i]), 'caption': captions[i], 'length': int(lengths[i]),
+                                'arm': arm, 'weights': weight_name, 'seed': int(seed),
+                                'direction': episode['direction'], 'region': episode['region'],
+                                'target_foot': ('left', 'right')[episode['side']],
+                                'start_frame': episode['start_frame'], 'end_frame_exclusive': episode['end_frame_exclusive'],
+                                'episode_frames': episode['frames'], 'location': loc, 'condition': condition,
+                                **metric,
+                            })
+        del ck
+
+    # Pair original/localized metrics, aggregate seeds within source, then bootstrap sources.
+    record_index = {}
+    for row in records:
+        record_index[(row['arm'], row['weights'], row['seed'], row['panel_index'], row['location'], row['condition'])] = row
+    paired_rows = []
+    metric_names = ('support_horizontal_speed_m_s', 'ankle_speed_m_s', 'toe_speed_m_s',
+                    'support_height_m', 'net_support_displacement_m', 'root_speed_m_s', 'root_travel_m')
+    for arm in ('A', 'B'):
+        for weight in ('raw', 'ema'):
+            for seed in SEEDS:
+                for i, episode in enumerate(episodes):
+                    panel_index = int(idx[i])
+                    for location in locs:
+                        original = record_index[(arm, weight, seed, panel_index, location, 'original')]
+                        changed = record_index[(arm, weight, seed, panel_index, location, 'localized')]
+                        row = {k: original[k] for k in ('panel_index', 'caption', 'arm', 'weights', 'seed', 'direction',
+                                                        'region', 'target_foot', 'start_frame', 'end_frame_exclusive',
+                                                        'episode_frames', 'location', 'edge_count', 'interval_count')}
+                        for metric in metric_names:
+                            a_value, b_value = original.get(metric), changed.get(metric)
+                            row['original_' + metric] = a_value
+                            row['localized_' + metric] = b_value
+                            row['delta_' + metric] = (float(b_value) - float(a_value)
+                                if a_value is not None and b_value is not None else None)
+                        paired_rows.append(row)
+
+    summaries = []
+    source_deltas = {}
+    for arm in ('A', 'B'):
+        for weight in ('raw', 'ema'):
+            for direction in ('stick_to_slide', 'slide_to_stick'):
+                for location in locs:
+                    group = [r for r in paired_rows if r['arm'] == arm and r['weights'] == weight
+                             and r['direction'] == direction and r['location'] == location]
+                    for metric in metric_names:
+                        by_source = {}
+                        for row in group:
+                            by_source.setdefault(row['panel_index'], []).append(row)
+                        source_values = []
+                        for source, source_rows in by_source.items():
+                            def mean_key(key):
+                                values = [r[key] for r in source_rows if r.get(key) is not None]
+                                return float(np.mean(values)) if values else None
+                            source_values.append((source, mean_key('original_' + metric),
+                                                  mean_key('localized_' + metric), mean_key('delta_' + metric),
+                                                  max((int(r['edge_count']) for r in source_rows), default=0)))
+                        valid_delta = [x[3] for x in source_values if x[3] is not None]
+                        boot = bootstrap(valid_delta, 74000 + len(summaries))
+                        edges = sum(x[4] for x in source_values)
+                        summaries.append({
+                            'arm': arm, 'weights': weight, 'direction': direction, 'location': location, 'metric': metric,
+                            'eligible_sources': len(source_values), 'eligible_edges_unique': edges,
+                            'evaluated_edges_including_seeds': edges * len(SEEDS),
+                            'original_mean': float(np.mean([x[1] for x in source_values if x[1] is not None])) if any(x[1] is not None for x in source_values) else None,
+                            'localized_mean': float(np.mean([x[2] for x in source_values if x[2] is not None])) if any(x[2] is not None for x in source_values) else None,
+                            'paired_delta_mean': boot['mean'], 'bootstrap_sources': boot['n'],
+                            'ci95_low': boot['ci95'][0], 'ci95_high': boot['ci95'][1],
+                        })
+                        source_deltas[(arm, weight, direction, location, metric)] = {x[0]: x[3] for x in source_values}
+    contrasts = []
+    for weight in ('raw', 'ema'):
+        for direction in ('stick_to_slide', 'slide_to_stick'):
+            for location in locs:
+                for metric in metric_names:
+                    av = source_deltas.get(('A', weight, direction, location, metric), {})
+                    bv = source_deltas.get(('B', weight, direction, location, metric), {})
+                    common = [s for s in av.keys() & bv.keys() if av[s] is not None and bv[s] is not None]
+                    d = [bv[s] - av[s] for s in common]
+                    boot = bootstrap(d, 75000 + len(contrasts))
+                    contrasts.append({'weights': weight, 'direction': direction, 'location': location, 'metric': metric,
+                                      'paired_sources': boot['n'], 'B_minus_A_response': boot['mean'],
+                                      'ci95_low': boot['ci95'][0], 'ci95_high': boot['ci95'][1]})
+
+    a.motion_out.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(a.motion_out, indices=idx, captions=np.asarray(captions, dtype='U'), lengths=lengths,
+        geometry=geometry, gt_world=panel['gt_world'][idx],
+        original_states=original_states, localized_states=localized_states,
+        episode_metadata=np.asarray(json.dumps(episodes), dtype='U'),
+        **{f'{arm}_{weight}_{seed}_{condition}': arr for (arm, weight, seed, condition), arr in generated.items()})
+    out = {'step': 2000, 'source_panel': str(panel_path), 'source_panel_sha256': sha256(panel_path),
+           'posterior_plan_sha256': sha256(posterior_path), 'ae_sha256': sha256(ae_path),
+           'checkpoint_sha256': checkpoint_hashes, 'indices': INDICES, 'seeds': list(SEEDS),
+           'motion_arrays_sha256': sha256(a.motion_out),
+           'selection': 'one centered segment (at most 20 frames) from the longest persistent run per source; prefer sliding run if any >=4 frames, otherwise sticking; ties left then earliest',
+           'episode_metadata': episodes, 'device': str(device), 'conditions': ['original', 'localized'],
+           'cfg': 1.0, 'mar_iterations': 18, 'ddpm_steps': 50, 'temperature': 1.0,
+           'summaries': summaries, 'B_minus_A_response': contrasts, 'per_motion': paired_rows,
+           'motion_arrays': str(a.motion_out)}
+    a.out_json.parent.mkdir(parents=True, exist_ok=True)
+    a.out_json.write_text(json.dumps(out, indent=2, allow_nan=False) + '\n')
+    with a.out_json.with_suffix('.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=list(summaries[0].keys())); writer.writeheader(); writer.writerows(summaries)
+    with a.out_json.with_name(a.out_json.stem + '_per_motion.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=list(paired_rows[0].keys())); writer.writeheader(); writer.writerows(paired_rows)
+    with a.out_json.with_name(a.out_json.stem + '_response_contrast.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=list(contrasts[0].keys())); writer.writeheader(); writer.writerows(contrasts)
+    print(json.dumps({'eligible_sources': len(episodes), 'episode_directions': {
+        'stick_to_slide': sum(e['direction'] == 'stick_to_slide' for e in episodes),
+        'slide_to_stick': sum(e['direction'] == 'slide_to_stick' for e in episodes)},
+        'arrays': str(a.motion_out), 'results': str(a.out_json)}, indent=2))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--root', type=Path)
@@ -193,11 +494,18 @@ def main():
     p.add_argument('--motion-out', type=Path)
     p.add_argument('--audit-existing', type=Path,
                    help='offline audit of an existing controlled_contact_generation_32.npz; does not generate motions')
+    p.add_argument('--localized-current', action='store_true',
+                   help='run matched localized interventions on current update-2000 A/B raw and EMA checkpoints')
     p.add_argument('--device', default='cuda:1')
     a = p.parse_args()
     if a.audit_existing is not None:
         result = audit_saved_interventions(a.panel_dir, a.audit_existing, a.out_json)
         print(json.dumps(result['summary'], indent=2))
+        return
+    if a.localized_current:
+        if a.root is None or a.motion_out is None:
+            p.error('--root and --motion-out are required with --localized-current')
+        run_localized_current(a)
         return
     if a.root is None or a.motion_out is None:
         p.error('--root and --motion-out are required unless --audit-existing is used')
