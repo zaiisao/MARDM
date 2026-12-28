@@ -139,9 +139,14 @@ def main():
     ap.add_argument('--checkpoint-dir', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--device', default='cuda:2')
+    ap.add_argument('--updates', default='0,10,25,50,100',
+                    help='comma-separated saved checkpoint updates to process independently')
     ap.add_argument('--panel-dir', type=Path, default=Path('/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/contact_panels'))
     ap.add_argument('--skip-motion', action='store_true', help='gradient/optimizer-only diagnostic')
     args = ap.parse_args()
+    args.updates = tuple(int(x) for x in args.updates.split(','))
+    if not args.updates or any(x not in (0,10,25,50,100) for x in args.updates):
+        ap.error('--updates must contain a subset of 0,10,25,50,100')
     device = torch.device(args.device)
     torch.cuda.set_device(device); torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
@@ -172,7 +177,7 @@ def main():
 
     rows, motion_metrics, intervention_rows = [], [], []
     checkpoint_summary = []
-    for prior_step in (0, 10, 25, 50, 100):
+    for prior_step in args.updates:
         ck_path = ckpt_for(args.checkpoint_dir, prior_step)
         ck = torch.load(str(ck_path), map_location='cpu', weights_only=False, mmap=True)
         model, ae, post, prior = mar_probe.load_models(ck_path, 'raw', device, load_clip=True)
@@ -342,7 +347,7 @@ def main():
 
     # Compare update-0 generated prescribed-contact panels with both unchanged and
     # one-step reconstruction-only outputs via the established per-foot evaluator.
-    if not args.skip_motion:
+    if not args.skip_motion and 0 in args.updates:
         evaluator=ROOT/'research/mature-human-rewrite-continuation/per_foot_prescribed.py'
         for alpha in MULTIPLIERS:
             for seed in (2026121501,2026121502):
@@ -368,7 +373,7 @@ def main():
         mm={(r['checkpoint_update'],str(r['multiplier']),r['prompt']):r for r in motion_metrics}
         per_prompt=[]; motion_summaries=[]
         numeric=[k for k in motion_metrics[0] if k not in ('checkpoint_update','multiplier','prompt','length')]
-        for upd in (0,10,25,50,100):
+        for upd in args.updates:
             for alpha in MULTIPLIERS:
                 for reference in ('unchanged','0.0'):
                     diffs={key:[] for key in numeric}
@@ -435,7 +440,7 @@ def main():
             responses.setdefault(key,[]).append(r['delta'])
         response_mean={k:float(np.mean(v)) for k,v in responses.items()}
         intervention_comparisons=[]
-        for upd in (0,10,25,50,100):
+        for upd in args.updates:
             candidate_mults=['unchanged']+[str(a) for a in MULTIPLIERS]
             for mult in candidate_mults:
                 for ref in ('unchanged','0.0'):
