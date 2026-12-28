@@ -92,6 +92,213 @@ contrasts sustained drift with jitter.
 
 ### Frozen latent optimization
 
-In progress. No model parameters are trainable or updated. Optimize case
-trajectories and matched 10/25/50% achieved STICK-speed reductions will be
-reported here after both panels finish.
+The completed sweep uses 100 Adam steps at learning rate 0.01 from the
+encoded corrupted motion. All AE parameters remain frozen. Optimization was
+batched over each panel; archived and Viterbi-contact panels were kept
+separate. The physical term is the existing Gaussian `physical_nll` with
+`c_PIDM=0.0003890523122530724`, effective variance `0.01416739659238634`,
+and the repository-calibrated component scales. There is no diffusion VLB
+here. The native horizontal proximity term is the Stage 3 10 mm coordinate
+metric over root displacement x/z and both ankle/toe x/z coordinates; other
+decoder coordinates remain free. A separate latent proximity uses per-channel
+clean-latent standard deviation. Oracle variants use the known original
+recording only as a diagnostic reference.
+
+Matched correction is defined as relative reduction in **RMS 2D horizontal
+support speed** over the six selected persistent-STICK edges, with each
+source required to reach the target for both corruption signs. Bootstrap
+units are original sources; signs are averaged within source. This is stricter
+than counting each sign independently. At 100 steps, for the ordinary
+native-coordinate proximity plus full physical likelihood, the fractions
+reaching 10% were:
+
+| Corruption | Archived states | Diagnostic Viterbi |
+|---|---:|---:|
+| Foot drift | 11/31 | 4/18 |
+| Root drift | 9/31 | 4/18 |
+| Foot jitter | 11/31 | 9/18 |
+| Root jitter | 0/31 | 0/18 |
+
+At 25%, only 2/31 archived root-drift sources and 2/18 diagnostic foot-drift
+sources met the common-both-sign criterion; no ordinary physical variant
+reached 50% for all four corruption families on both signs. The 10% effects
+that did occur were small: relative to the proximal-only control, physics
+changed target STICK RMS speed by −3.5 mm/s (source-bootstrap 95% CI −4.7 to
+−2.1) for archived foot drift and −4.1 mm/s (−6.0 to −2.0) for archived foot
+jitter. Diagnostic-panel values were −2.8 mm/s (−4.3 to −1.0) and −4.1 mm/s
+(−7.3 to −0.7), respectively. This is statistically consistent in these
+paired panels but modest next to the roughly 0.20 m/s injected error.
+
+The same paired comparison shows collateral cost. For archived foot drift,
+whole-body horizontal velocity RMSE increased by 7.5 mm/s (95% CI 5.8–9.6)
+and root-relative joint speed increased by 0.8 mm/s (0.5–1.1) versus
+proximal-only. Diagnostic values were +7.3 mm/s (6.2–8.5) and +0.7 mm/s
+(0.5–0.9). Root drift did not lower STICK RMS on average; root-jitter physics
+increased it by 3.2 mm/s (1.4–5.1) archived and 3.7 mm/s (2.2–5.6)
+diagnostic. The point estimates and source-bootstrap intervals for every
+method, corruption, metric, and panel are in
+[`stage4_paired_differences.csv`](results/stage4_paired_differences.csv).
+The source-bootstrap trade-off with paired 95% intervals is plotted in
+[`stage4_sticking_vs_collateral.png`](results/stage4_sticking_vs_collateral.png);
+the end-point scatter is in
+[`stage4_tradeoff.png`](results/stage4_tradeoff.png).
+
+Restricting velocity-only optimization to latent tokens overlapping the
+episode reduced collateral change: for archived foot drift, whole-body
+horizontal velocity RMSE changed by +0.6 mm/s (0.2–1.0) and target STICK RMS
+by −3.2 mm/s (−4.5 to −1.6). The diagnostic panel gave +0.8 mm/s (0.3–1.4)
+and −2.6 mm/s (−4.1 to −0.9). It did not materially increase the fraction
+reaching 10%, and its outside-episode excursion was smaller than the
+all-token counterpart. This supports better locality, not a strong recovery
+mechanism.
+
+Latent-space proximity did not solve the trade-off: it reached fewer 10%
+targets and increased global velocity error. The clean-reference oracle was
+different. Oracle clean proximity plus physics reached 10% in 29/31 archived
+and 18/18 diagnostic foot-drift sources and frequently reached 25% and 50%.
+That method also increased whole-body velocity error relative to the
+proximal-only baseline in foot drift. Oracle clean reconstruction-only
+provided an additional control. Together these results show that useful
+corrections are expressible through the decoder when the objective knows the
+clean source, while the physical-only objective cannot identify how to
+allocate the correction from contact velocity alone.
+
+The physical-only control was unstable as a motion reconstruction: by step
+100 its root-path change was metres and its world-velocity error was far
+larger than the other variants. This is expected for an objective with no
+source-preserving term and is not evidence that a useful constrained update
+must behave that way. The clean negative control also changed under
+physics-plus-proximity, so physical loss can modify an uncorrupted recording
+even with no injected error.
+
+### First-order gradient attribution
+
+For four sources per panel, the initial physical gradients were separated
+into velocity, height, pitch, penetration, and full components. The latent
+direction used a fixed 0.01 RMS step in latent coordinates. For a matched
+comparison, the direct native-motion gradient was rescaled to produce the
+same RMS decoded world-joint displacement. The archive and diagnostic results
+are exploratory (four source motions each), not population estimates.
+
+For the velocity component, root displacement RMS was about 25 mm in both
+directions on the archived panel (AE-mediated 25.0 mm; direct motion 26.8 mm)
+and about 68 mm on the diagnostic panel (67.6 vs 68.5 mm). At the same decoded
+joint-displacement magnitude, the relative support-velocity change was larger
+through the latent decoder: 0.257 vs 0.015 m/s archived and 0.125 vs 0.005
+m/s diagnostic. The support/root decomposition was computed in world
+coordinates, including heading changes; relative velocity is the support
+change minus root change, so the identity closes numerically by construction.
+
+Signed projections show that the local physical gradient is not a source
+recovery direction. On the archived subset, the AE-mediated relative-foot
+projection onto the injected direction was +0.144 m/s for negative foot drift
+and −0.159 m/s for positive foot drift; root drift was nearly the same (+0.151
+and −0.152 m/s). Diagnostic-panel projections show the same sign reversal
+(foot drift +0.041/−0.052; root drift +0.047/−0.047 m/s). Positive means the
+local step follows the injected error; negative means it opposes it. Thus the
+physical gradient moves against one corruption sign and with the other,
+regardless of whether the same support-velocity error came from root or foot.
+The average signed projection is near zero. The decoder Jacobian amplifies
+support motion relative to a direct native gradient at equal decoded
+displacement, but does not identify corruption source or recover the clean
+motion. It also creates root, opposite-foot, upper-body, and distant-frame
+changes. This is a local four-source result, with signs kept paired within
+source.
+
+The signed root/relative projections against the injected-error direction,
+per-source local movement, and component values are recorded in
+[`archived_gradient_attribution.csv`](results/archived_gradient_attribution.csv)
+and [`diagnostic_gradient_attribution.csv`](results/diagnostic_gradient_attribution.csv).
+The root-relative comparison and outside-episode locality figures are
+[`stage4_gradient_root_relative.png`](results/stage4_gradient_root_relative.png)
+and [`stage4_temporal_locality.png`](results/stage4_temporal_locality.png).
+Finite-difference checks at the fixed 0.01 latent-RMS direction had about 2%
+relative error for the world-recovery JVP and 4% for the decoded native
+motion at the largest tested step. Smaller steps became roundoff dominated in
+float32. This validates local JVP use at that step only; it does not validate
+finite optimizer trajectories.
+
+### Decision
+
+1. **Does the AE preserve or redistribute corruption? — Directly demonstrated.**
+   Sustained foot and root errors survive encode/decode at nearly their
+   original support-speed magnitude. Foot-only corruption scarcely moves the
+   reconstructed root; root corruption produces substantial global movement
+   in feet and upper body. The AE attenuates alternating jitter before
+   optimization.
+2. **Does the AE floor contribute sliding/jitter? — Directly demonstrated as
+   reconstruction deviation.** The reconstructed clean panels have about
+   0.036 m/s selected STICK support speed and 14 mm bone-length RMSE median.
+   These are not independently annotated physical errors; the recording is
+   only a source reference.
+3. **Can frozen-decoder optimization correct slip and preserve motion? —
+   Supported but limited.** Ordinary physical plus source-proximity produces
+   small mean reductions and worse whole-body velocity RMSE. Local tokens
+   lower collateral change but do not make 25–50% correction broadly
+   attainable. Oracle clean reconstruction makes large corrections possible.
+4. **Does the AE amplify or mitigate redistribution versus Stage 3? —
+   Supported but limited.** Stage 3 reaches much larger corrections under its
+   exact quadratic solution; ordinary AE optimization rarely reaches common
+   25% support-speed reduction. The decoder Jacobian magnifies local support
+   velocity changes relative to a direct gradient, but the signed
+   perturbation test shows that it does not recover the injected error or
+   distinguish root from foot origin. It therefore changes the available
+   correction direction without resolving the physical-likelihood ambiguity.
+5. **Does drift differ from jitter? — Directly demonstrated for propagation;
+   supported for optimization.** The AE preserves sustained errors but
+   roughly halves jitter RMS before any optimization. Subsequent physical
+   optimization makes only small additional reductions, with different root
+   drift/jitter responses.
+6. **Does decoder-gradient coupling move unrelated joints/frames? — Directly
+   demonstrated locally, with limited sample size.** JVPs show root, opposite
+   foot, upper-body, and outside-episode changes. The temporal-token mask
+   reduces, but does not eliminate, collateral movement.
+7. **Does an oracle clean target resolve ambiguity? — Directly demonstrated
+   diagnostically.** It yields broad 10–50% correction, confirming that the
+   decoder has useful directions and that source information in the
+   reconstruction objective is consequential. This is not a deployable
+   objective.
+8. **Is the AE a plausible contributor to generator suppression? — Plausible,
+   not established.** It attenuates jitter and its Jacobian changes the
+   physical-gradient direction, but the observed generator-parameter
+   suppression was not tested here. Most ordinary latent corrections are
+   modest, and exact recovery depends strongly on the reconstruction
+   reference.
+9. **Proceed to Stage 5? — Yes, as an isolation experiment.** The evidence
+   does not justify a representation change or establish the AE as the
+   primary failure. A frozen-denoiser study is the next useful boundary test:
+   it can determine whether denoiser constraints further rotate or suppress
+   the already weak source-free physical correction. Do not interpret it as
+   a generator-level causal answer.
+
+### Reproduction and files
+
+Run from the repository root in the MARDM environment:
+
+```bash
+PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage stage3
+PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage ae
+PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage optimize --panel archived --device cuda:1
+PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage optimize --panel diagnostic --device cuda:0
+PYTHONPATH=research/first-principles-ae-recovery:. \
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/stage4_gradient_attribution.py --panel archived --device cuda:2 --sources 4
+PYTHONPATH=research/first-principles-ae-recovery:. \
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/stage4_gradient_attribution.py --panel diagnostic --device cuda:3 --sources 4
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/summarize_stage4.py
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-ae-recovery/plot_stage4.py
+```
+
+Representative gradient decomposition and aggregate/plot commands are in the
+same directory. Large input arrays, model checkpoint, and full uncompressed
+trajectories remain on the server under `/disk2/janine/physmard_ae_recovery/`.
+Compact source-level trajectories are compressed in the repository results;
+raw motion arrays and checkpoints are not committed. No neural network was
+trained and no production likelihood or model code was changed.

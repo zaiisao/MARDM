@@ -142,6 +142,7 @@ def motion_metrics(w,ref,states,ep,n):
     out['root_path_m']=float(np.linalg.norm(np.diff(w[:n,0][:,[0,2]],axis=0),axis=-1).sum());out['root_path_change_m']=out['root_path_m']-float(np.linalg.norm(np.diff(ref[:n,0][:,[0,2]],axis=0),axis=-1).sum())
     out['root_relative_joint_speed_m_s']=rms(rvel[:n-1,:, [0,2]]);out['root_relative_joint_vel_rmse_h']=rms(np.diff(d[:n]-d[:n,0:1],axis=0)[..., [0,2]])
     out['target_stick_support_speed_m_s']=float(np.linalg.norm(svel[side,target][:,[0,2]],axis=-1).mean());out['target_stick_drift_m']=float(np.linalg.norm(sup[side,start+6,[0,2]]-sup[side,start,[0,2]]))
+    out['target_stick_support_speed_rms_m_s']=float(np.sqrt(np.mean(np.sum(svel[side,target][:,[0,2]]**2,axis=-1))))
     out['target_stick_jitter_m_s2']=rms(np.diff(svel[side,target][:,[0,2]],axis=0)*FPS) if len(target)>1 else float('nan')
     out['target_support_height_m']=float(np.mean(sup[side,target+1,1]));out['penetration_m']=float(np.maximum(0,-pts[:,:n,:,1].min(axis=(0,2))).mean())
     out['target_stick_clean_velocity_error_m_s']=rms((svel[side,target]-csvel[side,target])[:,[0,2]])
