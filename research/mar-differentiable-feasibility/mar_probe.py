@@ -10,10 +10,10 @@ diagnostics are written under the selected output directory.
 """
 import argparse
 import csv
+import hashlib
 import json
 import time
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -21,10 +21,14 @@ from torch.utils.checkpoint import checkpoint
 
 from models.AE import AE_models
 from models.MARDM import MARDM_models, cosine_schedule
-from models.DiffMLPs import DiffMLPs_models
 from models.foot_contact import ContactModel
+from models.foot_contact.geometry import (
+    FootState, SLIDE, STICK, classify_contact_transitions,
+    foot_measurements, support_indices,
+)
 from models.physical_likelihood import physical_nll
 from diffusions.diffusion import create_diffusion
+from utils.motion_process import recover_from_ric
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,10 +39,11 @@ PRIOR_CKPT = Path('/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt')
 NORM = Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
 
 
-def load_models(checkpoint_path, weight_kind, device):
+def load_models(checkpoint_path, weight_kind, device, load_clip=False):
     # The saved panel already contains the real CLIP features, so do not load CLIP.
     from models.MARDM import MARDM
-    MARDM.load_and_freeze_clip = lambda *args: None
+    if not load_clip:
+        MARDM.load_and_freeze_clip = lambda *args: None
     contact = ContactModel()
     model = MARDM_models['MARDM-DDPM-XL'](
         ae_dim=512, cond_mode='text', temporal_stride=4, contact_model=contact
@@ -68,6 +73,111 @@ def load_models(checkpoint_path, weight_kind, device):
     return model, ae, posterior, prior
 
 
+def training_baseline(args, device):
+    """Measure the existing training objective with no optimizer/EMA update."""
+    if device.type != 'cuda':
+        raise RuntimeError('the training baseline is specified for an A6000 CUDA device')
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
+    import copy
+    import importlib.util
+    import sys
+    runner_path = ROOT / 'research/human-rewrite-gradient-conflict/run.py'
+    spec = importlib.util.spec_from_file_location('physmard_existing_runner', runner_path)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    mean_np = np.load(NORM / 'Mean.npy').astype('float32')
+    std_np = np.load(NORM / 'Std.npy').astype('float32')
+    mean = torch.as_tensor(mean_np, device=device)
+    std = torch.as_tensor(std_np, device=device)
+    train = runner.dataset('train', mean_np, std_np)
+    model, ae, posterior, _prior = load_models(args.checkpoint, args.weights, device, load_clip=True)
+    model.train(); model.clip_model.eval()
+    ema = copy.deepcopy(model).eval().requires_grad_(False)
+    ck = torch.load(args.checkpoint, map_location='cpu', weights_only=False, mmap=True)
+    ema.load_state_dict(ck['ema_mardm'], strict=False)
+    del ck
+    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad),
+                                  lr=2e-5, betas=(.9, .99), weight_decay=0.)
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    # Materialize Adam's post-first-update buffers without calling optimizer.step().
+    for parameter in trainable:
+        optimizer.state[parameter] = {
+            'step': torch.zeros((), device=device),
+            'exp_avg': torch.zeros_like(parameter),
+            'exp_avg_sq': torch.zeros_like(parameter),
+        }
+    if device.type == 'cuda':
+        torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats(device)
+    batch = runner.batch_at(train, np.arange(args.batch), args.seed, device)
+    start = time.perf_counter()
+    recon, terms, times = runner.objective(model, ae, posterior, batch, mean, std,
+                                           args.c_pidm, args.seed + 1)
+    physics = sum(terms.values())
+    (recon + physics).backward()
+    if device.type == 'cuda': torch.cuda.synchronize()
+    end = time.perf_counter()
+    combined_peak_allocated = torch.cuda.max_memory_allocated(device)/2**20
+    combined_peak_reserved = torch.cuda.max_memory_reserved(device)/2**20
+    combined_recon_value = float(recon.detach())
+    combined_physics_value = float(physics.detach())
+    combined_components = {k:float(v.detach()) for k, v in terms.items()}
+    times_used = times.detach().cpu().tolist()
+    gradient_finite = all(p.grad is None or bool(torch.isfinite(p.grad).all()) for p in trainable)
+    compare_names = ['DiffMLPs.net.physical_embed.weight', 'input_process.poseEmbedding.weight',
+                     'MARTransformer.0.adaLN_modulation.1.weight']
+    named = dict(model.named_parameters())
+    combined_grads = {name: named[name].grad.detach().clone() for name in compare_names
+                      if named[name].grad is not None}
+    del recon, terms, physics, times
+    optimizer.zero_grad(set_to_none=True)
+    if device.type == 'cuda':
+        torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats(device)
+    split_start = time.perf_counter()
+    rec_only, unused_terms, _ = runner.objective(model, ae, posterior, batch, mean, std,
+                                                  args.c_pidm, args.seed + 1)
+    rec_only.backward()
+    del rec_only, unused_terms
+    physics_recon, physics_terms, _ = runner.objective(model, ae, posterior, batch, mean, std,
+                                                        args.c_pidm, args.seed + 1)
+    physics_only = sum(physics_terms.values())
+    physics_only.backward()
+    if device.type == 'cuda': torch.cuda.synchronize()
+    split_end = time.perf_counter()
+    split_finite = all(p.grad is None or bool(torch.isfinite(p.grad).all()) for p in trainable)
+    split_error = {}
+    for name, base_grad in combined_grads.items():
+        split_grad = named[name].grad
+        if split_grad is not None:
+            split_error[name] = float((split_grad - base_grad).norm() / base_grad.norm().clamp_min(1e-12))
+    row = dict(kind='existing_runner_objective_no_optimizer_step', checkpoint=str(args.checkpoint),
+               weights=args.weights, device=str(device), gpu=torch.cuda.get_device_name(device),
+               batch_size=args.batch, data_indices=list(range(args.batch)), seed=args.seed,
+               c_pidm=args.c_pidm, reconstruction=combined_recon_value,
+               physical=combined_physics_value, components=combined_components,
+               forward_backward_seconds=end-start, motions_per_second=args.batch/(end-start),
+               diffusion_timesteps=times_used, gradients_finite=gradient_finite,
+               peak_allocated_mib=combined_peak_allocated,
+               peak_reserved_mib=combined_peak_reserved,
+               optimizer_state_materialized=True,
+               ema_model_resident=True,
+               trainable_parameter_count=sum(p.numel() for p in trainable),
+               split_backward_seconds=split_end-split_start,
+               split_backward_motions_per_second=args.batch/(split_end-split_start),
+               split_backward_gradients_finite=split_finite,
+               split_peak_allocated_mib=torch.cuda.max_memory_allocated(device)/2**20,
+               split_peak_reserved_mib=torch.cuda.max_memory_reserved(device)/2**20,
+               split_vs_combined_relative_gradient_error=split_error,
+               split_reconstruction=float(physics_recon.detach()),
+               split_physical=float(physics_only.detach()),
+               frozen_ae_and_contact=True, optimizer_step_called=False, ema_update_called=False)
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / 'training_baseline.json').write_text(json.dumps(row, indent=2) + '\n')
+    append_runtime_csv(args.output / 'runtime_memory.csv', row, 'training_baseline')
+    print(json.dumps(row, indent=2), flush=True)
+
+
 def load_panel(indices, device):
     with np.load(PANEL, allow_pickle=False) as f:
         lengths = torch.as_tensor(f['lengths'][indices], device=device, dtype=torch.long)
@@ -95,6 +205,78 @@ def contact_condition(source, posterior, prior, text, lengths, geometry, states,
     return geom.reshape(b, 12), st.reshape(b, 2, frames)
 
 
+def physical_residuals(decoded, lengths, mean, std, geometry, states):
+    """Unweighted physical measurements; bins use the prescribed contact plan."""
+    b, frames, _ = decoded.shape
+    world = recover_from_ric(decoded.float() * std + mean, 22)
+    feet = world[:, :, [7, 8, 10, 11]].reshape(b, frames, 2, 2, 3).permute(0, 2, 3, 1, 4)
+    ankle, toe = feet[:, :, 0], feet[:, :, 1]
+    points, pitch, flat_pitch = foot_measurements(
+        ankle.reshape(2 * b, frames, 3), toe.reshape(2 * b, frames, 3),
+        geometry.reshape(2 * b, 6),
+    )
+    points = points.reshape(b, 2, frames, 3, 3)
+    support_id = support_indices(states)
+    support = points.gather(3, support_id[..., None, None].expand(-1, -1, -1, 1, 3)).squeeze(3)
+    edge_cls = classify_contact_transitions(states[:, :, :-1], states[:, :, 1:])
+    valid = torch.arange(frames, device=decoded.device)[None, None, :-1] < (lengths[:, None, None] - 1)
+    velocity = torch.diff(support, dim=2) * 20
+    root = world[:, :, 0]
+    root_v3 = torch.diff(root, dim=1) * 20
+    root_v = root_v3[..., [0, 2]]
+    root_h_speed = root_v.norm(dim=-1)
+    root_valid = torch.arange(frames - 1, device=decoded.device)[None] < (lengths[:, None] - 1)
+    root_travel = (root_h_speed * root_valid).sum(1) / 20
+    terminal = root[torch.arange(b, device=decoded.device), (lengths - 1).clamp_min(0)]
+    frame_valid = torch.arange(frames, device=decoded.device)[None] < lengths[:, None]
+    penetration = (-points[..., 1]).amin(dim=-1).relu()
+    penetration = penetration * frame_valid[:, None]
+    rel = world - root[:, :, None, :]
+    joint_velocity = torch.diff(world, dim=1) * 20
+    relative_velocity = torch.diff(rel, dim=1) * 20
+    relative_speed_values = relative_velocity[..., 1:, :].norm(dim=-1)
+    edge_joint_valid = root_valid[:, :, None].expand(-1, -1, 21)
+    relative_speed = relative_speed_values[edge_joint_valid].mean()
+    joint_speed = joint_velocity.norm(dim=-1)[root_valid[:, :, None].expand(-1, -1, 22)].mean()
+    rom = []
+    for bi, n in enumerate(lengths.tolist()):
+        q05 = torch.quantile(rel[bi, :n, 1:], .05, dim=0)
+        q95 = torch.quantile(rel[bi, :n, 1:], .95, dim=0)
+        rom.append((q95 - q05).norm(dim=-1).mean())
+    root_smooth = torch.nn.functional.avg_pool1d(root_v.transpose(1, 2), 5, 1, 2, count_include_pad=False).transpose(1, 2)
+    root_hf = root_v - root_smooth
+    ground_frame = (states != FootState.AIRBORNE) & frame_valid[:, None]
+    air_frame = (states == FootState.AIRBORNE) & frame_valid[:, None]
+    result = {
+        'root_horizontal_speed_m_s': float(root_h_speed[root_valid].mean()),
+        'root_horizontal_travel_m_mean': float(root_travel.mean()),
+        'root_horizontal_displacement_m_mean': float((terminal[:, [0, 2]] - root[:, 0, [0, 2]]).norm(dim=-1).mean()),
+        'root_3d_speed_m_s': float(root_v3.norm(dim=-1)[root_valid].mean()),
+        'root_high_frequency_velocity_rms_m_s': float(root_hf.square().sum(-1)[root_valid].mean().sqrt()),
+        'whole_body_joint_speed_m_s': float(joint_speed),
+        'root_relative_joint_speed_m_s': float(relative_speed),
+        'root_relative_joint_rom_m_mean': float(torch.stack(rom).mean()),
+        'max_ground_penetration_m': float(penetration.amax()),
+        'mean_ground_penetration_m': float(penetration.sum() / (frame_valid.sum() * 2)),
+        'support_height_ground_mean_m': float(support[..., 1][ground_frame].mean()) if ground_frame.any() else None,
+        'airborne_support_height_mean_m': float(support[..., 1][air_frame].mean()) if air_frame.any() else None,
+    }
+    masks = {'stick': edge_cls == STICK, 'slide': edge_cls == SLIDE,
+             'air': (states[:, :, :-1] == FootState.AIRBORNE) & (states[:, :, 1:] == FootState.AIRBORNE)}
+    for name, mask in masks.items():
+        mask = mask & valid
+        if name in ('stick', 'slide') and mask.any():
+            hv = velocity[..., [0, 2]].norm(dim=-1)[mask]
+            result[f'{name}_support_horizontal_speed_m_s'] = float(hv.mean())
+            result[f'{name}_support_horizontal_speed_edges'] = int(mask.sum())
+        elif name == 'air' and mask.any():
+            av = torch.diff(feet, dim=3) * 20
+            av_speed = av.norm(dim=-1)
+            result['air_ankle_toe_speed_m_s'] = float(av_speed[mask[:, :, None, :].expand(-1, -1, 2, -1)].mean())
+            result['airborne_edges'] = int(mask.sum())
+    return result
+
+
 def ranked_masks(lengths, max_len, outer, device, seed):
     b = len(lengths)
     torch.manual_seed(seed)
@@ -105,6 +287,31 @@ def ranked_masks(lengths, max_len, outer, device, seed):
     counts = (cosine_schedule(t)[:, None] * lengths[None]).round().long().clamp_min(1)
     masks = ranks[None] < counts[..., None]
     return pad, masks
+
+
+def append_runtime_csv(path, row, kind):
+    fields = ['kind', 'checkpoint', 'weights', 'device', 'gpu', 'batch', 'frames',
+              'outer', 'inner', 'method', 'contact_source', 'trim', 'activation_checkpoint',
+              'forward_seconds', 'backward_seconds', 'total_seconds', 'motions_per_second',
+              'peak_allocated_mib', 'peak_reserved_mib', 'token_predictions',
+              'diffusion_network_calls', 'gradients_finite', 'loss_components_json']
+    values = dict(kind=kind, checkpoint=row.get('checkpoint'), weights=row.get('weights'),
+                  device=row.get('device'), gpu=row.get('gpu'), batch=row.get('batch_size', row.get('batch')),
+                  frames=row.get('frames'), outer=row.get('outer'), inner=row.get('inner'),
+                  method=row.get('method'), contact_source=row.get('contact_source'), trim=row.get('trim'),
+                  activation_checkpoint=row.get('activation_checkpoint'),
+                  forward_seconds=row.get('forward_seconds'), backward_seconds=row.get('backward_seconds'),
+                  total_seconds=row.get('total_seconds'), motions_per_second=row.get('motions_per_second'),
+                  peak_allocated_mib=row.get('peak_allocated_mib'), peak_reserved_mib=row.get('peak_reserved_mib'),
+                  token_predictions=row.get('token_predictions'), diffusion_network_calls=row.get('diffusion_network_calls'),
+                  gradients_finite=row.get('all_grads_finite', row.get('gradients_finite')),
+                  loss_components_json=json.dumps(row.get('components', {}), sort_keys=True))
+    exists = path.exists()
+    with path.open('a', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        if not exists:
+            writer.writeheader()
+        writer.writerow(values)
 
 
 def differentiable_rollout(model, text, lengths, geometry, states, masks, diff,
@@ -129,9 +336,8 @@ def differentiable_rollout(model, text, lengths, geometry, states, masks, diff,
         noise_shape = (int(active.sum()), model.ae_dim)
         select = keep[active]
         # Dedicated generator makes common random numbers independent of token trimming.
-        gen = torch.Generator(device=dev).manual_seed(seed + i * 1009)
-
         def chain(cond_c, cond_p):
+            gen = torch.Generator(device=dev).manual_seed(seed + i * 1009)
             x = torch.randn(noise_shape, device=dev, generator=gen)[select]
             kwargs = dict(c=cond_c, physical_condition=cond_p)
             for j in reversed(range(diff.num_timesteps)):
@@ -155,6 +361,41 @@ def differentiable_rollout(model, text, lengths, geometry, states, masks, diff,
     return z, outputs, token_predictions, network_calls
 
 
+@torch.no_grad()
+def native_generate_with_replayed_noise(model, text, lengths, geometry, states,
+                                        outer, diff, method, seed=192):
+    """Use the production MAR outer loop with common per-round inner noise."""
+    original_sample, original_encode = model.DiffMLPs.sample, model.encode_text
+    calls = [0]
+
+    def sample(z, temperature=1., cfg=1., physical_condition=None):
+        i = calls[0]; calls[0] += 1
+        dev = z.device
+        gen = torch.Generator(device=dev).manual_seed(2901 + i * 1009)
+        x = torch.randn(z.shape, device=dev, generator=gen)
+        kwargs = dict(c=z, physical_condition=physical_condition)
+        for j in reversed(range(diff.num_timesteps)):
+            t = torch.full((len(x),), j, device=dev, dtype=torch.long)
+            if method == 'ddim':
+                x = diff.ddim_sample(model.DiffMLPs.net, x, t, clip_denoised=False,
+                                     model_kwargs=kwargs, eta=0.)['sample']
+            else:
+                out = diff.p_mean_variance(model.DiffMLPs.net, x, t,
+                                           clip_denoised=False, model_kwargs=kwargs)
+                eps = torch.randn(z.shape, device=dev, generator=gen)
+                x = out['mean'] + (t != 0).float()[:, None] * torch.exp(.5 * out['log_variance']) * eps
+        return x
+
+    model.DiffMLPs.sample = sample
+    model.encode_text = lambda _unused: text
+    try:
+        torch.manual_seed(seed)
+        return model.generate(None, lengths, outer, 1., geometry, states)
+    finally:
+        model.DiffMLPs.sample = original_sample
+        model.encode_text = original_encode
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--device', default='cuda:0')
@@ -166,6 +407,12 @@ def main():
     p.add_argument('--method', choices=('ddim', 'ddpm'), default='ddim')
     p.add_argument('--checkpoint-activations', action='store_true')
     p.add_argument('--trim', action='store_true')
+    p.add_argument('--native-parity', action='store_true',
+                   help='compare against production MARDM.generate with replayed common noise')
+    p.add_argument('--training-baseline', action='store_true',
+                   help='measure the existing batch objective with no optimizer step')
+    p.add_argument('--c-pidm', type=float, default=0.0003890523122530724)
+    p.add_argument('--seed', type=int, default=3407)
     p.add_argument('--indices', type=int, nargs='*')
     p.add_argument('--contact-source', choices=('saved', 'posterior', 'prior'), default='posterior')
     p.add_argument('--output', type=Path, default=ROOT / 'research/mar-differentiable-feasibility/results')
@@ -176,15 +423,33 @@ def main():
         raise RuntimeError('CUDA requested but unavailable in the project environment')
     dev = torch.device(a.device)
     if dev.type == 'cuda':
+        torch.manual_seed(a.seed); torch.cuda.manual_seed_all(a.seed)
+    np.random.seed(a.seed)
+    if dev.type == 'cuda':
         torch.cuda.set_device(dev)
     torch.set_num_threads(2)
+    if a.training_baseline:
+        training_baseline(a, dev)
+        return
     ids = a.indices if a.indices is not None else list(range(a.batch))
     if len(ids) != a.batch:
         p.error('--indices count must equal --batch')
     text, lengths, geometry, states, captions, gt_world = load_panel(ids, dev)
     model, ae, posterior, prior = load_models(a.checkpoint, a.weights, dev)
-    geometry, states = contact_condition(a.contact_source, posterior, prior,
-                                         text, lengths, geometry, states, gt_world)
+    a.output.mkdir(parents=True, exist_ok=True)
+    plan_key = hashlib.sha1(','.join(map(str, ids)).encode()).hexdigest()[:12]
+    plan_path = a.output / f'contact_plan_{a.contact_source}_seed{a.seed}_{plan_key}.npz'
+    if plan_path.exists():
+        with np.load(plan_path, allow_pickle=False) as plan:
+            if not np.array_equal(plan['ids'], np.asarray(ids)) or not np.array_equal(plan['lengths'], lengths.cpu().numpy()):
+                raise ValueError(f'cached contact plan does not match requested panel rows: {plan_path}')
+            geometry = torch.as_tensor(plan['geometry'], device=dev, dtype=torch.float32)
+            states = torch.as_tensor(plan['states'], device=dev, dtype=torch.long)
+    else:
+        geometry, states = contact_condition(a.contact_source, posterior, prior,
+                                             text, lengths, geometry, states, gt_world)
+        np.savez_compressed(plan_path, ids=np.asarray(ids), lengths=lengths.cpu().numpy(),
+                            geometry=geometry.cpu().numpy(), states=states.cpu().numpy())
     max_frames = int(lengths.max())
     if max_frames % 4:
         max_frames = min(196, ((max_frames + 3) // 4) * 4)
@@ -202,6 +467,18 @@ def main():
     z, rounds, token_predictions, network_calls = differentiable_rollout(
         model, text, lengths_tok, geometry, states, masks, diff, a.trim,
         a.checkpoint_activations, a.method)
+    native_delta = None
+    native_decoded_delta = None
+    native_component_delta = None
+    if a.native_parity:
+        native_z = native_generate_with_replayed_noise(
+            model, text, lengths_tok, geometry, states, a.outer, diff, a.method)
+        native_delta = float((z.detach() - native_z).abs().max())
+    cross_round_grad = None
+    if len(rounds) > 1:
+        cross = torch.autograd.grad(rounds[-1].square().mean(), rounds[0], retain_graph=True,
+                                    allow_unused=True)[0]
+        cross_round_grad = float(cross.norm()) if cross is not None else 0.0
     decoded = ae.decode(z.transpose(1, 2)).transpose(1, 2)
     mean = torch.as_tensor(np.load(NORM / 'Mean.npy'), device=dev, dtype=torch.float32)
     std = torch.as_tensor(np.load(NORM / 'Std.npy'), device=dev, dtype=torch.float32)
@@ -210,6 +487,15 @@ def main():
     terms = physical_nll(decoded, lengths, mean, std, geometry, states,
                          posterior.observation_likelihood, torch.ones(len(lengths), device=dev), 1.0)
     loss = sum(terms.values())
+    if a.native_parity:
+        with torch.no_grad():
+            native_decoded = ae.decode(native_z.transpose(1, 2)).transpose(1, 2)
+            native_terms = physical_nll(
+                native_decoded, lengths, mean, std, geometry, states,
+                posterior.observation_likelihood, torch.ones(len(lengths), device=dev), 1.0)
+            native_decoded_delta = float((decoded.detach() - native_decoded).abs().max())
+            native_component_delta = {k: abs(float(terms[k].detach()) - float(native_terms[k])) for k in terms}
+    residuals = physical_residuals(decoded, lengths, mean, std, geometry, states)
     if dev.type == 'cuda': torch.cuda.synchronize()
     forward_end = time.perf_counter()
     for y in rounds:
@@ -233,12 +519,18 @@ def main():
                peak_allocated_mib=torch.cuda.max_memory_allocated(dev)/2**20 if dev.type == 'cuda' else None,
                peak_reserved_mib=torch.cuda.max_memory_reserved(dev)/2**20 if dev.type == 'cuda' else None,
                loss=float(loss.detach()), components={k:float(v.detach()) for k,v in terms.items()},
+               unweighted_residuals=residuals,
+               native_latent_max_abs_error=native_delta,
+               native_decoded_max_abs_error=native_decoded_delta,
+               native_physical_component_abs_error=native_component_delta,
                generated_latent_grad_norm=float(z.grad.norm()) if z.grad is not None else None,
+               final_round_to_first_round_grad_norm=cross_round_grad,
+               frozen_ae_and_contact_gradients_absent=all(p.grad is None for p in list(ae.parameters()) + list(posterior.parameters()) + list(prior.parameters())),
                round_output_grad_norms=[float(y.grad.norm()) if y.grad is not None else None for y in rounds],
                parameter_grad_norms=grads, all_grads_finite=all(v is not None and np.isfinite(v) for v in grads.values()))
-    a.output.mkdir(parents=True, exist_ok=True)
     name = f"{a.weights}_{a.method}_o{a.outer}_i{a.inner}_b{a.batch}_{'trim' if a.trim else 'full'}_{'ckpt' if a.checkpoint_activations else 'plain'}.json"
     (a.output / name).write_text(json.dumps(row, indent=2) + '\n')
+    append_runtime_csv(a.output / 'runtime_memory.csv', row, 'differentiable_generation')
     print(json.dumps(row, indent=2), flush=True)
 
 
