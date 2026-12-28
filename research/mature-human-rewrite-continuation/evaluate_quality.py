@@ -13,12 +13,14 @@ from models.foot_contact import ContactModel
 from utils.datasets import Text2MotionDataset, collate_fn
 from utils.evaluators import Evaluators
 from utils.eval_utils import evaluation_mardm
+from utils.motion_process import recover_from_ric
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--checkpoint', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--motion-out', type=Path)
     ap.add_argument('--seed', type=int, default=58021)
     ap.add_argument('--device', default='cuda:0')
     a = ap.parse_args()
@@ -64,17 +66,35 @@ def main():
     assert not unexpected and all(k.startswith('clip_model.') for k in missing), (missing, unexpected)
     model.to(device).eval()
     evaluator = Evaluators('t2m', device=device)
+    motion_batches = []
+    def capture_motion(native_ric, geometry, contact_states, lengths, text_features, gt_pose, captions):
+        pred_world = recover_from_ric(torch.as_tensor(native_ric, dtype=torch.float32), 22).numpy()
+        gt_native = gt_pose.detach().cpu().numpy() * eval_std + eval_mean
+        gt_world = recover_from_ric(torch.as_tensor(gt_native, dtype=torch.float32), 22).numpy()
+        motion_batches.append(dict(world=pred_world, gt_world=gt_world,
+            states=contact_states.detach().cpu().numpy(), geometry=geometry.detach().cpu().numpy(),
+            lengths=lengths.detach().cpu().numpy(), text_features=text_features.detach().cpu().numpy(),
+            captions=np.asarray(captions, dtype='U')))
     with torch.no_grad():
         result = evaluation_mardm(str(a.checkpoint), loader, model, ae, None, ck['total_it'],
                                   best_fid=1000, best_div=0, best_top1=0, best_top2=0,
                                   best_top3=0, best_matching=100, eval_wrapper=evaluator,
                                   device=device, clip_score_old=-1, time_steps=18, cond_scale=1.0,
                                   temperature=1.0, cal_mm=False, train_mean=mean, train_std=std,
-                                  draw=False, deployment_prior=prior)
+                                  draw=False, deployment_prior=prior,
+                                  generated_motion_callback=capture_motion if a.motion_out else None)
     names = ['fid', 'diversity', 'r_precision_top1', 'r_precision_top2', 'r_precision_top3',
              'matching_score', 'multimodality', 'clip_score']
     out = dict(step=int(ck['total_it']), seed=a.seed, panel='256 length-stratified test motions',
                cfg=1.0, mar_iterations=18, ddpm_steps=50, values=dict(zip(names, map(float, result[:8]))))
+    if a.motion_out:
+        a.motion_out.parent.mkdir(parents=True, exist_ok=True)
+        panel = {key: np.concatenate([batch[key] for batch in motion_batches], axis=0)
+                 for key in motion_batches[0]}
+        if len(panel['world']) != 256:
+            raise RuntimeError(f'expected the fixed 256-motion panel, captured {len(panel["world"])}')
+        np.savez_compressed(a.motion_out, **panel)
+        out['motion_panel'] = str(a.motion_out)
     a.out.write_text(json.dumps(out, indent=2) + '\n')
     print(json.dumps(out, indent=2))
 

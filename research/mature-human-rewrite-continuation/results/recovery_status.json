@@ -1,0 +1,36 @@
+{
+  "control_original_completed_update": 5000,
+  "physics_preserved_log_through_update": 4596,
+  "original_matched_updates": 4596,
+  "original_hash_mismatches": {
+    "indices_sha256": 0,
+    "data_sha256": 0,
+    "timestep_sha256": 0
+  },
+  "resume_checkpoint": "/disk2/janine/mardm_mature_human_rewrite_20261225/physics_c_0.0003890523122530724/step_2000.pt",
+  "resume_checkpoint_sha256": "e840c62017b2020bf8b07ba62d844cbbde80178fb02f87cf76f98426c8927fa8",
+  "resume_update": 2000,
+  "restored": {
+    "raw_weights": true,
+    "ema_weights": true,
+    "adamw_state_entries": 160,
+    "scheduler_state": true,
+    "epoch": 6,
+    "offset": 5440
+  },
+  "global_rng_snapshot": false,
+  "rng_reproducibility": "Per-update training batch and objective seeds are explicit in the source; data order is restored from epoch and offset.",
+  "first_replayed_hash_matches_original": {
+    "2001": {
+      "indices_sha256": true,
+      "data_sha256": true,
+      "timestep_sha256": true
+    },
+    "2002": {
+      "indices_sha256": true,
+      "data_sha256": true,
+      "timestep_sha256": true
+    }
+  },
+  "recovery_output": "/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/physics_c_0.0003890523122530724"
+}

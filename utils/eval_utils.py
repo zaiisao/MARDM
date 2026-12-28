@@ -130,7 +130,8 @@ def evaluation_ae(out_dir, val_loader, net, writer, ep, eval_wrapper, num_joint,
 def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, best_div,
                         best_top1, best_top2, best_top3, best_matching, eval_wrapper, device, clip_score_old, time_steps=None,
                         cond_scale=None, temperature=1, cal_mm=False, train_mean=None, train_std=None, plot_func=None,
-                        draw=True, hard_pseudo_reorder=False, deployment_prior=None):
+                        draw=True, hard_pseudo_reorder=False, deployment_prior=None,
+                        generated_motion_callback=None):
 
     ema_mardm.eval()
     ae.eval()
@@ -201,6 +202,9 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
 
             pred_motions = ae.decode(pred_latents)
             pred_motions = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
+            if generated_motion_callback is not None:
+                generated_motion_callback(pred_motions, geometry, contact_states, m_length,
+                                          text_embedding, pose, clip_text)
             pred_motions = val_loader.dataset.transform(pred_motions)
             (et_pred, em_pred), (et_pred_clip, em_pred_clip) = eval_wrapper.get_co_embeddings(word_embeddings,
                                                                               pos_one_hots, sent_len,
