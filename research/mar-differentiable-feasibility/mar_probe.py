@@ -82,7 +82,6 @@ def training_baseline(args, device):
     torch.backends.cudnn.allow_tf32 = True
     import copy
     import importlib.util
-    import sys
     runner_path = ROOT / 'research/human-rewrite-gradient-conflict/run.py'
     spec = importlib.util.spec_from_file_location('physmard_existing_runner', runner_path)
     runner = importlib.util.module_from_spec(spec)
@@ -141,6 +140,8 @@ def training_baseline(args, device):
     del rec_only, unused_terms
     physics_recon, physics_terms, _ = runner.objective(model, ae, posterior, batch, mean, std,
                                                         args.c_pidm, args.seed + 1)
+    split_reconstruction_value = float(physics_recon.detach())
+    del physics_recon
     physics_only = sum(physics_terms.values())
     physics_only.backward()
     if device.type == 'cuda': torch.cuda.synchronize()
@@ -169,7 +170,7 @@ def training_baseline(args, device):
                split_peak_allocated_mib=torch.cuda.max_memory_allocated(device)/2**20,
                split_peak_reserved_mib=torch.cuda.max_memory_reserved(device)/2**20,
                split_vs_combined_relative_gradient_error=split_error,
-               split_reconstruction=float(physics_recon.detach()),
+               split_reconstruction=split_reconstruction_value,
                split_physical=float(physics_only.detach()),
                frozen_ae_and_contact=True, optimizer_step_called=False, ema_update_called=False)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -294,7 +295,9 @@ def append_runtime_csv(path, row, kind):
               'outer', 'inner', 'method', 'contact_source', 'trim', 'activation_checkpoint',
               'forward_seconds', 'backward_seconds', 'total_seconds', 'motions_per_second',
               'peak_allocated_mib', 'peak_reserved_mib', 'token_predictions',
-              'diffusion_network_calls', 'gradients_finite', 'loss_components_json']
+              'diffusion_network_calls', 'gradients_finite', 'split_backward_seconds',
+              'split_peak_allocated_mib', 'split_peak_reserved_mib',
+              'split_gradient_error_json', 'native_reference_seconds', 'loss_components_json']
     values = dict(kind=kind, checkpoint=row.get('checkpoint'), weights=row.get('weights'),
                   device=row.get('device'), gpu=row.get('gpu'), batch=row.get('batch_size', row.get('batch')),
                   frames=row.get('frames'), outer=row.get('outer'), inner=row.get('inner'),
@@ -305,6 +308,11 @@ def append_runtime_csv(path, row, kind):
                   peak_allocated_mib=row.get('peak_allocated_mib'), peak_reserved_mib=row.get('peak_reserved_mib'),
                   token_predictions=row.get('token_predictions'), diffusion_network_calls=row.get('diffusion_network_calls'),
                   gradients_finite=row.get('all_grads_finite', row.get('gradients_finite')),
+                  split_backward_seconds=row.get('split_backward_seconds'),
+                  split_peak_allocated_mib=row.get('split_peak_allocated_mib'),
+                  split_peak_reserved_mib=row.get('split_peak_reserved_mib'),
+                  split_gradient_error_json=json.dumps(row.get('split_vs_combined_relative_gradient_error', {}), sort_keys=True),
+                  native_reference_seconds=row.get('native_reference_seconds'),
                   loss_components_json=json.dumps(row.get('components', {}), sort_keys=True))
     exists = path.exists()
     with path.open('a', newline='') as f:
@@ -461,6 +469,15 @@ def main():
                             predict_xstart=True, learn_sigma=False)
     pad, masks = ranked_masks(lengths_tok, token_len, a.outer, dev, seed=192)
     model.zero_grad(set_to_none=True)
+    native_z = None
+    native_seconds = None
+    if a.native_parity:
+        if dev.type == 'cuda': torch.cuda.synchronize()
+        native_start = time.perf_counter()
+        native_z = native_generate_with_replayed_noise(
+            model, text, lengths_tok, geometry, states, a.outer, diff, a.method)
+        if dev.type == 'cuda': torch.cuda.synchronize()
+        native_seconds = time.perf_counter() - native_start
     if dev.type == 'cuda':
         torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats(dev)
     start = time.perf_counter()
@@ -471,8 +488,6 @@ def main():
     native_decoded_delta = None
     native_component_delta = None
     if a.native_parity:
-        native_z = native_generate_with_replayed_noise(
-            model, text, lengths_tok, geometry, states, a.outer, diff, a.method)
         native_delta = float((z.detach() - native_z).abs().max())
     cross_round_grad = None
     if len(rounds) > 1:
@@ -523,6 +538,7 @@ def main():
                native_latent_max_abs_error=native_delta,
                native_decoded_max_abs_error=native_decoded_delta,
                native_physical_component_abs_error=native_component_delta,
+               native_reference_seconds=native_seconds,
                generated_latent_grad_norm=float(z.grad.norm()) if z.grad is not None else None,
                final_round_to_first_round_grad_norm=cross_round_grad,
                frozen_ae_and_contact_gradients_absent=all(p.grad is None for p in list(ae.parameters()) + list(posterior.parameters()) + list(prior.parameters())),
