@@ -1,0 +1,113 @@
+{
+  "step": 25,
+  "initialization_state_sha256": "dc656d060535e6554969a2e6882b364c021ae385664651f48395c495d3901a7e",
+  "checkpoint_sha256": "6b33c24dccbb181a5609ae358a15adeab24e921a57746f81bb3371178b21ddf4",
+  "training_through_25": {
+    "updates": 28,
+    "mean_reconstruction": -17925.299399239677,
+    "mean_physical": -687.5349333626883,
+    "mean_total_loss": -18612.834332602364,
+    "mean_update_seconds": 24.385287123067037,
+    "clipped_updates": 28,
+    "peak_allocated_mib": 13973.130859375
+  },
+  "last_update": {
+    "reconstruction": -16270.849609375,
+    "physical": -754.92431640625,
+    "total_loss": -17025.77392578125,
+    "components": {
+      "height": -251.57601928710938,
+      "pitch": 69.58526611328125,
+      "velocity": -265.97808837890625,
+      "penetration": -306.95550537109375
+    },
+    "preclip_grad_norm": 22507.068359375,
+    "clipping_activated": true,
+    "update_seconds": 24.601789951324463,
+    "peak_allocated_mib": 13187.08984375
+  },
+  "nine_prompt_metrics_and_paired_changes": {
+    "0_raw": {
+      "sticking_cm_s": 31.260222805870903,
+      "sticking_interval_mean_net_cm": 22.20294687467064,
+      "airborne_ankle_toe_speed_m_s": 1.051232744540487,
+      "root_travel_m": 1.9506784892744489,
+      "sustained_root_speed_m_s": 0.3320499273637931,
+      "root_relative_joint_speed_m_s": 0.22758406069543627,
+      "root_relative_joint_rom_m": 0.24629826264248955,
+      "high_frequency_root_velocity_rms_m_s": 0.036863004685276084
+    },
+    "0_ema": {
+      "sticking_cm_s": 31.272662851545547,
+      "sticking_interval_mean_net_cm": 22.215203347370995,
+      "airborne_ankle_toe_speed_m_s": 1.0517832658120565,
+      "root_travel_m": 1.9515919784704845,
+      "sustained_root_speed_m_s": 0.33219917449686265,
+      "root_relative_joint_speed_m_s": 0.22761629852983686,
+      "root_relative_joint_rom_m": 0.24642631825473574,
+      "high_frequency_root_velocity_rms_m_s": 0.03687569540407923
+    },
+    "10_raw": {
+      "sticking_cm_s": 13.192629019419352,
+      "sticking_interval_mean_net_cm": 8.833290003447644,
+      "airborne_ankle_toe_speed_m_s": 0.573924929435764,
+      "root_travel_m": 0.8631403264072206,
+      "sustained_root_speed_m_s": 0.15342341425518194,
+      "root_relative_joint_speed_m_s": 0.12837750961383185,
+      "root_relative_joint_rom_m": 0.13878519046637747,
+      "high_frequency_root_velocity_rms_m_s": 0.021142995088464685
+    },
+    "10_ema": {
+      "sticking_cm_s": 30.76697455512153,
+      "sticking_interval_mean_net_cm": 21.69114011877251,
+      "airborne_ankle_toe_speed_m_s": 1.0306735975401742,
+      "root_travel_m": 1.9347899854183197,
+      "sustained_root_speed_m_s": 0.32936832143200767,
+      "root_relative_joint_speed_m_s": 0.22518313924471536,
+      "root_relative_joint_rom_m": 0.24623370750082862,
+      "high_frequency_root_velocity_rms_m_s": 0.036345043840507664
+    },
+    "25_raw": {
+      "sticking_cm_s": 6.146113210254246,
+      "sticking_interval_mean_net_cm": 3.1748514849014215,
+      "airborne_ankle_toe_speed_m_s": 0.23924964293837547,
+      "root_travel_m": 0.3138673272397783,
+      "sustained_root_speed_m_s": 0.05208573738733927,
+      "root_relative_joint_speed_m_s": 0.06923903586963813,
+      "root_relative_joint_rom_m": 0.08767000916931364,
+      "high_frequency_root_velocity_rms_m_s": 0.01530236005783081
+    },
+    "25_ema": {
+      "sticking_cm_s": 30.10135814878676,
+      "sticking_interval_mean_net_cm": 20.868513670373982,
+      "airborne_ankle_toe_speed_m_s": 1.0092177391052246,
+      "root_travel_m": 1.9095974481768079,
+      "sustained_root_speed_m_s": 0.32521942133704823,
+      "root_relative_joint_speed_m_s": 0.22282595932483673,
+      "root_relative_joint_rom_m": 0.2459787983033392,
+      "high_frequency_root_velocity_rms_m_s": 0.03577333937088648
+    },
+    "raw_paired_delta_vs_update0": {
+      "sticking_cm_s": -25.114109595616657,
+      "sticking_interval_mean_net_cm": -19.02809538976922,
+      "airborne_ankle_toe_speed_m_s": -0.8119831016021115,
+      "root_travel_m": -1.6368111620346706,
+      "sustained_root_speed_m_s": -0.2799641899764538,
+      "root_relative_joint_speed_m_s": -0.15834502482579815,
+      "root_relative_joint_rom_m": -0.1586282534731759,
+      "high_frequency_root_velocity_rms_m_s": -0.021560644627445273
+    },
+    "ema_paired_delta_vs_update0": {
+      "sticking_cm_s": -1.171304702758789,
+      "sticking_interval_mean_net_cm": -1.3466896769970127,
+      "airborne_ankle_toe_speed_m_s": -0.04256552670683189,
+      "root_travel_m": -0.04199453029367661,
+      "sustained_root_speed_m_s": -0.006979753159814417,
+      "root_relative_joint_speed_m_s": -0.0047903392050001325,
+      "root_relative_joint_rom_m": -0.00044751995139652445,
+      "high_frequency_root_velocity_rms_m_s": -0.001102356033192746
+    },
+    "A_B_update_10_and_25": "No matched A/B checkpoints exist at these updates."
+  },
+  "interpretation_limit": "At update 25 raw movement metrics have fallen together, while EMA is close to initialization. A/B have no matched update-25 checkpoints; this is an early C-only trajectory, not a matched efficacy comparison."
+}
