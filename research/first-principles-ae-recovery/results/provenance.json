@@ -1,0 +1,19 @@
+{
+  "input_commit": "1f7d1e591cb10744174333f363a933064f03ad6f",
+  "recorded_git_blob": "cebdcc4d7c7d8fd646ec7ac848634015c484e4d2",
+  "observation_git_blob": "c5114cea693cc9458f03e339912c6bdc4aec4137",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "archived_sources": 31,
+  "diagnostic_sources": 18,
+  "corruption_cases": "4 types x 2 signs; 0.2 m/s; 6 transitions; 7 frames; 20 Hz",
+  "stage3_sigma_m": [
+    0.002,
+    0.01,
+    0.05
+  ],
+  "stage3_effective_variance": 0.01416739659238634,
+  "c_pidm": 0.0003890523122530724,
+  "stage3_p": 10308.236839687996
+}
