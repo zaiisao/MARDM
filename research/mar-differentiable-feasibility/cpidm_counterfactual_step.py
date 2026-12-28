@@ -179,6 +179,8 @@ def main():
                     help='compare R/G/norm-matched-G/Student-t at the common update-0 state')
     ap.add_argument('--component-replay', action='store_true',
                     help='also isolate Student velocity-only and non-velocity one-step candidates')
+    ap.add_argument('--projection-replay', action='store_true',
+                    help='split velocity-only gradients between physical_embed and shared generator weights')
     args = ap.parse_args()
     args.updates = tuple(int(x) for x in args.updates.split(','))
     if not args.updates or any(x not in (0,10,25,50,100) for x in args.updates):
@@ -188,6 +190,8 @@ def main():
         ap.error('--student-replay is defined only at the common update-0 checkpoint')
     if args.component_replay and not args.student_replay:
         ap.error('--component-replay requires --student-replay')
+    if args.projection_replay and not args.component_replay:
+        ap.error('--projection-replay requires --component-replay')
     device = torch.device(args.device)
     torch.cuda.set_device(device); torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
@@ -346,6 +350,12 @@ def main():
             if args.component_replay:
                 candidate_specs.extend([('V', 1.0, student_velocity_grads),
                                         ('N', 1.0, student_nonvelocity_grads)])
+            if args.projection_replay:
+                projection = [g if 'physical_embed' in name else None
+                              for (name,_),g in zip(params,student_velocity_grads)]
+                shared = [g if 'physical_embed' not in name else None
+                          for (name,_),g in zip(params,student_velocity_grads)]
+                candidate_specs.extend([('P',1.0,projection),('S',1.0,shared)])
         else:
             candidate_specs = [(str(a), a, phys_grads) for a in MULTIPLIERS]
         if not args.skip_motion:
@@ -423,7 +433,8 @@ def main():
                                    for k,v in matched_update_diag[group].items()})
             record['actual_global_preclip_norm'] = float(preclip)
             rows.append(record); group_rows[label]=record
-            if not args.skip_motion and (not args.component_replay or label in ('V', 'N')):
+            motion_labels = ('P','S') if args.projection_replay else (('V','N') if args.component_replay else None)
+            if not args.skip_motion and (motion_labels is None or label in motion_labels):
                 # Deployment-prior prompt panel, same text/length and RNG for every candidate.
                 model.eval()
                 eval_dir=args.out/f'nine_u{prior_step:04d}_{label}'; eval_dir.mkdir(parents=True,exist_ok=True)
@@ -480,7 +491,8 @@ def main():
         evaluator=ROOT/'research/mature-human-rewrite-continuation/per_foot_prescribed.py'
         recon_label = 'R' if args.student_replay else '0.0'
         for label, alpha, _ in candidate_specs:
-            if args.component_replay and label not in ('V','N'): continue
+            if args.projection_replay and label not in ('P','S'): continue
+            if args.component_replay and not args.projection_replay and label not in ('V','N'): continue
             for seed in (2026121501,2026121502):
                 base=args.out/f'perfoot_u0000_initial_seed{seed}.npz'
                 rec=args.out/f'perfoot_u0000_{recon_label}_seed{seed}.npz'
