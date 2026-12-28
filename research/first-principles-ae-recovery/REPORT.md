@@ -128,6 +128,11 @@ changed target STICK RMS speed by −3.5 mm/s (source-bootstrap 95% CI −4.7 to
 jitter. Diagnostic-panel values were −2.8 mm/s (−4.3 to −1.0) and −4.1 mm/s
 (−7.3 to −0.7), respectively. This is statistically consistent in these
 paired panels but modest next to the roughly 0.20 m/s injected error.
+No corrupted signed case had initial AE STICK RMS below 0.01 m/s, and no
+trajectory row contained an infinite value. The unregularized physical-only
+variant nevertheless became practically unstable: some step-100 root paths
+exceeded 30 m archived and 21 m diagnostic, with large reconstruction error.
+This is an unconstrained-objective failure, not a nonfinite numerical failure.
 
 The same paired comparison shows collateral cost. For archived foot drift,
 whole-body horizontal velocity RMSE increased by 7.5 mm/s (95% CI 5.8–9.6)
@@ -141,7 +146,9 @@ method, corruption, metric, and panel are in
 The source-bootstrap trade-off with paired 95% intervals is plotted in
 [`stage4_sticking_vs_collateral.png`](results/stage4_sticking_vs_collateral.png);
 the end-point scatter is in
-[`stage4_tradeoff.png`](results/stage4_tradeoff.png).
+[`stage4_tradeoff.png`](results/stage4_tradeoff.png). Optimization trajectories
+for foot drift and jitter are shown in
+[`stage4_optimization_trajectories.png`](results/stage4_optimization_trajectories.png).
 
 Restricting velocity-only optimization to latent tokens overlapping the
 episode reduced collateral change: for archived foot drift, whole-body
