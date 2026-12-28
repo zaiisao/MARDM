@@ -238,11 +238,15 @@ def main():
                                                   dtype=torch.float64)).reciprocal().mean()), C0*.1, step, 8)
             sum(direct_terms.values()).backward()
             direct = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
-            errors = []
+            error_sq = direct_sq = 0.
+            parameter_errors = []
             for d,g in zip(direct, phys_grads):
                 if d is not None and g is not None:
-                    errors.append(float((d-.1*g).norm()/d.norm().clamp_min(1e-12)))
-            direct_scale_error = max(errors) if errors else None
+                    error_sq += float((d-.1*g).square().sum())
+                    direct_sq += float(d.square().sum())
+                    parameter_errors.append(float((d-.1*g).norm()/d.norm().clamp_min(1e-12)))
+            direct_scale_error = dict(global_relative_error=(error_sq**.5/direct_sq**.5 if direct_sq else None),
+                                      max_parameter_relative_error=max(parameter_errors) if parameter_errors else None)
             optimizer.zero_grad(set_to_none=True)
             del direct_terms, direct
         else:
