@@ -1,0 +1,20 @@
+{
+  "step": 500,
+  "weights": "raw",
+  "seed": 58021,
+  "panel": "256 length-stratified test motions",
+  "cfg": 1.0,
+  "mar_iterations": 18,
+  "ddpm_steps": 50,
+  "values": {
+    "fid": 1.936665006978501,
+    "diversity": 8.977171897888184,
+    "r_precision_top1": 0.3203125,
+    "r_precision_top2": 0.48046875,
+    "r_precision_top3": 0.59765625,
+    "matching_score": 4.3973720371723175,
+    "multimodality": 0.0,
+    "clip_score": 0.5404756726220512
+  },
+  "motion_panel": "/disk2/janine/mardm_historical_optimizer_recovery_2k/fixed_panel/panel_B_raw_0500.npz"
+}

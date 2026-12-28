@@ -1,0 +1,20 @@
+{
+  "step": 500,
+  "weights": "ema",
+  "seed": 58021,
+  "panel": "256 length-stratified test motions",
+  "cfg": 1.0,
+  "mar_iterations": 18,
+  "ddpm_steps": 50,
+  "values": {
+    "fid": 1.0957062990832327,
+    "diversity": 8.558241844177246,
+    "r_precision_top1": 0.3125,
+    "r_precision_top2": 0.4921875,
+    "r_precision_top3": 0.58984375,
+    "matching_score": 4.338413506746292,
+    "multimodality": 0.0,
+    "clip_score": 0.5263741277994995
+  },
+  "motion_panel": "/disk2/janine/mardm_historical_optimizer_recovery_2k/fixed_panel/panel_A_ema_0500.npz"
+}
