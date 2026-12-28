@@ -152,6 +152,18 @@ def gradient_norm(grads):
     return sum(float(g.double().square().sum()) for g in grads if g is not None) ** .5
 
 
+def gradient_cosine(left, right):
+    dot = left2 = right2 = 0.
+    for a, b in zip(left, right):
+        if a is None and b is None: continue
+        if a is None: a = torch.zeros_like(b)
+        if b is None: b = torch.zeros_like(a)
+        dot += float((a.double() * b.double()).sum())
+        left2 += float(a.double().square().sum())
+        right2 += float(b.double().square().sum())
+    return dot / (left2 * right2) ** .5 if left2 and right2 else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--checkpoint-dir', type=Path, required=True)
@@ -241,6 +253,7 @@ def main():
         student_grads = None
         student_terms_values = None
         student_norm_match = None
+        student_gaussian_cosines = {}
         direct_scale_error = None
         if args.student_replay:
             student_terms, student_micro_indices, student_tokens, student_calls = runner.generated_physics(
@@ -270,6 +283,11 @@ def main():
             student_norm_match = student_norm / gaussian_norm
             if abs(student_norm_match * gaussian_norm - student_norm) / student_norm > 1e-7:
                 raise RuntimeError('Gaussian norm-matched physics gradient check failed')
+            student_gaussian_cosines['global'] = gradient_cosine(phys_grads, student_grads)
+            for group, predicate in GROUPS.items():
+                ids = [i for i, name in enumerate(names) if predicate(name)]
+                student_gaussian_cosines[group] = gradient_cosine(
+                    [phys_grads[i] for i in ids], [student_grads[i] for i in ids])
         timestep_values = times.detach().cpu().tolist()
         timestep_hash = hashlib.sha256(times.detach().cpu().numpy().tobytes()).hexdigest()
         if prior_step == 0 and args.replicate == 0 and not args.student_replay:
@@ -298,6 +316,7 @@ def main():
         base_opt = ck['opt_mardm']
         base_sched = ck['scheduler']
         base_delta = None
+        matched_gaussian_delta = None
         candidate_worlds = {}
         metrics_by_candidate = {}
         group_rows = {}
@@ -345,6 +364,10 @@ def main():
             delta = [None if p.grad is None else p.detach().cpu()-base_state[n] for n,p in params]
             if alpha == 0.: base_delta = [None if d is None else d.clone() for d in delta]
             update_diag = aggregate_delta(delta, base_delta if base_delta is not None else [torch.zeros_like(x) if x is not None else None for x in delta], names)
+            if label == 'M':
+                matched_gaussian_delta = [None if d is None else d.clone() for d in delta]
+            matched_update_diag = (aggregate_delta(delta, matched_gaussian_delta, names)
+                                   if label == 'T' and matched_gaussian_delta is not None else {})
             record = dict(checkpoint_update=prior_step, replicate=args.replicate, optimizer_step=prior_step,
                           counterfactual_update=prior_step + 1,
                           candidate=label, candidate_multiplier=float(alpha),
@@ -366,6 +389,11 @@ def main():
                 record[f'{group}_weighted_physics_to_reconstruction_ratio'] = (
                     float(alpha) * gdiag[group]['physics_to_reconstruction_ratio']
                     if gdiag[group]['physics_to_reconstruction_ratio'] is not None else None)
+                if args.student_replay:
+                    record[f'{group}_student_vs_gaussian_gradient_cosine'] = student_gaussian_cosines.get(group)
+                if group in matched_update_diag:
+                    record.update({f'{group}_student_vs_matched_gaussian_{k}':v
+                                   for k,v in matched_update_diag[group].items()})
             record['actual_global_preclip_norm'] = float(preclip)
             rows.append(record); group_rows[label]=record
             if not args.skip_motion:
