@@ -71,16 +71,31 @@ These are fixed-panel point estimates. The raw physics-trained generator has a l
 
 At 2 SD height tolerance, paired source means are:
 
-| Condition | Weights | Near-ground support speed (m/s) | Ground-contact coverage | Root travel (m) | Root-relative joint speed (m/s) | Airborne foot speed (m/s) | Penetration (mm) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| A1 prior | EMA | 0.314 | 0.962 | 1.845 | 0.212 | 1.047 | 5.1 |
-| A1 prior | raw | 0.514 | 0.761 | 2.641 | 0.323 | 1.268 | 8.9 |
-| A2 posterior | EMA | 0.314 | 0.962 | 1.849 | 0.212 | 1.062 | 5.1 |
-| A2 posterior | raw | 0.525 | 0.760 | 2.782 | 0.330 | 1.355 | 8.9 |
-| B1 prior | EMA | 0.314 | 0.962 | 1.834 | 0.212 | 1.065 | 5.3 |
-| B1 prior | raw | 0.485 | 0.782 | 2.932 | 0.345 | 0.999 | 5.5 |
-| B2 posterior | EMA | 0.316 | 0.963 | 1.842 | 0.213 | 1.076 | 5.3 |
-| B2 posterior | raw | 0.490 | 0.786 | 3.053 | 0.346 | 1.023 | 5.6 |
+| Condition | Weights | Near-ground support speed (m/s) | Ground-contact coverage | Root travel (m) | Root-relative joint speed (m/s) | Airborne foot speed (m/s) | Airborne clearance (m) | Penetration (mm) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| A1 prior | EMA | 0.314 | 0.962 | 1.845 | 0.212 | 1.047 | 0.114 | 5.1 |
+| A1 prior | raw | 0.514 | 0.761 | 2.641 | 0.323 | 1.268 | 0.115 | 8.9 |
+| A2 posterior | EMA | 0.314 | 0.962 | 1.849 | 0.212 | 1.062 | 0.112 | 5.1 |
+| A2 posterior | raw | 0.525 | 0.760 | 2.782 | 0.330 | 1.355 | 0.136 | 8.9 |
+| B1 prior | EMA | 0.314 | 0.962 | 1.834 | 0.212 | 1.065 | 0.116 | 5.3 |
+| B1 prior | raw | 0.485 | 0.782 | 2.932 | 0.345 | 0.999 | 0.074 | 5.5 |
+| B2 posterior | EMA | 0.316 | 0.963 | 1.842 | 0.213 | 1.076 | 0.115 | 5.3 |
+| B2 posterior | raw | 0.490 | 0.786 | 3.053 | 0.346 | 1.023 | 0.077 | 5.6 |
+
+The corresponding 2-SD near-ground high-frequency jitter RMS is 0.144–0.158 m/s for EMA and 0.258–0.269 m/s for raw. The recorded-motion reference is 0.187 m/s. Sustained root speed, root displacement, penetration frequency and joint ROM are available per source in the same audit tables.
+
+Prescribed-STICK measures at the 2-SD tolerance are:
+
+| Condition / plan | Weights | Prescribed support speed (m/s) | Speed on realized-contact edges (m/s) | Mean net / path per STICK interval (m) | Ground-contact coverage |
+|---|---|---:|---:|---:|---:|
+| A1 / prior | EMA | 0.326 | 0.287 | 0.223 / 0.388 | 0.962 |
+| A1 / prior | raw | 0.493 | 0.443 | 0.280 / 0.506 | 0.761 |
+| A2 / posterior | EMA | 0.311 | 0.286 | 0.234 / 0.412 | 0.962 |
+| A2 / posterior | raw | 0.423 | 0.394 | 0.234 / 0.502 | 0.760 |
+| B1 / prior | EMA | 0.325 | 0.288 | 0.223 / 0.388 | 0.962 |
+| B1 / prior | raw | 0.508 | 0.429 | 0.359 / 0.606 | 0.782 |
+| B2 / posterior | EMA | 0.309 | 0.286 | 0.234 / 0.414 | 0.963 |
+| B2 / posterior | raw | 0.428 | 0.382 | 0.320 / 0.583 | 0.786 |
 
 The recorded-motion references at the same 2 SD tolerance are 0.252 m/s near-ground support speed, 2.287 m root travel, 0.261 m/s root-relative joint speed and 1.210 m/s airborne foot speed. Raw weights are not a physical improvement over EMA in absolute sticking: raw contact-conditioned support speed is about 0.38–0.50 m/s versus about 0.286–0.291 m/s for EMA. Raw has substantially more motion and lower near-ground coverage, so its reduced compliance cannot be attributed to an across-the-board loss of movement. It also has higher near-ground jitter and penetration, and its lower contact coverage leaves open how much is airborne execution versus missing support.
 
