@@ -24,6 +24,8 @@ def main():
     ap.add_argument('--checkpoint', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--motion-out', type=Path)
+    ap.add_argument('--contact-plan-states', type=Path,
+                    help='optional saved [256,2,196] schedules; prior sampling still runs to preserve its RNG consumption')
     ap.add_argument('--seed', type=int, default=58021)
     ap.add_argument('--device', default='cuda:0')
     a = ap.parse_args()
@@ -62,6 +64,22 @@ def main():
     prior.load_state_dict(torch.load('/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt',
                                      map_location='cpu', weights_only=True)['state_dict'], strict=True)
     prior.to(device).eval()
+    if a.contact_plan_states:
+        with np.load(a.contact_plan_states, allow_pickle=False) as plans_file:
+            contact_plan_states = np.asarray(plans_file['states'], dtype=np.int64)
+        if contact_plan_states.shape != (256, 2, 196):
+            raise ValueError(f'expected [256,2,196] contact states, got {contact_plan_states.shape}')
+        original_sample_prior = prior.sample_prior
+        batch_offset = [0]
+        def sample_prior_with_saved_states(text, lengths, frames):
+            geometry, _ = original_sample_prior(text, lengths, frames)
+            start, stop = batch_offset[0], batch_offset[0] + len(lengths)
+            states = contact_plan_states[start:stop, :, :frames]
+            if len(states) != len(lengths):
+                raise RuntimeError('contact-plan panel exhausted before evaluation completed')
+            batch_offset[0] = stop
+            return geometry, torch.as_tensor(states, device=text.device, dtype=torch.long)
+        prior.sample_prior = sample_prior_with_saved_states
     model = MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width, cond_mode='text',
                                           temporal_stride=ae.temporal_stride, contact_model=ContactModel())
     ck = torch.load(a.checkpoint, map_location='cpu', weights_only=False)
@@ -109,6 +127,8 @@ def main():
             raise RuntimeError(f'expected the fixed 256-motion panel, captured {len(panel["world"])}')
         np.savez_compressed(a.motion_out, **panel)
         out['motion_panel'] = str(a.motion_out)
+    if a.contact_plan_states and batch_offset[0] != 256:
+        raise RuntimeError(f'contact-plan panel consumed {batch_offset[0]} of 256 rows')
     a.out.write_text(json.dumps(out, indent=2) + '\n')
     print(json.dumps(out, indent=2))
 
