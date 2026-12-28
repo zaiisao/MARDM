@@ -355,7 +355,7 @@ def main():
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
     order=None;epoch=0;offset=0;start=0;t0=time.time()
     if a.resume:
-        ck=torch.load(a.resume,map_location='cpu',weights_only=False,mmap=True)
+        ck=torch.load(str(a.resume),map_location='cpu',weights_only=False,mmap=True)
         for module,key in ((model,'mardm'),(ema,'ema_mardm')):
             missing,unexpected=module.load_state_dict(ck[key],strict=False)
             assert not unexpected and all(n.startswith('clip_model.') for n in missing)
