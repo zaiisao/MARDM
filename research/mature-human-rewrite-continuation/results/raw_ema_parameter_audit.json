@@ -1,0 +1,1467 @@
+{
+  "steps": [
+    0,
+    100,
+    500,
+    1000,
+    2000
+  ],
+  "checkpoint_sha256": {
+    "A:0": "b4e788eeb4b77e0ab762a84bb389fec0c5418ed560064fe05b5d270f133301c8",
+    "A:100": "daa3f5f1fc8c1a61c25e557ac097b44f55ef629ce51f28135cfede350537f5ad",
+    "A:500": "9e8974ed4efabcaab595e2612778c744e01c73c9a5d867390ec29a23812c4700",
+    "A:1000": "5975bf63e51db31c04f542d6cee15c786d5cd7af3ed037ea9eb918615eafc595",
+    "A:2000": "f11d3662950d3d0b7d46832703613482088c9aa3c8b4215d90525b9bbe01f47a",
+    "B:0": "46fdb3494a5b8468804c2ac00e0ecc2aaf66d5ca20a2351394bea94509d948f6",
+    "B:100": "61f3bdee6454e6e69221311b0cdd2903cbacfb60e30f03567694ff760d13bf30",
+    "B:500": "12ca92bfb0441472a5178a662d74b82341f927932f16bf20cb50c40a531e82c0",
+    "B:1000": "5d17c61563592c47a3b1f7e8df44cbc20662779ddd9a3c8696040e6d90a6102e",
+    "B:2000": "e840c62017b2020bf8b07ba62d844cbbde80178fb02f87cf76f98426c8927fa8"
+  },
+  "columns": {
+    "contact_state_columns_0_55": "2 feet x 4 frame slots x 7 states",
+    "geometry_columns_56_67": "2 feet x 6 geometry values"
+  },
+  "rows": [
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "ema": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "raw_to_ema_norm_ratio": null,
+      "raw_to_ema_cosine": null,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "ema": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "raw_to_ema_norm_ratio": null,
+      "raw_to_ema_cosine": null,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "ema": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "raw_to_ema_norm_ratio": null,
+      "raw_to_ema_cosine": null,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.578582763671875,
+        "rms": 0.026265915483236313
+      },
+      "ema": {
+        "frobenius_norm": 35.578582763671875,
+        "rms": 0.026265915483236313
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 13.94052791595459,
+        "rms": 0.020582212135195732
+      },
+      "ema": {
+        "frobenius_norm": 13.94052791595459,
+        "rms": 0.020582212135195732
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.11708068847656,
+        "rms": 0.07111480832099915
+      },
+      "ema": {
+        "frobenius_norm": 68.11708068847656,
+        "rms": 0.07111480832099915
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.70600128173828,
+        "rms": 0.04336579516530037
+      },
+      "ema": {
+        "frobenius_norm": 77.70600128173828,
+        "rms": 0.04336579516530037
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 0,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 7.947237491607666,
+        "rms": 0.008296980522572994
+      },
+      "ema": {
+        "frobenius_norm": 7.947237491607666,
+        "rms": 0.008296980522572994
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.02669980376958847,
+        "rms": 7.648653263458982e-05
+      },
+      "ema": {
+        "frobenius_norm": 9.781255357665941e-05,
+        "rms": 2.8020193099109747e-07
+      },
+      "raw_to_ema_norm_ratio": 272.96909029844335,
+      "raw_to_ema_cosine": 0.9281489849090576,
+      "raw_displacement_from_init": 0.02669980376958847,
+      "ema_displacement_from_init": 9.781255357665941e-05
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.02472054958343506,
+        "rms": 7.803607149980962e-05
+      },
+      "ema": {
+        "frobenius_norm": 8.953629730967805e-05,
+        "rms": 2.826416221068939e-07
+      },
+      "raw_to_ema_norm_ratio": 276.0952856687206,
+      "raw_to_ema_cosine": 0.9312103390693665,
+      "raw_displacement_from_init": 0.02472054958343506,
+      "ema_displacement_from_init": 8.953629730967805e-05
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.01008832547813654,
+        "rms": 6.879540887894109e-05
+      },
+      "ema": {
+        "frobenius_norm": 3.9376976928906515e-05,
+        "rms": 2.6852379164665763e-07
+      },
+      "raw_to_ema_norm_ratio": 256.19857756857743,
+      "raw_to_ema_cosine": 0.9132913947105408,
+      "raw_displacement_from_init": 0.01008832547813654,
+      "ema_displacement_from_init": 3.9376976928906515e-05
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.572975158691406,
+        "rms": 0.026261793449521065
+      },
+      "ema": {
+        "frobenius_norm": 35.5785026550293,
+        "rms": 0.026265857741236687
+      },
+      "raw_to_ema_norm_ratio": 0.9998446394332138,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0797516405582428,
+      "ema_displacement_from_init": 0.0003071204118896276
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 13.943686485290527,
+        "rms": 0.02058686502277851
+      },
+      "ema": {
+        "frobenius_norm": 13.94052791595459,
+        "rms": 0.020582208409905434
+      },
+      "raw_to_ema_norm_ratio": 1.000226574585624,
+      "raw_to_ema_cosine": 0.9999848008155823,
+      "raw_displacement_from_init": 0.0948665589094162,
+      "ema_displacement_from_init": 0.00034189000143669546
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.12051391601562,
+        "rms": 0.07111834734678268
+      },
+      "ema": {
+        "frobenius_norm": 68.11699676513672,
+        "rms": 0.07111470401287079
+      },
+      "raw_to_ema_norm_ratio": 1.0000516339687,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.051043834537267685,
+      "ema_displacement_from_init": 0.00026895388145931065
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.70530700683594,
+        "rms": 0.04336540028452873
+      },
+      "ema": {
+        "frobenius_norm": 77.70587921142578,
+        "rms": 0.0433657206594944
+      },
+      "raw_to_ema_norm_ratio": 0.9999926362767444,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.09446052461862564,
+      "ema_displacement_from_init": 0.0004423137870617211
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 7.9480695724487305,
+        "rms": 0.008297854103147984
+      },
+      "ema": {
+        "frobenius_norm": 7.947227954864502,
+        "rms": 0.008296969346702099
+      },
+      "raw_to_ema_norm_ratio": 1.0001059007730757,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.04863344132900238,
+      "ema_displacement_from_init": 0.00016651517944410443
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.33166027069091797,
+        "rms": 0.0009501011809334159
+      },
+      "ema": {
+        "frobenius_norm": 0.006162152159959078,
+        "rms": 1.7652624592301436e-05
+      },
+      "raw_to_ema_norm_ratio": 53.82214883397499,
+      "raw_to_ema_cosine": 0.9406533241271973,
+      "raw_displacement_from_init": 0.33166027069091797,
+      "ema_displacement_from_init": 0.006162152159959078
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.3230782747268677,
+        "rms": 0.001019870163872838
+      },
+      "ema": {
+        "frobenius_norm": 0.005950900726020336,
+        "rms": 1.8785378415486775e-05
+      },
+      "raw_to_ema_norm_ratio": 54.290651046186454,
+      "raw_to_ema_cosine": 0.9426430463790894,
+      "raw_displacement_from_init": 0.3230782747268677,
+      "ema_displacement_from_init": 0.005950900726020336
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.074958935379982,
+        "rms": 0.0005111679784022272
+      },
+      "ema": {
+        "frobenius_norm": 0.001599661074578762,
+        "rms": 1.0908584954449907e-05
+      },
+      "raw_to_ema_norm_ratio": 46.859260734165765,
+      "raw_to_ema_cosine": 0.91836017370224,
+      "raw_displacement_from_init": 0.074958935379982,
+      "ema_displacement_from_init": 0.001599661074578762
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.54154586791992,
+        "rms": 0.026238614693284035
+      },
+      "ema": {
+        "frobenius_norm": 35.57720184326172,
+        "rms": 0.026264911517500877
+      },
+      "raw_to_ema_norm_ratio": 0.9989977858433363,
+      "raw_to_ema_cosine": 0.9998571276664734,
+      "raw_displacement_from_init": 0.8082626461982727,
+      "ema_displacement_from_init": 0.014467582106590271
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 13.953041076660156,
+        "rms": 0.02060067281126976
+      },
+      "ema": {
+        "frobenius_norm": 13.940564155578613,
+        "rms": 0.020582256838679314
+      },
+      "raw_to_ema_norm_ratio": 1.0008950083326829,
+      "raw_to_ema_cosine": 0.9991031885147095,
+      "raw_displacement_from_init": 0.6054331064224243,
+      "ema_displacement_from_init": 0.014197862707078457
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.20723724365234,
+        "rms": 0.07120877504348755
+      },
+      "ema": {
+        "frobenius_norm": 68.11797332763672,
+        "rms": 0.07111572474241257
+      },
+      "raw_to_ema_norm_ratio": 1.0013104311777785,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.5201973915100098,
+      "ema_displacement_from_init": 0.008907625451683998
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.69561004638672,
+        "rms": 0.04336005821824074
+      },
+      "ema": {
+        "frobenius_norm": 77.70513153076172,
+        "rms": 0.04336528480052948
+      },
+      "raw_to_ema_norm_ratio": 0.999877466466018,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.80433189868927,
+      "ema_displacement_from_init": 0.014594447799026966
+    },
+    {
+      "arm": "A",
+      "step": 500,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 7.9665846824646,
+        "rms": 0.008317172527313232
+      },
+      "ema": {
+        "frobenius_norm": 7.947370529174805,
+        "rms": 0.008297111839056015
+      },
+      "raw_to_ema_norm_ratio": 1.0024176742759456,
+      "raw_to_ema_cosine": 0.9988623857498169,
+      "raw_displacement_from_init": 0.39114630222320557,
+      "ema_displacement_from_init": 0.006824140902608633
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.9668301343917847,
+        "rms": 0.0027696636971086264
+      },
+      "ema": {
+        "frobenius_norm": 0.034892503172159195,
+        "rms": 9.995599248213693e-05
+      },
+      "raw_to_ema_norm_ratio": 27.70882127950111,
+      "raw_to_ema_cosine": 0.9492876529693604,
+      "raw_displacement_from_init": 0.9668301343917847,
+      "ema_displacement_from_init": 0.034892503172159195
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.9417645931243896,
+        "rms": 0.0029728941153734922
+      },
+      "ema": {
+        "frobenius_norm": 0.03404678776860237,
+        "rms": 0.00010747645137598738
+      },
+      "raw_to_ema_norm_ratio": 27.660894164966603,
+      "raw_to_ema_cosine": 0.9499074816703796,
+      "raw_displacement_from_init": 0.9417645931243896,
+      "ema_displacement_from_init": 0.03404678776860237
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.2187255322933197,
+        "rms": 0.0014915571082383394
+      },
+      "ema": {
+        "frobenius_norm": 0.00763561949133873,
+        "rms": 5.206968489801511e-05
+      },
+      "raw_to_ema_norm_ratio": 28.645420655314926,
+      "raw_to_ema_cosine": 0.9379351735115051,
+      "raw_displacement_from_init": 0.2187255322933197,
+      "ema_displacement_from_init": 0.00763561949133873
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.57899475097656,
+        "rms": 0.02626633085310459
+      },
+      "ema": {
+        "frobenius_norm": 35.57420349121094,
+        "rms": 0.02626267820596695
+      },
+      "raw_to_ema_norm_ratio": 1.0001346835430007,
+      "raw_to_ema_cosine": 0.9984309077262878,
+      "raw_displacement_from_init": 2.120952606201172,
+      "ema_displacement_from_init": 0.0724283903837204
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 14.042338371276855,
+        "rms": 0.02073250710964203
+      },
+      "ema": {
+        "frobenius_norm": 13.940176963806152,
+        "rms": 0.0205816812813282
+      },
+      "raw_to_ema_norm_ratio": 1.0073285588652103,
+      "raw_to_ema_cosine": 0.9918596744537354,
+      "raw_displacement_from_init": 1.842052698135376,
+      "ema_displacement_from_init": 0.06209143251180649
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.50796508789062,
+        "rms": 0.07152287662029266
+      },
+      "ema": {
+        "frobenius_norm": 68.12798309326172,
+        "rms": 0.07112610340118408
+      },
+      "raw_to_ema_norm_ratio": 1.00557747312303,
+      "raw_to_ema_cosine": 0.9998146295547485,
+      "raw_displacement_from_init": 1.5314949750900269,
+      "ema_displacement_from_init": 0.05178335681557655
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.7034912109375,
+        "rms": 0.04336431622505188
+      },
+      "ema": {
+        "frobenius_norm": 77.7032699584961,
+        "rms": 0.0433642715215683
+      },
+      "raw_to_ema_norm_ratio": 1.0000028474019371,
+      "raw_to_ema_cosine": 0.9997597932815552,
+      "raw_displacement_from_init": 2.1998562812805176,
+      "ema_displacement_from_init": 0.0719803124666214
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 8.033341407775879,
+        "rms": 0.00838685967028141
+      },
+      "ema": {
+        "frobenius_norm": 7.948266983032227,
+        "rms": 0.008298051543533802
+      },
+      "raw_to_ema_norm_ratio": 1.0107035187576445,
+      "raw_to_ema_cosine": 0.9937125444412231,
+      "raw_displacement_from_init": 0.929641842842102,
+      "ema_displacement_from_init": 0.03283160552382469
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 2.5859375,
+        "rms": 0.007407892029732466
+      },
+      "ema": {
+        "frobenius_norm": 0.19142499566078186,
+        "rms": 0.0005483725690282881
+      },
+      "raw_to_ema_norm_ratio": 13.508881068919848,
+      "raw_to_ema_cosine": 0.95602947473526,
+      "raw_displacement_from_init": 2.5859375,
+      "ema_displacement_from_init": 0.19142499566078186
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 2.48447585105896,
+        "rms": 0.007842810824513435
+      },
+      "ema": {
+        "frobenius_norm": 0.18516671657562256,
+        "rms": 0.000584521098062396
+      },
+      "raw_to_ema_norm_ratio": 13.417507730360892,
+      "raw_to_ema_cosine": 0.9549139738082886,
+      "raw_displacement_from_init": 2.48447585105896,
+      "ema_displacement_from_init": 0.18516671657562256
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.717255175113678,
+        "rms": 0.00489118741825223
+      },
+      "ema": {
+        "frobenius_norm": 0.048547498881816864,
+        "rms": 0.0003310604952275753
+      },
+      "raw_to_ema_norm_ratio": 14.774297165333909,
+      "raw_to_ema_cosine": 0.9748805165290833,
+      "raw_displacement_from_init": 0.717255175113678,
+      "ema_displacement_from_init": 0.048547498881816864
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 36.0897331237793,
+        "rms": 0.02664344757795334
+      },
+      "ema": {
+        "frobenius_norm": 35.57529830932617,
+        "rms": 0.026263520121574402
+      },
+      "raw_to_ema_norm_ratio": 1.0144604497755754,
+      "raw_to_ema_cosine": 0.9902172684669495,
+      "raw_displacement_from_init": 5.355857849121094,
+      "ema_displacement_from_init": 0.3546797037124634
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 14.276169776916504,
+        "rms": 0.021077733486890793
+      },
+      "ema": {
+        "frobenius_norm": 13.937569618225098,
+        "rms": 0.020577840507030487
+      },
+      "raw_to_ema_norm_ratio": 1.0242940604399668,
+      "raw_to_ema_cosine": 0.9756779670715332,
+      "raw_displacement_from_init": 3.4040329456329346,
+      "ema_displacement_from_init": 0.3048093616962433
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 69.79339599609375,
+        "rms": 0.07286486029624939
+      },
+      "ema": {
+        "frobenius_norm": 68.21222686767578,
+        "rms": 0.07121402025222778
+      },
+      "raw_to_ema_norm_ratio": 1.0231801423443523,
+      "raw_to_ema_cosine": 0.9981418251991272,
+      "raw_displacement_from_init": 4.825976848602295,
+      "ema_displacement_from_init": 0.31799986958503723
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.96632385253906,
+        "rms": 0.04351099580526352
+      },
+      "ema": {
+        "frobenius_norm": 77.7000732421875,
+        "rms": 0.04336251690983772
+      },
+      "raw_to_ema_norm_ratio": 1.0034266455518217,
+      "raw_to_ema_cosine": 0.997138261795044,
+      "raw_displacement_from_init": 6.35533332824707,
+      "ema_displacement_from_init": 0.3911152184009552
+    },
+    {
+      "arm": "A",
+      "step": 2000,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 8.49445629119873,
+        "rms": 0.008868259377777576
+      },
+      "ema": {
+        "frobenius_norm": 7.960470676422119,
+        "rms": 0.008310796692967415
+      },
+      "raw_to_ema_norm_ratio": 1.0670796535132285,
+      "raw_to_ema_cosine": 0.9694372415542603,
+      "raw_displacement_from_init": 2.231128215789795,
+      "ema_displacement_from_init": 0.15379203855991364
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "ema": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "raw_to_ema_norm_ratio": null,
+      "raw_to_ema_cosine": null,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "ema": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "raw_to_ema_norm_ratio": null,
+      "raw_to_ema_cosine": null,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "ema": {
+        "frobenius_norm": 0.0,
+        "rms": 0.0
+      },
+      "raw_to_ema_norm_ratio": null,
+      "raw_to_ema_cosine": null,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.578582763671875,
+        "rms": 0.026265915483236313
+      },
+      "ema": {
+        "frobenius_norm": 35.578582763671875,
+        "rms": 0.026265915483236313
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 13.94052791595459,
+        "rms": 0.020582212135195732
+      },
+      "ema": {
+        "frobenius_norm": 13.94052791595459,
+        "rms": 0.020582212135195732
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.11708068847656,
+        "rms": 0.07111480832099915
+      },
+      "ema": {
+        "frobenius_norm": 68.11708068847656,
+        "rms": 0.07111480832099915
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.70600128173828,
+        "rms": 0.04336579516530037
+      },
+      "ema": {
+        "frobenius_norm": 77.70600128173828,
+        "rms": 0.04336579516530037
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 7.947237491607666,
+        "rms": 0.008296980522572994
+      },
+      "ema": {
+        "frobenius_norm": 7.947237491607666,
+        "rms": 0.008296980522572994
+      },
+      "raw_to_ema_norm_ratio": 1.0,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.0,
+      "ema_displacement_from_init": 0.0
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.02691841684281826,
+        "rms": 7.711278885835782e-05
+      },
+      "ema": {
+        "frobenius_norm": 9.869872883427888e-05,
+        "rms": 2.8274092755964375e-07
+      },
+      "raw_to_ema_norm_ratio": 272.73316648298385,
+      "raw_to_ema_cosine": 0.9291175007820129,
+      "raw_displacement_from_init": 0.02691841684281826,
+      "ema_displacement_from_init": 9.869872883427888e-05
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.02493923343718052,
+        "rms": 7.87263925303705e-05
+      },
+      "ema": {
+        "frobenius_norm": 9.031633817357942e-05,
+        "rms": 2.851040505902347e-07
+      },
+      "raw_to_ema_norm_ratio": 276.1320259602386,
+      "raw_to_ema_cosine": 0.9322629570960999,
+      "raw_displacement_from_init": 0.02493923343718052,
+      "ema_displacement_from_init": 9.031633817357942e-05
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.010130959562957287,
+        "rms": 6.908613431733102e-05
+      },
+      "ema": {
+        "frobenius_norm": 3.980478140874766e-05,
+        "rms": 2.71441109589432e-07
+      },
+      "raw_to_ema_norm_ratio": 254.516146161548,
+      "raw_to_ema_cosine": 0.9141581058502197,
+      "raw_displacement_from_init": 0.010130959562957287,
+      "ema_displacement_from_init": 3.980478140874766e-05
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.57296371459961,
+        "rms": 0.02626178227365017
+      },
+      "ema": {
+        "frobenius_norm": 35.5785026550293,
+        "rms": 0.026265857741236687
+      },
+      "raw_to_ema_norm_ratio": 0.9998443177757256,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.07980751991271973,
+      "ema_displacement_from_init": 0.000307437963783741
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 13.943838119506836,
+        "rms": 0.020587073639035225
+      },
+      "ema": {
+        "frobenius_norm": 13.94052791595459,
+        "rms": 0.020582208409905434
+      },
+      "raw_to_ema_norm_ratio": 1.0002374518075787,
+      "raw_to_ema_cosine": 0.9999839067459106,
+      "raw_displacement_from_init": 0.0948200523853302,
+      "ema_displacement_from_init": 0.0003441077715251595
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.12051391601562,
+        "rms": 0.07111833989620209
+      },
+      "ema": {
+        "frobenius_norm": 68.11699676513672,
+        "rms": 0.07111470401287079
+      },
+      "raw_to_ema_norm_ratio": 1.0000516339687,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.051053017377853394,
+      "ema_displacement_from_init": 0.0002689794928301126
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.70531463623047,
+        "rms": 0.043365396559238434
+      },
+      "ema": {
+        "frobenius_norm": 77.70587921142578,
+        "rms": 0.0433657243847847
+      },
+      "raw_to_ema_norm_ratio": 0.9999927344597211,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.09455607831478119,
+      "ema_displacement_from_init": 0.00044260514550842345
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 7.948060512542725,
+        "rms": 0.008297841064631939
+      },
+      "ema": {
+        "frobenius_norm": 7.947227954864502,
+        "rms": 0.008296969346702099
+      },
+      "raw_to_ema_norm_ratio": 1.0001047607647535,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.04864165186882019,
+      "ema_displacement_from_init": 0.00016654844512231648
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.3395945429801941,
+        "rms": 0.0009728315053507686
+      },
+      "ema": {
+        "frobenius_norm": 0.006292843725532293,
+        "rms": 1.8026998077402823e-05
+      },
+      "raw_to_ema_norm_ratio": 53.965195671765834,
+      "raw_to_ema_cosine": 0.9430314302444458,
+      "raw_displacement_from_init": 0.3395945429801941,
+      "ema_displacement_from_init": 0.006292843725532293
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.3313436210155487,
+        "rms": 0.0010459619807079434
+      },
+      "ema": {
+        "frobenius_norm": 0.006087866146117449,
+        "rms": 1.9217730368836783e-05
+      },
+      "raw_to_ema_norm_ratio": 54.42688999114475,
+      "raw_to_ema_cosine": 0.9451904296875,
+      "raw_displacement_from_init": 0.3313436210155487,
+      "ema_displacement_from_init": 0.006087866146117449
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.07440374791622162,
+        "rms": 0.0005073820357210934
+      },
+      "ema": {
+        "frobenius_norm": 0.0015930356457829475,
+        "rms": 1.0863391253224108e-05
+      },
+      "raw_to_ema_norm_ratio": 46.70563908170024,
+      "raw_to_ema_cosine": 0.9167283177375793,
+      "raw_displacement_from_init": 0.07440374791622162,
+      "ema_displacement_from_init": 0.0015930356457829475
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.54145812988281,
+        "rms": 0.02623855322599411
+      },
+      "ema": {
+        "frobenius_norm": 35.57720184326172,
+        "rms": 0.026264909654855728
+      },
+      "raw_to_ema_norm_ratio": 0.9989953197124277,
+      "raw_to_ema_cosine": 0.9998574256896973,
+      "raw_displacement_from_init": 0.8085493445396423,
+      "ema_displacement_from_init": 0.014476893469691277
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 13.952635765075684,
+        "rms": 0.02060008980333805
+      },
+      "ema": {
+        "frobenius_norm": 13.940557479858398,
+        "rms": 0.020582260563969612
+      },
+      "raw_to_ema_norm_ratio": 1.0008664133579117,
+      "raw_to_ema_cosine": 0.9991156458854675,
+      "raw_displacement_from_init": 0.6015892624855042,
+      "ema_displacement_from_init": 0.014087039045989513
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.20724487304688,
+        "rms": 0.07120878994464874
+      },
+      "ema": {
+        "frobenius_norm": 68.11796569824219,
+        "rms": 0.07111573219299316
+      },
+      "raw_to_ema_norm_ratio": 1.001310655329905,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.5202170014381409,
+      "ema_displacement_from_init": 0.008908749558031559
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.69559478759766,
+        "rms": 0.043360088020563126
+      },
+      "ema": {
+        "frobenius_norm": 77.70512390136719,
+        "rms": 0.04336528480052948
+      },
+      "raw_to_ema_norm_ratio": 0.9998773682700561,
+      "raw_to_ema_cosine": 1.0,
+      "raw_displacement_from_init": 0.80461186170578,
+      "ema_displacement_from_init": 0.01460867840796709
+    },
+    {
+      "arm": "B",
+      "step": 500,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 7.966563701629639,
+        "rms": 0.00831715390086174
+      },
+      "ema": {
+        "frobenius_norm": 7.947370529174805,
+        "rms": 0.00829711090773344
+      },
+      "raw_to_ema_norm_ratio": 1.002415034304035,
+      "raw_to_ema_cosine": 0.9988623261451721,
+      "raw_displacement_from_init": 0.39121881127357483,
+      "ema_displacement_from_init": 0.006826272699981928
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 0.9964694380760193,
+        "rms": 0.0028545702807605267
+      },
+      "ema": {
+        "frobenius_norm": 0.035938993096351624,
+        "rms": 0.00010295391984982416
+      },
+      "raw_to_ema_norm_ratio": 27.726693271692596,
+      "raw_to_ema_cosine": 0.9519607424736023,
+      "raw_displacement_from_init": 0.9964694380760193,
+      "ema_displacement_from_init": 0.035938993096351624
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 0.9723836779594421,
+        "rms": 0.003069551195949316
+      },
+      "ema": {
+        "frobenius_norm": 0.03513452038168907,
+        "rms": 0.00011091018677689135
+      },
+      "raw_to_ema_norm_ratio": 27.676019692194682,
+      "raw_to_ema_cosine": 0.9527590274810791,
+      "raw_displacement_from_init": 0.9723836779594421,
+      "ema_displacement_from_init": 0.03513452038168907
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.21776427328586578,
+        "rms": 0.0014850023435428739
+      },
+      "ema": {
+        "frobenius_norm": 0.007561529986560345,
+        "rms": 5.156443876330741e-05
+      },
+      "raw_to_ema_norm_ratio": 28.79896974195884,
+      "raw_to_ema_cosine": 0.9361152648925781,
+      "raw_displacement_from_init": 0.21776427328586578,
+      "ema_displacement_from_init": 0.007561529986560345
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 35.57908630371094,
+        "rms": 0.0262664295732975
+      },
+      "ema": {
+        "frobenius_norm": 35.57421112060547,
+        "rms": 0.02626267448067665
+      },
+      "raw_to_ema_norm_ratio": 1.000137042620255,
+      "raw_to_ema_cosine": 0.9984301924705505,
+      "raw_displacement_from_init": 2.121936798095703,
+      "ema_displacement_from_init": 0.07245391607284546
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 14.04288101196289,
+        "rms": 0.020733317360281944
+      },
+      "ema": {
+        "frobenius_norm": 13.940166473388672,
+        "rms": 0.02058166079223156
+      },
+      "raw_to_ema_norm_ratio": 1.0073682433255224,
+      "raw_to_ema_cosine": 0.9918059706687927,
+      "raw_displacement_from_init": 1.84781813621521,
+      "ema_displacement_from_init": 0.06194167584180832
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 68.50789642333984,
+        "rms": 0.07152280956506729
+      },
+      "ema": {
+        "frobenius_norm": 68.12798309326172,
+        "rms": 0.07112610340118408
+      },
+      "raw_to_ema_norm_ratio": 1.005576465247152,
+      "raw_to_ema_cosine": 0.9998148083686829,
+      "raw_displacement_from_init": 1.5312038660049438,
+      "ema_displacement_from_init": 0.051780588924884796
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.70348358154297,
+        "rms": 0.04336431249976158
+      },
+      "ema": {
+        "frobenius_norm": 77.70328521728516,
+        "rms": 0.0433642752468586
+      },
+      "raw_to_ema_norm_ratio": 1.0000025528426149,
+      "raw_to_ema_cosine": 0.9997594356536865,
+      "raw_displacement_from_init": 2.200618028640747,
+      "ema_displacement_from_init": 0.0720178559422493
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 8.033173561096191,
+        "rms": 0.008386681787669659
+      },
+      "ema": {
+        "frobenius_norm": 7.948263168334961,
+        "rms": 0.008298048749566078
+      },
+      "raw_to_ema_norm_ratio": 1.0106828864322843,
+      "raw_to_ema_cosine": 0.9937103390693665,
+      "raw_displacement_from_init": 0.9297493696212769,
+      "ema_displacement_from_init": 0.032837167382240295
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "physical_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 2.6790411472320557,
+        "rms": 0.0076746148988604546
+      },
+      "ema": {
+        "frobenius_norm": 0.1986715942621231,
+        "rms": 0.0005691316328011453
+      },
+      "raw_to_ema_norm_ratio": 13.484771978511358,
+      "raw_to_ema_cosine": 0.9572222232818604,
+      "raw_displacement_from_init": 2.6790411472320557,
+      "ema_displacement_from_init": 0.1986715942621231
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "physical_embed.weight",
+      "group": "contact_state_columns_0_55",
+      "raw": {
+        "frobenius_norm": 2.5751612186431885,
+        "rms": 0.00812908448278904
+      },
+      "ema": {
+        "frobenius_norm": 0.1925729513168335,
+        "rms": 0.0006079002632759511
+      },
+      "raw_to_ema_norm_ratio": 13.372393168583507,
+      "raw_to_ema_cosine": 0.9565049409866333,
+      "raw_displacement_from_init": 2.5751612186431885,
+      "ema_displacement_from_init": 0.1925729513168335
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "physical_embed.weight",
+      "group": "geometry_columns_56_67",
+      "raw": {
+        "frobenius_norm": 0.7387965321540833,
+        "rms": 0.005038084462285042
+      },
+      "ema": {
+        "frobenius_norm": 0.0488479919731617,
+        "rms": 0.00033310946309939027
+      },
+      "raw_to_ema_norm_ratio": 15.124399229347983,
+      "raw_to_ema_cosine": 0.9738234877586365,
+      "raw_displacement_from_init": 0.7387965321540833,
+      "ema_displacement_from_init": 0.0488479919731617
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "cond_embed.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 36.13838577270508,
+        "rms": 0.02667936123907566
+      },
+      "ema": {
+        "frobenius_norm": 35.57578659057617,
+        "rms": 0.02626391313970089
+      },
+      "raw_to_ema_norm_ratio": 1.0158141038061528,
+      "raw_to_ema_cosine": 0.989680826663971,
+      "raw_displacement_from_init": 5.496311187744141,
+      "ema_displacement_from_init": 0.3554845452308655
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "time_embed.first.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 14.273828506469727,
+        "rms": 0.021074289456009865
+      },
+      "ema": {
+        "frobenius_norm": 13.937501907348633,
+        "rms": 0.020577749237418175
+      },
+      "raw_to_ema_norm_ratio": 1.024131053136844,
+      "raw_to_ema_cosine": 0.9763753414154053,
+      "raw_displacement_from_init": 3.3555874824523926,
+      "ema_displacement_from_init": 0.3051489293575287
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "input_proj.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 69.81405639648438,
+        "rms": 0.07288633286952972
+      },
+      "ema": {
+        "frobenius_norm": 68.21282958984375,
+        "rms": 0.07121462374925613
+      },
+      "raw_to_ema_norm_ratio": 1.0234739830654824,
+      "raw_to_ema_cosine": 0.9980846047401428,
+      "raw_displacement_from_init": 4.891930103302002,
+      "ema_displacement_from_init": 0.3187445104122162
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "res_block_0.mlp_0.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 77.96588134765625,
+        "rms": 0.04351097717881203
+      },
+      "ema": {
+        "frobenius_norm": 77.69988250732422,
+        "rms": 0.04336242377758026
+      },
+      "raw_to_ema_norm_ratio": 1.0034234136751359,
+      "raw_to_ema_cosine": 0.9970073103904724,
+      "raw_displacement_from_init": 6.4897894859313965,
+      "ema_displacement_from_init": 0.39216798543930054
+    },
+    {
+      "arm": "B",
+      "step": 2000,
+      "parameter": "final_layer.linear.weight",
+      "group": "all",
+      "raw": {
+        "frobenius_norm": 8.52566146850586,
+        "rms": 0.008900844492018223
+      },
+      "ema": {
+        "frobenius_norm": 7.96091890335083,
+        "rms": 0.008311263285577297
+      },
+      "raw_to_ema_norm_ratio": 1.0709393691873088,
+      "raw_to_ema_cosine": 0.9690556526184082,
+      "raw_displacement_from_init": 2.255199670791626,
+      "ema_displacement_from_init": 0.15383626520633698
+    }
+  ]
+}
