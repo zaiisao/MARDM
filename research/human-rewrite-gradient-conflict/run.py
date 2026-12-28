@@ -5,12 +5,18 @@ import numpy as np
 import torch
 from torch.utils.data._utils.collate import default_collate
 from models.AE import AE_models
-from models.MARDM import MARDM_models
+from models.MARDM import MARDM_models, cosine_schedule
 from models.foot_contact import ContactModel
 from models.physical_likelihood import physical_nll
 from utils.datasets import Text2MotionDataset
 from utils.motion_process import recover_from_ric
 from utils.train_utils import update_ema
+
+# Reuse the already parity-checked native DDPM unroll and nested-mask trimming.
+DIFFGEN=Path(__file__).resolve().parents[1]/'mar-differentiable-feasibility'
+import sys
+sys.path.insert(0,str(DIFFGEN))
+from mar_probe import differentiable_rollout
 
 DATA=Path('/tmp/physmard-gradient-audit/data/HumanML3D')
 NORMALIZER=Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
@@ -18,6 +24,7 @@ AE='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar'
 POST='/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt'
 PRIOR='/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt'
 STEPS=(100,500,1000,1500,2000)
+C_STEPS=(10,25,50,100)
 PROMPTS=['a person walks forward','a person runs forward','a person walks in a circle',
          'a person stands and waves their arms','a person jumps in place',
          'a person dances and steps side to side','a person walks backwards',
@@ -108,7 +115,7 @@ def batch_at(ds,indices,random_seed,device):
     h.update(lengths.numpy().tobytes());h.update(json.dumps(captions).encode())
     return captions,motion.float().to(device),lengths.long().to(device),h.hexdigest()
 
-def objective(model,ae,post,batch,mean,std,c,random_seed):
+def objective(model,ae,post,batch,mean,std,c,random_seed,generated=False):
     captions,motion,lens,_=batch;device=motion.device
     seed(random_seed)
     b,f=motion.shape[:2]
@@ -125,6 +132,10 @@ def objective(model,ae,post,batch,mean,std,c,random_seed):
             lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
         geom=geom.reshape(b,12);states=states.reshape(b,2,f)
     recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,states,times,cond_vector=text)
+    if generated:
+        # C keeps the exact B reconstruction forward and posterior conditioning,
+        # but replaces B's intermediate-x0 physical evaluation below.
+        return recon,(text,geom,states),times
     r,_,l,d=pred.shape
     decoded=ae.decode(pred.reshape(r*b,l,d).transpose(1,2))
     variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=device,dtype=torch.float32))
@@ -139,6 +150,53 @@ def objective(model,ae,post,batch,mean,std,c,random_seed):
                 FAILURE_CAPTURE_DIR/'failure_forward_tensors.pt')
         raise
     return recon,terms,times
+
+def generated_physics(model,ae,post,batch,conditioning,mean,std,effective_variance,c_pidm,step,microbatch=8):
+    """C likelihood on a fully generated native DDPM motion, never GT tokens."""
+    _captions,motion,lengths,_=batch;device=motion.device
+    text,geometry,states=conditioning
+    b=len(lengths);k=min(int(microbatch),b)
+    # This local NumPy stream samples from the same 64-example reconstruction batch.
+    selected=np.random.default_rng(640000+step).choice(b,size=k,replace=False)
+    selected=torch.as_tensor(selected,device=device,dtype=torch.long)
+    lens=lengths[selected];latent_lens=lens//ae.temporal_stride
+    text=text[selected];geometry=geometry[selected];states=states[selected]
+    token_count=int(latent_lens.max().item())
+    pad=torch.arange(token_count,device=device)[None]>=latent_lens[:,None]
+    mask_generator=torch.Generator(device=device).manual_seed(650000+step)
+    priority=torch.rand((k,token_count),device=device,generator=mask_generator).masked_fill(pad,1e5)
+    ranks=priority.argsort(1).argsort(1)
+    schedule=torch.linspace(0,1,18,device=device)
+    counts=(cosine_schedule(schedule)[:,None]*latent_lens[None]).round().long().clamp_min(1)
+    masks=ranks[None]<counts[...,None]
+    was_training=model.training
+    model.eval()  # deployment CFG=1 behavior; eval mode remains differentiable
+    try:
+        z,rounds,token_predictions,network_calls=differentiable_rollout(
+            model,text,latent_lens,geometry,states,masks,
+            model.DiffMLPs.gen_diffusion,trim=True,use_checkpoint=True,
+            method='ddpm',seed=660000+step)
+        del rounds
+        decoded=ae.decode(z.transpose(1,2))
+        # The harmonic training variance preserves B's expected c/variance
+        # precision without changing B's c_PIDM or adopting unit variance.
+        terms=physical_nll(decoded,lens,mean,std,geometry,states,
+            post.observation_likelihood,torch.full((k,),effective_variance,device=device),c_pidm)
+    finally:
+        model.train(was_training);model.clip_model.eval()
+    return terms,selected.detach().cpu().tolist(),token_predictions,network_calls
+
+def selected_gradient_diagnostics(model,rec_grads,names):
+    named=dict(model.named_parameters());out={}
+    for name in names:
+        p=named[name];g0=rec_grads.get(name);gt=p.grad
+        if g0 is None or gt is None:
+            out[name]=dict(reconstruction_norm=None,physics_norm=None,cosine=None);continue
+        gp=gt.detach()-g0
+        n0=g0.norm();np_=gp.norm();den=(n0*np_).clamp_min(1e-12)
+        out[name]=dict(reconstruction_norm=float(n0),physics_norm=float(np_),
+                       cosine=float((g0*gp).sum()/den))
+    return out
 
 def grad_audit(model,ae,post,ds,mean,std,c,step,device):
     params=[p for p in model.parameters() if p.requires_grad]
@@ -230,10 +288,18 @@ def main():
     ap.add_argument('--c',type=float,required=True);ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--init-checkpoint',type=Path);ap.add_argument('--resume',type=Path)
     ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
+    ap.add_argument('--generated-physics',action='store_true',
+        help='Arm C: replace intermediate-x0 physics with the differentiable full DDPM generation objective')
+    ap.add_argument('--physics-microbatch',type=int,default=8)
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     global FAILURE_CAPTURE_DIR
     FAILURE_CAPTURE_DIR=a.out
     if a.init_checkpoint and a.resume:raise ValueError('--init-checkpoint and --resume are mutually exclusive')
+    if a.generated_physics and (a.init_checkpoint is not None or a.resume is None):
+        raise ValueError('Arm C requires --resume from the common update-0 A/B checkpoint')
+    if a.generated_physics and a.batch_size!=64:
+        raise ValueError('Arm C preserves the matched reconstruction batch size 64')
+    if not 1<=a.physics_microbatch<=a.batch_size:raise ValueError('invalid physics microbatch')
     device=torch.device(a.device);torch.cuda.set_device(device);torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False
     torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
@@ -257,16 +323,30 @@ def main():
     opt=torch.optim.AdamW(model.parameters(),lr=2e-5,betas=(.9,.99),weight_decay=0.)
     sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
     init_hash=digest_state(model)
+    train_variance=torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
+                                              dtype=torch.float64,device='cpu'))
+    expected_inverse_variance=float(train_variance.reciprocal().mean())
+    effective_variance=1.0/expected_inverse_variance
+    effective_precision=a.c*expected_inverse_variance if a.generated_physics else a.c
     source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip()
-    config=dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
+    config=dict(arm='C_fully_generated' if a.generated_physics else 'legacy_runner_arm',
+        c_pidm=a.c,generated_effective_precision=effective_precision,
+        b_training_timestep_count=model.DiffMLPs.train_diffusion.num_timesteps,
+        b_timestep_draw='uniform torch.randint; no physical importance weights',
+        expected_inverse_posterior_variance=expected_inverse_variance,
+        generated_effective_variance=effective_variance,physics_microbatch=a.physics_microbatch,
+        seed=3407,batch_size=a.batch_size,
         lr=2e-5,betas=[.9,.99],weight_decay=0.,warmup=0,ema=.999,clip_norm=1.0,
         init_sha256=init_hash,train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
         ae_sha256=sha256_file(AE),posterior_sha256=sha256_file(POST),prior_sha256=sha256_file(PRIOR),
         normalizer=str(NORMALIZER),mean_sha256=sha256_file(NORMALIZER/'Mean.npy'),
         std_sha256=sha256_file(NORMALIZER/'Std.npy'),initialization=init_info,
-        prior=PRIOR,device=str(device),steps=2000,checkpoint_steps=(0,)+STEPS,
+        prior=PRIOR,device=str(device),steps=100 if a.generated_physics else 2000,
+        checkpoint_steps=(0,)+C_STEPS if a.generated_physics else (0,)+STEPS,
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
-        source_commit=source_commit)
+        source_commit=source_commit,resume_checkpoint=str(a.resume) if a.resume else None,
+        resume_checkpoint_sha256=sha256_file(a.resume) if a.resume else None,
+        generated_sampler='18 MAR x 50 native DDPM; CFG=1; trimmed nested masks; activation checkpointing')
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
     order=None;epoch=0;offset=0;start=0;t0=time.time()
     if a.resume:
@@ -279,10 +359,25 @@ def main():
             random.setstate(ck['rng_python']);np.random.set_state(ck['rng_numpy'])
             torch.set_rng_state(ck['rng_torch']);torch.cuda.set_rng_state_all(ck['rng_cuda'])
         start=ck['total_it'];epoch=ck['epoch'];offset=ck['offset']
-        order=np.random.default_rng(3407+epoch-1).permutation(len(train))
+        order=(None if epoch==0 and offset==0 else
+               np.random.default_rng(3407+epoch-1).permutation(len(train)))
         del ck
+        if a.generated_physics:
+            config['init_sha256']=digest_state(model)
+            config['common_update0_state_sha256']=config['init_sha256']
+            write_json(a.out/'config.json',config)
+            if start==0 and not (a.out/'step_0000.pt').exists():
+                torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
+                    opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=0,epoch=epoch,offset=offset,
+                    rng_python=random.getstate(),rng_numpy=np.random.get_state(),rng_torch=torch.get_rng_state(),
+                    rng_cuda=torch.cuda.get_rng_state_all()),a.out/'step_0000.pt')
         model.eval()
-        if not (a.out/f'metrics_{start:04d}.json').exists():
+        if a.generated_physics:
+            for weight_name,evaluated in (('raw',model),('ema',ema)):
+                eval_out=a.out/'nine_prompt'/weight_name;eval_out.mkdir(parents=True,exist_ok=True)
+                samples=generate(evaluated,ae,prior,mean,std,start,device,eval_out)
+                write_json(eval_out/f'metrics_{start:04d}.json',samples)
+        elif not (a.out/f'metrics_{start:04d}.json').exists():
             samples=generate(model,ae,prior,mean,std,start,device,a.out)
             write_json(a.out/f'metrics_{start:04d}.json',samples)
         print(f'resumed from {start}',flush=True)
@@ -312,7 +407,9 @@ def main():
         raise SystemExit(128+signum)
     signal.signal(signal.SIGINT,save_interruption);signal.signal(signal.SIGTERM,save_interruption)
     with (a.out/'training.jsonl').open('a' if a.resume else 'w',buffering=1) as log:
-      for step in range(start+1,2001):
+      for step in range(start+1,(101 if a.generated_physics else 2001)):
+        torch.cuda.synchronize(device);torch.cuda.reset_peak_memory_stats(device)
+        update_t0=time.time()
         if order is None or offset+a.batch_size>len(train):
             order=np.random.default_rng(3407+epoch).permutation(len(train));epoch+=1;offset=0
         offset_before=offset
@@ -321,8 +418,47 @@ def main():
         model.train();model.clip_model.eval()
         for group in opt.param_groups:group['lr']=2e-5
         opt.zero_grad(set_to_none=True)
+        diagnostics=None;micro_indices=[];token_predictions=network_calls=0
+        diagnostic_names=['DiffMLPs.net.physical_embed.weight','input_process.poseEmbedding.weight',
+                          'MARTransformer.0.adaLN_modulation.1.weight']
+        diagnostic_step=a.generated_physics and step in (1,100)
         try:
-            recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
+            if a.generated_physics:
+                recon,conditioning,times=objective(model,ae,post,batch,mean,std,a.c,200000+step,generated=True)
+                reconstruction_value=float(recon.detach())
+                # Backpropagate and release the unchanged B reconstruction graph
+                # before constructing C's more expensive generated-motion graph.
+                recon.backward()
+                reconstruction_global_norm=float(torch.stack([
+                    p.grad.detach().float().square().sum() for p in model.parameters() if p.grad is not None
+                ]).sum().sqrt())
+                rec_grads={name:dict(model.named_parameters())[name].grad.detach().clone()
+                           for name in diagnostic_names if diagnostic_step and dict(model.named_parameters())[name].grad is not None}
+                del recon
+                terms,micro_indices,token_predictions,network_calls=generated_physics(
+                    model,ae,post,batch,conditioning,mean,std,effective_variance,a.c,
+                    step,a.physics_microbatch)
+                phys=sum(terms.values());total_loss=reconstruction_value+float(phys.detach())
+                if not np.isfinite(total_loss) or not torch.isfinite(phys):
+                    raise RuntimeError(f'nonfinite C loss at update {step}')
+                phys.backward()
+                if diagnostic_step:
+                    diagnostics=selected_gradient_diagnostics(model,rec_grads,diagnostic_names)
+                    diagnostics['reconstruction_global_gradient_norm']=reconstruction_global_norm
+                    if step==1:
+                        for name,value in diagnostics.items():
+                            if name in diagnostic_names and value['physics_norm'] is not None and not value['physics_norm']>0:
+                                raise RuntimeError(f'physical gradient failed to reach {name}')
+                        if any(p.grad is not None for p in ae.parameters()):
+                            raise RuntimeError('frozen AE received parameter gradients')
+                        if any(p.grad is not None for p in post.parameters()):
+                            raise RuntimeError('frozen contact posterior received parameter gradients')
+            else:
+                recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
+                phys=sum(terms.values());loss=recon+phys if a.c else recon
+                if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
+                reconstruction_value=float(recon.detach());total_loss=float(loss.detach())
+                loss.backward()
         except Exception as exc:
             finite=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())]
             fail_ckpt=a.out/f'failure_before_update_{step:04d}.pt'
@@ -335,10 +471,7 @@ def main():
                 timestep_values_if_available='captured in failure_forward_tensors.pt',
                 nonfinite_parameter_names=finite,recovery_checkpoint=str(fail_ckpt)))
             raise
-        phys=sum(terms.values());loss=recon+phys if a.c else recon
-        if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
-        loss.backward()
-        bad_gradients=finite_gradient_summary(model) if step>=470 else []
+        bad_gradients=finite_gradient_summary(model) if (a.generated_physics or step>=470) else []
         if bad_gradients:
             save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset_before,batch,ix,
                 'before_optimizer',dict(nonfinite_gradient_count=len(bad_gradients),
@@ -347,29 +480,42 @@ def main():
         preclip_grad_norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)
         clipping_activated=bool(preclip_grad_norm.item()>1.0)
         opt.step()
-        bad_parameters=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())] if step>=470 else []
+        bad_parameters=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())] if (a.generated_physics or step>=470) else []
         if bad_parameters:
             save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset,batch,ix,
                 'after_optimizer',dict(nonfinite_parameters=bad_parameters))
             raise RuntimeError(f'nonfinite parameters after optimizer step {step}')
         sched.step();update_ema(model,ema,.999)
+        torch.cuda.synchronize(device)
         last_complete.update(step=step,epoch=epoch,offset=offset)
-        log.write(json.dumps(dict(step=step,reconstruction=float(recon.detach()),
+        log.write(json.dumps(dict(step=step,reconstruction=reconstruction_value,
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
+            total_loss=total_loss,
             preclip_grad_norm=float(preclip_grad_norm.detach()),clipping_activated=clipping_activated,
             data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
             timestep_sha256=hashlib.sha256(times.cpu().numpy().tobytes()).hexdigest(),
-            elapsed=time.time()-t0))+'\n')
+            learning_rate=float(opt.param_groups[0]['lr']),physics_micro_indices=micro_indices,
+            physics_token_predictions=token_predictions,physics_diffusion_network_calls=network_calls,
+            gradient_diagnostics=diagnostics,elapsed=time.time()-t0,
+            update_seconds=time.time()-update_t0,
+            peak_allocated_mib=torch.cuda.max_memory_allocated(device)/2**20))+'\n')
         if step%50==0:print(f'c={a.c} step={step} elapsed={time.time()-t0:.1f}',flush=True)
-        if step in STEPS:
+        if step in (C_STEPS if a.generated_physics else STEPS):
             torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
                 opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step,
                 epoch=epoch,offset=offset,rng_python=random.getstate(),rng_numpy=np.random.get_state(),
                 rng_torch=torch.get_rng_state(),rng_cuda=torch.cuda.get_rng_state_all()),a.out/f'step_{step:04d}.pt')
             model.eval()
-            audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device)
-            write_json(a.out/f'grad_{step:04d}.json',audits)
-            samples=generate(model,ae,prior,mean,std,step,device,a.out)
-            write_json(a.out/f'metrics_{step:04d}.json',samples)
+            if a.generated_physics:
+                for weight_name,evaluated in (('raw',model),('ema',ema)):
+                    eval_out=a.out/'nine_prompt'/weight_name;eval_out.mkdir(parents=True,exist_ok=True)
+                    samples=generate(evaluated,ae,prior,mean,std,step,device,eval_out)
+                    write_json(eval_out/f'metrics_{step:04d}.json',samples)
+                model.train();model.clip_model.eval()
+            else:
+                audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device)
+                write_json(a.out/f'grad_{step:04d}.json',audits)
+                samples=generate(model,ae,prior,mean,std,step,device,a.out)
+                write_json(a.out/f'metrics_{step:04d}.json',samples)
             print(f'completed checkpoint and evaluation {step}',flush=True)
 if __name__=='__main__':main()
