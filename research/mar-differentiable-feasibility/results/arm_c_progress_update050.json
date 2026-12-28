@@ -1,0 +1,92 @@
+{
+  "step": 50,
+  "checkpoint_sha256": "c944cfd94f0a72e976c90ea5fd431320af9db393d21df6d59b524cac5743f27c",
+  "training_through_50": {
+    "updates": 50,
+    "mean_reconstruction": -17502.842366943358,
+    "mean_physical": -723.7638912963868,
+    "mean_total_loss": -18226.606258239746,
+    "mean_update_seconds": 24.444316897392273,
+    "clipped_updates": 50,
+    "peak_allocated_mib": 14583.4375
+  },
+  "last_update": {
+    "reconstruction": -26486.32421875,
+    "physical": -1119.42431640625,
+    "total_loss": -27605.74853515625,
+    "components": {
+      "height": -390.96826171875,
+      "pitch": 83.78580474853516,
+      "velocity": -385.8106994628906,
+      "penetration": -426.43121337890625
+    },
+    "preclip_grad_norm": 28503.2265625,
+    "clipping_activated": true,
+    "update_seconds": 24.631970643997192,
+    "peak_allocated_mib": 12347.8837890625
+  },
+  "nine_prompt_metrics": {
+    "0_raw": {
+      "sticking_cm_s": 31.260222805870903,
+      "sticking_interval_mean_net_cm": 22.20294687467064,
+      "airborne_ankle_toe_speed_m_s": 1.051232744540487,
+      "root_travel_m": 1.9506784892744489,
+      "sustained_root_speed_m_s": 0.3320499273637931,
+      "root_relative_joint_speed_m_s": 0.22758406069543627,
+      "root_relative_joint_rom_m": 0.24629826264248955,
+      "high_frequency_root_velocity_rms_m_s": 0.036863004685276084
+    },
+    "0_ema": {
+      "sticking_cm_s": 31.272662851545547,
+      "sticking_interval_mean_net_cm": 22.215203347370995,
+      "airborne_ankle_toe_speed_m_s": 1.0517832658120565,
+      "root_travel_m": 1.9515919784704845,
+      "sustained_root_speed_m_s": 0.33219917449686265,
+      "root_relative_joint_speed_m_s": 0.22761629852983686,
+      "root_relative_joint_rom_m": 0.24642631825473574,
+      "high_frequency_root_velocity_rms_m_s": 0.03687569540407923
+    },
+    "50_raw": {
+      "sticking_cm_s": 5.631592671076457,
+      "sticking_interval_mean_net_cm": 2.307880912676316,
+      "airborne_ankle_toe_speed_m_s": 0.23713083139487676,
+      "root_travel_m": 0.2866176383362876,
+      "sustained_root_speed_m_s": 0.04803717229515314,
+      "root_relative_joint_speed_m_s": 0.06701307329866621,
+      "root_relative_joint_rom_m": 0.07770930272009638,
+      "high_frequency_root_velocity_rms_m_s": 0.014673834563129477
+    },
+    "50_ema": {
+      "sticking_cm_s": 28.899118847317165,
+      "sticking_interval_mean_net_cm": 19.537363463023933,
+      "airborne_ankle_toe_speed_m_s": 0.9706355886799949,
+      "root_travel_m": 1.8862007127867804,
+      "sustained_root_speed_m_s": 0.32178613998823696,
+      "root_relative_joint_speed_m_s": 0.21828672786553702,
+      "root_relative_joint_rom_m": 0.24442927208211687,
+      "high_frequency_root_velocity_rms_m_s": 0.03507402559949292
+    },
+    "raw_delta_vs_0": {
+      "sticking_cm_s": -25.628630134794445,
+      "sticking_interval_mean_net_cm": -19.895065961994327,
+      "airborne_ankle_toe_speed_m_s": -0.8141019131456102,
+      "root_travel_m": -1.6640608509381614,
+      "sustained_root_speed_m_s": -0.28401275506863993,
+      "root_relative_joint_speed_m_s": -0.16057098739677006,
+      "root_relative_joint_rom_m": -0.16858895992239317,
+      "high_frequency_root_velocity_rms_m_s": -0.022189170122146606
+    },
+    "ema_delta_vs_0": {
+      "sticking_cm_s": -2.373544004228382,
+      "sticking_interval_mean_net_cm": -2.677839884347062,
+      "airborne_ankle_toe_speed_m_s": -0.08114767713206161,
+      "root_travel_m": -0.06539126568370413,
+      "sustained_root_speed_m_s": -0.010413034508625685,
+      "root_relative_joint_speed_m_s": -0.009329570664299847,
+      "root_relative_joint_rom_m": -0.001997046172618866,
+      "high_frequency_root_velocity_rms_m_s": -0.001801669804586306
+    },
+    "matching_A_B_at_50": "A/B update-50 checkpoints are available and will be compared in final fixed-panel evaluation."
+  },
+  "interpretation_limit": "This is a nine-prompt interim diagnostic. Update-100 full matched A/B/C evaluation remains the efficacy comparison."
+}
