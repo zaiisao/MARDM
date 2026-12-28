@@ -5,6 +5,9 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
+# Reuse the evaluator-only packages without shadowing PhysMARD's CUDA-enabled torch.
+sys.path.append('/disk3/anaconda3/envs/yoon_sd/lib/python3.10/site-packages')
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from models.AE import AE_models
@@ -67,12 +70,23 @@ def main():
     model.to(device).eval()
     evaluator = Evaluators('t2m', device=device)
     motion_batches = []
+    def pad_frames(x, axis, target=196):
+        current = x.shape[axis]
+        if current >= target:
+            slices = [slice(None)] * x.ndim; slices[axis] = slice(0, target)
+            return x[tuple(slices)]
+        pads = [(0, 0)] * x.ndim; pads[axis] = (0, target - current)
+        return np.pad(x, pads, mode='edge')
     def capture_motion(native_ric, geometry, contact_states, lengths, text_features, gt_pose, captions):
         pred_world = recover_from_ric(torch.as_tensor(native_ric, dtype=torch.float32), 22).numpy()
         gt_native = gt_pose.detach().cpu().numpy() * eval_std + eval_mean
         gt_world = recover_from_ric(torch.as_tensor(gt_native, dtype=torch.float32), 22).numpy()
+        pred_world = pad_frames(pred_world, 1)
+        gt_world = pad_frames(gt_world, 1)
+        state_array = contact_states.detach().cpu().numpy()
+        state_array = pad_frames(state_array, 2)
         motion_batches.append(dict(world=pred_world, gt_world=gt_world,
-            states=contact_states.detach().cpu().numpy(), geometry=geometry.detach().cpu().numpy(),
+            states=state_array, geometry=geometry.detach().cpu().numpy(),
             lengths=lengths.detach().cpu().numpy(), text_features=text_features.detach().cpu().numpy(),
             captions=np.asarray(captions, dtype='U')))
     with torch.no_grad():

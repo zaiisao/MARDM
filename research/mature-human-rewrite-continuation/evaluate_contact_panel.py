@@ -22,7 +22,7 @@ METRICS = (
     'ground_state_recall', 'airborne_contact_incompatible_fraction',
     'grounded_contact_missing_fraction', 'sticking_transition_count',
     'sticking_geometric_compliance', 'sticking_support_speed_m_s',
-    'sticking_speed_within_2sd', 'realized_contact_support_speed_m_s',
+    'sticking_speed_within_2sd', 'sticking_support_speed_conditioned_on_realized_contact_m_s',
     'sticking_interval_net_displacement_m',
     'contact_compliant_sticking_interval_net_displacement_m',
     'posterior_state_exact_agreement', 'posterior_grounded_agreement',
@@ -67,7 +67,7 @@ def motion_metrics(world, states, geometry, lengths, posterior_states,
     support = points.gather(3, support_id[..., None, None].expand(-1, -1, -1, 1, 3)).squeeze(3)
     support_y = support[..., 1]
     lowest_y = points[..., 1].amin(-1)
-    valid = torch.arange(frames)[None, None] < lens[:, None, None]
+    valid = (torch.arange(frames)[None, None] < lens[:, None, None]).expand(-1, 2, -1)
     prescribed_ground = st != 0
     realized = (lowest_y.abs() <= height_tol) & valid
     support_compliant = (support_y.abs() <= height_tol) & valid
@@ -123,7 +123,7 @@ def motion_metrics(world, states, geometry, lengths, posterior_states,
                 int((valid[i] & stick_frames[i]).sum())),
             'sticking_support_speed_m_s': float(svals.mean()) if svals.numel() else None,
             'sticking_speed_within_2sd': float((svals <= stick_speed_tol).float().mean()) if svals.numel() else None,
-            'realized_contact_support_speed_m_s': float(actual_svals.mean()) if actual_svals.numel() else None,
+            'sticking_support_speed_conditioned_on_realized_contact_m_s': float(actual_svals.mean()) if actual_svals.numel() else None,
             'sticking_interval_net_displacement_m': float(np.mean(interval_disp)) if interval_disp else None,
             'contact_compliant_sticking_interval_net_displacement_m': float(np.mean(compliant_disp)) if compliant_disp else None,
             'posterior_state_exact_agreement': _divide(int(exact[i].sum()), int(v.sum())),
