@@ -235,7 +235,8 @@ def main():
         group_rows = {}
         if not args.skip_motion:
             model.eval()
-            original_pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, args.out/'unused')
+            eval_dir=args.out/f'nine_u{prior_step:04d}_unchanged'; eval_dir.mkdir(parents=True,exist_ok=True)
+            original_pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, eval_dir)
             for r in original_pilot:
                 motion_metrics.append(dict(checkpoint_update=prior_step, multiplier='unchanged', **r))
             for seed in cc.SEEDS:
@@ -291,7 +292,8 @@ def main():
             if not args.skip_motion:
                 # Deployment-prior prompt panel, same text/length and RNG for every candidate.
                 model.eval()
-                pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, args.out/'unused')
+                eval_dir=args.out/f'nine_u{prior_step:04d}_a{alpha:g}'; eval_dir.mkdir(parents=True,exist_ok=True)
+                pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, eval_dir)
                 metrics_by_candidate[alpha] = pilot
                 for i,r in enumerate(pilot):
                     motion_metrics.append(dict(checkpoint_update=prior_step, multiplier=alpha, **r))
