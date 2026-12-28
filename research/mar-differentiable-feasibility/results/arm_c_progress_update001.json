@@ -1,0 +1,134 @@
+{
+  "arm": "C_fully_generated_physics",
+  "branch": "research/mar-diffgen-physics-100",
+  "base_commit": "3cf71b2",
+  "runner_commit": "08862c9",
+  "initialization": {
+    "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/A_reconstruction/step_0000.pt",
+    "sha256": "0acda170e41491c02f027722bd7d2f6088a2dba98428e8a06c515879ba0c21f1",
+    "trainable_state_sha256": "dc656d060535e6554969a2e6882b364c021ae385664651f48395c495d3901a7e",
+    "A_B_update0_model_ema_optimizer_scheduler_and_rng_equal": true
+  },
+  "weighting": {
+    "B_c_pidm": 0.0003890523122530724,
+    "train_timesteps": 50,
+    "timestep_sampling": "uniform; no physical importance weights",
+    "mean_inverse_clipped_posterior_variance": 70.5845984813757,
+    "generated_effective_variance": 0.014167396592386337,
+    "effective_quadratic_precision": 0.02746110124863392
+  },
+  "sampler": {
+    "outer_mar": 18,
+    "inner_ddpm": 50,
+    "cfg": 1.0,
+    "trimmed_nested_masks": true,
+    "activation_checkpointing": true,
+    "physics_microbatch": 8,
+    "reconstruction_batch": 64
+  },
+  "update0_generation_match": {
+    "A_raw": {
+      "world": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "states": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "geometry": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "lengths": {
+        "equal": true,
+        "max_abs_error": 0.0
+      }
+    },
+    "B_raw": {
+      "world": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "states": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "geometry": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "lengths": {
+        "equal": true,
+        "max_abs_error": 0.0
+      }
+    },
+    "C_ema": {
+      "world": {
+        "equal": false,
+        "max_abs_error": 0.02541375160217285
+      },
+      "states": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "geometry": {
+        "equal": true,
+        "max_abs_error": 0.0
+      },
+      "lengths": {
+        "equal": true,
+        "max_abs_error": 0.0
+      }
+    }
+  },
+  "update1": {
+    "step": 1,
+    "reconstruction": -5207.55712890625,
+    "physical": -282.31121826171875,
+    "total_loss": -5489.868347167969,
+    "components": {
+      "height": -256.71051025390625,
+      "pitch": 67.47457885742188,
+      "velocity": 197.01922607421875,
+      "penetration": -290.0945129394531
+    },
+    "preclip_grad_norm": 109164.25,
+    "clipping_activated": true,
+    "update_seconds": 25.0422523021698,
+    "peak_allocated_mib": 11392.126953125,
+    "physics_micro_indices": [
+      16,
+      49,
+      56,
+      12,
+      8,
+      52,
+      4,
+      2
+    ],
+    "physics_token_predictions": 246,
+    "physics_diffusion_network_calls": 12300,
+    "gradient_diagnostics": {
+      "DiffMLPs.net.physical_embed.weight": {
+        "reconstruction_norm": 400.1163024902344,
+        "physics_norm": 3600.64794921875,
+        "cosine": 0.03123420849442482
+      },
+      "input_process.poseEmbedding.weight": {
+        "reconstruction_norm": 2098.930419921875,
+        "physics_norm": 17971.048828125,
+        "cosine": 0.034059323370456696
+      },
+      "MARTransformer.0.adaLN_modulation.1.weight": {
+        "reconstruction_norm": 764.8929443359375,
+        "physics_norm": 7580.66455078125,
+        "cosine": -0.03641526773571968
+      },
+      "reconstruction_global_gradient_norm": 17210.55078125
+    },
+    "gradient_finiteness": "passed required finite-gradient check",
+    "frozen_ae_and_posterior_gradients": "absent; runtime assertions passed"
+  },
+  "startup_note": "One pre-update startup attempt failed because torch.load(mmap=True) received a Path; fixed to str(path). No optimizer step was taken. Traceback preserved on server."
+}
