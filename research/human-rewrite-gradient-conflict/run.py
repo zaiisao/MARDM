@@ -1,5 +1,5 @@
 """Matched native PhysMARD training, with isolated RNG streams and milestone audits."""
-import argparse, csv, hashlib, json, os, random, subprocess, time
+import argparse, csv, hashlib, json, os, random, signal, subprocess, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -17,7 +17,7 @@ NORMALIZER=Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
 AE='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar'
 POST='/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt'
 PRIOR='/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt'
-STEPS=(100,500,1000,2000,5000)
+STEPS=(100,500,1000,1500,2000)
 PROMPTS=['a person walks forward','a person runs forward','a person walks in a circle',
          'a person stands and waves their arms','a person jumps in place',
          'a person dances and steps side to side','a person walks backwards',
@@ -254,17 +254,17 @@ def main():
     init_info=initialize_from_ema(model,a.init_checkpoint) if a.init_checkpoint else None
     import copy
     ema=copy.deepcopy(model).eval().requires_grad_(False)
-    opt=torch.optim.AdamW(model.parameters(),lr=2e-4,betas=(.9,.99),weight_decay=1e-5)
+    opt=torch.optim.AdamW(model.parameters(),lr=2e-5,betas=(.9,.99),weight_decay=0.)
     sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
     init_hash=digest_state(model)
     source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip()
     config=dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
-        lr=2e-4,betas=[.9,.99],weight_decay=1e-5,warmup=2000,ema=.9999,
+        lr=2e-5,betas=[.9,.99],weight_decay=0.,warmup=0,ema=.999,clip_norm=1.0,
         init_sha256=init_hash,train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
         ae_sha256=sha256_file(AE),posterior_sha256=sha256_file(POST),prior_sha256=sha256_file(PRIOR),
         normalizer=str(NORMALIZER),mean_sha256=sha256_file(NORMALIZER/'Mean.npy'),
         std_sha256=sha256_file(NORMALIZER/'Std.npy'),initialization=init_info,
-        prior=PRIOR,device=str(device),steps=5000,checkpoint_steps=(0,)+STEPS,
+        prior=PRIOR,device=str(device),steps=2000,checkpoint_steps=(0,)+STEPS,
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
         source_commit=source_commit)
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
@@ -275,6 +275,9 @@ def main():
             missing,unexpected=module.load_state_dict(ck[key],strict=False)
             assert not unexpected and all(n.startswith('clip_model.') for n in missing)
         opt.load_state_dict(ck['opt_mardm']);sched.load_state_dict(ck['scheduler'])
+        if 'rng_python' in ck:
+            random.setstate(ck['rng_python']);np.random.set_state(ck['rng_numpy'])
+            torch.set_rng_state(ck['rng_torch']);torch.cuda.set_rng_state_all(ck['rng_cuda'])
         start=ck['total_it'];epoch=ck['epoch'];offset=ck['offset']
         order=np.random.default_rng(3407+epoch-1).permutation(len(train))
         del ck
@@ -285,7 +288,9 @@ def main():
         print(f'resumed from {start}',flush=True)
     elif a.init_checkpoint:
         torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
-            opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=0,epoch=0,offset=0),
+            opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=0,epoch=0,offset=0,
+            rng_python=random.getstate(),rng_numpy=np.random.get_state(),rng_torch=torch.get_rng_state(),
+            rng_cuda=torch.cuda.get_rng_state_all()),
             a.out/'step_0000.pt')
         model.eval()
         audits=grad_audit(model,ae,post,val,mean,std,a.c,0,device)
@@ -293,15 +298,28 @@ def main():
         samples=generate(model,ae,prior,mean,std,0,device,a.out)
         write_json(a.out/'metrics_0000.json',samples)
         print('completed checkpoint and evaluation 0',flush=True)
+    last_complete=dict(step=start,epoch=epoch,offset=offset)
+    def save_interruption(signum,frame):
+        step=last_complete['step']
+        ckpt=a.out/f'interrupted_{step:04d}.pt'
+        torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
+            opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step,
+            epoch=last_complete['epoch'],offset=last_complete['offset'],
+            rng_python=random.getstate(),rng_numpy=np.random.get_state(),
+            rng_torch=torch.get_rng_state(),rng_cuda=torch.cuda.get_rng_state_all()),ckpt)
+        write_json(a.out/'interrupted.json',dict(signal=int(signum),last_completed_update=step,
+            recovery_checkpoint=str(ckpt)))
+        raise SystemExit(128+signum)
+    signal.signal(signal.SIGINT,save_interruption);signal.signal(signal.SIGTERM,save_interruption)
     with (a.out/'training.jsonl').open('a' if a.resume else 'w',buffering=1) as log:
-      for step in range(start+1,5001):
+      for step in range(start+1,2001):
         if order is None or offset+a.batch_size>len(train):
             order=np.random.default_rng(3407+epoch).permutation(len(train));epoch+=1;offset=0
         offset_before=offset
         ix=order[offset:offset+a.batch_size];offset+=a.batch_size
         batch=batch_at(train,ix,100000+step,device)
         model.train();model.clip_model.eval()
-        for group in opt.param_groups:group['lr']=2e-4*min(1.,(step+1)/2001)
+        for group in opt.param_groups:group['lr']=2e-5
         opt.zero_grad(set_to_none=True)
         try:
             recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
@@ -326,15 +344,19 @@ def main():
                 'before_optimizer',dict(nonfinite_gradient_count=len(bad_gradients),
                                         nonfinite_gradients=bad_gradients))
             raise RuntimeError(f'nonfinite gradients before optimizer step {step}')
+        preclip_grad_norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)
+        clipping_activated=bool(preclip_grad_norm.item()>1.0)
         opt.step()
         bad_parameters=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())] if step>=470 else []
         if bad_parameters:
             save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset,batch,ix,
                 'after_optimizer',dict(nonfinite_parameters=bad_parameters))
             raise RuntimeError(f'nonfinite parameters after optimizer step {step}')
-        sched.step();update_ema(model,ema,.9999)
+        sched.step();update_ema(model,ema,.999)
+        last_complete.update(step=step,epoch=epoch,offset=offset)
         log.write(json.dumps(dict(step=step,reconstruction=float(recon.detach()),
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
+            preclip_grad_norm=float(preclip_grad_norm.detach()),clipping_activated=clipping_activated,
             data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
             timestep_sha256=hashlib.sha256(times.cpu().numpy().tobytes()).hexdigest(),
             elapsed=time.time()-t0))+'\n')
@@ -342,7 +364,8 @@ def main():
         if step in STEPS:
             torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
                 opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step,
-                epoch=epoch,offset=offset),a.out/f'step_{step:04d}.pt')
+                epoch=epoch,offset=offset,rng_python=random.getstate(),rng_numpy=np.random.get_state(),
+                rng_torch=torch.get_rng_state(),rng_cuda=torch.cuda.get_rng_state_all()),a.out/f'step_{step:04d}.pt')
             model.eval()
             audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device)
             write_json(a.out/f'grad_{step:04d}.json',audits)
