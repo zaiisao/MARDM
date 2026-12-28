@@ -81,14 +81,126 @@ def bootstrap(values, seed):
             'ci95': [float(np.quantile(boot, .025)), float(np.quantile(boot, .975))]}
 
 
+def audit_saved_interventions(panel_dir, motion_path, out_json):
+    """Reclassify saved posterior/swap motions using exact edge transitions."""
+    panel_dir = Path(panel_dir)
+    panel_path = panel_dir / 'panel_A2_2000.npz'
+    plans_path = panel_dir / 'posterior_plans_2000.npz'
+    with np.load(panel_path, allow_pickle=False) as z:
+        panel = {k: z[k].copy() for k in z.files}
+    with np.load(plans_path, allow_pickle=False) as z:
+        all_states, all_geometry = z['states'], z['geometry']
+    with np.load(motion_path, allow_pickle=False) as z:
+        saved = {k: z[k].copy() for k in z.files}
+    indices = saved['indices'].astype(int)
+    if not np.array_equal(indices, np.asarray(INDICES)):
+        raise RuntimeError('saved controlled panel indices differ from the experiment definition')
+    states = all_states[indices]
+    geometry = all_geometry[indices]
+    lengths = saved['lengths'].astype(int)
+    if not np.array_equal(lengths, panel['lengths'][indices]):
+        raise RuntimeError('saved controlled panel lengths differ from A2 panel')
+    if not np.array_equal(states, panel['states'][indices]) or not np.array_equal(geometry, panel['geometry'][indices]):
+        raise RuntimeError('posterior plan states/geometry do not match the saved A2 panel')
+    swapped = intervention_states(torch.as_tensor(states), torch.as_tensor(lengths))['stick_slide_swap'].numpy()
+
+    # Both sides of the pair must match the requested transition. This excludes
+    # mixed same-region stick/slide edges, which the general classifier labels SLIDE.
+    st = torch.as_tensor(states, dtype=torch.long)
+    sw = torch.as_tensor(swapped, dtype=torch.long)
+    before = classify_contact_transitions(st[..., :-1], st[..., 1:]).numpy()
+    after = classify_contact_transitions(sw[..., :-1], sw[..., 1:]).numpy()
+    masks = {
+        'slide_to_stick': (before == SLIDE) & (after == STICK),
+        'stick_to_slide': (before == STICK) & (after == SLIDE),
+    }
+    source_rows = []
+    for arm in ('A', 'B'):
+        for weight in ('raw', 'ema'):
+            for seed in SEEDS:
+                base_key = f'{arm}_{weight}_{seed}_posterior'
+                swapped_key = f'{arm}_{weight}_{seed}_stick_slide_swap'
+                base = saved[base_key]
+                intervention = saved[swapped_key]
+                _, base_speed, _ = foot_state_speeds(base, states, geometry, lengths)
+                _, changed_speed, _ = foot_state_speeds(intervention, swapped, geometry, lengths)
+                for transition, mask in masks.items():
+                    for i, panel_index in enumerate(indices):
+                        selected = mask[i]
+                        nedge = int(selected.sum())
+                        if not nedge:
+                            continue
+                        a = float(base_speed[i][selected].mean())
+                        b = float(changed_speed[i][selected].mean())
+                        source_rows.append({
+                            'panel_index': int(panel_index), 'arm': arm, 'weights': weight,
+                            'seed': int(seed), 'transition': transition,
+                            'eligible_edges': nedge, 'original_support_speed_m_s': a,
+                            'intervened_support_speed_m_s': b, 'paired_difference_m_s': b-a,
+                        })
+
+    summary_rows = []
+    for arm in ('A', 'B'):
+        for weight in ('raw', 'ema'):
+            for transition in masks:
+                group = [r for r in source_rows if r['arm'] == arm and r['weights'] == weight and r['transition'] == transition]
+                per_source = {}
+                for row in group:
+                    per_source.setdefault(row['panel_index'], []).append(row)
+                a_vals, b_vals, deltas = [], [], []
+                edges_by_source = []
+                for rows in per_source.values():
+                    a_vals.append(float(np.mean([r['original_support_speed_m_s'] for r in rows])))
+                    b_vals.append(float(np.mean([r['intervened_support_speed_m_s'] for r in rows])))
+                    deltas.append(float(np.mean([r['paired_difference_m_s'] for r in rows])))
+                    edges_by_source.append(int(sum(r['eligible_edges'] for r in rows) / len(SEEDS)))
+                delta_bootstrap = bootstrap(deltas, 73000 + len(summary_rows))
+                summary_rows.append({
+                    'arm': arm, 'weights': weight, 'transition': transition,
+                    'eligible_sources': len(per_source),
+                    'eligible_edges_unique': int(sum(edges_by_source)),
+                    'evaluated_edges_including_seeds': int(sum(int(r['eligible_edges']) for r in group)),
+                    'original_support_speed_m_s': float(np.mean(a_vals)) if a_vals else None,
+                    'intervened_support_speed_m_s': float(np.mean(b_vals)) if b_vals else None,
+                    'paired_difference_m_s': delta_bootstrap['mean'],
+                    'bootstrap_sources': delta_bootstrap['n'],
+                    'ci95_low_m_s': delta_bootstrap['ci95'][0],
+                    'ci95_high_m_s': delta_bootstrap['ci95'][1],
+                })
+    out_json = Path(out_json)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    result = {
+        'source_panel': str(panel_path), 'source_plan': str(plans_path),
+        'motion_arrays': str(motion_path), 'panel_indices': INDICES,
+        'seeds': list(SEEDS), 'transition_rule': 'before/after edge classifications must both match exact requested class',
+        'summary': summary_rows, 'per_source': source_rows,
+    }
+    out_json.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+    with out_json.with_suffix('.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()))
+        writer.writeheader(); writer.writerows(summary_rows)
+    with out_json.with_name(out_json.stem + '_per_source.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=list(source_rows[0].keys()))
+        writer.writeheader(); writer.writerows(source_rows)
+    return result
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--root', type=Path, required=True)
+    p.add_argument('--root', type=Path)
     p.add_argument('--panel-dir', type=Path, required=True)
     p.add_argument('--out-json', type=Path, required=True)
-    p.add_argument('--motion-out', type=Path, required=True)
+    p.add_argument('--motion-out', type=Path)
+    p.add_argument('--audit-existing', type=Path,
+                   help='offline audit of an existing controlled_contact_generation_32.npz; does not generate motions')
     p.add_argument('--device', default='cuda:1')
     a = p.parse_args()
+    if a.audit_existing is not None:
+        result = audit_saved_interventions(a.panel_dir, a.audit_existing, a.out_json)
+        print(json.dumps(result['summary'], indent=2))
+        return
+    if a.root is None or a.motion_out is None:
+        p.error('--root and --motion-out are required unless --audit-existing is used')
     os.chdir('/home/sogang/jaehoon/MARDM')
     device = torch.device(a.device); torch.cuda.set_device(device); torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
@@ -163,15 +275,17 @@ def main():
                 swapped = generated[(arm, weight_name, seed, 'stick_slide_swap')]
                 _, base_speed, base_class = foot_state_speeds(base, variants['posterior'].cpu().numpy(),
                                                                geometry.cpu().numpy(), lengths)
-                _, swap_speed, _ = foot_state_speeds(swapped, variants['stick_slide_swap'].cpu().numpy(),
-                                                      geometry.cpu().numpy(), lengths)
+                _, swap_speed, swap_class = foot_state_speeds(swapped, variants['stick_slide_swap'].cpu().numpy(),
+                                                               geometry.cpu().numpy(), lengths)
                 for i in range(len(idx)):
                     for side in range(2):
                         nedge = int(lengths[i])-1
-                        orig_slide = base_class[i, side, :nedge] == SLIDE
-                        orig_stick = base_class[i, side, :nedge] == STICK
-                        for source, mask in (('original_slide_now_stick', orig_slide),
-                                             ('original_stick_now_slide', orig_stick)):
+                        before = base_class[i, side, :nedge]
+                        after = swap_class[i, side, :nedge]
+                        slide_to_stick = (before == SLIDE) & (after == STICK)
+                        stick_to_slide = (before == STICK) & (after == SLIDE)
+                        for source, mask in (('slide_to_stick', slide_to_stick),
+                                             ('stick_to_slide', stick_to_slide)):
                             if mask.any():
                                 local.append({'panel_index': int(idx[i]), 'arm': arm, 'weights': weight_name,
                                     'seed': seed, 'side': ('left', 'right')[side], 'affected_edges': source,
