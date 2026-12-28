@@ -151,7 +151,8 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,generated=False):
         raise
     return recon,terms,times
 
-def generated_physics(model,ae,post,batch,conditioning,mean,std,effective_variance,c_pidm,step,microbatch=8):
+def generated_physics(model,ae,post,batch,conditioning,mean,std,effective_variance,c_pidm,step,microbatch=8,
+                      student_velocity_nu=None):
     """C likelihood on a fully generated native DDPM motion, never GT tokens."""
     _captions,motion,lengths,_=batch;device=motion.device
     text,geometry,states=conditioning
@@ -181,7 +182,8 @@ def generated_physics(model,ae,post,batch,conditioning,mean,std,effective_varian
         # The harmonic training variance preserves B's expected c/variance
         # precision without changing B's c_PIDM or adopting unit variance.
         terms=physical_nll(decoded,lens,mean,std,geometry,states,
-            post.observation_likelihood,torch.full((k,),effective_variance,device=device),c_pidm)
+            post.observation_likelihood,torch.full((k,),effective_variance,device=device),c_pidm,
+            sticking_velocity_nu=student_velocity_nu)
     finally:
         model.train(was_training);model.clip_model.eval()
     return terms,selected.detach().cpu().tolist(),token_predictions,network_calls

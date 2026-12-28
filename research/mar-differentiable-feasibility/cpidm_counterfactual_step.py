@@ -36,6 +36,7 @@ GROUPS = {
 }
 INTERVENTION_LOCATIONS = ('target_interior', 'target_boundary', 'target_outside',
                          'opposite_interior', 'root_interior', 'root_boundary', 'root_outside')
+STUDENT_NU = 3.0
 
 
 def sha(path):
@@ -147,6 +148,10 @@ def panel_npz(path, world, base):
                         geometry=base['geometry'], lengths=base['lengths'], captions=base['captions'])
 
 
+def gradient_norm(grads):
+    return sum(float(g.double().square().sum()) for g in grads if g is not None) ** .5
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--checkpoint-dir', type=Path, required=True)
@@ -158,11 +163,15 @@ def main():
                     help='independent training batch/noise realization; zero exactly reproduces the original step-1 stream')
     ap.add_argument('--panel-dir', type=Path, default=Path('/disk2/janine/mardm_mature_human_rewrite_20261225_recovery_from_2000/contact_panels'))
     ap.add_argument('--skip-motion', action='store_true', help='gradient/optimizer-only diagnostic')
+    ap.add_argument('--student-replay', action='store_true',
+                    help='compare R/G/norm-matched-G/Student-t at the common update-0 state')
     args = ap.parse_args()
     args.updates = tuple(int(x) for x in args.updates.split(','))
     if not args.updates or any(x not in (0,10,25,50,100) for x in args.updates):
         ap.error('--updates must contain a subset of 0,10,25,50,100')
     if args.replicate < 0: ap.error('--replicate must be nonnegative')
+    if args.student_replay and args.updates != (0,):
+        ap.error('--student-replay is defined only at the common update-0 checkpoint')
     device = torch.device(args.device)
     torch.cuda.set_device(device); torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
@@ -229,9 +238,41 @@ def main():
         phys_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
         optimizer.zero_grad(set_to_none=True)
         base_gradient_stats = norms_and_pairs(rec_grads, phys_grads, names, 0.)
+        student_grads = None
+        student_terms_values = None
+        student_norm_match = None
+        direct_scale_error = None
+        if args.student_replay:
+            student_terms, student_micro_indices, student_tokens, student_calls = runner.generated_physics(
+                model, ae, post, batch, conditioning, mean, std,
+                float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
+                                                  dtype=torch.float64)).reciprocal().mean()),
+                C0, stochastic_step, 8, student_velocity_nu=STUDENT_NU)
+            if student_micro_indices != micro_indices or student_tokens != token_predictions or student_calls != net_calls:
+                raise RuntimeError('Gaussian and Student replay did not use the same selected rollout shape')
+            for component in ('height', 'pitch', 'penetration'):
+                if not torch.equal(terms[component].detach(), student_terms[component].detach()):
+                    raise RuntimeError(f'Student replay changed non-velocity component {component}')
+            if not all(bool(torch.isfinite(v).all()) for v in student_terms.values()):
+                raise RuntimeError('Student physical components contain nonfinite values')
+            gaussian_values = {k: float(v.detach()) for k, v in terms.items()}
+            student_terms_values = {k: float(v.detach()) for k, v in student_terms.items()}
+            sum(student_terms.values()).backward()
+            student_grads = [None if p.grad is None else p.grad.detach().cpu().clone() for n,p in params]
+            optimizer.zero_grad(set_to_none=True)
+            if (any(p.grad is not None for p in ae.parameters()) or
+                any(p.grad is not None for p in post.parameters()) or
+                any(p.grad is not None for p in prior.parameters())):
+                raise RuntimeError('a frozen AE/contact module received Student parameter gradients')
+            gaussian_norm, student_norm = gradient_norm(phys_grads), gradient_norm(student_grads)
+            if not all(np.isfinite(x) and x > 0 for x in (gaussian_norm, student_norm)):
+                raise RuntimeError('Gaussian or Student physical gradient is nonfinite or zero')
+            student_norm_match = student_norm / gaussian_norm
+            if abs(student_norm_match * gaussian_norm - student_norm) / student_norm > 1e-7:
+                raise RuntimeError('Gaussian norm-matched physics gradient check failed')
         timestep_values = times.detach().cpu().tolist()
         timestep_hash = hashlib.sha256(times.detach().cpu().numpy().tobytes()).hexdigest()
-        if prior_step == 0 and args.replicate == 0:
+        if prior_step == 0 and args.replicate == 0 and not args.student_replay:
             # Direct full-generation derivative at one nontrivial multiplier.
             direct_terms, _, _, _ = runner.generated_physics(model, ae, post, batch, conditioning, mean, std,
                 float(1/torch.exp(torch.as_tensor(model.DiffMLPs.train_diffusion.posterior_log_variance_clipped,
@@ -260,6 +301,11 @@ def main():
         candidate_worlds = {}
         metrics_by_candidate = {}
         group_rows = {}
+        if args.student_replay:
+            candidate_specs = [('R', 0.0, phys_grads), ('G', 1.0, phys_grads),
+                               ('M', student_norm_match, phys_grads), ('T', 1.0, student_grads)]
+        else:
+            candidate_specs = [(str(a), a, phys_grads) for a in MULTIPLIERS]
         if not args.skip_motion:
             model.eval()
             eval_dir=args.out/f'nine_u{prior_step:04d}_unchanged'; eval_dir.mkdir(parents=True,exist_ok=True)
@@ -279,20 +325,20 @@ def main():
                                     panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
                                     target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
                     panel_npz(args.out/f'perfoot_u0000_initial_seed{seed}.npz',worlds['original'],panel_base)
-        for alpha in MULTIPLIERS:
+        for label, alpha, candidate_phys_grads in candidate_specs:
             with torch.no_grad():
                 for n,p in params: p.copy_(base_state[n].to(device))
             optimizer.load_state_dict(copy.deepcopy(base_opt))
             scheduler.load_state_dict(copy.deepcopy(base_sched))
             optimizer.zero_grad(set_to_none=True)
             for i,(name,p) in enumerate(params):
-                rg, pg = rec_grads[i], phys_grads[i]
+                rg, pg = rec_grads[i], candidate_phys_grads[i]
                 if rg is None and pg is None: p.grad=None
                 else:
                     if rg is None: rg=torch.zeros_like(pg)
                     if pg is None: pg=torch.zeros_like(rg)
                     p.grad=(rg + float(alpha)*pg).to(device, non_blocking=True)
-            gdiag = combine_gradient_stats(base_gradient_stats, float(alpha))
+            gdiag = norms_and_pairs(rec_grads, candidate_phys_grads, names, float(alpha))
             preclip = torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
             clip_scale = min(1., 1./float(preclip)) if float(preclip)>0 else 1.
             optimizer.step(); scheduler.step()
@@ -301,9 +347,15 @@ def main():
             update_diag = aggregate_delta(delta, base_delta if base_delta is not None else [torch.zeros_like(x) if x is not None else None for x in delta], names)
             record = dict(checkpoint_update=prior_step, replicate=args.replicate, optimizer_step=prior_step,
                           counterfactual_update=prior_step + 1,
-                          candidate_multiplier=float(alpha), c_pidm=float(alpha*C0),
+                          candidate=label, candidate_multiplier=float(alpha),
+                          c_pidm=float(C0 if label == 'T' else alpha*C0),
                           batch_sha256=batch[3], batch_indices=ix.tolist(),
                           timestep_sha256=timestep_hash,
+                          gaussian_physics_norm=gradient_norm(phys_grads),
+                          student_physics_norm=(gradient_norm(student_grads) if student_grads is not None else None),
+                          student_norm_match_alpha=student_norm_match,
+                          student_terms=student_terms_values if label == 'T' else None,
+                          gaussian_terms=gaussian_values if args.student_replay else None,
                           physics_micro_indices=micro_indices, physics_token_predictions=token_predictions,
                           physics_diffusion_network_calls=net_calls, direct_derivative_scale_error=direct_scale_error,
                           clipping_scale=float(clip_scale), scheduler_lr=float(optimizer.param_groups[0]['lr']))
@@ -315,15 +367,15 @@ def main():
                     float(alpha) * gdiag[group]['physics_to_reconstruction_ratio']
                     if gdiag[group]['physics_to_reconstruction_ratio'] is not None else None)
             record['actual_global_preclip_norm'] = float(preclip)
-            rows.append(record); group_rows[alpha]=record
+            rows.append(record); group_rows[label]=record
             if not args.skip_motion:
                 # Deployment-prior prompt panel, same text/length and RNG for every candidate.
                 model.eval()
-                eval_dir=args.out/f'nine_u{prior_step:04d}_a{alpha:g}'; eval_dir.mkdir(parents=True,exist_ok=True)
+                eval_dir=args.out/f'nine_u{prior_step:04d}_{label}'; eval_dir.mkdir(parents=True,exist_ok=True)
                 pilot = runner.generate(model, ae, prior, mean, std, prior_step, device, eval_dir)
-                metrics_by_candidate[alpha] = pilot
+                metrics_by_candidate[label] = pilot
                 for i,r in enumerate(pilot):
-                    motion_metrics.append(dict(checkpoint_update=prior_step, multiplier=alpha, **r))
+                    motion_metrics.append(dict(checkpoint_update=prior_step, multiplier=label, **r))
                 # Existing localized contact counterfactual: same posterior-plan panel, geometry,
                 # selected episode, and common stochastic seeds for all coefficient candidates.
                 if prior_step == 0:
@@ -335,11 +387,11 @@ def main():
                             for location in INTERVENTION_LOCATIONS:
                                 ms=cc.localized_motion_metrics(worlds[condition],states,geometry,lengths,episodes,location)
                                 for source,(episode,m) in enumerate(zip(episodes,ms)):
-                                    intervention_rows.append(dict(checkpoint_update=prior_step,multiplier=alpha,
+                                    intervention_rows.append(dict(checkpoint_update=prior_step,multiplier=label,
                                         panel_index=int(idx[source]),seed=int(seed),condition=condition,location=location,
                                         target_foot=('left','right')[episode['side']],direction=episode['direction'],**m))
                         # Save actual generated motions for the existing per-foot evaluator.
-                        dest=args.out/f'perfoot_u0000_a{alpha:g}_seed{seed}.npz'
+                        dest=args.out/f'perfoot_u0000_{label}_seed{seed}.npz'
                         panel_npz(dest,worlds['original'],panel_base)
             del delta
         reproduction = None
@@ -348,7 +400,7 @@ def main():
             if log_path.is_file():
                 actual = next((json.loads(line) for line in log_path.read_text().splitlines()
                                if json.loads(line).get('step') == 1), None)
-                ours = group_rows[1.]
+                ours = group_rows['G' if args.student_replay else '1.0']
                 if actual is not None:
                     rel = abs(ours['actual_global_preclip_norm']-actual['preclip_grad_norm']) / max(abs(actual['preclip_grad_norm']),1e-12)
                     reproduction = dict(batch_sha256_match=ours['batch_sha256']==actual['data_sha256'],
@@ -371,18 +423,19 @@ def main():
     # one-step reconstruction-only outputs via the established per-foot evaluator.
     if not args.skip_motion and 0 in args.updates:
         evaluator=ROOT/'research/mature-human-rewrite-continuation/per_foot_prescribed.py'
-        for alpha in MULTIPLIERS:
+        recon_label = 'R' if args.student_replay else '0.0'
+        for label, alpha, _ in candidate_specs:
             for seed in (2026121501,2026121502):
                 base=args.out/f'perfoot_u0000_initial_seed{seed}.npz'
-                rec=args.out/f'perfoot_u0000_a0_seed{seed}.npz'
-                cand=args.out/f'perfoot_u0000_a{alpha:g}_seed{seed}.npz'
-                for label,ref in (('vs_initial',base),('vs_reconstruction_step',rec)):
-                    if label=='vs_reconstruction_step': ref=rec
-                    out=args.out/f'perfoot_u0000_a{alpha:g}_{label}_seed{seed}'
+                rec=args.out/f'perfoot_u0000_{recon_label}_seed{seed}.npz'
+                cand=args.out/f'perfoot_u0000_{label}_seed{seed}.npz'
+                for reference_label,ref in (('vs_initial',base),('vs_reconstruction_step',rec)):
+                    out=args.out/f'perfoot_u0000_{label}_{reference_label}_seed{seed}'
                     subprocess.run([sys.executable,str(evaluator),str(ref),str(cand),'--out',str(out)],check=True)
     args.out.joinpath('gradient_optimizer.json').write_text(json.dumps(dict(
         source_commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-        c0=C0,multipliers=MULTIPLIERS,panel_path=str(panel_path),panel_sha256=sha(panel_path),
+        c0=C0,multipliers=MULTIPLIERS,student_replay=args.student_replay,student_nu=STUDENT_NU if args.student_replay else None,
+        candidate_labels=[x[0] for x in candidate_specs],panel_path=str(panel_path),panel_sha256=sha(panel_path),
         posterior_plan_path=str(posterior_path),posterior_plan_sha256=sha(posterior_path),
         replicate=args.replicate,checkpoints=checkpoint_summary,rows=rows),indent=2)+'\n')
     for path, records in ((args.out/'gradient_optimizer.csv', rows),):
@@ -396,11 +449,11 @@ def main():
         per_prompt=[]; motion_summaries=[]
         numeric=[k for k in motion_metrics[0] if k not in ('checkpoint_update','multiplier','prompt','length')]
         for upd in args.updates:
-            for alpha in MULTIPLIERS:
-                for reference in ('unchanged','0.0'):
+            for candidate_index,(label,alpha,_pg) in enumerate(candidate_specs):
+                for reference in ('unchanged','R' if args.student_replay else '0.0'):
                     diffs={key:[] for key in numeric}
                     for prompt in sorted({r['prompt'] for r in motion_metrics if r['checkpoint_update']==upd}):
-                        arow=mm.get((upd,str(alpha),prompt)); brow=mm.get((upd,reference,prompt))
+                        arow=mm.get((upd,label,prompt)); brow=mm.get((upd,reference,prompt))
                         if arow is None or brow is None: continue
                         for metric in numeric:
                             a,b=arow.get(metric),brow.get(metric)
@@ -410,8 +463,8 @@ def main():
                                     prompt=prompt,metric=metric,candidate=float(a),reference_value=float(b),delta=delta))
                     for metric,values in diffs.items():
                         if not values: continue
-                        boot=cc.bootstrap(values,83000+upd+int(alpha*1000)+len(motion_summaries))
-                        motion_summaries.append(dict(checkpoint_update=upd,multiplier=alpha,reference=reference,
+                        boot=cc.bootstrap(values,83000+upd+candidate_index+len(motion_summaries))
+                        motion_summaries.append(dict(checkpoint_update=upd,multiplier=label,reference=reference,
                             metric=metric,paired_prompts=len(values),paired_delta_mean=boot['mean'],
                             ci95_low=boot['ci95'][0],ci95_high=boot['ci95'][1]))
         with (args.out/'paired_motion_per_prompt.csv').open('w',newline='') as f:
@@ -463,9 +516,9 @@ def main():
         response_mean={k:float(np.mean(v)) for k,v in responses.items()}
         intervention_comparisons=[]
         for upd in args.updates:
-            candidate_mults=['unchanged']+[str(a) for a in MULTIPLIERS]
+            candidate_mults=['unchanged']+[label for label,_alpha,_pg in candidate_specs]
             for mult in candidate_mults:
-                for ref in ('unchanged','0.0'):
+                for ref in ('unchanged','R' if args.student_replay else '0.0'):
                     if mult==ref: continue
                     metrics_keys={(k[3],k[4],k[5]) for k in response_mean if k[0]==upd}
                     for location,direction,metric in metrics_keys:

@@ -31,6 +31,7 @@ def physical_nll(
     observation_likelihood: ObservationLikelihood,
     posterior_variance,
     c_pidm,
+    sticking_velocity_nu=None,
 ):
     batch, frames, _ = decoded.shape
 
@@ -115,9 +116,20 @@ def physical_nll(
 
     valid_edges = valid[..., :-1] & valid[..., 1:]
 
-    velocity_nll = gaussian_nll(
-        velocity, speed_sd, (valid_edges & sticking)[..., None], variance_scale
-    )
+    if sticking_velocity_nu is None:
+        velocity_nll = gaussian_nll(
+            velocity, speed_sd, (valid_edges & sticking)[..., None], variance_scale
+        )
+    else:
+        if sticking_velocity_nu <= 0:
+            raise ValueError('sticking_velocity_nu must be positive')
+        sigma_eff = speed_sd * variance_scale
+        while sigma_eff.ndim < velocity.ndim - 1:
+            sigma_eff = sigma_eff.unsqueeze(-1)
+        q = (velocity / sigma_eff.unsqueeze(-1)).square().sum(dim=-1)
+        nu_plus_d = float(sticking_velocity_nu) + 2.0
+        student = (nu_plus_d / 2.0) * torch.log1p(q / nu_plus_d)
+        velocity_nll = (student * (valid_edges & sticking)).sum() / batch
 
     return {
         "height": height_nll,
