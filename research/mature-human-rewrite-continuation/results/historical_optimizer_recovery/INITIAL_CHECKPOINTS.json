@@ -1,0 +1,12 @@
+{
+  "A_reconstruction": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/A_reconstruction/step_0000.pt",
+    "sha256": "0acda170e41491c02f027722bd7d2f6088a2dba98428e8a06c515879ba0c21f1",
+    "size_bytes": 2368590010
+  },
+  "B_physics": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_0000.pt",
+    "sha256": "9071a8562d15808d259cdafd8a9c10cf037c502e22470f281f15c29db543154e",
+    "size_bytes": 2368590010
+  }
+}
