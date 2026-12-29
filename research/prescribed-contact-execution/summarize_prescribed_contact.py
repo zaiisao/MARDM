@@ -189,6 +189,34 @@ def summarize_groups(rows, all_plan_ids):
             if len(d)>1 and primary:
                 sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
             comparisons.append(rec)
+    # Preserve plan-level paired estimates too; repeated plans remain clustered
+    # within each seed for the bootstrap.
+    plan_lookup={}
+    for r in rows:
+        if "seed" not in r: continue
+        for metric in numeric:
+            value=r.get(metric)
+            if value is None: continue
+            key=(r.get("arm"),r.get("step"),r.get("plan"),r.get("family"),r.get("readout"),r.get("level"),r.get("scope"),r.get("foot"),metric,r["seed"])
+            plan_lookup.setdefault(key,[]).append(value)
+    plan_means={k:float(np.nanmean(v)) for k,v in plan_lookup.items() if np.isfinite(v).any()}
+    plan_indexed={}
+    for k,v in plan_means.items(): plan_indexed.setdefault(k[:9],{})[k[-1]]=v
+    plan_dims={(k[1],k[2],k[3],k[4],k[5],k[6],k[7],k[8]) for k in plan_indexed}
+    for step,plan,family,readout,level,scope,foot,metric in sorted(plan_dims,key=str):
+        a=plan_indexed.get(("R",step,plan,family,readout,level,scope,foot,metric),{})
+        b=plan_indexed.get(("P",step,plan,family,readout,level,scope,foot,metric),{})
+        common=sorted(set(a)&set(b))
+        if not common: continue
+        x=np.asarray([a[s] for s in common]); y=np.asarray([b[s] for s in common]); d=y-x
+        rec={"comparison":"P-R","step":step,"plan":plan,"family":family,"readout":readout,
+             "level":level,"scope":scope,"foot":foot,"metric":metric,"paired_seeds":len(common),
+             "reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
+             "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
+        if len(d)>1:
+            sims=rng.choice(d,(20000,len(d)),replace=True).mean(1)
+            rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
+        comparisons.append(rec)
     id_groups={}
     for r in all_plan_ids:
         key=(r["arm"],r["step"],r["family"],r["readout"])
