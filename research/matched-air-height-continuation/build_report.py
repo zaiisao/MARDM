@@ -1,5 +1,5 @@
 """Build the compact report from saved continuation evaluations."""
-import csv, json
+import csv, gzip, json
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,12 @@ import numpy as np
 HERE=Path(__file__).resolve().parent
 RES=HERE/'results'
 PHYS=RES/'physical'
-read_csv=lambda p:list(csv.DictReader(open(p,newline='')))
+def read_csv(path):
+ path=Path(path)
+ compressed=Path(str(path)+'.gz')
+ if not path.exists() and compressed.exists():
+  with gzip.open(compressed,'rt',newline='') as f:return list(csv.DictReader(f))
+ with path.open(newline='') as f:return list(csv.DictReader(f))
 per=read_csv(PHYS/'per_motion.csv')
 traj=read_csv(PHYS/'trajectory_and_paired_differences.csv')
 events=read_csv(PHYS/'events.csv')
