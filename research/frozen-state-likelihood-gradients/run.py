@@ -348,10 +348,15 @@ def differentiable_generation(args, device):
     mean=torch.as_tensor(np.load(fourarm.DATA / "Mean.npy").astype(np.float32),device=device)
     std=torch.as_tensor(np.load(fourarm.DATA / "Std.npy").astype(np.float32),device=device)
     outpath=OUT/f"generation_{arm}_{step}.csv"; OUT.mkdir(parents=True,exist_ok=True)
-    if outpath.exists(): outpath.unlink()
-    count=0; max_error=0.
+    done=set()
+    if outpath.exists() and args.resume:
+        with outpath.open() as f:
+            for row in csv.DictReader(f): done.add((row["plan"],int(row["seed"])))
+    elif outpath.exists(): outpath.unlink()
+    count=sum(9 for _ in done); max_error=0.
     for plan in args.plans.split(","):
         for seed in [int(x) for x in args.seeds.split(",")]:
+            if (plan,seed) in done: continue
             f = PANEL / f"step_{step:04d}/arm_{arm}/{plan}/seed_{seed}.npz"
             with np.load(f, allow_pickle=False) as z: rec={k:z[k] for k in z.files}
             caption=manifest[plan]["text"]
@@ -433,13 +438,16 @@ def differentiable_generation(args, device):
                 geometry,states,posterior.observation_likelihood,EFFECTIVE_VARIANCE,CPIDM)
             labels=("P0","P1","P2","P3","air_height","p0_stick_velocity","slide_velocity","free_velocity","penetration")
             out=[]
+            direct_idx=next((i for i,p in enumerate(trainable) if id(p)==id(direct_param)),None)
+            mar_indices=[i for i,p in enumerate(trainable) if any(id(p)==id(q) for q in mar_params)]
             for label in labels:
-                gg=torch.autograd.grad(terms[label],trainable,retain_graph=True,allow_unused=True)
-                zgrad=torch.autograd.grad(terms[label],z,retain_graph=True)[0]
-                xgrad=torch.autograd.grad(terms[label],decoded_n,retain_graph=True)[0]
+                # One VJP returns all requested levels; repeated VJPs through
+                # the 18x50 sampler otherwise recompute the same full graph.
+                ggall=torch.autograd.grad(terms[label],trainable+[z,decoded_n],retain_graph=True,allow_unused=True)
+                gg=ggall[:len(trainable)]; zgrad=ggall[-2]; xgrad=ggall[-1]
                 norm=float(torch.sqrt(sum((q.detach().square().sum() for q in gg if q is not None),torch.zeros((),device=device))))
-                direct_grad=torch.autograd.grad(terms[label],direct_param,retain_graph=True,allow_unused=True)[0]
-                mar_grad=torch.autograd.grad(terms[label],mar_params,retain_graph=True,allow_unused=True) if mar_params else []
+                direct_grad=gg[direct_idx] if direct_idx is not None else None
+                mar_grad=[gg[i] for i in mar_indices]
                 mar_norm=float(torch.sqrt(sum((q.detach().square().sum() for q in mar_grad if q is not None),torch.zeros((),device=device)))) if mar_params else 0.
                 out.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"component":label,
                     "physical_nll":float(terms[label].detach()),"conditioning_parameter_grad_norm":norm,
@@ -545,6 +553,7 @@ def main():
     p.add_argument("--plans",default="01_stand,02_lift_left_early,03_lift_right_early,04_lift_left_late,08_slide_left,09_slide_right,06_alternate_left_first,15_walk_left_first")
     p.add_argument("--seeds",default="2026122901,2026122902")
     p.add_argument("--no-checkpoint",action="store_true")
+    p.add_argument("--resume",action="store_true",help="resume generation rows already completed in the output CSV")
     p.add_argument("--device",default="cuda:0")
     a=p.parse_args(); device=torch.device(a.device)
     if device.type=="cuda": torch.cuda.set_device(device)
