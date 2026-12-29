@@ -134,3 +134,18 @@ python research/frozen-state-likelihood-gradients/run.py --mode generation --arm
 ```
 
 Replace A/1000 with each of the eight arm/update pairs for the complete replay. `generation_summary.csv`, `native_summary.csv`, and `saved_panel_summary.csv` are compact summaries; per-condition CSVs preserve the individual records.
+
+## Finite AdamW motion perturbation — initial control milestone
+
+The finite-update inference path now exports only disposable parameter displacements from the existing native mixed-timestep replay, maps them by the actual optimizer parameter order, applies each displacement to a temporary in-memory model, and restores the saved raw parameters exactly after each candidate. No checkpoint or optimizer state is modified. A pilot of B_2000 / standing / seed 2026122901 reproduced the archived native features and world joints exactly (maximum and mean absolute difference 0); parameter restoration error was 0. The saved exact replay rows are in `results/finite_update_replay_check.csv`.
+
+The first walking decomposition uses the existing two fixed seeds for both walking plans. Under the untouched B_2000 checkpoint, per foot, the 300 persistent STICK edges comprised 181 grounded, 10 elevated, and 109 penetrating edges on the left, and 258 grounded, 6 elevated, and 36 penetrating edges on the right. These use the corrected minimum of the three support-point Y coordinates and the established 0.020287618041038513 m tolerance. The remaining 80 edges per foot were 56 persistent AIR and 24 mixed-boundary edges. In the STICK speed sum, grounded edges contributed 26.3% (left) / 37.7% (right) of each foot's all-edge speed sum; elevated STICK edges contributed 10.4% / 6.1%, and penetrating STICK edges 9.7% / 3.4%. This identifies substantial timing/grounding contamination in the raw walking STICK-speed aggregate while also leaving appreciable movement on geometrically grounded edges. Per-plan, per-seed sums and squared-speed sums are in `results/finite_update_walking_decomposition.csv`.
+
+Reproduction (from repository root, MARDM environment):
+
+```bash
+python research/frozen-state-likelihood-gradients/run.py --mode native --arm B --step 2000 --mixed-timestep --batch-seed 3 --delta-dir /tmp/physmard-finite-deltas --device cuda:0
+python research/frozen-state-likelihood-gradients/run.py --mode finite --arm B --step 2000 --delta-file /tmp/physmard-finite-deltas/B_2000_batch3.pt --candidates untouched,baseline,k0,k1,k4,k10,k_equal_sd,k25,k32,k100 --finite-out /tmp/physmard-finite-update --device cuda:0
+```
+
+This is an intermediate control result. It does not yet establish whether AIR-height changes the executed lift; that requires the matched perturbed-panel comparisons now running.

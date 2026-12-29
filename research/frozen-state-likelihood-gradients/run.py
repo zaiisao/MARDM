@@ -299,6 +299,34 @@ def load_arm(arm, step, device):
     return model, ae, posterior, trainable, saved, path
 
 
+def adam_delta_export(arm, step, batch_seed, saved, model, trainable, baseline_delta, family_updates, checkpoint_path, delta_dir):
+    """Write only disposable adapter displacements, never model or optimizer state."""
+    by_id = {id(param): name for name, param in model.named_parameters()}
+    names = [by_id.get(id(param)) for param in trainable]
+    if any(name is None for name in names) or set(names) != set(saved["trainable_names"]):
+        raise RuntimeError("optimizer parameter objects do not match checkpoint trainable names")
+    def split(flat):
+        result, offset = {}, 0
+        for name, param in zip(names, trainable):
+            n = param.numel()
+            result[name] = flat[offset:offset+n].reshape(param.shape).detach().cpu().clone()
+            offset += n
+        if offset != flat.numel():
+            raise RuntimeError("AdamW displacement size mismatch")
+        return result
+    f1 = {}
+    for k, (delta, _, _, _) in family_updates["F1"].items():
+        label = "k_equal_sd" if abs(k - (0.07805517315864563 / 0.020287618041038513)**2) < 1e-8 else f"k{float(k):g}"
+        f1[label] = {"k": float(k), "parameters": split(delta)}
+    payload = {"arm": arm, "step": step, "batch_seed": batch_seed,
+               "checkpoint_sha256": sha(checkpoint_path), "trainable_names": names,
+               "baseline": split(baseline_delta), "F1": f1}
+    delta_dir = Path(delta_dir); delta_dir.mkdir(parents=True, exist_ok=True)
+    out = delta_dir / f"{arm}_{step}_batch{batch_seed}.pt"
+    torch.save(payload, out)
+    print(f"saved disposable deltas: {out}", flush=True)
+
+
 def native(args, device):
     arm, step = args.arm, args.step
     seed_offset = int(args.batch_seed) * 100_000
@@ -473,6 +501,9 @@ def native(args, device):
             delta, pre, post = counterfactual(total_tuple)
             updates[k]=(delta, pre, post, total_tuple)
         family_updates[fam]=updates
+    if args.delta_dir:
+        adam_delta_export(arm, step, args.batch_seed, saved, model, trainable, baseline_delta,
+                          family_updates, path, args.delta_dir)
     # Compare direct-MLP and MAR-side components against the same arm baseline.
     for fam, updates in family_updates.items():
         base_key=family_keys[fam]
@@ -734,6 +765,217 @@ def differentiable_generation(args, device):
                       "output":str(outpath),"rows":count,"replay_max_abs":max_error},indent=2))
 
 
+def finite_update_generation(args, device):
+    """Generate a matched prescribed panel under disposable AdamW displacements."""
+    import utils.per_foot as per_foot
+    arm, step = args.arm, args.step
+    model, ae, posterior, trainable, saved, checkpoint_path = load_arm(arm, step, device)
+    model.eval()
+    delta_file = Path(args.delta_file)
+    delta = torch.load(delta_file, map_location="cpu", weights_only=False)
+    if delta["arm"] != arm or delta["step"] != step or delta["checkpoint_sha256"] != sha(checkpoint_path):
+        raise RuntimeError("displacement provenance does not match the loaded checkpoint")
+    names = delta["trainable_names"]
+    if set(names) != set(saved["trainable_names"]):
+        raise RuntimeError("displacement trainable parameter set mismatch")
+    params = dict(model.named_parameters())
+    original = {n: params[n].detach().clone() for n in names}
+    manifest = json.loads(PLAN_MANIFEST.read_text())["plans"]
+    mean, std = [torch.as_tensor(np.load(fourarm.DATA / f"{n}.npy").astype(np.float32), device=device)
+                 for n in ("Mean", "Std")]
+    tol = 0.020287618041038513
+    rows, walking_rows, max_native, max_world = [], [], 0., 0.
+    arrays = {}
+
+    for candidate in args.candidates.split(","):
+        if candidate in ("untouched", "zero"):
+            update = None
+        elif candidate == "baseline":
+            update = delta["baseline"]
+        else:
+            if candidate not in delta["F1"]:
+                raise KeyError(f"candidate {candidate} missing from {delta_file}")
+            update = delta["F1"][candidate]["parameters"]
+        with torch.no_grad():
+            for n in names:
+                params[n].copy_(original[n])
+                if update is not None:
+                    if update[n].shape != params[n].shape:
+                        raise RuntimeError(f"shape mismatch for {n}")
+                    params[n].add_(update[n].to(device=device, dtype=params[n].dtype))
+        update_l2 = (float(torch.sqrt(sum((v.to(torch.float64).square().sum() for v in update.values()), torch.zeros((), dtype=torch.float64))))
+                     if update is not None else 0.)
+        update_max = max((float(v.abs().max()) for v in update.values()), default=0.) if update is not None else 0.
+        candidate_arrays = {}
+        for plan in args.plans.split(","):
+            for seed in [int(s) for s in args.seeds.split(",")]:
+                source = PANEL / f"step_{step:04d}/arm_{arm}/{plan}/seed_{seed}.npz"
+                with np.load(source, allow_pickle=False) as z:
+                    rec = {k: z[k] for k in z.files}
+                frames = len(rec["native"])
+                states_np = rec["states"].astype(np.int64)
+                states = torch.as_tensor(states_np[None], device=device, dtype=torch.long)
+                geometry = torch.as_tensor(rec["geometry"], device=device, dtype=torch.float32).reshape(1, 12)
+                lengths = torch.tensor([frames // ae.temporal_stride], device=device, dtype=torch.long)
+                fourarm.seed_all(seed)
+                with torch.no_grad():
+                    z = model.generate([manifest[plan]["text"]], lengths, timesteps=18,
+                        cond_scale=1.0, geometry=geometry, contact_states=states, temperature=1.0)
+                    decoded_n = ae.decode(z)
+                    native = (decoded_n * std + mean)[0]
+                    world = recover_from_ric(native[None], 22)[0]
+                native_np = native.detach().cpu().numpy()
+                world_np = world.detach().cpu().numpy()
+                ne = np.abs(native_np - rec["native"]).astype(np.float64)
+                we = np.abs(world_np - rec["world"]).astype(np.float64)
+                max_native = max(max_native, float(ne.max()))
+                max_world = max(max_world, float(we.max()))
+                candidate_arrays[f"{plan}_{seed}_native"] = native_np.astype(np.float32)
+                candidate_arrays[f"{plan}_{seed}_world"] = world_np.astype(np.float32)
+
+                ankle = world.index_select(1, torch.tensor([7, 8], device=device)).permute(1, 0, 2)
+                toe = world.index_select(1, torch.tensor([10, 11], device=device)).permute(1, 0, 2)
+                points, _, _ = foot_measurements(ankle, toe, geometry.reshape(2, 6))
+                ph = points[..., 1]
+                hmin = ph.amin(-1)
+                states2 = torch.as_tensor(states_np, device=device, dtype=torch.long)
+                pvel = horizontal_support_velocities(points)
+                dest_idx = torch.where(states2[:, 1:] >= 5, 2, 1)
+                sv = pvel.gather(2, dest_idx[..., None, None].expand(-1, -1, 1, 2)).squeeze(2)
+                speed = torch.linalg.vector_norm(sv, dim=-1)
+                speed_np = speed.detach().cpu().numpy()
+                hmin_np = hmin.detach().cpu().numpy()
+                ankle_v = torch.diff(ankle, dim=1) * 20.0
+                toe_v = torch.diff(toe, dim=1) * 20.0
+                ankle_v_np = ankle_v.detach().cpu().numpy()
+                toe_v_np = toe_v.detach().cpu().numpy()
+                masks = per_foot.plans(states_np)
+                root = world[:, 0]
+                root_v = torch.diff(root, dim=0) * 20.0
+                root_speed = torch.linalg.vector_norm(root_v[:, [0, 2]], dim=-1)
+                root_path = torch.linalg.vector_norm(torch.diff(root[:, [0, 2]], dim=0), dim=-1).sum()
+                root_vertical = root[-1, 1] - root[0, 1]
+                rel = world - root[:, None, :]
+                rel_v = torch.diff(rel, dim=0) * 20.0
+                nonfoot_j = torch.tensor([i for i in range(22) if i not in (7, 8, 10, 11)], device=device)
+                nonfoot_speed = torch.linalg.vector_norm(rel_v.index_select(1, nonfoot_j), dim=-1).mean()
+                all_rel_speed = torch.linalg.vector_norm(rel_v, dim=-1).mean()
+                for foot in range(2):
+                    state = states_np[foot]
+                    air = state == 0
+                    stick, slide = masks["STICK"][foot], masks["SLIDE"][foot]
+                    grounded_frame = np.abs(hmin_np[foot]) <= tol
+                    support_h = ph[foot, :, 1]
+                    h = hmin_np[foot]
+                    air_np = air
+                    hm = h[air_np]
+                    av = ankle_v_np[foot]
+                    tv = toe_v_np[foot]
+                    air_edges = air[:-1] & air[1:]
+                    stick_speed = speed_np[foot, stick]
+                    slide_speed = speed_np[foot, slide]
+                    stick_ground = stick & grounded_frame[:-1] & grounded_frame[1:]
+                    air_target = air & np.isin(states_np[1-foot], (1, 3, 5))
+                    pad_h = support_h.detach().cpu().numpy()
+                    heel_h = ph[foot, :, 0].detach().cpu().numpy()
+                    toe_h = ph[foot, :, 2].detach().cpu().numpy()
+                    ankle_h = ankle[foot, :, 1].detach().cpu().numpy()
+                    frame_row = {
+                        "arm": arm, "step": step, "batch_seed": delta["batch_seed"],
+                        "candidate": candidate, "k": (delta["F1"].get(candidate, {}).get("k", 0.) if candidate.startswith("k") else ""),
+                        "parameter_delta_l2": update_l2, "parameter_delta_max_abs": update_max,
+                        "plan": plan, "seed": seed, "foot": foot, "frames": frames,
+                        "air_frames": int(air.sum()), "stick_edges": int(stick.sum()), "slide_edges": int(slide.sum()),
+                        "replay_native_max_abs": float(ne.max()), "replay_native_mean_abs": float(ne.mean()),
+                        "replay_world_max_abs": float(we.max()), "replay_world_mean_abs": float(we.mean()),
+                        "air_min_clearance_mean_m": float(np.mean(hm)) if hm.size else float("nan"),
+                        "air_min_clearance_median_m": float(np.median(hm)) if hm.size else float("nan"),
+                        "air_pad_height_mean_m": float(pad_h[air].mean()) if air.any() else float("nan"),
+                        "air_heel_height_mean_m": float(heel_h[air].mean()) if air.any() else float("nan"),
+                        "air_toe_tip_height_mean_m": float(toe_h[air].mean()) if air.any() else float("nan"),
+                        "air_ankle_height_mean_m": float(ankle_h[air].mean()) if air.any() else float("nan"),
+                        "air_above_tol_fraction": float(np.mean(hm > tol)) if hm.size else float("nan"),
+                        "air_within_tol_fraction": float(np.mean(np.abs(hm) <= tol)) if hm.size else float("nan"),
+                        "air_below_tol_fraction": float(np.mean(hm < -tol)) if hm.size else float("nan"),
+                        "air_penetration_mean_m": float(np.maximum(-hm, 0).mean()) if hm.size else float("nan"),
+                        "air_peak_clearance_m": float(hm.max()) if hm.size else float("nan"),
+                        "air_clear_seconds": float(np.sum(hm > tol) / 20.) if hm.size else float("nan"),
+                        "air_horizontal_ankle_speed_m_s": float(np.linalg.norm(av[air_edges][:, [0, 2]], axis=-1).mean()) if air_edges.any() else float("nan"),
+                        "air_abs_vertical_ankle_speed_m_s": float(np.abs(av[air_edges, 1]).mean()) if air_edges.any() else float("nan"),
+                        "stick_support_speed_mean_m_s": float(stick_speed.mean()) if stick_speed.size else float("nan"),
+                        "stick_support_speed_rms_m_s": float(np.sqrt(np.square(stick_speed).mean())) if stick_speed.size else float("nan"),
+                        "stick_support_speed_median_m_s": float(np.median(stick_speed)) if stick_speed.size else float("nan"),
+                        "stick_grounded_fraction": float(stick_ground.sum() / max(int(stick.sum()), 1)),
+                        "stick_penetration_mean_m": float(np.maximum(-h[:-1][stick], 0).mean()) if stick.any() else float("nan"),
+                        "slide_support_speed_mean_m_s": float(slide_speed.mean()) if slide_speed.size else float("nan"),
+                        "slide_support_speed_rms_m_s": float(np.sqrt(np.square(slide_speed).mean())) if slide_speed.size else float("nan"),
+                        "slide_grounded_fraction": float((grounded_frame[:-1][slide] & grounded_frame[1:][slide]).mean()) if slide.any() else float("nan"),
+                        "root_horizontal_speed_mean_m_s": float(root_speed.mean()),
+                        "root_travel_m": float(root_path), "root_vertical_displacement_m": float(root_vertical),
+                        "root_relative_joint_speed_mean_m_s": float(all_rel_speed),
+                        "nonfoot_root_relative_joint_speed_mean_m_s": float(nonfoot_speed),
+                    }
+                    if air_target.any():
+                        other = 1 - foot
+                        frame_row.update({
+                            "target_air_opposite_stick_frames": int(air_target.sum()),
+                            "target_minus_opposite_clearance_mean_m": float((h[air_target] - hmin_np[other, air_target]).mean()),
+                            "target_air_and_opposite_grounded_fraction": float((np.abs(hmin_np[other, air_target]) <= tol).mean()),
+                        })
+                    else:
+                        frame_row.update({"target_air_opposite_stick_frames": 0,
+                                          "target_minus_opposite_clearance_mean_m": float("nan"),
+                                          "target_air_and_opposite_grounded_fraction": float("nan")})
+                    rows.append(frame_row)
+
+                    if plan.startswith(("15_walk", "16_walk")):
+                        state_edge = state[1:] != state[:-1]
+                        h0, h1 = h[:-1], h[1:]
+                        stick_pen = stick & ((h0 < -tol) | (h1 < -tol))
+                        stick_up = stick & ~stick_pen & ((h0 > tol) | (h1 > tol))
+                        stick_ground = stick & ~stick_pen & ~stick_up
+                        buckets = {
+                            "stick_grounded": stick_ground,
+                            "stick_elevated": stick_up,
+                            "stick_penetrating": stick_pen,
+                            "slide": slide,
+                            "air": masks["AIR"][foot],
+                            "mixed_boundary": state_edge,
+                        }
+                        if sum(int(mask.sum()) for mask in buckets.values()) != len(state) - 1:
+                            raise RuntimeError("walking edge decomposition is not exhaustive and disjoint")
+                        for category, mask in buckets.items():
+                            q = speed_np[foot, mask]
+                            walking_rows.append({
+                                "arm": arm, "step": step, "batch_seed": delta["batch_seed"],
+                                "candidate": candidate, "plan": plan, "seed": seed, "foot": foot,
+                                "category": category, "edges": int(mask.sum()),
+                                "support_speed_sum_m_s": float(q.sum()),
+                                "support_speed_sq_sum_m2_s2": float(np.square(q).sum()),
+                                "support_speed_mean_m_s": float(q.mean()) if q.size else float("nan"),
+                                "support_speed_rms_m_s": float(np.sqrt(np.square(q).mean())) if q.size else float("nan"),
+                            })
+        with torch.no_grad():
+            for n in names:
+                params[n].copy_(original[n])
+        arr_path = Path(args.finite_out) / "motions" / f"{arm}_{step}_batch{delta['batch_seed']}_{candidate}.npz"
+        arr_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(arr_path, **candidate_arrays)
+        if device.type == "cuda": torch.cuda.empty_cache()
+
+    restored_error = max(float((params[n].detach() - original[n]).abs().max()) for n in names)
+    outdir = Path(args.finite_out); outdir.mkdir(parents=True, exist_ok=True)
+    base = outdir / f"finite_{arm}_{step}_batch{delta['batch_seed']}"
+    for suffix, data in (("per_motion.csv", rows), ("walking_decomposition.csv", walking_rows)):
+        if data:
+            with Path(str(base) + "_" + suffix).open("w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=data[0].keys()); w.writeheader(); w.writerows(data)
+    print(json.dumps({"arm":arm,"step":step,"batch_seed":delta["batch_seed"],"rows":len(rows),
+                      "walking_rows":len(walking_rows),"native_replay_max_abs":max_native,
+                      "world_replay_max_abs":max_world,"restored_parameter_max_abs":restored_error,
+                      "output":str(base)},indent=2))
+
+
 def saved_panel(args, device):
     """Motion-space values/derivatives for every existing prescribed panel array."""
     posterior=fourarm.ContactModel()
@@ -810,7 +1052,7 @@ def saved_panel(args, device):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--mode",choices=("sanity","native","generation","saved"),required=True)
+    p.add_argument("--mode",choices=("sanity","native","generation","saved","finite"),required=True)
     p.add_argument("--arm",choices=tuple(ARMS),default="A")
     p.add_argument("--step",type=int,choices=STEPS,default=1000)
     p.add_argument("--timestep",type=int,default=499)
@@ -821,10 +1063,15 @@ def main():
     p.add_argument("--seeds",default="2026122901,2026122902")
     p.add_argument("--no-checkpoint",action="store_true")
     p.add_argument("--resume",action="store_true",help="resume generation rows already completed in the output CSV")
+    p.add_argument("--delta-dir",default="",help="write disposable AdamW displacement tensors here")
+    p.add_argument("--delta-file",default="",help="saved disposable AdamW displacement payload for finite generation")
+    p.add_argument("--candidates",default="untouched,baseline,k0,k1,k4,k10,k_equal_sd,k25,k32,k100")
+    p.add_argument("--finite-out",default="/tmp/physmard-finite-update")
     p.add_argument("--device",default="cuda:0")
     a=p.parse_args(); device=torch.device(a.device)
     if device.type=="cuda": torch.cuda.set_device(device)
     if a.mode=="sanity": sanity(device)
+    elif a.mode=="finite": finite_update_generation(a,device)
     elif a.timesteps:
         import gc
         for t in [int(x) for x in a.timesteps.split(",") if x]:

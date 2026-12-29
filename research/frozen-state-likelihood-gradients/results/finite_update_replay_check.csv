@@ -1,0 +1,3 @@
+arm,step,batch_seed,candidate,plan,seed,foot,replay_native_max_abs,replay_native_mean_abs,replay_world_max_abs,replay_world_mean_abs
+B,2000,3,untouched,01_stand,2026122901,0,0.0,0.0,0.0,0.0
+B,2000,3,untouched,01_stand,2026122901,1,0.0,0.0,0.0,0.0
