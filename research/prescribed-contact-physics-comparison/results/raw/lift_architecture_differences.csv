@@ -1,0 +1,13 @@
+step,case,side,contrast,metric,n_seed,reference_mean,comparison_mean,paired_difference,CI_low,CI_high
+2000,lift_early,left,P-R,target_minus_opposite_height_m,8,-0.005696594547243625,-0.004352524278669825,0.0013440702685738,-0.00045563562290771247,0.0036830327439637627
+2000,lift_early,left,P-R,target_above_tolerance_fraction,8,0.025,0.025,0.0,0.0,0.0
+2000,lift_early,left,P-R,both_execution_fraction,8,0.025,0.025,0.0,0.0,0.0
+2000,lift_early,right,P-R,target_minus_opposite_height_m,8,0.011446605588765637,0.010244886362540687,-0.0012017192262249502,-0.0032939069825356233,0.0004934784014198368
+2000,lift_early,right,P-R,target_above_tolerance_fraction,8,0.06875,0.03125,-0.0375,-0.11249999999999999,0.0
+2000,lift_early,right,P-R,both_execution_fraction,8,0.03125,0.025,-0.006249999999999999,-0.018749999999999996,0.0
+2000,lift_late,left,P-R,target_minus_opposite_height_m,8,-0.0005013163285691371,-0.00039862196802665107,0.00010269436054248705,-0.0023878024111016385,0.0024524531209094372
+2000,lift_late,left,P-R,target_above_tolerance_fraction,8,0.0,0.0,0.0,0.0,0.0
+2000,lift_late,left,P-R,both_execution_fraction,8,0.0,0.0,0.0,0.0,0.0
+2000,lift_late,right,P-R,target_minus_opposite_height_m,8,0.009116464242004439,0.008209906811732663,-0.0009065574302717755,-0.003128941183603263,0.0006643554142061494
+2000,lift_late,right,P-R,target_above_tolerance_fraction,8,0.1,0.03125,-0.06875,-0.22500000000000003,0.018750000000000003
+2000,lift_late,right,P-R,both_execution_fraction,8,0.1,0.03125,-0.06875,-0.22500000000000003,0.018750000000000003

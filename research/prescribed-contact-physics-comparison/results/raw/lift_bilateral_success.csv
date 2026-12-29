@@ -1,0 +1,5 @@
+arm,step,case,n_seed,both_left_and_right_all_frames_success_fraction
+P,2000,lift_early,8,0.0
+P,2000,lift_late,8,0.0
+R,2000,lift_early,8,0.0
+R,2000,lift_late,8,0.0

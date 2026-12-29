@@ -1,0 +1,13 @@
+step,case,side,contrast,metric,n_seed,reference_mean,comparison_mean,paired_difference,CI_low,CI_high
+2000,lift_early,left,P-R,target_minus_opposite_height_m,8,-0.0005431795682085002,0.00048823789388321255,0.0010314174620917127,-0.00018350983084893346,0.0026810066375014627
+2000,lift_early,left,P-R,target_above_tolerance_fraction,8,0.0,0.0,0.0,0.0,0.0
+2000,lift_early,left,P-R,both_execution_fraction,8,0.0,0.0,0.0,0.0,0.0
+2000,lift_early,right,P-R,target_minus_opposite_height_m,8,0.003700235054948481,0.0024932335154356625,-0.0012070015395128186,-0.0029661705735906183,0.00018115127439156709
+2000,lift_early,right,P-R,target_above_tolerance_fraction,8,0.025,0.025,0.0,0.0,0.0
+2000,lift_early,right,P-R,both_execution_fraction,8,0.025,0.025,0.0,0.0,0.0
+2000,lift_late,left,P-R,target_minus_opposite_height_m,8,0.004311706625197502,0.0054157106525140625,0.00110400402731656,-0.0001021171423853151,0.0028359347243338004
+2000,lift_late,left,P-R,target_above_tolerance_fraction,8,0.0,0.0,0.0,0.0,0.0
+2000,lift_late,left,P-R,both_execution_fraction,8,0.0,0.0,0.0,0.0,0.0
+2000,lift_late,right,P-R,target_minus_opposite_height_m,8,0.0006967793154247122,-0.0008514758681136131,-0.001548255183538325,-0.004194225312814912,2.6057343204071104e-05
+2000,lift_late,right,P-R,target_above_tolerance_fraction,8,0.0375,0.03125,-0.006249999999999999,-0.018749999999999996,0.0
+2000,lift_late,right,P-R,both_execution_fraction,8,0.0375,0.03125,-0.006249999999999999,-0.018749999999999996,0.0
