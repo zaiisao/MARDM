@@ -235,6 +235,22 @@ def sanity(device):
         fm = objective_terms(x.detach()-eps*direction, torch.tensor([len(rec["native"])], device=device), mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)["P3"]
         fd = float((fp-fm)/(2*eps))
     analytic = float((grad*direction).sum())
+    # A separate real frozen-AE latent check confirms the decoder-side graph.
+    z_ae = ae.encode((native - mean) / std).detach().requires_grad_(True)
+    decoded_from_ae = ae.decode(z_ae)
+    ae_terms = objective_terms(decoded_from_ae, torch.tensor([len(rec["native"])], device=device),
+                               mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)
+    zgrad = torch.autograd.grad(ae_terms["P3"], z_ae)[0]
+    zdir = zgrad / zgrad.norm().clamp_min(1e-20)
+    zfd_checks=[]
+    for zeps in (1e-2, 3e-3, 1e-3, 3e-4, 1e-4):
+        with torch.no_grad():
+            zfp = objective_terms(ae.decode(z_ae + zeps*zdir), torch.tensor([len(rec["native"])], device=device),
+                                  mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)["P3"]
+            zfm = objective_terms(ae.decode(z_ae - zeps*zdir), torch.tensor([len(rec["native"])], device=device),
+                                  mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)["P3"]
+            zfd_checks.append({"epsilon_latent":zeps,"central_difference":float((zfp-zfm)/(2*zeps))})
+    zanalytic = float((zgrad*zdir).sum())
     sd = obs.scales()
     htest = torch.tensor([0., float(sd["air_height_mean"].detach()) + .05], device=device, requires_grad=True)
     air_test = -torch.distributions.Normal(sd["air_height_mean"],sd["air_height_sd"]).log_prob(htest).sum()
@@ -255,6 +271,10 @@ def sanity(device):
               "P3_gradient_finite_nonzero": finite, "P3_latent_input_grad_norm": float(grad.norm()),
               "P3_directional_finite_difference": {"epsilon_normalized":eps,"autograd":analytic,"central_difference":fd,
                     "relative_error":abs(fd-analytic)/max(abs(analytic),1e-12)},
+              "frozen_AE_latent_gradient_norm": float(zgrad.norm()),
+              "frozen_AE_latent_directional_finite_difference": {"autograd":zanalytic,"checks":[
+                    {**q,"relative_error":abs(q["central_difference"]-zanalytic)/max(abs(zanalytic),1e-12)}
+                    for q in zfd_checks]},
               "air_height_gradient_at_ground_and_above_mu": gh.detach().cpu().tolist(),
               "slide_to_stick_gradient_precision_ratio_same_velocity": float((sd["stick_speed_sd"]/sd["slide_speed_sd"]).square().detach()),
               "free_to_stick_gradient_precision_ratio_same_velocity": float((sd["stick_speed_sd"]/sd["free_speed_sd"]).square().detach()),
@@ -281,6 +301,7 @@ def load_arm(arm, step, device):
 
 def native(args, device):
     arm, step = args.arm, args.step
+    seed_offset = int(args.batch_seed) * 100_000
     model, ae, posterior, trainable, saved, path = load_arm(arm, step, device)
     # The original optimizer updates adapters only. Temporarily enable the frozen
     # non-CLIP backbone solely to measure hypothetical gradient reachability.
@@ -292,12 +313,12 @@ def native(args, device):
                   if n.startswith(("MARTransformer.", "input_process.", "position_enc.", "cond_emb.", "mask_latent"))]
     dataset, mean_np, std_np = fourarm.dataset_and_normalization()
     mean = torch.as_tensor(mean_np, device=device); std = torch.as_tensor(std_np, device=device)
-    stream = fourarm.TrainingStream(len(dataset), fourarm.SEED + 400)
-    fourarm.seed_all(fourarm.SEED + 850000)
+    stream = fourarm.TrainingStream(len(dataset), fourarm.SEED + 400 + seed_offset)
+    fourarm.seed_all(fourarm.SEED + 850000 + seed_offset)
     batch = fourarm.batch_from(dataset, stream.take(16, len(dataset)), device, mean, std)
     captions, motion, lengths = batch
     # Contact posterior and text are fixed identically across arms/checkpoints.
-    fourarm.seed_all(fourarm.SEED + 850001)
+    fourarm.seed_all(fourarm.SEED + 850001 + seed_offset)
     with torch.no_grad():
         latents = ae.encode(motion)
         joints = recover_from_ric(motion * std + mean, 22)
@@ -311,11 +332,16 @@ def native(args, device):
     token_lengths = lengths // ae.temporal_stride
     diffusion = model.DiffMLPs.train_diffusion
     # One identical native masked prediction realization, then stratify its sampled t values.
-    if args.timestep < 0 or args.timestep >= diffusion.num_timesteps:
+    if not args.mixed_timestep and (args.timestep < 0 or args.timestep >= diffusion.num_timesteps):
         raise ValueError(f"timestep must be in [0, {diffusion.num_timesteps - 1}]")
-    times = torch.full((model.diffmlps_batch_mul, b), args.timestep, device=device, dtype=torch.long)
+    if args.mixed_timestep:
+        fourarm.seed_all(fourarm.SEED + 850009 + seed_offset)
+        times = torch.randint(diffusion.num_timesteps, (model.diffmlps_batch_mul, b), device=device)
+        args.timestep = -1
+    else:
+        times = torch.full((model.diffmlps_batch_mul, b), args.timestep, device=device, dtype=torch.long)
     # Reset exact common RNG immediately before the existing forward implementation (mask/noise).
-    fourarm.seed_all(fourarm.SEED + 850010)
+    fourarm.seed_all(fourarm.SEED + 850010 + seed_offset)
     recon, pred = model.forward_loss(latents, captions, token_lengths, geometry, states, times, cond_vector=text)
     r, b, tok, dim = pred.shape
     decoded_n = ae.decode(pred.reshape(r*b, tok, dim).transpose(1,2))
@@ -362,6 +388,21 @@ def native(args, device):
     g_rec = flat(base_grad); g_pair = flat(pair_gradients) if pair_gradients else torch.zeros_like(g_rec)
     base = g_rec + coeff*g_pair
     # Disposable AdamW copies preserve each checkpoint's moments and step count.
+    original_trainable=[p.detach().clone() for p in trainable]
+    def state_fingerprint(value, h):
+        if torch.is_tensor(value):
+            tensor=value.detach().cpu().contiguous()
+            h.update(str((tuple(tensor.shape),str(tensor.dtype))).encode())
+            h.update(tensor.numpy().tobytes())
+        elif isinstance(value,dict):
+            for key in sorted(value,key=repr):
+                state_fingerprint(key,h);state_fingerprint(value[key],h)
+        elif isinstance(value,(list,tuple)):
+            for item in value: state_fingerprint(item,h)
+        else: h.update(repr(value).encode())
+    optimizer_fingerprint=hashlib.sha256()
+    state_fingerprint(saved["optimizer"],optimizer_fingerprint)
+    optimizer_fingerprint_before=optimizer_fingerprint.hexdigest()
     def counterfactual(gradient_tuple):
         shadow = [nn.Parameter(p.detach().clone()) for p in trainable]
         opt = torch.optim.AdamW(shadow, lr=1e-3)
@@ -397,9 +438,6 @@ def native(args, device):
     air_mean = float(scales["air_height_mean"].detach())
     multipliers = (0., 1., 4., 10., (sigma_air/sigma_contact)**2, 25., 32., 100.)
     family_keys = {"F1":"P0", "F2":"P2", "F3":"P3"}
-    metric_keys = ("reconstruction", "paired", "air_height", "p0_height", "p0_pitch",
-                   "p0_stick_velocity", "other_pitch", "slide_velocity", "free_velocity",
-                   "penetration", "P0", "P1", "P2", "P3")
     metric_grads = {"reconstruction":flat(base_grad), "paired":flat(pair_gradients) if pair_gradients else torch.zeros_like(base),
                     "arm_baseline":base,
                     **{k:flat(phys_grads[k]) for k in names}}
@@ -418,6 +456,11 @@ def native(args, device):
     trainable_names=list(saved["trainable_names"])
     direct_ids=[i for i,n in enumerate(trainable_names) if n.endswith("DiffMLPs.net.physical_embed.weight")]
     mar_ids=[i for i,n in enumerate(trainable_names) if "contact_adapter" in n]
+    def grad_group_norm(gs, ids):
+        return float(torch.sqrt(sum((gs[i].detach().square().sum() for i in ids if gs[i] is not None),torch.zeros((),device=device))))
+    def delta_group_norm(delta, ids):
+        return float(torch.sqrt(sum((delta[sum(p.numel() for p in trainable[:i]):sum(p.numel() for p in trainable[:i+1])].square().sum()
+                                     for i in ids),torch.zeros((),device=device))))
     family_updates={}
     for fam, base_key in family_keys.items():
         base_phys = phys_grads[base_key]
@@ -431,25 +474,21 @@ def native(args, device):
             updates[k]=(delta, pre, post, total_tuple)
         family_updates[fam]=updates
     # Compare direct-MLP and MAR-side components against the same arm baseline.
-    def group_delta(gradients, params):
-        if not params: return torch.zeros(0,device=device)
-        return group_flat(gradients, params)
     for fam, updates in family_updates.items():
+        base_key=family_keys[fam]
+        f0=tuple_add(phys_grads[base_key],phys_grads["air_height"],-1.) if fam in ("F2","F3") else phys_grads[base_key]
         d0=updates[0.][0]
         d1=updates[1.][0]
         for k,(delta,pre,post,total_tuple) in updates.items():
             raw=flat(total_tuple)
-            base_key=family_keys[fam]
-            k_air = (k if fam == "F1" else k-1.)
-            # F1 k=0 is P0; F2/F3 k=0 is their k=1 residual minus AIR.
-            air_scale = k_air
             clipped_scale=min(1.,1./max(float(raw.norm()),1e-30))
             air_nll_k=None if k==0 else float(gaussian_nll(parts["air_height_residual"],scales["air_height_sd"],parts["air_height_mask"],
                      torch.sqrt(variances / CPIDM) / (k**.5)).detach())
             air_nll_1=float(parts["air_height"].detach())
             obj0=float(parts["P0"].detach()) if fam=="F1" else float(parts[base_key].detach())-air_nll_1
             objective_nll_k=obj0+(0. if air_nll_k is None else air_nll_k)
-            row={"arm":arm,"step":step,"timestep":args.timestep,"family":fam,"k":k,
+            row={"arm":arm,"step":step,"timestep":args.timestep,"batch_seed":args.batch_seed,
+                 "mixed_timestep":args.mixed_timestep,"times":json.dumps(times.cpu().tolist()),"family":fam,"k":k,
                  "sigma_air_m":sigma_air,"sigma_air_k_m":(None if k==0 else sigma_air/(k**.5)),
                  "sigma_contact_m":sigma_contact,"mu_air_m":air_mean,
                  "objective_nll_k":objective_nll_k,"air_nll_k":air_nll_k,
@@ -459,11 +498,19 @@ def native(args, device):
                  "delta_base_norm":float(baseline_delta.norm()),"delta_P0_norm":float(p0_delta.norm()),
                  "delta_base_preclip_norm":baseline_pre,"delta_base_postclip_norm":baseline_post,
                  "delta_P0_preclip_norm":p0_pre,"delta_P0_postclip_norm":p0_post,
+                 "delta_base_direct_update_norm":delta_group_norm(baseline_delta,direct_ids),
+                 "delta_base_mar_update_norm":delta_group_norm(baseline_delta,mar_ids),
+                 "delta_P0_direct_update_norm":delta_group_norm(p0_delta,direct_ids),
+                 "delta_P0_mar_update_norm":delta_group_norm(p0_delta,mar_ids),
+                 "none_gradient_parameter_count":sum(g is None for g in total_tuple),
                  "delta_base_cos_baseline":1.,"delta_P0_cos_baseline":dot(p0_delta,baseline_delta),
                  "delta_base_relative_difference_P0":float((baseline_delta-p0_delta).norm()/p0_delta.norm()) if p0_delta.norm()>0 else float("nan"),
                  "delta_P0_relative_difference_base":float((p0_delta-baseline_delta).norm()/baseline_delta.norm()) if baseline_delta.norm()>0 else float("nan"),
                  "combined_grad_norm_preclip":float(raw.norm()),"clip_multiplier":clipped_scale,
                  "combined_grad_norm_postclip":float(raw.norm()*clipped_scale),"adamw_update_norm":float(delta.norm()),
+                 "combined_gradient_cos_reconstruction":dot(raw,metric_grads["reconstruction"]),
+                 "combined_gradient_cos_arm_baseline":dot(raw,metric_grads["arm_baseline"]),
+                 "air_gradient_norm":flat(phys_grads["air_height"]).norm().item(),
                  "update_cos_baseline":dot(delta,baseline_delta),
                  "relative_update_difference_baseline":float((delta-baseline_delta).norm()/baseline_delta.norm()) if baseline_delta.norm()>0 else float("nan"),
                  "relative_update_difference_P0":float((delta-p0_delta).norm()/p0_delta.norm()) if p0_delta.norm()>0 else float("nan"),
@@ -472,10 +519,10 @@ def native(args, device):
                  "raw_gradient_air_direction_dot":float(torch.dot(flat(phys_grads["air_height"]),raw)),
                  "raw_gradient_air_crossover_k":float(-torch.dot(flat(phys_grads["air_height"]),flat(tuple_add(base_tuple,f0)))/(flat(phys_grads["air_height"]).square().sum())) if flat(phys_grads["air_height"]).square().sum()>0 else float("nan"),
                  "adamw_air_direction_dot":float(torch.dot(flat(phys_grads["air_height"]),delta)),
-                 "direct_projection_grad_norm":float(torch.sqrt(sum((total_tuple[i].square().sum() for i in direct_ids if total_tuple[i] is not None),torch.zeros((),device=device)))),
-                 "mar_side_grad_norm":float(torch.sqrt(sum((total_tuple[i].square().sum() for i in mar_ids if total_tuple[i] is not None),torch.zeros((),device=device)))),
-                 "direct_projection_update_norm":float(torch.sqrt(sum((delta[sum(p.numel() for p in trainable[:i]):sum(p.numel() for p in trainable[:i+1])].square().sum() for i in direct_ids),torch.zeros((),device=device)))),
-                 "mar_side_update_norm":float(torch.sqrt(sum((delta[sum(p.numel() for p in trainable[:i]):sum(p.numel() for p in trainable[:i+1])].square().sum() for i in mar_ids),torch.zeros((),device=device))))}
+                 "direct_projection_grad_norm":grad_group_norm(total_tuple,direct_ids),
+                 "mar_side_grad_norm":grad_group_norm(total_tuple,mar_ids),
+                 "direct_projection_update_norm":delta_group_norm(delta,direct_ids),
+                 "mar_side_update_norm":delta_group_norm(delta,mar_ids)}
             # First-order objective responses at one fixed, unscaled reference.
             def metric_dot(g, d): return float(torch.dot(g,d)) if g.numel()==d.numel() else float("nan")
             for metric,g in metric_grads.items():
@@ -485,7 +532,16 @@ def native(args, device):
                 row[f"increment_family_k_minus_0_{metric}"]=metric_dot(g,delta-d0)
                 row[f"increment_family_k_minus_baseline_{metric}"]=metric_dot(g,delta-baseline_delta)
             variance_rows.append(row)
-    varpath=OUT/f"variance_sweep_{arm}_{step}_t{args.timestep:04d}.csv"
+    model_unchanged_max_abs=max(float((p.detach()-ref).abs().max()) for p,ref in zip(trainable,original_trainable))
+    optimizer_fingerprint_after=hashlib.sha256()
+    state_fingerprint(saved["optimizer"],optimizer_fingerprint_after)
+    optimizer_unchanged=(optimizer_fingerprint_before==optimizer_fingerprint_after.hexdigest())
+    for row in variance_rows:
+        row["original_model_parameter_max_abs_change"]=model_unchanged_max_abs
+        row["saved_optimizer_state_unchanged"]=optimizer_unchanged
+    batch_tag=f"_b{args.batch_seed}" if args.batch_seed else ""
+    time_tag="mixed" if args.mixed_timestep else f"t{args.timestep:04d}"
+    varpath=OUT/f"variance_sweep_{arm}_{step}_{time_tag}{batch_tag}.csv"
     with varpath.open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=variance_rows[0].keys());w.writeheader();w.writerows(variance_rows)
     rows=[]
@@ -531,11 +587,16 @@ def native(args, device):
             "baseline_adam_preclip_norm":baseline_pre,"baseline_adam_postclip_norm":baseline_post,
             "reconstruction_loss":float(recon.detach()),"paired_loss":float(baseline_pair.detach()),
             "physics_nll":float(parts[label].detach()),"times":json.dumps(times.cpu().tolist())})
-    out=OUT/f"native_{arm}_{step}_t{args.timestep:04d}.csv"; OUT.mkdir(parents=True,exist_ok=True)
+    out=OUT/f"native_{arm}_{step}_{time_tag}{batch_tag}.csv"; OUT.mkdir(parents=True,exist_ok=True)
     with out.open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
+    posterior_schedule=torch.exp(torch.as_tensor(diffusion.posterior_log_variance_clipped,device=device))
+    if args.mixed_timestep:
+        variance_report={str(int(t)):float(posterior_schedule[int(t)]) for t in torch.unique(times).cpu()}
+    else:
+        variance_report=float(posterior_schedule[args.timestep])
     print(json.dumps({"arm":arm,"step":step,"timestep":args.timestep,"num_timesteps":diffusion.num_timesteps,
-                      "posterior_variance":float(torch.exp(torch.as_tensor(diffusion.posterior_log_variance_clipped,device=device))[args.timestep]),
+                      "posterior_variance":variance_report,
                       "checkpoint":str(path),"sha256":sha(path),"device":torch.cuda.get_device_name(device),"rows":rows},indent=2))
 
 
@@ -754,6 +815,8 @@ def main():
     p.add_argument("--step",type=int,choices=STEPS,default=1000)
     p.add_argument("--timestep",type=int,default=499)
     p.add_argument("--timesteps",default="",help="comma-separated native replay strata")
+    p.add_argument("--batch-seed",type=int,default=0,help="deterministic matched-batch replicate index; zero preserves the original batch")
+    p.add_argument("--mixed-timestep",action="store_true",help="draw elementwise timesteps from the uniform training distribution")
     p.add_argument("--plans",default="01_stand,02_lift_left_early,03_lift_right_early,04_lift_left_late,08_slide_left,09_slide_right,06_alternate_left_first,15_walk_left_first")
     p.add_argument("--seeds",default="2026122901,2026122902")
     p.add_argument("--no-checkpoint",action="store_true")
