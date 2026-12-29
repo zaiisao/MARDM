@@ -45,6 +45,17 @@ def finite_json(x):
     return x
 
 
+def motion_family(caption):
+    text=str(caption).lower()
+    if "slide" in text or "sliding" in text: return "slide"
+    if "run" in text or "jog" in text: return "run"
+    if "dance" in text: return "dance"
+    if "jump" in text or "leap" in text or "hop" in text: return "jump"
+    if "walk" in text or "step" in text or "stroll" in text: return "walk"
+    if "stand" in text or "still" in text or "idle" in text: return "stand"
+    return "other"
+
+
 def candidate_blocks(x, y, states, lengths, foot_indices=None):
     """Block support velocities by foot and exact persistent AIR/SLIDE state."""
     # x,y: [batch,foot,edge,2], states [batch,foot,frame]
@@ -453,7 +464,7 @@ def main():
     for t in (0,1,12,24,40,49):
         acp=float(alpha[t]) if alpha is not None else None
         schedule.append({"training_index":t,"diffusion_timestep":t,"alpha_cumprod":acp,"noise_level_sqrt_one_minus_alpha":(math.sqrt(max(0,1-acp)) if acp is not None else None),"posterior_variance_clipped":float(postvars[t])})
-    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"sampling_seed":SEED_BASE+args.replicate,"checkpoint_sha256":EXPECTED,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
+    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"motion_families":[motion_family(c) for c in captions],"sampling_seed":SEED_BASE+args.replicate,"checkpoint_sha256":EXPECTED,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
     (args.out/f"sources_{args.replicate}.json").write_text(json.dumps(finite_json(source_meta),indent=2)+"\n")
     sanity=verify_math(device,stick_sd)
     (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
