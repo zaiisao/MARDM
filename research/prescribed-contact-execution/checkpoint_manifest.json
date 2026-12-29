@@ -1,0 +1,79 @@
+{
+  "base_commit": "0494beb2185f06d999066d606204e50544fbdd72",
+  "base_branch": "research/four-arm-contact-conditioning",
+  "checkpoint_source_root": "/disk2/janine/mardm_four_arm_contact_conditioning",
+  "raw_conditioning_weights": true,
+  "initialization_sha256": "8315048ff45398dd899debb8a973a0f94764e01cf0b5b07aeaf030476d1e52ec",
+  "frozen_ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "posterior_sha256": "d3ad55d42fc491ee0ae9a4147f49edbbece3b62d2ac681bb2c0266b59350b434",
+  "normalization": {
+    "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+  },
+  "steps": {
+    "A": {
+      "0": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_0000.pt",
+        "sha256": "2e6c92bb6a09a25413b009a46e5b310f2a39dfea69812c0bafe568d935c33110",
+        "stable": true
+      },
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_1000.pt",
+        "sha256": "6a923ac85847c8ed85a0b065508563140dbb2b773d37c12329ec3926f64c4bd0",
+        "stable": true
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_2000.pt",
+        "available": false
+      }
+    },
+    "B": {
+      "0": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_0000.pt",
+        "sha256": "178e93cbbe71ade22e38c83052d5dda1fe404e8bd24362d3dbc2c2e90dfd3d5f",
+        "stable": true
+      },
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_1000.pt",
+        "sha256": "6e371c60d61e7e59da7772e1c5767d660b30dc48404fe5640b68672fb5e60a8d",
+        "stable": true
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_2000.pt",
+        "available": false
+      }
+    },
+    "C": {
+      "0": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_0000.pt",
+        "sha256": "29abfc2973b10ffe1471a643939ed27a9168b74dbafde54d62a559db04eb4fa3",
+        "stable": true
+      },
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_1000.pt",
+        "sha256": "4134c955ee41840a869d1da4eb6e9038544d4df0856c99d572cf57414efab833",
+        "stable": true
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_2000.pt",
+        "available": false
+      }
+    },
+    "D": {
+      "0": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_0000.pt",
+        "sha256": "708a851a8ec7f202b8114cd813f420104acff73028ceca823e295a9e889ddb8a",
+        "stable": true
+      },
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_1000.pt",
+        "sha256": "cbcd2d5d105af84248dbbfd7c241cee9165a86b76200818259335773863c2087",
+        "stable": true
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_2000.pt",
+        "available": false
+      }
+    }
+  }
+}

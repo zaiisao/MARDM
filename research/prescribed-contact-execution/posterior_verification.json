@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt",
+  "state_dict_tensors": 67,
+  "synthetic_api_sanity_only": true,
+  "node_shape": [
+    2,
+    8,
+    7
+  ],
+  "edge_shape": [
+    2,
+    7,
+    7,
+    7
+  ],
+  "uniform_node_shape": [
+    2,
+    8,
+    7
+  ],
+  "uniform_edge_shape": [
+    2,
+    7,
+    7,
+    7
+  ],
+  "max_node_sum_error": 1.1920928955078125e-07,
+  "max_edge_sum_error": 1.0371208190917969e-05
+}
