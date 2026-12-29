@@ -99,7 +99,14 @@ def generate(args):
             raise RuntimeError('MARDM.forward received a contact tensor different from the prescribed plan')
         seen_contact['count'] += 1
 
-    hook = model.register_forward_pre_hook(verify_condition, with_kwargs=True)
+    # The historical sampler calls forward_with_CFG, which invokes this
+    # conditioning method directly rather than model.forward. Intercept here
+    # to verify the tensor actually used to build physical conditioning.
+    original_contact_condition = model.contact_condition
+    def checked_contact_condition(geometry, states, token_count):
+        verify_condition(model, (), {'contact_states': states})
+        return original_contact_condition(geometry, states, token_count)
+    model.contact_condition = checked_contact_condition
     try:
         for name in names:
             caption, states = panel.expand(name)
@@ -129,7 +136,7 @@ def generate(args):
                     'device': torch.cuda.get_device_name(device),
                 }), flush=True)
     finally:
-        hook.remove()
+        model.contact_condition = original_contact_condition
 
 
 def write_manifest():

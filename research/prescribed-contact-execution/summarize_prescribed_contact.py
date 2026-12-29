@@ -9,8 +9,8 @@ import torch
 from models.foot_contact.geometry import SLIDE, STICK, classify_contact_transitions, foot_measurements
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL = Path("/disk2/janine/mardm_prescribed_contact_execution")
-OUT = ROOT / "research/prescribed-contact-execution/results"
+PANEL = Path("/disk2/janine/mardm_prescribed_contact_physics_comparison")
+OUT = ROOT / "research/prescribed-contact-physics-comparison/results"
 SEEDS = tuple(range(2026122901, 2026122909))
 PLANS = json.loads((ROOT / "research/prescribed-contact-execution/plan_manifest.json").read_text())["plans"]
 GROUPS = json.loads((ROOT / "research/prescribed-contact-execution/plan_manifest.json").read_text())["groups"]
@@ -86,10 +86,41 @@ def event_scores(truth, pred):
     return out
 
 
-def load_motion(arm, step, plan, seed):
-    path = PANEL / f"step_{step:04d}" / f"arm_{arm}" / plan / f"seed_{seed}.npz"
+def load_motion(arm, step, plan, seed, weights):
+    path = PANEL / weights / f"step_{step:04d}" / f"arm_{arm}" / plan / f"seed_{seed}.npz"
     with np.load(path, allow_pickle=False) as z:
         return {k: z[k] for k in z.files}
+
+
+def frame_measurements(arm, weights, plan, seed, z):
+    """Compact per-frame, per-foot physical outputs with prescribed masks retained."""
+    world = z["world"].astype(np.float64)
+    states = z["states"].astype(np.int64)
+    geom = torch.as_tensor(z["geometry"], dtype=torch.float64)
+    ankle = torch.as_tensor(np.stack((world[:,7], world[:,8])), dtype=torch.float64)
+    toe = torch.as_tensor(np.stack((world[:,10], world[:,11])), dtype=torch.float64)
+    points, _, _ = foot_measurements(ankle, toe, geom)
+    points = points.numpy()
+    t = len(world)
+    out = {"arm": np.full((2,t), arm, dtype="U1"),
+           "weights": np.full((2,t), weights, dtype="U3"),
+           "plan": np.full((2,t), plan, dtype="U32"),
+           "seed": np.full((2,t), seed, dtype=np.int64),
+           "foot": np.broadcast_to(np.arange(2)[:,None], (2,t)).copy(),
+           "frame": np.broadcast_to(np.arange(t)[None,:], (2,t)).copy(),
+           "prescribed_state": states.copy(),
+           "support_clearance_m": points[:,:,:,1].min(axis=-1),
+           "ankle_height_m": ankle.numpy()[...,1], "toe_height_m": toe.numpy()[...,1],
+           "posterior_P1_state": z["posterior_learned"].argmax(-1),
+           "posterior_P2_state": z["posterior_uniform"].argmax(-1)}
+    selected = points[np.arange(2)[:,None], np.arange(t)[None,:], np.where(states >= 5, 2, 1)]
+    velocity = np.full((2,t,3), np.nan)
+    velocity[:,1:] = np.diff(selected, axis=1) * 20.0
+    out["support_velocity_m_s"] = velocity
+    out["support_horizontal_speed_m_s"] = np.linalg.norm(velocity[...,[0,2]], axis=-1)
+    out["support_abs_vertical_speed_m_s"] = np.abs(velocity[...,1])
+    out["root_horizontal_speed_m_s"] = np.r_[np.nan, np.linalg.norm(np.diff(world[:,0][:,[0,2]], axis=0),axis=-1)*20.0]
+    return out
 
 
 def summarize_groups(rows, all_plan_ids):
@@ -116,7 +147,7 @@ def summarize_groups(rows, all_plan_ids):
         summary.append(out)
     # Pair by seed after averaging all plans within an action family. Seeds,
     # rather than frame edges or repeated plans, are the bootstrap units.
-    pairs=[("A","B"),("A","C"),("B","D"),("C","D"),("A","D")]
+    pairs=[("R","P")]
     lookup={}
     for r in rows:
         if "seed" not in r: continue
@@ -148,26 +179,6 @@ def summarize_groups(rows, all_plan_ids):
             if len(d)>1 and primary:
                 sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
             comparisons.append(rec)
-    for arm in "ABCD":
-        step_dims={(k[2],k[3],k[4],k[5],k[6],k[7]) for k in seed_means if k[0]==arm}
-        for family,readout,level,scope,foot,metric in sorted(step_dims,key=str):
-            for s0,s1 in ((0,1000),(1000,2000)):
-                a=indexed.get((arm,s0,family,readout,level,scope,foot,metric),{})
-                b=indexed.get((arm,s1,family,readout,level,scope,foot,metric),{})
-                common=sorted(set(a)&set(b))
-                if not common: continue
-                x=np.asarray([a[s] for s in common]); y=np.asarray([b[s] for s in common]); d=y-x
-                rec={"comparison":f"{s1}-{s0}","arm":arm,"step":s1,"family":family,"readout":readout,
-                     "level":level,"scope":scope,"foot":foot,"metric":metric,"paired_seeds":len(common),
-                     "reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
-                     "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
-                primary=(metric in {"accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
-                                    "marginal_nll","mean_horizontal_support_or_ankle_speed_m_s","mean_height_m",
-                                    "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
-                                    "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s"})
-                if len(d)>1 and primary:
-                    sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
-                comparisons.append(rec)
     id_groups={}
     for r in all_plan_ids:
         key=(r["arm"],r["step"],r["family"],r["readout"])
@@ -336,6 +347,29 @@ def evaluate_motion(arm, step, plan, seed, z):
                 disp = float(np.mean(net_by_episode)) if net_by_episode else np.nan
             edge_values = mask
             if category == "AIR": edge_values = mask
+            state_conditioned = {}
+            if category in ("STICK", "SLIDE"):
+                # Keep the prescribed persistent-state mask fixed. Split its
+                # edges by the existing min-support clearance tolerance; do
+                # not use generated height to choose the primary state sample.
+                h0, h1 = support_h[foot, :-1], support_h[foot, 1:]
+                near_ground = (np.abs(h0) <= 0.020287618041038513) & (np.abs(h1) <= 0.020287618041038513)
+                above_tol = (h0 > 0.020287618041038513) | (h1 > 0.020287618041038513)
+                below_floor = (h0 < -0.020287618041038513) | (h1 < -0.020287618041038513)
+                grounded_mask = mask & near_ground
+                airborne_mask = mask & above_tol
+                penetrating_mask = mask & below_floor
+                state_conditioned = {
+                    "grounded_edge_count": int(grounded_mask.sum()),
+                    "above_tolerance_edge_count": int(airborne_mask.sum()),
+                    "penetrating_edge_count": int(penetrating_mask.sum()),
+                    "grounded_support_horizontal_speed_m_s": float(np.nanmean(horizontal[grounded_mask])) if grounded_mask.any() else np.nan,
+                    "above_tolerance_support_horizontal_speed_m_s": float(np.nanmean(horizontal[airborne_mask])) if airborne_mask.any() else np.nan,
+                    "penetrating_support_horizontal_speed_m_s": float(np.nanmean(horizontal[penetrating_mask])) if penetrating_mask.any() else np.nan,
+                    "grounded_support_abs_vertical_speed_m_s": float(np.nanmean(np.abs(support_v[foot, grounded_mask, 1]))) if grounded_mask.any() else np.nan,
+                    "above_tolerance_support_abs_vertical_speed_m_s": float(np.nanmean(np.abs(support_v[foot, airborne_mask, 1]))) if airborne_mask.any() else np.nan,
+                    "penetrating_support_abs_vertical_speed_m_s": float(np.nanmean(np.abs(support_v[foot, penetrating_mask, 1]))) if penetrating_mask.any() else np.nan,
+                }
             rows.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,
                          "foot":"left" if foot==0 else "right","readout":"physical","level":category,"scope":"prescribed",
                          "edges":int(edge_values.sum()),"mean_3d_support_or_ankle_speed_m_s":float(np.nanmean(speed3[edge_values])) if edge_values.any() else np.nan,
@@ -380,7 +414,8 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "matched_opposite_speed_m_s":float(np.mean(matched_opposite_speed)) if len(matched_opposite_speed) else np.nan,
                          "matched_speed_delta_m_s":float(np.mean(matched_target_speed-matched_opposite_speed)) if len(matched_target_speed) else np.nan,
                          "lift_window_left_height_m":float(np.mean(support_h[0,np.any(states==0,axis=0)])) if category=="AIR" and np.any(states==0) else np.nan,
-                         "lift_window_right_height_m":float(np.mean(support_h[1,np.any(states==0,axis=0)])) if category=="AIR" and np.any(states==0) else np.nan})
+                         "lift_window_right_height_m":float(np.mean(support_h[1,np.any(states==0,axis=0)])) if category=="AIR" and np.any(states==0) else np.nan,
+                         **state_conditioned})
         evpred = hard["P1"][foot]
         events[-1].update({"posterior":"P1","motion_state_accuracy":float((evpred==y).mean())})
     root_row = {"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,"foot":"both","readout":"physical","level":"ROOT","scope":"full",
@@ -412,22 +447,28 @@ def evaluate_motion(arm, step, plan, seed, z):
 
 
 def main():
-    rows=[]; confusions=[]; events=[]; ids=[]
-    for arm in "ABCD":
-        for step in (0,1000,2000):
+    for weights in ("raw", "ema"):
+        rows=[]; confusions=[]; events=[]; ids=[]; frame_data=[]
+        for arm in ("R", "P"):
             for plan in PLANS:
                 for seed in SEEDS:
-                    result=evaluate_motion(arm,step,plan,seed,load_motion(arm,step,plan,seed))
+                    z=load_motion(arm,2000,plan,seed,weights)
+                    result=evaluate_motion(arm,2000,plan,seed,z)
                     rows.extend(result[0]); confusions.extend(result[1]); events.extend(result[2]); ids.extend(result[3])
-    OUT.mkdir(parents=True,exist_ok=True)
-    action_summary,paired,plan_summary=summarize_groups(rows,ids)
-    for name,data in (("per_motion.csv",rows),("confusion_matrices.csv",confusions),("events.csv",events),
-                      ("plan_identification.csv",ids),("action_summary.csv",action_summary),
-                      ("paired_arm_differences.csv",paired),("plan_identification_summary.csv",plan_summary)):
-        keys=list(dict.fromkeys(k for row in data for k in row))
-        with (OUT/name).open("w",newline="") as f:
-            w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(data)
-    print(f"summarized {len(PLANS)*8*4*3} motions; see {OUT}")
+                    frame_data.append(frame_measurements(arm,weights,plan,seed,z))
+        out=OUT/weights
+        out.mkdir(parents=True,exist_ok=True)
+        action_summary,paired,plan_summary=summarize_groups(rows,ids)
+        for name,data in (("per_motion.csv",rows),("confusion_matrices.csv",confusions),("events.csv",events),
+                          ("plan_identification.csv",ids),("action_summary.csv",action_summary),
+                          ("paired_arm_differences.csv",paired),("plan_identification_summary.csv",plan_summary)):
+            keys=list(dict.fromkeys(k for row in data for k in row))
+            with (out/name).open("w",newline="") as f:
+                w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(data)
+        np.savez_compressed(out/"per_frame_physical_measurements.npz",
+                            **{key:np.concatenate([item[key].reshape((-1,)+item[key].shape[2:]) if item[key].ndim>2 else item[key].reshape(-1)
+                                                   for item in frame_data]) for key in frame_data[0]})
+        print(f"summarized {len(PLANS)*8*2} {weights} motions; see {out}")
 
 
 if __name__ == "__main__":
