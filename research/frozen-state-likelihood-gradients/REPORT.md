@@ -49,6 +49,8 @@ The saved-panel directional derivatives show strong local preference for reducin
 
 `results/saved_panel_summary.csv` gives mean/median directional derivatives and fractions by prescribed-state metric. The saved panel has 128 plan-seed motions per arm/checkpoint (256 foot rows); repeated seeds/plans are not independent source motions.
 
+The full 18×50 DDPM gradient-enabled replay is complete for A_1000 over the predeclared nine plans and two seeds. Its native-feature and world-space replay errors against the saved generation are exactly zero for all 18 plan-seed pairs. `results/generation_A_1000.csv` records P0–P3 and component gradients at the final generated motion, latent and trainable conditioning parameters. The remaining update-1,000 arms and all update-2,000 runs are in progress.
+
 ## Reproduction
 
 From the repository root in the MARDM environment:
