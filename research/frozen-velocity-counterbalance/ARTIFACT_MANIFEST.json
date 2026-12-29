@@ -1,0 +1,122 @@
+{
+  "checkpoint": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+    "sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+  },
+  "server_results_directory": "/disk2/janine/mardm_frozen_velocity_counterbalance/replay",
+  "checkpoint_mutated": false,
+  "persistent_training_updates": 0,
+  "device": "4x NVIDIA RTX A6000",
+  "result_files": [
+    {
+      "path": "results/adamw_summary.csv",
+      "bytes": 48908,
+      "sha256": "f3f33b2f726f80952a5ed0a6f5b7ca74418f20fa9512b8d5c5a379b12a3b0297"
+    },
+    {
+      "path": "results/alignment_by_foot_family_summary.csv",
+      "bytes": 945158,
+      "sha256": "6110e305d419aafd4e228ba41cc4748225a25e9f11a298ff5055d71ecc67284a"
+    },
+    {
+      "path": "results/alignment_per_source.csv",
+      "bytes": 5648682,
+      "sha256": "587c5aebba399f3ca534071e0b765e40c28473c4f759ed7ebecca23603accd99"
+    },
+    {
+      "path": "results/alignment_pooled_source_rows.csv",
+      "bytes": 643425,
+      "sha256": "fd07f7056176218c0145e2216bbceec6138dc4090e097224152f6524bcebdf9b"
+    },
+    {
+      "path": "results/alignment_state_pooled_summary.csv",
+      "bytes": 21944,
+      "sha256": "f60c1b7a93a7f9e20f6231f6d06b948d16424411c34d94e99711373dee56aef0"
+    },
+    {
+      "path": "results/alignment_summary.csv",
+      "bytes": 88503,
+      "sha256": "8455ebd8f17fb3d517da58f7e9593b54de956c63d7259ec19a0ae56c8941fc64"
+    },
+    {
+      "path": "results/directional_source_rows.csv",
+      "bytes": 1466765,
+      "sha256": "8958d700eec4037aebc50a79a8b3184c7ae420a408bcc06064dbb6408418cb4a"
+    },
+    {
+      "path": "results/directional_summary.csv",
+      "bytes": 97277,
+      "sha256": "8f73affa5fcce5e03321b3c204e58daa8bcd776c4664eada6e9a14aaa0312104"
+    },
+    {
+      "path": "results/gradient_parameter_groups.csv",
+      "bytes": 103590,
+      "sha256": "3059328dd93a3f8ff071c0ba972241476c09fa511e6d3bcec4198893535b74a6"
+    },
+    {
+      "path": "results/gradient_summary.csv",
+      "bytes": 32678,
+      "sha256": "738267d797bb5ba0f8f32c1737139998541f97e19d35538cdf91ee013eeffa55"
+    },
+    {
+      "path": "results/motion_update_summary.csv",
+      "bytes": 77948,
+      "sha256": "6db5069d815e1ff29a346374aecc5d6e0d19641a2d0a49d12e8a9b290f105e0d"
+    },
+    {
+      "path": "results/per_batch_gradients.csv",
+      "bytes": 47951,
+      "sha256": "e47a4a4db3a3edd273afbae90fadaa5c07e55ed92699741518e4855c0696f220"
+    },
+    {
+      "path": "results/preflight.json",
+      "bytes": 2527,
+      "sha256": "e60b813b4ea182c6efb8ffffb56e416fc0e1e0135a5dc897312a8bc3edf09111"
+    },
+    {
+      "path": "results/rho1_corrected_motion_summary.csv",
+      "bytes": 83410,
+      "sha256": "4b6bdb3b4d224da8852dd67b12f2dfe032f3c78f3cd360a20b7ac22e7478b9de"
+    },
+    {
+      "path": "results/rho1_corrected_parameter_groups.csv",
+      "bytes": 51532,
+      "sha256": "4d9ee5e78a1d806eea0b7d179034bce808e7313eca39e9eebec3c264aabb80e1"
+    },
+    {
+      "path": "results/rho1_corrected_per_batch.csv",
+      "bytes": 348896,
+      "sha256": "56fe8a5b345f22f9b866865acc3777c2ac035b20b5bb67ebed67879c159b5267"
+    },
+    {
+      "path": "results/rho1_corrected_summary.csv",
+      "bytes": 54883,
+      "sha256": "cbb4576c949e0a6f0a2276626cc39340b05b843a5061decc69a710fb2aebab8b"
+    },
+    {
+      "path": "results/selectivity_summary.csv",
+      "bytes": 1087,
+      "sha256": "efa4073053de59b950168c18f6c5cf1e569d8eeeba16975ccff747164dcaca05"
+    },
+    {
+      "path": "results/summary_manifest.json",
+      "bytes": 2223,
+      "sha256": "75d9e4b7d5e3fb0b07cb4e09b46297b737f27248db71ada5943391e7a63693d0"
+    },
+    {
+      "path": "results/timing_stress_source_rows.csv",
+      "bytes": 3496245,
+      "sha256": "aa7cf103b26c857b5fdc61e7dc6e42baca5904100e01761a6f4964fe929a42f1"
+    },
+    {
+      "path": "results/timing_stress_summary.csv",
+      "bytes": 187909,
+      "sha256": "11f12e7cfe070dbcfcce1d50be14b11c010d9c4be40e84efc9ffd7b78e1fef5a"
+    },
+    {
+      "path": "results/worker_completion.json",
+      "bytes": 1311,
+      "sha256": "841e171f25417401deace9cd90db033875e47a47eae6804360df1b6cd4c75702"
+    }
+  ]
+}

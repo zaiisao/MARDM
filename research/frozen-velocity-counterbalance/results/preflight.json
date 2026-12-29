@@ -31,7 +31,9 @@
     "C1_reversed_direction_nll": 189.41723682236926,
     "C2_reversed_direction_nll": -5.006341712497419,
     "left_right_swap_invariant": true,
-    "persistent_blocks_exclude_transitions_and_padding": true
+    "persistent_blocks_exclude_transitions_and_padding": true,
+    "C1_rho1_explicit_independent_gaussian_abs_error": 3.552713678800501e-15,
+    "C1_rho1_gradient_max_abs_error": 0.0
   },
   "native_smoke": {
     "one_timestep_run": "t=0, batch size 64, same frozen update-2000 raw checkpoint",
@@ -40,5 +42,13 @@
     "raw_model_digest_restored_exactly": true,
     "optimizer_reset_to_saved_state_after_each_candidate": true,
     "notes": "This was a capacity/implementation smoke run; its diagnostic values are not part of the main matched analysis."
+  },
+  "rho1_corrected_replay": {
+    "train_batches": 3,
+    "validation_batches": 1,
+    "all_completed": true,
+    "model_digest_unchanged": true,
+    "optimizer_state_unchanged": true,
+    "replaces_initial_incorrect_rho1_rows": true
   }
 }

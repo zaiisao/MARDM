@@ -159,7 +159,7 @@ def main():
         for path in rho1_paths:
             for row in read_csv(path):
                 for k in ("replicate","sd_ratio","n_blocks"):row[k]=int(row[k]) if k!="sd_ratio" else fnum(row[k])
-                for k in ("reconstruction","physical_B","added_rho1","total","gradient_norm","relative_gradient_norm_vs_B","cosine_gradient_vs_B","cosine_gradient_reconstruction","cosine_gradient_STICK","gradient_norm_preclip","clip_scale","adamw_displacement_norm","relative_displacement_change_vs_B","relative_update_difference_vs_B","cosine_update_vs_B","first_order_reconstruction","first_order_STICK"):row[k]=fnum(row.get(k))
+                for k in ("reconstruction","physical_B","added_rho1","total","gradient_norm","relative_gradient_norm_vs_B","cosine_gradient_vs_B","cosine_gradient_reconstruction","cosine_gradient_STICK","gradient_norm_preclip","gradient_clip_scale","adamw_displacement_norm","relative_displacement_change_vs_B","relative_update_vector_difference_vs_B","cosine_displacement_vs_B","first_order_reconstruction","first_order_STICK"):row[k]=fnum(row.get(k))
                 row["parameter_groups"]=json.loads(row.get("parameter_groups") or "{}")
                 row["motion_metrics_delta"]=json.loads(row["motion_metrics_delta"]) if row.get("motion_metrics_delta") else None
                 rho1.append(row)
@@ -167,7 +167,7 @@ def main():
         rho1_summary=[]
         for key,rr in group(rho1,("split","condition","candidate","sd_ratio")).items():
             split,cond,cand,ratio=key;row={"split":split,"condition":cond,"candidate":cand,"sd_ratio":ratio,"n_batches":len(rr)}
-            for m in ("n_blocks","gradient_norm","relative_gradient_norm_vs_B","cosine_gradient_vs_B","cosine_gradient_reconstruction","cosine_gradient_STICK","gradient_norm_preclip","clip_scale","adamw_displacement_norm","relative_displacement_change_vs_B","relative_update_difference_vs_B","cosine_update_vs_B","first_order_reconstruction","first_order_STICK","added_rho1"):
+            for m in ("n_blocks","gradient_norm","relative_gradient_norm_vs_B","cosine_gradient_vs_B","cosine_gradient_reconstruction","cosine_gradient_STICK","gradient_norm_preclip","gradient_clip_scale","adamw_displacement_norm","relative_displacement_change_vs_B","relative_update_vector_difference_vs_B","cosine_displacement_vs_B","first_order_reconstruction","first_order_STICK","added_rho1"):
                 s=avg_ci([r.get(m) for r in rr]);row[m]=s["mean"];row[m+"_ci_low"]=s["ci_low"];row[m+"_ci_high"]=s["ci_high"]
             rho1_summary.append(row)
         write_csv(a.out/"rho1_corrected_summary.csv",rho1_summary)
@@ -213,6 +213,28 @@ def main():
             row[m]=s["mean"];row[m+"_ci_low"]=s["ci_low"];row[m+"_ci_high"]=s["ci_high"]
         foot_summary.append(row)
     write_csv(a.out/"alignment_by_foot_family_summary.csv",foot_summary)
+    pooled_source=[]
+    pooled_rows=[]
+    for r in foot_align:
+        if r.get("state") not in (0,2,4,6):continue
+        r["state_class"]="AIR" if r["state"]==0 else "SLIDE"
+    for key,rr in group([r for r in foot_align if r.get("state") in (0,2,4,6)],("split","condition","reference","state_class","source_id")).items():
+        split,cond,ref,cls,sid=key;weights=np.asarray([q["edge_count"] for q in rr],dtype=float)
+        row={"split":split,"condition":cond,"reference":ref,"state_class":cls,"source_id":sid,"eligible_edges":int(weights.sum())}
+        for metric in ("reference_speed_m_s","predicted_speed_m_s","vector_error_m_s","magnitude_error_m_s","direction_cosine"):
+            vals=np.asarray([q.get(metric) if q.get(metric) is not None else np.nan for q in rr],dtype=float);ok=np.isfinite(vals)&(weights>0)
+            row[metric]=float(np.average(vals[ok],weights=weights[ok])) if ok.any() else None
+        lags=[q["median_best_speed_lag_frames"] for q in rr if q.get("median_best_speed_lag_frames") is not None]
+        row["median_best_speed_lag_frames"]=float(np.median(lags)) if lags else None
+        pooled_source.append(row)
+    write_csv(a.out/"alignment_pooled_source_rows.csv",pooled_source)
+    for key,rr in group(pooled_source,("split","condition","reference","state_class")).items():
+        split,cond,ref,cls=key;row={"split":split,"condition":cond,"reference":ref,"state_class":cls,"n_sources":len(rr),"eligible_edges":sum(q["eligible_edges"] for q in rr)}
+        for metric in ("reference_speed_m_s","predicted_speed_m_s","vector_error_m_s","magnitude_error_m_s","direction_cosine","median_best_speed_lag_frames"):
+            s=source_boot([q.get(metric) for q in rr],seed=7700+len(cond)*19+(0 if cls=="AIR" else 1))
+            row[metric]=s["mean"];row[metric+"_ci_low"]=s["ci_low"];row[metric+"_ci_high"]=s["ci_high"]
+        pooled_rows.append(row)
+    write_csv(a.out/"alignment_state_pooled_summary.csv",pooled_rows)
     index={"source":str(a.root),"completed_workers":completed,"source_count_training":sum(len(metas[i]["source_indices"]) for i in range(3)),"source_count_validation":len(metas[3]["source_indices"]),"outputs":[p.name for p in a.out.glob("*.csv")]}
     (a.out/"summary_manifest.json").write_text(json.dumps(index,indent=2)+"\n")
 

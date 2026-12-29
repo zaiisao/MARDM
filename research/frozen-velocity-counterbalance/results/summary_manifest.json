@@ -1,0 +1,60 @@
+{
+  "source": "/disk2/janine/mardm_frozen_velocity_counterbalance/replay",
+  "completed_workers": [
+    {
+      "replicate": 0,
+      "device": "NVIDIA RTX A6000",
+      "model_digest_unchanged": true,
+      "optimizer_state_unchanged": true,
+      "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+      "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+    },
+    {
+      "replicate": 1,
+      "device": "NVIDIA RTX A6000",
+      "model_digest_unchanged": true,
+      "optimizer_state_unchanged": true,
+      "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+      "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+    },
+    {
+      "replicate": 2,
+      "device": "NVIDIA RTX A6000",
+      "model_digest_unchanged": true,
+      "optimizer_state_unchanged": true,
+      "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+      "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+    },
+    {
+      "replicate": 3,
+      "device": "NVIDIA RTX A6000",
+      "model_digest_unchanged": true,
+      "optimizer_state_unchanged": true,
+      "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+      "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+    }
+  ],
+  "source_count_training": 192,
+  "source_count_validation": 64,
+  "outputs": [
+    "alignment_by_foot_family_summary.csv",
+    "rho1_corrected_parameter_groups.csv",
+    "adamw_summary.csv",
+    "timing_stress_summary.csv",
+    "alignment_pooled_source_rows.csv",
+    "alignment_summary.csv",
+    "gradient_parameter_groups.csv",
+    "selectivity_summary.csv",
+    "alignment_state_pooled_summary.csv",
+    "alignment_per_source.csv",
+    "rho1_corrected_motion_summary.csv",
+    "directional_source_rows.csv",
+    "timing_stress_source_rows.csv",
+    "rho1_corrected_summary.csv",
+    "per_batch_gradients.csv",
+    "rho1_corrected_per_batch.csv",
+    "motion_update_summary.csv",
+    "gradient_summary.csv",
+    "directional_summary.csv"
+  ]
+}
