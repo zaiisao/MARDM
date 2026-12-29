@@ -132,6 +132,41 @@ def frame_measurements(arm, weights, plan, seed, z):
     return out
 
 
+def summarize_events(events):
+    metrics=("event_f1_1f","event_f1_2f","event_f1_4f","onset_abs_error_frames",
+             "onset_signed_error_frames","release_signed_error_frames","iou","duration_error_frames",
+             "best_alignment_lag_frames")
+    by_seed={}
+    for r in events:
+        for metric in metrics:
+            value=r.get(metric)
+            if value is None or not np.isfinite(value): continue
+            key=(r["arm"],r["family"],r["readout"],r["event_class"],r["foot"],metric,r["seed"])
+            by_seed.setdefault(key,[]).append(float(value))
+    seed_mean={k:float(np.mean(v)) for k,v in by_seed.items()}
+    grouped={}
+    for key,value in seed_mean.items(): grouped.setdefault(key[:-1],{})[key[-1]]=value
+    absolute=[]
+    for key,vals in sorted(grouped.items(),key=str):
+        absolute.append(dict(zip(("arm","family","readout","event_class","foot","metric"),key),
+                            n_seed=len(vals),mean=float(np.mean(list(vals.values()))),
+                            median=float(np.median(list(vals.values())))))
+    paired=[]; rng=np.random.default_rng(7821)
+    dims={(k[1],k[2],k[3],k[4],k[5]) for k in grouped}
+    for family,readout,event_class,foot,metric in sorted(dims,key=str):
+        r=grouped.get(("R",family,readout,event_class,foot,metric),{})
+        p=grouped.get(("P",family,readout,event_class,foot,metric),{})
+        common=sorted(set(r)&set(p))
+        if not common: continue
+        x=np.asarray([r[s] for s in common]); y=np.asarray([p[s] for s in common]); d=y-x
+        sims=rng.choice(d,(20000,len(d)),replace=True).mean(1) if len(d)>1 else np.array([])
+        paired.append(dict(family=family,readout=readout,event_class=event_class,foot=foot,metric=metric,
+                           n_seed=len(common),R_mean=float(x.mean()),P_mean=float(y.mean()),P_minus_R=float(d.mean()),
+                           CI_low=float(np.quantile(sims,.025)) if len(sims) else np.nan,
+                           CI_high=float(np.quantile(sims,.975)) if len(sims) else np.nan))
+    return absolute,paired
+
+
 def summarize_groups(rows, all_plan_ids):
     numeric=("accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
              "marginal_nll","brier","mean_3d_support_or_ankle_speed_m_s",
@@ -273,7 +308,7 @@ def evaluate_motion(arm, step, plan, seed, z):
     for foot in (0,1):
         y = states[foot]
         physical_air = event_scores(y == 0, support_h[foot] > 0.020287618041038513)
-        events.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"foot":foot,
+        events.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,"foot":foot,
                        "readout":"physical_clearance","event_class":"AIR",**physical_air})
         scope_masks = {"full": np.ones(n,dtype=bool), "changed_from_flat": y != 1}
         for readout in ("P1","P2"):
@@ -356,7 +391,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                     ("GROUND",y!=0,inferred!=0), ("AIR",truth_beh==0,pred_beh==0),
                     ("STICK",truth_beh==1,pred_beh==1), ("SLIDE",truth_beh==2,pred_beh==2)):
                 ev = event_scores(truth_event,pred_event)
-                events.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"foot":foot,
+                events.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,"foot":foot,
                                "readout":readout,"event_class":event_class,**ev})
         # Prescribed-state physical measures; no height filter enters state masks.
         fmetrics = {"STICK":stick[foot], "SLIDE":slide[foot], "AIR":air[foot], "MIXED":mixed[foot]}
@@ -512,9 +547,14 @@ def main():
         out=OUT/weights
         out.mkdir(parents=True,exist_ok=True)
         action_summary,paired,plan_summary=summarize_groups(rows,ids)
+        event_summary,event_paired=summarize_events(events)
         for name,data in (("per_motion.csv",rows),("confusion_matrices.csv",confusions),("events.csv",events),
                           ("plan_identification.csv",ids),("action_summary.csv",action_summary),
                           ("paired_arm_differences.csv",paired),("plan_identification_summary.csv",plan_summary)):
+            keys=list(dict.fromkeys(k for row in data for k in row))
+            with (out/name).open("w",newline="") as f:
+                w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(data)
+        for name,data in (("event_summary.csv",event_summary),("event_paired_differences.csv",event_paired)):
             keys=list(dict.fromkeys(k for row in data for k in row))
             with (out/name).open("w",newline="") as f:
                 w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(data)
