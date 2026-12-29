@@ -95,9 +95,14 @@ def load_motion(arm, step, plan, seed):
 def summarize_groups(rows, all_plan_ids):
     numeric=("accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
              "marginal_nll","brier","mean_3d_support_or_ankle_speed_m_s",
-             "mean_horizontal_support_or_ankle_speed_m_s","mean_height_m","max_height_m",
+             "mean_horizontal_support_or_ankle_speed_m_s","mean_ankle_speed_m_s","mean_horizontal_ankle_speed_m_s",
+             "mean_toe_speed_m_s","mean_horizontal_toe_speed_m_s","mean_abs_vertical_speed_m_s",
+             "mean_height_m","max_height_m","mean_heel_height_m","mean_pad_height_m","mean_toe_tip_height_m",
+             "mean_pitch_rad","mean_support_acceleration_m_s2",
+             "net_support_displacement_m","accumulated_support_path_m","mean_support_vx_m_s","mean_support_vz_m_s",
+             "mean_relative_support_vx_m_s","mean_relative_support_vz_m_s",
              "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
-             "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s","mean_root_relative_joint_range_m")
+             "max_penetration_m","mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s","mean_root_relative_joint_range_m")
     grouped={}
     for r in rows:
         key=tuple(r.get(k) for k in ("arm","step","family","readout","level","scope","foot"))
@@ -122,27 +127,33 @@ def summarize_groups(rows, all_plan_ids):
             lookup.setdefault(key,[]).append(value)
     seed_means={k:float(np.nanmean(v)) for k,v in lookup.items() if np.isfinite(v).any()}
     comparisons=[]
-    dimensions={(k[1],k[2],k[3],k[4],k[5],k[6],k[7]) for k in seed_means}
+    indexed={}
+    for k,v in seed_means.items(): indexed.setdefault(k[:8],{})[k[-1]]=v
+    dimensions={(k[1],k[2],k[3],k[4],k[5],k[6],k[7]) for k in indexed}
     rng=np.random.default_rng(3407)
     for step,family,readout,level,scope,foot,metric in sorted(dimensions,key=str):
         for aa,bb in pairs:
-            a={k[-1]:v for k,v in seed_means.items() if k[:8]==(aa,step,family,readout,level,scope,foot,metric)}
-            b={k[-1]:v for k,v in seed_means.items() if k[:8]==(bb,step,family,readout,level,scope,foot,metric)}
+            a=indexed.get((aa,step,family,readout,level,scope,foot,metric),{})
+            b=indexed.get((bb,step,family,readout,level,scope,foot,metric),{})
             common=sorted(set(a)&set(b));
             if not common: continue
             x=np.asarray([a[s] for s in common]); y=np.asarray([b[s] for s in common]); d=y-x
             rec={"comparison":f"{bb}-{aa}","step":step,"family":family,"readout":readout,"level":level,"scope":scope,"foot":foot,"metric":metric,
                  "paired_seeds":len(common),"reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
                  "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
-            if len(d)>1:
+            primary=(metric in {"accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
+                                "marginal_nll","mean_horizontal_support_or_ankle_speed_m_s","mean_height_m",
+                                "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
+                                "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s"})
+            if len(d)>1 and primary:
                 sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
             comparisons.append(rec)
     for arm in "ABCD":
         step_dims={(k[2],k[3],k[4],k[5],k[6],k[7]) for k in seed_means if k[0]==arm}
         for family,readout,level,scope,foot,metric in sorted(step_dims,key=str):
             for s0,s1 in ((0,1000),(1000,2000)):
-                a={k[-1]:v for k,v in seed_means.items() if k[:8]==(arm,s0,family,readout,level,scope,foot,metric)}
-                b={k[-1]:v for k,v in seed_means.items() if k[:8]==(arm,s1,family,readout,level,scope,foot,metric)}
+                a=indexed.get((arm,s0,family,readout,level,scope,foot,metric),{})
+                b=indexed.get((arm,s1,family,readout,level,scope,foot,metric),{})
                 common=sorted(set(a)&set(b))
                 if not common: continue
                 x=np.asarray([a[s] for s in common]); y=np.asarray([b[s] for s in common]); d=y-x
@@ -150,7 +161,11 @@ def summarize_groups(rows, all_plan_ids):
                      "level":level,"scope":scope,"foot":foot,"metric":metric,"paired_seeds":len(common),
                      "reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
                      "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
-                if len(d)>1:
+                primary=(metric in {"accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
+                                    "marginal_nll","mean_horizontal_support_or_ankle_speed_m_s","mean_height_m",
+                                    "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
+                                    "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s"})
+                if len(d)>1 and primary:
                     sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
                 comparisons.append(rec)
     id_groups={}
@@ -297,6 +312,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                 disp = np.nan
                 height = support_h[foot,frame_mask]
                 clearance = height
+                regional_points=points[foot,frame_mask]
             else:
                 speed3 = np.linalg.norm(support_v[foot],axis=-1)
                 horizontal = np.linalg.norm(support_v[foot][:,[0,2]],axis=-1)
@@ -304,6 +320,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                 selected_h = points[foot,np.arange(n),np.where(y>=5,2,1),1]
                 height = selected_h[1:][mask]
                 clearance = height
+                regional_points=points[foot,1:][mask]
                 intervals = segments(mask)
                 net_by_episode = [np.linalg.norm((support_v[foot,a:b][:,[0,2]]/20).sum(0)) for a,b in intervals]
                 disp = float(np.mean(net_by_episode)) if net_by_episode else np.nan
@@ -322,6 +339,9 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "mean_abs_vertical_speed_m_s":float(np.nanmean(np.abs((ankle_v if category=="AIR" else support_v)[foot][edge_values,1]))) if edge_values.any() else np.nan,
                          "mean_height_m":float(np.nanmean(height)) if len(height) else np.nan,
                          "max_height_m":float(np.nanmax(height)) if len(height) else np.nan,
+                         "mean_heel_height_m":float(np.nanmean(regional_points[:,0,1])) if len(regional_points) else np.nan,
+                         "mean_pad_height_m":float(np.nanmean(regional_points[:,1,1])) if len(regional_points) else np.nan,
+                         "mean_toe_tip_height_m":float(np.nanmean(regional_points[:,2,1])) if len(regional_points) else np.nan,
                          "mean_pitch_rad":float(np.nanmean(pitch[foot,1:][mask])) if category != "AIR" and mask.any() else np.nan,
                          "mean_support_acceleration_m_s2":float(np.nanmean(np.linalg.norm(support_acc[foot][mask[:-1]&mask[1:]],axis=-1))) if category != "AIR" and len(mask)>1 and (mask[:-1]&mask[1:]).any() else np.nan,
                          "net_support_displacement_m":disp,
