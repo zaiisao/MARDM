@@ -1,4 +1,6 @@
 import os
+from collections import defaultdict
+from utils.per_foot import FPS, SD, both, feet, measure, plans
 import numpy as np
 from scipy import linalg
 import torch
@@ -126,17 +128,45 @@ def evaluation_ae(out_dir, val_loader, net, writer, ep, eval_wrapper, num_joint,
     net.train()
     return best_fid, best_div, best_top1, best_top2, best_top3, best_matching, mpjpe, writer
 
+def collect_physics(metrics, native_motion, geometry, states, lengths):
+    # Coordinates are already denormalized. Use exactly the plan sampled for this draw.
+    world = recover_from_ric(torch.as_tensor(native_motion, dtype=torch.float32), 22).numpy()
+    for w, g, s, n in zip(world, geometry.cpu().numpy(), states.cpu().numpy(), lengths.tolist()):
+        w, s = w[:n].astype(float), s[:, :n]
+        f = feet(w, g, s)
+        masks = plans(s)
+        grounded = both(np.abs(f['h']) <= 2 * SD)
+        for name in ('STICK', 'AIR', 'SLIDE', 'MIXED'):
+            mask = masks[name]
+            if not mask.any():
+                continue
+            for key, value in measure(f, mask, name).items():
+                metrics[f'{name}/{key}'].append(value)
+        stick = masks['STICK']
+        if stick.any():
+            metrics['STICK/grounded_fraction'].append(grounded[stick].mean())
+        if (stick & grounded).any():
+            values = measure(f, stick & grounded, 'STICK')
+            for key in ('support_horizontal_m_s', 'interval_net_horizontal_m'):
+                metrics[f'grounded_STICK/{key}'].append(values[key])
+        metrics['penetration_m'].append(np.maximum(-f['h'], 0).mean())
+        path = np.linalg.norm(np.diff(w[:, 0, [0, 2]], axis=0), axis=-1)
+        metrics['root_travel_m'].append(path.sum())
+        metrics['root_speed_m_s'].append(path.mean() * FPS)
+
+
 @torch.no_grad()
 def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, best_div,
                         best_top1, best_top2, best_top3, best_matching, eval_wrapper, device, clip_score_old, time_steps=None,
                         cond_scale=None, temperature=1, cal_mm=False, train_mean=None, train_std=None, plot_func=None,
-                        draw=True, hard_pseudo_reorder=False, deployment_prior=None):
+                        draw=True, hard_pseudo_reorder=False, deployment_prior=None, physical_log=None):
 
     ema_mardm.eval()
     ae.eval()
     if deployment_prior is None:
         raise ValueError("generation evaluation requires the trained deployment contact prior")
 
+    physical = defaultdict(list)
     save=False
 
     motion_annotation_list = []
@@ -177,8 +207,8 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
                                                   geometry=geometry, contact_states=contact_states,
                                                   temperature=temperature, hard_pseudo_reorder=hard_pseudo_reorder)
                 pred_motions = ae.decode(pred_latents)
-                pred_motions = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
-                pred_motions = val_loader.dataset.transform(pred_motions)
+                native_motion = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
+                pred_motions = val_loader.dataset.transform(native_motion)
                 (et_pred, em_pred), (et_pred_clip, em_pred_clip) = eval_wrapper.get_co_embeddings(word_embeddings, pos_one_hots, sent_len,
                                                                             clip_text,
                                                                             torch.from_numpy(pred_motions).to(device),
@@ -200,8 +230,8 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
                                               temperature=temperature, hard_pseudo_reorder=hard_pseudo_reorder)
 
             pred_motions = ae.decode(pred_latents)
-            pred_motions = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
-            pred_motions = val_loader.dataset.transform(pred_motions)
+            native_motion = val_loader.dataset.inv_transform(pred_motions.detach().cpu().numpy(), train_mean, train_std)
+            pred_motions = val_loader.dataset.transform(native_motion)
             (et_pred, em_pred), (et_pred_clip, em_pred_clip) = eval_wrapper.get_co_embeddings(word_embeddings,
                                                                               pos_one_hots, sent_len,
                                                                               clip_text,
@@ -215,6 +245,8 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
                 batch_clip_score_pred += clip_score
             clip_score_real += batch_clip_score_pred
 
+        # The multimodality loop also uses its final draw for FID.
+        collect_physics(physical, native_motion, geometry, contact_states, m_length)
         pose = pose.cuda().float()
         (et, em), (et_clip, em_clip) = eval_wrapper.get_co_embeddings(word_embeddings, pos_one_hots, sent_len, clip_text,
                                                           pose.clone(), m_length)
@@ -264,6 +296,14 @@ def evaluation_mardm(out_dir, val_loader, ema_mardm, ae, writer, ep, best_fid, b
 
     msg = f"--> \t Eva. Ep/Re {ep} :, FID. {fid:.4f}, Diversity Real. {diversity_real:.4f}, Diversity. {diversity:.4f}, R_precision_real. {R_precision_real}, R_precision. {R_precision}, matching_score_real. {matching_score_real}, matching_score_pred. {matching_score_pred} multimodality. {multimodality:.4f} clip score real. {clip_score_gt} clip score. {clip_score_real}"
     print(msg)
+    for key, values in sorted(physical.items()):
+        value = float(np.mean(values))
+        line = f'Physics {ep} {key}: {value:.6f} (n={len(values)})'
+        print(line)
+        if physical_log is not None:
+            print(line, file=physical_log)
+        if writer is not None:
+            writer.add_scalar(f'Physics/{key}', value, ep)
 
     if draw:
         writer.add_scalar('./Test/FID', fid, ep)

@@ -39,6 +39,10 @@ def physical_nll(
     valid = torch.arange(frames, device=decoded.device) < lengths[:, None]
     valid = valid[:, None, :].expand(-1, 2, -1)
     states = states[..., :frames]
+    flat = (
+        (states == FootState.FLAT_STICKING)
+        | (states == FootState.FLAT_SLIDING)
+    )
 
     # Recover world-space foot joints
     joints = recover_from_ric(decoded.float() * std + mean, 22)
@@ -56,7 +60,9 @@ def physical_nll(
     ankle = ankle.reshape(batch * 2, frames, 3)
     toe = toe.reshape(batch * 2, frames, 3)
 
-    points, pitch, flat_pitch = foot_measurements(ankle, toe, geometry)
+    points, pitch, flat_pitch = foot_measurements(
+        ankle, toe, geometry, pitch_mask=(valid & flat).reshape(batch * 2, frames)
+    )
     points = points.reshape(batch, 2, frames, 3, 3)
 
     pitch = pitch.squeeze(-1).reshape(batch, 2, frames)
@@ -86,10 +92,6 @@ def physical_nll(
     )
 
     # Flat-foot pitch
-    flat = (
-        (states == FootState.FLAT_STICKING)
-        | (states == FootState.FLAT_SLIDING)
-    )
     pitch_nll = gaussian_nll(
         pitch - flat_pitch, pitch_sd, valid & flat, variance_scale
     )

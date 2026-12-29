@@ -66,7 +66,7 @@ def classify_contact_transitions(previous, current):
     return torch.where(sticking, STICK, torch.where(sliding, SLIDE, FREE))
 
 
-def foot_frame(ankle, toe):
+def foot_frame(ankle, toe, pitch_mask=None):
     """Return ankle-to-toe direction, perpendicular-up direction, length and angle per frame."""
     if ankle.shape != toe.shape or ankle.ndim < 1 or ankle.shape[-1] != 3:
         raise ValueError("ankle and toe must have matching [..., 3] shapes")
@@ -91,15 +91,19 @@ def foot_frame(ankle, toe):
     if (upward_perpendicular_length == 0).any():
         raise ValueError("perpendicular-up direction is undefined for vertical feet")
     upward_perpendicular_direction = world_up_perpendicular_to_foot / upward_perpendicular_length
-    ankle_to_toe_angle = torch.asin(ankle_to_toe_direction[..., 1:2])
+    # Excluded pitch states use a constant input so asin cannot create masked NaN gradients.
+    pitch_y = ankle_to_toe_direction[..., 1:2]
+    if pitch_mask is not None:
+        pitch_y = torch.where(pitch_mask[..., None], pitch_y, torch.zeros_like(pitch_y))
+    ankle_to_toe_angle = torch.asin(pitch_y)
     return ankle_to_toe_direction, upward_perpendicular_direction, length, ankle_to_toe_angle
 
 
-def foot_measurements(ankle, toe, geometry):
+def foot_measurements(ankle, toe, geometry, pitch_mask=None):
     """Return support points, foot pitch and the geometry's flat-foot pitch."""
     if geometry.shape[-1] != GEOMETRY_DIM or not torch.isfinite(geometry).all():
         raise ValueError("foot geometry must be finite with six coordinates per foot")
-    direction, perpendicular, length, pitch = foot_frame(ankle, toe)
+    direction, perpendicular, length, pitch = foot_frame(ankle, toe, pitch_mask)
     coefficients = geometry.reshape(-1, 1, 3, 2)
     offset = (
         coefficients[..., 0:1] * direction[:, :, None]
