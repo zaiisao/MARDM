@@ -211,7 +211,7 @@ def evaluate_motion(arm, step, plan, seed, z):
     toe_v = np.diff(np.stack((world[:,10],world[:,11])), axis=1)*20
     ankle3 = np.linalg.norm(ankle_v,axis=-1); ankle_h = np.linalg.norm(ankle_v[:,:,[0,2]],axis=-1)
     toe3 = np.linalg.norm(toe_v,axis=-1); toe_h = np.linalg.norm(toe_v[:,:,[0,2]],axis=-1)
-    support_h = points[:,:,1,:].min(axis=-1)
+    support_h = points[:,:,:,1].min(axis=-1)
     hard = {"P1": z["posterior_learned"].argmax(-1), "P2": z["posterior_uniform"].argmax(-1)}
     rows, confusions, events, ids = [], [], [], []
     for foot in (0,1):
