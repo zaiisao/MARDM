@@ -111,6 +111,7 @@ def frame_measurements(arm, weights, plan, seed, z):
            "prescribed_state": states.copy(),
            "support_clearance_m": points[:,:,:,1].min(axis=-1),
            "ankle_height_m": ankle.numpy()[...,1], "toe_height_m": toe.numpy()[...,1],
+           "root_xyz_m": np.broadcast_to(world[None,:,0,:], (2,t,3)).copy(),
            "posterior_P1_state": z["posterior_learned"].argmax(-1),
            "posterior_P2_state": z["posterior_uniform"].argmax(-1)}
     velocity = np.full((2,t,3), np.nan)
@@ -125,6 +126,9 @@ def frame_measurements(arm, weights, plan, seed, z):
     out["support_horizontal_speed_m_s"] = np.linalg.norm(velocity[...,[0,2]], axis=-1)
     out["support_abs_vertical_speed_m_s"] = np.abs(velocity[...,1])
     out["root_horizontal_speed_m_s"] = np.r_[np.nan, np.linalg.norm(np.diff(world[:,0][:,[0,2]], axis=0),axis=-1)*20.0]
+    root_velocity = np.full((t,3), np.nan)
+    root_velocity[1:] = np.diff(world[:,0],axis=0)*20.0
+    out["root_velocity_m_s"] = np.broadcast_to(root_velocity[None],(2,t,3)).copy()
     return out
 
 

@@ -218,6 +218,75 @@ def main():
         row["both_sides_positive_fraction"]=float(both.mean())
         causal_summary.append(row)
     pd.DataFrame(causal_summary).to_csv(IN/"lift_causal_summary.csv",index=False)
+    frame_path=IN/"per_frame_physical_measurements.npz"
+    with np.load(frame_path,allow_pickle=False) as z:
+        frame={k:z[k] for k in z.files}
+    def motion(arm,seed,plan,foot):
+        m=(frame['arm']==arm)&(frame['weights']==weights)&(frame['plan']==plan)&(frame['seed']==seed)&(frame['foot']==foot)
+        ix=np.flatnonzero(m); ix=ix[np.argsort(frame['frame'][ix])]
+        if not len(ix): raise KeyError((arm,seed,plan,foot))
+        return {k:v[ix] for k,v in frame.items()}
+    local_pairs=[('lift_early','02_lift_left_early','03_lift_right_early','AIR'),
+                 ('lift_late','04_lift_left_late','05_lift_right_late','AIR'),
+                 ('alternate','06_alternate_left_first','07_alternate_right_first','AIR'),
+                 ('slide','08_slide_left','09_slide_right','SLIDE'),
+                 ('walk','15_walk_left_first','16_walk_right_first','AIR')]
+    local_rows=[]
+    state_set={'AIR':{0},'SLIDE':{2,4,6}}
+    for arm in ('R','P'):
+      for case,left_plan,right_plan,category in local_pairs:
+       for seed in range(2026122901,2026122909):
+        lp=[motion(arm,seed,left_plan,f) for f in (0,1)]
+        rp=[motion(arm,seed,right_plan,f) for f in (0,1)]
+        state_l=np.stack([x['prescribed_state'] for x in lp]); state_r=np.stack([x['prescribed_state'] for x in rp])
+        if state_l.shape!=state_r.shape: raise ValueError(f'matched plan lengths differ: {case}/{seed}')
+        mask_l=np.isin(state_l,list(state_set[category])).any(axis=0)
+        mask_r=np.isin(state_r,list(state_set[category])).any(axis=0)
+        window=mask_l|mask_r
+        for location,mask in (('inside',window),('outside',~window)):
+            if not mask.any(): continue
+            metric='support_clearance_m' if category=='AIR' else 'support_horizontal_speed_m_s'
+            def mean(x,foot,key):
+                v=x[foot][key][mask]
+                return float(np.nanmean(v)) if np.isfinite(v).any() else np.nan
+            left_effect=mean(lp,0,metric)-mean(rp,0,metric)
+            right_effect=mean(rp,1,metric)-mean(lp,1,metric)
+            target=(left_effect+right_effect)/2
+            opposite=((mean(lp,1,metric)-mean(rp,1,metric))+
+                      (mean(rp,0,metric)-mean(lp,0,metric)))/2
+            root_delta=(mean(lp,0,'root_horizontal_speed_m_s')+
+                        mean(lp,1,'root_horizontal_speed_m_s')-
+                        mean(rp,0,'root_horizontal_speed_m_s')-
+                        mean(rp,1,'root_horizontal_speed_m_s'))/2
+            local_rows.append(dict(arm=arm,weights=weights,case=case,seed=seed,location=location,
+                                   metric=metric,n_frames=int(mask.sum()),windows_equal=bool(np.array_equal(mask_l,mask_r)),
+                                   intended_foot_response=target,opposite_foot_response=opposite,
+                                   intended_minus_opposite=target-opposite,
+                                   absolute_intended_response=abs(target),root_horizontal_speed_delta=root_delta))
+    local=pd.DataFrame(local_rows)
+    local.to_csv(IN/"response_localization.csv",index=False)
+    fields=('intended_foot_response','opposite_foot_response','intended_minus_opposite',
+            'absolute_intended_response','root_horizontal_speed_delta')
+    local_summary=[]
+    for (arm,case,location,metric),g in local.groupby(['arm','case','location','metric']):
+        local_summary.append(dict(arm=arm,weights=weights,case=case,location=location,metric=metric,
+                                  n_seed=g.seed.nunique(),n_frames=int(g.n_frames.sum()),
+                                  **{f+'_mean':float(g.groupby('seed')[f].mean().mean()) for f in fields}))
+    ls=pd.DataFrame(local_summary)
+    ls.to_csv(IN/"response_localization_summary.csv",index=False)
+    paired=[]; rng=np.random.default_rng(3407)
+    for (case,location,metric),g in local.groupby(['case','location','metric']):
+        a=g[g.arm=='R'].set_index('seed'); b=g[g.arm=='P'].set_index('seed'); common=sorted(set(a.index)&set(b.index))
+        for field in fields:
+            d=b.loc[common,field].to_numpy(float)-a.loc[common,field].to_numpy(float)
+            sims=rng.choice(d,(20000,len(d)),replace=True).mean(1) if len(d)>1 else np.array([])
+            paired.append(dict(weights=weights,case=case,location=location,metric=metric,field=field,n_seed=len(d),
+                               R_mean=float(a.loc[common,field].mean()) if len(d) else np.nan,
+                               P_mean=float(b.loc[common,field].mean()) if len(d) else np.nan,
+                               P_minus_R=float(d.mean()) if len(d) else np.nan,
+                               CI_low=float(np.quantile(sims,.025)) if len(sims) else np.nan,
+                               CI_high=float(np.quantile(sims,.975)) if len(sims) else np.nan))
+    pd.DataFrame(paired).to_csv(IN/"response_localization_paired.csv",index=False)
     print(f"wrote {len(per)} matched seed rows and {len(summary)} summaries to {IN}")
 
 
