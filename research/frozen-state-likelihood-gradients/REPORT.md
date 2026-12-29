@@ -49,7 +49,11 @@ The saved-panel directional derivatives show strong local preference for reducin
 
 `results/saved_panel_summary.csv` gives mean/median directional derivatives and fractions by prescribed-state metric. The saved panel has 128 plan-seed motions per arm/checkpoint (256 foot rows); repeated seeds/plans are not independent source motions.
 
-The full 18×50 DDPM gradient-enabled replay is complete for A_1000 over the predeclared nine plans and two seeds. Its native-feature and world-space replay errors against the saved generation are exactly zero for all 18 plan-seed pairs. `results/generation_A_1000.csv` records P0–P3 and component gradients at the final generated motion, latent and trainable conditioning parameters. The remaining update-1,000 arms and all update-2,000 runs are in progress.
+The full 18×50 DDPM gradient-enabled replay is complete for all four update-1,000 arms over the predeclared nine plans and two seeds. Each arm has 18 plan-seed pairs; the maximum native-feature and world-space replay error is exactly zero. `results/generation_{arm}_1000.csv` records P0–P3 and component gradients at the final generated motion, latent and trainable conditioning parameters.
+
+Among the 12 plan-seed pairs containing prescribed AIR frames, the median AIR-gradient norm relative to P0 at the applied conditioning parameters was A `0.29%`, B `0.48%`, C `0.060%`, and D `0.29%`. P1/P0 gradient-norm ratios were effectively `1.0` for every arm. The implied AIR-vs-P0 cosine (from `g_P1=g_P0+g_air` and the three recorded norms) had medians A `-0.036`, B `-0.140`, C `-0.088`, and D `-0.531`; individual cases varied in sign. Thus the signal is connected, but it contributes little to the total parameter-gradient norm and is often partly opposed by P0 in this small deterministic panel. For dual-conditioning B/D, the median AIR/P0 ratios were about `0.47%/0.49%` (direct/MAR) for B and `0.23%/0.23%` for D. Paired-difference arm C had the smallest AIR contribution. These are gradient diagnostics, not trained outcomes or population estimates.
+
+The remaining update-2,000 full-rollout replays are in progress.
 
 ## Reproduction
 

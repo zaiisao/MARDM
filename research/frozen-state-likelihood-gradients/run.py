@@ -103,7 +103,9 @@ def objective_terms(decoded, lengths, mean, std, geometry, states, obs, variance
             "p0_height": p0_parts["height"], "p0_pitch": p0_parts["pitch"],
             "p0_stick_velocity": p0_parts["velocity"], "penetration": p0_parts["penetration"],
             "air_height": air_nll, "other_pitch": other_pitch_nll,
-            "slide_velocity": slide_nll, "free_velocity": free_nll}
+            "slide_velocity": slide_nll, "free_velocity": free_nll,
+            "air_height_residual": pad_h - scales["air_height_mean"],
+            "air_height_mask": air, "likelihood_scale": scale}
 
 
 def pitch_geometry_sanity(scales, device):
@@ -220,7 +222,7 @@ def sanity(device):
     nonflat_grad = torch.autograd.grad(terms["other_pitch"], x, retain_graph=True)[0]
     padded_x = torch.cat((x.detach(), x.detach()), dim=0).requires_grad_(True)
     padded_terms = objective_terms(padded_x, torch.tensor([x.shape[1], x.shape[1]-2], device=device),
-                                   mean, std, g.repeat(2, 1), states.repeat(2, 1, 1),
+                                   mean, std, g.repeat(2, 1, 1), states.repeat(2, 1, 1),
                                    a, EFFECTIVE_VARIANCE, CPIDM)
     padded_grad = torch.autograd.grad(padded_terms["other_pitch"], padded_x)[0]
     padded_pitch_error = float(padded_grad[1, -2:].abs().max())
@@ -350,6 +352,7 @@ def native(args, device):
     def group_flat(gs, params):
         return torch.cat([(g.detach().reshape(-1) if g is not None else torch.zeros_like(q).reshape(-1))
                           for g,q in zip(gs,params)]) if params else torch.zeros(0,device=device)
+    def dot(a,b): return float(torch.dot(a,b)/(a.norm()*b.norm())) if a.norm()>0 and b.norm()>0 else float("nan")
     # The arm baseline includes paired supervision for C/D; compute that baseline
     # separately for each frozen shared pathway as well as for applied adapters.
     base_diff = tuple((x if x is not None else torch.zeros_like(p)) + coeff*(y if y is not None else torch.zeros_like(p))
@@ -384,11 +387,13 @@ def native(args, device):
         return tuple(out)
     base_tuple = tuple_add(base_grad, pair_gradients or [None]*len(trainable), coeff)
     baseline_delta, baseline_pre, baseline_post = counterfactual(base_tuple)
+    baseline_repeat, _, _ = counterfactual(base_tuple)
+    baseline_repeat_error=float((baseline_repeat-baseline_delta).abs().max())
     # Fixed-variance counterfactuals share this one forward/backward realization.
     # Only the already-computed AIR gradient is rescaled for each k.
     scales = posterior.observation_likelihood.scales()
     sigma_air = float(scales["air_height_sd"].detach())
-    sigma_contact = float(scales["ground_height_sd"].detach()) if "ground_height_sd" in scales else float(scales["stick_speed_sd"].detach())
+    sigma_contact = float(scales["contact_height_sd"].detach())
     air_mean = float(scales["air_height_mean"].detach())
     multipliers = (0., 1., 4., 10., (sigma_air/sigma_contact)**2, 25., 32., 100.)
     family_keys = {"F1":"P0", "F2":"P2", "F3":"P3"}
@@ -396,21 +401,19 @@ def native(args, device):
                    "p0_stick_velocity", "other_pitch", "slide_velocity", "free_velocity",
                    "penetration", "P0", "P1", "P2", "P3")
     metric_grads = {"reconstruction":flat(base_grad), "paired":flat(pair_gradients) if pair_gradients else torch.zeros_like(base),
+                    "arm_baseline":base,
                     **{k:flat(phys_grads[k]) for k in names}}
-    p0_delta=counterfactual(tuple_add(base_tuple,phys_grads["P0"]))[0]
-    # Absolute AIR NLL values use the exact Gaussian normalization at sigma/sqrt(k).
-    with torch.no_grad():
-        world_air=recover_from_ric(decoded_n.float()*std+mean,22)
-        ank_air=world_air[:,:,[7,8]].transpose(1,2).reshape(b*2,frames,3)
-        toe_air=world_air[:,:,[10,11]].transpose(1,2).reshape(b*2,frames,3)
-        valid_air=torch.arange(frames,device=device)[None]<all_lens[:,None]
-        ank_air=torch.where(valid_air[:,None,:,None],ank_air,0.)
-        unit_air=torch.zeros_like(ank_air);unit_air[...,0]=1.
-        toe_air=torch.where(valid_air[:,None,:,None],toe_air,ank_air+unit_air)
-        pts_air=foot_measurements(ank_air,toe_air,all_geom.reshape(-1,6),pitch_mask=valid_air[:,None].expand(-1,2,-1).reshape(-1,frames))[0]
-        pad_air=pts_air.reshape(r*b,2,frames,3,3)[:,:,:,1,1]
-        air_mask=(all_states==0)&valid_air[:,None]
-        air_residual=pad_air-scales["air_height_mean"]
+    metric_grads["grounded_height"]=metric_grads.pop("p0_height")
+    metric_grads["flat_pitch"]=metric_grads.pop("p0_pitch")
+    explicit_air10=gaussian_nll(parts["air_height_residual"],scales["air_height_sd"],parts["air_height_mask"],
+                                parts["likelihood_scale"]/10.**.5)
+    explicit_air10_grad=torch.autograd.grad(explicit_air10,trainable,retain_graph=True,allow_unused=True)
+    air10_identity_error=float((flat(explicit_air10_grad)-10.*flat(phys_grads["air_height"])).norm())
+    p1_identity_error=float((flat(tuple_add(phys_grads["P0"],phys_grads["air_height"]))-flat(phys_grads["P1"])).norm())
+    p0_tuple=tuple_add(base_tuple,phys_grads["P0"])
+    p0_delta,p0_pre,p0_post=counterfactual(p0_tuple)
+    # Absolute AIR NLL values reuse the residual and valid-state mask from this
+    # same likelihood evaluation; only its Gaussian standard deviation changes.
     variance_rows=[]
     trainable_names=list(saved["trainable_names"])
     direct_ids=[i for i,n in enumerate(trainable_names) if n.endswith("DiffMLPs.net.physical_embed.weight")]
@@ -440,10 +443,8 @@ def native(args, device):
             k_air = (k if fam == "F1" else k-1.)
             # F1 k=0 is P0; F2/F3 k=0 is their k=1 residual minus AIR.
             air_scale = k_air
-            if fam == "F1": residual_key="P0"
-            else: residual_key=base_key
             clipped_scale=min(1.,1./max(float(raw.norm()),1e-30))
-            air_nll_k=None if k==0 else float(gaussian_nll(air_residual,scales["air_height_sd"],air_mask,
+            air_nll_k=None if k==0 else float(gaussian_nll(parts["air_height_residual"],scales["air_height_sd"],parts["air_height_mask"],
                      torch.sqrt(variances / CPIDM) / (k**.5)).detach())
             air_nll_1=float(parts["air_height"].detach())
             obj0=float(parts["P0"].detach()) if fam=="F1" else float(parts[base_key].detach())-air_nll_1
@@ -452,6 +453,15 @@ def native(args, device):
                  "sigma_air_m":sigma_air,"sigma_air_k_m":(None if k==0 else sigma_air/(k**.5)),
                  "sigma_contact_m":sigma_contact,"mu_air_m":air_mean,
                  "objective_nll_k":objective_nll_k,"air_nll_k":air_nll_k,
+                 "k1_P1_gradient_identity_error":p1_identity_error,
+                 "explicit_k10_air_gradient_scaling_error":air10_identity_error,
+                 "identical_optimizer_input_update_max_abs_error":baseline_repeat_error,
+                 "delta_base_norm":float(baseline_delta.norm()),"delta_P0_norm":float(p0_delta.norm()),
+                 "delta_base_preclip_norm":baseline_pre,"delta_base_postclip_norm":baseline_post,
+                 "delta_P0_preclip_norm":p0_pre,"delta_P0_postclip_norm":p0_post,
+                 "delta_base_cos_baseline":1.,"delta_P0_cos_baseline":dot(p0_delta,baseline_delta),
+                 "delta_base_relative_difference_P0":float((baseline_delta-p0_delta).norm()/p0_delta.norm()) if p0_delta.norm()>0 else float("nan"),
+                 "delta_P0_relative_difference_base":float((p0_delta-baseline_delta).norm()/baseline_delta.norm()) if baseline_delta.norm()>0 else float("nan"),
                  "combined_grad_norm_preclip":float(raw.norm()),"clip_multiplier":clipped_scale,
                  "combined_grad_norm_postclip":float(raw.norm()*clipped_scale),"adamw_update_norm":float(delta.norm()),
                  "update_cos_baseline":dot(delta,baseline_delta),
@@ -469,6 +479,8 @@ def native(args, device):
             # First-order objective responses at one fixed, unscaled reference.
             def metric_dot(g, d): return float(torch.dot(g,d)) if g.numel()==d.numel() else float("nan")
             for metric,g in metric_grads.items():
+                row[f"baseline_predicted_change_{metric}"]=metric_dot(g,baseline_delta)
+                row[f"P0_predicted_change_{metric}"]=metric_dot(g,p0_delta)
                 row[f"predicted_change_{metric}"]=metric_dot(g,delta)
                 row[f"increment_family_k_minus_0_{metric}"]=metric_dot(g,delta-d0)
                 row[f"increment_family_k_minus_baseline_{metric}"]=metric_dot(g,delta-baseline_delta)
@@ -484,7 +496,6 @@ def native(args, device):
         d10, d20, d30 = g1-g0, g2-g0, g3-g0
         total_tuple = tuple_add(base_tuple, gs)
         update, pre_clip, post_clip = counterfactual(total_tuple)
-        dot=lambda a,b: float(torch.dot(a,b)/(a.norm()*b.norm())) if a.norm()>0 and b.norm()>0 else float("nan")
         diff_phys = group_flat(diff_grads[label], diff_shared)
         mar_phys = group_flat(mar_grads[label], mar_shared)
         diff_base = group_flat(base_diff, diff_shared)
