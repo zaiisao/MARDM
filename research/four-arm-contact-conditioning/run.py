@@ -390,6 +390,58 @@ def preflight():
     print(json.dumps(result, indent=2))
 
 
+def diagnose(arm, step):
+    device = torch.device('cuda:0')
+    model, ae, posterior, _ = load_runtime(arm, device)
+    checkpoint_path = OUTPUT / f'arm_{arm}' / f'checkpoint_{step:04d}.pt'
+    saved = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+    model.load_state_dict(saved['trainable'], strict=False)
+    dataset, mean_np, std_np = dataset_and_normalization()
+    mean = torch.as_tensor(mean_np, device=device)
+    std = torch.as_tensor(std_np, device=device)
+    stream = TrainingStream(len(dataset), SEED + 400)
+    seed_all(SEED + 850000)
+    batch = batch_from(dataset, stream.take(16, len(dataset)), device, mean, std)
+    native = native_loss(model, ae, posterior, batch, mean, std, SEED + 850001)
+    cache = pair_cache()
+    pair_generator = torch.Generator(device=device).manual_seed(SEED + 850002)
+    paired = pair_loss(model, cache, np.arange(4), device, pair_generator)
+    direct = model.DiffMLPs.net.physical_embed.weight
+    params = [direct]
+    if arm in ('B', 'D'):
+        params += list(model.contact_adapter.parameters())
+    native_grads = torch.autograd.grad(native, params, retain_graph=False, allow_unused=True)
+    paired_grads = torch.autograd.grad(paired, params, retain_graph=False, allow_unused=True)
+
+    def norm(grads):
+        return float(torch.sqrt(sum((g.detach().square().sum() for g in grads if g is not None),
+                                    torch.zeros((), device=device))))
+
+    native_direct, paired_direct = native_grads[0], paired_grads[0]
+    native_norm = float(native_direct.norm())
+    paired_norm = float(paired_direct.norm())
+    cosine = float(torch.nn.functional.cosine_similarity(
+        native_direct.reshape(1, -1), paired_direct.reshape(1, -1), dim=1
+    )[0])
+    result = {
+        'arm': arm, 'step': step, 'device': torch.cuda.get_device_name(device),
+        'native_vlb': float(native.detach()), 'paired_loss': float(paired.detach()),
+        'direct_native_grad_norm': native_norm, 'direct_paired_grad_norm': paired_norm,
+        'direct_grad_norm_ratio_native_over_paired': native_norm / paired_norm if paired_norm else None,
+        'direct_gradient_cosine': cosine,
+        'all_trainable_native_grad_norm': norm(native_grads),
+        'all_trainable_paired_grad_norm': norm(paired_grads),
+        'mar_native_grad_norm': norm(native_grads[1:]) if arm in ('B', 'D') else 0.0,
+        'mar_paired_grad_norm': norm(paired_grads[1:]) if arm in ('B', 'D') else 0.0,
+        'paired_coefficient': json.loads(PAIR_COEFFICIENT.read_text())['coefficient'],
+        'fixed_native_draw_seed': SEED + 850001, 'fixed_pair_indices': [0, 1, 2, 3],
+    }
+    path = OUTPUT / 'results' / 'gradient_diagnostics' / f'step_{step:04d}' / f'arm_{arm}.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
+    print(json.dumps(result, indent=2))
+
+
 def train(arm, stop_at, resume=None):
     device = torch.device('cuda:0')
     os.environ.setdefault('OMP_NUM_THREADS', '2')
@@ -458,6 +510,11 @@ def train(arm, stop_at, resume=None):
             total = native + coefficient * paired
             optimizer.zero_grad(set_to_none=True)
             total.backward()
+            direct_grad_norm = float(model.DiffMLPs.net.physical_embed.weight.grad.norm())
+            mar_grad_norm = float(torch.sqrt(sum(
+                (p.grad.detach().square().sum() for p in model.contact_adapter.parameters() if p.grad is not None),
+                torch.zeros((), device=device),
+            ))) if arm in ('B', 'D') else 0.0
             grad_norm = float(torch.nn.utils.clip_grad_norm_(trainable, 1.0))
             if not np.isfinite(grad_norm):
                 raise RuntimeError(f'nonfinite trainable gradient at update {step}')
@@ -465,6 +522,8 @@ def train(arm, stop_at, resume=None):
             row = {
                 'step': step, 'native_vlb': float(native.detach()), 'paired_loss': float(paired.detach()),
                 'total': float(total.detach()), 'grad_norm': grad_norm,
+                'direct_grad_norm': direct_grad_norm, 'mar_grad_norm': mar_grad_norm,
+                'gradient_clipped': grad_norm > 1.0,
                 'direct_projection_norm': float(model.DiffMLPs.net.physical_embed.weight.detach().norm()),
                 'adapter_output_norm': float(model.contact_adapter.output.weight.detach().norm()) if arm in ('B', 'D') else 0.0,
                 'seconds': time.time() - began,
@@ -490,9 +549,10 @@ def train(arm, stop_at, resume=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', choices=('preflight', 'calibrate', 'train'))
+    parser.add_argument('mode', choices=('preflight', 'calibrate', 'diagnose', 'train'))
     parser.add_argument('--arm', choices=('A', 'B', 'C', 'D'))
     parser.add_argument('--steps', type=int, default=2000)
+    parser.add_argument('--step', type=int, default=0)
     parser.add_argument('--resume')
     args = parser.parse_args()
     torch.backends.cudnn.benchmark = False
@@ -502,6 +562,10 @@ def main():
         preflight()
     elif args.mode == 'calibrate':
         calibrate()
+    elif args.mode == 'diagnose':
+        if args.arm is None or args.step not in MILESTONES:
+            parser.error('--arm and a milestone --step are required for diagnostics')
+        diagnose(args.arm, args.step)
     else:
         if args.arm is None:
             parser.error('--arm is required for training')
