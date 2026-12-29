@@ -14,17 +14,20 @@ import sys
 import numpy as np
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "research/four-arm-contact-conditioning"))
 import run as fourarm
 from models.physical_likelihood import physical_nll, gaussian_nll
+from models.MARDM import cosine_schedule
 from models.foot_contact.geometry import (
     STICK, SLIDE, FREE, classify_contact_transitions, foot_measurements,
     horizontal_support_velocities, support_indices,
 )
 from utils.motion_process import recover_from_ric
+from utils.train_utils import lengths_to_mask
 
 PANEL = Path("/disk2/janine/mardm_prescribed_contact_execution")
 OUT = ROOT / "research/frozen-state-likelihood-gradients/results"
@@ -33,6 +36,7 @@ EFFECTIVE_VARIANCE = 0.01416739659238634
 ARMS = "ABCD"
 STEPS = (1000, 2000)
 SEEDS = tuple(range(2026122901, 2026122909))
+PLAN_MANIFEST = ROOT / "research/frozen-state-likelihood-gradients/plan_manifest.json"
 
 
 def sha(path):
@@ -116,7 +120,7 @@ def sanity(device):
     swapped = points.flip(0)[..., 1].amin(-1)
     assert torch.allclose(swapped, hh.flip(0), atol=1e-6)
     # Real decoder path sanity on a stored motion and equality to evaluator world recovery.
-    f = next((PANEL / "step_2000/arm_A").glob("*/seed_2026122901.npz"))
+    f = PANEL / "step_2000/arm_A/02_lift_left_early/seed_2026122901.npz"
     with np.load(f, allow_pickle=False) as z: rec = {k: z[k] for k in z.files}
     mean_np, std_np = fourarm.dataset_and_normalization()[1:]
     mean = torch.as_tensor(mean_np, device=device); std = torch.as_tensor(std_np, device=device)
@@ -133,14 +137,34 @@ def sanity(device):
     p0_parts = physical_nll(x, torch.tensor([len(rec["native"])], device=device), mean, std, g, states, a,
                             torch.tensor(EFFECTIVE_VARIANCE, device=device), CPIDM)
     err = float(abs(float(terms["P0"].detach()) - float(sum(p0_parts.values()).detach())))
+    grad_p0 = torch.autograd.grad(terms["P0"], x, retain_graph=True)[0]
+    grad_p0_ref = torch.autograd.grad(sum(p0_parts.values()), x, retain_graph=True)[0]
+    grad_parity = float((grad_p0-grad_p0_ref).abs().max())
     grad = torch.autograd.grad(terms["P3"], x)[0]
     finite = bool(torch.isfinite(grad).all()) and float(grad.norm()) > 0
+    direction = grad / grad.norm().clamp_min(1e-20)
+    eps = 2e-3
+    with torch.no_grad():
+        fp = objective_terms(x.detach()+eps*direction, torch.tensor([len(rec["native"])], device=device), mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)["P3"]
+        fm = objective_terms(x.detach()-eps*direction, torch.tensor([len(rec["native"])], device=device), mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)["P3"]
+        fd = float((fp-fm)/(2*eps))
+    analytic = float((grad*direction).sum())
+    sd = obs.scales()
+    htest = torch.tensor([0., float(sd["air_height_mean"].detach()) + .05], device=device, requires_grad=True)
+    air_test = -torch.distributions.Normal(sd["air_height_mean"],sd["air_height_sd"]).log_prob(htest).sum()
+    gh = torch.autograd.grad(air_test, htest)[0]
     result = {"device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
               "support_horizontal_translation_height_error_m": float((ph-h).abs().max()),
               "support_vertical_0p1_height_error_m": float(((pv-h)-.1).abs().max()),
               "left_right_geometry_swap_check": "passed", "minimum_landmark_enumeration_check": "passed",
               "saved_native_world_recovery_max_abs": parity, "P0_value_parity_abs": err,
+              "P0_gradient_parity_max_abs": grad_parity,
               "P3_gradient_finite_nonzero": finite, "P3_latent_input_grad_norm": float(grad.norm()),
+              "P3_directional_finite_difference": {"epsilon_normalized":eps,"autograd":analytic,"central_difference":fd,
+                    "relative_error":abs(fd-analytic)/max(abs(analytic),1e-12)},
+              "air_height_gradient_at_ground_and_above_mu": gh.detach().cpu().tolist(),
+              "slide_to_stick_gradient_precision_ratio_same_velocity": float((sd["stick_speed_sd"]/sd["slide_speed_sd"]).square().detach()),
+              "free_to_stick_gradient_precision_ratio_same_velocity": float((sd["stick_speed_sd"]/sd["free_speed_sd"]).square().detach()),
               "scales": {k: float(v.detach().cpu()) for k,v in a.scales().items()},
               "c_pidm": CPIDM, "effective_generated_variance": EFFECTIVE_VARIANCE}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -164,6 +188,14 @@ def load_arm(arm, step, device):
 def native(args, device):
     arm, step = args.arm, args.step
     model, ae, posterior, trainable, saved, path = load_arm(arm, step, device)
+    # The original optimizer updates adapters only. Temporarily enable the frozen
+    # non-CLIP backbone solely to measure hypothetical gradient reachability.
+    for name, param in model.named_parameters():
+        param.requires_grad_(not name.startswith("clip_model."))
+    diff_shared = [p for n,p in model.named_parameters()
+                   if n.startswith("DiffMLPs.net.") and n != "DiffMLPs.net.physical_embed.weight"]
+    mar_shared = [p for n,p in model.named_parameters()
+                  if n.startswith(("MARTransformer.", "input_process.", "position_enc.", "cond_emb.", "mask_latent"))]
     dataset, mean_np, std_np = fourarm.dataset_and_normalization()
     mean = torch.as_tensor(mean_np, device=device); std = torch.as_tensor(std_np, device=device)
     stream = fourarm.TrainingStream(len(dataset), fourarm.SEED + 400)
@@ -199,16 +231,39 @@ def native(args, device):
                             posterior.observation_likelihood, variances, CPIDM)
     baseline_pair = pred.new_zeros(())
     pair_gradients = None
+    pair_diff_grads = pair_mar_grads = None
     if arm in "CD":
         cache = fourarm.pair_cache()
         ids = np.arange(4)
         baseline_pair = fourarm.pair_loss(model, cache, ids, device,
             torch.Generator(device=device).manual_seed(fourarm.SEED + 850002))
         pair_gradients = torch.autograd.grad(baseline_pair, trainable, retain_graph=True, allow_unused=True)
+        pair_diff_grads = torch.autograd.grad(baseline_pair, diff_shared, retain_graph=True, allow_unused=True)
+        pair_mar_grads = torch.autograd.grad(baseline_pair, mar_shared, retain_graph=True, allow_unused=True)
     base_grad = torch.autograd.grad(recon, trainable, retain_graph=True, allow_unused=True)
-    phys_grads = {k: torch.autograd.grad(parts[k], trainable, retain_graph=True, allow_unused=True) for k in ("P0","P1","P2","P3","air_height","other_pitch","slide_velocity","free_velocity","penetration")}
+    rec_diff_grads = torch.autograd.grad(recon, diff_shared, retain_graph=True, allow_unused=True)
+    rec_mar_grads = torch.autograd.grad(recon, mar_shared, retain_graph=True, allow_unused=True)
+    names = ("P0","P1","P2","P3","p0_height","p0_pitch","p0_stick_velocity",
+             "air_height","other_pitch","slide_velocity","free_velocity","penetration")
+    phys_grads = {k: torch.autograd.grad(parts[k], trainable, retain_graph=True, allow_unused=True) for k in names}
+    output_grads = {k: torch.autograd.grad(parts[k], decoded_n, retain_graph=True)[0] for k in names}
+    latent_grads = {k: torch.autograd.grad(parts[k], pred, retain_graph=True)[0] for k in names}
+    diff_grads = {k: torch.autograd.grad(parts[k], diff_shared, retain_graph=True, allow_unused=True) for k in names}
+    mar_grads = {k: torch.autograd.grad(parts[k], mar_shared, retain_graph=True, allow_unused=True) for k in names}
     coeff = json.loads((ROOT / "research/four-arm-contact-conditioning/calibration.json").read_text())["coefficient"] if arm in "CD" else 0.
     def flat(gs): return torch.cat([(g.detach().reshape(-1) if g is not None else torch.zeros_like(p).reshape(-1)) for g,p in zip(gs,trainable)])
+    def group_norm(gs):
+        vals = [g.detach().square().sum() for g in gs if g is not None]
+        return float(torch.sqrt(sum(vals, torch.zeros((), device=device)))) if vals else 0.0
+    def group_flat(gs, params):
+        return torch.cat([(g.detach().reshape(-1) if g is not None else torch.zeros_like(q).reshape(-1))
+                          for g,q in zip(gs,params)]) if params else torch.zeros(0,device=device)
+    # The arm baseline includes paired supervision for C/D; compute that baseline
+    # separately for each frozen shared pathway as well as for applied adapters.
+    base_diff = tuple((x if x is not None else torch.zeros_like(p)) + coeff*(y if y is not None else torch.zeros_like(p))
+                      for x,y,p in zip(rec_diff_grads, pair_diff_grads or [None]*len(diff_shared), diff_shared))
+    base_mar = tuple((x if x is not None else torch.zeros_like(p)) + coeff*(y if y is not None else torch.zeros_like(p))
+                     for x,y,p in zip(rec_mar_grads, pair_mar_grads or [None]*len(mar_shared), mar_shared))
     g_rec = flat(base_grad); g_pair = flat(pair_gradients) if pair_gradients else torch.zeros_like(g_rec)
     base = g_rec + coeff*g_pair
     # Disposable AdamW copies preserve each checkpoint's moments and step count.
@@ -239,7 +294,22 @@ def native(args, device):
         total_tuple = tuple_add(base_tuple, gs)
         update, pre_clip, post_clip = counterfactual(total_tuple)
         dot=lambda a,b: float(torch.dot(a,b)/(a.norm()*b.norm())) if a.norm()>0 and b.norm()>0 else float("nan")
+        diff_phys = group_flat(diff_grads[label], diff_shared)
+        mar_phys = group_flat(mar_grads[label], mar_shared)
+        diff_base = group_flat(base_diff, diff_shared)
+        mar_base = group_flat(base_mar, mar_shared)
         rows.append({"arm":arm,"step":step,"loss_component":label,"t_mean":float(times.float().mean()),
+            "decoded_motion_grad_norm":float(output_grads[label].norm()),
+            "predicted_latent_grad_norm":float(latent_grads[label].norm()),
+            "trainable_condition_grad_norm":float(gp.norm()),
+            "shared_diffusion_mlp_grad_norm":group_norm(diff_grads[label]),
+            "shared_mar_transformer_grad_norm":group_norm(mar_grads[label]),
+            "shared_diffusion_recon_grad_norm":float(diff_base.norm()),
+            "shared_mar_recon_grad_norm":float(mar_base.norm()),
+            "shared_diffusion_physics_over_recon":float(diff_phys.norm()/diff_base.norm()) if diff_base.norm()>0 else float("nan"),
+            "shared_mar_physics_over_recon":float(mar_phys.norm()/mar_base.norm()) if mar_base.norm()>0 else float("nan"),
+            "shared_diffusion_cos_recon":dot(diff_phys,diff_base),
+            "shared_mar_cos_recon":dot(mar_phys,mar_base),
             "baseline_grad_norm":float(base.norm()),"recon_grad_norm":float(g_rec.norm()),
             "paired_grad_norm":float(g_pair.norm()),"paired_coefficient":coeff,
             "physics_grad_norm":float(gp.norm()),"physics_over_baseline":float(gp.norm()/base.norm()),
@@ -267,13 +337,214 @@ def native(args, device):
                       "checkpoint":str(path),"sha256":sha(path),"device":torch.cuda.get_device_name(device),"rows":rows},indent=2))
 
 
+def differentiable_generation(args, device):
+    """Replay native 18x50 DDPM with activation checkpointing; no outer no_grad."""
+    arm, step = args.arm, args.step
+    model, ae, posterior, trainable, saved, path = load_arm(arm, step, device)
+    direct_param=model.DiffMLPs.net.physical_embed.weight
+    mar_params=list(model.contact_adapter.parameters()) if model.contact_adapter is not None else []
+    model.eval()
+    manifest = json.loads(PLAN_MANIFEST.read_text())["plans"]
+    mean=torch.as_tensor(np.load(fourarm.DATA / "Mean.npy").astype(np.float32),device=device)
+    std=torch.as_tensor(np.load(fourarm.DATA / "Std.npy").astype(np.float32),device=device)
+    outpath=OUT/f"generation_{arm}_{step}.csv"; OUT.mkdir(parents=True,exist_ok=True)
+    if outpath.exists(): outpath.unlink()
+    count=0; max_error=0.
+    for plan in args.plans.split(","):
+        for seed in [int(x) for x in args.seeds.split(",")]:
+            f = PANEL / f"step_{step:04d}/arm_{arm}/{plan}/seed_{seed}.npz"
+            with np.load(f, allow_pickle=False) as z: rec={k:z[k] for k in z.files}
+            caption=manifest[plan]["text"]
+            states=torch.as_tensor(rec["states"][None],device=device,dtype=torch.long)
+            geometry=posterior.smpl_mean.reshape(1,12)
+            lengths=torch.tensor([rec["native"].shape[0]//4],device=device,dtype=torch.long)
+            fourarm.seed_all(seed)
+            original_sample=model.DiffMLPs.sample
+            diff=model.DiffMLPs.gen_diffusion
+            def replay_sample(z, temperature=1., cfg=1., physical_condition=None):
+                if cfg != 1.:
+                    raise RuntimeError("primary replay requires CFG=1")
+                # Match DiffMLPs.sample exactly: initial noise is drawn on CPU,
+                # then copied to the model device; reverse-step noise is CUDA.
+                noise=torch.randn((z.shape[0],model.ae_dim)).to(z.device)
+                kwargs=dict(c=z,physical_condition=physical_condition)
+                def chain(noise_in, context, condition):
+                    # Existing mar_probe.py differentiable sampler: p_sample_loop
+                    # itself is no_grad, so replay its native p_mean_variance and
+                    # Gaussian reverse update while preserving the same RNG draws.
+                    x=noise_in
+                    kw=dict(c=context,physical_condition=condition)
+                    for j in reversed(range(diff.num_timesteps)):
+                        t=torch.full((len(x),),j,device=x.device,dtype=torch.long)
+                        out=diff.p_mean_variance(model.DiffMLPs.net,x,t,clip_denoised=False,model_kwargs=kw)
+                        eps=torch.randn_like(x)
+                        x=out["mean"]+(t!=0).float()[:,None]*torch.exp(.5*out["log_variance"])*eps*temperature
+                    return x
+                if args.no_checkpoint:
+                    result=chain(noise,z,physical_condition)
+                else:
+                    result=checkpoint(chain,noise,z,physical_condition,use_reentrant=False)
+                if not result.requires_grad:
+                    raise RuntimeError(f"inner chain detached: grad_enabled={torch.is_grad_enabled()}, "
+                        f"projection_requires_grad={model.DiffMLPs.net.physical_embed.weight.requires_grad}, "
+                        f"context_requires_grad={z.requires_grad}, condition_requires_grad={physical_condition.requires_grad}")
+                return result
+            model.DiffMLPs.sample=replay_sample
+            try:
+                # Bypass only generate's outer no_grad decorator. The existing
+                # eval wrapper and native MARDM loop/sampler remain in use.
+                with torch.enable_grad():
+                    # This is the body of native MARDM.generate, called directly
+                    # because the production method is decorated with no_grad.
+                    cond_vector=model.encode_text([caption])
+                    l=int(lengths.max()); b=1
+                    padding_mask=~lengths_to_mask(lengths,l)
+                    latents=torch.where(padding_mask.unsqueeze(-1),
+                        torch.zeros((b,l,model.ae_dim),device=device),model.mask_latent.repeat(b,l,1))
+                    # Keep the completed latent sequence on an explicit input
+                    # gradient path even at the first masked-token round.
+                    latents.requires_grad_(True)
+                    masked_rand_schedule=torch.where(padding_mask,1e5,
+                        torch.rand_like(padding_mask,dtype=torch.float))
+                    for timestep in torch.linspace(0,1,18,device=device):
+                        num_masked=torch.round(cosine_schedule(timestep)*lengths).clamp(min=1)
+                        sorted_indices=masked_rand_schedule.argsort(dim=1)
+                        ranks=sorted_indices.argsort(dim=1)
+                        is_mask=ranks<num_masked.unsqueeze(-1)
+                        latents=torch.where(is_mask.unsqueeze(-1),model.mask_latent.repeat(b,l,1),latents)
+                        logits=model.forward_with_CFG(latents,cond_vector=cond_vector,padding_mask=padding_mask,
+                            geometry=geometry,contact_states=states,cfg=1.,mask=is_mask,temperature=1.)
+                        latents=torch.where(is_mask.unsqueeze(-1),logits,latents)
+                        masked_rand_schedule=masked_rand_schedule.masked_fill(~is_mask,1e5)
+                    z=torch.where(padding_mask.unsqueeze(-1),torch.zeros_like(latents),latents).permute(0,2,1)
+            finally:
+                model.DiffMLPs.sample=original_sample
+            decoded_n=ae.decode(z)
+            if not decoded_n.requires_grad:
+                raise RuntimeError(f"native generation replay remained detached: z.requires_grad={z.requires_grad}; "
+                                   f"physical_embed.requires_grad={model.DiffMLPs.net.physical_embed.weight.requires_grad}")
+            saved_native=torch.as_tensor(rec["native"][None],device=device)
+            replay_error=(decoded_n*std+mean)-saved_native
+            rec_world=recover_from_ric(decoded_n*std+mean,22)
+            native_world=torch.as_tensor(rec["world"][None],device=device)
+            werr=rec_world-native_world
+            # Use the established completed-generation variance, not a selected timestep.
+            terms=objective_terms(decoded_n,torch.tensor([rec["native"].shape[0]],device=device),mean,std,
+                geometry,states,posterior.observation_likelihood,EFFECTIVE_VARIANCE,CPIDM)
+            labels=("P0","P1","P2","P3","air_height","p0_stick_velocity","slide_velocity","free_velocity","penetration")
+            out=[]
+            for label in labels:
+                gg=torch.autograd.grad(terms[label],trainable,retain_graph=True,allow_unused=True)
+                zgrad=torch.autograd.grad(terms[label],z,retain_graph=True)[0]
+                xgrad=torch.autograd.grad(terms[label],decoded_n,retain_graph=True)[0]
+                norm=float(torch.sqrt(sum((q.detach().square().sum() for q in gg if q is not None),torch.zeros((),device=device))))
+                direct_grad=torch.autograd.grad(terms[label],direct_param,retain_graph=True,allow_unused=True)[0]
+                mar_grad=torch.autograd.grad(terms[label],mar_params,retain_graph=True,allow_unused=True) if mar_params else []
+                mar_norm=float(torch.sqrt(sum((q.detach().square().sum() for q in mar_grad if q is not None),torch.zeros((),device=device)))) if mar_params else 0.
+                out.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"component":label,
+                    "physical_nll":float(terms[label].detach()),"conditioning_parameter_grad_norm":norm,
+                    "connected_condition_parameter_count":sum(q is not None for q in gg),
+                    "direct_projection_grad_norm":float(direct_grad.norm()) if direct_grad is not None else 0.,
+                    "mar_adapter_grad_norm":mar_norm,"decoded_motion_grad_norm":float(xgrad.norm()),
+                    "latent_grad_norm":float(zgrad.norm()),"replay_native_max_abs":float(replay_error.abs().max()),
+                    "replay_native_mean_abs":float(replay_error.abs().mean()),
+                    "replay_world_max_abs":float(werr.abs().max()),"replay_world_mean_abs":float(werr.abs().mean()),
+                    "root_travel_m":float(torch.linalg.vector_norm(rec_world[0,-1,0,[0,2]]-rec_world[0,0,0,[0,2]])),
+                    "air_frames":int((states==0).sum()),"stick_edges":int((classify_contact_transitions(states[...,:-1],states[...,1:])==STICK).sum())})
+            with outpath.open("a" if count else "w",newline="") as f:
+                w=csv.DictWriter(f,fieldnames=out[0].keys())
+                if count==0: w.writeheader()
+                w.writerows(out); f.flush()
+            count+=len(out); max_error=max(max_error,max(x["replay_native_max_abs"] for x in out))
+            del z,decoded_n,terms,gg,zgrad,xgrad,direct_grad,mar_grad
+            if device.type=="cuda": torch.cuda.empty_cache()
+    print(json.dumps({"checkpoint":str(path),"checkpoint_sha256":sha(path),"arm":arm,"step":step,
+                      "plans":args.plans,"seeds":args.seeds,"device":torch.cuda.get_device_name(device),
+                      "output":str(outpath),"rows":count,"replay_max_abs":max_error},indent=2))
+
+
+def saved_panel(args, device):
+    """Motion-space values/derivatives for every existing prescribed panel array."""
+    posterior=fourarm.ContactModel()
+    ck=torch.load(fourarm.POSTERIOR,map_location="cpu",weights_only=True)
+    posterior.load_state_dict(ck["state_dict"],strict=True)
+    posterior.eval().requires_grad_(False).to(device)
+    mean=torch.as_tensor(np.load(fourarm.DATA/"Mean.npy").astype(np.float32),device=device)
+    std=torch.as_tensor(np.load(fourarm.DATA/"Std.npy").astype(np.float32),device=device)
+    rows=[]
+    paths=sorted((PANEL/f"step_{args.step:04d}"/f"arm_{args.arm}").glob("*/seed_*.npz"))
+    for file in paths:
+        with np.load(file,allow_pickle=False) as zz: rec={k:zz[k] for k in zz.files}
+        frames=len(rec["native"]); x=torch.as_tensor(rec["native"][None],device=device)
+        x=((x-mean)/std).detach().requires_grad_(True)
+        states=torch.as_tensor(rec["states"][None],device=device); geometry=torch.as_tensor(rec["geometry"][None],device=device)
+        terms=objective_terms(x,torch.tensor([frames],device=device),mean,std,geometry,states,
+            posterior.observation_likelihood,EFFECTIVE_VARIANCE,CPIDM)
+        losses=("P0","P1","P2","P3")
+        grads={k:torch.autograd.grad(terms[k],x,retain_graph=True)[0] for k in losses}
+        # Reuse the project support geometry and corrected per-foot state masks.
+        world=recover_from_ric(x*std+mean,22)
+        ankle=world[:,:, [7,8]].transpose(1,2).reshape(2,frames,3)
+        toe=world[:,:, [10,11]].transpose(1,2).reshape(2,frames,3)
+        points,pitch,flat=foot_measurements(ankle,toe,geometry.reshape(2,6))
+        vel=horizontal_support_velocities(points)
+        root=world[0,:,0]
+        root_delta=(root[1:]-root[:-1])*20.
+        root_travel=torch.linalg.vector_norm(root[-1,[0,2]]-root[0,[0,2]])
+        seed=int(file.stem.split("_")[-1]); plan=file.parent.name
+        for foot in range(2):
+            s=states[0,foot]
+            cls=classify_contact_transitions(s[:-1],s[1:])
+            hmin=points[foot,:,:,1].amin(-1)
+            dest=s[1:]; ids=support_indices(dest)
+            sv=vel[foot].gather(1,ids[:,None,None].expand(-1,1,2)).squeeze(1)
+            air=(s==0); stick=(cls==STICK); slide=(cls==SLIDE); free=(cls==FREE)
+            def rms(v,m): return float(torch.sqrt(v[m].square().mean())) if m.any() else float("nan")
+            airmetric=hmin[air].mean() if air.any() else None
+            stickmetric=torch.linalg.vector_norm(sv[stick],dim=-1).square().mean().sqrt() if stick.any() else None
+            slidemetric=torch.linalg.vector_norm(sv[slide],dim=-1).square().mean().sqrt() if slide.any() else None
+            metr={"air_clearance":airmetric,"stick_support_rms":stickmetric,"slide_support_rms":slidemetric,
+                  "root_travel":root_travel}
+            dm={}
+            for nm,mval in metr.items():
+                if mval is None:
+                    for lk in losses: dm[f"d_{nm}_{lk}"]=float("nan")
+                    continue
+                mg=torch.autograd.grad(mval,x,retain_graph=True,allow_unused=True)[0]
+                for lk in losses: dm[f"d_{nm}_{lk}"]=-float((mg*grads[lk]).sum())
+            support_h=points[foot,torch.arange(frames,device=device),support_indices(s),1]
+            row={"arm":args.arm,"step":args.step,"plan":plan,"seed":seed,"foot":foot,
+                "frames":frames,"air_frames":int(air.sum()),"stick_edges":int(stick.sum()),
+                "slide_edges":int(slide.sum()),"free_edges":int(free.sum()),
+                "p0":float(terms["P0"].detach()),"p1":float(terms["P1"].detach()),
+                "p2":float(terms["P2"].detach()),"p3":float(terms["P3"].detach()),
+                "grad_p0_l2":float(grads["P0"].norm()),"grad_p1_l2":float(grads["P1"].norm()),
+                "grad_p2_l2":float(grads["P2"].norm()),"grad_p3_l2":float(grads["P3"].norm()),
+                "mean_air_min_clearance_m":float(airmetric) if airmetric is not None else float("nan"),
+                "mean_air_pad_height_m":float(support_h[air].mean()) if air.any() else float("nan"),
+                "stick_support_rms_m_s":float(stickmetric) if stickmetric is not None else float("nan"),
+                "slide_support_rms_m_s":float(slidemetric) if slidemetric is not None else float("nan"),
+                "root_travel_m":float(root_travel),"root_horizontal_speed_m_s":float(torch.linalg.vector_norm(root_delta[:,[0,2]],dim=-1).mean()),
+                **dm}
+            rows.append(row)
+        if len(rows)%64==0 and device.type=="cuda": torch.cuda.empty_cache()
+    outpath=OUT/f"saved_{args.arm}_{args.step}.csv"; OUT.mkdir(parents=True,exist_ok=True)
+    with outpath.open("w",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
+    print(json.dumps({"arm":args.arm,"step":args.step,"device":torch.cuda.get_device_name(device),
+                      "motions":len(paths),"per_foot_rows":len(rows),"output":str(outpath)},indent=2))
+
+
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--mode",choices=("sanity","native"),required=True)
+    p.add_argument("--mode",choices=("sanity","native","generation","saved"),required=True)
     p.add_argument("--arm",choices=tuple(ARMS),default="A")
     p.add_argument("--step",type=int,choices=STEPS,default=1000)
     p.add_argument("--timestep",type=int,default=499)
     p.add_argument("--timesteps",default="",help="comma-separated native replay strata")
+    p.add_argument("--plans",default="01_stand,02_lift_left_early,03_lift_right_early,04_lift_left_late,08_slide_left,09_slide_right,06_alternate_left_first,15_walk_left_first")
+    p.add_argument("--seeds",default="2026122901,2026122902")
+    p.add_argument("--no-checkpoint",action="store_true")
     p.add_argument("--device",default="cuda:0")
     a=p.parse_args(); device=torch.device(a.device)
     if device.type=="cuda": torch.cuda.set_device(device)
@@ -285,6 +556,8 @@ def main():
             native(a,device)
             gc.collect()
             if device.type=="cuda": torch.cuda.empty_cache()
+    elif a.mode=="generation": differentiable_generation(a,device)
+    elif a.mode=="saved": saved_panel(a,device)
     else: native(a,device)
 
 if __name__=="__main__": main()
