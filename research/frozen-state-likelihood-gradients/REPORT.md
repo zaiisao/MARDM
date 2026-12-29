@@ -149,3 +149,25 @@ python research/frozen-state-likelihood-gradients/run.py --mode finite --arm B -
 ```
 
 This is an intermediate control result. It does not yet establish whether AIR-height changes the executed lift; that requires the matched perturbed-panel comparisons now running.
+
+### Complete B_2000 panel, mixed-batch replicate 3 (intermediate result)
+
+This is the first full B_2000 16-plan × 8-seed panel. It contains 128 matched generations per candidate, using the raw checkpoint `9dfd71bf0ecc820dc528f1be867a6963341b083a12fed7d69fa8fa5c4dad975b`. The untouched replay and explicit zero-displacement replay each match archived native features and world joints exactly across all 128 motions (max/mean absolute difference 0); temporary parameter restoration is also exact. The batch-1 and batch-2 full panels are still running, so the following is one gradient-batch replicate, not the final cross-batch estimate.
+
+| Candidate | AIR min-clearance mean | AIR frames above 2.03 cm | STICK support RMS | SLIDE support mean | Root path length |
+|---|---:|---:|---:|---:|---:|
+| Untouched | 3.922 mm | 13.90% | 39.939 cm/s | 28.973 cm/s | 67.882 cm |
+| Baseline update | 4.746 mm | 15.12% | 40.279 cm/s | 29.213 cm/s | 68.169 cm |
+| F1 k=0 | 4.743 mm | 15.12% | 40.276 cm/s | 29.210 cm/s | 68.164 cm |
+| F1 k=1 | 4.744 mm | 15.07% | 40.276 cm/s | 29.210 cm/s | 68.164 cm |
+| F1 k=10 | 4.747 mm | 15.07% | 40.277 cm/s | 29.210 cm/s | 68.166 cm |
+| F1 k=32 | 4.751 mm | 15.07% | 40.278 cm/s | 29.214 cm/s | 68.169 cm |
+| F1 k=100 | 4.763 mm | 15.18% | 40.285 cm/s | 29.220 cm/s | 68.179 cm |
+
+The corrected AIR metric is the minimum Y over heel, pad and toe-tip. At k=100, the selected AIR pad mean was 28.926 mm, but whole-foot minimum clearance was only 4.763 mm and just 15.18% of prescribed AIR frames exceeded the 20.2876 mm grounding tolerance. Thus the small pad-height increase did not lift the whole foot for most frames. Relative target-minus-opposite clearance on unilateral AIR/opposite-STICK windows was 16.053 mm at k=100; the opposite foot remained geometrically grounded in 70.1% of those frames. Neither value indicates reliable execution.
+
+Paired k=100 minus k=0 differences over plan-seed conditions (source unit = plan × seed; 20,000 bootstrap draws) were: minimum whole-foot AIR clearance `+19.2 μm` (95% CI `+11.2 to +29.7 μm`, 72 pairs); fraction above tolerance `+0.043 percentage points` (CI `0 to +0.130`, 72); target-minus-opposite clearance `+6.6 μm` (CI `−1.3 to +16.7 μm`, 64); STICK RMS `+0.0069 cm/s` (CI `+0.0051 to +0.0088`, 128); SLIDE mean speed `+0.0106 cm/s` (CI `+0.0068 to +0.0145`, 24); root path length `+0.0147 cm` (CI `+0.0107 to +0.0192`, 128). These changes are numerically detectable in this fixed panel but physically very small; the velocity changes are in the wrong direction for improved sticking and do not preserve sliding more selectively.
+
+Matched left/right height comparisons show that the frozen checkpoint already favors the instructed side modestly: early-lift own-minus-alternative minimum clearance averaged 9.0 mm left and 8.9 mm right over eight seeds; late lift medians were 7.9 mm left and 9.6 mm right. One late-left outlier inflates its mean to 37.0 mm. k=100 changed these effects by less than about 0.5 mm in the mean and did not establish an AIR-specific improvement beyond k=0. This side response is present before the hypothetical AIR update.
+
+Compact per-foot rows, paired effects, lift-side comparisons and all walking edge sums/squared-speed sums are in `results/finite_update_per_motion.csv.gz`, `results/finite_update_paired_effects.csv`, `results/finite_update_lift_laterality.csv`, and `results/finite_update_walking_decomposition.csv`. The full motion arrays remain under `/tmp/physmard-full-B-b3-*` on the server.

@@ -785,6 +785,7 @@ def finite_update_generation(args, device):
                  for n in ("Mean", "Std")]
     tol = 0.020287618041038513
     rows, walking_rows, max_native, max_world = [], [], 0., 0.
+    untouched_native, untouched_world = 0., 0.
     arrays = {}
 
     for candidate in args.candidates.split(","):
@@ -830,6 +831,9 @@ def finite_update_generation(args, device):
                 we = np.abs(world_np - rec["world"]).astype(np.float64)
                 max_native = max(max_native, float(ne.max()))
                 max_world = max(max_world, float(we.max()))
+                if candidate in ("untouched", "zero"):
+                    untouched_native = max(untouched_native, float(ne.max()))
+                    untouched_world = max(untouched_world, float(we.max()))
                 candidate_arrays[f"{plan}_{seed}_native"] = native_np.astype(np.float32)
                 candidate_arrays[f"{plan}_{seed}_world"] = world_np.astype(np.float32)
 
@@ -972,7 +976,9 @@ def finite_update_generation(args, device):
                 w = csv.DictWriter(f, fieldnames=data[0].keys()); w.writeheader(); w.writerows(data)
     print(json.dumps({"arm":arm,"step":step,"batch_seed":delta["batch_seed"],"rows":len(rows),
                       "walking_rows":len(walking_rows),"native_replay_max_abs":max_native,
-                      "world_replay_max_abs":max_world,"restored_parameter_max_abs":restored_error,
+                      "world_replay_max_abs":max_world,"untouched_native_replay_max_abs":untouched_native,
+                      "untouched_world_replay_max_abs":untouched_world,
+                      "restored_parameter_max_abs":restored_error,
                       "output":str(base)},indent=2))
 
 
