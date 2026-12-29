@@ -30,7 +30,7 @@ def root_relative_metrics(w,ref,states,episode,n):
          'target_world_support_velocity_rmse_m_s':rmse((np.diff(sup,axis=1)-np.diff(refsup,axis=1))[side,edges]*20.)}
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--panel',choices=['archived','diagnostic','both'],default='both');p.add_argument('--sources',type=int,default=0);p.add_argument('--device',default='cuda:0');p.add_argument('--input-dir',default='/disk2/janine/physmard_ae_recovery/input');p.add_argument('--ae',default='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar');p.add_argument('--out',default='/disk2/janine/frozen_trajectory_likelihood/stage4');p.add_argument('--steps',type=int,default=100);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--panel',choices=['archived','diagnostic','both'],default='both');p.add_argument('--sources',type=int,default=0);p.add_argument('--device',default='cuda:0');p.add_argument('--input-dir',default='/disk2/janine/physmard_ae_recovery/input');p.add_argument('--ae',default='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar');p.add_argument('--out',default='/disk2/janine/frozen_trajectory_likelihood/stage4');p.add_argument('--steps',type=int,default=100);p.add_argument('--sigma-pos',type=float,default=.010);a=p.parse_args()
  torch.set_num_threads(4);dev=torch.device(a.device);torch.cuda.set_device(dev);torch.cuda.reset_peak_memory_stats(dev);started=time.perf_counter()
  from models.AE import AE_models
  from models.physical_likelihood import physical_nll
@@ -73,7 +73,7 @@ def main():
      dpos=pred_world-clean_world
      dvel=(pred_world[:,1:]-pred_world[:,:-1])-(clean_world[:,1:]-clean_world[:,:-1])
      l_lat=.5*(((z-zstar)/zscale).square()*valid_tok[:,None,:]).sum()/B
-     l_pos=.5*(dpos.square()*valid[:,:,None,None]).sum()/B/(.010**2)
+     l_pos=.5*(dpos.square()*valid[:,:,None,None]).sum()/B/(a.sigma_pos**2)
      l_vel=.5*(dvel.square()*edge[:,:,None,None]).sum()/B/(6.498516929237361e-6)
      parts=physical_nll(decoded_n,torch.as_tensor(length,device=dev),mean_t,std_t,geom,torch.as_tensor(states,device=dev),like,torch.full((B,),VAR,device=dev),C)
      l_phys=sum(parts.values())
@@ -94,6 +94,7 @@ def main():
      opt.zero_grad(set_to_none=True);total.backward();opt.step()
    print('complete',pname,kind,sign,flush=True)
  out=pathlib.Path(a.out);outfile=out/f'stage4_{a.panel}_trajectory.csv';write(outfile,rows)
- meta={'panel':a.panel,'checkpoint':a.ae,'checkpoint_sha256':sha(a.ae),'mean_sha256':sha(inp/'Mean.npy'),'std_sha256':sha(inp/'Std.npy'),'recorded_panel_sha256':sha(inp/'recorded_panel_64.npz'),'contact_observations_sha256':sha(inp/'obs_recorded.npz'),'sources':{n:len(s) for n,_,s in panels},'arms':['A0','A1','B0','B1','C0','C1','D0','D1'],'steps':a.steps,'latent_reference':'clean recorded AE latent, standardized by channel SD over selected clean panel and token positions (floor 1e-3)','position_variance_m2':.01**2,'velocity_variance_m2_per_frame2':6.498516929237361e-6,'loss_reduction':'valid-element sums per clip, then mean over clips; physical_nll retains existing batch mean','optimizer':'Adam lr .01, temporary latent delta only; no AE parameter updates','device':torch.cuda.get_device_name(dev),'seconds':time.perf_counter()-started,'peak_allocated_bytes':torch.cuda.max_memory_allocated(dev),'peak_reserved_bytes':torch.cuda.max_memory_reserved(dev),'output':str(outfile)}
+ meta={'panel':a.panel,'checkpoint':a.ae,'checkpoint_sha256':sha(a.ae),'mean_sha256':sha(inp/'Mean.npy'),'std_sha256':sha(inp/'Std.npy'),'recorded_panel_sha256':sha(inp/'recorded_panel_64.npz'),'contact_observations_sha256':sha(inp/'obs_recorded.npz'),'sources':{n:len(s) for n,_,s in panels},'arms':['A0','A1','B0','B1','C0','C1','D0','D1'],'steps':a.steps,'latent_reference':'clean recorded AE latent, standardized by channel SD over selected clean panel and token positions (floor 1e-3)','position_variance_m2':a.sigma_pos**2,'velocity_variance_m2_per_frame2':6.498516929237361e-6,'loss_reduction':'valid-element sums per clip, then mean over clips; physical_nll retains existing batch mean','optimizer':'Adam lr .01, temporary latent delta only; no AE parameter updates','device':torch.cuda.get_device_name(dev),'seconds':time.perf_counter()-started,'peak_allocated_bytes':torch.cuda.max_memory_allocated(dev),'peak_reserved_bytes':torch.cuda.max_memory_reserved(dev),'output':str(outfile)}
+ meta['position_sigma_m']=a.sigma_pos
  out.mkdir(parents=True,exist_ok=True);(out/f'stage4_{a.panel}_trajectory.json').write_text(json.dumps(meta,indent=2)+'\n');print(json.dumps(meta,indent=2))
 if __name__=='__main__':main()
