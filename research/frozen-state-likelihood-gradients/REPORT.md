@@ -45,6 +45,10 @@ P1's addition barely changed total native-motion gradient norm (median `||g_P1||
 
 The saved-panel directional derivatives show strong local preference for reducing STICK support RMS and, on the available SLIDE rows, often reducing SLIDE RMS as well. Those raw derivatives depend on each objective's gradient scale and are not normalized finite-step outcomes. They reinforce the need to inspect the complete parameter path and motion-preservation effects before recommending an objective.
 
+![AIR-height gradient reach by checkpoint and training timestep](results/air_gradient_reach.png)
+
+`results/saved_panel_summary.csv` gives mean/median directional derivatives and fractions by prescribed-state metric. The saved panel has 128 plan-seed motions per arm/checkpoint (256 foot rows); repeated seeds/plans are not independent source motions.
+
 ## Reproduction
 
 From the repository root in the MARDM environment:

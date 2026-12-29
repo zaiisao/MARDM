@@ -47,7 +47,8 @@ def sha(path):
     return h.hexdigest()
 
 
-def objective_terms(decoded, lengths, mean, std, geometry, states, obs, variance, c_pidm):
+def objective_terms(decoded, lengths, mean, std, geometry, states, obs, variance, c_pidm,
+                   pitch_mask=None):
     """Return P0..P3 and revised component likelihoods, with P0 delegated exactly."""
     variance = torch.as_tensor(variance, device=decoded.device, dtype=decoded.dtype)
     p0_parts = physical_nll(decoded, lengths, mean, std, geometry, states, obs, variance, c_pidm)
@@ -63,9 +64,13 @@ def objective_terms(decoded, lengths, mean, std, geometry, states, obs, variance
     ankle = torch.where(foot_valid[..., None], ankle, 0.)
     unit = torch.zeros_like(ankle); unit[..., 0] = 1.
     toe = torch.where(foot_valid[..., None], toe, ankle + unit)
+    # The revised non-flat pitch term must see the actual pitch on every valid
+    # frame. Callers testing the old masking behavior may supply its flat mask.
+    if pitch_mask is None:
+        pitch_mask = foot_valid
     points, pitch, flat_pitch = foot_measurements(
         ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3),
-        geometry.reshape(batch * 2, 6), pitch_mask=((states == 1) | (states == 2)).reshape(batch * 2, frames),
+        geometry.reshape(batch * 2, 6), pitch_mask=pitch_mask.reshape(batch * 2, frames),
     )
     points = points.reshape(batch, 2, frames, 3, 3)
     pitch = pitch.squeeze(-1).reshape(batch, 2, frames)
@@ -101,6 +106,68 @@ def objective_terms(decoded, lengths, mean, std, geometry, states, obs, variance
             "slide_velocity": slide_nll, "free_velocity": free_nll}
 
 
+def pitch_geometry_sanity(scales, device):
+    """Validate pitch masking, non-flat gradients, finite differences and zero residual."""
+    ankle = torch.tensor([[[0., .20, 0.]] * 6], device=device)
+    toe_dy = torch.tensor([[0., .03, -.05, .08, -.10, .12]], device=device, requires_grad=True)
+    toe = torch.stack((torch.full_like(toe_dy, .25), .20 + toe_dy,
+                       torch.zeros_like(toe_dy)), dim=-1)
+    geom = torch.tensor([[.1, 0., 0., 0., 0., 0.]], device=device)
+    valid = torch.tensor([[True, True, True, True, True, False]], device=device)
+    states = torch.tensor([[1, 2, 3, 4, 0, 6]], device=device)
+    other = (((states != 1) & (states != 2) & valid)[..., None])
+    pitch = foot_measurements(ankle, toe, geom, pitch_mask=valid)[1]
+    sd, mu = scales["other_pitch_sd"], scales["other_pitch_mean"]
+    loss = gaussian_nll(pitch - mu, sd, other, torch.ones(1, device=device))
+    grad = torch.autograd.grad(loss, toe_dy, retain_graph=True)[0]
+
+    eps = 1e-4
+    with torch.no_grad():
+        yp, ym = toe_dy.detach().clone(), toe_dy.detach().clone()
+        yp[0, 2] += eps; ym[0, 2] -= eps
+        def evaluate_pitch(y):
+            t = torch.stack((torch.full_like(y, .25), .20 + y,
+                             torch.zeros_like(y)), dim=-1)
+            p = foot_measurements(ankle, t, geom, pitch_mask=valid)[1]
+            return gaussian_nll(p - mu, sd, other, torch.ones(1, device=device))
+        fd = float((evaluate_pitch(yp) - evaluate_pitch(ym)) / (2 * eps))
+    analytic = float(grad[0, 2])
+
+    flat = ((states == 1) | (states == 2)) & valid
+    pitch_flat = foot_measurements(ankle, toe, geom, pitch_mask=flat)[1]
+    flat_value_error = float((pitch[flat] - pitch_flat[flat]).abs().max())
+    flat_full_grad = torch.autograd.grad(pitch[flat].square().sum(), toe_dy, retain_graph=True)[0]
+    flat_masked_grad = torch.autograd.grad(pitch_flat[flat].square().sum(), toe_dy, retain_graph=True)[0]
+
+    yzero = toe_dy.detach().clone().requires_grad_(True)
+    tzero = torch.stack((torch.full_like(yzero, .25), .20 + yzero,
+                         torch.zeros_like(yzero)), dim=-1)
+    pzero = foot_measurements(ankle, tzero, geom, pitch_mask=valid)[1]
+    zero_loss = gaussian_nll(pzero - pzero.detach(), sd, other, torch.ones(1, device=device))
+    zero_grad = torch.autograd.grad(zero_loss, yzero)[0]
+    vertical = torch.tensor([[[0., 0., 0.]]], device=device)
+    degenerate_rejected = False
+    try:
+        foot_measurements(vertical, vertical + torch.tensor([[[0., 1., 0.]]], device=device), geom)
+    except ValueError:
+        degenerate_rejected = True
+    selected = other.squeeze(-1)
+    pitches = pitch.squeeze(-1)[selected]
+    return {
+        "valid_nonflat_pitch_values_rad": pitches.detach().cpu().tolist(),
+        "valid_nonflat_pitch_std_rad": float(pitches.std(unbiased=False)),
+        "nonflat_pitch_gradient_finite_nonzero": bool(torch.isfinite(grad).all() and grad[selected].norm() > 0),
+        "nonflat_pitch_gradient_norm": float(grad[selected].norm()),
+        "nonflat_pitch_finite_difference": {"epsilon": eps, "autograd": analytic,
+                "central_difference": fd, "relative_error": abs(analytic-fd)/max(abs(analytic),1e-12)},
+        "flat_pitch_value_error": flat_value_error,
+        "flat_pitch_gradient_max_abs_error": float((flat_full_grad-flat_masked_grad).abs().max()),
+        "padded_pitch_gradient_abs": float(grad[0, 5].abs()),
+        "zero_residual_gradient_norm": float(zero_grad.norm()),
+        "vertical_foot_degenerate_geometry_rejected": degenerate_rejected,
+    }
+
+
 def sanity(device):
     # Synthetic nondegenerate feet exercise geometry invariances and exact P0 parity.
     model, ae, posterior, _ = fourarm.load_runtime("A", device)
@@ -134,12 +201,29 @@ def sanity(device):
     g = torch.as_tensor(rec["geometry"][None], device=device)
     x = decoded_n.detach().clone().requires_grad_(True)
     terms = objective_terms(x, torch.tensor([len(rec["native"])], device=device), mean, std, g, states, a, EFFECTIVE_VARIANCE, CPIDM)
+    legacy_flat_mask = (states == 1) | (states == 2)
+    legacy_terms = objective_terms(x, torch.tensor([len(rec["native"])], device=device), mean, std,
+                                   g, states, a, EFFECTIVE_VARIANCE, CPIDM, pitch_mask=legacy_flat_mask)
     p0_parts = physical_nll(x, torch.tensor([len(rec["native"])], device=device), mean, std, g, states, a,
                             torch.tensor(EFFECTIVE_VARIANCE, device=device), CPIDM)
     err = float(abs(float(terms["P0"].detach()) - float(sum(p0_parts.values()).detach())))
     grad_p0 = torch.autograd.grad(terms["P0"], x, retain_graph=True)[0]
     grad_p0_ref = torch.autograd.grad(sum(p0_parts.values()), x, retain_graph=True)[0]
     grad_parity = float((grad_p0-grad_p0_ref).abs().max())
+    p0_legacy_value = float((terms["P0"]-legacy_terms["P0"]).abs())
+    p0_legacy_grad = torch.autograd.grad(legacy_terms["P0"], x, retain_graph=True)[0]
+    p0_legacy_grad_error = float((grad_p0-p0_legacy_grad).abs().max())
+    p1_legacy_value = float((terms["P1"]-legacy_terms["P1"]).abs())
+    p1_grad = torch.autograd.grad(terms["P1"], x, retain_graph=True)[0]
+    p1_legacy_grad = torch.autograd.grad(legacy_terms["P1"], x, retain_graph=True)[0]
+    p1_legacy_grad_error = float((p1_grad-p1_legacy_grad).abs().max())
+    nonflat_grad = torch.autograd.grad(terms["other_pitch"], x, retain_graph=True)[0]
+    padded_x = torch.cat((x.detach(), x.detach()), dim=0).requires_grad_(True)
+    padded_terms = objective_terms(padded_x, torch.tensor([x.shape[1], x.shape[1]-2], device=device),
+                                   mean, std, g.repeat(2, 1), states.repeat(2, 1, 1),
+                                   a, EFFECTIVE_VARIANCE, CPIDM)
+    padded_grad = torch.autograd.grad(padded_terms["other_pitch"], padded_x)[0]
+    padded_pitch_error = float(padded_grad[1, -2:].abs().max())
     grad = torch.autograd.grad(terms["P3"], x)[0]
     finite = bool(torch.isfinite(grad).all()) and float(grad.norm()) > 0
     direction = grad / grad.norm().clamp_min(1e-20)
@@ -159,6 +243,13 @@ def sanity(device):
               "left_right_geometry_swap_check": "passed", "minimum_landmark_enumeration_check": "passed",
               "saved_native_world_recovery_max_abs": parity, "P0_value_parity_abs": err,
               "P0_gradient_parity_max_abs": grad_parity,
+              "P0_old_flat_mask_value_parity_abs": p0_legacy_value,
+              "P0_old_flat_mask_gradient_max_abs": p0_legacy_grad_error,
+              "P1_old_flat_mask_value_parity_abs": p1_legacy_value,
+              "P1_old_flat_mask_gradient_max_abs": p1_legacy_grad_error,
+              "actual_nonflat_pitch_gradient_norm": float(nonflat_grad.norm()),
+              "padded_frame_nonflat_pitch_gradient_max_abs": padded_pitch_error,
+              "synthetic_pitch_checks": pitch_geometry_sanity(a.scales(), device),
               "P3_gradient_finite_nonzero": finite, "P3_latent_input_grad_norm": float(grad.norm()),
               "P3_directional_finite_difference": {"epsilon_normalized":eps,"autograd":analytic,"central_difference":fd,
                     "relative_error":abs(fd-analytic)/max(abs(analytic),1e-12)},
@@ -180,8 +271,9 @@ def load_arm(arm, step, device):
     if set(saved["trainable"]) != expected:
         raise RuntimeError(f"saved trainable tensors differ from manifest: {set(saved['trainable']) ^ expected}")
     missing, unexpected = model.load_state_dict(saved["trainable"], strict=False)
-    if unexpected:
-        raise RuntimeError(f"checkpoint mismatch: missing={missing}, unexpected={unexpected}")
+    expected_missing = set(model.state_dict()) - expected
+    if set(missing) != expected_missing or unexpected:
+        raise RuntimeError(f"checkpoint mismatch: unexpected missing={set(missing)^expected_missing}, unexpected={unexpected}")
     return model, ae, posterior, trainable, saved, path
 
 
@@ -279,12 +371,111 @@ def native(args, device):
         opt.step()
         delta = torch.cat([(p.detach() - orig.detach()).reshape(-1) for p, orig in zip(shadow, trainable)])
         return delta, float(pre), float(post)
-    def tuple_add(a, b):
-        return tuple((x if x is not None else torch.zeros_like(p)) + (y if y is not None else torch.zeros_like(p))
-                     for x,y,p in zip(a,b,trainable))
-    base_tuple = tuple((x if x is not None else torch.zeros_like(p)) + coeff*(y if y is not None else torch.zeros_like(p))
-                       for x,y,p in zip(base_grad, pair_gradients or [None]*len(trainable), trainable))
+    def tuple_add(a, b, b_scale=1.):
+        # Preserve None: AdamW skips parameters with no gradient, including decay.
+        out=[]
+        for x,y in zip(a,b):
+            if y is None or b_scale == 0:
+                out.append(x)
+            elif x is None:
+                out.append(None if b_scale == 0 else y * b_scale)
+            else:
+                out.append(x + y * b_scale)
+        return tuple(out)
+    base_tuple = tuple_add(base_grad, pair_gradients or [None]*len(trainable), coeff)
     baseline_delta, baseline_pre, baseline_post = counterfactual(base_tuple)
+    # Fixed-variance counterfactuals share this one forward/backward realization.
+    # Only the already-computed AIR gradient is rescaled for each k.
+    scales = posterior.observation_likelihood.scales()
+    sigma_air = float(scales["air_height_sd"].detach())
+    sigma_contact = float(scales["ground_height_sd"].detach()) if "ground_height_sd" in scales else float(scales["stick_speed_sd"].detach())
+    air_mean = float(scales["air_height_mean"].detach())
+    multipliers = (0., 1., 4., 10., (sigma_air/sigma_contact)**2, 25., 32., 100.)
+    family_keys = {"F1":"P0", "F2":"P2", "F3":"P3"}
+    metric_keys = ("reconstruction", "paired", "air_height", "p0_height", "p0_pitch",
+                   "p0_stick_velocity", "other_pitch", "slide_velocity", "free_velocity",
+                   "penetration", "P0", "P1", "P2", "P3")
+    metric_grads = {"reconstruction":flat(base_grad), "paired":flat(pair_gradients) if pair_gradients else torch.zeros_like(base),
+                    **{k:flat(phys_grads[k]) for k in names}}
+    p0_delta=counterfactual(tuple_add(base_tuple,phys_grads["P0"]))[0]
+    # Absolute AIR NLL values use the exact Gaussian normalization at sigma/sqrt(k).
+    with torch.no_grad():
+        world_air=recover_from_ric(decoded_n.float()*std+mean,22)
+        ank_air=world_air[:,:,[7,8]].transpose(1,2).reshape(b*2,frames,3)
+        toe_air=world_air[:,:,[10,11]].transpose(1,2).reshape(b*2,frames,3)
+        valid_air=torch.arange(frames,device=device)[None]<all_lens[:,None]
+        ank_air=torch.where(valid_air[:,None,:,None],ank_air,0.)
+        unit_air=torch.zeros_like(ank_air);unit_air[...,0]=1.
+        toe_air=torch.where(valid_air[:,None,:,None],toe_air,ank_air+unit_air)
+        pts_air=foot_measurements(ank_air,toe_air,all_geom.reshape(-1,6),pitch_mask=valid_air[:,None].expand(-1,2,-1).reshape(-1,frames))[0]
+        pad_air=pts_air.reshape(r*b,2,frames,3,3)[:,:,:,1,1]
+        air_mask=(all_states==0)&valid_air[:,None]
+        air_residual=pad_air-scales["air_height_mean"]
+    variance_rows=[]
+    trainable_names=list(saved["trainable_names"])
+    direct_ids=[i for i,n in enumerate(trainable_names) if n.endswith("DiffMLPs.net.physical_embed.weight")]
+    mar_ids=[i for i,n in enumerate(trainable_names) if "contact_adapter" in n]
+    family_updates={}
+    for fam, base_key in family_keys.items():
+        base_phys = phys_grads[base_key]
+        # F2/F3 at k=0 remove the original AIR contribution; F1 uses P0.
+        f0 = tuple_add(base_phys, phys_grads["air_height"], -1.) if fam in ("F2","F3") else base_phys
+        updates={}
+        for k in multipliers:
+            family_grad = tuple_add(f0, phys_grads["air_height"], k)
+            total_tuple = tuple_add(base_tuple, family_grad)
+            delta, pre, post = counterfactual(total_tuple)
+            updates[k]=(delta, pre, post, total_tuple)
+        family_updates[fam]=updates
+    # Compare direct-MLP and MAR-side components against the same arm baseline.
+    def group_delta(gradients, params):
+        if not params: return torch.zeros(0,device=device)
+        return group_flat(gradients, params)
+    for fam, updates in family_updates.items():
+        d0=updates[0.][0]
+        d1=updates[1.][0]
+        for k,(delta,pre,post,total_tuple) in updates.items():
+            raw=flat(total_tuple)
+            base_key=family_keys[fam]
+            k_air = (k if fam == "F1" else k-1.)
+            # F1 k=0 is P0; F2/F3 k=0 is their k=1 residual minus AIR.
+            air_scale = k_air
+            if fam == "F1": residual_key="P0"
+            else: residual_key=base_key
+            clipped_scale=min(1.,1./max(float(raw.norm()),1e-30))
+            air_nll_k=None if k==0 else float(gaussian_nll(air_residual,scales["air_height_sd"],air_mask,
+                     torch.sqrt(variances / CPIDM) / (k**.5)).detach())
+            air_nll_1=float(parts["air_height"].detach())
+            obj0=float(parts["P0"].detach()) if fam=="F1" else float(parts[base_key].detach())-air_nll_1
+            objective_nll_k=obj0+(0. if air_nll_k is None else air_nll_k)
+            row={"arm":arm,"step":step,"timestep":args.timestep,"family":fam,"k":k,
+                 "sigma_air_m":sigma_air,"sigma_air_k_m":(None if k==0 else sigma_air/(k**.5)),
+                 "sigma_contact_m":sigma_contact,"mu_air_m":air_mean,
+                 "objective_nll_k":objective_nll_k,"air_nll_k":air_nll_k,
+                 "combined_grad_norm_preclip":float(raw.norm()),"clip_multiplier":clipped_scale,
+                 "combined_grad_norm_postclip":float(raw.norm()*clipped_scale),"adamw_update_norm":float(delta.norm()),
+                 "update_cos_baseline":dot(delta,baseline_delta),
+                 "relative_update_difference_baseline":float((delta-baseline_delta).norm()/baseline_delta.norm()) if baseline_delta.norm()>0 else float("nan"),
+                 "relative_update_difference_P0":float((delta-p0_delta).norm()/p0_delta.norm()) if p0_delta.norm()>0 else float("nan"),
+                 "relative_update_difference_family_k1":float((delta-updates[1.][0]).norm()/updates[1.][0].norm()) if updates[1.][0].norm()>0 else float("nan"),
+                 "relative_update_difference_family_k0":float((delta-d0).norm()/d0.norm()) if d0.norm()>0 else float("nan"),
+                 "raw_gradient_air_direction_dot":float(torch.dot(flat(phys_grads["air_height"]),raw)),
+                 "raw_gradient_air_crossover_k":float(-torch.dot(flat(phys_grads["air_height"]),flat(tuple_add(base_tuple,f0)))/(flat(phys_grads["air_height"]).square().sum())) if flat(phys_grads["air_height"]).square().sum()>0 else float("nan"),
+                 "adamw_air_direction_dot":float(torch.dot(flat(phys_grads["air_height"]),delta)),
+                 "direct_projection_grad_norm":float(torch.sqrt(sum((total_tuple[i].square().sum() for i in direct_ids if total_tuple[i] is not None),torch.zeros((),device=device)))),
+                 "mar_side_grad_norm":float(torch.sqrt(sum((total_tuple[i].square().sum() for i in mar_ids if total_tuple[i] is not None),torch.zeros((),device=device)))),
+                 "direct_projection_update_norm":float(torch.sqrt(sum((delta[sum(p.numel() for p in trainable[:i]):sum(p.numel() for p in trainable[:i+1])].square().sum() for i in direct_ids),torch.zeros((),device=device)))),
+                 "mar_side_update_norm":float(torch.sqrt(sum((delta[sum(p.numel() for p in trainable[:i]):sum(p.numel() for p in trainable[:i+1])].square().sum() for i in mar_ids),torch.zeros((),device=device))))}
+            # First-order objective responses at one fixed, unscaled reference.
+            def metric_dot(g, d): return float(torch.dot(g,d)) if g.numel()==d.numel() else float("nan")
+            for metric,g in metric_grads.items():
+                row[f"predicted_change_{metric}"]=metric_dot(g,delta)
+                row[f"increment_family_k_minus_0_{metric}"]=metric_dot(g,delta-d0)
+                row[f"increment_family_k_minus_baseline_{metric}"]=metric_dot(g,delta-baseline_delta)
+            variance_rows.append(row)
+    varpath=OUT/f"variance_sweep_{arm}_{step}_t{args.timestep:04d}.csv"
+    with varpath.open("w",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=variance_rows[0].keys());w.writeheader();w.writerows(variance_rows)
     rows=[]
     for label, gs in phys_grads.items():
         gp=flat(gs); total=base+gp
