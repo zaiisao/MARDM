@@ -121,11 +121,12 @@ def generate(args):
                 path = destination / f'seed_{seed}.npz'
                 if path.exists():
                     with np.load(path, allow_pickle=False) as saved:
+                        stored_plan = str(saved['plan'].item()) if 'plan' in saved.files else name
                         valid = (str(saved['checkpoint_sha256'].item()) == checkpoint_hash
                                  and str(saved['arm'].item()) == args.arm
                                  and str(saved['weights'].item()) == args.weights
                                  and int(saved['seed'].item()) == seed
-                                 and str(saved['plan'].item()) == name
+                                 and stored_plan == name
                                  and np.array_equal(saved['states'], states))
                     if not valid:
                         raise RuntimeError(f'Existing output does not match this checkpoint/plan: {path}')
