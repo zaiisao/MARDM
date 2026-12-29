@@ -1,0 +1,20 @@
+{
+  "step": 2100,
+  "weights": "raw",
+  "seed": 58021,
+  "panel": "256 length-stratified test motions",
+  "cfg": 1.0,
+  "mar_iterations": 18,
+  "ddpm_steps": 50,
+  "values": {
+    "fid": 1.7556746754538182,
+    "diversity": 8.871196746826172,
+    "r_precision_top1": 0.30859375,
+    "r_precision_top2": 0.44921875,
+    "r_precision_top3": 0.6015625,
+    "matching_score": 4.4259448647499084,
+    "multimodality": 0.0,
+    "clip_score": 0.520970667777874
+  },
+  "motion_panel": "/disk2/janine/mardm_matched_air_height_continuation/quality/P0_raw_2100.npz"
+}
