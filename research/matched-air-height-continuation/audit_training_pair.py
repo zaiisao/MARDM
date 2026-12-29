@@ -8,7 +8,7 @@ ROOT = Path("/disk2/janine/mardm_matched_air_height_continuation")
 STEPS = tuple(range(2001, 2101))
 TRACE_KEYS = ("data_sha256", "indices_sha256", "timestep_sha256", "states_sha256",
               "geometry_sha256", "forward_rng_before", "forward_rng_after")
-COMMON = ("reconstruction", "height", "pitch", "velocity", "penetration")
+PHYSICAL = ("height", "pitch", "velocity", "penetration", "air_height")
 
 
 def read_arm(name):
@@ -27,8 +27,9 @@ def main():
         if config["include_air_height"] is not enabled or config["steps"] != 2100:
             raise RuntimeError("arm objective or stopping step mismatch")
     paired = []
-    max_common = 0.0
-    max_total_identity = 0.0
+    max_objective_assembly_error = 0.0
+    max_p0_objective_assembly_error = 0.0
+    max_p1_objective_assembly_error = 0.0
     for a, b in zip(r0, r1):
         if a["step"] != b["step"]:
             raise RuntimeError("global update mismatch")
@@ -37,17 +38,21 @@ def main():
                 raise RuntimeError(f"paired input mismatch at {a['step']} for {key}")
         if a["include_air_height"] or not b["include_air_height"]:
             raise RuntimeError("incorrect objective flag in training log")
-        common = [abs(a["reconstruction"] - b["reconstruction"])] + [
-            abs(a["components"][k] - b["components"][k]) for k in COMMON[1:]
-        ]
-        max_common = max(max_common, *common)
-        error = abs((b["objective"] - a["objective"]) - b["air_height"])
-        max_total_identity = max(max_total_identity, error)
+        p0_expected = a["reconstruction"] + sum(a["components"][k] for k in PHYSICAL if k != "air_height")
+        p1_expected = b["reconstruction"] + sum(b["components"][k] for k in PHYSICAL)
+        p0_error = abs(p0_expected - a["objective"])
+        p1_error = abs(p1_expected - b["objective"])
+        max_p0_objective_assembly_error = max(max_p0_objective_assembly_error, p0_error)
+        max_p1_objective_assembly_error = max(max_p1_objective_assembly_error, p1_error)
+        error = max(p0_error, p1_error)
+        max_objective_assembly_error = max(max_objective_assembly_error, error)
         paired.append({"step": a["step"], "air_height": b["air_height"],
-                       "objective_delta": b["objective"] - a["objective"],
-                       "identity_abs_error": error})
-    if max_common > 1e-3 or max_total_identity > 1e-2:
-        raise RuntimeError(f"common objective or AIR difference mismatch: {max_common}, {max_total_identity}")
+                       "P0_objective": a["objective"], "P1_objective": b["objective"],
+                       "P0_air_height_diagnostic": a["air_height"],
+                       "P1_air_height_training_term": b["air_height"],
+                       "max_objective_assembly_abs_error": error})
+    if max_objective_assembly_error > 1e-2:
+        raise RuntimeError(f"per-arm objective assembly mismatch: {max_objective_assembly_error}")
 
     milestones = {}
     for step in (2025, 2050, 2100):
@@ -68,8 +73,10 @@ def main():
     result = {
         "updates_per_arm": len(STEPS), "global_step_range": [2001, 2100],
         "paired_training_input_hashes_equal_for_all_updates": True,
-        "max_common_component_abs_difference": max_common,
-        "max_objective_delta_minus_air_nll_abs_error": max_total_identity,
+        "per_arm_objective_assembly_max_abs_error": max_objective_assembly_error,
+        "P0_objective_assembly_max_abs_error": max_p0_objective_assembly_error,
+        "P1_objective_assembly_max_abs_error": max_p1_objective_assembly_error,
+        "diverged_model_component_values_are_not_compared_across_arms": True,
         "P0_clipping_frequency": sum(row["clipping_activated"] for row in r0),
         "P1_clipping_frequency": sum(row["clipping_activated"] for row in r1),
         "P0_gradient_norm_range": [min(r["preclip_grad_norm"] for r in r0), max(r["preclip_grad_norm"] for r in r0)],

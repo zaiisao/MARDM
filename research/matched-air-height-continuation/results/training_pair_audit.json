@@ -1,0 +1,981 @@
+{
+  "updates_per_arm": 100,
+  "global_step_range": [
+    2001,
+    2100
+  ],
+  "paired_training_input_hashes_equal_for_all_updates": true,
+  "per_arm_objective_assembly_max_abs_error": 0.001956939697265625,
+  "P0_objective_assembly_max_abs_error": 0.001918792724609375,
+  "P1_objective_assembly_max_abs_error": 0.001956939697265625,
+  "diverged_model_component_values_are_not_compared_across_arms": true,
+  "P0_clipping_frequency": 100,
+  "P1_clipping_frequency": 100,
+  "P0_gradient_norm_range": [
+    8598.5166015625,
+    207290.0625
+  ],
+  "P1_gradient_norm_range": [
+    8597.947265625,
+    207300.28125
+  ],
+  "learning_rate": 2e-05,
+  "milestones": {
+    "2025": {
+      "P0": {
+        "path": "/disk2/janine/mardm_matched_air_height_continuation/P0/step_2025.pt",
+        "total_it": 2025,
+        "epoch": 6,
+        "offset": 7040,
+        "scheduler_last_epoch": 2025,
+        "optimizer_state_count": 160
+      },
+      "P1": {
+        "path": "/disk2/janine/mardm_matched_air_height_continuation/P1/step_2025.pt",
+        "total_it": 2025,
+        "epoch": 6,
+        "offset": 7040,
+        "scheduler_last_epoch": 2025,
+        "optimizer_state_count": 160
+      }
+    },
+    "2050": {
+      "P0": {
+        "path": "/disk2/janine/mardm_matched_air_height_continuation/P0/step_2050.pt",
+        "total_it": 2050,
+        "epoch": 6,
+        "offset": 8640,
+        "scheduler_last_epoch": 2050,
+        "optimizer_state_count": 160
+      },
+      "P1": {
+        "path": "/disk2/janine/mardm_matched_air_height_continuation/P1/step_2050.pt",
+        "total_it": 2050,
+        "epoch": 6,
+        "offset": 8640,
+        "scheduler_last_epoch": 2050,
+        "optimizer_state_count": 160
+      }
+    },
+    "2100": {
+      "P0": {
+        "path": "/disk2/janine/mardm_matched_air_height_continuation/P0/step_2100.pt",
+        "total_it": 2100,
+        "epoch": 6,
+        "offset": 11840,
+        "scheduler_last_epoch": 2100,
+        "optimizer_state_count": 160
+      },
+      "P1": {
+        "path": "/disk2/janine/mardm_matched_air_height_continuation/P1/step_2100.pt",
+        "total_it": 2100,
+        "epoch": 6,
+        "offset": 11840,
+        "scheduler_last_epoch": 2100,
+        "optimizer_state_count": 160
+      }
+    }
+  },
+  "paired_air_trace": [
+    {
+      "step": 2001,
+      "air_height": 41.17832946777344,
+      "P0_objective": -27458.529296875,
+      "P1_objective": -27417.3515625,
+      "P0_air_height_diagnostic": 41.17832946777344,
+      "P1_air_height_training_term": 41.17832946777344,
+      "max_objective_assembly_abs_error": 0.000438690185546875
+    },
+    {
+      "step": 2002,
+      "air_height": 49.56999969482422,
+      "P0_objective": -36481.140625,
+      "P1_objective": -36431.53125,
+      "P0_air_height_diagnostic": 49.56995391845703,
+      "P1_air_height_training_term": 49.56999969482422,
+      "max_objective_assembly_abs_error": 0.0014104843139648438
+    },
+    {
+      "step": 2003,
+      "air_height": 40.581787109375,
+      "P0_objective": -13754.220703125,
+      "P1_objective": -13713.5498046875,
+      "P0_air_height_diagnostic": 40.58186340332031,
+      "P1_air_height_training_term": 40.581787109375,
+      "max_objective_assembly_abs_error": 0.0001125335693359375
+    },
+    {
+      "step": 2004,
+      "air_height": 40.50065994262695,
+      "P0_objective": -32498.65234375,
+      "P1_objective": -32458.353515625,
+      "P0_air_height_diagnostic": 40.50074005126953,
+      "P1_air_height_training_term": 40.50065994262695,
+      "max_objective_assembly_abs_error": 0.00014019012451171875
+    },
+    {
+      "step": 2005,
+      "air_height": 38.698768615722656,
+      "P0_objective": -10978.7109375,
+      "P1_objective": -10940.0537109375,
+      "P0_air_height_diagnostic": 38.69915008544922,
+      "P1_air_height_training_term": 38.698768615722656,
+      "max_objective_assembly_abs_error": 0.0004296302795410156
+    },
+    {
+      "step": 2006,
+      "air_height": 36.881404876708984,
+      "P0_objective": -9858.7001953125,
+      "P1_objective": -9821.8583984375,
+      "P0_air_height_diagnostic": 36.881507873535156,
+      "P1_air_height_training_term": 36.881404876708984,
+      "max_objective_assembly_abs_error": 0.00023031234741210938
+    },
+    {
+      "step": 2007,
+      "air_height": 30.791181564331055,
+      "P0_objective": -16648.58984375,
+      "P1_objective": -16617.732421875,
+      "P0_air_height_diagnostic": 30.791606903076172,
+      "P1_air_height_training_term": 30.791181564331055,
+      "max_objective_assembly_abs_error": 0.0008134841918945312
+    },
+    {
+      "step": 2008,
+      "air_height": 55.99814224243164,
+      "P0_objective": -45259.6171875,
+      "P1_objective": -45203.5703125,
+      "P0_air_height_diagnostic": 55.99958038330078,
+      "P1_air_height_training_term": 55.99814224243164,
+      "max_objective_assembly_abs_error": 0.0019102096557617188
+    },
+    {
+      "step": 2009,
+      "air_height": 42.48381042480469,
+      "P0_objective": -44740.76953125,
+      "P1_objective": -44698.4140625,
+      "P0_air_height_diagnostic": 42.48414611816406,
+      "P1_air_height_training_term": 42.48381042480469,
+      "max_objective_assembly_abs_error": 0.00121307373046875
+    },
+    {
+      "step": 2010,
+      "air_height": 71.48688507080078,
+      "P0_objective": -12689.1708984375,
+      "P1_objective": -12618.0908203125,
+      "P0_air_height_diagnostic": 71.49620819091797,
+      "P1_air_height_training_term": 71.48688507080078,
+      "max_objective_assembly_abs_error": 0.0003814697265625
+    },
+    {
+      "step": 2011,
+      "air_height": 40.91420364379883,
+      "P0_objective": -38453.1796875,
+      "P1_objective": -38411.9921875,
+      "P0_air_height_diagnostic": 40.91680145263672,
+      "P1_air_height_training_term": 40.91420364379883,
+      "max_objective_assembly_abs_error": 0.0013027191162109375
+    },
+    {
+      "step": 2012,
+      "air_height": 35.592994689941406,
+      "P0_objective": -7882.81201171875,
+      "P1_objective": -7846.97900390625,
+      "P0_air_height_diagnostic": 35.59324264526367,
+      "P1_air_height_training_term": 35.592994689941406,
+      "max_objective_assembly_abs_error": 0.000232696533203125
+    },
+    {
+      "step": 2013,
+      "air_height": 48.12820053100586,
+      "P0_objective": -33915.078125,
+      "P1_objective": -33866.96484375,
+      "P0_air_height_diagnostic": 48.129634857177734,
+      "P1_air_height_training_term": 48.12820053100586,
+      "max_objective_assembly_abs_error": 0.00148773193359375
+    },
+    {
+      "step": 2014,
+      "air_height": 48.197105407714844,
+      "P0_objective": -12459.1572265625,
+      "P1_objective": -12410.7451171875,
+      "P0_air_height_diagnostic": 48.20008850097656,
+      "P1_air_height_training_term": 48.197105407714844,
+      "max_objective_assembly_abs_error": 0.0004730224609375
+    },
+    {
+      "step": 2015,
+      "air_height": 41.30927658081055,
+      "P0_objective": -2381.2412109375,
+      "P1_objective": -2339.877685546875,
+      "P0_air_height_diagnostic": 41.310943603515625,
+      "P1_air_height_training_term": 41.30927658081055,
+      "max_objective_assembly_abs_error": 8.392333984375e-05
+    },
+    {
+      "step": 2016,
+      "air_height": 45.10804748535156,
+      "P0_objective": -8307.0673828125,
+      "P1_objective": -8261.978515625,
+      "P0_air_height_diagnostic": 45.10896301269531,
+      "P1_air_height_training_term": 45.10804748535156,
+      "max_objective_assembly_abs_error": 0.000118255615234375
+    },
+    {
+      "step": 2017,
+      "air_height": 34.603187561035156,
+      "P0_objective": -8109.0947265625,
+      "P1_objective": -8074.591796875,
+      "P0_air_height_diagnostic": 34.60454559326172,
+      "P1_air_height_training_term": 34.603187561035156,
+      "max_objective_assembly_abs_error": 0.00018215179443359375
+    },
+    {
+      "step": 2018,
+      "air_height": 26.416038513183594,
+      "P0_objective": -50234.609375,
+      "P1_objective": -50208.0859375,
+      "P0_air_height_diagnostic": 26.417455673217773,
+      "P1_air_height_training_term": 26.416038513183594,
+      "max_objective_assembly_abs_error": 0.001956939697265625
+    },
+    {
+      "step": 2019,
+      "air_height": 44.300479888916016,
+      "P0_objective": -19386.763671875,
+      "P1_objective": -19342.45703125,
+      "P0_air_height_diagnostic": 44.30196762084961,
+      "P1_air_height_training_term": 44.300479888916016,
+      "max_objective_assembly_abs_error": 0.0008392333984375
+    },
+    {
+      "step": 2020,
+      "air_height": 35.868072509765625,
+      "P0_objective": -1455.3447265625,
+      "P1_objective": -1419.4278564453125,
+      "P0_air_height_diagnostic": 35.86931610107422,
+      "P1_air_height_training_term": 35.868072509765625,
+      "max_objective_assembly_abs_error": 2.288818359375e-05
+    },
+    {
+      "step": 2021,
+      "air_height": 37.75004959106445,
+      "P0_objective": -24755.689453125,
+      "P1_objective": -24718.046875,
+      "P0_air_height_diagnostic": 37.75177764892578,
+      "P1_air_height_training_term": 37.75004959106445,
+      "max_objective_assembly_abs_error": 0.000667572021484375
+    },
+    {
+      "step": 2022,
+      "air_height": 34.30779266357422,
+      "P0_objective": -13230.453125,
+      "P1_objective": -13196.009765625,
+      "P0_air_height_diagnostic": 34.30989074707031,
+      "P1_air_height_training_term": 34.30779266357422,
+      "max_objective_assembly_abs_error": 0.000469207763671875
+    },
+    {
+      "step": 2023,
+      "air_height": 46.63166046142578,
+      "P0_objective": -2032.80859375,
+      "P1_objective": -1986.0960693359375,
+      "P0_air_height_diagnostic": 46.63623046875,
+      "P1_air_height_training_term": 46.63166046142578,
+      "max_objective_assembly_abs_error": 5.245208740234375e-05
+    },
+    {
+      "step": 2024,
+      "air_height": 44.455238342285156,
+      "P0_objective": -7377.8427734375,
+      "P1_objective": -7333.294921875,
+      "P0_air_height_diagnostic": 44.457733154296875,
+      "P1_air_height_training_term": 44.455238342285156,
+      "max_objective_assembly_abs_error": 0.00020599365234375
+    },
+    {
+      "step": 2025,
+      "air_height": 49.788719177246094,
+      "P0_objective": -5102.29736328125,
+      "P1_objective": -5052.5126953125,
+      "P0_air_height_diagnostic": 49.79085922241211,
+      "P1_air_height_training_term": 49.788719177246094,
+      "max_objective_assembly_abs_error": 0.00023651123046875
+    },
+    {
+      "step": 2026,
+      "air_height": 44.65127182006836,
+      "P0_objective": -22618.59765625,
+      "P1_objective": -22573.7734375,
+      "P0_air_height_diagnostic": 44.657203674316406,
+      "P1_air_height_training_term": 44.65127182006836,
+      "max_objective_assembly_abs_error": 0.00046253204345703125
+    },
+    {
+      "step": 2027,
+      "air_height": 38.51315689086914,
+      "P0_objective": -6368.021484375,
+      "P1_objective": -6329.5,
+      "P0_air_height_diagnostic": 38.51453399658203,
+      "P1_air_height_training_term": 38.51315689086914,
+      "max_objective_assembly_abs_error": 0.00020694732666015625
+    },
+    {
+      "step": 2028,
+      "air_height": 31.029056549072266,
+      "P0_objective": -37403.03515625,
+      "P1_objective": -37372.015625,
+      "P0_air_height_diagnostic": 31.02955436706543,
+      "P1_air_height_training_term": 31.029056549072266,
+      "max_objective_assembly_abs_error": 0.001880645751953125
+    },
+    {
+      "step": 2029,
+      "air_height": 68.9460220336914,
+      "P0_objective": -36283.87890625,
+      "P1_objective": -36215.11328125,
+      "P0_air_height_diagnostic": 68.95407104492188,
+      "P1_air_height_training_term": 68.9460220336914,
+      "max_objective_assembly_abs_error": 0.00058746337890625
+    },
+    {
+      "step": 2030,
+      "air_height": 38.473052978515625,
+      "P0_objective": -24062.896484375,
+      "P1_objective": -24024.57421875,
+      "P0_air_height_diagnostic": 38.47539138793945,
+      "P1_air_height_training_term": 38.473052978515625,
+      "max_objective_assembly_abs_error": 0.000850677490234375
+    },
+    {
+      "step": 2031,
+      "air_height": 31.443450927734375,
+      "P0_objective": -13657.7861328125,
+      "P1_objective": -13626.330078125,
+      "P0_air_height_diagnostic": 31.44467544555664,
+      "P1_air_height_training_term": 31.443450927734375,
+      "max_objective_assembly_abs_error": 0.0004596710205078125
+    },
+    {
+      "step": 2032,
+      "air_height": 38.876792907714844,
+      "P0_objective": -10522.5498046875,
+      "P1_objective": -10483.513671875,
+      "P0_air_height_diagnostic": 38.879425048828125,
+      "P1_air_height_training_term": 38.876792907714844,
+      "max_objective_assembly_abs_error": 0.000431060791015625
+    },
+    {
+      "step": 2033,
+      "air_height": 45.563385009765625,
+      "P0_objective": -3394.66943359375,
+      "P1_objective": -3349.199462890625,
+      "P0_air_height_diagnostic": 45.565582275390625,
+      "P1_air_height_training_term": 45.563385009765625,
+      "max_objective_assembly_abs_error": 3.0517578125e-05
+    },
+    {
+      "step": 2034,
+      "air_height": 31.40718650817871,
+      "P0_objective": -22344.962890625,
+      "P1_objective": -22313.681640625,
+      "P0_air_height_diagnostic": 31.413833618164062,
+      "P1_air_height_training_term": 31.40718650817871,
+      "max_objective_assembly_abs_error": 0.000827789306640625
+    },
+    {
+      "step": 2035,
+      "air_height": 48.86774444580078,
+      "P0_objective": -11620.2177734375,
+      "P1_objective": -11571.369140625,
+      "P0_air_height_diagnostic": 48.87002182006836,
+      "P1_air_height_training_term": 48.86774444580078,
+      "max_objective_assembly_abs_error": 0.0002918243408203125
+    },
+    {
+      "step": 2036,
+      "air_height": 63.98887634277344,
+      "P0_objective": -415.8239440917969,
+      "P1_objective": -351.62396240234375,
+      "P0_air_height_diagnostic": 63.996803283691406,
+      "P1_air_height_training_term": 63.98887634277344,
+      "max_objective_assembly_abs_error": 1.0013580322265625e-05
+    },
+    {
+      "step": 2037,
+      "air_height": 46.20536804199219,
+      "P0_objective": -7777.8603515625,
+      "P1_objective": -7731.65478515625,
+      "P0_air_height_diagnostic": 46.21370315551758,
+      "P1_air_height_training_term": 46.20536804199219,
+      "max_objective_assembly_abs_error": 8.7738037109375e-05
+    },
+    {
+      "step": 2038,
+      "air_height": 30.905433654785156,
+      "P0_objective": -43564.4609375,
+      "P1_objective": -43533.29296875,
+      "P0_air_height_diagnostic": 30.90903663635254,
+      "P1_air_height_training_term": 30.905433654785156,
+      "max_objective_assembly_abs_error": 0.001678466796875
+    },
+    {
+      "step": 2039,
+      "air_height": 35.50279998779297,
+      "P0_objective": -19098.48046875,
+      "P1_objective": -19062.92578125,
+      "P0_air_height_diagnostic": 35.506168365478516,
+      "P1_air_height_training_term": 35.50279998779297,
+      "max_objective_assembly_abs_error": 0.0006995201110839844
+    },
+    {
+      "step": 2040,
+      "air_height": 34.49553680419922,
+      "P0_objective": -7416.10107421875,
+      "P1_objective": -7381.5791015625,
+      "P0_air_height_diagnostic": 34.4970703125,
+      "P1_air_height_training_term": 34.49553680419922,
+      "max_objective_assembly_abs_error": 0.000217437744140625
+    },
+    {
+      "step": 2041,
+      "air_height": 40.385467529296875,
+      "P0_objective": -42673.859375,
+      "P1_objective": -42633.4609375,
+      "P0_air_height_diagnostic": 40.38734436035156,
+      "P1_air_height_training_term": 40.385467529296875,
+      "max_objective_assembly_abs_error": 0.001682281494140625
+    },
+    {
+      "step": 2042,
+      "air_height": 21.27857780456543,
+      "P0_objective": -19919.49609375,
+      "P1_objective": -19898.185546875,
+      "P0_air_height_diagnostic": 21.278865814208984,
+      "P1_air_height_training_term": 21.27857780456543,
+      "max_objective_assembly_abs_error": 0.0009403228759765625
+    },
+    {
+      "step": 2043,
+      "air_height": 39.70307540893555,
+      "P0_objective": -30979.83203125,
+      "P1_objective": -30940.052734375,
+      "P0_air_height_diagnostic": 39.7064323425293,
+      "P1_air_height_training_term": 39.70307540893555,
+      "max_objective_assembly_abs_error": 0.0009746551513671875
+    },
+    {
+      "step": 2044,
+      "air_height": 41.75203323364258,
+      "P0_objective": -19825.181640625,
+      "P1_objective": -19783.4453125,
+      "P0_air_height_diagnostic": 41.756595611572266,
+      "P1_air_height_training_term": 41.75203323364258,
+      "max_objective_assembly_abs_error": 0.000518798828125
+    },
+    {
+      "step": 2045,
+      "air_height": 52.26829528808594,
+      "P0_objective": -9702.455078125,
+      "P1_objective": -9650.259765625,
+      "P0_air_height_diagnostic": 52.274253845214844,
+      "P1_air_height_training_term": 52.26829528808594,
+      "max_objective_assembly_abs_error": 0.000225067138671875
+    },
+    {
+      "step": 2046,
+      "air_height": 25.300968170166016,
+      "P0_objective": -23309.689453125,
+      "P1_objective": -23284.34765625,
+      "P0_air_height_diagnostic": 25.301538467407227,
+      "P1_air_height_training_term": 25.300968170166016,
+      "max_objective_assembly_abs_error": 0.00035858154296875
+    },
+    {
+      "step": 2047,
+      "air_height": 46.89136505126953,
+      "P0_objective": -16451.138671875,
+      "P1_objective": -16404.166015625,
+      "P0_air_height_diagnostic": 46.90268325805664,
+      "P1_air_height_training_term": 46.89136505126953,
+      "max_objective_assembly_abs_error": 0.0005931854248046875
+    },
+    {
+      "step": 2048,
+      "air_height": 56.400779724121094,
+      "P0_objective": -22170.021484375,
+      "P1_objective": -22113.546875,
+      "P0_air_height_diagnostic": 56.40480041503906,
+      "P1_air_height_training_term": 56.400779724121094,
+      "max_objective_assembly_abs_error": 0.0005402565002441406
+    },
+    {
+      "step": 2049,
+      "air_height": 25.29497718811035,
+      "P0_objective": -22327.513671875,
+      "P1_objective": -22302.125,
+      "P0_air_height_diagnostic": 25.295787811279297,
+      "P1_air_height_training_term": 25.29497718811035,
+      "max_objective_assembly_abs_error": 0.00023746490478515625
+    },
+    {
+      "step": 2050,
+      "air_height": 31.721879959106445,
+      "P0_objective": -15170.287109375,
+      "P1_objective": -15138.787109375,
+      "P0_air_height_diagnostic": 31.72719383239746,
+      "P1_air_height_training_term": 31.721879959106445,
+      "max_objective_assembly_abs_error": 0.0001773834228515625
+    },
+    {
+      "step": 2051,
+      "air_height": 55.05301284790039,
+      "P0_objective": -16473.796875,
+      "P1_objective": -16418.802734375,
+      "P0_air_height_diagnostic": 55.06046676635742,
+      "P1_air_height_training_term": 55.05301284790039,
+      "max_objective_assembly_abs_error": 0.000461578369140625
+    },
+    {
+      "step": 2052,
+      "air_height": 24.327533721923828,
+      "P0_objective": -15466.796875,
+      "P1_objective": -15442.50390625,
+      "P0_air_height_diagnostic": 24.33047866821289,
+      "P1_air_height_training_term": 24.327533721923828,
+      "max_objective_assembly_abs_error": 0.000339508056640625
+    },
+    {
+      "step": 2053,
+      "air_height": 32.047054290771484,
+      "P0_objective": -16989.791015625,
+      "P1_objective": -16957.673828125,
+      "P0_air_height_diagnostic": 32.04932403564453,
+      "P1_air_height_training_term": 32.047054290771484,
+      "max_objective_assembly_abs_error": 0.0007066726684570312
+    },
+    {
+      "step": 2054,
+      "air_height": 32.372413635253906,
+      "P0_objective": -823.7169189453125,
+      "P1_objective": -791.3049926757812,
+      "P0_air_height_diagnostic": 32.375709533691406,
+      "P1_air_height_training_term": 32.372413635253906,
+      "max_objective_assembly_abs_error": 8.58306884765625e-06
+    },
+    {
+      "step": 2055,
+      "air_height": 51.132083892822266,
+      "P0_objective": -52734.10546875,
+      "P1_objective": -52682.5078125,
+      "P0_air_height_diagnostic": 51.13880157470703,
+      "P1_air_height_training_term": 51.132083892822266,
+      "max_objective_assembly_abs_error": 0.0015926361083984375
+    },
+    {
+      "step": 2056,
+      "air_height": 45.55033874511719,
+      "P0_objective": -8489.0107421875,
+      "P1_objective": -8443.3798828125,
+      "P0_air_height_diagnostic": 45.553260803222656,
+      "P1_air_height_training_term": 45.55033874511719,
+      "max_objective_assembly_abs_error": 0.00045013427734375
+    },
+    {
+      "step": 2057,
+      "air_height": 34.57521057128906,
+      "P0_objective": -10759.0947265625,
+      "P1_objective": -10724.4697265625,
+      "P0_air_height_diagnostic": 34.57592010498047,
+      "P1_air_height_training_term": 34.57521057128906,
+      "max_objective_assembly_abs_error": 0.00038623809814453125
+    },
+    {
+      "step": 2058,
+      "air_height": 51.68550491333008,
+      "P0_objective": -11450.7392578125,
+      "P1_objective": -11399.044921875,
+      "P0_air_height_diagnostic": 51.69220733642578,
+      "P1_air_height_training_term": 51.68550491333008,
+      "max_objective_assembly_abs_error": 0.000415802001953125
+    },
+    {
+      "step": 2059,
+      "air_height": 43.42526626586914,
+      "P0_objective": -38721.73828125,
+      "P1_objective": -38678.3515625,
+      "P0_air_height_diagnostic": 43.43109130859375,
+      "P1_air_height_training_term": 43.42526626586914,
+      "max_objective_assembly_abs_error": 0.0009765625
+    },
+    {
+      "step": 2060,
+      "air_height": 39.63886260986328,
+      "P0_objective": -27601.849609375,
+      "P1_objective": -27562.189453125,
+      "P0_air_height_diagnostic": 39.641868591308594,
+      "P1_air_height_training_term": 39.63886260986328,
+      "max_objective_assembly_abs_error": 0.0008974075317382812
+    },
+    {
+      "step": 2061,
+      "air_height": 41.82970428466797,
+      "P0_objective": -11246.57421875,
+      "P1_objective": -11204.7060546875,
+      "P0_air_height_diagnostic": 41.83161926269531,
+      "P1_air_height_training_term": 41.82970428466797,
+      "max_objective_assembly_abs_error": 0.00010633468627929688
+    },
+    {
+      "step": 2062,
+      "air_height": 38.840492248535156,
+      "P0_objective": -8014.3740234375,
+      "P1_objective": -7975.5673828125,
+      "P0_air_height_diagnostic": 38.84747314453125,
+      "P1_air_height_training_term": 38.840492248535156,
+      "max_objective_assembly_abs_error": 0.00021076202392578125
+    },
+    {
+      "step": 2063,
+      "air_height": 100.7863540649414,
+      "P0_objective": -7084.201171875,
+      "P1_objective": -6983.42333984375,
+      "P0_air_height_diagnostic": 100.79002380371094,
+      "P1_air_height_training_term": 100.7863540649414,
+      "max_objective_assembly_abs_error": 0.0001888275146484375
+    },
+    {
+      "step": 2064,
+      "air_height": 30.861278533935547,
+      "P0_objective": -37411.72265625,
+      "P1_objective": -37380.9296875,
+      "P0_air_height_diagnostic": 30.865238189697266,
+      "P1_air_height_training_term": 30.861278533935547,
+      "max_objective_assembly_abs_error": 0.001613616943359375
+    },
+    {
+      "step": 2065,
+      "air_height": 58.26793670654297,
+      "P0_objective": 2138.447021484375,
+      "P1_objective": 2196.7119140625,
+      "P0_air_height_diagnostic": 58.27251052856445,
+      "P1_air_height_training_term": 58.26793670654297,
+      "max_objective_assembly_abs_error": 5.14984130859375e-05
+    },
+    {
+      "step": 2066,
+      "air_height": 39.90818786621094,
+      "P0_objective": -8417.5361328125,
+      "P1_objective": -8377.5693359375,
+      "P0_air_height_diagnostic": 39.91264343261719,
+      "P1_air_height_training_term": 39.90818786621094,
+      "max_objective_assembly_abs_error": 0.000377655029296875
+    },
+    {
+      "step": 2067,
+      "air_height": 54.098934173583984,
+      "P0_objective": -37288.5078125,
+      "P1_objective": -37234.2890625,
+      "P0_air_height_diagnostic": 54.1053466796875,
+      "P1_air_height_training_term": 54.098934173583984,
+      "max_objective_assembly_abs_error": 0.001354217529296875
+    },
+    {
+      "step": 2068,
+      "air_height": 36.1870002746582,
+      "P0_objective": -13113.9677734375,
+      "P1_objective": -13077.7333984375,
+      "P0_air_height_diagnostic": 36.19371795654297,
+      "P1_air_height_training_term": 36.1870002746582,
+      "max_objective_assembly_abs_error": 0.000247955322265625
+    },
+    {
+      "step": 2069,
+      "air_height": 54.26945495605469,
+      "P0_objective": -40721.72265625,
+      "P1_objective": -40667.5859375,
+      "P0_air_height_diagnostic": 54.27861022949219,
+      "P1_air_height_training_term": 54.26945495605469,
+      "max_objective_assembly_abs_error": 0.0008559226989746094
+    },
+    {
+      "step": 2070,
+      "air_height": 44.149925231933594,
+      "P0_objective": -20924.845703125,
+      "P1_objective": -20881.005859375,
+      "P0_air_height_diagnostic": 44.15825271606445,
+      "P1_air_height_training_term": 44.149925231933594,
+      "max_objective_assembly_abs_error": 0.00066375732421875
+    },
+    {
+      "step": 2071,
+      "air_height": 27.33380889892578,
+      "P0_objective": -4317.1083984375,
+      "P1_objective": -4289.79443359375,
+      "P0_air_height_diagnostic": 27.334468841552734,
+      "P1_air_height_training_term": 27.33380889892578,
+      "max_objective_assembly_abs_error": 0.00014019012451171875
+    },
+    {
+      "step": 2072,
+      "air_height": 56.11821746826172,
+      "P0_objective": 6239.14892578125,
+      "P1_objective": 6295.77001953125,
+      "P0_air_height_diagnostic": 56.125343322753906,
+      "P1_air_height_training_term": 56.11821746826172,
+      "max_objective_assembly_abs_error": 0.000133514404296875
+    },
+    {
+      "step": 2073,
+      "air_height": 40.906455993652344,
+      "P0_objective": -42345.58984375,
+      "P1_objective": -42304.4765625,
+      "P0_air_height_diagnostic": 40.90708923339844,
+      "P1_air_height_training_term": 40.906455993652344,
+      "max_objective_assembly_abs_error": 0.001331329345703125
+    },
+    {
+      "step": 2074,
+      "air_height": 28.012218475341797,
+      "P0_objective": -32276.466796875,
+      "P1_objective": -32248.5625,
+      "P0_air_height_diagnostic": 28.016254425048828,
+      "P1_air_height_training_term": 28.012218475341797,
+      "max_objective_assembly_abs_error": 0.00086212158203125
+    },
+    {
+      "step": 2075,
+      "air_height": 52.46752166748047,
+      "P0_objective": -31658.3359375,
+      "P1_objective": -31605.755859375,
+      "P0_air_height_diagnostic": 52.47169494628906,
+      "P1_air_height_training_term": 52.46752166748047,
+      "max_objective_assembly_abs_error": 0.000682830810546875
+    },
+    {
+      "step": 2076,
+      "air_height": 36.69927978515625,
+      "P0_objective": -26186.732421875,
+      "P1_objective": -26150.158203125,
+      "P0_air_height_diagnostic": 36.7025032043457,
+      "P1_air_height_training_term": 36.69927978515625,
+      "max_objective_assembly_abs_error": 0.0009365081787109375
+    },
+    {
+      "step": 2077,
+      "air_height": 34.80927276611328,
+      "P0_objective": 3499.211669921875,
+      "P1_objective": 3534.02099609375,
+      "P0_air_height_diagnostic": 34.81092071533203,
+      "P1_air_height_training_term": 34.80927276611328,
+      "max_objective_assembly_abs_error": 9.5367431640625e-05
+    },
+    {
+      "step": 2078,
+      "air_height": 37.191715240478516,
+      "P0_objective": -47943.90625,
+      "P1_objective": -47906.5703125,
+      "P0_air_height_diagnostic": 37.20188903808594,
+      "P1_air_height_training_term": 37.191715240478516,
+      "max_objective_assembly_abs_error": 0.00170135498046875
+    },
+    {
+      "step": 2079,
+      "air_height": 35.556270599365234,
+      "P0_objective": -23258.193359375,
+      "P1_objective": -23222.693359375,
+      "P0_air_height_diagnostic": 35.563995361328125,
+      "P1_air_height_training_term": 35.556270599365234,
+      "max_objective_assembly_abs_error": 0.0009326934814453125
+    },
+    {
+      "step": 2080,
+      "air_height": 48.38062286376953,
+      "P0_objective": -20483.142578125,
+      "P1_objective": -20434.80078125,
+      "P0_air_height_diagnostic": 48.388031005859375,
+      "P1_air_height_training_term": 48.38062286376953,
+      "max_objective_assembly_abs_error": 0.0009307861328125
+    },
+    {
+      "step": 2081,
+      "air_height": 45.62609100341797,
+      "P0_objective": -22271.14453125,
+      "P1_objective": -22225.5,
+      "P0_air_height_diagnostic": 45.636260986328125,
+      "P1_air_height_training_term": 45.62609100341797,
+      "max_objective_assembly_abs_error": 0.0008869171142578125
+    },
+    {
+      "step": 2082,
+      "air_height": 38.885616302490234,
+      "P0_objective": -30754.443359375,
+      "P1_objective": -30715.580078125,
+      "P0_air_height_diagnostic": 38.897605895996094,
+      "P1_air_height_training_term": 38.885616302490234,
+      "max_objective_assembly_abs_error": 0.000690460205078125
+    },
+    {
+      "step": 2083,
+      "air_height": 36.816871643066406,
+      "P0_objective": -17878.0234375,
+      "P1_objective": -17841.32421875,
+      "P0_air_height_diagnostic": 36.81948471069336,
+      "P1_air_height_training_term": 36.816871643066406,
+      "max_objective_assembly_abs_error": 0.0009119510650634766
+    },
+    {
+      "step": 2084,
+      "air_height": 22.23263168334961,
+      "P0_objective": 2477.3759765625,
+      "P1_objective": 2499.6025390625,
+      "P0_air_height_diagnostic": 22.235469818115234,
+      "P1_air_height_training_term": 22.23263168334961,
+      "max_objective_assembly_abs_error": 0.0001125335693359375
+    },
+    {
+      "step": 2085,
+      "air_height": 45.514610290527344,
+      "P0_objective": -13129.8515625,
+      "P1_objective": -13084.4052734375,
+      "P0_air_height_diagnostic": 45.524288177490234,
+      "P1_air_height_training_term": 45.514610290527344,
+      "max_objective_assembly_abs_error": 0.0003910064697265625
+    },
+    {
+      "step": 2086,
+      "air_height": 40.711273193359375,
+      "P0_objective": 186.73240661621094,
+      "P1_objective": 227.43890380859375,
+      "P0_air_height_diagnostic": 40.71382522583008,
+      "P1_air_height_training_term": 40.711273193359375,
+      "max_objective_assembly_abs_error": 4.76837158203125e-06
+    },
+    {
+      "step": 2087,
+      "air_height": 27.82415008544922,
+      "P0_objective": -13893.0419921875,
+      "P1_objective": -13865.1435546875,
+      "P0_air_height_diagnostic": 27.82662582397461,
+      "P1_air_height_training_term": 27.82415008544922,
+      "max_objective_assembly_abs_error": 0.0004444122314453125
+    },
+    {
+      "step": 2088,
+      "air_height": 28.278247833251953,
+      "P0_objective": -30984.771484375,
+      "P1_objective": -30956.26171875,
+      "P0_air_height_diagnostic": 28.280012130737305,
+      "P1_air_height_training_term": 28.278247833251953,
+      "max_objective_assembly_abs_error": 0.0003674030303955078
+    },
+    {
+      "step": 2089,
+      "air_height": 58.74629592895508,
+      "P0_objective": -20406.177734375,
+      "P1_objective": -20347.58203125,
+      "P0_air_height_diagnostic": 58.75260543823242,
+      "P1_air_height_training_term": 58.74629592895508,
+      "max_objective_assembly_abs_error": 0.000713348388671875
+    },
+    {
+      "step": 2090,
+      "air_height": 30.176685333251953,
+      "P0_objective": -23349.30078125,
+      "P1_objective": -23319.275390625,
+      "P0_air_height_diagnostic": 30.17963218688965,
+      "P1_air_height_training_term": 30.176685333251953,
+      "max_objective_assembly_abs_error": 0.0006055831909179688
+    },
+    {
+      "step": 2091,
+      "air_height": 44.92908477783203,
+      "P0_objective": -13417.4599609375,
+      "P1_objective": -13372.5703125,
+      "P0_air_height_diagnostic": 44.93619918823242,
+      "P1_air_height_training_term": 44.92908477783203,
+      "max_objective_assembly_abs_error": 0.000377655029296875
+    },
+    {
+      "step": 2092,
+      "air_height": 46.53007888793945,
+      "P0_objective": -37255.3828125,
+      "P1_objective": -37209.20703125,
+      "P0_air_height_diagnostic": 46.536888122558594,
+      "P1_air_height_training_term": 46.53007888793945,
+      "max_objective_assembly_abs_error": 0.001918792724609375
+    },
+    {
+      "step": 2093,
+      "air_height": 49.11083984375,
+      "P0_objective": -2753.34619140625,
+      "P1_objective": -2704.1181640625,
+      "P0_air_height_diagnostic": 49.11621856689453,
+      "P1_air_height_training_term": 49.11083984375,
+      "max_objective_assembly_abs_error": 0.0001220703125
+    },
+    {
+      "step": 2094,
+      "air_height": 35.239280700683594,
+      "P0_objective": -26568.431640625,
+      "P1_objective": -26533.21484375,
+      "P0_air_height_diagnostic": 35.241233825683594,
+      "P1_air_height_training_term": 35.239280700683594,
+      "max_objective_assembly_abs_error": 0.0008912086486816406
+    },
+    {
+      "step": 2095,
+      "air_height": 36.755279541015625,
+      "P0_objective": -33233.046875,
+      "P1_objective": -33196.2421875,
+      "P0_air_height_diagnostic": 36.760902404785156,
+      "P1_air_height_training_term": 36.755279541015625,
+      "max_objective_assembly_abs_error": 0.0009593963623046875
+    },
+    {
+      "step": 2096,
+      "air_height": 65.40355682373047,
+      "P0_objective": -33173.5234375,
+      "P1_objective": -33108.20703125,
+      "P0_air_height_diagnostic": 65.41414642333984,
+      "P1_air_height_training_term": 65.40355682373047,
+      "max_objective_assembly_abs_error": 0.0007152557373046875
+    },
+    {
+      "step": 2097,
+      "air_height": 55.099552154541016,
+      "P0_objective": -39562.1640625,
+      "P1_objective": -39507.06640625,
+      "P0_air_height_diagnostic": 55.10683059692383,
+      "P1_air_height_training_term": 55.099552154541016,
+      "max_objective_assembly_abs_error": 0.001667022705078125
+    },
+    {
+      "step": 2098,
+      "air_height": 36.36063766479492,
+      "P0_objective": -20191.427734375,
+      "P1_objective": -20154.9765625,
+      "P0_air_height_diagnostic": 36.36517333984375,
+      "P1_air_height_training_term": 36.36063766479492,
+      "max_objective_assembly_abs_error": 0.0005340576171875
+    },
+    {
+      "step": 2099,
+      "air_height": 27.132856369018555,
+      "P0_objective": -24549.66015625,
+      "P1_objective": -24522.326171875,
+      "P0_air_height_diagnostic": 27.134126663208008,
+      "P1_air_height_training_term": 27.132856369018555,
+      "max_objective_assembly_abs_error": 0.0007390975952148438
+    },
+    {
+      "step": 2100,
+      "air_height": 45.955230712890625,
+      "P0_objective": -6098.24658203125,
+      "P1_objective": -6052.17041015625,
+      "P0_air_height_diagnostic": 45.96677780151367,
+      "P1_air_height_training_term": 45.955230712890625,
+      "max_objective_assembly_abs_error": 5.14984130859375e-05
+    }
+  ]
+}
