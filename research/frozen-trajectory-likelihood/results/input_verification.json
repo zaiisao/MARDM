@@ -1,0 +1,18 @@
+{
+  "source_branch": "research/first-principles-mar-recovery",
+  "source_commit": "6a7531bca46a03c23e9e6b38a9daab68b142fc1b",
+  "ae_path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "stage5_checkpoint": "/disk2/janine/mardm_diffgen_physics_100/C/step_0000.pt",
+  "stage5_checkpoint_sha256": "8315048ff45398dd899debb8a973a0f94764e01cf0b5b07aeaf030476d1e52ec",
+  "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "recorded_panel_sha256": "c2774e0c7eb4562e2cdff15928a6ada7b1fd86def7055226ea2200ed0374f370",
+  "contact_observations_sha256": "b6dbf6520b01c622cac920fa877a71dc3496aa7d95bc059bf2d379fa6bfa511b",
+  "archived_sources": 31,
+  "diagnostic_viterbi_sources": 18,
+  "stage4_preflight": "1 archived source, 0 optimizer steps, all eight arms and all nine clean/corrupted cases; exact shared initial target metrics",
+  "stage5_vlb_wrapper_parity": "reused corrected Stage 5 verification: exact pred_xstart, zero loss discrepancy",
+  "production_changes": 0,
+  "training_updates": 0
+}
