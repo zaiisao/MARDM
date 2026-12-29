@@ -26,6 +26,10 @@ EXPECTED_HASH = {
     'R': 'edcceb9acfe651519e6861017987a36260c0b2689b7f359372b5b2648e235787',
     'P': '0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1',
 }
+NORMALIZER_SHA256 = {
+    'Mean.npy': 'b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c',
+    'Std.npy': '3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704',
+}
 
 
 def sha256(path):
@@ -120,6 +124,8 @@ def generate(args):
                         valid = (str(saved['checkpoint_sha256'].item()) == checkpoint_hash
                                  and str(saved['arm'].item()) == args.arm
                                  and str(saved['weights'].item()) == args.weights
+                                 and int(saved['seed'].item()) == seed
+                                 and str(saved['plan'].item()) == name
                                  and np.array_equal(saved['states'], states))
                     if not valid:
                         raise RuntimeError(f'Existing output does not match this checkpoint/plan: {path}')
@@ -135,7 +141,12 @@ def generate(args):
                     'seed': np.asarray(seed, dtype=np.int64),
                     'arm': np.asarray(args.arm, dtype='U'),
                     'weights': np.asarray(args.weights, dtype='U'),
+                    'plan': np.asarray(name, dtype='U'),
+                    'length': np.asarray(len(states[0]), dtype=np.int64),
+                    'fps': np.asarray(20, dtype=np.int64),
                     'checkpoint_sha256': np.asarray(checkpoint_hash, dtype='U'),
+                    'normalizer_mean_sha256': np.asarray(NORMALIZER_SHA256['Mean.npy'], dtype='U'),
+                    'normalizer_std_sha256': np.asarray(NORMALIZER_SHA256['Std.npy'], dtype='U'),
                 })
                 temporary = path.with_suffix('.tmp.npz')
                 np.savez_compressed(temporary, **result)
