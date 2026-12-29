@@ -31,7 +31,7 @@ def main():
         except (KeyError,TypeError): return np.nan
     rows=[]
     for arm in "ABCD":
-      for step in (1000,2000):
+      for step in (0,1000,2000):
        for case,left_plan,right_plan,target_level in SIDE_PAIRS:
         for seed in range(2026122901,2026122909):
             for plan,foot,other,side in ((left_plan,"left","right","left"),(right_plan,"right","left","right")):
@@ -40,6 +40,20 @@ def main():
                 grounded=get(arm,step,plan,seed,foot,target_level,"grounded_fraction")
                 opposite=get(arm,step,plan,seed,other,"STICK","mean_horizontal_support_or_ankle_speed_m_s")
                 opposite_h=get(arm,step,plan,seed,other,"STICK","mean_height_m")
+                matched_h=get(arm,step,plan,seed,foot,target_level,"matched_target_height_m")
+                matched_opp_h=get(arm,step,plan,seed,foot,target_level,"matched_opposite_height_m")
+                matched_delta_h=get(arm,step,plan,seed,foot,target_level,"matched_height_delta_m")
+                matched_target_ground=get(arm,step,plan,seed,foot,target_level,"matched_target_above_tolerance_fraction")
+                matched_opp_ground=get(arm,step,plan,seed,foot,target_level,"matched_opposite_grounded_fraction")
+                matched_both=get(arm,step,plan,seed,foot,target_level,"matched_both_execution_fraction")
+                matched_speed=get(arm,step,plan,seed,foot,target_level,"matched_target_speed_m_s")
+                matched_opposite_speed=get(arm,step,plan,seed,foot,target_level,"matched_opposite_speed_m_s")
+                if case.startswith("lift") or case == "slide":
+                    height, opposite_h, height_delta = matched_h, matched_opp_h, matched_delta_h
+                else:
+                    height_delta = height-opposite_h
+                if case == "slide" and np.isfinite(matched_speed):
+                    speed,opposite=matched_speed,matched_opposite_speed
                 relx=get(arm,step,plan,seed,foot,target_level,"mean_relative_support_vx_m_s")
                 relz=get(arm,step,plan,seed,foot,target_level,"mean_relative_support_vz_m_s")
                 oprelx=get(arm,step,plan,seed,other,"STICK","mean_relative_support_vx_m_s")
@@ -57,7 +71,10 @@ def main():
                                  target_speed_m_s=speed,target_height_m=height,target_grounded_fraction=grounded,
                                  opposite_stick_speed_m_s=opposite,opposite_stick_height_m=opposite_h,
                                  target_minus_opposite_speed_m_s=speed-opposite,
-                                 target_minus_opposite_height_m=height-opposite_h,
+                                 target_minus_opposite_height_m=height_delta,
+                                 target_above_tolerance_fraction=matched_target_ground,
+                                 opposite_grounded_fraction=matched_opp_ground,
+                                 both_execution_fraction=matched_both,
                                  target_support_vx_m_s=svx,target_support_vz_m_s=svz,
                                  target_root_vx_m_s=rootx,target_root_vz_m_s=rootz,
                                  target_relative_vx_m_s=relx,target_relative_vz_m_s=relz,
@@ -99,6 +116,10 @@ def main():
             rec["left_clearance_success_fraction"]=float(np.mean(lm>0)) if key[3].startswith("lift") else np.nan
             rec["right_clearance_success_fraction"]=float(np.mean(rm>0)) if key[3].startswith("lift") else np.nan
             rec["both_sides_clearance_success_fraction"]=float(np.mean((lm>0)&(rm>0))) if key[3].startswith("lift") else np.nan
+            if key[3].startswith("lift"):
+                rec["target_advantage_gt_2cm_fraction"]=float(np.mean(np.r_[lm,rm]>.02))
+                rec["target_advantage_gt_5cm_fraction"]=float(np.mean(np.r_[lm,rm]>.05))
+                rec["both_execution_fraction_mean"]=float(unit.both_execution_fraction.mean())
             rec["left_target_speed_exceeds_opposite_fraction"]=float(np.mean(ls>0))
             rec["right_target_speed_exceeds_opposite_fraction"]=float(np.mean(rs>0))
             rec["grounded_fraction_mean"]=float(unit.target_grounded_fraction.mean())
@@ -107,6 +128,89 @@ def main():
             rec["correct_direction_fraction_unconditional"]=float(g.correct_shift_direction.mean())
         summary.append(rec)
     pd.DataFrame(summary).to_csv(IN/"counterfactual_summary.csv",index=False)
+    # Lift reports preserve the independent seed as the paired resampling unit.
+    lift=per[(per.kind=="side") & per.case.str.startswith("lift")].copy()
+    lift_rows=[]
+    for key,g in lift.groupby(["arm","step","case","side"]):
+        r=dict(arm=key[0],step=key[1],case=key[2],side=key[3],n_comparisons=g.seed.nunique())
+        for col in ("target_height_m","opposite_stick_height_m","target_minus_opposite_height_m",
+                    "target_above_tolerance_fraction","opposite_grounded_fraction","both_execution_fraction"):
+            x=g.groupby("seed")[col].mean().dropna().to_numpy()
+            if len(x):
+                r[col+"_mean"]=float(x.mean());r[col+"_median"]=float(np.median(x))
+                if len(x)>1:
+                    sims=rng.choice(x,(20000,len(x)),replace=True).mean(1)
+                    r[col+"_CI_low"],r[col+"_CI_high"]=map(float,np.quantile(sims,[.025,.975]))
+        delta=g.groupby("seed").target_minus_opposite_height_m.mean().dropna().to_numpy()
+        r["advantage_gt_0_fraction"]=float(np.mean(delta>0)) if len(delta) else np.nan
+        r["advantage_gt_2cm_fraction"]=float(np.mean(delta>.02)) if len(delta) else np.nan
+        r["advantage_gt_5cm_fraction"]=float(np.mean(delta>.05)) if len(delta) else np.nan
+        both_frames=g.groupby("seed").both_execution_fraction.mean().dropna().to_numpy()
+        r["all_air_frames_both_conditions_met_fraction"]=float(np.mean(both_frames>=1-1e-12)) if len(both_frames) else np.nan
+        lift_rows.append(r)
+    # A paired seed succeeds bilaterally only if every prescribed AIR frame in
+    # both the left-lift and right-lift generations meets the geometric rule.
+    pair_rows=[]
+    for (arm,step,case),g in lift.groupby(["arm","step","case"]):
+        by=g.groupby(["seed","side"]).both_execution_fraction.mean().unstack("side")
+        if "left" not in by or "right" not in by: continue
+        ok=(by.left>=1-1e-12)&(by.right>=1-1e-12)
+        pair_rows.append(dict(arm=arm,step=step,case=case,n_seed=len(ok),
+                              both_left_and_right_all_frames_success_fraction=float(ok.mean())))
+    pd.DataFrame(pair_rows).to_csv(IN/"lift_bilateral_success.csv",index=False)
+    arch_rows=[]
+    for step in (1000,2000):
+      for case in ("lift_early","lift_late"):
+       for side in ("left","right"):
+        for a,b in (("A","B"),("C","D"),("A","C"),("B","D"),("A","D")):
+            aa=lift[(lift.arm==a)&(lift.step==step)&(lift.case==case)&(lift.side==side)].set_index("seed")
+            bb=lift[(lift.arm==b)&(lift.step==step)&(lift.case==case)&(lift.side==side)].set_index("seed")
+            common=sorted(set(aa.index)&set(bb.index))
+            for metric in ("target_minus_opposite_height_m","target_above_tolerance_fraction","both_execution_fraction"):
+                x=aa.loc[common,metric].to_numpy(float);y=bb.loc[common,metric].to_numpy(float)
+                d=y-x
+                sims=rng.choice(d,(20000,len(d)),replace=True).mean(1) if len(d) else np.array([])
+                arch_rows.append(dict(step=step,case=case,side=side,contrast=f"{b}-{a}",metric=metric,n_seed=len(d),
+                                      reference_mean=float(x.mean()) if len(d) else np.nan,
+                                      comparison_mean=float(y.mean()) if len(d) else np.nan,
+                                      paired_difference=float(d.mean()) if len(d) else np.nan,
+                                      CI_low=float(np.quantile(sims,.025)) if len(d) else np.nan,
+                                      CI_high=float(np.quantile(sims,.975)) if len(d) else np.nan))
+    pd.DataFrame(arch_rows).to_csv(IN/"lift_architecture_differences.csv",index=False)
+    pd.DataFrame(lift_rows).to_csv(IN/"lift_execution.csv",index=False)
+
+    # Causal same-window side response: a plan's AIR window is reused for both feet.
+    causal_rows=[]
+    for arm in "ABCD":
+      for step in (0,1000,2000):
+       for case,left_plan,right_plan in (("early","02_lift_left_early","03_lift_right_early"),
+                                         ("late","04_lift_left_late","05_lift_right_late")):
+        for seed in range(2026122901,2026122909):
+            def window_height(plan,foot):
+                try: return float(physical.loc[(arm,step,plan,seed,foot,"AIR"),f"lift_window_{foot}_height_m"])
+                except (KeyError,TypeError): return np.nan
+            ll,lr=window_height(left_plan,"left"),window_height(right_plan,"left")
+            rr,rl=window_height(right_plan,"right"),window_height(left_plan,"right")
+            causal_rows.append(dict(arm=arm,step=step,timing=case,seed=seed,
+                                    left_foot_effect_m=ll-lr,right_foot_effect_m=rr-rl,
+                                    left_height_under_left_plan_m=ll,left_height_under_right_plan_m=lr,
+                                    right_height_under_right_plan_m=rr,right_height_under_left_plan_m=rl))
+    causal=pd.DataFrame(causal_rows); causal.to_csv(IN/"lift_causal_pairs.csv",index=False)
+    causal_summary=[]
+    for key,g in causal.groupby(["arm","step","timing"]):
+        row=dict(arm=key[0],step=key[1],timing=key[2],n_seed=g.seed.nunique())
+        for col in ("left_foot_effect_m","right_foot_effect_m"):
+            x=g.groupby("seed")[col].mean().dropna().to_numpy()
+            if len(x):
+                row[col+"_mean"]=float(x.mean());row[col+"_median"]=float(np.median(x))
+                row[col+"_positive_fraction"]=float(np.mean(x>0))
+                if len(x)>1:
+                    sims=rng.choice(x,(20000,len(x)),replace=True).mean(1)
+                    row[col+"_CI_low"],row[col+"_CI_high"]=map(float,np.quantile(sims,[.025,.975]))
+        both=(g.left_foot_effect_m>0)&(g.right_foot_effect_m>0)
+        row["both_sides_positive_fraction"]=float(both.mean())
+        causal_summary.append(row)
+    pd.DataFrame(causal_summary).to_csv(IN/"lift_causal_summary.csv",index=False)
     print(f"wrote {len(per)} matched seed rows and {len(summary)} summaries to {IN}")
 
 

@@ -211,6 +211,7 @@ def evaluate_motion(arm, step, plan, seed, z):
     toe_v = np.diff(np.stack((world[:,10],world[:,11])), axis=1)*20
     ankle3 = np.linalg.norm(ankle_v,axis=-1); ankle_h = np.linalg.norm(ankle_v[:,:,[0,2]],axis=-1)
     toe3 = np.linalg.norm(toe_v,axis=-1); toe_h = np.linalg.norm(toe_v[:,:,[0,2]],axis=-1)
+    # foot_measurements returns [foot, frame, support_point, xyz].
     support_h = points[:,:,:,1].min(axis=-1)
     hard = {"P1": z["posterior_learned"].argmax(-1), "P2": z["posterior_uniform"].argmax(-1)}
     rows, confusions, events, ids = [], [], [], []
@@ -313,6 +314,10 @@ def evaluate_motion(arm, step, plan, seed, z):
                 height = support_h[foot,frame_mask]
                 clearance = height
                 regional_points=points[foot,frame_mask]
+                matched_mask = frame_mask & np.isin(states[1-foot], [1,3,5])
+                matched_target_h = support_h[foot,matched_mask]
+                matched_opposite_h = support_h[1-foot,matched_mask]
+                matched_target_speed = matched_opposite_speed = np.array([],dtype=np.float64)
             else:
                 speed3 = np.linalg.norm(support_v[foot],axis=-1)
                 horizontal = np.linalg.norm(support_v[foot][:,[0,2]],axis=-1)
@@ -321,6 +326,11 @@ def evaluate_motion(arm, step, plan, seed, z):
                 height = selected_h[1:][mask]
                 clearance = height
                 regional_points=points[foot,1:][mask]
+                matched_mask = slide[foot] & stick[1-foot] if category == "SLIDE" else np.zeros(n-1,dtype=bool)
+                matched_target_h = support_h[foot,1:][matched_mask]
+                matched_opposite_h = support_h[1-foot,1:][matched_mask]
+                matched_target_speed = np.linalg.norm(support_v[foot][matched_mask][:,[0,2]],axis=-1)
+                matched_opposite_speed = np.linalg.norm(support_v[1-foot][matched_mask][:,[0,2]],axis=-1)
                 intervals = segments(mask)
                 net_by_episode = [np.linalg.norm((support_v[foot,a:b][:,[0,2]]/20).sum(0)) for a,b in intervals]
                 disp = float(np.mean(net_by_episode)) if net_by_episode else np.nan
@@ -338,6 +348,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "mean_abs_vertical_toe_speed_m_s":float(np.nanmean(np.abs(toe_v[foot,edge_values,1]))) if edge_values.any() else np.nan,
                          "mean_abs_vertical_speed_m_s":float(np.nanmean(np.abs((ankle_v if category=="AIR" else support_v)[foot][edge_values,1]))) if edge_values.any() else np.nan,
                          "mean_height_m":float(np.nanmean(height)) if len(height) else np.nan,
+                         "median_height_m":float(np.nanmedian(height)) if len(height) else np.nan,
                          "max_height_m":float(np.nanmax(height)) if len(height) else np.nan,
                          "mean_heel_height_m":float(np.nanmean(regional_points[:,0,1])) if len(regional_points) else np.nan,
                          "mean_pad_height_m":float(np.nanmean(regional_points[:,1,1])) if len(regional_points) else np.nan,
@@ -354,7 +365,22 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "mean_relative_support_vz_m_s":float(np.nanmean(rel_v[foot,edge_values,2])) if category != "AIR" and edge_values.any() else np.nan,
                          "grounded_fraction":float(np.mean(np.abs(height)<=0.020287618041038513)) if len(height) else np.nan,
                          "penetration_fraction":float(np.mean(height<0)) if len(height) else np.nan,
-                         "max_penetration_m":float(max(0,-np.nanmin(height))) if len(height) else np.nan})
+                         "max_penetration_m":float(max(0,-np.nanmin(height))) if len(height) else np.nan,
+                         "matched_opposite_count":int(len(matched_target_h)),
+                         "matched_target_height_m":float(np.mean(matched_target_h)) if len(matched_target_h) else np.nan,
+                         "matched_target_height_median_m":float(np.median(matched_target_h)) if len(matched_target_h) else np.nan,
+                         "matched_opposite_height_m":float(np.mean(matched_opposite_h)) if len(matched_opposite_h) else np.nan,
+                         "matched_opposite_height_median_m":float(np.median(matched_opposite_h)) if len(matched_opposite_h) else np.nan,
+                         "matched_height_delta_m":float(np.mean(matched_target_h-matched_opposite_h)) if len(matched_target_h) else np.nan,
+                         "matched_height_delta_median_m":float(np.median(matched_target_h-matched_opposite_h)) if len(matched_target_h) else np.nan,
+                         "matched_target_above_tolerance_fraction":float(np.mean(matched_target_h>0.020287618041038513)) if len(matched_target_h) else np.nan,
+                         "matched_opposite_grounded_fraction":float(np.mean(np.abs(matched_opposite_h)<=0.020287618041038513)) if len(matched_opposite_h) else np.nan,
+                         "matched_both_execution_fraction":float(np.mean((matched_target_h>0.020287618041038513)&(np.abs(matched_opposite_h)<=0.020287618041038513))) if len(matched_target_h) else np.nan,
+                         "matched_target_speed_m_s":float(np.mean(matched_target_speed)) if len(matched_target_speed) else np.nan,
+                         "matched_opposite_speed_m_s":float(np.mean(matched_opposite_speed)) if len(matched_opposite_speed) else np.nan,
+                         "matched_speed_delta_m_s":float(np.mean(matched_target_speed-matched_opposite_speed)) if len(matched_target_speed) else np.nan,
+                         "lift_window_left_height_m":float(np.mean(support_h[0,np.any(states==0,axis=0)])) if category=="AIR" and np.any(states==0) else np.nan,
+                         "lift_window_right_height_m":float(np.mean(support_h[1,np.any(states==0,axis=0)])) if category=="AIR" and np.any(states==0) else np.nan})
         evpred = hard["P1"][foot]
         events[-1].update({"posterior":"P1","motion_state_accuracy":float((evpred==y).mean())})
     root_row = {"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,"foot":"both","readout":"physical","level":"ROOT","scope":"full",
