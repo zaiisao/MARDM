@@ -1,0 +1,10 @@
+{
+  "source": "/disk2/janine/mardm_historical_optimizer_recovery_2k/fixed_panel/panel_B_raw_2000.npz",
+  "source_sha256": "e098ba77e778852e4abdc98e345a43c22ba98abd46ffa52ce81cd1aa4981c9f0",
+  "source_checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "source_checkpoint_update": 2000,
+  "panel_rows": 256,
+  "seed": 58021,
+  "inference": {"cfg": 1.0, "mar_iterations": 18, "ddpm_steps": 50},
+  "reuse": "Use its exact contact states for P0/P1 update-2100 quality-panel runs; prior sampling is retained for matched geometry and RNG consumption."
+}
