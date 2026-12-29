@@ -17,7 +17,7 @@ from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
 import run_prescribed_contact as panel
 CHECKPOINT_ROOT = Path('/disk2/janine/mardm_historical_optimizer_recovery_2k')
-NORMALIZER = Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
+NORMALIZER = Path('/disk4/jaehoon/HumanML3D')
 AE_PATH = Path('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar')
 POSTERIOR_PATH = Path('/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt')
 PRIOR_PATH = Path('/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt')
