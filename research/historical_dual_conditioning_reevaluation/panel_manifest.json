@@ -1,0 +1,486 @@
+{
+  "seed": 2026122103,
+  "selection": "8 per caption category where available; fill to 48, source-disjoint from historical splits, native training and prior evaluation",
+  "rows": [
+    {
+      "entry": [
+        285,
+        18656,
+        0,
+        149
+      ],
+      "source": "010390",
+      "caption": "a person slowly walked by making the circle"
+    },
+    {
+      "entry": [
+        241,
+        37463,
+        0,
+        60
+      ],
+      "source": "011754",
+      "caption": "a person walks as they rub their hands together."
+    },
+    {
+      "entry": [
+        72,
+        36998,
+        0,
+        121
+      ],
+      "source": "011576",
+      "caption": "a person walks forward, then rapidly moves to the right, as though hit by something."
+    },
+    {
+      "entry": [
+        321,
+        37677,
+        0,
+        194
+      ],
+      "source": "012998",
+      "caption": "a person walks right and then turns around and walks back."
+    },
+    {
+      "entry": [
+        400,
+        37894,
+        0,
+        188
+      ],
+      "source": "002589",
+      "caption": "a person walks up and then down stairs"
+    },
+    {
+      "entry": [
+        233,
+        37439,
+        0,
+        157
+      ],
+      "source": "006574",
+      "caption": "the person is walking in a zig zag ."
+    },
+    {
+      "entry": [
+        717,
+        37211,
+        0,
+        146
+      ],
+      "source": "014146",
+      "caption": "walking forwards and backwards in a line."
+    },
+    {
+      "entry": [
+        710,
+        37192,
+        0,
+        74
+      ],
+      "source": "000730",
+      "caption": "the person is walking fast."
+    },
+    {
+      "entry": [
+        124,
+        37143,
+        0,
+        81
+      ],
+      "source": "004387",
+      "caption": "a person runs in a forward direction beginning with their right leg and swaying both left and right arms side to side."
+    },
+    {
+      "entry": [
+        834,
+        37530,
+        0,
+        48
+      ],
+      "source": "007960",
+      "caption": "a man runs forward several steps, stopping in a standing position."
+    },
+    {
+      "entry": [
+        956,
+        37865,
+        0,
+        87
+      ],
+      "source": "005359",
+      "caption": "a person is jogging in place"
+    },
+    {
+      "entry": [
+        857,
+        8932,
+        0,
+        90
+      ],
+      "source": "005961",
+      "caption": "a person jogs forward."
+    },
+    {
+      "entry": [
+        230,
+        1670,
+        0,
+        33
+      ],
+      "source": "005358",
+      "caption": "the person is jogging in place."
+    },
+    {
+      "entry": [
+        914,
+        8932,
+        0,
+        37
+      ],
+      "source": "008748",
+      "caption": "a person jogs forward."
+    },
+    {
+      "entry": [
+        833,
+        37529,
+        0,
+        113
+      ],
+      "source": "011008",
+      "caption": "person jogs forward at an angle."
+    },
+    {
+      "entry": [
+        145,
+        37197,
+        0,
+        96
+      ],
+      "source": "000814",
+      "caption": "a person runs with wide spread legs"
+    },
+    {
+      "entry": [
+        958,
+        37870,
+        0,
+        106
+      ],
+      "source": "014437",
+      "caption": "he jumps forward straight and parallel"
+    },
+    {
+      "entry": [
+        700,
+        38490,
+        0,
+        154
+      ],
+      "source": "014047",
+      "caption": "person with arms spread wide as if holding a bar, jumps straight up, steps forward and to left and begins to climb steps with right arm holding steady on handrail"
+    },
+    {
+      "entry": [
+        614,
+        36927,
+        0,
+        114
+      ],
+      "source": "008576",
+      "caption": "a person jumps up one time."
+    },
+    {
+      "entry": [
+        517,
+        38208,
+        0,
+        56
+      ],
+      "source": "008511",
+      "caption": "a person does two jumping jacks by jumping up, spreading his legs and raising his arms above his head."
+    },
+    {
+      "entry": [
+        529,
+        38240,
+        0,
+        70
+      ],
+      "source": "014280",
+      "caption": "a person jumping up with both knees high to their chest"
+    },
+    {
+      "entry": [
+        561,
+        38323,
+        0,
+        181
+      ],
+      "source": "005573",
+      "caption": "a man kicks and jumps around as if he is practicing karate."
+    },
+    {
+      "entry": [
+        61,
+        36967,
+        0,
+        83
+      ],
+      "source": "009058",
+      "caption": "a man jumps in a full counter clockwise circle."
+    },
+    {
+      "entry": [
+        394,
+        37878,
+        0,
+        102
+      ],
+      "source": "012718",
+      "caption": "a person jumps backwards and has to steady themselves."
+    },
+    {
+      "entry": [
+        486,
+        38130,
+        0,
+        97
+      ],
+      "source": "012193",
+      "caption": "the sim is standing in a active pose, appearing to be squatting while holding a bar above their shoulders."
+    },
+    {
+      "entry": [
+        924,
+        37774,
+        0,
+        123
+      ],
+      "source": "012471",
+      "caption": "standing and swinging arms in circles."
+    },
+    {
+      "entry": [
+        18,
+        36851,
+        0,
+        65
+      ],
+      "source": "004792",
+      "caption": "the person is standing by and waving."
+    },
+    {
+      "entry": [
+        160,
+        37239,
+        0,
+        180
+      ],
+      "source": "003113",
+      "caption": "a person stands still and shifts their weight from one foot to another while looking back and forth."
+    },
+    {
+      "entry": [
+        724,
+        38510,
+        0,
+        99
+      ],
+      "source": "001212",
+      "caption": "a man stands right foot forward and leans to his left then up left again."
+    },
+    {
+      "entry": [
+        844,
+        37559,
+        0,
+        163
+      ],
+      "source": "001735",
+      "caption": "robot is trying hard to sit with legs crossed and then stands up."
+    },
+    {
+      "entry": [
+        916,
+        37751,
+        0,
+        152
+      ],
+      "source": "006149",
+      "caption": "a person sits down with crossed legs. then stands up."
+    },
+    {
+      "entry": [
+        781,
+        37392,
+        0,
+        108
+      ],
+      "source": "004801",
+      "caption": "this person is standing and briefly moves."
+    },
+    {
+      "entry": [
+        528,
+        38238,
+        0,
+        128
+      ],
+      "source": "009165",
+      "caption": "a man walks in a straight line leading off with his right foot, replaces one foot in front of the while extending his arms to his side, he then turns towards his and walks a few more steps."
+    },
+    {
+      "entry": [
+        680,
+        37110,
+        0,
+        120
+      ],
+      "source": "007635",
+      "caption": "walking to the side spinning and jumping."
+    },
+    {
+      "entry": [
+        413,
+        37929,
+        0,
+        145
+      ],
+      "source": "003488",
+      "caption": "a person is dancing with left arm in the air and right arm extended before turning and moving legs in dancing motion."
+    },
+    {
+      "entry": [
+        320,
+        37673,
+        0,
+        169
+      ],
+      "source": "013171",
+      "caption": "a person makes brushing motions with their hands, bends slightly, turns, and walks in an arc."
+    },
+    {
+      "entry": [
+        718,
+        25789,
+        0,
+        102
+      ],
+      "source": "007654",
+      "caption": "the person is making a left turn."
+    },
+    {
+      "entry": [
+        162,
+        37243,
+        0,
+        96
+      ],
+      "source": "006974",
+      "caption": "a person turns and looks to the right"
+    },
+    {
+      "entry": [
+        190,
+        37322,
+        0,
+        75
+      ],
+      "source": "003315",
+      "caption": "someone does a spinning jump before crossing back to their starting position."
+    },
+    {
+      "entry": [
+        504,
+        38176,
+        0,
+        170
+      ],
+      "source": "013143",
+      "caption": "a figure walks forward then turns and walks in nearly a figure eight"
+    },
+    {
+      "entry": [
+        728,
+        858,
+        0,
+        71
+      ],
+      "source": "011910",
+      "caption": "a person folds their arms"
+    },
+    {
+      "entry": [
+        181,
+        37295,
+        0,
+        162
+      ],
+      "source": "014078",
+      "caption": "a person on land is teaching the motions used to swim breast stroke."
+    },
+    {
+      "entry": [
+        1086,
+        38212,
+        0,
+        95
+      ],
+      "source": "007791",
+      "caption": "a person is pushed by an unseen force, before they recover."
+    },
+    {
+      "entry": [
+        472,
+        38091,
+        0,
+        132
+      ],
+      "source": "003776",
+      "caption": "a person uses their right arm to swing a tennis racket."
+    },
+    {
+      "entry": [
+        988,
+        37952,
+        0,
+        123
+      ],
+      "source": "009913",
+      "caption": "a figure is lounging backwards, maybe driving a race car?"
+    },
+    {
+      "entry": [
+        451,
+        38033,
+        0,
+        104
+      ],
+      "source": "006012",
+      "caption": "a man lifts something at thigh level with both arms, then sets it down again a few feet to the right."
+    },
+    {
+      "entry": [
+        234,
+        37442,
+        0,
+        33
+      ],
+      "source": "012713",
+      "caption": "a person lifts and object with both hands from his chest to his face"
+    },
+    {
+      "entry": [
+        633,
+        36981,
+        0,
+        65
+      ],
+      "source": "007751",
+      "caption": "this person was pushed from behind but did not fall down."
+    }
+  ]
+}
