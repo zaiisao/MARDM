@@ -145,6 +145,8 @@ def summarize_groups(rows, all_plan_ids):
     for r in rows:
         key=tuple(r.get(k) for k in ("arm","step","family","readout","level","scope","foot"))
         grouped.setdefault(key,[]).append(r)
+        overall=(key[0],key[1],"OVERALL",*key[3:])
+        grouped.setdefault(overall,[]).append(r)
     summary=[]
     for key, rr in grouped.items():
         out=dict(zip(("arm","step","family","readout","level","scope","foot"),key)); out["rows"]=len(rr)
@@ -386,7 +388,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                 }
             rows.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,
                          "foot":"left" if foot==0 else "right","readout":"physical","level":category,"scope":"prescribed",
-                         "edges":int(edge_values.sum()),"mean_3d_support_or_ankle_speed_m_s":float(np.nanmean(speed3[edge_values])) if edge_values.any() else np.nan,
+                         "frames":int(len(height)),"edges":int(edge_values.sum()),"mean_3d_support_or_ankle_speed_m_s":float(np.nanmean(speed3[edge_values])) if edge_values.any() else np.nan,
                          "mean_horizontal_support_or_ankle_speed_m_s":float(np.nanmean(horizontal[edge_values])) if edge_values.any() else np.nan,
                          "median_horizontal_support_or_ankle_speed_m_s":float(np.nanmedian(horizontal[edge_values])) if edge_values.any() else np.nan,
                          "mean_ankle_speed_m_s":float(np.nanmean(ankle3[foot,edge_values])) if edge_values.any() else np.nan,
@@ -434,7 +436,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                          **state_conditioned})
         evpred = hard["P1"][foot]
         events[-1].update({"posterior":"P1","motion_state_accuracy":float((evpred==y).mean())})
-    root_row = {"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,"foot":"both","readout":"physical","level":"ROOT","scope":"full",
+    root_row = {"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,"foot":"both","readout":"physical","level":"ROOT","scope":"full","frames":n,"edges":n-1,
                 "root_horizontal_speed_m_s":float(root_speed.mean()),"root_travel_m":float(root_speed.sum()/20),
                 "mean_nonfoot_joint_speed_m_s":float(np.linalg.norm(np.diff(world[:,[1,2,3,4,5,6,9,12,13,14,15,16,17,18,19,20,21]],axis=0)*20,axis=-1).mean()),
                 "root_relative_joint_speed_m_s":float(np.linalg.norm(np.diff(world[:,1:]-root[:,None],axis=0)*20,axis=-1).mean()),
