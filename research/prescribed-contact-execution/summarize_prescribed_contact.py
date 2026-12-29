@@ -92,7 +92,6 @@ def evaluate_motion(arm, step, plan, seed, z):
     n = len(world); root = world[:,0]
     root_v = np.diff(root, axis=0)[:,[0,2]]*20
     root_speed = np.linalg.norm(root_v, axis=-1)
-    relative = points[:,:,1,:] - root[None]
     p, q = states[:,:-1], states[:,1:]
     stick = (p == q) & np.isin(q, [1,3,5])
     slide = (p == q) & np.isin(q, [2,4,6])
@@ -106,9 +105,11 @@ def evaluate_motion(arm, step, plan, seed, z):
     support0 = points[prev_idx, t0, idx]
     support1 = points[prev_idx, t0+1, idx]
     support_v = (support1-support0)*20
-    rel_v = np.diff(relative, axis=1)*20
+    rel_v = (support1 - root[None,1:] - support0 + root[None,:-1])*20
     ankle_v = np.diff(np.stack((world[:,7],world[:,8])), axis=1)*20
     toe_v = np.diff(np.stack((world[:,10],world[:,11])), axis=1)*20
+    ankle3 = np.linalg.norm(ankle_v,axis=-1); ankle_h = np.linalg.norm(ankle_v[:,:,[0,2]],axis=-1)
+    toe3 = np.linalg.norm(toe_v,axis=-1); toe_h = np.linalg.norm(toe_v[:,:,[0,2]],axis=-1)
     support_h = points[:,:,1,:].min(axis=-1)
     hard = {"P1": z["posterior_learned"].argmax(-1), "P2": z["posterior_uniform"].argmax(-1)}
     rows, confusions, events, ids = [], [], [], []
@@ -160,12 +161,13 @@ def evaluate_motion(arm, step, plan, seed, z):
             events.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"foot":foot,**ev})
         # Prescribed-state physical measures; no height filter enters state masks.
         fmetrics = {"STICK":stick[foot], "SLIDE":slide[foot], "AIR":air[foot], "MIXED":mixed[foot]}
+        for state_id in range(1,7):
+            fmetrics[f"STATE_{state_id}"] = (p[foot] == state_id) & (q[foot] == state_id)
         for category, mask in fmetrics.items():
             if category == "AIR":
                 frame_mask = (y == 0)
-                speed3 = np.linalg.norm(ankle_v[foot],axis=-1)
-                horizontal = np.linalg.norm(ankle_v[foot][:,[0,2]],axis=-1)
-                toe3 = np.linalg.norm(toe_v[foot],axis=-1)
+                speed3 = ankle3[foot]
+                horizontal = ankle_h[foot]
                 support_speed = np.full(n-1,np.nan)
                 disp = np.nan
                 height = support_h[foot,frame_mask]
@@ -173,7 +175,6 @@ def evaluate_motion(arm, step, plan, seed, z):
             else:
                 speed3 = np.linalg.norm(support_v[foot],axis=-1)
                 horizontal = np.linalg.norm(support_v[foot][:,[0,2]],axis=-1)
-                toe3 = np.linalg.norm(toe_v[foot],axis=-1)
                 support_speed = horizontal
                 selected_h = points[foot,np.arange(n),np.where(y>=5,2,1),1]
                 height = selected_h[1:][mask]
@@ -187,10 +188,23 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "foot":"left" if foot==0 else "right","readout":"physical","level":category,"scope":"prescribed",
                          "edges":int(edge_values.sum()),"mean_3d_support_or_ankle_speed_m_s":float(np.nanmean(speed3[edge_values])) if edge_values.any() else np.nan,
                          "mean_horizontal_support_or_ankle_speed_m_s":float(np.nanmean(horizontal[edge_values])) if edge_values.any() else np.nan,
-                         "mean_toe_speed_m_s":float(np.nanmean(toe3[edge_values])) if edge_values.any() else np.nan,
+                         "mean_ankle_speed_m_s":float(np.nanmean(ankle3[foot,edge_values])) if edge_values.any() else np.nan,
+                         "mean_horizontal_ankle_speed_m_s":float(np.nanmean(ankle_h[foot,edge_values])) if edge_values.any() else np.nan,
+                         "mean_toe_speed_m_s":float(np.nanmean(toe3[foot,edge_values])) if edge_values.any() else np.nan,
+                         "mean_horizontal_toe_speed_m_s":float(np.nanmean(toe_h[foot,edge_values])) if edge_values.any() else np.nan,
+                         "mean_abs_vertical_ankle_speed_m_s":float(np.nanmean(np.abs(ankle_v[foot,edge_values,1]))) if edge_values.any() else np.nan,
+                         "mean_abs_vertical_toe_speed_m_s":float(np.nanmean(np.abs(toe_v[foot,edge_values,1]))) if edge_values.any() else np.nan,
+                         "mean_abs_vertical_speed_m_s":float(np.nanmean(np.abs((ankle_v if category=="AIR" else support_v)[foot][edge_values,1]))) if edge_values.any() else np.nan,
                          "mean_height_m":float(np.nanmean(height)) if len(height) else np.nan,
+                         "mean_pitch_rad":float(np.nanmean(pitch[foot,1:][mask])) if category != "AIR" and mask.any() else np.nan,
                          "net_support_displacement_m":disp,
                          "accumulated_support_path_m":float(np.nansum(horizontal[edge_values]/20)) if edge_values.any() else np.nan,
+                         "mean_support_vx_m_s":float(np.nanmean(support_v[foot,edge_values,0])) if category != "AIR" and edge_values.any() else np.nan,
+                         "mean_support_vz_m_s":float(np.nanmean(support_v[foot,edge_values,2])) if category != "AIR" and edge_values.any() else np.nan,
+                         "mean_root_vx_m_s":float(np.nanmean(root_v[edge_values,0])) if edge_values.any() else np.nan,
+                         "mean_root_vz_m_s":float(np.nanmean(root_v[edge_values,1])) if edge_values.any() else np.nan,
+                         "mean_relative_support_vx_m_s":float(np.nanmean(rel_v[foot,edge_values,0])) if category != "AIR" and edge_values.any() else np.nan,
+                         "mean_relative_support_vz_m_s":float(np.nanmean(rel_v[foot,edge_values,2])) if category != "AIR" and edge_values.any() else np.nan,
                          "grounded_fraction":float(np.mean(np.abs(height)<=0.020287618041038513)) if len(height) else np.nan,
                          "penetration_fraction":float(np.mean(height<0)) if len(height) else np.nan,
                          "max_penetration_m":float(max(0,-np.nanmin(height))) if len(height) else np.nan})
