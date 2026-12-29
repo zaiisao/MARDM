@@ -713,7 +713,10 @@ def saved_panel(args, device):
             airmetric=hmin[air].mean() if air.any() else None
             stickmetric=torch.linalg.vector_norm(sv[stick],dim=-1).square().mean().sqrt() if stick.any() else None
             slidemetric=torch.linalg.vector_norm(sv[slide],dim=-1).square().mean().sqrt() if slide.any() else None
-            metr={"air_clearance":airmetric,"stick_support_rms":stickmetric,"slide_support_rms":slidemetric,
+            support_h=points[foot,torch.arange(frames,device=device),support_indices(s),1]
+            airpadmetric=support_h[air].mean() if air.any() else None
+            metr={"air_clearance":airmetric,"air_pad_height":airpadmetric,
+                  "stick_support_rms":stickmetric,"slide_support_rms":slidemetric,
                   "root_travel":root_travel}
             dm={}
             for nm,mval in metr.items():
@@ -722,7 +725,6 @@ def saved_panel(args, device):
                     continue
                 mg=torch.autograd.grad(mval,x,retain_graph=True,allow_unused=True)[0]
                 for lk in losses: dm[f"d_{nm}_{lk}"]=-float((mg*grads[lk]).sum())
-            support_h=points[foot,torch.arange(frames,device=device),support_indices(s),1]
             row={"arm":args.arm,"step":args.step,"plan":plan,"seed":seed,"foot":foot,
                 "frames":frames,"air_frames":int(air.sum()),"stick_edges":int(stick.sum()),
                 "slide_edges":int(slide.sum()),"free_edges":int(free.sum()),

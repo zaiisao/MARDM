@@ -21,5 +21,276 @@
       "1000": "cbcd2d5d105af84248dbbfd7c241cee9165a86b76200818259335773863c2087",
       "2000": "573309548b6b631dd8a0455bd9706ce2540a083ea1ab850b846813db987e1f44"
     }
+  },
+  "checkpoint_metadata": {
+    "A": {
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_1000.pt",
+        "saved_step": 1000,
+        "trainable_names": [
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 1000,
+        "optimizer_step_max": 1000
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_2000.pt",
+        "saved_step": 2000,
+        "trainable_names": [
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 2000,
+        "optimizer_step_max": 2000
+      }
+    },
+    "B": {
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_1000.pt",
+        "saved_step": 1000,
+        "trainable_names": [
+          "contact_adapter.state_embedding.weight",
+          "contact_adapter.state_projection.weight",
+          "contact_adapter.state_projection.bias",
+          "contact_adapter.ordered_state_projection.weight",
+          "contact_adapter.ordered_state_projection.bias",
+          "contact_adapter.state_position_side.weight",
+          "contact_adapter.norm.weight",
+          "contact_adapter.norm.bias",
+          "contact_adapter.attention.in_proj_weight",
+          "contact_adapter.attention.in_proj_bias",
+          "contact_adapter.attention.out_proj.weight",
+          "contact_adapter.attention.out_proj.bias",
+          "contact_adapter.output.weight",
+          "contact_adapter.output.bias",
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 1000,
+        "optimizer_step_max": 1000
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_2000.pt",
+        "saved_step": 2000,
+        "trainable_names": [
+          "contact_adapter.state_embedding.weight",
+          "contact_adapter.state_projection.weight",
+          "contact_adapter.state_projection.bias",
+          "contact_adapter.ordered_state_projection.weight",
+          "contact_adapter.ordered_state_projection.bias",
+          "contact_adapter.state_position_side.weight",
+          "contact_adapter.norm.weight",
+          "contact_adapter.norm.bias",
+          "contact_adapter.attention.in_proj_weight",
+          "contact_adapter.attention.in_proj_bias",
+          "contact_adapter.attention.out_proj.weight",
+          "contact_adapter.attention.out_proj.bias",
+          "contact_adapter.output.weight",
+          "contact_adapter.output.bias",
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 2000,
+        "optimizer_step_max": 2000
+      }
+    },
+    "C": {
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_1000.pt",
+        "saved_step": 1000,
+        "trainable_names": [
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 1000,
+        "optimizer_step_max": 1000
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_2000.pt",
+        "saved_step": 2000,
+        "trainable_names": [
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 2000,
+        "optimizer_step_max": 2000
+      }
+    },
+    "D": {
+      "1000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_1000.pt",
+        "saved_step": 1000,
+        "trainable_names": [
+          "contact_adapter.state_embedding.weight",
+          "contact_adapter.state_projection.weight",
+          "contact_adapter.state_projection.bias",
+          "contact_adapter.ordered_state_projection.weight",
+          "contact_adapter.ordered_state_projection.bias",
+          "contact_adapter.state_position_side.weight",
+          "contact_adapter.norm.weight",
+          "contact_adapter.norm.bias",
+          "contact_adapter.attention.in_proj_weight",
+          "contact_adapter.attention.in_proj_bias",
+          "contact_adapter.attention.out_proj.weight",
+          "contact_adapter.attention.out_proj.bias",
+          "contact_adapter.output.weight",
+          "contact_adapter.output.bias",
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 1000,
+        "optimizer_step_max": 1000
+      },
+      "2000": {
+        "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_2000.pt",
+        "saved_step": 2000,
+        "trainable_names": [
+          "contact_adapter.state_embedding.weight",
+          "contact_adapter.state_projection.weight",
+          "contact_adapter.state_projection.bias",
+          "contact_adapter.ordered_state_projection.weight",
+          "contact_adapter.ordered_state_projection.bias",
+          "contact_adapter.state_position_side.weight",
+          "contact_adapter.norm.weight",
+          "contact_adapter.norm.bias",
+          "contact_adapter.attention.in_proj_weight",
+          "contact_adapter.attention.in_proj_bias",
+          "contact_adapter.attention.out_proj.weight",
+          "contact_adapter.attention.out_proj.bias",
+          "contact_adapter.output.weight",
+          "contact_adapter.output.bias",
+          "DiffMLPs.net.physical_embed.weight"
+        ],
+        "optimizer_groups": [
+          {
+            "lr": 0.001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "amsgrad": false
+          }
+        ],
+        "optimizer_step_min": 2000,
+        "optimizer_step_max": 2000
+      }
+    }
+  },
+  "training_replay": {
+    "batch_size": 16,
+    "timesteps": [
+      0,
+      1,
+      12,
+      24,
+      40,
+      49
+    ],
+    "diffusion_steps": 50,
+    "arm_specific_baseline": "VLB reconstruction (A/B); VLB + original paired loss (C/D)",
+    "global_gradient_clip": 1.0,
+    "optimizer_counterfactual": "disposable copied AdamW state only"
+  },
+  "generation_replay": {
+    "plans": [
+      "01_stand",
+      "02_lift_left_early",
+      "03_lift_right_early",
+      "04_lift_left_late",
+      "05_lift_right_late",
+      "08_slide_left",
+      "09_slide_right",
+      "06_alternate_left_first",
+      "15_walk_left_first"
+    ],
+    "seeds": [
+      2026122901,
+      2026122902
+    ],
+    "outer_iterations": 18,
+    "inner_ddpm_steps": 50,
+    "cfg": 1.0,
+    "temperature": 1.0,
+    "variance": 0.01416739659238634
   }
 }

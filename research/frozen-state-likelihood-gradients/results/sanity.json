@@ -6,8 +6,79 @@
   "minimum_landmark_enumeration_check": "passed",
   "saved_native_world_recovery_max_abs": 1.4901161193847656e-08,
   "P0_value_parity_abs": 0.0,
+  "P0_gradient_parity_max_abs": 0.0,
+  "P0_old_flat_mask_value_parity_abs": 0.0,
+  "P0_old_flat_mask_gradient_max_abs": 0.0,
+  "P1_old_flat_mask_value_parity_abs": 0.0,
+  "P1_old_flat_mask_gradient_max_abs": 0.0,
+  "actual_nonflat_pitch_gradient_norm": 0.4074620008468628,
+  "padded_frame_nonflat_pitch_gradient_max_abs": 0.0,
+  "synthetic_pitch_checks": {
+    "valid_nonflat_pitch_values_rad": [
+      -0.19739556312561035,
+      0.30970293283462524,
+      -0.38050639629364014
+    ],
+    "valid_nonflat_pitch_std_rad": 0.2919412851333618,
+    "nonflat_pitch_gradient_finite_nonzero": true,
+    "nonflat_pitch_gradient_norm": 33.86864471435547,
+    "nonflat_pitch_finite_difference": {
+      "epsilon": 0.0001,
+      "autograd": 13.531911849975586,
+      "central_difference": 13.532638549804688,
+      "relative_error": 5.370267240566407e-05
+    },
+    "flat_pitch_value_error": 0.0,
+    "flat_pitch_gradient_max_abs_error": 0.0,
+    "padded_pitch_gradient_abs": 0.0,
+    "zero_residual_gradient_norm": 0.0,
+    "vertical_foot_degenerate_geometry_rejected": true
+  },
   "P3_gradient_finite_nonzero": true,
-  "P3_latent_input_grad_norm": 93.92194366455078,
+  "P3_latent_input_grad_norm": 87.8293685913086,
+  "P3_directional_finite_difference": {
+    "epsilon_normalized": 0.002,
+    "autograd": 87.82937622070312,
+    "central_difference": 87.82195281982422,
+    "relative_error": 8.452070592249529e-05
+  },
+  "frozen_AE_latent_gradient_norm": 70.66000366210938,
+  "frozen_AE_latent_directional_finite_difference": {
+    "autograd": 70.66000366210938,
+    "checks": [
+      {
+        "epsilon_latent": 0.01,
+        "central_difference": 69.71588134765625,
+        "relative_error": 0.013361481255617312
+      },
+      {
+        "epsilon_latent": 0.003,
+        "central_difference": 69.59025573730469,
+        "relative_error": 0.015139369790017823
+      },
+      {
+        "epsilon_latent": 0.001,
+        "central_difference": 92.49877166748047,
+        "relative_error": 0.3090683112585499
+      },
+      {
+        "epsilon_latent": 0.0003,
+        "central_difference": 80.21036529541016,
+        "relative_error": 0.13515937076609655
+      },
+      {
+        "epsilon_latent": 0.0001,
+        "central_difference": 2.288818359375,
+        "relative_error": 0.9676080067824515
+      }
+    ]
+  },
+  "air_height_gradient_at_ground_and_above_mu": [
+    -20.799156188964844,
+    8.206663131713867
+  ],
+  "slide_to_stick_gradient_precision_ratio_same_velocity": 0.024343086406588554,
+  "free_to_stick_gradient_precision_ratio_same_velocity": 0.0026172411162406206,
   "scales": {
     "air_height_mean": 0.12672114372253418,
     "air_height_sd": 0.07805517315864563,
