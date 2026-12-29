@@ -27,4 +27,4 @@ The evaluator and plan source is the corrected prescribed-contact experiment at 
 
 ## Results status
 
-R/raw generation has produced 85 of 128 motions total, including the 48 saved in its first window. The frozen audit expanded to all four GPUs during both inference windows. Each time, I stopped only the inference worker after its current NPZ had closed; no frozen-audit process was stopped. The saved files are checkpoint/plan/seed identified. Resume mode verifies exact checkpoint hash, arm, weight type, seed, and prescribed sequence before skipping an existing output. Generation is paused until the frozen audit releases the GPUs. No training or optimizer updates are part of this experiment.
+The user authorized stacked GPU use. Four inference workers now run alongside the prior frozen audit, one per A6000. R/raw is complete (128/128); every plan tensor and seed was verified, and the 85 early archives were augmented with metadata only. Current generation counts are R/EMA 45/128, P/raw 42/128, P/EMA 41/128. No GPU process from the prior audit was stopped. No training or optimizer updates are part of this experiment.
