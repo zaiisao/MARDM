@@ -2,9 +2,9 @@
 
 ## Status
 
-Milestone 1 implementation and fixed-plan validation are complete. The posterior readout API was checked against the actual frozen posterior checkpoint. GPU generation has not started: all four A6000s are currently occupied by the existing four-arm continuation workers. Those workers are still active; the latest shared log tails are at update 1,800 and no update-2,000 checkpoints have been written. I have not launched, stopped, or changed those workers. The update-zero control and update-1,000 panel will run as soon as the existing jobs release the GPUs, followed by update 2,000 after the same runs save consistent checkpoints.
+Milestone 1 implementation and fixed-plan validation are complete. All four existing continuation workers have now saved stable update-2,000 checkpoints, with hashes checked against their arm manifests. The existing four-arm update-2,000 diagnostics and controlled-panel generation then occupied all four GPUs, so I did not overlap the full audit with those jobs. A one-motion A/update-1,000 smoke replay has completed on an idle A6000 and produced finite arrays with the expected shapes. The full update-zero control and update-1,000 panel are next; the update-2,000 panel follows after the existing update-2,000 evaluations release their GPUs. No training job was launched, stopped, or changed.
 
-The primary generation remains the requested 1,024 motions: 16 plans × 8 seeds × 4 arms × updates 1,000/2,000. Update zero is a separate no-learned-contact control.
+The primary generation remains the requested 1,024 motions: 16 plans × 8 seeds × 4 arms × updates 1,000/2,000. Update zero is a separate no-learned-contact control. The A/1,000/stand/seed-2026122901 smoke file is on the server at `/disk2/janine/mardm_prescribed_contact_execution/step_1000/arm_A/01_stand/seed_2026122901.npz`; its native motion is `[80,67]`, world joints `[80,22,3]`, and posterior node/edge marginals are finite `[2,80,7]` and `[2,79,7,7]`.
 
 ## Implementation and plan checks
 
@@ -25,7 +25,7 @@ The four-arm branch is based on commit `0494beb2185f06d999066d606204e50544fbdd72
 | C | `4134c955ee41840a869d1da4eb6e9038544d4df0856c99d572cf57414efab833` |
 | D | `cbcd2d5d105af84248dbbfd7c241cee9165a86b76200818259335773863c2087` |
 
-Update-zero raw trainable checkpoints are present and their hashes are recorded in the manifest. Update-2,000 is currently absent. The four existing training workers (A–D, each resuming from its update-1,000 checkpoint) were observed active at updates 1,700–1,800; their four GPUs were at roughly 6–6.7 GiB resident each. No inference was launched while they were active.
+Update-zero and update-1,000 raw trainable checkpoints are present. The four existing workers completed update 2,000; all four checkpoint hashes are in `checkpoint_manifest.json`. After training, the existing four-arm diagnostics and update-2,000 controlled-panel evaluations were observed running on all four GPUs. I did not compete for those devices. The separate smoke replay used GPU 0 only after its original training worker had exited and before the existing 2,000 evaluation wave started.
 
 ## Reproduction
 

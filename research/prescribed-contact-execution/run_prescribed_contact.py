@@ -101,7 +101,8 @@ def generate_one(model, ae, posterior, name, seed, device):
         z = model.generate([caption], torch.tensor([frames // 4], device=device),
                            timesteps=18, cond_scale=1.0, geometry=geometry,
                            contact_states=states, temperature=1.0)
-        decoded_n = ae.decode(z).transpose(1, 2)
+        # AE.decode already returns [batch, frames, 67].
+        decoded_n = ae.decode(z)
         mean = torch.as_tensor(np.load(four_arm.DATA / "Mean.npy"), device=device, dtype=torch.float32)
         std = torch.as_tensor(np.load(four_arm.DATA / "Std.npy"), device=device, dtype=torch.float32)
         decoded = decoded_n * std + mean

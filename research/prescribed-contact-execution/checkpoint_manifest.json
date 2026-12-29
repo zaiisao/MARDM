@@ -15,64 +15,68 @@
       "0": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_0000.pt",
         "sha256": "2e6c92bb6a09a25413b009a46e5b310f2a39dfea69812c0bafe568d935c33110",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "1000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_1000.pt",
         "sha256": "6a923ac85847c8ed85a0b065508563140dbb2b773d37c12329ec3926f64c4bd0",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "2000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_A/checkpoint_2000.pt",
-        "available": false
+        "sha256": "1fde0dd7e0bd055fcfc56a75388f32daaccbb4dc41d5a30fc02c0e1f9fe817f5",
+        "verified_against_arm_manifest": true
       }
     },
     "B": {
       "0": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_0000.pt",
         "sha256": "178e93cbbe71ade22e38c83052d5dda1fe404e8bd24362d3dbc2c2e90dfd3d5f",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "1000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_1000.pt",
         "sha256": "6e371c60d61e7e59da7772e1c5767d660b30dc48404fe5640b68672fb5e60a8d",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "2000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_B/checkpoint_2000.pt",
-        "available": false
+        "sha256": "9dfd71bf0ecc820dc528f1be867a6963341b083a12fed7d69fa8fa5c4dad975b",
+        "verified_against_arm_manifest": true
       }
     },
     "C": {
       "0": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_0000.pt",
         "sha256": "29abfc2973b10ffe1471a643939ed27a9168b74dbafde54d62a559db04eb4fa3",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "1000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_1000.pt",
         "sha256": "4134c955ee41840a869d1da4eb6e9038544d4df0856c99d572cf57414efab833",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "2000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_C/checkpoint_2000.pt",
-        "available": false
+        "sha256": "d7793c24057356278554c9b44f6507d17f3403d3cebdd519230e88430c43a769",
+        "verified_against_arm_manifest": true
       }
     },
     "D": {
       "0": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_0000.pt",
         "sha256": "708a851a8ec7f202b8114cd813f420104acff73028ceca823e295a9e889ddb8a",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "1000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_1000.pt",
         "sha256": "cbcd2d5d105af84248dbbfd7c241cee9165a86b76200818259335773863c2087",
-        "stable": true
+        "verified_against_arm_manifest": true
       },
       "2000": {
         "path": "/disk2/janine/mardm_four_arm_contact_conditioning/arm_D/checkpoint_2000.pt",
-        "available": false
+        "sha256": "573309548b6b631dd8a0455bd9706ce2540a083ea1ab850b846813db987e1f44",
+        "verified_against_arm_manifest": true
       }
     }
   }
