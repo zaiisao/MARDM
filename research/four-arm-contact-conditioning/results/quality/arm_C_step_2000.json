@@ -1,0 +1,19 @@
+{
+  "arm": "C",
+  "step": 2000,
+  "seed": 58021,
+  "panel": "256 length-stratified test motions",
+  "cfg": 1.0,
+  "mar_iterations": 18,
+  "ddpm_steps": 50,
+  "values": {
+    "fid": 28.524746993417807,
+    "diversity": 6.0002288818359375,
+    "r_precision_top1": 0.15625,
+    "r_precision_top2": 0.24609375,
+    "r_precision_top3": 0.32421875,
+    "matching_score": 7.016270697116852,
+    "multimodality": 0.0,
+    "clip_score": 0.2588760698126862
+  }
+}

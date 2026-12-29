@@ -1,0 +1,472 @@
+{
+  "updates_per_arm": 2000,
+  "arms": {
+    "A": {
+      "rows": 2000,
+      "device": "NVIDIA RTX A6000",
+      "elapsed_seconds": 800.5325560569763,
+      "gradient_clipped_steps": 2000,
+      "checkpoint_sha256": {
+        "0": "2e6c92bb6a09a25413b009a46e5b310f2a39dfea69812c0bafe568d935c33110",
+        "100": "6b878f8f205423234e93f6db6696d4e7f87f981e5c0677eea04a7e34b871cb65",
+        "500": "856767f7e0b037c62a426c54ea49f385812268db4729469823eba22af0553dfd",
+        "1000": "6a923ac85847c8ed85a0b065508563140dbb2b773d37c12329ec3926f64c4bd0",
+        "2000": "1fde0dd7e0bd055fcfc56a75388f32daaccbb4dc41d5a30fc02c0e1f9fe817f5"
+      },
+      "milestones": [
+        {
+          "step": 100,
+          "native_vlb": -7929.4921875,
+          "paired_loss": 0.0,
+          "total": -7929.4921875,
+          "grad_norm": 1764.8470458984375,
+          "direct_projection_norm": 3.7720067501068115,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 500,
+          "native_vlb": 4570.17822265625,
+          "paired_loss": 0.0,
+          "total": 4570.17822265625,
+          "grad_norm": 710.6769409179688,
+          "direct_projection_norm": 7.269025802612305,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 1000,
+          "native_vlb": -76893.1953125,
+          "paired_loss": 0.0,
+          "total": -76893.1953125,
+          "grad_norm": 2541.133544921875,
+          "direct_projection_norm": 9.199490547180176,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 1500,
+          "native_vlb": -25226.82421875,
+          "paired_loss": 0.0,
+          "total": -25226.82421875,
+          "grad_norm": 1794.07275390625,
+          "direct_projection_norm": 10.539459228515625,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 2000,
+          "native_vlb": 634.6939086914062,
+          "paired_loss": 0.0,
+          "total": 634.6939086914062,
+          "grad_norm": 135.21212768554688,
+          "direct_projection_norm": 11.724411010742188,
+          "adapter_output_norm": 0.0
+        }
+      ],
+      "last_100_medians": {
+        "native_vlb": -5668.314453125,
+        "paired_loss": 0.0,
+        "total": -5668.314453125,
+        "grad_norm": 999.9468383789062,
+        "direct_projection_norm": 11.60625696182251,
+        "adapter_output_norm": 0.0
+      }
+    },
+    "B": {
+      "rows": 2000,
+      "device": "NVIDIA RTX A6000",
+      "elapsed_seconds": 812.3222315311432,
+      "gradient_clipped_steps": 2000,
+      "checkpoint_sha256": {
+        "0": "178e93cbbe71ade22e38c83052d5dda1fe404e8bd24362d3dbc2c2e90dfd3d5f",
+        "100": "391ef4fbf7920851dd1bf06d9bceed9a4b129a3a44f7c1fd48f8120f7f2c3051",
+        "500": "2e72648690551d2f2c57c2cc558a37ca0da2052d2fc568b9e6fc1d73cb9461b1",
+        "1000": "6e371c60d61e7e59da7772e1c5767d660b30dc48404fe5640b68672fb5e60a8d",
+        "2000": "9dfd71bf0ecc820dc528f1be867a6963341b083a12fed7d69fa8fa5c4dad975b"
+      },
+      "milestones": [
+        {
+          "step": 100,
+          "native_vlb": -7891.93408203125,
+          "paired_loss": 0.0,
+          "total": -7891.93408203125,
+          "grad_norm": 2221.92138671875,
+          "direct_projection_norm": 3.641324043273926,
+          "adapter_output_norm": 7.344114303588867
+        },
+        {
+          "step": 500,
+          "native_vlb": 4535.27294921875,
+          "paired_loss": 0.0,
+          "total": 4535.27294921875,
+          "grad_norm": 807.4641723632812,
+          "direct_projection_norm": 6.972751140594482,
+          "adapter_output_norm": 14.615221977233887
+        },
+        {
+          "step": 1000,
+          "native_vlb": -76945.4375,
+          "paired_loss": 0.0,
+          "total": -76945.4375,
+          "grad_norm": 2923.05517578125,
+          "direct_projection_norm": 8.816387176513672,
+          "adapter_output_norm": 18.954002380371094
+        },
+        {
+          "step": 1500,
+          "native_vlb": -25292.212890625,
+          "paired_loss": 0.0,
+          "total": -25292.212890625,
+          "grad_norm": 2144.390380859375,
+          "direct_projection_norm": 10.107097625732422,
+          "adapter_output_norm": 21.993099212646484
+        },
+        {
+          "step": 2000,
+          "native_vlb": 632.0231323242188,
+          "paired_loss": 0.0,
+          "total": 632.0231323242188,
+          "grad_norm": 171.82583618164062,
+          "direct_projection_norm": 11.226706504821777,
+          "adapter_output_norm": 24.43670082092285
+        }
+      ],
+      "last_100_medians": {
+        "native_vlb": -5667.403564453125,
+        "paired_loss": 0.0,
+        "total": -5667.403564453125,
+        "grad_norm": 1251.5924072265625,
+        "direct_projection_norm": 11.098253726959229,
+        "adapter_output_norm": 24.21713161468506
+      }
+    },
+    "C": {
+      "rows": 2000,
+      "device": "NVIDIA RTX A6000",
+      "elapsed_seconds": 825.9087753295898,
+      "gradient_clipped_steps": 2000,
+      "checkpoint_sha256": {
+        "0": "29abfc2973b10ffe1471a643939ed27a9168b74dbafde54d62a559db04eb4fa3",
+        "100": "f378a99eb86387e6d183171a182435e1f422113e6a08517b4b09c788d1686d23",
+        "500": "e3a6b6bed806951b619ac5837ed76403aaae931a99f1e49e842f1aeb92fed8cf",
+        "1000": "4134c955ee41840a869d1da4eb6e9038544d4df0856c99d572cf57414efab833",
+        "2000": "d7793c24057356278554c9b44f6507d17f3403d3cebdd519230e88430c43a769"
+      },
+      "milestones": [
+        {
+          "step": 100,
+          "native_vlb": -7816.5615234375,
+          "paired_loss": 0.010788976214826107,
+          "total": -4760.8076171875,
+          "grad_norm": 1896.357421875,
+          "direct_projection_norm": 6.3637566566467285,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 500,
+          "native_vlb": 4750.41748046875,
+          "paired_loss": 0.009912287816405296,
+          "total": 7557.86767578125,
+          "grad_norm": 1207.0745849609375,
+          "direct_projection_norm": 13.476907730102539,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 1000,
+          "native_vlb": -76033.65625,
+          "paired_loss": 0.017083173617720604,
+          "total": -71195.203125,
+          "grad_norm": 3041.05126953125,
+          "direct_projection_norm": 17.862789154052734,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 1500,
+          "native_vlb": -24544.556640625,
+          "paired_loss": 0.00839326623827219,
+          "total": -22167.337890625,
+          "grad_norm": 2382.426513671875,
+          "direct_projection_norm": 21.459293365478516,
+          "adapter_output_norm": 0.0
+        },
+        {
+          "step": 2000,
+          "native_vlb": 781.74072265625,
+          "paired_loss": 0.011910428293049335,
+          "total": 4155.123046875,
+          "grad_norm": 926.330810546875,
+          "direct_projection_norm": 24.660179138183594,
+          "adapter_output_norm": 0.0
+        }
+      ],
+      "last_100_medians": {
+        "native_vlb": -5198.93505859375,
+        "paired_loss": 0.010772869922220707,
+        "total": -3299.464111328125,
+        "grad_norm": 1672.2642822265625,
+        "direct_projection_norm": 24.34348201751709,
+        "adapter_output_norm": 0.0
+      }
+    },
+    "D": {
+      "rows": 2000,
+      "device": "NVIDIA RTX A6000",
+      "elapsed_seconds": 827.6994788646698,
+      "gradient_clipped_steps": 2000,
+      "checkpoint_sha256": {
+        "0": "708a851a8ec7f202b8114cd813f420104acff73028ceca823e295a9e889ddb8a",
+        "100": "ded577cd59b2912642546988c162c5ccbdea1a088051f559acbcc607607a678a",
+        "500": "2a9dc4cd4656b32c2776deda297faadaf84cec55cfd37df274f36cfeedd7b893",
+        "1000": "cbcd2d5d105af84248dbbfd7c241cee9165a86b76200818259335773863c2087",
+        "2000": "573309548b6b631dd8a0455bd9706ce2540a083ea1ab850b846813db987e1f44"
+      },
+      "milestones": [
+        {
+          "step": 100,
+          "native_vlb": -7841.77880859375,
+          "paired_loss": 0.009901604615151882,
+          "total": -5037.3544921875,
+          "grad_norm": 2201.114990234375,
+          "direct_projection_norm": 5.172870635986328,
+          "adapter_output_norm": 9.616273880004883
+        },
+        {
+          "step": 500,
+          "native_vlb": 4608.94677734375,
+          "paired_loss": 0.006277576554566622,
+          "total": 6386.9404296875,
+          "grad_norm": 3475.8115234375,
+          "direct_projection_norm": 8.266551971435547,
+          "adapter_output_norm": 17.8208065032959
+        },
+        {
+          "step": 1000,
+          "native_vlb": -76524.890625,
+          "paired_loss": 0.013462483882904053,
+          "total": -72711.921875,
+          "grad_norm": 5642.7998046875,
+          "direct_projection_norm": 10.437760353088379,
+          "adapter_output_norm": 22.29507827758789
+        },
+        {
+          "step": 1500,
+          "native_vlb": -25175.203125,
+          "paired_loss": 0.005306239705532789,
+          "total": -23672.3203125,
+          "grad_norm": 6293.62890625,
+          "direct_projection_norm": 12.405784606933594,
+          "adapter_output_norm": 25.497669219970703
+        },
+        {
+          "step": 2000,
+          "native_vlb": 642.0966796875,
+          "paired_loss": 0.0075905839912593365,
+          "total": 2791.972412109375,
+          "grad_norm": 1349.5750732421875,
+          "direct_projection_norm": 14.333992004394531,
+          "adapter_output_norm": 28.168180465698242
+        }
+      ],
+      "last_100_medians": {
+        "native_vlb": -5517.091796875,
+        "paired_loss": 0.0073201211635023355,
+        "total": -4050.64599609375,
+        "grad_norm": 3564.9010009765625,
+        "direct_projection_norm": 14.05081033706665,
+        "adapter_output_norm": 27.93502426147461
+      }
+    }
+  },
+  "checkpoint_sha256": {
+    "A": "1fde0dd7e0bd055fcfc56a75388f32daaccbb4dc41d5a30fc02c0e1f9fe817f5",
+    "B": "9dfd71bf0ecc820dc528f1be867a6963341b083a12fed7d69fa8fa5c4dad975b",
+    "C": "d7793c24057356278554c9b44f6507d17f3403d3cebdd519230e88430c43a769",
+    "D": "573309548b6b631dd8a0455bd9706ce2540a083ea1ab850b846813db987e1f44"
+  },
+  "external_paths": {
+    "outputs": "/disk2/janine/mardm_four_arm_contact_conditioning",
+    "logs": "/disk2/janine/mardm_four_arm_contact_conditioning/logs",
+    "quality_panels": "/disk2/janine/mardm_four_arm_contact_conditioning/results/quality"
+  },
+  "quality_metrics": {
+    "A_0000": {
+      "arm": "A",
+      "step": 0,
+      "seed": 58021,
+      "panel": "256 length-stratified test motions",
+      "cfg": 1.0,
+      "mar_iterations": 18,
+      "ddpm_steps": 50,
+      "values": {
+        "fid": 1.9825251932005727,
+        "diversity": 9.808834075927734,
+        "r_precision_top1": 0.3125,
+        "r_precision_top2": 0.4609375,
+        "r_precision_top3": 0.5625,
+        "matching_score": 4.401570796966553,
+        "multimodality": 0.0,
+        "clip_score": 0.5152348854389857
+      }
+    },
+    "A_2000": {
+      "arm": "A",
+      "step": 2000,
+      "seed": 58021,
+      "panel": "256 length-stratified test motions",
+      "cfg": 1.0,
+      "mar_iterations": 18,
+      "ddpm_steps": 50,
+      "values": {
+        "fid": 2.044208102460459,
+        "diversity": 9.898717880249023,
+        "r_precision_top1": 0.29296875,
+        "r_precision_top2": 0.44921875,
+        "r_precision_top3": 0.58203125,
+        "matching_score": 4.370868742465973,
+        "multimodality": 0.0,
+        "clip_score": 0.5034600538856466
+      }
+    },
+    "B_2000": {
+      "arm": "B",
+      "step": 2000,
+      "seed": 58021,
+      "panel": "256 length-stratified test motions",
+      "cfg": 1.0,
+      "mar_iterations": 18,
+      "ddpm_steps": 50,
+      "values": {
+        "fid": 2.7137000390988106,
+        "diversity": 9.948409080505371,
+        "r_precision_top1": 0.28515625,
+        "r_precision_top2": 0.42578125,
+        "r_precision_top3": 0.5703125,
+        "matching_score": 4.500630885362625,
+        "multimodality": 0.0,
+        "clip_score": 0.4935586543942918
+      }
+    },
+    "C_2000": {
+      "arm": "C",
+      "step": 2000,
+      "seed": 58021,
+      "panel": "256 length-stratified test motions",
+      "cfg": 1.0,
+      "mar_iterations": 18,
+      "ddpm_steps": 50,
+      "values": {
+        "fid": 28.524746993417807,
+        "diversity": 6.0002288818359375,
+        "r_precision_top1": 0.15625,
+        "r_precision_top2": 0.24609375,
+        "r_precision_top3": 0.32421875,
+        "matching_score": 7.016270697116852,
+        "multimodality": 0.0,
+        "clip_score": 0.2588760698126862
+      }
+    },
+    "D_2000": {
+      "arm": "D",
+      "step": 2000,
+      "seed": 58021,
+      "panel": "256 length-stratified test motions",
+      "cfg": 1.0,
+      "mar_iterations": 18,
+      "ddpm_steps": 50,
+      "values": {
+        "fid": 3.7907867521273886,
+        "diversity": 9.657064437866211,
+        "r_precision_top1": 0.30859375,
+        "r_precision_top2": 0.4296875,
+        "r_precision_top3": 0.53515625,
+        "matching_score": 4.7574814558029175,
+        "multimodality": 0.0,
+        "clip_score": 0.4910945927913417
+      }
+    }
+  },
+  "generated_panels": [
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/quality/arm_A_step_0000.npz",
+      "size_bytes": 20964295,
+      "sha256": "a9a30a2585ae03551ce139f4424686afc6fab945a69451cf0bbd9bac83a4c213"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/quality/arm_A_step_2000.npz",
+      "size_bytes": 20971062,
+      "sha256": "11f15d0a4e2f9a96cbd18e9cca846acb87927f3f06c876f4fd45bba1c1201666"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/quality/arm_B_step_2000.npz",
+      "size_bytes": 20973833,
+      "sha256": "9cc41ba3b24746833f99fff68b6376a01efcefaf39eebf058f95a69c41575571"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/quality/arm_C_step_2000.npz",
+      "size_bytes": 20912103,
+      "sha256": "d4f49ee3eab7c7f80d7a80f0dc1d2f48e6168c5bc281da9126dcbe87bb03b5e3"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/quality/arm_D_step_2000.npz",
+      "size_bytes": 20981536,
+      "sha256": "b64926c7b228d3a262b94a10ecd9f7fd84f01fccea5ef60dec5e946aa6e05242"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_0500/arm_A_world.npz",
+      "size_bytes": 6010628,
+      "sha256": "8a0378d403b454eae6c0dc56662cf06cc256caff555a60833e920689e005c708"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_0500/arm_B_world.npz",
+      "size_bytes": 6004148,
+      "sha256": "db2199b5ea4c7b848add59fb6e9ba51fe57e417f11282a331d6afe7ae470239c"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_0500/arm_C_world.npz",
+      "size_bytes": 5959675,
+      "sha256": "08c10334ed5c7972dd99e1277fd846f88db5a150510f9a2a885979144b80419a"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_0500/arm_D_world.npz",
+      "size_bytes": 6002660,
+      "sha256": "4de02fb2290f6319899d393e53c36188042bfb728c1b8d9445a22ad581c23cf2"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_1000/arm_A_world.npz",
+      "size_bytes": 6009321,
+      "sha256": "3feb8c49597d9cb3d712a37ce8afd31c4c4a237c4f3d937e80dab646a4b32277"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_1000/arm_B_world.npz",
+      "size_bytes": 6003863,
+      "sha256": "afb2e28f98ca781ff677c69d9412b0dbb37b499a356ffb37a0df5b631662d3df"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_1000/arm_C_world.npz",
+      "size_bytes": 5964877,
+      "sha256": "156d4974bb30d22f8600dbc545f9b5f1883575d0e9fa1af3ba9f5cfbbc6cb087"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_1000/arm_D_world.npz",
+      "size_bytes": 6011157,
+      "sha256": "a7228207b64814431e05b7658d0bb209adcf7d08af766530eae5e3b1baba9e4b"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_2000/arm_A_world.npz",
+      "size_bytes": 6008302,
+      "sha256": "9141b1181bc170cc5b8bc7952baf24f5715151795802e4bd4f7fb658bf7caf26"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_2000/arm_B_world.npz",
+      "size_bytes": 6009884,
+      "sha256": "73bae508bb0f56f4a4e74982f26053759d63487c58065565851617d3d9a0e50f"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_2000/arm_C_world.npz",
+      "size_bytes": 5969707,
+      "sha256": "7db2e3e97012f67a094fe2d53b981cf429d072c8dd91b5ea227ad241c3642dab"
+    },
+    {
+      "path": "/disk2/janine/mardm_four_arm_contact_conditioning/results/step_2000/arm_D_world.npz",
+      "size_bytes": 6012155,
+      "sha256": "11b903862bd7afb4a2ec61472040306e570308db5c243269282ea031f2beadf8"
+    }
+  ]
+}

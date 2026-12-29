@@ -29,4 +29,29 @@ Resume each arm from `arm_X/checkpoint_0500.pt` with `--steps 1000`, then from `
 
 All arms use the same seed, native source permutation and per-update dataset/forward seed. C and D use the same pair pool, pair sampling stream, shared timestep and noise. GPU IDs above were observed idle during preflight; recheck `nvidia-smi` before starting any run.
 
-See `REPORT.md` for the current milestone and `run.py` for exact training and calibration code.
+See `REPORT.md` for the final results and `run.py` for exact training and calibration code.
+
+## Evaluation
+
+The final matched panel and source-level summaries use these commands. Run each arm on a separate available GPU and keep outputs under the experiment directory.
+
+```sh
+CUDA_VISIBLE_DEVICES=0 "$P" research/four-arm-contact-conditioning/run.py diagnose --arm A --step 2000
+CUDA_VISIBLE_DEVICES=1 "$P" research/four-arm-contact-conditioning/run.py diagnose --arm B --step 2000
+CUDA_VISIBLE_DEVICES=2 "$P" research/four-arm-contact-conditioning/run.py diagnose --arm C --step 2000
+CUDA_VISIBLE_DEVICES=3 "$P" research/four-arm-contact-conditioning/run.py diagnose --arm D --step 2000
+CUDA_VISIBLE_DEVICES=0 "$P" research/four-arm-contact-conditioning/evaluate_controlled.py --arm A --step 2000
+CUDA_VISIBLE_DEVICES=1 "$P" research/four-arm-contact-conditioning/evaluate_controlled.py --arm B --step 2000
+CUDA_VISIBLE_DEVICES=2 "$P" research/four-arm-contact-conditioning/evaluate_controlled.py --arm C --step 2000
+CUDA_VISIBLE_DEVICES=3 "$P" research/four-arm-contact-conditioning/evaluate_controlled.py --arm D --step 2000
+
+CUDA_VISIBLE_DEVICES=0 "$P" research/four-arm-contact-conditioning/evaluate_quality.py --arm A --step 0
+CUDA_VISIBLE_DEVICES=0 "$P" research/four-arm-contact-conditioning/evaluate_quality.py --arm A --step 2000
+CUDA_VISIBLE_DEVICES=1 "$P" research/four-arm-contact-conditioning/evaluate_quality.py --arm B --step 2000
+CUDA_VISIBLE_DEVICES=2 "$P" research/four-arm-contact-conditioning/evaluate_quality.py --arm C --step 2000
+CUDA_VISIBLE_DEVICES=3 "$P" research/four-arm-contact-conditioning/evaluate_quality.py --arm D --step 2000
+"$P" research/four-arm-contact-conditioning/analyze_controlled.py --step 2000
+"$P" research/four-arm-contact-conditioning/analyze_quality_panel.py --step 2000
+```
+
+Quality metrics and captured arrays use one fixed seed, contact-prior plans, CFG 1, 18 MAR iterations, 50 diffusion steps and the 256-motion length-stratified test panel. `--capture-only` recreates the same quality motion panels without recomputing the metrics. Outputs are summarized in `results/training_summary.json`, `REPORT.md`, and the committed CSV and PNG files under `results/`.

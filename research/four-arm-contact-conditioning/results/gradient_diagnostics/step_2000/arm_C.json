@@ -1,0 +1,23 @@
+{
+  "arm": "C",
+  "step": 2000,
+  "device": "NVIDIA RTX A6000",
+  "native_vlb": -151952.515625,
+  "paired_loss": 0.006614793557673693,
+  "direct_native_grad_norm": 1993.066162109375,
+  "direct_paired_grad_norm": 0.0025570313446223736,
+  "direct_grad_norm_ratio_native_over_paired": 779445.3385567372,
+  "direct_gradient_cosine": -0.01259336993098259,
+  "all_trainable_native_grad_norm": 1993.066162109375,
+  "all_trainable_paired_grad_norm": 0.0025570313446223736,
+  "mar_native_grad_norm": 0.0,
+  "mar_paired_grad_norm": 0.0,
+  "paired_coefficient": 283229.2712121165,
+  "fixed_native_draw_seed": 2026972103,
+  "fixed_pair_indices": [
+    0,
+    1,
+    2,
+    3
+  ]
+}
