@@ -37,6 +37,18 @@ summaries for every case and sigma are in
 [`stage3_aggregate.csv`](results/stage3_aggregate.csv); all signed source rows
 are in [`stage3_motion_space_per_source.csv`](results/stage3_motion_space_per_source.csv).
 
+### Normalization correction rerun — authoritative Stage 4 results
+
+At original Stage 4/5 commit `96de98c`, the Stage 4 latent optimizer and gradient audit passed `ae.decode(z) * std + mean` into `physical_nll()`. That function already applies `decoded * std + mean`, so those two audits evaluated a second, unintended denormalization. The four affected call sites are fixed in the current branch; the main training implementation was already correct. The frozen AE, input panel, contact states, scales, optimizer, 100-step schedule and RNG conditions were retained. Old server CSVs were preserved under `/disk2/janine/physmard_ae_recovery/double_denorm_96de98c/`.
+
+The corrected oracle comparison now shows a **mixed** result. Relative to oracle clean reconstruction only, oracle clean reconstruction plus physical likelihood reduced the target STICK RMS speed and accumulated drift for all four injected-corruption families in both panels. Whole-body horizontal velocity RMSE, root-trajectory RMSE, root-relative joint-velocity RMSE and maximum outside-episode excursion all increased; source-bootstrap intervals for these changes are in [`stage4_oracle_bugfix_comparison.csv`](../first-principles-denoiser-recovery/results/stage4_oracle_bugfix_comparison.csv). The exact per-source paired differences and 95% intervals are also in [`stage4_oracle_paired.csv`](../first-principles-denoiser-recovery/results/stage4_oracle_paired.csv).
+
+For the archived panel, corrected B−A STICK RMS changes across foot drift / root drift / foot jitter / root jitter were −31.4 / −32.0 / −31.4 / −32.7 mm/s. Whole-body horizontal velocity RMSE increased by +12.2 / +13.3 / +13.8 / +13.0 mm/s. For the diagnostic panel the corresponding STICK changes were −25.4 / −26.0 / −25.8 / −25.7 mm/s and body-velocity changes were +10.6 / +10.9 / +11.1 / +10.7 mm/s. Thus the old conclusion that physics worsened both STICK error and body fidelity is **reversed for STICK error** and **retained for body fidelity**. The clean negative control also changed: STICK RMS fell, while body-velocity and root-trajectory errors rose.
+
+The previously reported diagnostic-panel oracle trajectory reversal is gone. Excluding clean controls, its mean target STICK RMS for `oracle_clean_proximity_full_physics` fell from 163.5 mm/s at step 0 to 45.5, 27.2, 16.3, 12.9, 12.0 and 11.9 mm/s at steps 10, 20, 40, 60, 80 and 100. Physical velocity NLL improved from −211.74 to −220.97 and full physical NLL from −788.46 to −803.80; these are batch-level values repeated across source rows and were not treated as independent source observations. Whole-body velocity RMSE rose from 36.9 to 49.4 mm/s. AIR foot speed remained near 1.93 m/s; SLIDE support speed changed from 0.206 to 0.201 m/s. The detailed stepwise means, source-bootstrap intervals, and all existing arms are in [`stage4_optimization_bugfix_comparison.csv`](../first-principles-denoiser-recovery/results/stage4_optimization_bugfix_comparison.csv); corrected trajectories are in [`stage4_archived_per_source.csv.gz`](results/stage4_archived_per_source.csv.gz) and [`stage4_diagnostic_per_source.csv.gz`](results/stage4_diagnostic_per_source.csv.gz).
+
+Corrected initial latent-gradient norms also changed substantially. Across the original four-source gradient panels, archived velocity-gradient mean norm rose from 3.30 to 40.15 and full physical-gradient norm from 3.32 to 41.34; diagnostic velocity rose from 6.49 to 65.35 and full physical from 6.62 to 163.24. Penetration gradients, previously zero in the selected outputs, are now nonzero. Corrected per-source values are in [`archived_gradient_attribution.csv`](results/archived_gradient_attribution.csv) and [`diagnostic_gradient_attribution.csv`](results/diagnostic_gradient_attribution.csv). The Stage 4 paired, optimization-trajectory, root/relative and temporal-locality plots were regenerated from corrected results. Server-side original/corrected trajectory and gradient hashes are recorded in [`normalization_bugfix_server_backup.sha256`](results/normalization_bugfix_server_backup.sha256).
+
 ### AE reconstruction floor and corruption propagation
 
 The archived and diagnostic panels remain separate. Median clean-reconstruction
@@ -90,7 +102,7 @@ source-bootstrap aggregate is
 plot [`ae_corruption_propagation.png`](results/ae_corruption_propagation.png)
 contrasts sustained drift with jitter.
 
-### Frozen latent optimization
+### Frozen latent optimization (original double-denormalized run; superseded above)
 
 The completed sweep uses 100 Adam steps at learning rate 0.01 from the
 encoded corrupted motion. All AE parameters remain frozen. Optimization was
@@ -178,7 +190,7 @@ must behave that way. The clean negative control also changed under
 physics-plus-proximity, so physical loss can modify an uncorrupted recording
 even with no injected error.
 
-### First-order gradient attribution
+### First-order gradient attribution (original double-denormalized run; superseded above)
 
 For four sources per panel, the initial physical gradients were separated
 into velocity, height, pitch, penetration, and full components. The latent
@@ -225,7 +237,7 @@ motion at the largest tested step. Smaller steps became roundoff dominated in
 float32. This validates local JVP use at that step only; it does not validate
 finite optimizer trajectories.
 
-### Decision
+### Original Stage 4 decision (superseded by normalization correction)
 
 1. **Does the AE preserve or redistribute corruption? — Directly demonstrated.**
    Sustained foot and root errors survive encode/decode at nearly their
