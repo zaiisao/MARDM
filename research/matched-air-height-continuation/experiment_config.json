@@ -1,0 +1,40 @@
+{
+  "experiment": "PhysMARD matched AIR-height continuation",
+  "base_commit": "b78a13702b8f6c723cc2b00ce8d32ba881ea336f",
+  "initial_checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "initial_checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "initial_global_update": 2000,
+  "final_global_update": 2100,
+  "additional_updates_per_arm": 100,
+  "arms": {
+    "P0": {"include_air_height": false},
+    "P1": {"include_air_height": true}
+  },
+  "shared": {
+    "c_pidm": 0.0003890523122530724,
+    "batch_size": 64,
+    "learning_rate": 0.00002,
+    "adamw_betas": [0.9, 0.99],
+    "weight_decay": 0.0,
+    "scheduler": "restored checkpoint; MultiStepLR milestone 50000, gamma 0.1",
+    "ema_decay": 0.999,
+    "gradient_clip_norm": 1.0,
+    "checkpoints": [2000, 2025, 2050, 2100],
+    "device_policy": "one available GPU, sequential arms; restore each from the same checkpoint"
+  },
+  "air_likelihood": {
+    "coordinate": "state-selected support pad height",
+    "state": "AIRBORNE",
+    "mean_from_frozen_observation_likelihood": true,
+    "sd_from_frozen_observation_likelihood": true,
+    "variance_scale": "sqrt(posterior_variance / c_pidm)",
+    "precision_multiplier": 1.0
+  },
+  "assets": {
+    "humanml3d": "/disk4/jaehoon/HumanML3D",
+    "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "posterior": "/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt",
+    "deployment_prior": "/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt"
+  },
+  "outputs": "/disk2/janine/mardm_matched_air_height_continuation"
+}

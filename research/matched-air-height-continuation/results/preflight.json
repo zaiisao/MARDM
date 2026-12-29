@@ -1,0 +1,85 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "initialization": {
+    "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+    "total_it": 2000,
+    "epoch": 6,
+    "offset": 5440,
+    "raw_sha256": "a9ded8272a7d84c19efc95343108a7d5789b2529e9ee7b1a088ff01a9f9944ac",
+    "ema_sha256": "fd71d06db027b78cbe417635c814ebed7e93e18385b512706e3a342e88c732e3",
+    "optimizer_parameter_state_count": 160,
+    "scheduler": {
+      "gamma": "0.1",
+      "base_lrs": "[2e-05]",
+      "last_epoch": "2000",
+      "verbose": "False",
+      "_step_count": "2001",
+      "_get_lr_called_within_step": "False",
+      "_last_lr": "[2e-05]"
+    },
+    "rng_cuda_devices": 4,
+    "optimizer_group": {
+      "lr": 2e-05,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "initial_lr": 2e-05
+    },
+    "air_height_mean_m": 0.12672114372253418,
+    "air_height_sd_m": 0.07805517315864563,
+    "asset_sha256": {
+      "ae": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "posterior": "d3ad55d42fc491ee0ae9a4147f49edbbece3b62d2ac681bb2c0266b59350b434",
+      "mean": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "std": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "train_split": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+      "val_split": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17"
+    }
+  },
+  "control_equivalence": {
+    "value_abs_error": 0.0,
+    "gradient_max_abs_error": 0.0
+  },
+  "air_residual": {
+    "gradient_at_mean": 0.0,
+    "below_mean_gradient": -2.4619991779327393,
+    "above_mean_gradient": 2.4619991779327393,
+    "non_air_and_invalid_gradient_max_abs": 0.0,
+    "masked_nll": 0.0,
+    "air_support_index": 1
+  },
+  "real_batch_identity": {
+    "batch_sha256": "e484c71c2881d1b6073b363f2929b9d92827d31433ce159056f85762b5aaa99a",
+    "indices_sha256": "4d1b04f234811849a6d412115da31f5e46c54dbf194476d1840cc13085421700",
+    "timesteps_equal": true,
+    "contact_states_equal": true,
+    "forward_rng_before_equal": true,
+    "forward_rng_after_equal": true,
+    "p1_minus_p0_abs_error_vs_air": 0.0,
+    "common_component_max_abs_error": 0.0,
+    "p0_finite": true,
+    "p1_finite": true,
+    "air_finite": true,
+    "p0_grad_norm": 27408.94140625,
+    "p1_grad_norm": 27409.49609375,
+    "air_grad_norm": 20.869556427001953,
+    "states_sha256": "7991f1c6c5a9e8cdd49aa0c29b4e7dc103570113b960f43aa57b755bb5586952",
+    "forward_rng_before_sha256": "890a3e5a7b387039ef1b939639d2c58fad863c64f0120a5930251b8882776ad7",
+    "forward_rng_after_sha256": "61dbdc19b38c290db8147ca6580dbb3b4f792b87715d880902ceec5508c33a88",
+    "same_initialization_generation_equal": true,
+    "initial_generated_world_sha256": "22cda5138673b72aa27f2f982ba68faf8dd44e35dcebb6a1580e2e19e04bdfd1"
+  },
+  "arms": {
+    "P0": "same raw and EMA, optimizer, scheduler, RNG, data position from P checkpoint",
+    "P1": "same checkpoint; include_air_height=True"
+  }
+}

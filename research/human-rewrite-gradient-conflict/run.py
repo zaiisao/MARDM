@@ -12,12 +12,12 @@ from utils.datasets import Text2MotionDataset
 from utils.motion_process import recover_from_ric
 from utils.train_utils import update_ema
 
-DATA=Path('/tmp/physmard-gradient-audit/data/HumanML3D')
-NORMALIZER=Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
+DATA=Path('/disk4/jaehoon/HumanML3D')
+NORMALIZER=DATA
 AE='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar'
 POST='/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt'
 PRIOR='/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt'
-STEPS=(100,500,1000,1500,2000)
+STEPS=(2025,2050,2100)
 PROMPTS=['a person walks forward','a person runs forward','a person walks in a circle',
          'a person stands and waves their arms','a person jumps in place',
          'a person dances and steps side to side','a person walks backwards',
@@ -35,6 +35,12 @@ def sha256_file(path):
     h=hashlib.sha256()
     with open(path,'rb') as f:
         for block in iter(lambda:f.read(8*1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+def rng_digest(device):
+    h=hashlib.sha256()
+    h.update(torch.get_rng_state().numpy().tobytes())
+    h.update(torch.cuda.get_rng_state(device).cpu().numpy().tobytes())
     return h.hexdigest()
 
 def digest_state(model):
@@ -108,7 +114,7 @@ def batch_at(ds,indices,random_seed,device):
     h.update(lengths.numpy().tobytes());h.update(json.dumps(captions).encode())
     return captions,motion.float().to(device),lengths.long().to(device),h.hexdigest()
 
-def objective(model,ae,post,batch,mean,std,c,random_seed):
+def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=False,diagnose_air_height=False):
     captions,motion,lens,_=batch;device=motion.device
     seed(random_seed)
     b,f=motion.shape[:2]
@@ -124,13 +130,19 @@ def objective(model,ae,post,batch,mean,std,c,random_seed):
             joints[:,:,[10,11]].transpose(1,2).reshape(2*b,f,3),
             lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
         geom=geom.reshape(b,12);states=states.reshape(b,2,f)
+    trace=dict(states_sha256=hashlib.sha256(states.cpu().numpy().tobytes()).hexdigest(),
+               geometry_sha256=hashlib.sha256(geom.cpu().numpy().tobytes()).hexdigest(),
+               forward_rng_before=rng_digest(device))
     recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,states,times,cond_vector=text)
+    trace['forward_rng_after']=rng_digest(device)
     r,_,l,d=pred.shape
     decoded=ae.decode(pred.reshape(r*b,l,d).transpose(1,2))
     variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=device,dtype=torch.float32))
     try:
         terms=physical_nll(decoded,lens.repeat(r),mean,std,geom.repeat(r,1),states.repeat(r,1,1),
-                           post.observation_likelihood,variance[times.reshape(-1)],c if c else .0001)
+                           post.observation_likelihood,variance[times.reshape(-1)],c if c else .0001,
+                           include_air_height=include_air_height,
+                           diagnose_air_height=diagnose_air_height)
     except Exception as exc:
         if FAILURE_CAPTURE_DIR is not None:
             torch.save(dict(error=repr(exc),predicted_clean_latents=pred.detach().cpu(),
@@ -138,7 +150,7 @@ def objective(model,ae,post,batch,mean,std,c,random_seed):
                 lengths=lens.detach().cpu(),geometry=geom.detach().cpu(),states=states.detach().cpu()),
                 FAILURE_CAPTURE_DIR/'failure_forward_tensors.pt')
         raise
-    return recon,terms,times
+    return recon,terms,times,trace
 
 def grad_audit(model,ae,post,ds,mean,std,c,step,device):
     params=[p for p in model.parameters() if p.requires_grad]
@@ -147,7 +159,7 @@ def grad_audit(model,ae,post,ds,mean,std,c,step,device):
     for j in range(4):
         ix=np.random.default_rng(8500+j).choice(len(ds),8,replace=False)
         batch=batch_at(ds,ix,9000+j,device)
-        recon,terms,times=objective(model,ae,post,batch,mean,std,c,19000+j)
+        recon,terms,times,_=objective(model,ae,post,batch,mean,std,c,19000+j)
         phys=sum(terms.values())
         rg=torch.autograd.grad(recon,params,retain_graph=True,allow_unused=True)
         pg=torch.autograd.grad(phys,params,allow_unused=True)
@@ -230,7 +242,14 @@ def main():
     ap.add_argument('--c',type=float,required=True);ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--init-checkpoint',type=Path);ap.add_argument('--resume',type=Path)
     ap.add_argument('--device',default='cuda:0');ap.add_argument('--batch-size',type=int,default=64)
+    ap.add_argument('--end-step',type=int,default=2100)
+    ap.add_argument('--include-air-height',action='store_true')
+    ap.add_argument('--skip-resume-eval',action='store_true')
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    if not a.resume or a.init_checkpoint:
+        raise ValueError('this controlled continuation requires --resume and forbids --init-checkpoint')
+    if a.c!=0.0003890523122530724 or a.batch_size!=64 or a.end_step!=2100:
+        raise ValueError('the matched experiment requires c_PIDM=0.0003890523122530724, batch_size=64, and end_step=2100')
     global FAILURE_CAPTURE_DIR
     FAILURE_CAPTURE_DIR=a.out
     if a.init_checkpoint and a.resume:raise ValueError('--init-checkpoint and --resume are mutually exclusive')
@@ -260,17 +279,23 @@ def main():
     source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip()
     config=dict(c_pidm=a.c,seed=3407,batch_size=a.batch_size,
         lr=2e-5,betas=[.9,.99],weight_decay=0.,warmup=0,ema=.999,clip_norm=1.0,
-        init_sha256=init_hash,train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
+        init_sha256=None,resume_checkpoint_sha256=sha256_file(a.resume),
+        train_size=len(train),val_size=len(val),ae=AE,posterior=POST,
         ae_sha256=sha256_file(AE),posterior_sha256=sha256_file(POST),prior_sha256=sha256_file(PRIOR),
         normalizer=str(NORMALIZER),mean_sha256=sha256_file(NORMALIZER/'Mean.npy'),
         std_sha256=sha256_file(NORMALIZER/'Std.npy'),initialization=init_info,
-        prior=PRIOR,device=str(device),steps=2000,checkpoint_steps=(0,)+STEPS,
+        prior=PRIOR,device=str(device),steps=a.end_step,checkpoint_steps=STEPS,
+        include_air_height=bool(a.include_air_height),
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
         source_commit=source_commit)
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
     order=None;epoch=0;offset=0;start=0;t0=time.time()
     if a.resume:
+        if sha256_file(a.resume)!='0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1':
+            raise RuntimeError('resume checkpoint SHA-256 does not match the prescribed update-2000 P checkpoint')
         ck=torch.load(a.resume,map_location='cpu',weights_only=False)
+        if int(ck['total_it'])!=2000 or int(ck['epoch'])!=6 or int(ck['offset'])!=5440:
+            raise RuntimeError(f'unexpected resume position: {ck["total_it"]}/{ck["epoch"]}/{ck["offset"]}')
         for module,key in ((model,'mardm'),(ema,'ema_mardm')):
             missing,unexpected=module.load_state_dict(ck[key],strict=False)
             assert not unexpected and all(n.startswith('clip_model.') for n in missing)
@@ -282,7 +307,7 @@ def main():
         order=np.random.default_rng(3407+epoch-1).permutation(len(train))
         del ck
         model.eval()
-        if not (a.out/f'metrics_{start:04d}.json').exists():
+        if not a.skip_resume_eval and not (a.out/f'metrics_{start:04d}.json').exists():
             samples=generate(model,ae,prior,mean,std,start,device,a.out)
             write_json(a.out/f'metrics_{start:04d}.json',samples)
         print(f'resumed from {start}',flush=True)
@@ -312,7 +337,9 @@ def main():
         raise SystemExit(128+signum)
     signal.signal(signal.SIGINT,save_interruption);signal.signal(signal.SIGTERM,save_interruption)
     with (a.out/'training.jsonl').open('a' if a.resume else 'w',buffering=1) as log:
-      for step in range(start+1,2001):
+      if start!=2000 or a.end_step-start!=100:
+        raise ValueError(f'this experiment is exactly 100 updates from global update 2000; got {start}->{a.end_step}')
+      for step in range(start+1,a.end_step+1):
         if order is None or offset+a.batch_size>len(train):
             order=np.random.default_rng(3407+epoch).permutation(len(train));epoch+=1;offset=0
         offset_before=offset
@@ -322,7 +349,8 @@ def main():
         for group in opt.param_groups:group['lr']=2e-5
         opt.zero_grad(set_to_none=True)
         try:
-            recon,terms,times=objective(model,ae,post,batch,mean,std,a.c,200000+step)
+            recon,terms,times,trace=objective(model,ae,post,batch,mean,std,a.c,200000+step,
+                include_air_height=a.include_air_height,diagnose_air_height=True)
         except Exception as exc:
             finite=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())]
             fail_ckpt=a.out/f'failure_before_update_{step:04d}.pt'
@@ -335,7 +363,8 @@ def main():
                 timestep_values_if_available='captured in failure_forward_tensors.pt',
                 nonfinite_parameter_names=finite,recovery_checkpoint=str(fail_ckpt)))
             raise
-        phys=sum(terms.values());loss=recon+phys if a.c else recon
+        phys=sum(v for k,v in terms.items() if k!='air_height' or a.include_air_height)
+        loss=recon+phys if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
         loss.backward()
         bad_gradients=finite_gradient_summary(model) if step>=470 else []
@@ -357,8 +386,10 @@ def main():
         log.write(json.dumps(dict(step=step,reconstruction=float(recon.detach()),
             physical=float(phys.detach()),components={k:float(v.detach()) for k,v in terms.items()},
             preclip_grad_norm=float(preclip_grad_norm.detach()),clipping_activated=clipping_activated,
-            data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
+            objective=float(loss.detach()),data_sha256=batch[3],indices_sha256=hashlib.sha256(ix.tobytes()).hexdigest(),
             timestep_sha256=hashlib.sha256(times.cpu().numpy().tobytes()).hexdigest(),
+            **trace,
+            air_height=float(terms['air_height'].detach()),include_air_height=bool(a.include_air_height),
             elapsed=time.time()-t0))+'\n')
         if step%50==0:print(f'c={a.c} step={step} elapsed={time.time()-t0:.1f}',flush=True)
         if step in STEPS:

@@ -31,6 +31,8 @@ def physical_nll(
     observation_likelihood: ObservationLikelihood,
     posterior_variance,
     c_pidm,
+    include_air_height=False,
+    diagnose_air_height=False,
 ):
     batch, frames, _ = decoded.shape
 
@@ -91,6 +93,22 @@ def physical_nll(
         support[..., 1], height_sd, valid & grounded, variance_scale
     )
 
+    air_height_nll = None
+    if include_air_height or diagnose_air_height:
+        air_height_mean = torch.as_tensor(
+            scales["air_height_mean"], device=decoded.device
+        ).detach()
+        air_height_sd = torch.as_tensor(
+            scales["air_height_sd"], device=decoded.device
+        ).detach()
+        airborne = states == FootState.AIRBORNE
+        air_height_nll = gaussian_nll(
+            support[..., 1] - air_height_mean,
+            air_height_sd,
+            valid & airborne,
+            variance_scale,
+        )
+
     # Flat-foot pitch
     pitch_nll = gaussian_nll(
         pitch - flat_pitch, pitch_sd, valid & flat, variance_scale
@@ -119,9 +137,12 @@ def physical_nll(
         velocity, speed_sd, (valid_edges & sticking)[..., None], variance_scale
     )
 
-    return {
+    result = {
         "height": height_nll,
         "pitch": pitch_nll,
         "velocity": velocity_nll,
         "penetration": penetration_nll,
     }
+    if air_height_nll is not None:
+        result["air_height"] = air_height_nll
+    return result
