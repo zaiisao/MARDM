@@ -222,13 +222,7 @@ def summarize_groups(rows, all_plan_ids):
             rec={"comparison":f"{bb}-{aa}","step":step,"family":family,"readout":readout,"level":level,"scope":scope,"foot":foot,"metric":metric,
                  "paired_seeds":len(common),"reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
                  "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
-            primary=(metric in {"accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
-                                "marginal_nll","mean_horizontal_support_or_ankle_speed_m_s","mean_height_m",
-                                "grounded_edge_fraction","above_tolerance_edge_fraction","penetrating_edge_fraction",
-                                "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
-                                "mean_penetration_m",
-                                "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s"})
-            if len(d)>1 and primary:
+            if len(d)>1:
                 sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
             comparisons.append(rec)
     # Preserve plan-level paired estimates too; repeated plans remain clustered
