@@ -1,0 +1,68 @@
+{
+  "experiment": "PhysMARD frozen native velocity-counterbalance diagnostic",
+  "mode": "frozen checkpoint diagnostic; no training and no persistent parameter updates",
+  "base_branch": "origin/research/matched-air-height-continuation",
+  "base_commit": "14bfc99",
+  "checkpoint": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+    "sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+    "global_update": 2000,
+    "epoch": 6,
+    "offset": 5440,
+    "weights": "raw mardm",
+    "manifest": "research/prescribed-contact-physics-comparison/checkpoint_manifest.json"
+  },
+  "native_path": {
+    "entry_source": "research/human-rewrite-gradient-conflict/run.py",
+    "model": "MARDM-DDPM-XL, direct contact conditioning, direct x-start prediction",
+    "objective": "native VLB masked-token objective and native masked-token prediction assembly",
+    "batch_size": 64,
+    "replicates": [
+      {"replicate": 0, "split": "train", "stream_offset": 5440},
+      {"replicate": 1, "split": "train", "stream_offset": 5504},
+      {"replicate": 2, "split": "train", "stream_offset": 5568},
+      {"replicate": 3, "split": "val", "independent_holdout": true}
+    ],
+    "diffusion_training_indices": [0, 1, 12, 24, 40, 49, "mixed native timestep"],
+    "matched_rng": "Reset the same per-replicate forward seed before every timestep; this preserves MAR mask, dropout, and Gaussian draws when compatible. Contact states and geometry are sampled once per source batch.",
+    "physical_reduction": "Sum eligible block likelihoods and divide by repeated diffusion batch dimension, matching physical_nll."
+  },
+  "objective_definitions": {
+    "R": "VLB reconstruction",
+    "N": "R + grounded height + flat pitch + penetration + calibrated AIR height",
+    "S": "existing STICK horizontal velocity term alone",
+    "B": "R + all existing P1 physical terms (height, pitch, penetration, STICK velocity, calibrated AIR height)",
+    "C1": "B + signed correlated Gaussian paired AIR and SLIDE velocity residuals, rho=0.25",
+    "C1_rho1": "B + independent signed Gaussian paired AIR and SLIDE residual control, rho=1",
+    "C2": "B + direction-independent two-feature amplitude likelihood for paired AIR and SLIDE blocks"
+  },
+  "paired_error_scale": {
+    "tau": "loaded frozen observation likelihood stick_speed_sd",
+    "expected_m_s": 0.0326435044,
+    "variance_scale": "sqrt(clipped posterior variance / c_PIDM)",
+    "c_PIDM": 0.0003890523122530724,
+    "sd_ratios": [1, 2, 4, 8],
+    "blocks": "persistent exact-state edges, per foot and state, sequential non-overlapping blocks of at most 8; retain singleton blocks"
+  },
+  "frozen_assets": {
+    "ae": {"path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar", "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"},
+    "contact_posterior": {"path": "/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt", "sha256": "d3ad55d42fc491ee0ae9a4147f49edbbece3b62d2ac681bb2c0266b59350b434"},
+    "mean": {"path": "/disk4/jaehoon/HumanML3D/Mean.npy", "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c"},
+    "std": {"path": "/disk4/jaehoon/HumanML3D/Std.npy", "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"},
+    "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+    "val_split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+    "air_height_mean_m": 0.12672114372253418,
+    "air_height_sd_m": 0.07805517315864563,
+    "stick_speed_sd_m_s": 0.032643504440784454
+  },
+  "optimizer_replay": {
+    "optimizer": "checkpoint AdamW moments and exact parameter groups restored for every disposable replay",
+    "lr": 0.00002,
+    "betas": [0.9, 0.99],
+    "weight_decay": 0.0,
+    "global_clip_norm": 1.0,
+    "candidate_scale": "Apply the added-likelihood gradient multiplier 1/r^2 for SD ratio r, then clip the combined objective once.",
+    "restore_check": "Restore raw model values and optimizer state after each hypothetical update and assert exact weight equality."
+  },
+  "generation_policy": "No full generation sweep, no inference changes, no training, no permanent checkpoint writes."
+}

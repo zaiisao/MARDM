@@ -1,0 +1,678 @@
+"""Frozen native-path velocity-counterbalance diagnostic; never steps training state."""
+import argparse, copy, csv, hashlib, json, math, random, sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "research/human-rewrite-gradient-conflict"))
+import run as training
+from models.AE import AE_models
+from models.MARDM import MARDM_models
+from models.foot_contact import ContactModel
+from models.foot_contact.geometry import foot_measurements, horizontal_support_velocities, support_indices
+from utils.motion_process import recover_from_ric
+
+CKPT = Path("/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt")
+EXPECTED = "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+CPIDM = 0.0003890523122530724
+TIMES = (0, 1, 12, 24, 40, 49, -1)
+SEED_BASE = 731904
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def digest_params(model):
+    h = hashlib.sha256()
+    for name, p in model.named_parameters():
+        h.update(name.encode()); h.update(p.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+def finite_json(x):
+    if isinstance(x, float) and not math.isfinite(x): return None
+    if isinstance(x, dict): return {k: finite_json(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [finite_json(v) for v in x]
+    if isinstance(x, np.generic): return finite_json(x.item())
+    return x
+
+
+def candidate_blocks(x, y, states, lengths, foot_indices=None):
+    """Block support velocities by foot and exact persistent AIR/SLIDE state."""
+    # x,y: [batch,foot,edge,2], states [batch,foot,frame]
+    blocks = []
+    bsz, feet, edges, _ = x.shape
+    for bi in range(bsz):
+        edge_n = max(0, int(lengths[bi]) - 1)
+        for fi in range(feet):
+            st = states[bi, fi]
+            for state in (0, 1, 2, 3, 4, 5, 6):
+                valid = (st[:-1] == state) & (st[1:] == state)
+                valid = valid[:edge_n].detach().cpu().numpy().astype(bool)
+                ids = np.flatnonzero(valid)
+                if not len(ids): continue
+                # Split exact state into contiguous episodes, then non-overlapping 8-edge blocks.
+                cuts = np.flatnonzero(np.diff(ids) != 1) + 1
+                for episode in np.split(ids, cuts):
+                    for lo in range(0, len(episode), 8):
+                        chunk = episode[lo:lo + 8]
+                        idx = torch.as_tensor(chunk, device=x.device, dtype=torch.long)
+                        blocks.append((bi, fi, state, idx, x[bi, fi].index_select(0, idx),
+                                       y[bi, fi].index_select(0, idx)))
+    return blocks
+
+
+def q_inner(x, y, rho):
+    n = x.shape[0]
+    xm, ym = x.mean(0), y.mean(0)
+    return n * (xm * ym).sum() + rho * ((x - xm) * (y - ym)).sum()
+
+
+def signed_block(x, y, tau, rho=.25):
+    n = x.shape[0]
+    e = x - y
+    em = e.mean(0)
+    quad = n * em.square().sum() + rho * (e - em).square().sum()
+    nll = quad / (2 * tau * tau) + n * math.log(2 * math.pi * tau * tau) - (n - 1) * math.log(rho)
+    return nll
+
+
+def amplitude_features(x):
+    n = x.shape[0]
+    coherent = torch.linalg.vector_norm(x.sum(0) / math.sqrt(n))
+    variation = torch.linalg.vector_norm(x - x.mean(0))
+    return torch.stack((coherent, variation))
+
+
+def amplitude_block(x, y, tau):
+    fx, fy = amplitude_features(x), amplitude_features(y)
+    nll = (fx - fy).square().sum() / (2 * tau * tau) + math.log(2 * math.pi * tau * tau)
+    if x.shape[0] == 1: nll = nll - .5 * math.log(2 * math.pi * tau * tau)
+    return nll
+
+
+def block_scalars(x, y, tau, rho):
+    # Scale derivatives and optimum scales for movement-direction diagnostics.
+    n = len(x); xm = x.mean(0); ym = y.mean(0)
+    e = x - y; em = e.mean(0)
+    qx = n * (em * xm).sum() + rho * ((e - em) * (x - xm)).sum()
+    d1 = qx / (tau * tau)
+    den1 = q_inner(x, x, rho)
+    a1 = q_inner(x, y, rho) / den1 if float(den1.detach()) > 1e-18 else None
+    fx, fy = amplitude_features(x), amplitude_features(y)
+    d2 = ((fx - fy) * fx).sum() / (tau * tau)
+    den2 = fx.square().sum()
+    a2 = (fx * fy).sum() / den2 if float(den2.detach()) > 1e-18 else None
+    return float(d1.detach()), float(d2.detach()), (float(a1.detach()) if a1 is not None else None), (float(a2.detach()) if a2 is not None else None)
+
+
+def block_scalars_np(x, y, tau, rho):
+    n=len(x); xm=x.mean(0); ym=y.mean(0); e=x-y; em=e.mean(0)
+    qx=n*np.dot(em,xm)+rho*np.sum((e-em)*(x-xm))
+    qxx=n*np.dot(xm,xm)+rho*np.sum((x-xm)*(x-xm))
+    qxy=n*np.dot(xm,ym)+rho*np.sum((x-xm)*(y-ym))
+    d1=qx/(tau*tau); a1=qxy/qxx if qxx>1e-18 else None
+    def feat(z): return np.asarray([np.linalg.norm(z.sum(0)/math.sqrt(n)),np.linalg.norm(z-z.mean(0))])
+    fx,fy=feat(x),feat(y); q2=np.dot(fx-fy,fx)/(tau*tau); den2=np.dot(fx,fx)
+    a2=np.dot(fx,fy)/den2 if den2>1e-18 else None
+    return float(d1),float(q2),(None if a1 is None else float(a1)),(None if a2 is None else float(a2))
+
+
+def best_lag_summary(x, y, states, lengths, state):
+    """Speed-profile lag estimate on persistent exact-state episodes (positive = prediction delayed)."""
+    b, feet, edges, _ = x.shape
+    lags=[]
+    for bi in range(b):
+        n=max(0,int(lengths[bi])-1)
+        for fi in range(feet):
+            active=((states[bi,fi,:-1]==state)&(states[bi,fi,1:]==state))[:n].detach().cpu().numpy()
+            ids=np.flatnonzero(active)
+            if not len(ids): continue
+            for ep in np.split(ids,np.flatnonzero(np.diff(ids)!=1)+1):
+                if len(ep)<5: continue
+                ix=torch.as_tensor(ep,device=x.device,dtype=torch.long)
+                a=x[bi,fi].index_select(0,ix).norm(dim=-1); ref=y[bi,fi].index_select(0,ix).norm(dim=-1)
+                scores=[]
+                for lag in range(-4,5):
+                    if lag>=0: aa,rr=a[lag:],ref[:len(ref)-lag] if lag else ref
+                    else: aa,rr=a[:len(a)+lag],ref[-lag:]
+                    if len(aa)<3: continue
+                    score=float((aa-rr).square().mean())
+                    scores.append((score,lag))
+                if scores: lags.append(min(scores)[1])
+    if not lags: return None,0
+    return float(np.median(lags)),len(lags)
+
+
+def verify_math(device, tau):
+    # Analytic closed form vs explicit Gaussian, analytical gradient vs autograd/FD.
+    x = torch.tensor([[.1, -.2], [.3, .1], [-.1, .2], [.2, -.1]], device=device, dtype=torch.float64, requires_grad=True)
+    y = torch.tensor([[.2, -.1], [.25, .2], [-.15, .1], [.1, -.2]], device=device, dtype=torch.float64)
+    rho, sd = .25, float(tau)
+    e = x - y; em = e.mean(0); n = len(x)
+    closed = n * em.square().sum() + rho * (e - em).square().sum()
+    closed = closed / (2 * sd * sd) + n * math.log(2 * math.pi * sd * sd) - (n - 1) * math.log(rho)
+    q = torch.eye(n, device=device, dtype=x.dtype) / rho + (1 - 1 / rho) * torch.ones((n, n), device=device, dtype=x.dtype) / n
+    cov = sd * sd * q
+    explicit = sum(torch.distributions.MultivariateNormal(x[:, d], covariance_matrix=cov).log_prob(y[:, d]) * -1 for d in range(2))
+    g = torch.autograd.grad(closed, x)[0]
+    analytical = (em[None, :] + rho * (e - em)) / (sd * sd)
+    eps = 1e-6
+    fd = torch.zeros_like(x)
+    with torch.no_grad():
+        for i in range(n):
+            for d in range(2):
+                xp=x.detach().clone(); xm=x.detach().clone(); xp[i,d]+=eps; xm[i,d]-=eps
+                fd[i,d]=(signed_block(xp,y,sd,rho)-signed_block(xm,y,sd,rho))/(2*eps)
+    xa = x.detach().clone().requires_grad_(True)
+    la = amplitude_block(xa,y,sd)
+    ga = torch.autograd.grad(la,xa)[0]
+    fda = torch.zeros_like(xa)
+    with torch.no_grad():
+        for i in range(n):
+            for d in range(2):
+                xp=xa.detach().clone(); xm=xa.detach().clone(); xp[i,d]+=eps; xm[i,d]-=eps
+                fda[i,d]=(amplitude_block(xp,y,sd)-amplitude_block(xm,y,sd))/(2*eps)
+    zero = torch.zeros((4,2), device=device, requires_grad=True)
+    stationary = amplitude_block(zero, torch.zeros_like(zero), sd)
+    gz = torch.autograd.grad(stationary, zero)[0]
+    reverse_c1 = float(signed_block(-x.detach(), x.detach(), sd, rho))
+    reverse_c2 = float(amplitude_block(-x.detach(), x.detach(), sd))
+    match1=float(signed_block(y,y,sd,rho));match1_perturbed=float(signed_block(y+.01,y,sd,rho))
+    match2=float(amplitude_block(y,y,sd));match2_perturbed=float(amplitude_block(y+.01,y,sd))
+    moving_x=torch.full((4,2),.01,device=device,dtype=torch.float64,requires_grad=True)
+    moving_y=torch.full((4,2),.03,device=device,dtype=torch.float64)
+    moving_c1=signed_block(moving_x,moving_y,sd,rho); moving_c2=amplitude_block(moving_x,moving_y,sd)
+    dm1=torch.autograd.grad(moving_c1,moving_x,retain_graph=True)[0]; dm2=torch.autograd.grad(moving_c2,moving_x)[0]
+    stationary_x=torch.zeros((4,2),device=device,dtype=torch.float64,requires_grad=True)
+    stationary_y=torch.zeros_like(stationary_x)
+    ds1=torch.autograd.grad(signed_block(stationary_x,stationary_y,sd,rho),stationary_x,retain_graph=True)[0]
+    ds2=torch.autograd.grad(amplitude_block(stationary_x,stationary_y,sd),stationary_x)[0]
+    shape_states=torch.tensor([[0,0,1,2,2,4,6]],device=device).reshape(1,1,-1).expand(1,2,-1)
+    xx=torch.arange(6*2*2,dtype=torch.float32,device=device).reshape(1,2,6,2)
+    yy=torch.zeros_like(xx)
+    check_blocks=candidate_blocks(xx,yy,shape_states,torch.tensor([5],device=device))
+    state_edge_pairs=sorted((q[1],q[2],q[3].tolist()) for q in check_blocks)
+    results = {
+        "C1_explicit_gaussian_abs_error": float((closed-explicit).abs()),
+        "C1_analytical_gradient_max_abs_error": float((g-analytical).abs().max()),
+        "C1_finite_difference_max_abs_error": float((g-fd).abs().max()),
+        "C2_finite_difference_max_abs_error": float((ga-fda).abs().max()),
+        "C2_zero_stationary_gradient_norm": float(gz.norm()),
+        "C1_reversed_direction_nll": reverse_c1,
+        "C2_reversed_direction_nll": reverse_c2,
+        "C1_matched_is_residual_minimum": bool(match1<=match1_perturbed),
+        "C2_matched_is_residual_minimum": bool(match2<=match2_perturbed),
+        "C2_zero_movement_nonzero_reference_gradient_norm": float(torch.autograd.grad(
+            amplitude_block(zero, x.detach(), sd), zero)[0].norm()),
+        "C1_slow_moving_prediction_scale_derivative": float(block_scalars(moving_x,moving_y,sd,rho)[0]),
+        "C2_slow_moving_prediction_scale_derivative": float(block_scalars(moving_x,moving_y,sd,rho)[1]),
+        "C1_stationary_reference_gradient_norm": float(ds1.norm()),
+        "C2_stationary_reference_gradient_norm": float(ds2.norm()),
+        "persistent_block_state_edges_respecting_length": state_edge_pairs,
+        "left_right_swap_invariant": bool(torch.allclose(signed_block(x.detach().flip(0),y.flip(0),sd,rho),signed_block(x.detach(),y,sd,rho))),
+        "stationary_reference_C1_scale_derivative": block_scalars(zero.detach()+1e-5, torch.zeros_like(zero), sd, rho)[0],
+    }
+    if results["C1_explicit_gaussian_abs_error"] > 1e-7 or results["C1_analytical_gradient_max_abs_error"] > 1e-8 or results["C1_finite_difference_max_abs_error"] > 2e-6 or results["C2_finite_difference_max_abs_error"] > 2e-6 or results["C1_slow_moving_prediction_scale_derivative"]>=0 or results["C2_slow_moving_prediction_scale_derivative"]>=0 or results["C1_stationary_reference_gradient_norm"]!=0 or results["C2_stationary_reference_gradient_norm"]!=0:
+        raise RuntimeError(f"candidate numerical verification failed: {results}")
+    return finite_json(results)
+
+
+def support_velocities(decoded, lengths, mean, std, geometry):
+    world = recover_from_ric(decoded.float()*std+mean, 22)
+    points = support_points_from_world(world, lengths, geometry)
+    return points, horizontal_support_velocities(points), None
+
+
+def support_points_from_world(world, lengths, geometry):
+    b, frames = world.shape[:2]
+    valid = torch.arange(frames, device=world.device)[None] < torch.as_tensor(lengths, device=world.device)[:,None]
+    valid = valid[:,None].expand(-1,2,-1)
+    ankle = world[:,:, [7,8]].transpose(1,2)
+    toe = world[:,:, [10,11]].transpose(1,2)
+    ankle = torch.where(valid[...,None], ankle, torch.zeros_like(ankle))
+    unit = torch.zeros_like(ankle); unit[...,0] = 1
+    toe = torch.where(valid[...,None], toe, ankle+unit)
+    points,_,_ = foot_measurements(ankle.reshape(b*2,frames,3),toe.reshape(b*2,frames,3),geometry.reshape(b*2,6))
+    points = points.reshape(b,2,frames,3,3)
+    return points
+
+
+def selected_velocity(points, states):
+    vel = horizontal_support_velocities(points)
+    ids = support_indices(states[...,1:])
+    return vel.gather(3, ids[...,None,None].expand(-1,-1,-1,1,2)).squeeze(3)
+
+
+def build_world_motion(decoded, lengths, mean, std):
+    world = recover_from_ric(decoded.float()*std+mean, 22)
+    return world
+
+
+def motion_metrics(world, states, lengths, geometry):
+    b, frames = world.shape[:2]
+    valid = torch.arange(frames,device=world.device)[None] < torch.as_tensor(lengths,device=world.device)[:,None]
+    root = world[:,:,0][:,:,[0,2]]
+    rootv = (root[:,1:]-root[:,:-1])*20
+    jointv = (world[:,1:]-world[:,:-1])*20
+    edgevalid = valid[:,:-1]&valid[:,1:]
+    rrel = world[:,:,1:]-world[:,:,:1]
+    rrelv = (rrel[:,1:]-rrel[:,:-1])*20
+    jvalid = edgevalid[:,1:] & edgevalid[:,:-1]
+    jitter = (jointv[:,1:]-jointv[:,:-1]).norm(dim=-1).mean(-1)
+    per_source_travel=(rootv.norm(dim=-1)/20*edgevalid).sum(-1)
+    rrel_rom=[]
+    for bi in range(b):
+        vals=rrel[bi,:max(1,int(lengths[bi]))]
+        rrel_rom.append((torch.quantile(vals,.95,dim=0)-torch.quantile(vals,.05,dim=0)).norm(dim=-1).mean())
+    from utils.motion_process import t2m_kinematic_chain
+    bone_edges=[(chain[j],chain[j+1]) for chain in t2m_kinematic_chain for j in range(len(chain)-1)]
+    bone_lengths=torch.stack([torch.linalg.vector_norm(world[:,:,a]-world[:,:,c],dim=-1) for a,c in bone_edges],dim=-1)
+    bone_error=[]
+    for bi in range(b):
+        vals=bone_lengths[bi,:max(1,int(lengths[bi]))]
+        bone_error.append((vals-vals.mean(0,keepdim=True)).abs().mean())
+    out = {"root_speed_m_s":float((rootv.norm(dim=-1)*edgevalid).sum()/edgevalid.sum().clamp_min(1)),
+           "root_travel_m_per_motion":float(per_source_travel.mean()),
+           "root_relative_joint_rom_m":float(torch.stack(rrel_rom).mean()),
+           "bone_length_temporal_deviation_m":float(torch.stack(bone_error).mean()),
+           "joint_speed_m_s":float((jointv.norm(dim=-1).mean(-1)*edgevalid).sum()/edgevalid.sum().clamp_min(1)),
+           "root_relative_joint_speed_m_s":float((rrelv[:,:,1:].norm(dim=-1).mean(-1)*edgevalid).sum()/edgevalid.sum().clamp_min(1)),
+           "whole_body_speed_m_s":float((jointv.norm(dim=-1).mean(-1)*edgevalid).sum()/edgevalid.sum().clamp_min(1)),
+           "jitter_velocity_difference_m_s2":float((jitter*jvalid).sum()/jvalid.sum().clamp_min(1))}
+    if states is not None:
+        pv = selected_velocity_from_world(world, lengths, states, geometry)
+        points = support_points_from_world(world,lengths,geometry)
+        penetration=(-points[...,1].amin(dim=-1)).relu()
+        support_ids = support_indices(states[...,1:])
+        selected_points = points[:,:,1:].gather(3,support_ids[...,None,None].expand(-1,-1,-1,1,3)).squeeze(3)
+        previous_points = points[:,:,:-1].gather(3,support_ids[...,None,None].expand(-1,-1,-1,1,3)).squeeze(3)
+        vertical_speed = (selected_points[...,1]-previous_points[...,1]).abs()*20
+        s0,s1=states[...,:-1],states[...,1:]
+        pers=(s0==s1)
+        validfoot=edgevalid[:,None].expand(-1,2,-1)
+        for label,mask in (("STICK",((s1==1)|(s1==3)|(s1==5))&pers&validfoot),("SLIDE",((s1==2)|(s1==4)|(s1==6))&pers&validfoot),("AIR",(s1==0)&pers&validfoot)):
+            out[label.lower()+"_horizontal_speed_m_s"]=float(pv.norm(dim=-1)[mask].mean()) if mask.any() else None
+            out[label.lower()+"_vertical_speed_m_s"]=float(vertical_speed[mask].mean()) if mask.any() else None
+            per_motion=(pv.norm(dim=-1)/20*mask).sum((1,2))
+            out[label.lower()+"_support_displacement_m_per_motion"]=float(per_motion.mean())
+            out[label.lower()+"_penetration_fraction"]=float((penetration[:, :, :-1][mask]>0).float().mean()) if mask.any() else None
+            if label=="AIR":
+                clearance=points[:,:,1:].amin(dim=-2)[...,1]
+                out["air_minimum_whole_foot_clearance_m"]=float(clearance[mask].mean()) if mask.any() else None
+    return finite_json(out)
+
+
+def selected_velocity_from_world(world, lengths, states, geometry):
+    return selected_velocity(support_points_from_world(world,lengths,geometry),states)
+
+
+def grad_tuple(loss, params, retain=True):
+    raw=torch.autograd.grad(loss, params, retain_graph=retain, allow_unused=True)
+    # Store gradients on host memory so the retained native forward graph fits on one A6000.
+    return tuple(None if g is None else g.detach().cpu() for g in raw)
+
+
+def flatten_grads(gs, params):
+    return torch.cat([(torch.zeros(p.numel(),dtype=p.dtype,device="cpu") if g is None else g.reshape(-1)) for p,g in zip(params,gs)])
+
+
+def scaled_gradient(base, extra, params, scale):
+    out=[]
+    for p,a,z in zip(params,base,extra):
+        if a is None and z is None: out.append(None); continue
+        aa=torch.zeros(p.shape,dtype=p.dtype) if a is None else a
+        zz=torch.zeros(p.shape,dtype=p.dtype) if z is None else z
+        out.append(aa+scale*zz)
+    return tuple(out)
+
+
+def gradient_difference(total, base, params):
+    out=[]
+    for p,a,z in zip(params,total,base):
+        if a is None and z is None: out.append(None); continue
+        aa=torch.zeros(p.shape,dtype=p.dtype) if a is None else a
+        zz=torch.zeros(p.shape,dtype=p.dtype) if z is None else z
+        out.append(aa-zz)
+    return tuple(out)
+
+
+def norm(gs):
+    return float(torch.sqrt(sum((g.detach().square().sum() for g in gs if g is not None), torch.zeros((),device=next((g.device for g in gs if g is not None),"cpu")))))
+
+
+def cosine(a,b):
+    a=a.detach().to(dtype=torch.float64); b=b.detach().to(dtype=torch.float64)
+    den=a.norm()*b.norm()
+    return max(-1.0,min(1.0,float(torch.dot(a,b)/den))) if float(den)>0 else None
+
+
+def group_rows(model, params, gradients, base_gradient):
+    names=[n for n,p in model.named_parameters() if p.requires_grad]
+    definitions={"physical_contact_embedding":lambda n:"physical_embed" in n,
+                 "diffusion_mlp":lambda n:n.startswith("DiffMLPs") and "physical_embed" not in n,
+                 "mar_transformer":lambda n:n.startswith("MARTransformer"),
+                 "output_layers":lambda n:any(k in n.lower() for k in ("final_layer","output_layer","out_proj")),
+                 "other_shared":lambda n:not ("physical_embed" in n or n.startswith("DiffMLPs") or n.startswith("MARTransformer"))}
+    rows={}
+    for group,fn in definitions.items():
+        ids=[i for i,n in enumerate(names) if fn(n)]
+        a=torch.cat([(torch.zeros(params[i].numel(),dtype=params[i].dtype) if gradients[i] is None else gradients[i].reshape(-1)) for i in ids]) if ids else torch.zeros(0)
+        b=torch.cat([(torch.zeros(params[i].numel(),dtype=params[i].dtype) if base_gradient[i] is None else base_gradient[i].reshape(-1)) for i in ids]) if ids else torch.zeros(0)
+        rows[group]={"grad_norm":float(a.norm()),"relative_norm_vs_B":float(a.norm()/b.norm()) if b.norm()>0 else None,"cosine_with_B":cosine(a,b)}
+    return rows
+
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed")
+    args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
+    device=torch.device(args.device)
+    if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
+    torch.cuda.set_device(device);torch.set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
+    if sha(CKPT)!=EXPECTED: raise RuntimeError("update-2000 physics checkpoint hash mismatch")
+    ck=torch.load(str(CKPT),map_location="cpu",weights_only=False,mmap=True)
+    if (int(ck["total_it"]),int(ck["epoch"]),int(ck["offset"]))!=(2000,6,5440): raise RuntimeError("unexpected checkpoint update/data position")
+    mean_np=np.load(training.NORMALIZER/"Mean.npy").astype("float32"); std_np=np.load(training.NORMALIZER/"Std.npy").astype("float32")
+    mean=torch.as_tensor(mean_np,device=device); std=torch.as_tensor(std_np,device=device)
+    ae=AE_models["AE_Model"](input_width=67);ae.load_state_dict(torch.load(training.AE,map_location="cpu",weights_only=False)["ae"],strict=True);ae.to(device).eval().requires_grad_(False)
+    post=ContactModel();post.load_state_dict(torch.load(training.POST,map_location="cpu",weights_only=True)["state_dict"],strict=True);post.to(device).eval().requires_grad_(False)
+    model=MARDM_models["MARDM-DDPM-XL"](ae_dim=ae.output_emb_width,cond_mode="text",temporal_stride=ae.temporal_stride,contact_model=post).to(device)
+    missing,unexpected=model.load_state_dict(ck["mardm"],strict=False)
+    if unexpected or any(not n.startswith("clip_model.") for n in missing): raise RuntimeError(f"raw model restore mismatch: {missing}/{unexpected}")
+    model.train();model.clip_model.eval()
+    # Match native optimizer groups and moments without ever retaining a parameter update.
+    optimizer=torch.optim.AdamW(model.parameters(),lr=2e-5,betas=(.9,.99),weight_decay=0.)
+    optimizer_snapshot=copy.deepcopy(ck["opt_mardm"])
+    optimizer.load_state_dict(optimizer_snapshot)
+    all_params=list(model.parameters())
+    original_cpu=[p.detach().cpu().clone() for p in all_params]
+    model_digest=digest_params(model)
+    saved_optimizer_states=[]
+    for saved_group,live_group in zip(optimizer_snapshot["param_groups"],optimizer.param_groups):
+        for pid,p in zip(saved_group["params"],live_group["params"]):
+            state=optimizer_snapshot["state"].get(pid,{})
+            saved_optimizer_states.append({k:(v.detach().cpu().clone() if torch.is_tensor(v) else copy.deepcopy(v)) for k,v in state.items()})
+    def restore_frozen_state():
+        with torch.no_grad():
+            for p,src in zip(all_params,original_cpu): p.copy_(src.to(device=p.device,dtype=p.dtype))
+        optimizer.zero_grad(set_to_none=True)
+        for p,saved in zip(all_params,saved_optimizer_states):
+            if not saved: continue
+            live=optimizer.state[p]
+            for key,value in saved.items():
+                if torch.is_tensor(value):
+                    if key in live and torch.is_tensor(live[key]): live[key].copy_(value.to(device=live[key].device,dtype=live[key].dtype))
+                    else: live[key]=value.to(device=p.device if value.is_floating_point() else value.device)
+                else: live[key]=copy.deepcopy(value)
+        optimizer.zero_grad(set_to_none=True)
+    def optimizer_matches_snapshot():
+        for p,saved in zip(all_params,saved_optimizer_states):
+            live=optimizer.state.get(p,{})
+            if set(live)!=set(saved): return False
+            for key,value in saved.items():
+                current=live[key]
+                if torch.is_tensor(value):
+                    if not torch.equal(current.detach().cpu(),value): return False
+                elif current!=value: return False
+        return True
+    for p in model.parameters(): p.grad=None
+    del ck
+    dataset=training.dataset(args.split,mean_np,std_np)
+    if args.split=="train":
+        order=np.random.default_rng(3407+6-1).permutation(len(dataset))
+        lo=5440+args.replicate*args.batch_size; ids=order[lo:lo+args.batch_size]
+    else:
+        ids=np.random.default_rng(902410+args.replicate).choice(len(dataset),args.batch_size,replace=False)
+    if len(ids)!=args.batch_size: raise RuntimeError("not enough following training examples")
+    batch=training.batch_at(dataset,ids,SEED_BASE+args.replicate,device)
+    captions,motion,lengths,batch_hash=batch
+    # Fixed conditioning draw from the actual recorded source motion.
+    with torch.no_grad():
+        latent=ae.encode(motion); text=model.encode_text(captions)
+        joints=recover_from_ric(motion*std+mean,22);b,frames=motion.shape[:2]
+        side=torch.arange(2,device=device).repeat(b)
+        torch.manual_seed(SEED_BASE+1000+args.replicate);torch.cuda.manual_seed_all(SEED_BASE+1000+args.replicate)
+        geom,states=post.sample_posterior(joints[:,:,[7,8]].transpose(1,2).reshape(2*b,frames,3),joints[:,:,[10,11]].transpose(1,2).reshape(2*b,frames,3),lengths.repeat_interleave(2),side,text.repeat_interleave(2,0))
+        geom=geom.reshape(b,12);states=states.reshape(b,2,frames)
+        ae_recon=ae.decode(latent).float()
+    reference_world=build_world_motion(motion,lengths,mean,std)
+    ae_reference_world=build_world_motion(ae_recon,lengths,mean,std)
+    obs=post.observation_likelihood; stick_sd=float(obs.scales()["stick_speed_sd"].detach().cpu())
+    diffusion=model.DiffMLPs.train_diffusion
+    alpha=getattr(diffusion,"alphas_cumprod",None)
+    postvars=torch.exp(torch.as_tensor(diffusion.posterior_log_variance_clipped,device=device,dtype=torch.float32))
+    schedule=[]
+    for t in (0,1,12,24,40,49):
+        acp=float(alpha[t]) if alpha is not None else None
+        schedule.append({"training_index":t,"diffusion_timestep":t,"alpha_cumprod":acp,"noise_level_sqrt_one_minus_alpha":(math.sqrt(max(0,1-acp)) if acp is not None else None),"posterior_variance_clipped":float(postvars[t])})
+    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"sampling_seed":SEED_BASE+args.replicate,"checkpoint_sha256":EXPECTED,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
+    (args.out/f"sources_{args.replicate}.json").write_text(json.dumps(finite_json(source_meta),indent=2)+"\n")
+    sanity=verify_math(device,stick_sd)
+    (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
+    params=[p for p in model.parameters() if p.requires_grad]
+    r=model.diffmlps_batch_mul
+    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]
+    token_stride=ae.temporal_stride
+    times_conditions=[-1 if q.strip().lower()=="mixed" else int(q) for q in args.conditions.split(",")]
+    if any(q not in TIMES for q in times_conditions): raise ValueError(f"unknown timestep condition: {times_conditions}")
+    for ti in times_conditions:
+        forward_seed=SEED_BASE+5000+args.replicate
+        if ti<0:
+            torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+            times=torch.randint(diffusion.num_timesteps,(r,b),device=device)
+            label="mixed"
+        else:
+            times=torch.full((r,b),ti,device=device,dtype=torch.long); label=f"t{ti:02d}"
+        torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+        recon,pred=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+        flat_pred=pred.reshape(r*b,pred.shape[2],pred.shape[3]); decoded=ae.decode(flat_pred.transpose(1,2)).float()
+        rep_states=states.repeat(r,1,1);rep_geom=geom.repeat(r,1);rep_lengths=lengths.repeat(r)
+        var=postvars[times.reshape(-1)]
+        parts=training.physical_nll(decoded,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+        B=recon+sum(parts.values()); N=recon+parts["height"]+parts["pitch"]+parts["penetration"]+parts["air_height"]
+        S=parts["velocity"]
+        B_noair=B-parts["air_height"]
+        pts,_,_=support_velocities(decoded,rep_lengths,mean,std,rep_geom)
+        x=selected_velocity(pts,rep_states)
+        # Recorded reference and AE reconstruction are repeated exactly as the native diffusion replicas.
+        ref_pts=support_points_from_world(reference_world,lengths,geom)
+        y0=selected_velocity(ref_pts,states)
+        x4=x.reshape(r,b,2,frames-1,2); y4=y0.unsqueeze(0).expand(r,-1,-1,-1,-1)
+        rep_state4=rep_states.reshape(r,b,2,frames)
+        blocks=candidate_blocks(x4.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
+        taus=stick_sd*torch.sqrt(var/CPIDM)
+        denom=float(r*b)
+        c1_terms=[];c1rho1_terms=[];c2_terms=[];air_terms=[];slide_terms=[]; c1_80_terms=[];c2_80_terms=[]
+        # Eight small vectorized groups avoid thousands of per-block GPU launches.
+        by_length={n:[] for n in range(1,9)}
+        for block in blocks: by_length[len(block[3])].append(block)
+        cpu_blocks=[]
+        for n,items in by_length.items():
+            if not items: continue
+            bx=torch.stack([q[4] for q in items]); by=torch.stack([q[5] for q in items])
+            btau=torch.stack([taus[q[0]] for q in items]); bn=bx.new_full((len(items),),float(n))
+            e=bx-by; em=e.mean(1)
+            quad=n*em.square().sum(-1)+.25*(e-em[:,None,:]).square().sum((1,2))
+            c1n=quad/(2*btau.square())+n*torch.log(2*math.pi*btau.square())-(n-1)*math.log(.25)
+            c1r=quad/(2*btau.square())+n*torch.log(2*math.pi*btau.square())
+            fx=torch.stack((torch.linalg.vector_norm(bx.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(bx-bx.mean(1,keepdim=True),dim=(1,2))),dim=-1)
+            fy=torch.stack((torch.linalg.vector_norm(by.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(by-by.mean(1,keepdim=True),dim=(1,2))),dim=-1)
+            logterm=torch.log(2*math.pi*btau.square())
+            c2n=(fx-fy).square().sum(-1)/(2*btau.square())+logterm*(.5 if n==1 else 1.)
+            eligible=torch.as_tensor([q[2] in (0,2,4,6) for q in items],device=device,dtype=torch.bool)
+            airmask=torch.as_tensor([q[2]==0 for q in items],device=device,dtype=torch.bool)
+            slidemask=eligible&~airmask
+            if eligible.any(): c1_terms.append(c1n[eligible]);c1rho1_terms.append(c1r[eligible]);c2_terms.append(c2n[eligible])
+            if airmask.any(): air_terms.append(c1n[airmask])
+            if slidemask.any(): slide_terms.append(c1n[slidemask])
+            bx80=.8*bx; e80=bx80-by; em80=e80.mean(1)
+            q80=n*em80.square().sum(-1)+.25*(e80-em80[:,None,:]).square().sum((1,2))
+            c1_80n=q80/(2*btau.square())+n*torch.log(2*math.pi*btau.square())-(n-1)*math.log(.25)
+            fx80=torch.stack((torch.linalg.vector_norm(bx80.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(bx80-bx80.mean(1,keepdim=True),dim=(1,2))),dim=-1)
+            c2_80n=(fx80-fy).square().sum(-1)/(2*btau.square())+logterm*(.5 if n==1 else 1.)
+            if eligible.any(): c1_80_terms.append(c1_80n[eligible]);c2_80_terms.append(c2_80n[eligible])
+            # Block-level directional and stress diagnostics are transferred once to CPU.
+            xcpu=bx.detach().cpu().numpy(); ycpu=by.detach().cpu().numpy(); tcpu=btau.detach().cpu().numpy()
+            for j,(bi,fi,state,idx,_,_) in enumerate(items): cpu_blocks.append((bi,fi,state,n,xcpu[j],ycpu[j],float(tcpu[j])))
+        c1=(torch.cat(c1_terms).sum()/denom) if c1_terms else recon.new_zeros(())
+        c1rho1=(torch.cat(c1rho1_terms).sum()/denom) if c1rho1_terms else recon.new_zeros(())
+        c2=(torch.cat(c2_terms).sum()/denom) if c2_terms else recon.new_zeros(())
+        airp=(torch.cat(air_terms).sum()/denom) if air_terms else recon.new_zeros(())
+        slidep=(torch.cat(slide_terms).sum()/denom) if slide_terms else recon.new_zeros(())
+        counterpart_map={}
+        for bi,fi,state,n,xx,yy,tau in cpu_blocks: counterpart_map.setdefault((bi,fi,state,n),[]).append(yy)
+        ordinal_map={}
+        for bi,fi,state,n,xx,yy,tau in cpu_blocks:
+            key=(bi,fi,state,n); ordinal=ordinal_map.get(key,0); ordinal_map[key]=ordinal+1
+            other=counterpart_map.get((bi,1-fi,state,n),[])
+            exchange=other[min(ordinal,len(other)-1)] if other else yy
+            exchange_available=bool(other)
+            variants={"aligned":(xx,yy),"reversed_direction":(xx,-yy),"zero_motion_reference":(xx,np.zeros_like(yy)),"left_right_reference_exchange":(xx,exchange)}
+            for offset in (1,2,4):
+                shifted=np.zeros_like(yy)
+                if offset<n: shifted[offset:]=yy[:-offset]
+                variants[f"reference_shift_{offset}_no_wrap"]=(xx,shifted)
+            amp=float(np.linalg.norm(yy,axis=-1).mean())*.5
+            alt=np.zeros_like(xx); alt[::2,0]=amp; alt[1::2,0]=-amp
+            variants["alternating_jitter_added_to_prediction"]=(xx+alt,yy)
+            d1,d2,a1,a2=block_scalars_np(xx,yy,tau,.25)
+            under=float(np.linalg.norm(xx,axis=-1).mean())<float(np.linalg.norm(yy,axis=-1).mean())
+            for rho in (.25,1.0):
+                dr,_,ar,_=block_scalars_np(xx,yy,tau,rho)
+                blockpref_rows.append({"condition":label,"replicate":args.replicate,"batch_item_replica":bi,"foot":fi,"state":state,"edges":n,"rho":rho,"scale_derivative":dr,"preferred_scale":ar,"C2_scale_derivative":d2,"C2_preferred_scale":a2,"reference_speed_mean":float(np.linalg.norm(yy,axis=-1).mean()),"predicted_speed_mean":float(np.linalg.norm(xx,axis=-1).mean()),"amplitude_underprediction":bool(under),"C1_acceleration_incentive":bool(dr<0),"C2_acceleration_incentive":bool(d2<0),"incorrect_C1_slowing_pressure":bool(under and dr>0),"incorrect_C2_slowing_pressure":bool(under and d2>0)})
+            for stress_name,(sx,sy) in variants.items():
+                sd1,sd2,sa1,sa2=block_scalars_np(sx,sy,tau,.25)
+                slow=float(np.linalg.norm(sx,axis=-1).mean())<float(np.linalg.norm(sy,axis=-1).mean())
+                stress_rows.append({"condition":label,"replicate":args.replicate,"batch_item_replica":bi,"foot":fi,"state":state,"block_edges":n,"stress":stress_name,"left_right_exchange_available":exchange_available if stress_name=="left_right_reference_exchange" else None,"reference_speed_m_s":float(np.linalg.norm(sy,axis=-1).mean()),"predicted_speed_m_s":float(np.linalg.norm(sx,axis=-1).mean()),"C1_scale_derivative":sd1,"C2_scale_derivative":sd2,"C1_preferred_scale":sa1,"C2_preferred_scale":sa2,"underpredicted_amplitude":bool(slow),"C1_acceleration_when_slow":bool(slow and sd1<0),"C2_acceleration_when_slow":bool(slow and sd2<0),"C1_incorrect_slowing_when_slow":bool(slow and sd1>0),"C2_incorrect_slowing_when_slow":bool(slow and sd2>0)})
+        denom=float(r*b)
+        c1=(torch.cat(c1_terms).sum()/denom) if c1_terms else recon.new_zeros(())
+        c1rho1=(torch.cat(c1rho1_terms).sum()/denom) if c1rho1_terms else recon.new_zeros(())
+        c2=(torch.cat(c2_terms).sum()/denom) if c2_terms else recon.new_zeros(())
+        airp=(torch.cat(air_terms).sum()/denom) if air_terms else recon.new_zeros(())
+        slidep=(torch.cat(slide_terms).sum()/denom) if slide_terms else recon.new_zeros(())
+        preserve=c1
+        C1=B+c1; C2=B+c2; C1rho1=B+c1rho1
+        # Gradient decomposition through exact native model prediction and frozen AE.
+        losses={"R":recon,"N":N,"S":S,"remaining_physics":N-recon,"AIR_preservation":airp,"SLIDE_preservation":slidep,"preservation_combined":preserve,"B":B,"C1":C1,"C1_rho1":C1rho1,"C2":C2,"B_no_AIR":B_noair}
+        gs={k:grad_tuple(v,params,True) for k,v in losses.items()}
+        flat={k:flatten_grads(g,params) for k,g in gs.items()}
+        base=flat["B"]
+        for k in ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2"):
+            all_gradient_rows.append({"condition":label,"replicate":args.replicate,"objective":k,"objective_value":float(losses[k].detach()),"gradient_norm":float(flat[k].norm()),"relative_norm_vs_B":float(flat[k].norm()/base.norm()) if base.norm()>0 else None,"cosine_reconstruction":cosine(flat[k],flat["R"]),"cosine_STICK":cosine(flat[k],flat["S"]),"cosine_B":cosine(flat[k],base),"rho":.25,"stick_speed_sd_m_s":stick_sd,"parameter_groups":group_rows(model,params,gs[k],gs["B"]),"physical_terms":{z:float(v.detach()) for z,v in parts.items()}})
+        # Alignment on all valid persistent edges with recorded clean and AE-reconstruction reference.
+        for ref_name,refworld in (("recorded",reference_world),("AE_reconstruction",ae_reference_world)):
+            refpoints=support_points_from_world(refworld,lengths,geom); yr=selected_velocity(refpoints,states)
+            # first diffusion replica is representative for alignment; every replica retained for optimizer losses.
+            xx=x4[0]; ss=states
+            for st in (0,2,4,6,1,3,5):
+                mask=(ss[...,:-1]==st)&(ss[...,1:]==st)
+                valid=(torch.arange(frames-1,device=device)[None,None,:] < (lengths-1)[:,None,None])
+                mask=mask&valid
+                if not mask.any(): continue
+                xp=xx[mask]; yp=yr[mask]; sp=xp.norm(dim=-1); sr=yp.norm(dim=-1)
+                nondeg=(sp>1e-4)&(sr>1e-4)
+                cosine_dir=((xp[nondeg]*yp[nondeg]).sum(-1)/(sp[nondeg]*sr[nondeg])).mean() if nondeg.any() else None
+                token_i=torch.arange(frames-1,device=device)//token_stride
+                masked_tok=(pred[0].detach()-latent.permute(0,2,1)).abs().amax(-1)>0
+                pred_edge=masked_tok[:,token_i] | masked_tok[:,(torch.arange(frames-1,device=device)+1)//token_stride]
+                edge_masked=pred_edge[:,None,:].expand(-1,2,-1)[mask]
+                pred_start=masked_tok[:,token_i][:,None,:].expand(-1,2,-1)[mask]
+                pred_end=masked_tok[:,(torch.arange(frames-1,device=device)+1)//token_stride][:,None,:].expand(-1,2,-1)[mask]
+                both=pred_start&pred_end; mixedmask=pred_start^pred_end; visible=~(pred_start|pred_end)
+                lag,nlag=best_lag_summary(xx,yr,ss,lengths,st)
+                status={"any_predicted_token_edge_fraction":float(edge_masked.float().mean()) if edge_masked.numel() else None,"both_endpoints_predicted_fraction":float(both.float().mean()) if both.numel() else None,"mixed_predicted_visible_fraction":float(mixedmask.float().mean()) if mixedmask.numel() else None,"fully_visible_context_edge_fraction":float(visible.float().mean()) if visible.numel() else None,"median_best_speed_lag_frames":lag,"timing_episodes":nlag}
+                alignment_rows.append({"condition":label,"reference":ref_name,"replicate":args.replicate,"state":st,"eligible_sources":int(mask.any(dim=(1,2)).sum()),"eligible_edges":int(mask.sum()),"reference_speed_m_s":float(sr.mean()),"predicted_speed_m_s":float(sp.mean()),"velocity_vector_error_m_s":float((xp-yp).norm(dim=-1).mean()),"magnitude_error_m_s":float((sp-sr).abs().mean()),"direction_cosine":(float(cosine_dir) if cosine_dir is not None else None),"nearzero_reference_fraction":float((sr<.01).float().mean()),"nearzero_predicted_fraction":float((sp<.01).float().mean()),**status})
+        # The preferred-scale classification is per block and remains separated by slow/fast reference-relative strata.
+        for row in blockpref_rows:
+            if row["condition"]==label and row["replicate"]==args.replicate:
+                ds=float(row["scale_derivative"]);ds2=float(row["C2_scale_derivative"]);slow=bool(row["amplitude_underprediction"])
+                row.update({"C1_acceleration_incentive":bool(ds<0),"C2_acceleration_incentive":bool(ds2<0),"incorrect_C1_slowing_pressure":bool(slow and ds>0),"incorrect_C2_slowing_pressure":bool(slow and ds2>0)})
+        # Controlled 20% reduction: selectively lower STICK vs lower all horizontal velocities.
+        stickmask=((rep_states[...,:-1]==rep_states[...,1:])&((rep_states[...,1:]==1)|(rep_states[...,1:]==3)|(rep_states[...,1:]==5)))
+        sticktau=taus[:,None,None]
+        stickquad=((x.square().sum(-1)/(2*sticktau.square()))*stickmask).sum()/denom
+        stick_delta=(.8**2-1)*stickquad
+        c1_80_loss=(torch.cat(c1_80_terms).sum()/denom) if c1_80_terms else recon.new_zeros(())
+        c2_80_loss=(torch.cat(c2_80_terms).sum()/denom) if c2_80_terms else recon.new_zeros(())
+        for cand,current,all80 in (("C1",c1,c1_80_loss),("C2",c2,c2_80_loss)):
+            selective_score=B+stick_delta+current; all_score=B+stick_delta+all80
+            selectivity_rows.append({"condition":label,"replicate":args.replicate,"candidate":cand,"stick_reference_relative_change":-20.0,"all_velocity_reference_relative_change":-20.0,"selective_score":float(selective_score.detach()),"all_velocity_score":float(all_score.detach()),"prefers_selective_stick_correction":bool(selective_score<all_score),"selective_minus_all":float((selective_score-all_score).detach())})
+        # Apply B/C1/C2 hypothetical AdamW displacements, restoring exact raw weights/moments each time.
+        original_digest=model_digest
+        target_rows=[]
+        baseline_deltas={}
+        base_metrics=motion_metrics(build_world_motion(decoded,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+        for obj in ("B","C1","C1_rho1","C2"):
+            gvec=gs[obj]
+            # Convert physical-only candidate gradient to update parameter ordering (clip params stay None).
+            for ratio in (1.,2.,4.,8.):
+                scale=1/(ratio*ratio)
+                if obj=="B": use=gs["B"]
+                elif obj in ("C1","C1_rho1"):
+                    extra=gs["preservation_combined"] if obj=="C1" else gradient_difference(gs["C1_rho1"],gs["B"],params)
+                    use=scaled_gradient(gs["B"],extra,params,scale)
+                else:
+                    # C2's amplitude gradient computed on the same reference/features at tau=stick_sd; rescale exactly.
+                    use=scaled_gradient(gs["B"],gradient_difference(gs["C2"],gs["B"],params),params,scale)
+                # Map gradient tuple to model param order; model params requiring grad are the exact optimizer params in this checkpoint.
+                optimizer.zero_grad(set_to_none=True)
+                for p,g in zip(params,use): p.grad=None if g is None else g.to(device=p.device,dtype=p.dtype).clone()
+                pre=float(torch.nn.utils.clip_grad_norm_(model.parameters(),1.0).detach())
+                postnorm=min(pre,1.)
+                if pre>0: clip_scale=min(1.,1/pre)
+                else: clip_scale=1.
+                optimizer.step()
+                delta_flat=torch.cat([(p.detach().cpu()-original_cpu[i]).reshape(-1) for i,p in enumerate(all_params) if p.requires_grad])
+                if obj=="B": baseline_deltas[ratio]=delta_flat.clone()
+                base_delta=baseline_deltas.get(ratio)
+                upd_cos=cosine(delta_flat,base_delta) if base_delta is not None else None
+                vector_diff=float((delta_flat-base_delta).norm()/base_delta.norm()) if base_delta is not None and float(base_delta.norm())>0 else None
+                row={"condition":label,"replicate":args.replicate,"candidate":obj,"sd_ratio":ratio,"gradient_norm_preclip":pre,"gradient_clip_scale":clip_scale,"gradient_norm_postclip":postnorm,"adamw_displacement_norm":float(delta_flat.norm()),"relative_displacement_change_vs_B":None,"relative_update_vector_difference_vs_B":vector_diff,"cosine_displacement_vs_B":upd_cos}
+                # Evaluate actual predicted-clean motion at r=1 only; ratio sweeps reuse the exact loss gradients.
+                if ratio==1.:
+                    torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                    with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                    dec_after=ae.decode(pred_after.reshape(r*b,pred.shape[2],pred.shape[3]).transpose(1,2)).float()
+                    after_metrics=motion_metrics(build_world_motion(dec_after,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+                    row["motion_metrics_before"]=base_metrics;row["motion_metrics_after"]=after_metrics
+                    row["motion_metrics_delta"]={k:(None if base_metrics.get(k) is None or after_metrics.get(k) is None else after_metrics[k]-base_metrics[k]) for k in base_metrics}
+                    row["reconstruction_loss_first_order_change"]=float(torch.dot(flat["R"].double(),delta_flat.double()))
+                    row["STICK_loss_first_order_change"]=float(torch.dot(flat["S"].double(),delta_flat.double()))
+                    row["AIR_preservation_first_order_change"]=float(torch.dot(flat["AIR_preservation"].double(),delta_flat.double()))
+                    row["SLIDE_preservation_first_order_change"]=float(torch.dot(flat["SLIDE_preservation"].double(),delta_flat.double()))
+                target_rows.append(row)
+                # Restore the exact raw weights and AdamW moments before each independent replay.
+                restore_frozen_state()
+                if any(not torch.equal(p.detach().cpu(),old) for p,old in zip(all_params,original_cpu)): raise RuntimeError("raw model restore mismatch after disposable AdamW replay")
+                if not optimizer_matches_snapshot(): raise RuntimeError("AdamW moment restore mismatch after disposable replay")
+            # record B comparator for relative differences after all candidate updates are available
+        bnorm=next(q["adamw_displacement_norm"] for q in target_rows if q["candidate"]=="B" and q["sd_ratio"]==1.)
+        for q in target_rows:
+            q["relative_displacement_change_vs_B"]=q["adamw_displacement_norm"]/bnorm-1 if bnorm else None
+            all_motion_rows.append(q)
+        # Restore before next time point and validate no gradient/optimizer residue.
+        restore_frozen_state()
+        if digest_params(model)!=model_digest: raise RuntimeError("original model weights changed across frozen diagnostic")
+        print(json.dumps({"replicate":args.replicate,"condition":label,"device":torch.cuda.get_device_name(device),"blocks":len(blocks),"B":float(B.detach()),"C1":float(C1.detach()),"C2":float(C2.detach())}),flush=True)
+        del recon,pred,decoded,pts,parts,gs,flat,blocks
+        torch.cuda.empty_cache()
+    # Write per-worker compact CSVs; nested JSON kept as compact strings.
+    for filename,rows in ((f"gradients_{args.replicate}.csv",all_gradient_rows),(f"adamw_motion_{args.replicate}.csv",all_motion_rows),(f"alignment_{args.replicate}.csv",alignment_rows),(f"block_preferences_{args.replicate}.csv",blockpref_rows),(f"stress_{args.replicate}.csv",stress_rows),(f"selectivity_{args.replicate}.csv",selectivity_rows)):
+        with (args.out/filename).open("w",newline="") as f:
+            if not rows: continue
+            fields=list(rows[0].keys()); w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+            for row in rows: w.writerow({k:(json.dumps(finite_json(v),separators=(",",":")) if isinstance(v,(dict,list,tuple)) else v) for k,v in row.items()})
+    schedule_meta={"timesteps":schedule,"num_timesteps":int(diffusion.num_timesteps),"posterior_variance_clipped":postvars.detach().cpu().tolist(),"stick_speed_sd_m_s":stick_sd,"air_height_mean_m":float(obs.scales()["air_height_mean"].detach()),"air_height_sd_m":float(obs.scales()["air_height_sd"].detach()),"c_pidm":CPIDM,"model_digest_initial":model_digest,"model_digest_final":digest_params(model),"optimizer_group_config":[{k:v for k,v in g.items() if k!="params"} for g in optimizer.param_groups]}
+    (args.out/f"schedule_{args.replicate}.json").write_text(json.dumps(finite_json(schedule_meta),indent=2,default=str)+"\n")
+    (args.out/f"complete_{args.replicate}.json").write_text(json.dumps({"replicate":args.replicate,"device":torch.cuda.get_device_name(device),"model_digest_unchanged":model_digest==digest_params(model),"optimizer_state_unchanged":optimizer_matches_snapshot(),"checkpoint":str(CKPT),"checkpoint_sha256":EXPECTED},indent=2)+"\n")
+
+
+if __name__=="__main__": main()

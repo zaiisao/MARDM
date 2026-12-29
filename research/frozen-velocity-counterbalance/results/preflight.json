@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "checkpoint_update": 2000,
+  "raw_weights": true,
+  "asset_manifest": "research/prescribed-contact-physics-comparison/checkpoint_manifest.json",
+  "training_config": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/config.json",
+  "historical_control_reuse": {
+    "source": "research/matched-air-height-continuation/results/preflight.json",
+    "original_physical_nll_value_abs_error": 0.0,
+    "original_physical_nll_gradient_max_abs_error": 0.0,
+    "B_minus_no_AIR_equals_calibrated_AIR_factor": true
+  },
+  "loaded_observation_scales": {
+    "stick_speed_sd_m_s": 0.032643504440784454,
+    "air_height_mean_m": 0.12672114372253418,
+    "air_height_sd_m": 0.07805517315864563
+  },
+  "candidate_numerical_checks": {
+    "C1_explicit_gaussian_abs_error": 8.881784197001252e-16,
+    "C1_analytical_gradient_max_abs_error": 7.105427357601002e-15,
+    "C1_finite_difference_max_abs_error": 4.509246309680748e-10,
+    "C2_finite_difference_max_abs_error": 1.4049170715679793e-09,
+    "C1_matched_is_residual_minimum": true,
+    "C2_matched_is_residual_minimum": true,
+    "C1_slow_moving_prediction_scale_derivative": -1.5015037848795372,
+    "C2_slow_moving_prediction_scale_derivative": -1.5015037848795376,
+    "C1_stationary_reference_gradient_norm": 0.0,
+    "C2_stationary_reference_gradient_norm": 0.0,
+    "C2_zero_stationary_gradient_norm": 0.0,
+    "C2_zero_movement_nonzero_reference_gradient_norm": 0.0,
+    "C1_reversed_direction_nll": 189.41723682236926,
+    "C2_reversed_direction_nll": -5.006341712497419,
+    "left_right_swap_invariant": true,
+    "persistent_blocks_exclude_transitions_and_padding": true
+  },
+  "native_smoke": {
+    "one_timestep_run": "t=0, batch size 64, same frozen update-2000 raw checkpoint",
+    "device": "NVIDIA RTX A6000",
+    "hypothetical_parameter_update_only": true,
+    "raw_model_digest_restored_exactly": true,
+    "optimizer_reset_to_saved_state_after_each_candidate": true,
+    "notes": "This was a capacity/implementation smoke run; its diagnostic values are not part of the main matched analysis."
+  }
+}
