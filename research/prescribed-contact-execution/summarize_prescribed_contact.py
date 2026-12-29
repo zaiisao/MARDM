@@ -126,7 +126,8 @@ def frame_measurements(arm, weights, plan, seed, z):
     out["support_velocity_m_s"] = velocity
     out["support_horizontal_speed_m_s"] = np.linalg.norm(velocity[...,[0,2]], axis=-1)
     out["support_abs_vertical_speed_m_s"] = np.abs(velocity[...,1])
-    out["root_horizontal_speed_m_s"] = np.r_[np.nan, np.linalg.norm(np.diff(world[:,0][:,[0,2]], axis=0),axis=-1)*20.0]
+    root_speed = np.r_[np.nan, np.linalg.norm(np.diff(world[:,0][:,[0,2]], axis=0),axis=-1)*20.0]
+    out["root_horizontal_speed_m_s"] = np.broadcast_to(root_speed[None],(2,t)).copy()
     root_velocity = np.full((t,3), np.nan)
     root_velocity[1:] = np.diff(world[:,0],axis=0)*20.0
     out["root_velocity_m_s"] = np.broadcast_to(root_velocity[None],(2,t,3)).copy()
@@ -142,8 +143,9 @@ def summarize_events(events):
         for metric in metrics:
             value=r.get(metric)
             if value is None or not np.isfinite(value): continue
-            key=(r["arm"],r["family"],r["readout"],r["event_class"],r["foot"],metric,r["seed"])
-            by_seed.setdefault(key,[]).append(float(value))
+            for family in (r["family"],"OVERALL"):
+                key=(r["arm"],family,r["readout"],r["event_class"],r["foot"],metric,r["seed"])
+                by_seed.setdefault(key,[]).append(float(value))
     seed_mean={k:float(np.mean(v)) for k,v in by_seed.items()}
     grouped={}
     for key,value in seed_mean.items(): grouped.setdefault(key[:-1],{})[key[-1]]=value
@@ -204,8 +206,9 @@ def summarize_groups(rows, all_plan_ids):
         for metric in numeric:
             value=r.get(metric)
             if value is None: continue
-            key=(r.get("arm"),r.get("step"),r.get("family"),r.get("readout"),r.get("level"),r.get("scope"),r.get("foot"),metric,r["seed"])
-            lookup.setdefault(key,[]).append(value)
+            for family in (r.get("family"),"OVERALL"):
+                key=(r.get("arm"),r.get("step"),family,r.get("readout"),r.get("level"),r.get("scope"),r.get("foot"),metric,r["seed"])
+                lookup.setdefault(key,[]).append(value)
     seed_means={k:float(np.nanmean(v)) for k,v in lookup.items() if np.isfinite(v).any()}
     comparisons=[]
     indexed={}
