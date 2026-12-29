@@ -176,7 +176,8 @@ def verify_math(device, tau):
     explicit = sum(torch.distributions.MultivariateNormal(x[:, d], covariance_matrix=cov).log_prob(y[:, d]) * -1 for d in range(2))
     rho1_closed = (e.square().sum() / (2 * sd * sd) + n * math.log(2 * math.pi * sd * sd))
     rho1_explicit = (-torch.distributions.Normal(x, sd).log_prob(y)).sum()
-    g = torch.autograd.grad(closed, x)[0]
+    g = torch.autograd.grad(closed, x, retain_graph=True)[0]
+    rho1_gradient = torch.autograd.grad(rho1_closed, x)[0]
     analytical = (em[None, :] + rho * (e - em)) / (sd * sd)
     eps = 1e-6
     fd = torch.zeros_like(x)
@@ -217,6 +218,7 @@ def verify_math(device, tau):
     results = {
         "C1_explicit_gaussian_abs_error": float((closed-explicit).abs()),
         "C1_rho1_independent_gaussian_abs_error": float((rho1_closed-rho1_explicit).abs()),
+        "C1_rho1_gradient_max_abs_error": float((rho1_gradient-e/(sd*sd)).abs().max()),
         "C1_analytical_gradient_max_abs_error": float((g-analytical).abs().max()),
         "C1_finite_difference_max_abs_error": float((g-fd).abs().max()),
         "C2_finite_difference_max_abs_error": float((ga-fda).abs().max()),
@@ -235,7 +237,7 @@ def verify_math(device, tau):
         "left_right_swap_invariant": bool(torch.allclose(signed_block(x.detach().flip(0),y.flip(0),sd,rho),signed_block(x.detach(),y,sd,rho))),
         "stationary_reference_C1_scale_derivative": block_scalars(zero.detach()+1e-5, torch.zeros_like(zero), sd, rho)[0],
     }
-    if results["C1_explicit_gaussian_abs_error"] > 1e-7 or results["C1_rho1_independent_gaussian_abs_error"] > 1e-7 or results["C1_analytical_gradient_max_abs_error"] > 1e-8 or results["C1_finite_difference_max_abs_error"] > 2e-6 or results["C2_finite_difference_max_abs_error"] > 2e-6 or results["C1_slow_moving_prediction_scale_derivative"]>=0 or results["C2_slow_moving_prediction_scale_derivative"]>=0 or results["C1_stationary_reference_gradient_norm"]!=0 or results["C2_stationary_reference_gradient_norm"]!=0:
+    if results["C1_explicit_gaussian_abs_error"] > 1e-7 or results["C1_rho1_independent_gaussian_abs_error"] > 1e-7 or results["C1_rho1_gradient_max_abs_error"] > 1e-8 or results["C1_analytical_gradient_max_abs_error"] > 1e-8 or results["C1_finite_difference_max_abs_error"] > 2e-6 or results["C2_finite_difference_max_abs_error"] > 2e-6 or results["C1_slow_moving_prediction_scale_derivative"]>=0 or results["C2_slow_moving_prediction_scale_derivative"]>=0 or results["C1_stationary_reference_gradient_norm"]!=0 or results["C2_stationary_reference_gradient_norm"]!=0:
         raise RuntimeError(f"candidate numerical verification failed: {results}")
     return finite_json(results)
 

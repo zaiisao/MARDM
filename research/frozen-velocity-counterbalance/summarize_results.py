@@ -81,6 +81,11 @@ def main():
                     row["prefers_selective_stick_correction"]=row["prefers_selective_stick_correction"].lower()=="true"
                 target.append(row)
     if not all(q.get("model_digest_unchanged") and q.get("optimizer_state_unchanged") for q in completed):raise RuntimeError(f"frozen state restoration failed: {completed}")
+    rho1_paths=[a.root/f"rho1_corrected_{i}.csv" for i in range(4)]
+    rho1_done=all(p.exists() for p in rho1_paths)
+    if rho1_done:
+        grads=[r for r in grads if r["objective"]!="C1_rho1"]
+        adams=[r for r in adams if r["candidate"]!="C1_rho1"]
     (a.out/"worker_completion.json").write_text(json.dumps(completed,indent=2)+"\n")
     write_csv(a.out/"per_batch_gradients.csv",[{k:v for k,v in r.items() if k not in ("parameter_groups","physical_terms")} for r in grads])
     grad_summary=[]
@@ -103,12 +108,12 @@ def main():
     source_rows=[]
     for key,rr in group(prefs,("split","condition","state","rho","source_id")).items():
         split,cond,state,rho,sid=key
-        source_rows.append({"split":split,"condition":cond,"state":state,"rho":rho,"source_id":sid,"blocks":len(rr),"slow_fraction":float(np.mean([q["amplitude_underprediction"] for q in rr])),"C1_accel_when_slow":float(np.mean([q["C1_acceleration_incentive"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C2_accel_when_slow":float(np.mean([q["C2_acceleration_incentive"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C1_decel_when_fast":float(np.mean([q["scale_derivative"]>0 for q in rr if not q["amplitude_underprediction"]])) if any(not q["amplitude_underprediction"] for q in rr) else None,"C1_incorrect_slowing":float(np.mean([q["incorrect_C1_slowing_pressure"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C2_incorrect_slowing":float(np.mean([q["incorrect_C2_slowing_pressure"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C1_preferred_scale":float(np.nanmean([q["preferred_scale"] for q in rr if q["preferred_scale"] is not None])) if any(q["preferred_scale"] is not None for q in rr) else None,"C2_preferred_scale":float(np.nanmean([q["C2_preferred_scale"] for q in rr if q["C2_preferred_scale"] is not None])) if any(q["C2_preferred_scale"] is not None for q in rr) else None,"degenerate_C1_count":sum(q["preferred_scale"] is None for q in rr),"degenerate_C2_count":sum(q["C2_preferred_scale"] is None for q in rr)})
+        source_rows.append({"split":split,"condition":cond,"state":state,"rho":rho,"source_id":sid,"blocks":len(rr),"slow_fraction":float(np.mean([q["amplitude_underprediction"] for q in rr])),"C1_accel_when_slow":float(np.mean([q["C1_acceleration_incentive"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C2_accel_when_slow":float(np.mean([q["C2_acceleration_incentive"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C1_decel_when_fast":float(np.mean([q["scale_derivative"]>0 for q in rr if not q["amplitude_underprediction"]])) if any(not q["amplitude_underprediction"] for q in rr) else None,"C2_decel_when_fast":float(np.mean([q["C2_scale_derivative"]>0 for q in rr if not q["amplitude_underprediction"]])) if any(not q["amplitude_underprediction"] for q in rr) else None,"C1_incorrect_slowing":float(np.mean([q["incorrect_C1_slowing_pressure"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C2_incorrect_slowing":float(np.mean([q["incorrect_C2_slowing_pressure"] for q in rr if q["amplitude_underprediction"]])) if any(q["amplitude_underprediction"] for q in rr) else None,"C1_preferred_scale":float(np.nanmean([q["preferred_scale"] for q in rr if q["preferred_scale"] is not None])) if any(q["preferred_scale"] is not None for q in rr) else None,"C2_preferred_scale":float(np.nanmean([q["C2_preferred_scale"] for q in rr if q["C2_preferred_scale"] is not None])) if any(q["C2_preferred_scale"] is not None for q in rr) else None,"degenerate_C1_count":sum(q["preferred_scale"] is None for q in rr),"degenerate_C2_count":sum(q["C2_preferred_scale"] is None for q in rr)})
     write_csv(a.out/"directional_source_rows.csv",source_rows)
     directional=[]
     for key,rr in group(source_rows,("split","condition","state","rho")).items():
         split,cond,state,rho=key; row={"split":split,"condition":cond,"state":state,"rho":rho}
-        for metric in ("slow_fraction","C1_accel_when_slow","C2_accel_when_slow","C1_decel_when_fast","C1_incorrect_slowing","C2_incorrect_slowing","C1_preferred_scale","C2_preferred_scale"):
+        for metric in ("slow_fraction","C1_accel_when_slow","C2_accel_when_slow","C1_decel_when_fast","C2_decel_when_fast","C1_incorrect_slowing","C2_incorrect_slowing","C1_preferred_scale","C2_preferred_scale"):
             s=source_boot([q[metric] for q in rr],seed=4300+int(state)*31+int(float(rho)*100))
             row.update({metric:s["mean"],metric+"_ci_low":s["ci_low"],metric+"_ci_high":s["ci_high"]})
         row["n_sources"]=len(rr);row["degenerate_C1_blocks"]=sum(q["degenerate_C1_count"] for q in rr);row["degenerate_C2_blocks"]=sum(q["degenerate_C2_count"] for q in rr)
@@ -149,6 +154,48 @@ def main():
             for m in keys:
                 s=avg_ci([(q.get("motion_metrics_delta") or {}).get(m) for q in rr]);motion_summary.append({"split":split,"condition":cond,"candidate":cand,"metric":m,"n_batches":s["n"],"mean_change":s["mean"],"ci_low":s["ci_low"],"ci_high":s["ci_high"]})
     write_csv(a.out/"adamw_summary.csv",adam_summary);write_csv(a.out/"motion_update_summary.csv",motion_summary)
+    if rho1_done:
+        rho1=[]
+        for path in rho1_paths:
+            for row in read_csv(path):
+                for k in ("replicate","sd_ratio","n_blocks"):row[k]=int(row[k]) if k!="sd_ratio" else fnum(row[k])
+                for k in ("reconstruction","physical_B","added_rho1","total","gradient_norm","relative_gradient_norm_vs_B","cosine_gradient_vs_B","cosine_gradient_reconstruction","cosine_gradient_STICK","gradient_norm_preclip","clip_scale","adamw_displacement_norm","relative_displacement_change_vs_B","relative_update_difference_vs_B","cosine_update_vs_B","first_order_reconstruction","first_order_STICK"):row[k]=fnum(row.get(k))
+                row["parameter_groups"]=json.loads(row.get("parameter_groups") or "{}")
+                row["motion_metrics_delta"]=json.loads(row["motion_metrics_delta"]) if row.get("motion_metrics_delta") else None
+                rho1.append(row)
+        write_csv(a.out/"rho1_corrected_per_batch.csv",[{k:v for k,v in r.items() if k!="motion_metrics_delta"} for r in rho1])
+        rho1_summary=[]
+        for key,rr in group(rho1,("split","condition","candidate","sd_ratio")).items():
+            split,cond,cand,ratio=key;row={"split":split,"condition":cond,"candidate":cand,"sd_ratio":ratio,"n_batches":len(rr)}
+            for m in ("n_blocks","gradient_norm","relative_gradient_norm_vs_B","cosine_gradient_vs_B","cosine_gradient_reconstruction","cosine_gradient_STICK","gradient_norm_preclip","clip_scale","adamw_displacement_norm","relative_displacement_change_vs_B","relative_update_difference_vs_B","cosine_update_vs_B","first_order_reconstruction","first_order_STICK","added_rho1"):
+                s=avg_ci([r.get(m) for r in rr]);row[m]=s["mean"];row[m+"_ci_low"]=s["ci_low"];row[m+"_ci_high"]=s["ci_high"]
+            rho1_summary.append(row)
+        write_csv(a.out/"rho1_corrected_summary.csv",rho1_summary)
+        corrected_groups=[]
+        for row in rho1:
+            if row["candidate"]!="C1_rho1":continue
+            for name,value in row["parameter_groups"].items():
+                corrected_groups.append({"split":row["split"],"condition":row["condition"],"replicate":row["replicate"],"objective":"C1_rho1","parameter_group":name,**value})
+        write_csv(a.out/"rho1_corrected_parameter_groups.csv",corrected_groups)
+        rho1_motion=[]
+        paired=group([r for r in rho1 if fnum(r["sd_ratio"])==1.0],("split","condition","replicate","candidate"))
+        by_rep={(k[0],k[1],k[2],k[3]):v[0] for k,v in paired.items()}
+        for split,cond in sorted({(r["split"],r["condition"]) for r in rho1}):
+            for metric in sorted(set(k for r in rho1 if r["split"]==split and r["condition"]==cond for k in ((r.get("motion_metrics_delta") or {}).keys()))):
+                for cand in ("B","C1_rho1"):
+                    vals=[]
+                    for rep in range(4):
+                        row=by_rep.get((split,cond,rep,cand))
+                        if row and row.get("motion_metrics_delta") and row["motion_metrics_delta"].get(metric) is not None:vals.append(float(row["motion_metrics_delta"][metric]))
+                    s=avg_ci(vals);rho1_motion.append({"split":split,"condition":cond,"candidate":cand,"metric":metric,"n_batches":s["n"],"mean_change":s["mean"],"ci_low":s["ci_low"],"ci_high":s["ci_high"]})
+                diffs=[]
+                for rep in range(4):
+                    b0=by_rep.get((split,cond,rep,"B"));c1=by_rep.get((split,cond,rep,"C1_rho1"))
+                    if b0 and c1 and b0.get("motion_metrics_delta") and c1.get("motion_metrics_delta"):
+                        x=b0["motion_metrics_delta"].get(metric);y=c1["motion_metrics_delta"].get(metric)
+                        if x is not None and y is not None:diffs.append(float(y)-float(x))
+                s=avg_ci(diffs);rho1_motion.append({"split":split,"condition":cond,"candidate":"C1_rho1_minus_B","metric":metric,"n_batches":s["n"],"mean_change":s["mean"],"ci_low":s["ci_low"],"ci_high":s["ci_high"]})
+        write_csv(a.out/"rho1_corrected_motion_summary.csv",rho1_motion)
     # Existing coarse alignment rows, then the per-foot/family source pass is appended when available.
     alignment_summary=[]
     for key,rr in group(align,("split","condition","reference","state")).items():

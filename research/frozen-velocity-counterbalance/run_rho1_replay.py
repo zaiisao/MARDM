@@ -84,7 +84,7 @@ def main():
                 if candidate=='B' and ratio==1.:base_update=delta.clone()
                 diffnorm=float((delta-base_update).norm()/base_update.norm()) if base_update is not None and float(base_update.norm())>0 else None
                 cos=rr.cosine(delta,base_update) if base_update is not None else None
-                row={'replicate':a.replicate,'split':split,'condition':label,'candidate':candidate,'sd_ratio':ratio,'rho':1.,'n_blocks':nblocks,'block_counts_by_length':json.dumps(block_counts,sort_keys=True),'reconstruction':float(recon.detach()),'physical_B':float(B.detach()),'added_rho1':float(add.detach()),'total':float(C.detach()) if candidate=='C1_rho1' else float(B.detach()),'gradient_norm':float((fc if candidate=='C1_rho1' else fb).norm()),'relative_gradient_norm_vs_B':float(fc.norm()/fb.norm()) if candidate=='C1_rho1' and float(fb.norm())>0 else 1.,'cosine_gradient_vs_B':rr.cosine(fc,fb) if candidate=='C1_rho1' else 1.,'gradient_norm_preclip':pre,'clip_scale':clip,'adamw_displacement_norm':float(delta.norm()),'relative_update_difference_vs_B':diffnorm,'cosine_update_vs_B':cos}
+                row={'replicate':a.replicate,'split':split,'condition':label,'candidate':candidate,'sd_ratio':ratio,'rho':1.,'n_blocks':nblocks,'block_counts_by_length':json.dumps(block_counts,sort_keys=True),'reconstruction':float(recon.detach()),'physical_B':float(B.detach()),'added_rho1':float(add.detach()),'total':float(C.detach()) if candidate=='C1_rho1' else float(B.detach()),'gradient_norm':float((fc if candidate=='C1_rho1' else fb).norm()),'relative_gradient_norm_vs_B':float(fc.norm()/fb.norm()) if candidate=='C1_rho1' and float(fb.norm())>0 else 1.,'cosine_gradient_vs_B':rr.cosine(fc,fb) if candidate=='C1_rho1' else 1.,'cosine_gradient_reconstruction':rr.cosine(fc,fr) if candidate=='C1_rho1' else rr.cosine(fb,fr),'cosine_gradient_STICK':rr.cosine(fc,fs) if candidate=='C1_rho1' else rr.cosine(fb,fs),'parameter_groups':json.dumps(rr.group_rows(model,train_params,gc if candidate=='C1_rho1' else gb,gb),sort_keys=True),'gradient_norm_preclip':pre,'gradient_clip_scale':clip,'adamw_displacement_norm':float(delta.norm()),'relative_displacement_change_vs_B':float((delta.norm()-base_update.norm())/base_update.norm()) if candidate=='C1_rho1' and base_update is not None and float(base_update.norm())>0 else 0.,'relative_update_vector_difference_vs_B':diffnorm,'cosine_displacement_vs_B':cos}
                 if ratio==1.:
                     torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
                     with torch.no_grad():_,after_pred=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
@@ -110,6 +110,8 @@ def main():
             elif current!=value:raise RuntimeError('optimizer scalar state changed after restore')
     out=a.root/f'rho1_corrected_{a.replicate}.csv'
     with out.open('w',newline='') as fh:w=csv.DictWriter(fh,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    print(json.dumps({'model_digest_unchanged':True,'checkpoint_sha256':rr.EXPECTED,'out':str(out)}),flush=True)
+    done={'replicate':a.replicate,'split':split,'device':torch.cuda.get_device_name(dev),'checkpoint_sha256':rr.EXPECTED,'model_digest_unchanged':rr.digest_params(model)==model_before,'optimizer_state_unchanged':True,'batch_sha256':bhash,'out':str(out)}
+    (a.root/f'rho1_complete_{a.replicate}.json').write_text(json.dumps(done,indent=2)+'\n')
+    print(json.dumps(done),flush=True)
 
 if __name__=='__main__':main()
