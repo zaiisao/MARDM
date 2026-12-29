@@ -93,10 +93,10 @@ def generate(args):
     def verify_condition(module, positional, keyword):
         states = keyword.get('contact_states')
         if states is None:
-            raise RuntimeError('prescribed contact tensor did not reach MARDM.forward')
+            raise RuntimeError('prescribed contact tensor did not reach MARDM.contact_condition')
         target = expected_states.get('value')
         if target is None or not torch.equal(states, target):
-            raise RuntimeError('MARDM.forward received a contact tensor different from the prescribed plan')
+            raise RuntimeError('MARDM.contact_condition received a tensor different from the prescribed plan')
         seen_contact['count'] += 1
 
     # The historical sampler calls forward_with_CFG, which invokes this
@@ -112,6 +112,20 @@ def generate(args):
             caption, states = panel.expand(name)
             for seed in seeds:
                 expected_states['value'] = torch.as_tensor(states[None], device=device, dtype=torch.long)
+                destination = OUTPUT_ROOT / args.weights / 'step_2000' / f'arm_{args.arm}' / name
+                destination.mkdir(parents=True, exist_ok=True)
+                path = destination / f'seed_{seed}.npz'
+                if path.exists():
+                    with np.load(path, allow_pickle=False) as saved:
+                        valid = (str(saved['checkpoint_sha256'].item()) == checkpoint_hash
+                                 and str(saved['arm'].item()) == args.arm
+                                 and str(saved['weights'].item()) == args.weights
+                                 and np.array_equal(saved['states'], states))
+                    if not valid:
+                        raise RuntimeError(f'Existing output does not match this checkpoint/plan: {path}')
+                    print(json.dumps({'arm':args.arm,'weights':args.weights,'plan':name,'seed':seed,
+                                      'reused':str(path),'checkpoint_sha256':checkpoint_hash}),flush=True)
+                    continue
                 before = seen_contact['count']
                 result = panel.generate_one(model, ae, posterior, name, seed, device, stats)
                 if seen_contact['count'] == before:
@@ -123,9 +137,6 @@ def generate(args):
                     'weights': np.asarray(args.weights, dtype='U'),
                     'checkpoint_sha256': np.asarray(checkpoint_hash, dtype='U'),
                 })
-                destination = OUTPUT_ROOT / args.weights / 'step_2000' / f'arm_{args.arm}' / name
-                destination.mkdir(parents=True, exist_ok=True)
-                path = destination / f'seed_{seed}.npz'
                 temporary = path.with_suffix('.tmp.npz')
                 np.savez_compressed(temporary, **result)
                 temporary.replace(path)
