@@ -1,0 +1,24 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "support_horizontal_translation_height_error_m": 1.4901161193847656e-08,
+  "support_vertical_0p1_height_error_m": 7.450580596923828e-09,
+  "left_right_geometry_swap_check": "passed",
+  "minimum_landmark_enumeration_check": "passed",
+  "saved_native_world_recovery_max_abs": 1.4901161193847656e-08,
+  "P0_value_parity_abs": 0.0,
+  "P3_gradient_finite_nonzero": true,
+  "P3_latent_input_grad_norm": 93.92194366455078,
+  "scales": {
+    "air_height_mean": 0.12672114372253418,
+    "air_height_sd": 0.07805517315864563,
+    "contact_height_sd": 0.020287618041038513,
+    "flat_pitch_sd": 0.0940244197845459,
+    "other_pitch_mean": -0.5634639263153076,
+    "other_pitch_sd": 0.3225632309913635,
+    "stick_speed_sd": 0.032643504440784454,
+    "slide_speed_sd": 0.20922277867794037,
+    "free_speed_sd": 0.6380796432495117
+  },
+  "c_pidm": 0.0003890523122530724,
+  "effective_generated_variance": 0.01416739659238634
+}
