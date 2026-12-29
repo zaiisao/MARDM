@@ -1,0 +1,38 @@
+{
+  "arm": "B",
+  "weight": "raw",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "array_sha256": "8a0483ae0b16ae8f07725e218181108bf726e9766e8c2c41729baecac9bd9b73",
+  "parity": [
+    {
+      "seed": 2026121501,
+      "condition": "baseline",
+      "max_abs_world_m": 4.291534423828125e-06,
+      "mean_abs_world_m": 7.3281746892917e-08
+    },
+    {
+      "seed": 2026121501,
+      "condition": "edited",
+      "max_abs_world_m": 3.814697265625e-06,
+      "mean_abs_world_m": 7.016495118250532e-08
+    },
+    {
+      "seed": 2026121502,
+      "condition": "baseline",
+      "max_abs_world_m": 2.384185791015625e-06,
+      "mean_abs_world_m": 8.042968602239853e-08
+    },
+    {
+      "seed": 2026121502,
+      "condition": "edited",
+      "max_abs_world_m": 3.814697265625e-06,
+      "mean_abs_world_m": 8.367586445956476e-08
+    }
+  ],
+  "device": "NVIDIA RTX A6000",
+  "seconds": 76.77511879500003,
+  "peak_allocated_bytes": 1797240832,
+  "peak_reserved_bytes": 2009071616,
+  "physical_embed_norm": 0.8842437863349915
+}
