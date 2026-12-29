@@ -59,7 +59,7 @@ def posterior_readouts(posterior, model, world, caption, geometry):
     # Contact inference is performed after generation and never receives the plan.
     ankle = torch.stack((world[0, :, 7], world[0, :, 8]))
     toe = torch.stack((world[0, :, 10], world[0, :, 11]))
-    frames = len(ankle)
+    frames = ankle.shape[1]
     sides = torch.arange(2, device=world.device)
     lengths = torch.full((2,), frames, dtype=torch.long, device=world.device)
     text = model.encode_text([caption]).repeat_interleave(2, dim=0)
@@ -132,7 +132,7 @@ def validate():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("validate", "generate"))
+    parser.add_argument("mode", choices=("validate", "generate", "reannotate"))
     parser.add_argument("--step", type=int, choices=(0,1000,2000))
     parser.add_argument("--arm", choices=("A","B","C","D"))
     parser.add_argument("--plan", choices=tuple(PLANS), help="omit to run the complete panel")
@@ -147,11 +147,38 @@ def main():
         print(f"validated {len(plans)} plans; 8 seeds; 4-frame stride; no unintended bilateral flight")
         return
     if args.step is None or args.arm is None:
-        parser.error("generate requires --step and --arm")
+        parser.error("generation/reannotation requires --step and --arm")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable in this execution environment; refusing CPU generation")
     device = torch.device(args.device)
     model, ae, posterior, checkpoint, saved = load_arm(args.arm, args.step, device)
+    if args.mode == "reannotate":
+        names = [args.plan] if args.plan else list(PLANS)
+        seeds = [args.seed] if args.seed else list(SEEDS)
+        for name in names:
+            caption, prescribed = expand(name)
+            for seed in seeds:
+                path = OUT / f"step_{args.step:04d}" / f"arm_{args.arm}" / name / f"seed_{seed}.npz"
+                if not path.exists():
+                    raise FileNotFoundError(path)
+                with np.load(path, allow_pickle=False) as z:
+                    arrays = {k: z[k] for k in z.files}
+                world = torch.as_tensor(arrays["world"][None], device=device, dtype=torch.float32)
+                marginals = posterior_readouts(posterior, model, world, caption, posterior.smpl_mean)
+                arrays.update({
+                    "posterior_learned": marginals[0].cpu().numpy().astype(np.float32),
+                    "posterior_learned_edge": marginals[1].cpu().numpy().astype(np.float32),
+                    "posterior_uniform": marginals[2].cpu().numpy().astype(np.float32),
+                    "posterior_uniform_edge": marginals[3].cpu().numpy().astype(np.float32),
+                })
+                sums = arrays["posterior_uniform_edge"].sum(axis=(-1,-2))
+                if not np.isfinite(sums).all() or np.max(np.abs(sums - 1)) > 5e-4:
+                    raise RuntimeError(f"invalid edge marginal normalization for {path}")
+                tmp = path.with_suffix(".repair.npz")
+                np.savez_compressed(tmp, **arrays)
+                tmp.replace(path)
+                print(json.dumps({"reannotated": str(path), "max_edge_sum_error": float(np.abs(sums-1).max())}), flush=True)
+        return
     names = [args.plan] if args.plan else list(PLANS)
     seeds = [args.seed] if args.seed else list(SEEDS)
     for name in names:
