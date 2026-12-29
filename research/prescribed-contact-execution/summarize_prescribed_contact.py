@@ -102,7 +102,7 @@ def frame_measurements(arm, weights, plan, seed, z):
     points, _, _ = foot_measurements(ankle, toe, geom)
     points = points.numpy()
     t = len(world)
-    out = {"arm": np.full((2,t), arm, dtype="U1"),
+    out = {"arm": np.full((2,t), arm, dtype="U4"),
            "weights": np.full((2,t), weights, dtype="U3"),
            "plan": np.full((2,t), plan, dtype="U32"),
            "seed": np.full((2,t), seed, dtype=np.int64),

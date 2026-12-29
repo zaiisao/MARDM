@@ -42,8 +42,8 @@ def main():
     torch.cuda.set_device(device)
     torch.set_num_threads(2)
 
-    data = Path('/tmp/physmard-gradient-audit/data/HumanML3D')
-    normalizer = Path('/home/sogang/jaehoon/MARDM/datasets/HumanML3D')
+    data = Path('/disk4/jaehoon/HumanML3D')
+    normalizer = data
     mean = np.load(normalizer / 'Mean.npy').astype('float32')
     std = np.load(normalizer / 'Std.npy').astype('float32')
     eval_mean = np.load(ROOT / 'utils/eval_mean_std/t2m/eval_mean.npy').astype('float32')
