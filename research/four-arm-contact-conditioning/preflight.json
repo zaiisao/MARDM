@@ -1,0 +1,31 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "hidden_parity_max_abs": 0.0,
+  "prediction_parity_max_abs": 0.0,
+  "valid_padding_invariance_max_abs": 0.0,
+  "native_generation_parity_max_abs": 0.0,
+  "direct_projection_grad_norm": 87541.4921875,
+  "MAR_output_grad_norm": 11679.72265625,
+  "MAR_internal_grad_norm_after_temporary_warmup": 116.403564453125,
+  "paired_loss_example": 0.009720462374389172,
+  "paired_direct_grad_norm": 0.005549699068069458,
+  "direct_projection_initial_max_abs": 0.0,
+  "trainable": {
+    "contact_adapter.state_embedding.weight": 448,
+    "contact_adapter.state_projection.weight": 65536,
+    "contact_adapter.state_projection.bias": 1024,
+    "contact_adapter.ordered_state_projection.weight": 262144,
+    "contact_adapter.ordered_state_projection.bias": 1024,
+    "contact_adapter.state_position_side.weight": 100352,
+    "contact_adapter.norm.weight": 1024,
+    "contact_adapter.norm.bias": 1024,
+    "contact_adapter.attention.in_proj_weight": 3145728,
+    "contact_adapter.attention.in_proj_bias": 3072,
+    "contact_adapter.attention.out_proj.weight": 1048576,
+    "contact_adapter.attention.out_proj.bias": 1024,
+    "contact_adapter.output.weight": 1048576,
+    "contact_adapter.output.bias": 1024,
+    "DiffMLPs.net.physical_embed.weight": 121856
+  },
+  "note": "temporary warm-up was restored; model was not saved"
+}

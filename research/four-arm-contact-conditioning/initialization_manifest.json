@@ -1,0 +1,44 @@
+{
+  "base_branch": "origin/human-rewrite",
+  "base_commit": "11bee9ad11cdbdb888b784155c38d6db8f442a53",
+  "generator": {
+    "path": "/disk2/janine/mardm_diffgen_physics_100/C/step_0000.pt",
+    "sha256": "8315048ff45398dd899debb8a973a0f94764e01cf0b5b07aeaf030476d1e52ec",
+    "update": 0,
+    "parameterization": "direct clean-latent (x0)",
+    "direct_projection": "DiffMLPs.net.physical_embed.weight; shape [1792,68]; exactly zero at initialization"
+  },
+  "frozen_models": {
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "posterior": {
+      "path": "/disk3/jaehoon/contact_model_20261223/contact_posterior_best.pt",
+      "sha256": "d3ad55d42fc491ee0ae9a4147f49edbbece3b62d2ac681bb2c0266b59350b434"
+    },
+    "deployment_prior": {
+      "path": "/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt",
+      "sha256": "6d82e98facc74707e1afa6879b0c85d12c36aa124c64451f2d48f70e979c7918"
+    }
+  },
+  "normalization": {
+    "dataset": "/disk4/jaehoon/HumanML3D",
+    "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+    "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9"
+  },
+  "paired_training_pool": {
+    "path": "/disk1/jaehoon/direct_denoiser_contact_20261221/paired_current.npz",
+    "sha256": "6f80bbc71428e19522d94cd92af3e023baa178a1b1eeefdfcf2800889f2bffe4",
+    "screened_sources": 117,
+    "split_check": "all 117 accepted source IDs are in HumanML3D train.txt; none are in test.txt"
+  },
+  "controlled_intervention_panel": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/controlled_localized_2000_32.npz",
+    "sha256": "8a0483ae0b16ae8f07725e218181108bf726e9766e8c2c41729baecac9bd9b73",
+    "sources": 32,
+    "seeds": [2026121501, 2026121502],
+    "indices": [0, 2, 3, 5, 9, 10, 29, 42, 48, 63, 67, 72, 91, 96, 121, 128, 131, 134, 140, 155, 157, 182, 183, 202, 216, 244, 250, 251, 252, 253, 254, 255]
+  }
+}

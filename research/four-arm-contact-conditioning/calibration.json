@@ -1,0 +1,76 @@
+{
+  "coefficient": 283229.2712121165,
+  "historical_mse_coefficient": 0.17222657054662704,
+  "method": "median of eight training-only VLB-to-paired gradient-norm ratios on DiffMLPs.net.physical_embed.weight",
+  "rows": [
+    {
+      "draw": 0,
+      "native_vlb": -69195.9296875,
+      "paired_difference": 0.020632293075323105,
+      "native_grad_norm": 3136.361328125,
+      "paired_grad_norm": 0.005891584325581789,
+      "native_to_paired_grad_ratio": 532345.9963912657
+    },
+    {
+      "draw": 1,
+      "native_vlb": -44869.1953125,
+      "paired_difference": 0.017982466146349907,
+      "native_grad_norm": 990.0004272460938,
+      "paired_grad_norm": 0.005499471444636583,
+      "native_to_paired_grad_ratio": 180017.37752663522
+    },
+    {
+      "draw": 2,
+      "native_vlb": -45710.94921875,
+      "paired_difference": 0.015204614959657192,
+      "native_grad_norm": 2514.495361328125,
+      "paired_grad_norm": 0.004750420339405537,
+      "native_to_paired_grad_ratio": 529320.6035832161
+    },
+    {
+      "draw": 3,
+      "native_vlb": -8901.8837890625,
+      "paired_difference": 0.01507947500795126,
+      "native_grad_norm": 483.15350341796875,
+      "paired_grad_norm": 0.003295068396255374,
+      "native_to_paired_grad_ratio": 146629.2790665713
+    },
+    {
+      "draw": 4,
+      "native_vlb": -17330.125,
+      "paired_difference": 0.018450843170285225,
+      "native_grad_norm": 1671.73095703125,
+      "paired_grad_norm": 0.0053903586231172085,
+      "native_to_paired_grad_ratio": 310133.5317212158
+    },
+    {
+      "draw": 5,
+      "native_vlb": 1699.042236328125,
+      "paired_difference": 0.01844850182533264,
+      "native_grad_norm": 369.7196044921875,
+      "paired_grad_norm": 0.006350347772240639,
+      "native_to_paired_grad_ratio": 58220.37119106261
+    },
+    {
+      "draw": 6,
+      "native_vlb": -38722.1015625,
+      "paired_difference": 0.016191143542528152,
+      "native_grad_norm": 2404.116455078125,
+      "paired_grad_norm": 0.005713042337447405,
+      "native_to_paired_grad_ratio": 420811.9445080618
+    },
+    {
+      "draw": 7,
+      "native_vlb": -17834.033203125,
+      "paired_difference": 0.022937506437301636,
+      "native_grad_norm": 1264.0965576171875,
+      "paired_grad_norm": 0.004931616131216288,
+      "native_to_paired_grad_ratio": 256325.01070301727
+    }
+  ],
+  "initialization_sha256": "8315048ff45398dd899debb8a973a0f94764e01cf0b5b07aeaf030476d1e52ec",
+  "paired_cache": "/disk1/jaehoon/direct_denoiser_contact_20261221/paired_current.npz",
+  "paired_cache_sha256": "6f80bbc71428e19522d94cd92af3e023baa178a1b1eeefdfcf2800889f2bffe4",
+  "paired_sources": 117,
+  "seed": 2026123001
+}

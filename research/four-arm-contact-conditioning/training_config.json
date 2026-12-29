@@ -1,0 +1,37 @@
+{
+  "arms": {
+    "A": {"mar_contact": false, "paired_difference": false},
+    "B": {"mar_contact": true, "paired_difference": false},
+    "C": {"mar_contact": false, "paired_difference": true},
+    "D": {"mar_contact": true, "paired_difference": true}
+  },
+  "initialization": "/disk2/janine/mardm_diffgen_physics_100/C/step_0000.pt",
+  "updates": 2000,
+  "checkpoint_updates": [0, 100, 500, 1000, 2000],
+  "native_batch_size": 16,
+  "paired_batch_size": 4,
+  "optimizer": {"name": "AdamW", "learning_rate": 0.001, "betas": [0.9, 0.999], "weight_decay": 0.0},
+  "gradient_clip_global_norm": 1.0,
+  "scheduler": null,
+  "reconstruction_objective": "MARDM.forward_loss current native VLB",
+  "paired_objective": "supervised predicted clean-latent difference against cached recorded target difference; mean squared reduction",
+  "paired_coefficient": 283229.2712121165,
+  "paired_coefficient_calibration": "one shared update-zero coefficient from median of eight training-only direct-projection gradient norm ratios",
+  "physics_likelihood": "disabled and not evaluated in the training loop",
+  "frozen": ["AE", "text encoder", "MAR backbone", "DiffMLP backbone", "contact posterior", "deployment prior"],
+  "trainable": {
+    "all_arms": ["DiffMLPs.net.physical_embed.weight"],
+    "B_and_D_add": "contact_adapter.*"
+  },
+  "matched_random_streams": {
+    "base_seed": 2026122102,
+    "native_permutation_seed": 2026122502,
+    "native_per_update_seed": "base_seed + 100000 + update",
+    "paired_rng_seed": 2026122602,
+    "paired_timestep_noise_seed": "native_per_update_seed + 700000"
+  },
+  "native_inference": {"cfg": 1.0, "mar_iterations": 18, "token_diffusion_steps": 50, "temperature": 1.0},
+  "device_allocation": {"A": "GPU 0", "B": "GPU 1", "C": "GPU 2", "D": "GPU 3"},
+  "server_output": "/disk2/janine/mardm_four_arm_contact_conditioning",
+  "server_logs": "/disk2/janine/mardm_four_arm_contact_conditioning/logs"
+}

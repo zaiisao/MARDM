@@ -14,12 +14,61 @@ from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, co
 #################################################################################
 #                                      MARDM                                    #
 #################################################################################
+class ContactStateAdapter(nn.Module):
+    """Aligned local cross-attention over ordered four-frame, two-foot states."""
+    def __init__(self, hidden_size, num_states, temporal_stride, max_tokens=49, state_dim=64, num_heads=4):
+        super().__init__()
+        self.temporal_stride = temporal_stride
+        self.state_embedding = nn.Embedding(num_states, state_dim)
+        self.state_projection = nn.Linear(state_dim, hidden_size)
+        self.ordered_state_projection = nn.Linear(temporal_stride * state_dim, hidden_size)
+        self.state_position_side = nn.Embedding(2 * max_tokens, hidden_size)
+        self.norm = nn.LayerNorm(hidden_size)
+        self.attention = nn.MultiheadAttention(hidden_size, num_heads, dropout=0.0, batch_first=True)
+        self.output = nn.Linear(hidden_size, hidden_size)
+        self.num_heads = num_heads
+
+    def encode(self, contact_states, token_count):
+        batch = contact_states.shape[0]
+        frame_count = token_count * self.temporal_stride
+        if contact_states.ndim != 3 or contact_states.shape[1] != 2 or contact_states.shape[2] < frame_count:
+            raise ValueError("contact states must be [batch, 2, at least token_count * temporal_stride]")
+        states = contact_states[:, :, :frame_count].long()
+        embedded = self.state_embedding(states)
+        embedded = embedded.reshape(batch, 2, token_count, self.temporal_stride, -1)
+        embedded = embedded.permute(0, 2, 1, 3, 4)
+        pooled = embedded.mean(dim=3).reshape(batch, 2 * token_count, -1)
+        ordered = embedded.reshape(batch, 2 * token_count, self.temporal_stride * embedded.shape[-1])
+        positions = torch.arange(2 * token_count, device=states.device)
+        return (
+            self.state_projection(pooled)
+            + self.ordered_state_projection(ordered)
+            + self.state_position_side(positions)[None]
+        )
+
+    def forward(self, query, keys, padding_mask):
+        batch, token_count = query.shape[:2]
+        key_positions = torch.arange(2 * token_count, device=query.device) // 2
+        query_positions = torch.arange(token_count, device=query.device)
+        attention_mask = (query_positions[:, None] - key_positions[None, :]).abs() > 1
+        attention_mask = attention_mask[None].expand(batch, -1, -1).clone()
+        valid_lengths = (~padding_mask).sum(dim=1)
+        for index, valid_length in enumerate(valid_lengths.tolist()):
+            attention_mask[index, valid_length:, :2] = False
+        attended = self.attention(
+            self.norm(query), keys, keys,
+            key_padding_mask=padding_mask.repeat_interleave(2, dim=1),
+            attn_mask=attention_mask.repeat_interleave(self.num_heads, dim=0), need_weights=False
+        )[0]
+        return query + self.output(attended)
+
+
 class MARDM(nn.Module):
     def __init__(self, ae_dim, cond_mode, temporal_stride, contact_model,
                  latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, cond_drop_prob=0.1,
-                 clip_version='ViT-B/32', **kargs):
+                 clip_version='ViT-B/32', contact_conditioning=False, **kargs):
         super(MARDM, self).__init__()
 
         self.ae_dim = ae_dim
@@ -58,11 +107,18 @@ class MARDM(nn.Module):
             raise KeyError("Unsupported condition mode!!!")
 
         self.mask_latent = nn.Parameter(torch.zeros(1, 1, self.ae_dim))
+        self.contact_adapter = (
+            ContactStateAdapter(self.latent_dim, self.num_states, self.temporal_stride)
+            if contact_conditioning else None
+        )
 
         self.apply(self.__init_weights)
         for block in self.MARTransformer:
             nn.init.constant_(block.adaLN_modulation[-1].weight, 0)
             nn.init.constant_(block.adaLN_modulation[-1].bias, 0)
+        if self.contact_adapter is not None:
+            nn.init.zeros_(self.contact_adapter.output.weight)
+            nn.init.zeros_(self.contact_adapter.output.bias)
 
         if self.cond_mode == 'text':
             print('Loading CLIP...')
@@ -114,20 +170,35 @@ class MARDM(nn.Module):
         else:
             return cond
 
-    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None):
+    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None, contact_states=None):
         cond = self.mask_cond(cond, force_mask=force_mask)
         x = self.input_process(latents)
         cond = self.cond_emb(cond)
         x = self.position_enc(x)
         x = x.permute(1, 0, 2)
+        contact_keys = None
+        if self.contact_adapter is not None:
+            if contact_states is None:
+                raise ValueError("MAR contact conditioning requires contact states")
+            contact_keys = self.contact_adapter.encode(contact_states, x.shape[1])
         if mask is not None: # hard pseudo reorder, in practice, after pe, for transformer encoder architecture should be near same without hard because of bidirectional attention.
             sort_indices = torch.argsort(mask.to(torch.float), dim=1)
             x = torch.gather(x, dim=1, index=sort_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
             inverse_indices = torch.argsort(sort_indices, dim=1)
             padding_mask = torch.gather(padding_mask, dim=1, index=sort_indices)
+            if contact_keys is not None:
+                batch, tokens, _, width = contact_keys.reshape(
+                    contact_keys.shape[0], -1, 2, contact_keys.shape[-1]
+                ).shape
+                contact_keys = torch.gather(
+                    contact_keys.reshape(batch, tokens, 2, width), 1,
+                    sort_indices[:, :, None, None].expand(-1, -1, 2, width)
+                ).reshape(batch, tokens * 2, width)
 
         for block in self.MARTransformer:
             x = block(x, cond, padding_mask)
+            if contact_keys is not None:
+                x = self.contact_adapter(x, contact_keys, padding_mask)
         if mask is not None:
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
@@ -173,7 +244,7 @@ class MARDM(nn.Module):
         mask_mlatents = get_mask_subset_prob(mask & ~mask_rlatents, 0.88)
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
-        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
+        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask, contact_states=contact_states)
         physical_condition = self.contact_condition(geometry, contact_states, l)
         diffusion_timesteps = diffusion_timesteps.unsqueeze(-1).expand(-1, -1, l).reshape(-1)
         if not mask.any():
@@ -206,9 +277,15 @@ class MARDM(nn.Module):
             reorder_mask = mask.clone()
         else:
             reorder_mask = None
-        logits = self.forward(latents, cond_vector, padding_mask, force_mask=force_mask, mask=reorder_mask)
+        logits = self.forward(
+            latents, cond_vector, padding_mask, force_mask=force_mask, mask=reorder_mask,
+            contact_states=contact_states
+        )
         if cfg != 1 and not force_mask:
-            aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
+            aux_logits = self.forward(
+                latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask,
+                contact_states=contact_states
+            )
             mixed_logits = torch.cat([logits, aux_logits], dim=0)
         else:
             mixed_logits = logits
