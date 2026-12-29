@@ -140,6 +140,7 @@ def summarize_groups(rows, all_plan_ids):
              "mean_relative_support_vx_m_s","mean_relative_support_vz_m_s",
              "grounded_edge_fraction","above_tolerance_edge_fraction","penetrating_edge_fraction",
              "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
+             "mean_penetration_m",
              "max_penetration_m","mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s","mean_root_relative_joint_range_m")
     grouped={}
     for r in rows:
@@ -185,6 +186,7 @@ def summarize_groups(rows, all_plan_ids):
                                 "marginal_nll","mean_horizontal_support_or_ankle_speed_m_s","mean_height_m",
                                 "grounded_edge_fraction","above_tolerance_edge_fraction","penetrating_edge_fraction",
                                 "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
+                                "mean_penetration_m",
                                 "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s"})
             if len(d)>1 and primary:
                 sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
@@ -445,6 +447,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "grounded_fraction":float(np.mean(np.abs(height)<=0.020287618041038513)) if len(height) else np.nan,
                          "airborne_fraction":float(np.mean(height>0.020287618041038513)) if category=="AIR" and len(height) else np.nan,
                          "penetration_fraction":float(np.mean(height<0)) if len(height) else np.nan,
+                         "mean_penetration_m":float(np.mean(np.maximum(-height,0))) if len(height) else np.nan,
                          "max_penetration_m":float(max(0,-np.nanmin(height))) if len(height) else np.nan,
                          "matched_opposite_count":int(len(matched_target_h)),
                          "matched_target_height_m":float(np.mean(matched_target_h)) if len(matched_target_h) else np.nan,
