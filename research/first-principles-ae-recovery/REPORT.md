@@ -292,32 +292,33 @@ finite optimizer trajectories.
 
 ### Reproduction and files
 
-Run from the repository root in the MARDM environment:
+The correction rerun used these existing entry points from repository root:
 
 ```bash
 PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage stage3
+  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage optimize --panel archived --device cuda:0 --out /disk2/janine/physmard_ae_recovery/corrected_00de0ac
 PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage ae
-PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage optimize --panel archived --device cuda:1
-PYTHONPATH=. /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage optimize --panel diagnostic --device cuda:0
+  research/first-principles-ae-recovery/stage3_ae_recovery.py --stage optimize --panel diagnostic --device cuda:1 --out /disk2/janine/physmard_ae_recovery/corrected_00de0ac
 PYTHONPATH=research/first-principles-ae-recovery:. \
   /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/stage4_gradient_attribution.py --panel archived --device cuda:2 --sources 4
+  research/first-principles-ae-recovery/stage4_gradient_attribution.py --panel archived --device cuda:2 --sources 4 --out /disk2/janine/physmard_ae_recovery/corrected_00de0ac
 PYTHONPATH=research/first-principles-ae-recovery:. \
   /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/stage4_gradient_attribution.py --panel diagnostic --device cuda:3 --sources 4
+  research/first-principles-ae-recovery/stage4_gradient_attribution.py --panel diagnostic --device cuda:3 --sources 4 --out /disk2/janine/physmard_ae_recovery/corrected_00de0ac
 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
-  research/first-principles-ae-recovery/summarize_stage4.py
+  research/first-principles-ae-recovery/summarize_stage4.py --root /disk2/janine/physmard_ae_recovery/corrected_00de0ac --out research/first-principles-ae-recovery/results
 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
   research/first-principles-ae-recovery/plot_stage4.py
+PYTHONPATH=research/first-principles-ae-recovery:. \
+  /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  research/first-principles-denoiser-recovery/stage5_oracle_followup.py
 ```
 
 Representative gradient decomposition and aggregate/plot commands are in the
 same directory. Large input arrays, model checkpoint, and full uncompressed
 trajectories remain on the server under `/disk2/janine/physmard_ae_recovery/`.
-Compact source-level trajectories are compressed in the repository results;
-raw motion arrays and checkpoints are not committed. No neural network was
-trained and no production likelihood or model code was changed.
+Compact corrected source-level trajectories are compressed in the repository
+results; raw motion arrays and checkpoints are not committed. The Stage 3
+motion-space controls and Stage 4 AE floor/corruption propagation do not call
+`physical_nll()` and were reused unchanged. No neural network was trained and
+no production likelihood or model code was changed.
