@@ -1,12 +1,13 @@
 """Matched plan-pair summaries from summarize_prescribed_contact.py outputs."""
 import csv
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE=Path(__file__).resolve().parent
-IN=HERE/"results"
+IN=HERE.parent/"prescribed-contact-physics-comparison"/"results"
 SIDE_PAIRS=[
     ("lift_early","02_lift_left_early","03_lift_right_early","AIR"),
     ("lift_late","04_lift_left_late","05_lift_right_late","AIR"),
@@ -23,6 +24,11 @@ TIMING_PAIRS=[
 
 
 def main():
+    global IN
+    weights = sys.argv[1] if len(sys.argv) > 1 else "raw"
+    if weights not in ("raw", "ema"):
+        raise ValueError("weight type must be raw or ema")
+    IN = IN / weights
     d=pd.read_csv(IN/"per_motion.csv",low_memory=False)
     physical=d[(d.readout=="physical")].set_index(["arm","step","plan","seed","foot","level"])
     event=pd.read_csv(IN/"events.csv",low_memory=False).set_index(["arm","step","plan","seed","foot","readout","event_class"])
@@ -30,8 +36,8 @@ def main():
         try: return float(physical.loc[(arm,step,plan,seed,foot,level),col])
         except (KeyError,TypeError): return np.nan
     rows=[]
-    for arm in "ABCD":
-      for step in (0,1000,2000):
+    for arm in ("R", "P"):
+      for step in (2000,):
        for case,left_plan,right_plan,target_level in SIDE_PAIRS:
         for seed in range(2026122901,2026122909):
             for plan,foot,other,side in ((left_plan,"left","right","left"),(right_plan,"right","left","right")):
@@ -83,23 +89,24 @@ def main():
                                  root_speed_m_s=root_speed,root_travel_m=travel,nonfoot_speed_m_s=nonfoot))
        for case,early,late,foot,event_class,shift in TIMING_PAIRS:
         for seed in range(2026122901,2026122909):
-            vals=[]
             foot_idx=0 if foot=="left" else 1
-            for plan in (early,late):
-                try: e=event.loc[(arm,step,plan,seed,foot_idx,"P1",event_class)]
-                except KeyError: e={"matched_events_4f":0,"onset_signed_error_frames":np.nan}
-                vals.append(e)
-            early_match=float(vals[0]["matched_events_4f"])>0; late_match=float(vals[1]["matched_events_4f"])>0
-            realized=(shift+float(vals[1]["onset_signed_error_frames"])-float(vals[0]["onset_signed_error_frames"])) if early_match and late_match else np.nan
-            rows.append(dict(kind="timing",arm=arm,step=step,case=case,seed=seed,early_plan=early,late_plan=late,
-                             requested_shift_frames=shift,early_matched=early_match,late_matched=late_match,
-                             realized_shift_frames=realized,timing_gain=realized/shift if np.isfinite(realized) else np.nan,
-                             correct_shift_direction=bool(realized>0) if np.isfinite(realized) else False))
+            for event_readout in ("P1", "physical_clearance"):
+                vals=[]
+                for plan in (early,late):
+                    try: e=event.loc[(arm,step,plan,seed,foot_idx,event_readout,event_class)]
+                    except KeyError: e={"matched_events_4f":0,"onset_signed_error_frames":np.nan}
+                    vals.append(e)
+                early_match=float(vals[0]["matched_events_4f"])>0; late_match=float(vals[1]["matched_events_4f"])>0
+                realized=(shift+float(vals[1]["onset_signed_error_frames"])-float(vals[0]["onset_signed_error_frames"])) if early_match and late_match else np.nan
+                rows.append(dict(kind="timing",arm=arm,step=step,case=case,event_readout=event_readout,seed=seed,early_plan=early,late_plan=late,
+                                 requested_shift_frames=shift,early_matched=early_match,late_matched=late_match,
+                                 realized_shift_frames=realized,timing_gain=realized/shift if np.isfinite(realized) else np.nan,
+                                 correct_shift_direction=bool(realized>0) if np.isfinite(realized) else False))
     per=pd.DataFrame(rows); per.to_csv(IN/"counterfactual_pairs.csv",index=False)
     rng=np.random.default_rng(3407); summary=[]
-    for key,g in per.groupby(["kind","arm","step","case"],dropna=False):
+    for key,g in per.groupby(["kind","arm","step","case"] + (["event_readout"] if "event_readout" in per.columns else []),dropna=False):
         unit=g.groupby("seed",as_index=False).mean(numeric_only=True) if key[0]=="side" else g
-        rec=dict(zip(("kind","arm","step","case"),key),n_seed=unit.seed.nunique())
+        rec=dict(zip(("kind","arm","step","case","event_readout"),key),n_seed=unit.seed.nunique())
         for col in unit.select_dtypes(include=[np.number]).columns:
             if col in {"seed","step","requested_shift_frames"}: continue
             x=unit[col].dropna().to_numpy()
@@ -159,10 +166,10 @@ def main():
                               both_left_and_right_all_frames_success_fraction=float(ok.mean())))
     pd.DataFrame(pair_rows).to_csv(IN/"lift_bilateral_success.csv",index=False)
     arch_rows=[]
-    for step in (1000,2000):
+    for step in (2000,):
       for case in ("lift_early","lift_late"):
        for side in ("left","right"):
-        for a,b in (("A","B"),("C","D"),("A","C"),("B","D"),("A","D")):
+        for a,b in (("R","P"),):
             aa=lift[(lift.arm==a)&(lift.step==step)&(lift.case==case)&(lift.side==side)].set_index("seed")
             bb=lift[(lift.arm==b)&(lift.step==step)&(lift.case==case)&(lift.side==side)].set_index("seed")
             common=sorted(set(aa.index)&set(bb.index))
@@ -181,8 +188,8 @@ def main():
 
     # Causal same-window side response: a plan's AIR window is reused for both feet.
     causal_rows=[]
-    for arm in "ABCD":
-      for step in (0,1000,2000):
+    for arm in ("R", "P"):
+      for step in (2000,):
        for case,left_plan,right_plan in (("early","02_lift_left_early","03_lift_right_early"),
                                          ("late","04_lift_left_late","05_lift_right_late")):
         for seed in range(2026122901,2026122909):
