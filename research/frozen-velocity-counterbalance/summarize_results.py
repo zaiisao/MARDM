@@ -66,12 +66,13 @@ def main():
         for filename,target in ((f"block_preferences_{rep}.csv",prefs),(f"stress_{rep}.csv",stress),(f"selectivity_{rep}.csv",select)):
             for row in read_csv(a.root/filename):
                 row["split"]=meta["split"]
-                for k in ("batch_item_replica",):row[k]=int(row[k])
                 if "block_preferences" in filename:
+                    row["batch_item_replica"]=int(row["batch_item_replica"])
                     row["source_id"]=int(meta["source_indices"][int(row["batch_item_replica"])%batch])
                     for k in ("scale_derivative","preferred_scale","C2_scale_derivative","C2_preferred_scale","reference_speed_mean","predicted_speed_mean"):row[k]=fnum(row[k])
                     for k in ("amplitude_underprediction","C1_acceleration_incentive","C2_acceleration_incentive","incorrect_C1_slowing_pressure","incorrect_C2_slowing_pressure"):row[k]=row[k].lower()=="true"
                 if "stress" in filename:
+                    row["batch_item_replica"]=int(row["batch_item_replica"])
                     row["source_id"]=int(meta["source_indices"][int(row["batch_item_replica"])%batch])
                     for k in ("reference_speed_m_s","predicted_speed_m_s","C1_scale_derivative","C2_scale_derivative","C1_preferred_scale","C2_preferred_scale"):row[k]=fnum(row[k])
                     for k in ("underpredicted_amplitude","C1_acceleration_when_slow","C2_acceleration_when_slow","C1_incorrect_slowing_when_slow","C2_incorrect_slowing_when_slow"):row[k]=row[k].lower()=="true"
@@ -113,14 +114,21 @@ def main():
         row["n_sources"]=len(rr);row["degenerate_C1_blocks"]=sum(q["degenerate_C1_count"] for q in rr);row["degenerate_C2_blocks"]=sum(q["degenerate_C2_count"] for q in rr)
         directional.append(row)
     write_csv(a.out/"directional_summary.csv",directional)
-    stress_summary=[]
-    for key,rr in group(stress,("split","condition","state","stress")).items():
-        split,cond,state,name=key
-        row={"split":split,"condition":cond,"state":state,"stress":name,"n_blocks":len(rr),"n_sources":len(set(q["source_id"] for q in rr))}
-        for metric in ("C1_acceleration_when_slow","C2_acceleration_when_slow","C1_incorrect_slowing_when_slow","C2_incorrect_slowing_when_slow"):
-            slow=[q for q in rr if q["underpredicted_amplitude"]]
-            vals=[float(q[metric]) for q in slow]
-            row[metric+"_fraction"]=float(np.mean(vals)) if vals else None
+    stress_summary=[];stress_source_rows=[]
+    for key,rr in group(stress,("split","condition","state","stress","source_id")).items():
+        split,cond,state,name,sid=key;slow=[q for q in rr if q["underpredicted_amplitude"]]
+        stress_source_rows.append({"split":split,"condition":cond,"state":state,"stress":name,"source_id":sid,"blocks":len(rr),
+          "slow_fraction":float(np.mean([q["underpredicted_amplitude"] for q in rr])),
+          "C1_acceleration_when_slow":float(np.mean([q["C1_acceleration_when_slow"] for q in slow])) if slow else None,
+          "C2_acceleration_when_slow":float(np.mean([q["C2_acceleration_when_slow"] for q in slow])) if slow else None,
+          "C1_incorrect_slowing_when_slow":float(np.mean([q["C1_incorrect_slowing_when_slow"] for q in slow])) if slow else None,
+          "C2_incorrect_slowing_when_slow":float(np.mean([q["C2_incorrect_slowing_when_slow"] for q in slow])) if slow else None})
+    write_csv(a.out/"timing_stress_source_rows.csv",stress_source_rows)
+    for key,rr in group(stress_source_rows,("split","condition","state","stress")).items():
+        split,cond,state,name=key;row={"split":split,"condition":cond,"state":state,"stress":name,"n_sources":len(rr),"n_blocks":sum(q["blocks"] for q in rr)}
+        for metric in ("slow_fraction","C1_acceleration_when_slow","C2_acceleration_when_slow","C1_incorrect_slowing_when_slow","C2_incorrect_slowing_when_slow"):
+            s=source_boot([q[metric] for q in rr],seed=8200+int(state)*71+len(name))
+            row[metric]=s["mean"];row[metric+"_ci_low"]=s["ci_low"];row[metric+"_ci_high"]=s["ci_high"]
         stress_summary.append(row)
     write_csv(a.out/"timing_stress_summary.csv",stress_summary)
     select_summary=[]

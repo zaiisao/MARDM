@@ -20,11 +20,11 @@ def main():
     src=json.loads((a.root/f"sources_{a.replicate}.json").read_text());split=src["split"]
     mean_np=np.load(training.NORMALIZER/"Mean.npy").astype("float32");std_np=np.load(training.NORMALIZER/"Std.npy").astype("float32");mean=torch.tensor(mean_np,device=dev);std=torch.tensor(std_np,device=dev)
     ds=training.dataset(split,mean_np,std_np);batch=training.batch_at(ds,np.asarray(src["source_indices"],dtype=np.int64),SEED_BASE+a.replicate,dev);captions,motion,lengths,batch_hash=batch
-    if batch_hash!=src["batch_sha256"] or captions!=src["captions"]: raise RuntimeError("deterministic source batch reconstruction mismatch")
+    if batch_hash!=src["batch_sha256"] or list(captions)!=src["captions"]: raise RuntimeError("deterministic source batch reconstruction mismatch")
     crop_rows=[]
     for bi,di in enumerate(src["source_indices"]):
         name=ds.name_list[ds.pointer+int(di)];raw=ds.data_dict[name]["motion"]
-        norm=ds.transform(raw)[:,:mean_np.shape[0]]; target=motion[bi,:int(lengths[bi])].detach().cpu().numpy()
+        norm=ds.transform(raw[:,:mean_np.shape[0]]); target=motion[bi,:int(lengths[bi])].detach().cpu().numpy()
         first=np.flatnonzero(np.max(np.abs(norm[:len(norm)-len(target)+1]-target[0]),axis=1)<1e-5)
         best=None
         for start in first:
@@ -85,7 +85,7 @@ def main():
                         active=((states[bi,foot,:-1]==state)&(states[bi,foot,1:]==state)&(torch.arange(f-1,device=dev)<lengths[bi]-1))
                         if not active.any(): continue
                         xp=vpred[bi,foot][active];yp=vref[bi,foot][active];sp=xp.norm(dim=-1);sy=yp.norm(dim=-1);nd=(sp>1e-4)&(sy>1e-4)
-                        pr=edgepred[bi,foot][active]
+                        pr=edgepred[bi][active]
                         cos=((xp[nd]*yp[nd]).sum(-1)/(sp[nd]*sy[nd])).mean() if nd.any() else None
                         lag,nlag=__import__("run_replay").best_lag_summary(vpred[bi:bi+1,foot:foot+1],vref[bi:bi+1,foot:foot+1],states[bi:bi+1,foot:foot+1],lengths[bi:bi+1],state)
                         rows.append({"condition":label,"reference":ref_name,"replicate":a.replicate,"split":split,"source_id":int(src["source_indices"][bi]),"caption":captions[bi],"motion_family":family,"state":state,"foot":foot,"source_count":1,"edge_count":int(active.sum()),"reference_speed_m_s":float(sy.mean()),"predicted_speed_m_s":float(sp.mean()),"vector_error_m_s":float((xp-yp).norm(dim=-1).mean()),"magnitude_error_m_s":float((sp-sy).abs().mean()),"direction_cosine":float(cos) if cos is not None else None,"nearzero_reference_fraction":float((sy<.01).float().mean()),"nearzero_prediction_fraction":float((sp<.01).float().mean()),"edge_any_predicted_token_fraction":float(pr.float().mean()),"edge_fully_visible_context_fraction":float((~pr).float().mean()),"median_best_speed_lag_frames":lag,"timing_episodes":nlag})
