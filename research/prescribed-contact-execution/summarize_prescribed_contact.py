@@ -78,7 +78,10 @@ def event_scores(truth, pred):
     best=max(lag_scores,key=lambda x:(x[0],-abs(x[1]),-x[1]))
     out["best_alignment_lag_frames"] = best[1]
     out["best_alignment_f1"] = best[0]
-    for i, key in enumerate(("onset_abs_error_frames","onset_signed_error_frames","release_signed_error_frames","iou","gt_duration_frames","pred_duration_frames")):
+    for i, key in enumerate(("onset_abs_error_frames","onset_signed_error_frames","release_signed_error_frames","iou","gt_duration_frames","pred_duration_frames","duration_error_frames")):
+        if i == 6:
+            out[key] = float(np.mean([r[5]-r[4] for r in matches])) if matches else np.nan
+            continue
         out[key] = float(np.mean([r[i] for r in matches])) if matches else np.nan
     return out
 
@@ -87,6 +90,79 @@ def load_motion(arm, step, plan, seed):
     path = PANEL / f"step_{step:04d}" / f"arm_{arm}" / plan / f"seed_{seed}.npz"
     with np.load(path, allow_pickle=False) as z:
         return {k: z[k] for k in z.files}
+
+
+def summarize_groups(rows, all_plan_ids):
+    numeric=("accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
+             "marginal_nll","brier","mean_3d_support_or_ankle_speed_m_s",
+             "mean_horizontal_support_or_ankle_speed_m_s","mean_height_m","max_height_m",
+             "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
+             "mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s","mean_root_relative_joint_range_m")
+    grouped={}
+    for r in rows:
+        key=tuple(r.get(k) for k in ("arm","step","family","readout","level","scope","foot"))
+        grouped.setdefault(key,[]).append(r)
+    summary=[]
+    for key, rr in grouped.items():
+        out=dict(zip(("arm","step","family","readout","level","scope","foot"),key)); out["rows"]=len(rr)
+        for metric in numeric:
+            vals=np.asarray([r.get(metric,np.nan) for r in rr],dtype=float)
+            if np.isfinite(vals).any(): out[metric]=float(np.nanmean(vals))
+        summary.append(out)
+    # Pair by seed after averaging all plans within an action family. Seeds,
+    # rather than frame edges or repeated plans, are the bootstrap units.
+    pairs=[("A","B"),("A","C"),("B","D"),("C","D"),("A","D")]
+    lookup={}
+    for r in rows:
+        if "seed" not in r: continue
+        for metric in numeric:
+            value=r.get(metric)
+            if value is None: continue
+            key=(r.get("arm"),r.get("step"),r.get("family"),r.get("readout"),r.get("level"),r.get("scope"),r.get("foot"),metric,r["seed"])
+            lookup.setdefault(key,[]).append(value)
+    seed_means={k:float(np.nanmean(v)) for k,v in lookup.items() if np.isfinite(v).any()}
+    comparisons=[]
+    dimensions={(k[1],k[2],k[3],k[4],k[5],k[6],k[7]) for k in seed_means}
+    rng=np.random.default_rng(3407)
+    for step,family,readout,level,scope,foot,metric in sorted(dimensions,key=str):
+        for aa,bb in pairs:
+            a={k[-1]:v for k,v in seed_means.items() if k[:8]==(aa,step,family,readout,level,scope,foot,metric)}
+            b={k[-1]:v for k,v in seed_means.items() if k[:8]==(bb,step,family,readout,level,scope,foot,metric)}
+            common=sorted(set(a)&set(b));
+            if not common: continue
+            x=np.asarray([a[s] for s in common]); y=np.asarray([b[s] for s in common]); d=y-x
+            rec={"comparison":f"{bb}-{aa}","step":step,"family":family,"readout":readout,"level":level,"scope":scope,"foot":foot,"metric":metric,
+                 "paired_seeds":len(common),"reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
+                 "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
+            if len(d)>1:
+                sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
+            comparisons.append(rec)
+    for arm in "ABCD":
+        step_dims={(k[2],k[3],k[4],k[5],k[6],k[7]) for k in seed_means if k[0]==arm}
+        for family,readout,level,scope,foot,metric in sorted(step_dims,key=str):
+            for s0,s1 in ((0,1000),(1000,2000)):
+                a={k[-1]:v for k,v in seed_means.items() if k[:8]==(arm,s0,family,readout,level,scope,foot,metric)}
+                b={k[-1]:v for k,v in seed_means.items() if k[:8]==(arm,s1,family,readout,level,scope,foot,metric)}
+                common=sorted(set(a)&set(b))
+                if not common: continue
+                x=np.asarray([a[s] for s in common]); y=np.asarray([b[s] for s in common]); d=y-x
+                rec={"comparison":f"{s1}-{s0}","arm":arm,"step":s1,"family":family,"readout":readout,
+                     "level":level,"scope":scope,"foot":foot,"metric":metric,"paired_seeds":len(common),
+                     "reference_mean":float(x.mean()),"comparison_mean":float(y.mean()),"difference":float(d.mean()),
+                     "percent_change":float(100*d.mean()/x.mean()) if abs(x.mean())>1e-12 else np.nan}
+                if len(d)>1:
+                    sims=rng.choice(d,(20000,len(d)),replace=True).mean(1); rec["CI_low"],rec["CI_high"]=map(float,np.quantile(sims,[.025,.975]))
+                comparisons.append(rec)
+    id_groups={}
+    for r in all_plan_ids:
+        key=(r["arm"],r["step"],r["family"],r["readout"])
+        id_groups.setdefault(key,[]).append(r)
+    ids=[]
+    for key,rr in id_groups.items():
+        ids.append({"arm":key[0],"step":key[1],"family":key[2],"readout":key[3],"n_plan_seed":len(rr),
+                    "top1":float(np.mean([x["correct_top1"] for x in rr])),"mrr":float(np.mean([x["mrr"] for x in rr])),
+                    "mean_margin":float(np.mean([x["margin"] for x in rr])),"tie_fraction":float(np.mean([x["tie"] for x in rr]))})
+    return summary,comparisons,ids
 
 
 def evaluate_motion(arm, step, plan, seed, z):
@@ -298,7 +374,10 @@ def main():
                     result=evaluate_motion(arm,step,plan,seed,load_motion(arm,step,plan,seed))
                     rows.extend(result[0]); confusions.extend(result[1]); events.extend(result[2]); ids.extend(result[3])
     OUT.mkdir(parents=True,exist_ok=True)
-    for name,data in (("per_motion.csv",rows),("confusion_matrices.csv",confusions),("events.csv",events),("plan_identification.csv",ids)):
+    action_summary,paired,plan_summary=summarize_groups(rows,ids)
+    for name,data in (("per_motion.csv",rows),("confusion_matrices.csv",confusions),("events.csv",events),
+                      ("plan_identification.csv",ids),("action_summary.csv",action_summary),
+                      ("paired_arm_differences.csv",paired),("plan_identification_summary.csv",plan_summary)):
         keys=list(dict.fromkeys(k for row in data for k in row))
         with (OUT/name).open("w",newline="") as f:
             w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(data)
