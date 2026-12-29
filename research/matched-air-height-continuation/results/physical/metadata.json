@@ -1,0 +1,50 @@
+{
+  "start": "/disk2/janine/mardm_prescribed_contact_physics_comparison/raw/step_2000/arm_P",
+  "continuation": "/disk2/janine/mardm_matched_air_height_continuation/eval/raw",
+  "training_arm_labels": [
+    "START",
+    "P0",
+    "P1"
+  ],
+  "posterior_readouts": [
+    "posterior_trained_prior",
+    "posterior_uniform_prior"
+  ],
+  "steps": [
+    2000,
+    2025,
+    2050,
+    2100
+  ],
+  "plans": [
+    "01_stand",
+    "02_lift_left_early",
+    "03_lift_right_early",
+    "04_lift_left_late",
+    "05_lift_right_late",
+    "06_alternate_left_first",
+    "07_alternate_right_first",
+    "08_slide_left",
+    "09_slide_right",
+    "10_slide_left_delayed",
+    "11_rise_onto_forefeet",
+    "12_left_toe_support",
+    "13_right_toe_support",
+    "14_jump",
+    "15_walk_left_first",
+    "16_walk_right_first"
+  ],
+  "seeds": [
+    2026122901,
+    2026122902,
+    2026122903,
+    2026122904,
+    2026122905,
+    2026122906,
+    2026122907,
+    2026122908
+  ],
+  "bootstrap_unit": "matched seed block; all plans and both feet remain together",
+  "evaluator": "research/prescribed-contact-execution/summarize_prescribed_contact.py evaluate_motion/frame_measurements",
+  "motion_count": 896
+}

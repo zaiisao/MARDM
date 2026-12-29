@@ -1,0 +1,7 @@
+arm,step,foot,AIR_pad_cm,AIR_min_wholefoot_cm,AIR_above_tolerance_pct,target_above_tolerance_on_matched_window_pct,opposite_grounded_on_matched_window_pct,both_execution_pct,grounded_STICK_speed_cm_s,incorrectly_airborne_STICK_edges_pct,AIR_event_recall_4f_pct,AIR_onset_abs_error_frames
+START,2000,left,1.682,-0.839,16.016,16.016,80.859,14.844,111.837,7.167,37.500,1.200
+START,2000,right,1.565,-0.265,12.500,12.500,44.141,4.688,67.568,7.167,31.250,2.056
+P0,2100,left,2.349,0.205,19.531,19.531,91.797,19.531,44.672,7.000,46.875,1.682
+P0,2100,right,2.263,0.518,19.141,19.141,82.422,15.625,33.570,6.000,43.750,1.182
+P1,2100,left,2.349,0.204,19.531,19.531,91.797,19.531,44.564,7.000,46.875,1.682
+P1,2100,right,2.265,0.518,19.531,19.531,82.812,16.016,33.568,6.000,43.750,1.182

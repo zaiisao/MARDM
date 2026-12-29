@@ -1,0 +1,19 @@
+{
+  "step": 2050,
+  "weights": "raw",
+  "seed": 58021,
+  "panel": "256 length-stratified test motions",
+  "cfg": 1.0,
+  "mar_iterations": 18,
+  "ddpm_steps": 50,
+  "values": {
+    "fid": 2.273486319786713,
+    "diversity": 8.724501609802246,
+    "r_precision_top1": 0.3046875,
+    "r_precision_top2": 0.46875,
+    "r_precision_top3": 0.57421875,
+    "matching_score": 4.385427117347717,
+    "multimodality": 0.0,
+    "clip_score": 0.5260476891126018
+  }
+}

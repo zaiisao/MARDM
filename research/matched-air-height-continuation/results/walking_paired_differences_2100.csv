@@ -1,0 +1,21 @@
+foot,metric,start,P0_2100,P1_2100,P1_minus_P0,CI95_low,CI95_high,n_seed_blocks
+left,AIR pad height (cm),1.682,2.349,2.349,0.000,-0.001,0.001,8
+left,AIR minimum whole-foot clearance (cm),-0.839,0.205,0.204,-0.000,-0.001,0.000,8
+left,AIR above-tolerance fraction (pp),16.016,19.531,19.531,0.000,0.000,0.000,8
+left,"Target lift above tolerance, opposite STICK window (pp)",16.016,19.531,19.531,0.000,0.000,0.000,8
+left,Opposite foot grounded in target AIR window (pp),80.859,91.797,91.797,0.000,0.000,0.000,8
+left,Both-foot AIR/STICK execution (pp),14.844,19.531,19.531,0.000,0.000,0.000,8
+left,Grounded STICK support speed (cm/s),111.837,44.672,44.564,-0.108,-0.684,0.288,8
+left,Incorrectly airborne STICK edges (pp),7.167,7.000,7.000,0.000,0.000,0.000,8
+right,AIR pad height (cm),1.565,2.263,2.265,0.002,-0.001,0.006,8
+right,AIR minimum whole-foot clearance (cm),-0.265,0.518,0.518,0.000,-0.001,0.001,8
+right,AIR above-tolerance fraction (pp),12.500,19.141,19.531,0.391,0.000,1.172,8
+right,"Target lift above tolerance, opposite STICK window (pp)",12.500,19.141,19.531,0.391,0.000,1.172,8
+right,Opposite foot grounded in target AIR window (pp),44.141,82.422,82.812,0.391,0.000,1.172,8
+right,Both-foot AIR/STICK execution (pp),4.688,15.625,16.016,0.391,0.000,1.172,8
+right,Grounded STICK support speed (cm/s),67.568,33.570,33.568,-0.002,-0.016,0.007,8
+right,Incorrectly airborne STICK edges (pp),7.167,6.000,6.000,0.000,0.000,0.000,8
+left,AIR event recall within 4 frames (pp),37.500,46.875,46.875,0.000,0.000,0.000,8
+left,AIR onset absolute error (frames),1.229,1.719,1.719,0.000,0.000,0.000,8
+right,AIR event recall within 4 frames (pp),31.250,43.750,43.750,0.000,0.000,0.000,8
+right,AIR onset absolute error (frames),2.000,1.104,1.104,0.000,0.000,0.000,8

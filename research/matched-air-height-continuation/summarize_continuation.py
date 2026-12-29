@@ -117,8 +117,11 @@ def main():
                       for arm in ARMS}
             for step in STEPS:
                 for arm in ARMS:
+                    if arm == "START" and step != 2000:
+                        continue
+                    if arm != "START" and step == 2000:
+                        continue
                     step_key = 2000 if arm == "START" else step
-                    if arm == "START" and step != 2000: continue
                     blocks = values[arm][step_key]
                     trajectory.append({"level": level, "metric": metric, "step": step, "arm": arm,
                         "n_seed_blocks": len(blocks), "mean": float(np.mean(list(blocks.values()))) if blocks else np.nan})

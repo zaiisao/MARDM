@@ -1,0 +1,7 @@
+comparison,matched_state,n_sources,STICK_speed_change_pct,other_speed_change_pct,STICK_minus_other_pp,CI95_low_pp,CI95_high_pp
+P0-START,AIR,184,-13.181,4.547,-17.729,-34.575,-4.229
+P0-START,SLIDE,202,-12.622,-2.388,-10.234,-19.816,-1.433
+P1-START,AIR,184,-13.173,4.603,-17.775,-34.602,-4.268
+P1-START,SLIDE,202,-12.604,-2.257,-10.346,-19.977,-1.516
+P1-P0,AIR,184,0.018,0.117,-0.099,-0.300,0.036
+P1-P0,SLIDE,202,0.025,0.075,-0.050,-0.161,0.048
