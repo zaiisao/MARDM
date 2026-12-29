@@ -16,6 +16,19 @@ def write(path,rows):
  if rows:
   path.parent.mkdir(parents=True,exist_ok=True)
   with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rows for k in r)));w.writeheader();w.writerows(rows)
+
+def root_relative_metrics(w,ref,states,episode,n):
+ points=support_points_world(w,get_geometry(),n)[0];base=support_points_world(ref,get_geometry(),n)[0]
+ sup=np.stack([points[f,np.arange(n),np.where(states[f,:n]>=5,2,1)] for f in range(2)])
+ refsup=np.stack([base[f,np.arange(n),np.where(states[f,:n]>=5,2,1)] for f in range(2)])
+ root=np.diff(w[:n,0],axis=0)*20.;root0=np.diff(ref[:n,0],axis=0)*20.
+ rel=np.diff(sup-w[:n,0][None],axis=1)*20.;rel0=np.diff(refsup-ref[:n,0][None],axis=1)*20.
+ start,side=episode;edges=np.arange(start,start+6)
+ rmse=lambda x:float(np.sqrt(np.mean(np.square(x))))
+ return {'target_root_velocity_rmse_h_m_s':rmse((root-root0)[edges][:,[0,2]]),
+         'target_relative_foot_velocity_rmse_m_s':rmse((rel-rel0)[side,edges]),
+         'target_world_support_velocity_rmse_m_s':rmse((np.diff(sup,axis=1)-np.diff(refsup,axis=1))[side,edges]*20.)}
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--panel',choices=['archived','diagnostic','both'],default='both');p.add_argument('--sources',type=int,default=0);p.add_argument('--device',default='cuda:0');p.add_argument('--input-dir',default='/disk2/janine/physmard_ae_recovery/input');p.add_argument('--ae',default='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar');p.add_argument('--out',default='/disk2/janine/frozen_trajectory_likelihood/stage4');p.add_argument('--steps',type=int,default=100);a=p.parse_args()
  torch.set_num_threads(4);dev=torch.device(a.device);torch.cuda.set_device(dev);torch.cuda.reset_peak_memory_stats(dev);started=time.perf_counter()
@@ -71,7 +84,8 @@ def main():
        n=int(length[j]);met=motion_metrics(ww[j],cw[j],st[:,:n],ep,n)
        # Correct the legacy Stage 4 helper's missing 20 Hz factor for this report.
        d=ww[j,:n]-cw[j,:n];rv=np.diff(d-d[:,0:1],axis=0)*20.;met['root_relative_joint_vel_rmse_h']=float(np.sqrt(np.mean(rv[:,:,:][:,:,[0,2]]**2)))
-       row={'panel':pname,'source':sid,'input_row':int(idx[j]),'kind':kind,'sign':sign,'arm':arm,'step':step,'target_episode_start':ep[0],'target_side':ep[1],
+       kin=root_relative_metrics(ww[j],cw[j],st,ep,n)
+       row={'panel':pname,'source':sid,'input_row':int(idx[j]),'kind':kind,'sign':sign,'arm':arm,'step':step,'target_episode_start':ep[0],'target_side':ep[1],**kin,
         'loss_latent_clean':float(l_lat.detach()),'loss_position_quadratic':float(l_pos.detach()),'loss_velocity_quadratic':float(l_vel.detach()),'loss_physical_total':float(l_phys.detach()),
         'loss_height':float(parts['height'].detach()),'loss_pitch':float(parts['pitch'].detach()),'loss_sticking':float(parts['velocity'].detach()),'loss_penetration':float(parts['penetration'].detach()),
         'latent_delta_norm':float(delta.detach()[j].norm()),**met}
