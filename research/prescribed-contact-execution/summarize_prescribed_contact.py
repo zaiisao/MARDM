@@ -113,9 +113,14 @@ def frame_measurements(arm, weights, plan, seed, z):
            "ankle_height_m": ankle.numpy()[...,1], "toe_height_m": toe.numpy()[...,1],
            "posterior_P1_state": z["posterior_learned"].argmax(-1),
            "posterior_P2_state": z["posterior_uniform"].argmax(-1)}
-    selected = points[np.arange(2)[:,None], np.arange(t)[None,:], np.where(states >= 5, 2, 1)]
     velocity = np.full((2,t,3), np.nan)
-    velocity[:,1:] = np.diff(selected, axis=1) * 20.0
+    edge_state = states[:,1:]
+    point_id = np.where(edge_state >= 5, 2, 1)
+    side = np.arange(2)[:,None]
+    frame = np.arange(t-1)[None,:]
+    selected0 = points[side,frame,point_id]
+    selected1 = points[side,frame+1,point_id]
+    velocity[:,1:] = (selected1-selected0) * 20.0
     out["support_velocity_m_s"] = velocity
     out["support_horizontal_speed_m_s"] = np.linalg.norm(velocity[...,[0,2]], axis=-1)
     out["support_abs_vertical_speed_m_s"] = np.abs(velocity[...,1])
@@ -127,6 +132,7 @@ def summarize_groups(rows, all_plan_ids):
     numeric=("accuracy","balanced_accuracy_supported","macro_f1_supported","mean_prescribed_probability",
              "marginal_nll","brier","mean_3d_support_or_ankle_speed_m_s",
              "mean_horizontal_support_or_ankle_speed_m_s","mean_ankle_speed_m_s","mean_horizontal_ankle_speed_m_s",
+             "median_horizontal_support_or_ankle_speed_m_s","airborne_fraction",
              "mean_toe_speed_m_s","mean_horizontal_toe_speed_m_s","mean_abs_vertical_speed_m_s",
              "mean_height_m","max_height_m","mean_heel_height_m","mean_pad_height_m","mean_toe_tip_height_m",
              "mean_pitch_rad","mean_support_acceleration_m_s2",
@@ -228,6 +234,9 @@ def evaluate_motion(arm, step, plan, seed, z):
     rows, confusions, events, ids = [], [], [], []
     for foot in (0,1):
         y = states[foot]
+        physical_air = event_scores(y == 0, support_h[foot] > 0.020287618041038513)
+        events.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"foot":foot,
+                       "readout":"physical_clearance","event_class":"AIR",**physical_air})
         scope_masks = {"full": np.ones(n,dtype=bool), "changed_from_flat": y != 1}
         for readout in ("P1","P2"):
             prob = z["posterior_learned" if readout=="P1" else "posterior_uniform"][foot].astype(np.float64)
@@ -374,6 +383,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "foot":"left" if foot==0 else "right","readout":"physical","level":category,"scope":"prescribed",
                          "edges":int(edge_values.sum()),"mean_3d_support_or_ankle_speed_m_s":float(np.nanmean(speed3[edge_values])) if edge_values.any() else np.nan,
                          "mean_horizontal_support_or_ankle_speed_m_s":float(np.nanmean(horizontal[edge_values])) if edge_values.any() else np.nan,
+                         "median_horizontal_support_or_ankle_speed_m_s":float(np.nanmedian(horizontal[edge_values])) if edge_values.any() else np.nan,
                          "mean_ankle_speed_m_s":float(np.nanmean(ankle3[foot,edge_values])) if edge_values.any() else np.nan,
                          "mean_horizontal_ankle_speed_m_s":float(np.nanmean(ankle_h[foot,edge_values])) if edge_values.any() else np.nan,
                          "mean_toe_speed_m_s":float(np.nanmean(toe3[foot,edge_values])) if edge_values.any() else np.nan,
@@ -398,6 +408,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "mean_relative_support_vx_m_s":float(np.nanmean(rel_v[foot,edge_values,0])) if category != "AIR" and edge_values.any() else np.nan,
                          "mean_relative_support_vz_m_s":float(np.nanmean(rel_v[foot,edge_values,2])) if category != "AIR" and edge_values.any() else np.nan,
                          "grounded_fraction":float(np.mean(np.abs(height)<=0.020287618041038513)) if len(height) else np.nan,
+                         "airborne_fraction":float(np.mean(height>0.020287618041038513)) if category=="AIR" and len(height) else np.nan,
                          "penetration_fraction":float(np.mean(height<0)) if len(height) else np.nan,
                          "max_penetration_m":float(max(0,-np.nanmin(height))) if len(height) else np.nan,
                          "matched_opposite_count":int(len(matched_target_h)),
