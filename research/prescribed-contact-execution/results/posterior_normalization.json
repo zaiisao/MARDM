@@ -1,0 +1,9 @@
+{
+  "files": 1536,
+  "max_abs_normalization_error": {
+    "posterior_learned": 1.7881393432617188e-07,
+    "posterior_uniform": 1.7881393432617188e-07,
+    "posterior_learned_edge": 2.384185791015625e-07,
+    "posterior_uniform_edge": 2.384185791015625e-07
+  }
+}

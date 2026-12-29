@@ -40,6 +40,14 @@ def main():
                 grounded=get(arm,step,plan,seed,foot,target_level,"grounded_fraction")
                 opposite=get(arm,step,plan,seed,other,"STICK","mean_horizontal_support_or_ankle_speed_m_s")
                 opposite_h=get(arm,step,plan,seed,other,"STICK","mean_height_m")
+                relx=get(arm,step,plan,seed,foot,target_level,"mean_relative_support_vx_m_s")
+                relz=get(arm,step,plan,seed,foot,target_level,"mean_relative_support_vz_m_s")
+                oprelx=get(arm,step,plan,seed,other,"STICK","mean_relative_support_vx_m_s")
+                oprelz=get(arm,step,plan,seed,other,"STICK","mean_relative_support_vz_m_s")
+                rootx=get(arm,step,plan,seed,foot,target_level,"mean_root_vx_m_s")
+                rootz=get(arm,step,plan,seed,foot,target_level,"mean_root_vz_m_s")
+                svx=get(arm,step,plan,seed,foot,target_level,"mean_support_vx_m_s")
+                svz=get(arm,step,plan,seed,foot,target_level,"mean_support_vz_m_s")
                 heel=get(arm,step,plan,seed,foot,target_level,"mean_heel_height_m")
                 tip=get(arm,step,plan,seed,foot,target_level,"mean_toe_tip_height_m")
                 root_speed=get(arm,step,plan,seed,"both","ROOT","root_horizontal_speed_m_s")
@@ -50,13 +58,18 @@ def main():
                                  opposite_stick_speed_m_s=opposite,opposite_stick_height_m=opposite_h,
                                  target_minus_opposite_speed_m_s=speed-opposite,
                                  target_minus_opposite_height_m=height-opposite_h,
+                                 target_support_vx_m_s=svx,target_support_vz_m_s=svz,
+                                 target_root_vx_m_s=rootx,target_root_vz_m_s=rootz,
+                                 target_relative_vx_m_s=relx,target_relative_vz_m_s=relz,
+                                 opposite_relative_vx_m_s=oprelx,opposite_relative_vz_m_s=oprelz,
                                  heel_minus_tip_height_m=heel-tip if np.isfinite(heel+tip) else np.nan,
                                  root_speed_m_s=root_speed,root_travel_m=travel,nonfoot_speed_m_s=nonfoot))
        for case,early,late,foot,event_class,shift in TIMING_PAIRS:
         for seed in range(2026122901,2026122909):
             vals=[]
+            foot_idx=0 if foot=="left" else 1
             for plan in (early,late):
-                try: e=event.loc[(arm,step,plan,seed,foot,"P1",event_class)]
+                try: e=event.loc[(arm,step,plan,seed,foot_idx,"P1",event_class)]
                 except KeyError: e={"matched_events_4f":0,"onset_signed_error_frames":np.nan}
                 vals.append(e)
             early_match=float(vals[0]["matched_events_4f"])>0; late_match=float(vals[1]["matched_events_4f"])>0
