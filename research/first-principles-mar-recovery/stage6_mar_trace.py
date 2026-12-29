@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Frozen MAR contact intervention trace on the existing matched 32-motion panel."""
-import argparse, csv, hashlib, json, os, random, sys
+import argparse, csv, hashlib, json, os, random, sys, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -47,7 +47,7 @@ def norm_world(z,ae,mean,std):
 def run(a):
     os.chdir(ROOT); torch.set_num_threads(2); torch.backends.cudnn.benchmark=False
     torch.backends.cuda.matmul.allow_tf32=True; torch.backends.cudnn.allow_tf32=True
-    dev=torch.device(a.device); torch.cuda.set_device(dev)
+    dev=torch.device(a.device); torch.cuda.set_device(dev); torch.cuda.reset_peak_memory_stats(dev); started=time.perf_counter()
     saved,idx,lengths,episodes=load_panel()
     state0=torch.as_tensor(saved['original_states'],device=dev,dtype=torch.long)
     state1=torch.as_tensor(saved['localized_states'],device=dev,dtype=torch.long)
@@ -230,6 +230,7 @@ def run(a):
                     'new_commit_delta_mean':None,'inner_x_delta_norm_mean':float(np.linalg.norm(xx,axis=-1).mean()),
                     'inner_x0_delta_norm_mean':float(np.linalg.norm(yy,axis=-1).mean()),'reverse_mean_delta_norm_mean':float(mean_diff[take].mean()) if mean_diff is not None else None,
                     'inner_x_to_x0_delta_cosine_mean':float(np.nanmean(cos)),
+                    'inner_x0_to_final_token_delta_cosine_mean':float(np.nanmean(np.sum(yy*(ze-zb)[pos[take,0],pos[take,1]],axis=-1)/(np.linalg.norm(yy,axis=-1)*np.linalg.norm((ze-zb)[pos[take,0],pos[take,1]],axis=-1)+1e-12))),
                     'physical_condition_delta_norm_mean':float(np.linalg.norm(dpc[take],axis=-1).mean()),
                     'projected_condition_delta_norm_mean':float(np.linalg.norm(dproj[take],axis=-1).mean()),
                     'projected_condition_norm_mean':float(np.linalg.norm(x['p_proj'][take],axis=-1).mean()),
@@ -241,14 +242,25 @@ def run(a):
             for tok in np.flatnonzero(changed[i]):
                 projrows.append({'seed':seed,'arm':a.arm,'weight':a.weight,'panel_index':int(idx[i]),'token':int(tok),'condition_delta_norm':float(np.linalg.norm(dpc[tok])),
                     'projected_delta_norm':float(np.linalg.norm(w@dpc[tok]))})
+    stateproj=[]
+    for foot in range(2):
+        for region,stick,slide in (('flat',1,2),('forefoot',3,4),('toe_tip',5,6)):
+            for offset in range(4):
+                astate=torch.zeros((1,2,4),device=dev,dtype=torch.long); bstate=astate.clone()
+                astate[:,foot,offset]=stick; bstate[:,foot,offset]=slide
+                da=(model.contact_condition(geom[:1],bstate,1)-model.contact_condition(geom[:1],astate,1))[0,0]
+                stateproj.append({'arm':a.arm,'weight':a.weight,'foot':('left','right')[foot],'region':region,'offset':offset,
+                    'condition_delta_norm':float(da.norm().cpu()),'projected_delta_norm':float((net.physical_embed.weight@da).norm().detach().cpu())})
     prefix=f'stage6_{a.arm}_{a.weight}'
     def write(name,rows):
         if not rows:return
         keys=list(dict.fromkeys(k for r in rows for k in r))
         with (outdir/f'{prefix}_{name}.csv').open('w',newline='') as f:
             wr=csv.DictWriter(f,fieldnames=keys);wr.writeheader();wr.writerows(rows)
-    write('parity',parity);write('hybrid_per_motion',localrows);write('outer_trace',trancerows);write('final_token_delta',tokenrows);write('projection',projrows);write('root_relative',decomp)
-    print(json.dumps({'arm':a.arm,'weight':a.weight,'checkpoint':str(ckpath),'checkpoint_sha256':ckhash,'array_sha256':sha(ARRAY),'parity':parity,'device':torch.cuda.get_device_name(dev)},indent=2),flush=True)
+    write('parity',parity);write('hybrid_per_motion',localrows);write('outer_trace',trancerows);write('final_token_delta',tokenrows);write('projection',projrows);write('state_projection',stateproj);write('root_relative',decomp)
+    meta={'arm':a.arm,'weight':a.weight,'checkpoint':str(ckpath),'checkpoint_sha256':ckhash,'array_sha256':sha(ARRAY),'parity':parity,'device':torch.cuda.get_device_name(dev),'seconds':time.perf_counter()-started,'peak_allocated_bytes':torch.cuda.max_memory_allocated(dev),'peak_reserved_bytes':torch.cuda.max_memory_reserved(dev),'physical_embed_norm':float(net.physical_embed.weight.detach().norm().cpu())}
+    (outdir/f'{prefix}_run.json').write_text(json.dumps(meta,indent=2)+'\n')
+    print(json.dumps(meta,indent=2),flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--arm',choices=['A','B'],required=True);p.add_argument('--weight',choices=['raw','ema'],required=True);p.add_argument('--device',default='cuda:0');run(p.parse_args())
