@@ -254,7 +254,7 @@ def optimize_panel(label,selection,states_all,ric,lens,mean,std,ae_path,device,o
         record_steps={0,1,2,5,10,20,40,60,80,100}
         for step in range(steps+1):
           z=z0+delta*masks[where];decoded_n=ae.decode(z);decoded=decoded_n*std_t+mean_t
-          parts=physical_nll(decoded,torch.as_tensor(length,device=device),mean_t,std_t,geom,torch.as_tensor(states,device=device),obs,torch.full((B,),VAR,device=device),C)
+          parts=physical_nll(decoded_n,torch.as_tensor(length,device=device),mean_t,std_t,geom,torch.as_tensor(states,device=device),obs,torch.full((B,),VAR,device=device),C)
           full=sum(parts.values());vonly=parts['velocity']
           if step in record_steps:
             pred_world=recover_from_ric(decoded.detach(),22).cpu().numpy()

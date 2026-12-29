@@ -33,7 +33,7 @@ def main():
     for ti in (12,40):
      t=torch.full((len(idx),),ti,dtype=torch.long,device=dev);g=torch.Generator(device=dev).manual_seed(999000+i*97+ti);eps=torch.randn((len(idx),512),generator=g,device=dev);xk=diff.q_sample(z[0,idx],t,eps).detach().requires_grad_(True)
      def fn(q):return diff.p_mean_variance(m.DiffMLPs.net,q,t,clip_denoised=False,model_kwargs={'c':ctx,'physical_condition':pc})['pred_xstart']
-     pred=fn(xk);assembled=z.detach().clone();assembled[0,idx]=pred;decoded=ae.decode(assembled.transpose(1,2))*std_t+mean_t;var=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=dev)[ti]).reshape(1);parts=physical_nll(decoded,torch.tensor([n],device=dev),mean_t,std_t,geom,torch.tensor(st,device=dev),like,var,C);loss=sum(parts.values());g0,gk=torch.autograd.grad(loss,(pred,xk),retain_graph=True)
+     pred=fn(xk);assembled=z.detach().clone();assembled[0,idx]=pred;decoded_n=ae.decode(assembled.transpose(1,2));decoded=decoded_n*std_t+mean_t;var=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=dev)[ti]).reshape(1);parts=physical_nll(decoded_n,torch.tensor([n],device=dev),mean_t,std_t,geom,torch.tensor(st,device=dev),like,var,C);loss=sum(parts.values());g0,gk=torch.autograd.grad(loss,(pred,xk),retain_graph=True)
      tk=-gk/(gk.square().mean().sqrt()+1e-12);_,med=torch.autograd.functional.jvp(fn,(xk,),(tk,),create_graph=False,strict=False);direct=-g0;direct=direct/(direct.square().mean().sqrt()+1e-12)*1e-3;med_step=med/(med.square().mean().sqrt()+1e-12)*1e-3
      with torch.no_grad():
       epfd=1e-3;fd=(fn(xk+epfd*tk)-fn(xk-epfd*tk))/(2*epfd)

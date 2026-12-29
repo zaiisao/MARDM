@@ -2,7 +2,13 @@
 
 **Branch:** `research/first-principles-denoiser-recovery`
 **Base:** Stage 4 commit `38898c25a6406b86d8289e3ffe7197392db8dc52`
-**Status:** Diagnostic complete. No weights were updated; no training or Stage 6 generation was launched.
+**Status:** Original findings are under correction-pass rerun. No weights were updated; no training or Stage 6 generation was launched.
+
+## Normalization bugfix reproduction (in progress)
+
+The original Stage 4/5 physical evaluations passed the already-denormalized decoder motion to `physical_nll()`, which denormalizes internally. The corrected contract is raw normalized AE output into `physical_nll()`, while world-space evaluation continues to use `decoded_normalized * std + mean`. The four affected call sites are corrected in this branch. The canonical human-rewrite training runner already follows the correct convention: it calls `ae.decode(...)` and passes that normalized result directly to `physical_nll()`; it is unchanged.
+
+One real archived-panel motion (source `009433`, 96 valid frames) verified the path on an RTX A6000. The internal physical-likelihood world recovery and evaluator recovery differed by **0.0 m max**. The prior double-denormalized recovery differed from the correct motion by **2.34055 m max**. Corrected physical loss was finite (`-335.7233`) and the gradient to the latent was finite with norm `16.74365`. Reruns of the affected Stage 4/5 metrics are in progress; the original outputs are preserved under `/disk2/janine/physmard_ae_recovery/double_denorm_96de98c/`.
 
 ## Findings first
 

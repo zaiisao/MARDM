@@ -103,9 +103,9 @@ def main():
         vb=diff._vb_terms_bpd(lambda _x,_t,**kw:pv,target,xt,tt,clip_denoised=False)['output']
         rec=(vb*math.log(2)*512*diff.num_timesteps/4).sum()
         zgrad=zx.detach().clone();zgrad[0,idx]=pv
-        decoded=ae.decode(zgrad.transpose(1,2))*std_t+mean_t
+        decoded_n=ae.decode(zgrad.transpose(1,2));decoded=decoded_n*std_t+mean_t
         variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=dev)[tval]).reshape(1)
-        parts=physical_nll(decoded,torch.tensor([n],device=dev),mean_t,std_t,geom,contact,like,variance,C)
+        parts=physical_nll(decoded_n,torch.tensor([n],device=dev),mean_t,std_t,geom,contact,like,variance,C)
         names=['velocity','height','pitch','penetration'];gp={k:torch.autograd.grad(v/4,pv,retain_graph=True)[0] for k,v in parts.items()}
         gtot=torch.autograd.grad(rec,pv,retain_graph=True)[0];gphys=torch.autograd.grad(sum(parts.values())/4,pv,retain_graph=True)[0]
         if kind!='clean':

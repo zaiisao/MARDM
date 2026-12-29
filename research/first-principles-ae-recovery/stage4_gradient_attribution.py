@@ -35,11 +35,11 @@ def main():
     cor,_=make_corruption(base[:n],n,st,ep[1],ep,kind,sign);pad=np.zeros_like(base);pad[:n]=cor
     xx=torch.as_tensor((pad-np.load(a.mean)/np.load(a.std))[None],device=dev,dtype=torch.float32);xx[:,n:]=0
     with torch.no_grad():z0=ae.encode(xx)
-    z=z0.detach().requires_grad_(True);decoded=ae.decode(z)*std+mean
-    parts=physical_nll(decoded,torch.tensor([n],device=dev),mean,std,torch.as_tensor(geom[None],device=dev),torch.as_tensor(states[i:i+1],device=dev),like,torch.tensor([VAR],device=dev),C)
+    z=z0.detach().requires_grad_(True);decoded_n=ae.decode(z);decoded=decoded_n*std+mean
+    parts=physical_nll(decoded_n,torch.tensor([n],device=dev),mean,std,torch.as_tensor(geom[None],device=dev),torch.as_tensor(states[i:i+1],device=dev),like,torch.tensor([VAR],device=dev),C)
     for comp,loss in list(parts.items())+[('full',sum(parts.values()))]:
      gz=torch.autograd.grad(loss,z,retain_graph=True)[0]
-     gx=torch.autograd.grad(loss,decoded,retain_graph=True)[0]
+     gx=torch.autograd.grad(loss,decoded_n,retain_graph=True)[0]/std
      tangent=-gz/gz.square().mean().sqrt().clamp_min(1e-12)*.01
      w0,dw=torch.autograd.functional.jvp(world,(z,),(tangent,),create_graph=False,strict=False)
      # Fixed 0.01 latent RMS step keeps directions comparable without forcing
@@ -57,7 +57,7 @@ def main():
       fd_native_series=';'.join(f'{v:.6g}' for v in errs_native)
      dz=dw[0,:n];root=dz[:,0];target=dz[:,[7,10] if ep[1]==0 else [8,11]];other=dz[:,[8,11] if ep[1]==0 else [7,10]];upper=dz[:,13:]
      _,dsup=torch.autograd.functional.jvp(lambda q:support(q,states[i]),(w0,),(dw,),create_graph=False,strict=False)
-     native=decoded*std+mean;direct_tangent=-gx/std
+     native=decoded;direct_tangent=-gx
      wdirect,direct_dw=torch.autograd.functional.jvp(lambda q:recover_from_ric(q,22),(native,),(direct_tangent,),create_graph=False,strict=False)
      dscale=torch.sqrt((dw[0,:n]**2).sum(-1).mean())/torch.sqrt((direct_dw[0,:n]**2).sum(-1).mean()).clamp_min(1e-12);direct_dw=direct_dw*dscale
      _,direct_dsup=torch.autograd.functional.jvp(lambda q:support(q,states[i]),(wdirect,),(direct_dw,),create_graph=False,strict=False)
