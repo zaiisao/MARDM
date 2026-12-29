@@ -30,6 +30,7 @@ NORMALIZER_SHA256 = {
     'Mean.npy': 'b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c',
     'Std.npy': '3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704',
 }
+PLAN_MANIFEST_SHA256 = '6b2f626332bcf7fae32d0c6c56426c63e193fb1cbdd7160604c688166d88bf99'
 
 
 def sha256(path):
@@ -148,6 +149,7 @@ def generate(args):
                     'checkpoint_sha256': np.asarray(checkpoint_hash, dtype='U'),
                     'normalizer_mean_sha256': np.asarray(NORMALIZER_SHA256['Mean.npy'], dtype='U'),
                     'normalizer_std_sha256': np.asarray(NORMALIZER_SHA256['Std.npy'], dtype='U'),
+                    'plan_manifest_sha256': np.asarray(PLAN_MANIFEST_SHA256, dtype='U'),
                 })
                 temporary = path.with_suffix('.tmp.npz')
                 np.savez_compressed(temporary, **result)
