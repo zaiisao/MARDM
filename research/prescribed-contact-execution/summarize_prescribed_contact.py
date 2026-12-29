@@ -181,6 +181,9 @@ def summarize_groups(rows, all_plan_ids):
              "net_support_displacement_m","accumulated_support_path_m","mean_support_vx_m_s","mean_support_vz_m_s",
              "mean_relative_support_vx_m_s","mean_relative_support_vz_m_s",
              "grounded_edge_fraction","above_tolerance_edge_fraction","penetrating_edge_fraction",
+             "grounded_support_horizontal_speed_m_s","above_tolerance_support_horizontal_speed_m_s",
+             "penetrating_support_horizontal_speed_m_s","grounded_support_abs_vertical_speed_m_s",
+             "above_tolerance_support_abs_vertical_speed_m_s","penetrating_support_abs_vertical_speed_m_s",
              "grounded_fraction","penetration_fraction","root_horizontal_speed_m_s","root_travel_m",
              "mean_penetration_m",
              "max_penetration_m","mean_nonfoot_joint_speed_m_s","root_relative_joint_speed_m_s","mean_root_relative_joint_range_m")
