@@ -1,4 +1,5 @@
 """CPU summary of saved prescribed-contact generations; no model is loaded."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -535,7 +536,10 @@ def evaluate_motion(arm, step, plan, seed, z):
 
 
 def main():
-    for weights in ("raw", "ema"):
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--weights",choices=("raw","ema"),action="append")
+    requested=parser.parse_args().weights or ["raw","ema"]
+    for weights in requested:
         rows=[]; confusions=[]; events=[]; ids=[]; frame_data=[]
         for arm in ("R", "P"):
             for plan in PLANS:
