@@ -67,10 +67,17 @@ def posterior_readouts(posterior, model, world, caption, geometry):
     init, prior_edge = contact_prior_for_lengths(
         posterior.contact_prior, text, geometry, sides, frames, lengths
     )
-    learned, learned_edge = exact_edge_marginals(init, obs_frame, prior_edge + obs_edge, lengths)
+    # The calibrated edge scores can be very sharp. Compute normalized
+    # marginals in float64 to avoid exp/log cancellation in the edge posterior.
+    init64, frame64 = init.double(), obs_frame.double()
+    learned, learned_edge = exact_edge_marginals(
+        init64, frame64, (prior_edge + obs_edge).double(), lengths
+    )
     uniform_init = torch.full_like(init, -np.log(7.0))
     uniform_edge = torch.full_like(prior_edge, -np.log(7.0))
-    uniform, uniform_edge_marg = exact_edge_marginals(uniform_init, obs_frame, uniform_edge + obs_edge, lengths)
+    uniform, uniform_edge_marg = exact_edge_marginals(
+        uniform_init.double(), frame64, (uniform_edge + obs_edge).double(), lengths
+    )
     # Node marginals are returned with edge marginals so all state probabilities are retained.
     return learned, learned_edge, uniform, uniform_edge_marg
 
