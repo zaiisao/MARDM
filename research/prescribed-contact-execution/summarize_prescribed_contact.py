@@ -69,6 +69,15 @@ def event_scores(truth, pred):
     for tol in (1,2,4):
         m = sum(x[0] <= tol for x in matches)
         out[f"event_f1_{tol}f"] = 2*m/max(1,len(gt)+len(pr))
+    lag_scores=[]
+    for lag in range(-4,5):
+        if lag < 0: a,b=truth[-lag:],pred[:len(pred)+lag]
+        elif lag > 0: a,b=truth[:-lag],pred[lag:]
+        else: a,b=truth,pred
+        tp=int(np.sum(a&b)); lag_scores.append((2*tp/max(1,int(a.sum()+b.sum())),lag))
+    best=max(lag_scores,key=lambda x:(x[0],-abs(x[1]),-x[1]))
+    out["best_alignment_lag_frames"] = best[1]
+    out["best_alignment_f1"] = best[0]
     for i, key in enumerate(("onset_abs_error_frames","onset_signed_error_frames","release_signed_error_frames","iou","gt_duration_frames","pred_duration_frames")):
         out[key] = float(np.mean([r[i] for r in matches])) if matches else np.nan
     return out
@@ -105,6 +114,7 @@ def evaluate_motion(arm, step, plan, seed, z):
     support0 = points[prev_idx, t0, idx]
     support1 = points[prev_idx, t0+1, idx]
     support_v = (support1-support0)*20
+    support_acc = np.diff(support_v,axis=1)*20
     rel_v = (support1 - root[None,1:] - support0 + root[None,:-1])*20
     ankle_v = np.diff(np.stack((world[:,7],world[:,8])), axis=1)*20
     toe_v = np.diff(np.stack((world[:,10],world[:,11])), axis=1)*20
@@ -138,6 +148,38 @@ def evaluate_motion(arm, step, plan, seed, z):
                                  "foot":"left" if foot==0 else "right","readout":readout,"level":level,"scope":scope,**stats})
                     confusions.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"foot":foot,
                                        "readout":readout,"level":level,"scope":scope,"matrix":json.dumps(c.tolist())})
+            baseline = class_metrics(confusion(y, np.ones_like(y), 7))
+            baseline_c = confusion(y, np.ones_like(y), 7)
+            rows.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,
+                         "foot":"left" if foot==0 else "right","readout":readout,
+                         "level":"full7_majority_flat_baseline","scope":"full",**baseline})
+            confusions.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"foot":foot,
+                               "readout":readout,"level":"full7_majority_flat_baseline","scope":"full",
+                               "matrix":json.dumps(baseline_c.tolist()),"accuracy":baseline["accuracy"],
+                               "balanced_accuracy_supported":baseline["balanced_accuracy_supported"],"macro_f1_supported":baseline["macro_f1_supported"]})
+            swapped_prob=prob
+            swapped_pred=pred
+            swapped_y=states[1-foot]
+            swapped_c=confusion(swapped_y,swapped_pred,7)
+            swapped_stats=class_metrics(swapped_c)
+            swapped_stats.update({"mean_prescribed_probability":float(swapped_prob[np.arange(n),swapped_y].mean()),
+                                  "marginal_nll":float(-np.log(np.clip(swapped_prob[np.arange(n),swapped_y],1e-12,1)).mean()),
+                                  "brier":float(((swapped_prob-np.eye(7)[swapped_y])**2).sum(-1).mean())})
+            rows.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,
+                         "foot":"left" if foot==0 else "right","readout":readout,
+                         "level":"full7_side_swapped_control","scope":"full",**swapped_stats})
+            confusions.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"foot":foot,
+                               "readout":readout,"level":"full7_side_swapped_control","scope":"full","matrix":json.dumps(swapped_c.tolist())})
+            shifted_y=y[:-1]; shifted_pred=pred[1:]; shifted_prob=prob[1:]
+            shifted_c=confusion(shifted_y,shifted_pred,7); shifted_stats=class_metrics(shifted_c)
+            shifted_stats.update({"mean_prescribed_probability":float(shifted_prob[np.arange(n-1),shifted_y].mean()),
+                                  "marginal_nll":float(-np.log(np.clip(shifted_prob[np.arange(n-1),shifted_y],1e-12,1)).mean()),
+                                  "brier":float(((shifted_prob-np.eye(7)[shifted_y])**2).sum(-1).mean())})
+            rows.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"seed":seed,
+                         "foot":"left" if foot==0 else "right","readout":readout,
+                         "level":"full7_shift_plus1_control","scope":"common_frames",**shifted_stats})
+            confusions.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"foot":foot,
+                               "readout":readout,"level":"full7_shift_plus1_control","scope":"common_frames","matrix":json.dumps(shifted_c.tolist())})
             edge_array = z["posterior_learned_edge" if readout=="P1" else "posterior_uniform_edge"][foot].astype(np.float64)
             state_ids = torch.arange(7)
             edge_labels = classify_contact_transitions(state_ids[:,None],state_ids[None,:]).numpy()
@@ -157,8 +199,15 @@ def evaluate_motion(arm, step, plan, seed, z):
                              "foot":"left" if foot==0 else "right","readout":readout,"level":"edge_STICK_SLIDE_FREE","scope":scope,**stats})
                 confusions.append({"arm":arm,"step":step,"plan":plan,"family":FAMILY.get(plan,"OTHER"),"foot":foot,
                                    "readout":readout,"level":"edge_STICK_SLIDE_FREE","scope":scope,"matrix":json.dumps(c.tolist())})
-            ev = event_scores(y != 0, hard["P1"][foot] != 0)
-            events.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"foot":foot,**ev})
+            inferred = hard[readout][foot]
+            truth_beh = np.where(y==0,0,np.where(np.isin(y,[1,3,5]),1,2))
+            pred_beh = np.where(inferred==0,0,np.where(np.isin(inferred,[1,3,5]),1,2))
+            for event_class, truth_event, pred_event in (
+                    ("GROUND",y!=0,inferred!=0), ("AIR",truth_beh==0,pred_beh==0),
+                    ("STICK",truth_beh==1,pred_beh==1), ("SLIDE",truth_beh==2,pred_beh==2)):
+                ev = event_scores(truth_event,pred_event)
+                events.append({"arm":arm,"step":step,"plan":plan,"seed":seed,"foot":foot,
+                               "readout":readout,"event_class":event_class,**ev})
         # Prescribed-state physical measures; no height filter enters state masks.
         fmetrics = {"STICK":stick[foot], "SLIDE":slide[foot], "AIR":air[foot], "MIXED":mixed[foot]}
         for state_id in range(1,7):
@@ -196,7 +245,9 @@ def evaluate_motion(arm, step, plan, seed, z):
                          "mean_abs_vertical_toe_speed_m_s":float(np.nanmean(np.abs(toe_v[foot,edge_values,1]))) if edge_values.any() else np.nan,
                          "mean_abs_vertical_speed_m_s":float(np.nanmean(np.abs((ankle_v if category=="AIR" else support_v)[foot][edge_values,1]))) if edge_values.any() else np.nan,
                          "mean_height_m":float(np.nanmean(height)) if len(height) else np.nan,
+                         "max_height_m":float(np.nanmax(height)) if len(height) else np.nan,
                          "mean_pitch_rad":float(np.nanmean(pitch[foot,1:][mask])) if category != "AIR" and mask.any() else np.nan,
+                         "mean_support_acceleration_m_s2":float(np.nanmean(np.linalg.norm(support_acc[foot][mask[:-1]&mask[1:]],axis=-1))) if category != "AIR" and len(mask)>1 and (mask[:-1]&mask[1:]).any() else np.nan,
                          "net_support_displacement_m":disp,
                          "accumulated_support_path_m":float(np.nansum(horizontal[edge_values]/20)) if edge_values.any() else np.nan,
                          "mean_support_vx_m_s":float(np.nanmean(support_v[foot,edge_values,0])) if category != "AIR" and edge_values.any() else np.nan,
@@ -214,6 +265,7 @@ def evaluate_motion(arm, step, plan, seed, z):
                 "root_horizontal_speed_m_s":float(root_speed.mean()),"root_travel_m":float(root_speed.sum()/20),
                 "mean_nonfoot_joint_speed_m_s":float(np.linalg.norm(np.diff(world[:,[1,2,3,4,5,6,9,12,13,14,15,16,17,18,19,20,21]],axis=0)*20,axis=-1).mean()),
                 "root_relative_joint_speed_m_s":float(np.linalg.norm(np.diff(world[:,1:]-root[:,None],axis=0)*20,axis=-1).mean()),
+                "mean_root_relative_joint_range_m":float(np.linalg.norm(np.ptp(world[:,1:]-root[:,None],axis=0),axis=-1).mean()),
                 "mean_support_height_m":float(support_h.mean()),"penetration_fraction":float((support_h<0).mean()),
                 "max_penetration_m":float(max(0,-support_h.min()))}
     rows.append(root_row)
