@@ -645,11 +645,12 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--constrained-displacement",action="store_true");ap.add_argument("--apply-displacement",type=Path);ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--constrained-displacement",action="store_true");ap.add_argument("--named-target-only",action="store_true");ap.add_argument("--apply-displacement",type=Path);ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
-    if args.constrained_displacement and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution or args.four_arm_c2): raise ValueError("constrained displacement requires --stronger-c2-only --conditions mixed and its own replay mode")
+    if args.constrained_displacement and (args.conditions.strip().lower() not in ("mixed","12") or not args.stronger_c2_only or args.population_attribution or args.four_arm_c2): raise ValueError("constrained displacement requires --stronger-c2-only and mixed or named t=12 replay mode")
+    if args.named_target_only and (not args.constrained_displacement or args.conditions.strip()!="12" or args.split!="train" or args.replicate!=1): raise ValueError("named target projection requires constrained training replicate 1 at t=12")
     if args.apply_displacement and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.split!="val" or args.constrained_displacement or args.four_arm_c2): raise ValueError("applying a frozen displacement requires --stronger-c2-only --conditions mixed --split val")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
@@ -1015,13 +1016,15 @@ def main():
                 src=q[0]%b; source_id=int(ids[src]); fam="AIR" if q[2]==0 else "SLIDE"
                 pred_speed=float(q[4].norm(dim=-1).mean().detach()); ref_speed=float(q[5].norm(dim=-1).mean().detach())
                 category="near_stationary" if ref_speed<.02 else ("underpredicted" if pred_speed<ref_speed else "overpredicted")
-                is_named=(args.replicate==1 and source_id==9581 and q[1]==1 and q[2]==0 and int(times.reshape(-1)[q[0]])==12 and len(q[3])==1)
+                is_named=(args.replicate==1 and q[0]//b==1 and source_id==9581 and q[1]==1 and q[2]==0 and int(times.reshape(-1)[q[0]])==12 and len(q[3])==1)
+                if args.named_target_only and not is_named: continue
                 if is_named: category="target_9581_t12"
                 key=(src,source_id,q[1],fam,category)
                 if is_named: named_target_key=key
                 grouped_blocks.setdefault(key,[]).append((q,block_loss,pred_speed,ref_speed))
             if named_target_key is not None and len(grouped_blocks[named_target_key])!=1:
                 raise RuntimeError("motion 9581/t12 named constraint is not a single C2 block")
+            if args.named_target_only and named_target_key is None: raise RuntimeError("named motion 9581/t12 singleton block was not present in the replay")
             gradient_start=time.perf_counter()
             constraint_rows=[]; fixed_full=[]; fixed_c2=[]; group_meta=[]; base_dots=[]; baseline_group_error={}
             denom=float(r*b)

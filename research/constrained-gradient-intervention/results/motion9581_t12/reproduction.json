@@ -1,0 +1,43 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "checkpoint_update": 2000,
+  "checkpoint_epoch": 6,
+  "checkpoint_offset": 5440,
+  "device": "NVIDIA RTX A6000",
+  "model_restored": true,
+  "optimizer_restored": true,
+  "source_id": 9581,
+  "batch_item": 43,
+  "replica": 1,
+  "foot": "right",
+  "state": "AIR (0)",
+  "edge_frames": "34->35",
+  "support_point": "pad",
+  "number_of_edges": 1,
+  "reference_speed_m_s": 0.5830397009849548,
+  "preupdate_speed_m_s": 0.7632457613945007,
+  "arms": {
+    "ordinary": {
+      "after_speed_m_s": 0.7577999234199524,
+      "speed_error_change_m_s": -0.00544583797454834
+    },
+    "constrained_full": {
+      "after_speed_m_s": 0.7577999234199524,
+      "speed_error_change_m_s": -0.00544583797454834
+    },
+    "magnitude_matched_ordinary": {
+      "after_speed_m_s": 0.7572693824768066,
+      "speed_error_change_m_s": -0.005976378917694092
+    },
+    "constrained_C2_increment": {
+      "after_speed_m_s": 0.756504476070404,
+      "speed_error_change_m_s": -0.00674128532409668
+    },
+    "base_only": {
+      "after_speed_m_s": 0.7571357488632202,
+      "speed_error_change_m_s": -0.006110012531280518
+    }
+  },
+  "replay_bundle_sha256": "b91eb7fade0f94acce746122accff186b785cba15c8683cd534db0fd4444f85f",
+  "artifact_source": "/disk2/janine/mardm_constrained_gradient_intervention/motion9581_t12"
+}
