@@ -995,6 +995,7 @@ def main():
             c2_block_records=[(q,amplitude_block(q[4],q[5],float(taus[q[0]]))) for q in refreshed_blocks if q[2] in (0,2,4,6)]
             blocks=refreshed_blocks
             c2=amplitude_component(blocks,taus.reshape(-1),float(r*b),1.,lambda st:st in (0,2,4,6))
+            C2=c2  # Keep the common end-of-replay summary logger valid in constrained mode.
             refreshed_decoded_max_abs=float((decoded.detach().cpu()-decoded_before_refresh).abs().max())
             del decoded_before_refresh
             dbase_norm=tuple_norm_cpu(d_base); dfull_norm=tuple_norm_cpu(d_full); dc2_norm=tuple_norm_cpu(d_c2)
