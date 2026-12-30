@@ -143,11 +143,24 @@ def oracle_foot_velocity(motion,lens,geometry,states,token_count,temporal_stride
     return (frame[:,:token_count*temporal_stride].reshape(b,token_count,-1)/1.0).detach()
 
 
+def shift_contact_condition(states,shift_frames,foot=None):
+    """Shift only conditioning states, extending the boundary state without wrapping."""
+    if not shift_frames:return states
+    out=states.clone();feet=range(states.shape[1]) if foot is None else (foot,)
+    for fidx in feet:
+        if shift_frames>0:
+            n=min(int(shift_frames),states.shape[-1]);out[:,fidx,n:]=states[:,fidx,:-n];out[:,fidx,:n]=states[:,fidx,:1]
+        else:
+            n=min(int(-shift_frames),states.shape[-1]);out[:,fidx,:-n]=states[:,fidx,n:];out[:,fidx,-n:]=states[:,fidx,-1:]
+    return out
+
+
 def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=False,diagnose_air_height=False,
               velocity_condition=None,include_c2=False,return_prediction=False,oracle_arm=None,
               velocity_scale=1.0,return_details=False,mar_velocity_arm=None,mlp_velocity_arm=None,
               mar_velocity_scale=None,mlp_velocity_scale=None,mar_contact_states=None,
-              mlp_contact_states=None,use_mar_conditioning=True):
+              mlp_contact_states=None,use_mar_conditioning=True,mar_state_shift=0,
+              mlp_state_shift=0,mar_shift_foot=None,mlp_shift_foot=None):
     captions,motion,lens,_=batch;device=motion.device
     seed(random_seed)
     b,f=motion.shape[:2]
@@ -163,7 +176,7 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=Fals
             joints[:,:,[10,11]].transpose(1,2).reshape(2*b,f,3),
             lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
         geom=geom.reshape(b,12);states=states.reshape(b,2,f)
-        if oracle_arm is not None:
+        if oracle_arm is not None or mar_velocity_arm is not None or mlp_velocity_arm is not None:
             if mar_velocity_arm is None:mar_velocity_arm=oracle_arm
             if mlp_velocity_arm is None:mlp_velocity_arm=oracle_arm
             if mar_velocity_scale is None:mar_velocity_scale=velocity_scale
@@ -175,8 +188,8 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=Fals
         else:
             mlp_velocity_condition=velocity_condition
             mar_velocity_condition=None
-        if mlp_contact_states is None:mlp_contact_states=states
-        if mar_contact_states is None:mar_contact_states=states
+        if mlp_contact_states is None:mlp_contact_states=shift_contact_condition(states,mlp_state_shift,mlp_shift_foot)
+        if mar_contact_states is None:mar_contact_states=shift_contact_condition(states,mar_state_shift,mar_shift_foot)
     trace=dict(states_sha256=hashlib.sha256(states.cpu().numpy().tobytes()).hexdigest(),
                geometry_sha256=hashlib.sha256(geom.cpu().numpy().tobytes()).hexdigest(),
                forward_rng_before=rng_digest(device))
@@ -229,6 +242,8 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=Fals
         trace['mlp_velocity_sha256']=trace['velocity_condition_sha256']
     if mar_velocity_condition is not None:
         trace['mar_velocity_sha256']=hashlib.sha256(mar_velocity_condition.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    trace['mlp_contact_sha256']=hashlib.sha256(mlp_contact_states.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    trace['mar_contact_sha256']=hashlib.sha256(mar_contact_states.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
     if return_details:return recon,terms,times,trace,pred,states,geom
     if return_prediction:return recon,terms,times,trace,pred
     return recon,terms,times,trace
