@@ -1,0 +1,45 @@
+{
+  "source_id": 9581,
+  "batch_item": 43,
+  "replica": 1,
+  "foot_index": 0,
+  "foot": "left",
+  "state": 2,
+  "state_name": "FLAT_SLIDE",
+  "edge_index": 45,
+  "frame_pair": [
+    45,
+    46
+  ],
+  "destination_state": 2,
+  "support_index": 1,
+  "support_point": "PAD",
+  "associated_token_indices": [
+    11,
+    11
+  ],
+  "associated_token_masked_status": [
+    true,
+    true
+  ],
+  "predicted_velocity_xz_m_s": [
+    -0.26193198561668396,
+    0.04080474376678467
+  ],
+  "reference_velocity_xz_m_s": [
+    -0.14780476689338684,
+    0.050829946994781494
+  ],
+  "predicted_speed_m_s": 0.26509130001068115,
+  "reference_speed_m_s": 0.15630076825618744,
+  "tau_base_m_s": 0.7050430774688721,
+  "tau_eff_64x_m_s": 0.08813038468360901,
+  "effective_variance_m2_s2": 0.007766964704480905,
+  "native_denominator": 256.0,
+  "edge_count": 1,
+  "batch_sha256": "de21178b408327916dedc33b24f857c708295a73fd70cd0369c2d55088f6f786",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "model_digest": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+  "world_denormalization": "decoded latent -> AE output * Std + Mean exactly once -> recover_from_ric",
+  "timestep_index": 40
+}

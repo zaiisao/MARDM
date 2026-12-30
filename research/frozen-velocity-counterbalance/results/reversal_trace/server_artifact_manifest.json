@@ -1,0 +1,124 @@
+{
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "raw_replay_csv": "/disk2/janine/mardm_frozen_velocity_counterbalance/reversal_trace/reproduction/adamw_motion_1.csv",
+  "raw_replay_csv_sha256": "6140dca04a42708b1f37359f73e8e58e2a2c116fdc7a1dcc8c92b52de761c383",
+  "raw_replay_csv_bytes": 59312460,
+  "artifacts": [
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/final/complete.json",
+      "bytes": 297,
+      "sha256": "bff7606b9592efec04509e102b2c193bbb5c3ea5247a3dfc2ac6022509f34497"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/final/local_derivative.csv",
+      "bytes": 347,
+      "sha256": "4eb78df8825d90237911024961c44bca90f404f6e6268cbe0445160707177b8e"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/final/loss_contributions.csv",
+      "bytes": 12478,
+      "sha256": "c9a76306fb248e48d5a4c360c77e2fb0036d5617dd2f5d528e1e4bad1472fe73"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/final/optimizer_interpolation.csv",
+      "bytes": 5709,
+      "sha256": "b77ed501b9f0d73745e4f8df0aa52aaacd82510286b0d7a9dc14384423efd480"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/final/representation_gradients.csv",
+      "bytes": 625,
+      "sha256": "273fcd7a96a310f8311ac7d767e295258e3f2667bfe69ed70a33b86ca51b1340"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/final/target_reproduction.json",
+      "bytes": 1218,
+      "sha256": "325ca5fbad11604b036848a08ec523ca489ebdb87328fc73142ab6c2c47365fb"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/initial/local_derivative.csv",
+      "bytes": 347,
+      "sha256": "4eb78df8825d90237911024961c44bca90f404f6e6268cbe0445160707177b8e"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/initial/loss_contributions.csv",
+      "bytes": 12478,
+      "sha256": "c9a76306fb248e48d5a4c360c77e2fb0036d5617dd2f5d528e1e4bad1472fe73"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/initial/representation_gradients.csv",
+      "bytes": 625,
+      "sha256": "273fcd7a96a310f8311ac7d767e295258e3f2667bfe69ed70a33b86ca51b1340"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/initial/target_reproduction.json",
+      "bytes": 1218,
+      "sha256": "325ca5fbad11604b036848a08ec523ca489ebdb87328fc73142ab6c2c47365fb"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/air_t24/complete.json",
+      "bytes": 297,
+      "sha256": "bff7606b9592efec04509e102b2c193bbb5c3ea5247a3dfc2ac6022509f34497"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/air_t24/local_derivative.csv",
+      "bytes": 353,
+      "sha256": "735550f810439a3dc85482eed7683528ccbd9b10010b66690a6a1a9cfbbde60b"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/air_t24/loss_contributions.csv",
+      "bytes": 12456,
+      "sha256": "3f15e496a4cc726a848e9e42bd135491319a113389adc31874a47781fe79a4bc"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/air_t24/optimizer_interpolation.csv",
+      "bytes": 3919,
+      "sha256": "685db07c12b476eb93951e44abdfbe1d75d493f17e4ad21d331dc0e2f3e9b35f"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/air_t24/representation_gradients.csv",
+      "bytes": 621,
+      "sha256": "d75d5ecee92bf2a5095230ddb66dc90095eef0a67842fa31335c9b2ee6aabee7"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/air_t24/target_reproduction.json",
+      "bytes": 1216,
+      "sha256": "fa599cd865266ed6aea7bde5ac6c913bd3218cc3d402b1974e4c90e17665efb5"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/replication_summary.csv",
+      "bytes": 506,
+      "sha256": "543f00aa77442ba5027183e340a840075128b18d43b4ba652a4d6552483ed312"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/slide_t40/complete.json",
+      "bytes": 297,
+      "sha256": "bff7606b9592efec04509e102b2c193bbb5c3ea5247a3dfc2ac6022509f34497"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/slide_t40/local_derivative.csv",
+      "bytes": 361,
+      "sha256": "1618656505fbdc47a9d3947ad253fcf94bdb1c4196528359c282783e52b75bcb"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/slide_t40/loss_contributions.csv",
+      "bytes": 12489,
+      "sha256": "c54e24e3075567c6075bbe4dc3ef8c8f13564d520c65b1fd118bafc288f33d17"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/slide_t40/optimizer_interpolation.csv",
+      "bytes": 3948,
+      "sha256": "9c5d0e0ed6932a5f10d1c7664d1cdcd401b9514c308398bca7e215c5e3d9cfec"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/slide_t40/representation_gradients.csv",
+      "bytes": 622,
+      "sha256": "7dcd42d601e4964ee16d68de70e63f4bef87139c7124b8f4f515977fac951340"
+    },
+    {
+      "path": "research/frozen-velocity-counterbalance/results/reversal_trace/replications/slide_t40/target_reproduction.json",
+      "bytes": 1229,
+      "sha256": "e50e027fa2d40911a9b51f6cd24a09dd52166812aa66e5ef35e94c1b644f4228"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model_digest_unchanged": true,
+  "optimizer_restored": true,
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "device": "NVIDIA RTX A6000",
+  "source_id": 9581,
+  "batch_sha256": "de21178b408327916dedc33b24f857c708295a73fd70cd0369c2d55088f6f786"
+}

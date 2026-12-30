@@ -1,0 +1,45 @@
+{
+  "source_id": 9581,
+  "batch_item": 43,
+  "replica": 1,
+  "foot_index": 1,
+  "foot": "right",
+  "state": 0,
+  "state_name": "AIR",
+  "edge_index": 34,
+  "frame_pair": [
+    34,
+    35
+  ],
+  "destination_state": 0,
+  "support_index": 1,
+  "support_point": "PAD",
+  "associated_token_indices": [
+    8,
+    8
+  ],
+  "associated_token_masked_status": [
+    true,
+    true
+  ],
+  "predicted_velocity_xz_m_s": [
+    0.6603219509124756,
+    -0.02208709716796875
+  ],
+  "reference_velocity_xz_m_s": [
+    0.5817204713821411,
+    0.03919944167137146
+  ],
+  "predicted_speed_m_s": 0.6606912612915039,
+  "reference_speed_m_s": 0.5830397009849548,
+  "tau_base_m_s": 0.39058804512023926,
+  "tau_eff_64x_m_s": 0.04882350564002991,
+  "effective_variance_m2_s2": 0.002383734702982032,
+  "native_denominator": 256.0,
+  "edge_count": 1,
+  "batch_sha256": "de21178b408327916dedc33b24f857c708295a73fd70cd0369c2d55088f6f786",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "model_digest": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+  "world_denormalization": "decoded latent -> AE output * Std + Mean exactly once -> recover_from_ric",
+  "timestep_index": 24
+}

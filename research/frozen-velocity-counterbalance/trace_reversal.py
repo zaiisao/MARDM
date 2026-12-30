@@ -61,7 +61,9 @@ def cpu_state(obj):
     return copy.deepcopy(obj)
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--device",default="cuda:1");ap.add_argument("--out",type=Path,required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    ap=argparse.ArgumentParser();ap.add_argument("--device",default="cuda:1");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--source-id",type=int,default=9581);ap.add_argument("--source-item",type=int,default=43);ap.add_argument("--replica",type=int,default=1);ap.add_argument("--foot",type=int,default=1);ap.add_argument("--state",type=int,default=0);ap.add_argument("--timestep",type=int,default=12);ap.add_argument("--expected-speed",type=float,default=None);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    global SOURCE_ID,SOURCE_ITEM,REPLICA,FOOT,STATE
+    SOURCE_ID,SOURCE_ITEM,REPLICA,FOOT,STATE=a.source_id,a.source_item,a.replica,a.foot,a.state
     device=torch.device(a.device)
     if device.type!="cuda" or not torch.cuda.is_available():raise RuntimeError("CUDA required")
     torch.cuda.set_device(device);torch.set_num_threads(1)
@@ -87,8 +89,10 @@ def main():
             for p,o in zip(params,original):p.copy_(o)
         opt.zero_grad(set_to_none=True)
         for p,saved in zip(params,saved_states):
-            live=opt.state[p];live.clear()
-            for k,val in saved.items():live[k]=val.to(device=p.device,dtype=(p.dtype if torch.is_tensor(val) and val.is_floating_point() and val.ndim>0 else None)) if torch.is_tensor(val) else copy.deepcopy(val)
+            opt.state.pop(p,None)
+            if not saved:continue
+            live=opt.state[p]
+            for k,val in saved.items():live[k]=val.to(device=p.device if val.is_floating_point() else val.device) if torch.is_tensor(val) else copy.deepcopy(val)
         opt.zero_grad(set_to_none=True)
     def optimizer_matches():
         current=cpu_state(opt.state_dict())
@@ -109,7 +113,7 @@ def main():
         latent=ae.encode(motion);text=MODEL.encode_text(captions);joints=recover_from_ric(motion*std+mean,22);b,frames=motion.shape[:2];side=torch.arange(2,device=device).repeat(b)
         torch.manual_seed(SEED_BASE+1001);torch.cuda.manual_seed_all(SEED_BASE+1001)
         geom,states=post.sample_posterior(joints[:,:,[7,8]].transpose(1,2).reshape(2*b,frames,3),joints[:,:,[10,11]].transpose(1,2).reshape(2*b,frames,3),lengths.repeat_interleave(2),side,text.repeat_interleave(2,0));geom=geom.reshape(b,12);states=states.reshape(b,2,frames)
-    r=MODEL.diffmlps_batch_mul;t=12;forward_seed=SEED_BASE+5001;times=torch.full((r,b),t,device=device,dtype=torch.long)
+    r=MODEL.diffmlps_batch_mul;t=a.timestep;forward_seed=SEED_BASE+5001;times=torch.full((r,b),t,device=device,dtype=torch.long)
     diff_capture={}
     hook=MODEL.DiffMLPs.register_forward_hook(lambda mod,ins,out: diff_capture.update({"output":out[1]}))
     torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
@@ -122,6 +126,7 @@ def main():
     pts,_,_=replay.support_velocities(decoded,rep_lengths,mean,std,rep_geom);x=replay.selected_velocity(pts,rep_states);ref_world=replay.build_world_motion(motion,lengths,mean,std);ref_pts=replay.support_points_from_world(ref_world,lengths,geom);y0=replay.selected_velocity(ref_pts,states);y=y0.unsqueeze(0).expand(r,-1,-1,-1,-1).reshape(r*b,2,frames-1,2)
     x4=x.reshape(r,b,2,frames-1,2);st4=rep_states.reshape(r,b,2,frames);blocks=replay.candidate_blocks(x4.reshape(r*b,2,frames-1,2),y,st4.reshape(r*b,2,frames),rep_lengths)
     flatbi=REPLICA*b+SOURCE_ITEM;targets=[q for q in blocks if q[0]==flatbi and q[1]==FOOT and q[2]==STATE and len(q[3])==1]
+    if a.expected_speed is not None and targets:targets=[min(targets,key=lambda q:abs(float(q[4].norm(dim=-1).mean().detach())-a.expected_speed))]
     if len(targets)!=1:raise RuntimeError(f"expected one target block, got {len(targets)}")
     target=targets[0];edge=int(target[3][0]);v=target[4][0];vr=target[5][0];speed=v.norm();ref_speed=vr.norm();tau=stick_sd*torch.sqrt(postvars[t]/replay.CPIDM);denom=float(r*b)
     level_vars={"horizontal_support_velocity":x,"world_support_positions":pts,"decoded_motion_representation":decoded,"predicted_clean_latents":pred,"DiffMLP_masked_output_before_assembly":diffpred}
@@ -142,7 +147,7 @@ def main():
     write_csv(a.out/"representation_gradients.csv",level_rows)
     groups={"A_target":[],"B_same_foot_replica":[],"C_other_foot_same_replica":[],"D_same_source_other_replica":[],"E_other_sources":[]}
     cats={"other_underpredicted_AIR":[],"other_overpredicted_AIR":[],"underpredicted_SLIDE":[],"overpredicted_SLIDE":[],"near_stationary":[]}
-    c2_terms=[]
+    c2_terms=[];c2_base_terms=[]
     for n in range(1,9):
         items=[q for q in blocks if len(q[3])==n and q[2] in (0,2,4,6)]
         if not items:continue
@@ -150,7 +155,10 @@ def main():
         fx=torch.stack((torch.linalg.vector_norm(bx.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(bx-bx.mean(1,keepdim=True),dim=(1,2))),dim=-1)
         fy=torch.stack((torch.linalg.vector_norm(by.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(by-by.mean(1,keepdim=True),dim=(1,2))),dim=-1)
         nll=(fx-fy).square().sum(-1)/(2*btau.square())+torch.log(2*math.pi*btau.square())*(.5 if n==1 else 1.)
+        base_tau=torch.full((len(items),),float(tau.detach()),device=device,dtype=bx.dtype)
+        nll_base=(fx-fy).square().sum(-1)/(2*base_tau.square())+torch.log(2*math.pi*base_tau.square())*(.5 if n==1 else 1.)
         c2_terms.append(nll.sum()/denom)
+        c2_base_terms.append(nll_base.sum()/denom)
         ids=[]
         for q in items:
             qi,qf,qs=q[:3]
@@ -174,7 +182,7 @@ def main():
             mask=torch.tensor([z==name for z in cat_ids],device=device)
             if mask.any():cats[name].append(nll[mask].sum()/denom)
     def summed(ls):return sum(ls,B.new_zeros(()))
-    c2=summed(c2_terms);rows=[];gs_speed=grad(speed)
+    c2=summed(c2_terms);c2base=summed(c2_base_terms);rows=[];gs_speed=grad(speed)
     for name,loss in [(k,summed(vv)) for k,vv in groups.items()]+[(k,summed(vv)) for k,vv in cats.items()]:
         gi=grad(loss);dval=dot(gs_speed,gi);rows.append({"component":name,"loss":float(loss.detach()),"D_minus_dot_gspeed_gcomponent":-dval,"dot_gspeed_gcomponent":dval,"parameter_groups":json.dumps(dgroups(gi,gs_speed),sort_keys=True)})
     components={"reconstruction":recon,**{f"physical_{k}":v for k,v in parts.items()},"B":B,"C2_added_all":c2}
@@ -189,45 +197,65 @@ def main():
         fp=((vd+e).norm()-vrefd.norm()).square();fm=((vd-e).norm()-vrefd.norm()).square()
         gfd.append(float((fp-fm)/(4e-4*ted.square()*denom)))
     target_token0=edge//ae.temporal_stride;target_token1=(edge+1)//ae.temporal_stride;masked=(pred[REPLICA,SOURCE_ITEM]-latent[SOURCE_ITEM].transpose(0,1)).abs().amax(-1)>0
-    local={"source_id":SOURCE_ID,"batch_item":SOURCE_ITEM,"replica":REPLICA,"foot_index":FOOT,"foot":"right","state":STATE,"state_name":"AIR","edge_index":edge,"frame_pair":[edge,edge+1],"destination_state":int(states[SOURCE_ITEM,FOOT,edge+1]),"support_index":int(support_indices(torch.tensor(STATE))),"support_point":"PAD","associated_token_indices":[target_token0,target_token1],"associated_token_masked_status":[bool(masked[target_token0]),bool(masked[target_token1])],"predicted_velocity_xz_m_s":v.detach().cpu().tolist(),"reference_velocity_xz_m_s":vr.detach().cpu().tolist(),"predicted_speed_m_s":s0,"reference_speed_m_s":sref,"tau_base_m_s":float(tau.detach().cpu()),"tau_eff_64x_m_s":te,"effective_variance_m2_s2":te*te,"native_denominator":denom,"edge_count":1,"batch_sha256":batch_hash,"checkpoint_sha256":replay.EXPECTED,"model_digest":model_digest,"world_denormalization":"decoded latent -> AE output * Std + Mean exactly once -> recover_from_ric"}
+    state_names={0:"AIR",1:"FLAT_STICK",2:"FLAT_SLIDE",3:"FOREFOOT_STICK",4:"FOREFOOT_SLIDE",5:"TOE_TIP_STICK",6:"TOE_TIP_SLIDE"};support_id=int(support_indices(torch.tensor(STATE)))
+    local={"source_id":SOURCE_ID,"batch_item":SOURCE_ITEM,"replica":REPLICA,"foot_index":FOOT,"foot":("left" if FOOT==0 else "right"),"state":STATE,"state_name":state_names[STATE],"timestep_index":t,"edge_index":edge,"frame_pair":[edge,edge+1],"destination_state":int(states[SOURCE_ITEM,FOOT,edge+1]),"support_index":support_id,"support_point":("PAD" if support_id==1 else "TOE_TIP"),"associated_token_indices":[target_token0,target_token1],"associated_token_masked_status":[bool(masked[target_token0]),bool(masked[target_token1])],"predicted_velocity_xz_m_s":v.detach().cpu().tolist(),"reference_velocity_xz_m_s":vr.detach().cpu().tolist(),"predicted_speed_m_s":s0,"reference_speed_m_s":sref,"tau_base_m_s":float(tau.detach().cpu()),"tau_eff_64x_m_s":te,"effective_variance_m2_s2":te*te,"native_denominator":denom,"edge_count":1,"batch_sha256":batch_hash,"checkpoint_sha256":replay.EXPECTED,"model_digest":model_digest,"world_denormalization":"decoded latent -> AE output * Std + Mean exactly once -> recover_from_ric"}
     (a.out/"target_reproduction.json").write_text(json.dumps(local,indent=2)+"\n")
     write_csv(a.out/"local_derivative.csv",[{"method":n,"gx":float(g[0]),"gz":float(g[1]),"gradient_norm":float(g.norm()),"negative_gradient_speed_derivative":float(-(v.detach()/v.detach().norm()*g).sum())} for n,g in (("analytic",ganal),("autograd",gauto),("central_finite_difference",torch.tensor(gfd,device=device)))])
     write_csv(a.out/"loss_contributions.csv",rows)
     # Exact gradient constructions and disposable optimizer directions.
-    gB=grad(B);gextra64=grad(c2);gextra=tuple(None if z is None else z/64. for z in gextra64);candidates={"B":gB}
+    gB=grad(B);gC2base=grad(B+c2base)
+    gextra=tuple(None if (ga is None and gb is None) else (torch.zeros_like(p) if ga is None else ga)-(torch.zeros_like(p) if gb is None else gb) for p,ga,gb in zip(PARAMS,gC2base,gB));candidates={"B":gB}
     for k in (1,4,16,64):candidates[f"C2_{k}x"]=tuple((torch.zeros_like(p) if gb is None else gb)+k*(torch.zeros_like(p) if ge is None else ge) for p,gb,ge in zip(PARAMS,gB,gextra))
-    gsflat=flatten(gs_speed);updates=[];deltas={}
+    gsflat=flatten(gs_speed);updates=[];deltas={};update_vectors={}
     # Drop the forward/loss graph after all required gradients are materialized.
-    del recon,decoded,parts,B,c2,target_loss,speed,ref_speed,pts,x,x4,st4,blocks,groups,cats,c2_terms,rows,gi,gextra64
+    del recon,decoded,parts,B,c2,c2base,target_loss,speed,ref_speed,pts,x,x4,st4,blocks,groups,cats,c2_terms,c2_base_terms,rows,gi,gC2base
     del pred,diffpred,level_vars,level_rows,targets,target,v,vr,items,bx,by,fx,fy,nll,ids,ps,rs,ps_cpu,rs_cpu,cat_ids,mask,loss,q
     gc.collect();torch.cuda.empty_cache()
     for name,g in candidates.items():
         gv=[torch.zeros_like(p) if z is None else z for p,z in zip(PARAMS,g)];norm=float(torch.linalg.vector_norm(torch.cat([z.detach().reshape(-1).double() for z in gv])).cpu())
-        for method in ("raw_gradient","global_clip","adamw_zero_history","adamw_historical"):
+        methods=["adamw_historical","raw_gradient","global_clip","adamw_zero_history"]
+        if name in ("B","C2_64x"):methods += ["adamw_zero_first_moment","adamw_zero_second_moment"]
+        for method in methods:
             with torch.no_grad():
                 for p,o in zip(params,original):p.copy_(o)
-            restore_frozen_state()
-            for p,z in zip(PARAMS,gv):p.grad=z.clone()
+            if not (name=="B" and method=="adamw_historical"):restore_frozen_state()
+            else:opt.zero_grad(set_to_none=True)
+            for p,z in zip(PARAMS,g):p.grad=None if z is None else z.clone()
             clipret=float(torch.nn.utils.clip_grad_norm_(MODEL.parameters(),1.).detach());clip=min(1.,1/clipret) if clipret>0 else 1.
             if method in ("raw_gradient","global_clip"):
                 fac=1. if method=="raw_gradient" else clip;delta=tuple(-2e-5*fac*z.detach().clone() for z in gv)
             else:
                 if method=="adamw_zero_history":opt.state.clear()
+                if method=="adamw_zero_first_moment":
+                    for st in opt.state.values():
+                        if "exp_avg" in st:st["exp_avg"].zero_()
+                if method=="adamw_zero_second_moment":
+                    for st in opt.state.values():
+                        if "exp_avg_sq" in st:st["exp_avg_sq"].zero_()
                 opt.step();delta=tuple((p.detach()-o).clone() for p,o in zip(params,original))
             if method in ("raw_gradient","global_clip"):
                 train_delta=delta
             else:
                 train_delta=tuple(p.detach()-o for p,o in zip(PARAMS,[o for p,o in zip(params,original) if p.requires_grad]))
             df=torch.cat([z.detach().reshape(-1).double().cpu() for z in train_delta])
+            if method=="adamw_historical":update_vectors[name]=df.clone()
             if method=="adamw_historical" and name in ("B","C2_64x"):deltas[(name,method)]=tuple(z.detach().clone() for z in train_delta)
             updates.append({"candidate":name,"method":method,"gradient_norm_preclip":norm,"clip_grad_norm_return":clipret,"clip_scale":clip if method!="raw_gradient" else 1.,"parameter_displacement_norm":float(df.norm()),"first_order_target_speed_change_m_s":float(torch.dot(gsflat,df)),"incremental_vs_B_same_method_m_s":None})
     for row in updates:
         if row["candidate"]!="B":
             row["incremental_vs_B_same_method_m_s"]=row["first_order_target_speed_change_m_s"]-next(z["first_order_target_speed_change_m_s"] for z in updates if z["candidate"]=="B" and z["method"]==row["method"])
+    base_norm=next(z["parameter_displacement_norm"] for z in updates if z["candidate"]=="B" and z["method"]=="adamw_historical")
+    for row in updates:
+        dn=row["parameter_displacement_norm"]
+        row["first_order_speed_change_normalized_to_B_displacement_m_s"]=row["first_order_target_speed_change_m_s"]*base_norm/dn if dn else None
+        if row["method"]=="adamw_historical" and row["candidate"] in update_vectors:
+            bv=update_vectors["B"];cv=update_vectors[row["candidate"]]
+            row["relative_update_vector_difference_vs_B"]=float((cv-bv).norm()/bv.norm()) if row["candidate"]!="B" else 0.
+            row["cosine_update_vs_B"]=float(torch.dot(cv,bv)/(cv.norm()*bv.norm())) if row["candidate"]!="B" else 1.
     inter=[]
     for cand in ("B","C2_64x"):
         delta=deltas[(cand,"adamw_historical")]
-        for alpha in (0.,.001,.01,.1,.5,1.):
+        for alpha in (0.,.001,.01,.02,.05,.1,.5,1.):
             with torch.no_grad():
                 di=iter(delta)
                 for p,o in zip(params,original):p.copy_(o+alpha*next(di) if p.requires_grad else o)
