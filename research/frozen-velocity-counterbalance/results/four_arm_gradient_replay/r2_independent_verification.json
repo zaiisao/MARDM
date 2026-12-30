@@ -1,0 +1,12 @@
+{
+  "train": {
+    "eligible_source_foot_targets": 464,
+    "native_vs_R2_sign_flips": 0,
+    "fraction": 0.0
+  },
+  "val": {
+    "eligible_source_foot_targets": 139,
+    "native_vs_R2_sign_flips": 0,
+    "fraction": 0.0
+  }
+}

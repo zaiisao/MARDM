@@ -1,0 +1,5 @@
+split,replicate,sources,air_blocks,slide_blocks,singleton_blocks,eligible_source_foot_family_targets,excluded_source_foot_family_targets
+train,0,64,2052,748,604,153,103
+train,1,64,1984,1280,848,155,101
+train,2,64,1832,932,652,156,100
+val,3,64,1700,1028,752,139,117
