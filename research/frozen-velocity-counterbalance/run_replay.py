@@ -610,13 +610,13 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED)
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
-    torch.cuda.set_device(device);torch.set_num_threads(1 if args.stronger_c2_only else 2);torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
+    torch.cuda.set_device(device);torch.set_num_threads(args.cpu_threads or (1 if args.stronger_c2_only else 2));torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
     checkpoint=args.checkpoint.resolve(); checkpoint_hash=sha(checkpoint)
     if checkpoint_hash!=args.checkpoint_sha256: raise RuntimeError(f"checkpoint hash mismatch for {checkpoint}: {checkpoint_hash}")
     ck=torch.load(str(checkpoint),map_location="cpu",weights_only=False,mmap=True)
