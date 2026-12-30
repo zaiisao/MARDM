@@ -55,13 +55,19 @@ For stable underpredicted targets, the pattern went the other way: AIR harmful r
 
 Thus, the checkpoint’s C2 gradient alignment and the checkpoint’s prediction error are not interchangeable outcomes. The update-2,000 gradient points correctly more often for already-fast feet, while their measured errors grew over this interval. For slow feet, the gradient reversals become more frequent even as their average speed errors shrink. This diagnostic measures susceptibility of each frozen checkpoint to the C2 gradient; it does not show that the checkpoint moved along that gradient.
 
+## Physics update 100
+
+The physics update-100 replay is now complete on all four batches. The checkpoint-native counts already show strong state/category dependence: among training targets, full-batch C2 is correct for 12/63 overpredicted AIR targets (harmful reversal 40/49 own-correct), 189/193 underpredicted AIR targets (4/184 harmful), 45/131 overpredicted SLIDE targets (58/97 harmful), and 61/77 underpredicted SLIDE targets (10/60 harmful). Validation shows the same broad contrast: full direction correct for 3/15 overpredicted AIR (8/11 harmful), 57/58 underpredicted AIR (1/54 harmful), 15/34 overpredicted SLIDE (12/26 harmful), and 22/32 underpredicted SLIDE (7/26 harmful). These are frozen gradient instructions, not generated-motion updates.
+
+For stable-category training targets matched from update 0 to physics update 100, harmful reversal changed by +1.4 percentage points for AIR-underpredicted (n=189; 95% CI 0.0 to +3.6), +3.5 pp for AIR-overpredicted (n=61; −5.8 to +12.8), +5.6 pp for SLIDE-underpredicted (n=73; −1.6 to +13.5), and −2.0 pp for SLIDE-overpredicted (n=130; −7.7 to +3.6). The corresponding absolute speed-error changes were +0.64 cm/s for AIR-underpredicted (CI +0.30 to +0.97), −0.09 cm/s for AIR-overpredicted (−0.49 to +0.29), +0.36 cm/s for SLIDE-underpredicted (+0.13 to +0.62), and −0.38 cm/s for SLIDE-overpredicted (−0.60 to −0.15). At update 100, therefore, the matched changes are small and mixed; the much larger category shifts observed by update 2,000 do not appear at this early point.
+
 ## Existing evaluation context
 
 Saved compatible quality-panel metrics show reconstruction-only FID 1.252 at update 0 and 2.491 at update 5,000, while the mature physics update-2,000 panel has FID 1.247 (R-Precision top-1 0.320, matching distance 4.435, CLIP alignment 0.520, diversity 8.517). Saved prompt metrics are also included in `existing_training_evaluation_metrics.csv`. SLIDE speed is unavailable in the saved metric definition. These results are separate evaluation panels and do not establish a causal link between FID and the C2 interference measurements.
 
 ## Still running
 
-Physics update 2,000 is complete across all four batches. Physics update-100 training replicates 0–2, physics update-500 replicates 0–2, and physics update-1,000 replicate 0 are complete; reconstruction update-100 replicates 0–1 are complete. Other intermediate batches are running in detached tmux sessions. Next I will finish the remaining intermediate checkpoints without rerunning update 0 or completed endpoints. The missing physics update-5,000 result will remain explicitly missing; no interrupted training will be resumed.
+Physics update 2,000 is complete across all four batches. Physics update-100 is complete on all four batches; physics update-500 replicates 0–2 and update-1,000 replicates 0–1 are complete; reconstruction update-100 replicates 0–1 are complete. Other intermediate batches are running in detached tmux sessions. Next I will finish the remaining intermediate checkpoints without rerunning update 0 or completed endpoints. The missing physics update-5,000 result will remain explicitly missing; no interrupted training will be resumed.
 
 ## Reproduction
 
