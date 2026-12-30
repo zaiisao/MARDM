@@ -65,3 +65,22 @@ displacement solves `min 0.5 ||u-d0_S||²` subject to
 violation, dual feasibility, complementarity, and stationarity. A reduced
 projection failure will be reported as such; it will not be called full-space
 infeasibility.
+
+The replay mode in `research/frozen-velocity-counterbalance/run_replay.py`
+uses `DiffMLPs.net.res_blocks.14`, `.15`, and `final_layer` as its explicitly
+limited projected subset. It calculates each grouped target's full gradient
+projection onto the ordinary proposal and its selected coordinates; their
+difference supplies the fixed outside-subset contribution. The
+`constrained_full` arm projects the ordinary proposal in that subset.
+`constrained_C2_increment` projects only `d_full - d_base` in that subset,
+then adds the unchanged base AdamW displacement. The mode also writes the
+ordinary and magnitude-matched controls, per-block finite-motion outcomes,
+solver residuals, and a temporary displacement bundle for independent
+validation replay. The bundle is not a model checkpoint.
+
+The dual solver passed a one-row analytic projection with a nonzero fixed
+outside contribution (solution `[-0.5, 3.0]`) and a three-row example against
+SciPy's direct primal SLSQP solution (maximum coordinate discrepancy
+`1.24e-11`; maximum primal residual `1.24e-11`; stationarity residual
+`5.55e-17`). This verifies solver algebra only; native gradients, AdamW
+projection, and finite predictions remain to be measured.

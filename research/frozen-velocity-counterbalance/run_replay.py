@@ -1,5 +1,5 @@
 """Frozen native-path velocity-counterbalance diagnostic; never steps training state."""
-import argparse, copy, csv, hashlib, json, math, random, sys
+import argparse, copy, csv, hashlib, json, math, random, resource, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +14,8 @@ from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
 from models.foot_contact.geometry import foot_measurements, horizontal_support_velocities, support_indices
 from utils.motion_process import recover_from_ric
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "constrained-gradient-intervention"))
+from projection import project_halfspaces
 
 CKPT = Path("/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt")
 EXPECTED = "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
@@ -451,6 +453,39 @@ def gradient_difference(total, base, params):
     return tuple(out)
 
 
+def tuple_dot_grads(grads, displacements):
+    """Accurate dot product for CPU gradient/displacement tuples."""
+    value = 0.0
+    for g, d in zip(grads, displacements):
+        if g is not None and d is not None:
+            value += float(torch.sum(g.double() * d.double()))
+    return value
+
+
+def tuple_norm_cpu(values):
+    return math.sqrt(sum(float(torch.sum(v.double().square())) for v in values if v is not None))
+
+
+def tuple_scaled(values, scale):
+    return tuple(None if v is None else v * float(scale) for v in values)
+
+
+def selected_flat(values, indices):
+    return torch.cat([values[i].reshape(-1) for i in indices if values[i] is not None]).double().numpy()
+
+
+def replace_selected(values, indices, selected):
+    """Return a tuple copy with a flattened selected-parameter slice replaced."""
+    out = list(values); offset = 0
+    for i in indices:
+        old = values[i]
+        n = old.numel()
+        out[i] = torch.as_tensor(selected[offset:offset+n].copy(), dtype=old.dtype).reshape(old.shape)
+        offset += n
+    if offset != len(selected): raise RuntimeError("selected displacement length mismatch")
+    return tuple(out)
+
+
 def norm(gs):
     return float(torch.sqrt(sum((g.detach().square().sum() for g in gs if g is not None), torch.zeros((),device=next((g.device for g in gs if g is not None),"cpu")))))
 
@@ -610,10 +645,12 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--constrained-displacement",action="store_true");ap.add_argument("--apply-displacement",type=Path);ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
+    if args.constrained_displacement and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution or args.four_arm_c2): raise ValueError("constrained displacement requires --stronger-c2-only --conditions mixed and its own replay mode")
+    if args.apply_displacement and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.split!="val" or args.constrained_displacement or args.four_arm_c2): raise ValueError("applying a frozen displacement requires --stronger-c2-only --conditions mixed --split val")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
     torch.cuda.set_device(device);torch.set_num_threads(args.cpu_threads or (1 if args.stronger_c2_only else 2));torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
@@ -706,7 +743,7 @@ def main():
     (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
     params=[p for p in model.parameters() if p.requires_grad]
     r=model.diffmlps_batch_mul
-    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]; population_rows=[]; four_arm_updates=[]; four_arm_motion=[]; four_arm_target_directions=[]; four_arm_gradient_meta=[]
+    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]; population_rows=[]; four_arm_updates=[]; four_arm_motion=[]; four_arm_target_directions=[]; four_arm_gradient_meta=[]; constrained_summary=[]; constrained_targets=[]; constrained_groups=[]; heldout_summary=[]; heldout_targets=[]
     token_stride=ae.temporal_stride
     times_conditions=[-1 if q.strip().lower()=="mixed" else int(q) for q in args.conditions.split(",")]
     if any(q not in TIMES for q in times_conditions): raise ValueError(f"unknown timestep condition: {times_conditions}")
@@ -912,6 +949,140 @@ def main():
                 if digest_params(model)!=original_digest or not optimizer_matches_snapshot(): raise RuntimeError("four-arm disposable update did not exactly restore model/optimizer")
             # save exact per-block category roster for reproducibility and matching
             four_arm_gradient_meta[-1]["block_records"]=group_block_rows
+        if args.constrained_displacement:
+            # Build independent saved-state AdamW proposals. Candidate displacement
+            # projection changes only the declared subset; each target's gradient
+            # contribution from all other parameters is held fixed in the QP.
+            original_digest=model_digest
+            torch.cuda.reset_peak_memory_stats(device)
+            constrained_start=time.perf_counter()
+            def one_adamw_delta(loss_gradient):
+                restore_frozen_state()
+                for p,g in zip(params,loss_gradient): p.grad=None if g is None else g.to(device=p.device,dtype=p.dtype).clone()
+                pre=float(torch.nn.utils.clip_grad_norm_(model.parameters(),1.0).detach())
+                clip_factor=min(1.0,1.0/pre) if pre>0 else 1.0
+                optimizer.step()
+                delta=tuple((p.detach().cpu()-original_cpu[i]) if p.requires_grad else None for i,p in enumerate(all_params))
+                delta=tuple(delta[i] for i,p in enumerate(all_params) if p.requires_grad)
+                info={"preclip_norm":pre,"clip_factor":clip_factor}
+                restore_frozen_state()
+                if digest_params(model)!=original_digest or not optimizer_matches_snapshot(): raise RuntimeError("state restoration failed after proposal AdamW step")
+                return delta,info
+
+            d_base,base_step=one_adamw_delta(gs["B"])
+            d_full,full_step=one_adamw_delta(gs["C2"])
+            d_c2=tuple(a-z for a,z in zip(d_full,d_base))
+            dbase_norm=tuple_norm_cpu(d_base); dfull_norm=tuple_norm_cpu(d_full); dc2_norm=tuple_norm_cpu(d_c2)
+            scale_base=(dbase_norm/dfull_norm) if dfull_norm>0 else 0.0
+            pnames=[n for n,p in model.named_parameters() if p.requires_grad]
+            subset_indices=[i for i,n in enumerate(pnames) if n.startswith("DiffMLPs.net.res_blocks.14.") or n.startswith("DiffMLPs.net.res_blocks.15.") or n.startswith("DiffMLPs.net.final_layer.")]
+            if not subset_indices: raise RuntimeError("declared projection subset did not match model parameters")
+            d_full_s=selected_flat(d_full,subset_indices); d_c2_s=selected_flat(d_c2,subset_indices)
+
+            # A block is grouped only with blocks from its own source, foot,
+            # AIR/SLIDE family, and frozen pre-update error category. This is the
+            # finest practical population grouping in this implementation; it is
+            # not claimed to enforce every individual block constraint.
+            grouped_blocks={}
+            named_target_key=None
+            for q,block_loss in c2_block_records:
+                src=q[0]%b; source_id=int(ids[src]); fam="AIR" if q[2]==0 else "SLIDE"
+                pred_speed=float(q[4].norm(dim=-1).mean().detach()); ref_speed=float(q[5].norm(dim=-1).mean().detach())
+                category="near_stationary" if ref_speed<.02 else ("underpredicted" if pred_speed<ref_speed else "overpredicted")
+                is_named=(args.replicate==1 and source_id==9581 and q[1]==1 and q[2]==0 and int(times.reshape(-1)[q[0]])==12 and len(q[3])==1)
+                if is_named: category="target_9581_t12"
+                key=(src,source_id,q[1],fam,category)
+                if is_named: named_target_key=key
+                grouped_blocks.setdefault(key,[]).append((q,block_loss,pred_speed,ref_speed))
+            if named_target_key is not None and len(grouped_blocks[named_target_key])!=1:
+                raise RuntimeError("motion 9581/t12 named constraint is not a single C2 block")
+            gradient_start=time.perf_counter()
+            constraint_rows=[]; fixed_full=[]; fixed_c2=[]; group_meta=[]; base_dots=[]; baseline_group_error={}
+            denom=float(r*b)
+            for key,items in grouped_blocks.items():
+                group_loss=torch.stack([z[1] for z in items]).sum()/denom
+                gtuple_i=grad_tuple(group_loss,params,True)
+                row_parts=[]
+                for pi in subset_indices:
+                    gi=gtuple_i[pi]
+                    row_parts.append(torch.zeros_like(params[pi],device="cpu").reshape(-1) if gi is None else gi.reshape(-1))
+                row=torch.cat(row_parts).double().numpy()
+                full_dot=tuple_dot_grads(gtuple_i,d_full)
+                c2_dot=tuple_dot_grads(gtuple_i,d_c2)
+                base_dots.append(tuple_dot_grads(gtuple_i,d_base))
+                dot_full_s=float(np.dot(row,d_full_s)); dot_c2_s=float(np.dot(row,d_c2_s))
+                fixed_full.append(full_dot-dot_full_s); fixed_c2.append(c2_dot-dot_c2_s)
+                constraint_rows.append(row)
+                first=items[0]
+                baseline_group_error[key]=sum(.5*float((amplitude_features(z[0][4])-amplitude_features(z[0][5])).square().sum().detach())/(float(taus[z[0][0]])**2*denom) for z in items)
+                group_meta.append({"source_item":key[0],"source_id":key[1],"foot":key[2],"family":key[3],"category":key[4],"constraint_kind":"individual_single_edge_9581_t12" if key==named_target_key else "source_foot_family_error_category_group","blocks":len(items),"edges":sum(len(z[0][3]) for z in items),"replicas":len(set(z[0][0]//b for z in items)),"loss":float(group_loss.detach()),"own_group_gradient_norm":tuple_norm_cpu(gtuple_i)})
+                del gtuple_i,group_loss
+            G=np.stack(constraint_rows) if constraint_rows else np.zeros((0,len(d_full_s)))
+            constraint_rows.clear()
+            if not len(G): raise RuntimeError("no eligible C2 block constraints in mixed replay")
+            constraint_gradient_seconds=time.perf_counter()-gradient_start
+            solver_start=time.perf_counter()
+            proj_full_s,dual_full,info_full=project_halfspaces(G,d_full_s,fixed_full)
+            proj_c2_s,dual_c2,info_c2=project_halfspaces(G,d_c2_s,fixed_c2)
+            solver_seconds=time.perf_counter()-solver_start
+            for ix,meta in enumerate(group_meta):
+                meta.update({"full_dual_multiplier":float(dual_full[ix]),"increment_dual_multiplier":float(dual_c2[ix]),"ordinary_constraint_projection":float(np.dot(G[ix],d_full_s)+fixed_full[ix]),"increment_constraint_projection":float(np.dot(G[ix],d_c2_s)+fixed_c2[ix]),"projected_full_constraint_projection":float(np.dot(G[ix],proj_full_s)+fixed_full[ix]),"projected_increment_constraint_projection":float(np.dot(G[ix],proj_c2_s)+fixed_c2[ix])})
+            d_projected=replace_selected(d_full,subset_indices,proj_full_s)
+            projected_increment=replace_selected(d_c2,subset_indices,proj_c2_s)
+            d_incremental=tuple(a+u for a,u in zip(d_base,projected_increment))
+            d_matched=tuple_scaled(d_full,scale_base)
+            candidates=(("ordinary",d_full),("constrained_full",d_projected),("magnitude_matched_ordinary",d_matched),("constrained_C2_increment",d_incremental),("base_only",d_base))
+            candidate_rows={}
+            original_digest=model_digest
+            baseline_world=build_world_motion(decoded,rep_lengths,mean,std)
+            baseline_blocks={ (q[0],q[1],q[2],tuple(q[3].detach().cpu().tolist())):q for q in blocks }
+            baseline_metrics=motion_metrics(baseline_world,rep_states,rep_lengths,rep_geom)
+            target_original={}
+            for q,block_loss in c2_block_records:
+                key=(q[0],q[1],q[2],tuple(q[3].detach().cpu().tolist()))
+                target_original[key]=(q,block_loss)
+            for arm,disp in candidates:
+                restore_frozen_state()
+                with torch.no_grad():
+                    for p,d in zip(params,disp): p.add_(d.to(device=p.device,dtype=p.dtype))
+                torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                dec_after=ae.decode(pred_after.reshape(r*b,pred_after.shape[2],pred_after.shape[3]).transpose(1,2)).float()
+                x_after=selected_velocity(support_velocities(dec_after,rep_lengths,mean,std,rep_geom)[0],rep_states)
+                blocks_after=candidate_blocks(x_after,y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
+                after_by_key={(q[0],q[1],q[2],tuple(q[3].detach().cpu().tolist())):q for q in blocks_after}
+                group_actual={key:0.0 for key in grouped_blocks}
+                for key,(q,before_loss) in target_original.items():
+                    qa=after_by_key[key]; n=len(q[3]); tau=float(taus[q[0]])
+                    fa=amplitude_features(qa[4]); fy=amplitude_features(qa[5]); err=.5*float((fa-fy).square().sum().detach())/(tau*tau*denom)
+                    src=q[0]%b; fam="AIR" if q[2]==0 else "SLIDE"; catg="near_stationary" if float(q[5].norm(dim=-1).mean())<.02 else ("underpredicted" if float(q[4].norm(dim=-1).mean())<float(q[5].norm(dim=-1).mean()) else "overpredicted")
+                    if args.replicate==1 and int(ids[src])==9581 and q[1]==1 and q[2]==0 and int(times.reshape(-1)[q[0]])==12 and len(q[3])==1: catg="target_9581_t12"
+                    keyg=(src,int(ids[src]),q[1],fam,catg)
+                    group_actual[keyg]=group_actual.get(keyg,0.0)+err
+                    pred_speed=float(q[4].norm(dim=-1).mean().detach()); after_speed=float(qa[4].norm(dim=-1).mean().detach()); ref_speed=float(q[5].norm(dim=-1).mean().detach())
+                    srcid=int(ids[src]); timestep=int(times.reshape(-1)[q[0]])
+                    support_id=int(support_indices(q[2])); support_name={1:"pad",2:"toe_tip"}[support_id]
+                    constrained_targets.append({"replicate":args.replicate,"split":args.split,"arm":arm,"source_id":srcid,"source_item":src,"replica":q[0]//b,"timestep":timestep,"foot":q[1],"foot_side":"left" if q[1]==0 else "right","state":q[2],"support_point_id":support_id,"support_point":support_name,"edges":n,"edge_indices":";".join(map(str,q[3].detach().cpu().tolist())),"category_preupdate":"near_stationary" if ref_speed<.02 else ("underpredicted" if pred_speed<ref_speed else "overpredicted"),"reference_speed_m_s":ref_speed,"predicted_speed_before_m_s":pred_speed,"predicted_speed_after_m_s":after_speed,"speed_error_before_m_s":abs(pred_speed-ref_speed),"speed_error_after_m_s":abs(after_speed-ref_speed),"amplitude_error_before":float(.5*(amplitude_features(q[4])-amplitude_features(q[5])).square().sum().detach()),"amplitude_error_after":float(.5*(fa-fy).square().sum().detach()),"actual_speed_error_change_m_s":abs(after_speed-ref_speed)-abs(pred_speed-ref_speed)})
+                for ix,(key,meta) in enumerate(zip(grouped_blocks,group_meta)):
+                    gdot_full=float(np.dot(G[ix],d_full_s)+fixed_full[ix]); gdot_proj=float(np.dot(G[ix],proj_full_s)+fixed_full[ix])
+                    gdot_inc=float(np.dot(G[ix],proj_c2_s)+fixed_c2[ix]); gdot_total_d=gdot_inc+base_dots[ix]
+                    meta_row={**meta,"replicate":args.replicate,"split":args.split,"ordinary_first_order":gdot_full,"constrained_full_first_order":gdot_proj,"incremental_C2_first_order":gdot_inc,"constrained_increment_full_first_order":gdot_total_d}
+                    meta_row.update({"arm":arm,"actual_group_amplitude_error_change":group_actual.get(key,0.0)-baseline_group_error.get(key,0.0)})
+                    constrained_groups.append(meta_row)
+                parts_after=training.physical_nll(dec_after,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+                tau_flat=taus.reshape(-1)
+                c2_after=amplitude_component(blocks_after,tau_flat,denom,1.,lambda st:st==0)+amplitude_component(blocks_after,tau_flat,denom,1.,lambda st:st in (2,4,6))
+                metrics_after=motion_metrics(build_world_motion(dec_after,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+                finite=bool(torch.isfinite(recon_after) and torch.isfinite(pred_after).all() and torch.isfinite(c2_after) and all(v is None or math.isfinite(float(v)) for v in metrics_after.values()))
+                if not finite: raise RuntimeError(f"nonfinite finite-displacement prediction for {arm}")
+                candidate_rows[arm]={"displacement_norm":tuple_norm_cpu(disp),"cosine_vs_ordinary":sum(float(torch.sum(a.double()*z.double())) for a,z in zip(disp,d_full))/max(1e-30,tuple_norm_cpu(disp)*dfull_norm),"reconstruction_change":float(recon_after-recon),"STICK_change":float(parts_after["velocity"]-parts["velocity"]),"base_objective_change":float(recon_after+sum(parts_after.values())-B),"C2_change":float(c2_after-c2),"finite":finite,"motion_metrics_delta":{k:(None if metrics_after.get(k) is None or baseline_metrics.get(k) is None else metrics_after[k]-baseline_metrics[k]) for k in baseline_metrics}}
+                restore_frozen_state()
+                if digest_params(model)!=original_digest or not optimizer_matches_snapshot(): raise RuntimeError("constrained finite replay failed exact restoration")
+            displacement_path=args.out/f"displacements_{args.replicate}.pt"
+            torch.save({"checkpoint_sha256":checkpoint_hash,"replicate":args.replicate,"split":args.split,"parameter_names":pnames,"arms":{name:disp for name,disp in candidates},"projection_subset_indices":subset_indices},displacement_path)
+            # Grouped first-order constraints use the native denominator and fixed
+            # outside-subspace terms; record solver residuals and motion endpoints.
+            constrained_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"device":torch.cuda.get_device_name(device),"checkpoint_sha256":checkpoint_hash,"constraint_definition":"source x foot x AIR/SLIDE family x frozen error category; sum of existing C2 block losses / (replicas*batch)","projection_subset":"DiffMLPs.net.res_blocks.14,15 + DiffMLPs.net.final_layer","subset_parameter_count":int(sum(params[i].numel() for i in subset_indices)),"trainable_parameter_count":int(sum(p.numel() for p in params)),"constraint_count":len(G),"block_count":len(c2_block_records),"named_motion_9581_t12_single_block_found":named_target_key is not None,"d_base_norm":dbase_norm,"d_full_norm":dfull_norm,"d_C2_increment_norm":dc2_norm,"magnitude_match_scale":scale_base,"base_adamw":base_step,"full_adamw":full_step,"full_projection_solver":info_full,"increment_projection_solver":info_c2,"constraint_gradient_seconds":constraint_gradient_seconds,"dual_solver_seconds":solver_seconds,"total_intervention_seconds":time.perf_counter()-constrained_start,"peak_cuda_allocated_gib":torch.cuda.max_memory_allocated(device)/(1024**3),"process_peak_rss_gib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2),"candidate_updates":candidate_rows,"displacement_artifact":str(displacement_path),"exact_model_restored":digest_params(model)==original_digest,"optimizer_restored":optimizer_matches_snapshot()})
         for k in (tuple(losses) if args.stronger_c2_only else ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2")):
             all_gradient_rows.append({"condition":label,"replicate":args.replicate,"objective":k,"objective_value":float(losses[k].detach()),"gradient_norm":float(flat[k].norm()),"relative_norm_vs_B":float(flat[k].norm()/base.norm()) if base.norm()>0 else None,"cosine_reconstruction":cosine(flat[k],flat["R"]),"cosine_STICK":cosine(flat[k],flat["S"]),"cosine_B":cosine(flat[k],base),"rho":.25,"stick_speed_sd_m_s":stick_sd,"parameter_groups":group_rows(model,params,gs[k],gs["B"]),"physical_terms":{z:float(v.detach()) for z,v in parts.items()}})
         if args.population_attribution:
@@ -999,7 +1170,35 @@ def main():
             for cand,current,all80 in (("C1",c1,c1_80_loss),("C2",c2,c2_80_loss)):
                 selective_score=B+stick_delta+current; all_score=B+stick_delta+all80
                 selectivity_rows.append({"condition":label,"replicate":args.replicate,"candidate":cand,"stick_reference_relative_change":-20.0,"all_velocity_reference_relative_change":-20.0,"selective_score":float(selective_score.detach()),"all_velocity_score":float(all_score.detach()),"prefers_selective_stick_correction":bool(selective_score<all_score),"selective_minus_all":float((selective_score-all_score).detach())})
-        if args.stronger_c2_only and not args.four_arm_c2:
+        if args.apply_displacement:
+            payload=torch.load(args.apply_displacement,map_location="cpu",weights_only=False)
+            if payload.get("checkpoint_sha256")!=checkpoint_hash: raise RuntimeError("held-out displacement checkpoint identity mismatch")
+            if payload.get("parameter_names")!=[n for n,p in model.named_parameters() if p.requires_grad]: raise RuntimeError("held-out displacement parameter ordering mismatch")
+            original_digest=model_digest
+            before_world=build_world_motion(decoded,rep_lengths,mean,std)
+            before_metrics=motion_metrics(before_world,rep_states,rep_lengths,rep_geom)
+            target_original={ (q[0],q[1],q[2],tuple(q[3].detach().cpu().tolist())):(q,loss) for q,loss in c2_block_records }
+            ref_rep=reference_world.repeat(r,1,1,1)
+            for arm,disp in payload["arms"].items():
+                restore_frozen_state()
+                with torch.no_grad():
+                    for p,d in zip(params,disp): p.add_(d.to(device=p.device,dtype=p.dtype))
+                torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                dec_after=ae.decode(pred_after.reshape(r*b,pred_after.shape[2],pred_after.shape[3]).transpose(1,2)).float()
+                x_after=selected_velocity(support_velocities(dec_after,rep_lengths,mean,std,rep_geom)[0],rep_states)
+                blocks_after=candidate_blocks(x_after,y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
+                after_by_key={(q[0],q[1],q[2],tuple(q[3].detach().cpu().tolist())):q for q in blocks_after}
+                for key,(q,_) in target_original.items():
+                    qa=after_by_key[key]; pred_before=float(q[4].norm(dim=-1).mean());pred_after_speed=float(qa[4].norm(dim=-1).mean());ref_speed=float(q[5].norm(dim=-1).mean())
+                    support_id=int(support_indices(q[2])); heldout_targets.append({"training_replicate":int(payload["replicate"]),"validation_replicate":args.replicate,"source_id":int(ids[q[0]%b]),"replica":q[0]//b,"timestep":int(times.reshape(-1)[q[0]]),"foot":q[1],"foot_side":"left" if q[1]==0 else "right","state":q[2],"support_point_id":support_id,"support_point":{1:"pad",2:"toe_tip"}[support_id],"edges":len(q[3]),"category_preupdate":"near_stationary" if ref_speed<.02 else ("underpredicted" if pred_before<ref_speed else "overpredicted"),"reference_speed_m_s":ref_speed,"predicted_speed_before_m_s":pred_before,"predicted_speed_after_m_s":pred_after_speed,"speed_error_before_m_s":abs(pred_before-ref_speed),"speed_error_after_m_s":abs(pred_after_speed-ref_speed),"speed_error_change_m_s":abs(pred_after_speed-ref_speed)-abs(pred_before-ref_speed),"arm":arm})
+                parts_after=training.physical_nll(dec_after,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+                c2_after=amplitude_component(blocks_after,taus.reshape(-1),float(r*b),1.,lambda st:st==0)+amplitude_component(blocks_after,taus.reshape(-1),float(r*b),1.,lambda st:st in (2,4,6))
+                metrics_after=motion_metrics(build_world_motion(dec_after,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+                heldout_summary.append({"training_replicate":int(payload["replicate"]),"validation_replicate":args.replicate,"arm":arm,"sources":len(ids),"blocks":len(target_original),"reconstruction_change":float(recon_after-recon),"STICK_change":float(parts_after["velocity"]-parts["velocity"]),"base_objective_change":float(recon_after+sum(parts_after.values())-B),"C2_change":float(c2_after-c2),"motion_metrics_delta":{k:(None if metrics_after.get(k) is None or before_metrics.get(k) is None else metrics_after[k]-before_metrics[k]) for k in before_metrics}})
+                restore_frozen_state()
+                if digest_params(model)!=original_digest or not optimizer_matches_snapshot(): raise RuntimeError("held-out displacement replay failed exact restoration")
+        if args.stronger_c2_only and not args.four_arm_c2 and not args.constrained_displacement and not args.apply_displacement:
             original_digest=model_digest
             target_rows=[]
             baseline_world=build_world_motion(decoded,rep_lengths,mean,std)
@@ -1069,7 +1268,7 @@ def main():
                 if any(not torch.equal(p.detach().cpu(),old) for p,old in zip(all_params,original_cpu)): raise RuntimeError("raw model restore mismatch after stronger C2 replay")
                 if not optimizer_matches_snapshot(): raise RuntimeError("AdamW moment restore mismatch after stronger C2 replay")
             all_motion_rows.extend(target_rows)
-        elif not args.four_arm_c2:
+        elif not args.four_arm_c2 and not args.constrained_displacement and not args.apply_displacement:
             # Apply B/C1/C2 hypothetical AdamW displacements, restoring exact raw weights/moments each time.
             original_digest=model_digest
             target_rows=[]
@@ -1136,6 +1335,10 @@ def main():
     if args.four_arm_c2:
         output_rows.extend([(f"four_arm_updates_{args.replicate}.csv",four_arm_updates),(f"four_arm_motion_blocks_{args.replicate}.csv",four_arm_motion),(f"four_arm_target_directions_{args.replicate}.csv",four_arm_target_directions)])
         (args.out/f"four_arm_gradients_{args.replicate}.json").write_text(json.dumps(finite_json(four_arm_gradient_meta),indent=2)+"\n")
+    if args.constrained_displacement:
+        output_rows.extend([(f"constrained_summary_{args.replicate}.csv",constrained_summary),(f"constrained_targets_{args.replicate}.csv",constrained_targets),(f"constrained_groups_{args.replicate}.csv",constrained_groups)])
+    if args.apply_displacement:
+        output_rows.extend([(f"heldout_summary_{args.replicate}.csv",heldout_summary),(f"heldout_targets_{args.replicate}.csv",heldout_targets)])
     if args.population_attribution: output_rows.append((f"population_attribution_{args.replicate}.csv",population_rows))
     for filename,rows in output_rows:
         with (args.out/filename).open("w",newline="") as f:
