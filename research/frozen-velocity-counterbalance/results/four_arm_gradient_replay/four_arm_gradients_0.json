@@ -1,0 +1,228 @@
+[
+  {
+    "replicate": 0,
+    "split": "train",
+    "condition": "mixed",
+    "device": "NVIDIA RTX A6000",
+    "group_names": [
+      "AIR_underpredicted",
+      "AIR_overpredicted",
+      "SLIDE_underpredicted",
+      "SLIDE_overpredicted",
+      "AIR_near_stationary",
+      "SLIDE_near_stationary"
+    ],
+    "group_counts": {
+      "AIR_underpredicted": 1085,
+      "AIR_overpredicted": 867,
+      "SLIDE_underpredicted": 299,
+      "SLIDE_overpredicted": 449,
+      "AIR_near_stationary": 100,
+      "SLIDE_near_stationary": 0
+    },
+    "group_edges": {
+      "AIR_underpredicted": 5711,
+      "AIR_overpredicted": 5021,
+      "SLIDE_underpredicted": 587,
+      "SLIDE_overpredicted": 709,
+      "AIR_near_stationary": 704,
+      "SLIDE_near_stationary": 0
+    },
+    "split_weights_R2": {
+      "AIR_underpredicted": 0.8738671359436868,
+      "AIR_overpredicted": 1.2153612897510317,
+      "SLIDE_underpredicted": 1.03532129458586,
+      "SLIDE_overpredicted": 0.9141386494180495,
+      "AIR_near_stationary": 0.9709634843818742,
+      "SLIDE_near_stationary": 0.9709634843818742
+    },
+    "batch_weights_R2": {
+      "AIR_underpredicted": 0.9130144605116797,
+      "AIR_overpredicted": 1.1425844171339936,
+      "SLIDE_underpredicted": 1.2077038403874987,
+      "SLIDE_overpredicted": 0.8042393057368866,
+      "AIR_near_stationary": 0.9655172413793104,
+      "SLIDE_near_stationary": 0.9655172413793104
+    },
+    "split_weight_common": 0.9709634843818742,
+    "batch_weight_common": 0.9655172413793104,
+    "group_gradient_sum_relative_error": 0.0004041075837640429,
+    "group_gradient_norms": [
+      147.36162726793034,
+      56.81082124112602,
+      11.611130873060707,
+      33.31738191950894,
+      90.87509150848776,
+      0.0
+    ],
+    "group_gram": [
+      [
+        21715.44919105243,
+        -3177.917438604596,
+        31.290501904584342,
+        -310.9120505552687,
+        11.881488922659152,
+        0.0
+      ],
+      [
+        -3177.917438604596,
+        3227.469410091175,
+        -21.077863758815123,
+        244.2869086044638,
+        893.4775529794005,
+        0.0
+      ],
+      [
+        31.290501904584342,
+        -21.077863758815123,
+        134.8183601513435,
+        19.95372650452954,
+        -8.639198360876748,
+        0.0
+      ],
+      [
+        -310.9120505552687,
+        244.2869086044638,
+        19.95372650452954,
+        1110.0479379704211,
+        -16.236614837424685,
+        0.0
+      ],
+      [
+        11.881488922659152,
+        893.4775529794005,
+        -8.639198360876748,
+        -16.236614837424685,
+        8258.282256676024,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "base_group_dots": [
+      -271327.84750999586,
+      235283.40012307142,
+      -4954.684326907602,
+      33018.30023073133,
+      18898.873489650614,
+      0.0
+    ],
+    "pcgrad_seed": 414000,
+    "pcgrad_native_coefficients": [
+      1.1606611706930472,
+      1.9699776714344583,
+      1.1223772372584833,
+      1.2800888501479775
+    ],
+    "pcgrad_balanced_coefficients": [
+      1.0648157330648411,
+      2.0640473195604816,
+      1.1840538514964984,
+      1.158899090706623
+    ],
+    "pcgrad_native_projection_log": [
+      {
+        "task_i": 0,
+        "against_j": 3,
+        "dot_before": -310.9120505552687,
+        "denominator": 1110.0479379704211,
+        "coefficient": -0.2800888501479775
+      },
+      {
+        "task_i": 0,
+        "against_j": 1,
+        "dot_before": -3109.4953992673677,
+        "denominator": 3227.469410091175,
+        "coefficient": -0.963446900393558
+      },
+      {
+        "task_i": 1,
+        "against_j": 0,
+        "dot_before": -3177.917438604596,
+        "denominator": 21715.44919105243,
+        "coefficient": -0.14634361972645796
+      },
+      {
+        "task_i": 1,
+        "against_j": 2,
+        "dot_before": -16.498698447040624,
+        "denominator": 134.8183601513435,
+        "coefficient": -0.12237723725848336
+      },
+      {
+        "task_i": 2,
+        "against_j": 1,
+        "dot_before": -21.077863758815123,
+        "denominator": 3227.469410091175,
+        "coefficient": -0.006530771040900332
+      },
+      {
+        "task_i": 3,
+        "against_j": 0,
+        "dot_before": -310.9120505552687,
+        "denominator": 21715.44919105243,
+        "coefficient": -0.014317550966589076
+      }
+    ],
+    "pcgrad_balanced_projection_log": [
+      {
+        "task_i": 0,
+        "against_j": 3,
+        "dot_before": -248.36765282605396,
+        "denominator": 927.6109714390321,
+        "coefficient": -0.2677498008036207
+      },
+      {
+        "task_i": 0,
+        "against_j": 1,
+        "dot_before": -3302.4840216514103,
+        "denominator": 4767.304956630056,
+        "coefficient": -0.6927360535345094
+      },
+      {
+        "task_i": 1,
+        "against_j": 0,
+        "dot_before": -3375.1526262401935,
+        "denominator": 16582.867515347098,
+        "coefficient": -0.2035325086639304
+      },
+      {
+        "task_i": 1,
+        "against_j": 2,
+        "dot_before": -20.76013776393713,
+        "denominator": 144.5104767374764,
+        "coefficient": -0.14365835773727906
+      },
+      {
+        "task_i": 2,
+        "against_j": 1,
+        "dot_before": -26.5220530460079,
+        "denominator": 4767.304956630056,
+        "coefficient": -0.0055633221048976035
+      },
+      {
+        "task_i": 3,
+        "against_j": 0,
+        "dot_before": -248.36765282605393,
+        "denominator": 16582.867515347098,
+        "coefficient": -0.014977364596092614
+      }
+    ],
+    "pcgrad_gram_verification": {
+      "gram_vs_direct_max_abs_error": 2.220446049250313e-16,
+      "seed": 991,
+      "weights": [
+        1.0,
+        0.7,
+        1.2,
+        0.9
+      ]
+    }
+  }
+]
