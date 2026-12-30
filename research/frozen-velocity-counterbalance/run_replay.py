@@ -423,6 +423,12 @@ def flatten_grads(gs, params):
     return torch.cat([(torch.zeros(p.numel(),dtype=p.dtype,device="cpu") if g is None else g.reshape(-1)) for p,g in zip(params,gs)])
 
 
+def gradient_dot_cpu(a,b,params):
+    # Concatenate once and use one contiguous BLAS dot instead of thousands of
+    # small per-parameter CPU tensor operations.
+    return float(torch.dot(flatten_grads(a,params).double(),flatten_grads(b,params).double()))
+
+
 def scaled_gradient(base, extra, params, scale):
     out=[]
     for p,a,z in zip(params,base,extra):
@@ -488,8 +494,9 @@ def update_group_rows(model, delta, base_delta):
 
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true")
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true")
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
+    if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
     torch.cuda.set_device(device);torch.set_num_threads(1 if args.stronger_c2_only else 2);torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
@@ -575,7 +582,7 @@ def main():
     (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
     params=[p for p in model.parameters() if p.requires_grad]
     r=model.diffmlps_batch_mul
-    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]
+    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]; population_rows=[]
     token_stride=ae.temporal_stride
     times_conditions=[-1 if q.strip().lower()=="mixed" else int(q) for q in args.conditions.split(",")]
     if any(q not in TIMES for q in times_conditions): raise ValueError(f"unknown timestep condition: {times_conditions}")
@@ -606,7 +613,7 @@ def main():
         blocks=candidate_blocks(x4.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
         taus=stick_sd*torch.sqrt(var/CPIDM)
         denom=float(r*b)
-        c1_terms=[];c1rho1_terms=[];c2_terms=[];c2_air_terms=[];c2_slide_terms=[];air_terms=[];slide_terms=[]; c1_80_terms=[];c2_80_terms=[]
+        c1_terms=[];c1rho1_terms=[];c2_terms=[];c2_air_terms=[];c2_slide_terms=[];air_terms=[];slide_terms=[]; c1_80_terms=[];c2_80_terms=[];c2_block_records=[]
         # Eight small vectorized groups avoid thousands of per-block GPU launches.
         by_length={n:[] for n in range(1,9)}
         for block in blocks: by_length[len(block[3])].append(block)
@@ -629,6 +636,7 @@ def main():
             slidemask=eligible&~airmask
             if eligible.any():
                 c2_terms.append(c2n[eligible])
+                c2_block_records.extend((q,c2n[j]) for j,q in enumerate(items) if q[2] in (0,2,4,6))
                 if not args.stronger_c2_only: c1_terms.append(c1n[eligible]);c1rho1_terms.append(c1r[eligible])
             if airmask.any():
                 if not args.stronger_c2_only: air_terms.append(c1n[airmask])
@@ -696,6 +704,52 @@ def main():
         base=flat["B"]
         for k in (tuple(losses) if args.stronger_c2_only else ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2")):
             all_gradient_rows.append({"condition":label,"replicate":args.replicate,"objective":k,"objective_value":float(losses[k].detach()),"gradient_norm":float(flat[k].norm()),"relative_norm_vs_B":float(flat[k].norm()/base.norm()) if base.norm()>0 else None,"cosine_reconstruction":cosine(flat[k],flat["R"]),"cosine_STICK":cosine(flat[k],flat["S"]),"cosine_B":cosine(flat[k],base),"rho":.25,"stick_speed_sd_m_s":stick_sd,"parameter_groups":group_rows(model,params,gs[k],gs["B"]),"physical_terms":{z:float(v.detach()) for z,v in parts.items()}})
+        if args.population_attribution:
+            # Source-level observables and own-source losses preserve all native replicas and the common denominator.
+            c2_by_source={i:[] for i in range(b)}
+            c2_by_category={}
+            for q,block_loss in c2_block_records:
+                src=q[0]%b; state=q[2]; xq,yq=q[4],q[5]
+                fam="AIR" if state==0 else "SLIDE"
+                ps=float(xq.norm(dim=-1).mean().detach()); rs=float(yq.norm(dim=-1).mean().detach())
+                cat="near_stationary" if rs<.02 else ("underpredicted" if ps<rs else "overpredicted")
+                c2_by_source[src].append(block_loss)
+                c2_by_category.setdefault((fam,cat),[]).append(block_loss)
+            g_c2=grad_tuple(c2,params,True)
+            g_c2_flat=flatten_grads(g_c2,params).double()
+            g_b_flat=flat["B"].double()
+            g_categories={k:grad_tuple(torch.stack(v).sum()/denom,params,True) for k,v in c2_by_category.items()}
+            g_categories_flat={k:flatten_grads(v,params).double() for k,v in g_categories.items()}
+            named=[(n,p) for n,p in model.named_parameters() if p.requires_grad]
+            def group_dots(gs0,gs1):
+                bins={"MAR_transformer":([],[]),"contact_projection":([],[]),"DiffMLP_other":([],[]),"remaining":([],[])}
+                for (name,_),a0,a1 in zip(named,gs0,gs1):
+                    key="MAR_transformer" if name.startswith("MARTransformer.") else ("contact_projection" if name.startswith("DiffMLPs.") and any(z in name.lower() for z in ("physical","contact","condition")) else ("DiffMLP_other" if name.startswith("DiffMLPs.") else "remaining"))
+                    if a0 is not None and a1 is not None: bins[key][0].append(a0.reshape(-1));bins[key][1].append(a1.reshape(-1))
+                acc={k:(float(torch.dot(torch.cat(v0).double(),torch.cat(v1).double())) if v0 else 0.) for k,(v0,v1) in bins.items()}
+                return acc
+            # Cache source C2 gradients one source at a time. Target speed gradients are category-fixed source means.
+            for src in range(b):
+                own_records=c2_by_source[src]
+                if not own_records: continue
+                g_own=grad_tuple(torch.stack(own_records).sum()/denom,params,True)
+                g_own_flat=flatten_grads(g_own,params).double()
+                source_blocks=[q for q,_ in c2_block_records if q[0]%b==src]
+                for family,allowed in (("AIR",{0}),("SLIDE",{2,4,6})):
+                  for foot in (0,1):
+                    fam_blocks=[q for q in source_blocks if q[2] in allowed and q[1]==foot]
+                    if not fam_blocks: continue
+                    pred_edges=torch.cat([q[4].norm(dim=-1) for q in fam_blocks]); ref_edges=torch.cat([q[5].norm(dim=-1) for q in fam_blocks])
+                    speed=pred_edges.mean(); ref_speed=ref_edges.mean(); g_speed=grad_tuple(speed,params,True); g_speed_flat=flatten_grads(g_speed,params).double()
+                    d_own=-float(torch.dot(g_speed_flat,g_own_flat)); d_full=-float(torch.dot(g_speed_flat,g_c2_flat)); d_other=d_full-d_own; d_b=-float(torch.dot(g_speed_flat,g_b_flat))
+                    sign=1. if float(ref_speed.detach())>float(speed.detach()) else (-1. if float(ref_speed.detach())<float(speed.detach()) else 0.)
+                    overall_category="near_stationary" if float(ref_speed.detach())<.02 else ("underpredicted" if float(speed.detach())<float(ref_speed.detach()) else "overpredicted")
+                    row={"split":args.split,"replicate":args.replicate,"source_item":src,"source_id":int(ids[src]),"family":family,"foot":foot,"fixed_category":overall_category,"blocks":len(fam_blocks),"edges":int(sum(len(q[3]) for q in fam_blocks)),"target_speed_m_s":float(speed.detach()),"reference_speed_m_s":float(ref_speed.detach()),"correct_direction_sign":sign,"D_B":d_b,"D_C2_own_source":d_own,"D_C2_other_sources":d_other,"D_C2_full":d_full,"Q_C2_own_source":sign*d_own,"Q_C2_other_sources":sign*d_other,"Q_C2_full":sign*d_full,"Q_B":sign*d_b,"Q_B_plus_C2_1x":sign*(d_b+d_full),"Q_B_plus_C2_4x":sign*(d_b+4*d_full),"Q_B_plus_C2_16x":sign*(d_b+16*d_full),"Q_B_plus_C2_64x":sign*(d_b+64*d_full),"parameter_group_D_full":group_dots(g_speed,g_c2)}
+                    for (cfam,ccat),gc_flat in g_categories_flat.items(): row[f"D_group_{cfam}_{ccat}"]=-float(torch.dot(g_speed_flat,gc_flat))
+                    population_rows.append(row)
+            # The saved stronger-C2 replay already contains the finite B/C2 movement outcomes.
+            # Population mode performs directional attribution only; do not repeat optimizer replays.
+            continue
         if not args.stronger_c2_only:
             # Alignment on all valid persistent edges with recorded clean and AE-reconstruction reference.
             for ref_name,refworld in (("recorded",reference_world),("AE_reconstruction",ae_reference_world)):
@@ -868,7 +922,9 @@ def main():
         del recon,pred,decoded,pts,parts,gs,flat,blocks
         torch.cuda.empty_cache()
     # Write per-worker compact CSVs; nested JSON kept as compact strings.
-    for filename,rows in ((f"gradients_{args.replicate}.csv",all_gradient_rows),(f"adamw_motion_{args.replicate}.csv",all_motion_rows),(f"alignment_{args.replicate}.csv",alignment_rows),(f"block_preferences_{args.replicate}.csv",blockpref_rows),(f"stress_{args.replicate}.csv",stress_rows),(f"selectivity_{args.replicate}.csv",selectivity_rows)):
+    output_rows=[(f"gradients_{args.replicate}.csv",all_gradient_rows),(f"adamw_motion_{args.replicate}.csv",all_motion_rows),(f"alignment_{args.replicate}.csv",alignment_rows),(f"block_preferences_{args.replicate}.csv",blockpref_rows),(f"stress_{args.replicate}.csv",stress_rows),(f"selectivity_{args.replicate}.csv",selectivity_rows)]
+    if args.population_attribution: output_rows.append((f"population_attribution_{args.replicate}.csv",population_rows))
+    for filename,rows in output_rows:
         with (args.out/filename).open("w",newline="") as f:
             if not rows: continue
             fields=list(rows[0].keys()); w=csv.DictWriter(f,fieldnames=fields);w.writeheader()

@@ -42,13 +42,15 @@ def main():
         for family in ('AIR','SLIDE'):
             for ratio in (1.,.5,.25,.125):
                 subset=[(k,qs) for k,qs in eligible.items() if k[0]==split and k[2]==family and k[3]==ratio]
-                worsened=sum(float(q['pred_speed_m_s_change_vs_B'])>0 for _,qs in subset for q in qs if q['category']=='overpredicted')
                 n=sum(any(q['category']=='overpredicted' for q in qs) for _,qs in subset)
-                # One matched aggregate row per eligible source/family/candidate.
-                worsened=sum(any(float(q['pred_speed_m_s_change_vs_B'])>0 for q in qs if q['category']=='overpredicted') for _,qs in subset)
-                out.append({'split':split,'state_family':family,'precision':int(1/ratio**2),'eligible_sources':n,'already_fast_sources_accelerated_vs_B':worsened,'fraction':worsened/n if n else ''})
+                # One paired aggregate row per eligible source/family/candidate.
+                fast=[q for _,qs in subset for q in qs if q['category']=='overpredicted']
+                worsened=sum(float(q['pred_speed_m_s_change_vs_B'])>0 for q in fast)
+                improved=sum(float(q['speed_error_reduction_vs_checkpoint_change_vs_B'])>0 for q in fast)
+                disp_improved=sum(float(q['net_displacement_error_reduction_vs_checkpoint_change_vs_B'])>0 for q in fast)
+                out.append({'split':split,'state_family':family,'precision':int(1/ratio**2),'eligible_sources':n,'already_fast_sources_accelerated_vs_B':worsened,'fraction_accelerated_vs_B':worsened/n if n else '', 'mean_speed_change_C2_minus_B_m_s':sum(float(q['pred_speed_m_s_change_vs_B']) for q in fast)/len(fast) if fast else '', 'eligible_fast_speed_error_improved_vs_B':improved,'fraction_speed_error_improved_vs_B':improved/n if n else '', 'mean_speed_error_improvement_vs_B_m_s':sum(float(q['speed_error_reduction_vs_checkpoint_change_vs_B']) for q in fast)/len(fast) if fast else '', 'eligible_fast_net_displacement_error_improved_vs_B':disp_improved,'fraction_net_displacement_error_improved_vs_B':disp_improved/n if n else '', 'mean_net_displacement_error_improvement_vs_B_m':sum(float(q['net_displacement_error_reduction_vs_checkpoint_change_vs_B']) for q in fast)/len(fast) if fast else ''})
     a.out.parent.mkdir(parents=True,exist_ok=True)
     with open(a.out,'w',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(out[0]));w.writeheader();w.writerows(out)
+        w=csv.DictWriter(f,fieldnames=list(out[0]),lineterminator='\n');w.writeheader();w.writerows(out)
     for q in out:print(q)
 if __name__=='__main__':main()
