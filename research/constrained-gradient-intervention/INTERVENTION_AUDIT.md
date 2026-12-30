@@ -84,3 +84,12 @@ SciPy's direct primal SLSQP solution (maximum coordinate discrepancy
 `1.24e-11`; maximum primal residual `1.24e-11`; stationarity residual
 `5.55e-17`). This verifies solver algebra only; native gradients, AdamW
 projection, and finite predictions remain to be measured.
+
+The first stacked model pilot revealed that restoring parameter values after a
+disposable AdamW step does not reset PyTorch autograd version counters. The
+replay now drops the old graph and rebuilds the same seeded forward before
+group-gradient extraction; it records the maximum decoded-motion difference
+between the two forwards. The first retry without releasing the old graph
+reached CUDA OOM when the second forward was allocated. The corrected process
+has remained within available device memory so far; the pre-existing jobs
+remain active.

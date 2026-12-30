@@ -658,6 +658,7 @@ def main():
     if checkpoint_hash!=args.checkpoint_sha256: raise RuntimeError(f"checkpoint hash mismatch for {checkpoint}: {checkpoint_hash}")
     ck=torch.load(str(checkpoint),map_location="cpu",weights_only=False,mmap=True)
     checkpoint_update=int(ck["total_it"])
+    checkpoint_epoch=int(ck["epoch"]); checkpoint_offset=int(ck["offset"])
     if checkpoint==CKPT.resolve() and (int(ck["total_it"]),int(ck["epoch"]),int(ck["offset"]))!=(2000,6,5440): raise RuntimeError("unexpected original update-2000 checkpoint data position")
     mean_np=np.load(training.NORMALIZER/"Mean.npy").astype("float32"); std_np=np.load(training.NORMALIZER/"Std.npy").astype("float32")
     mean=torch.as_tensor(mean_np,device=device); std=torch.as_tensor(std_np,device=device)
@@ -737,7 +738,7 @@ def main():
     for t in (0,1,12,24,40,49):
         acp=float(alpha[t]) if alpha is not None else None
         schedule.append({"training_index":t,"diffusion_timestep":t,"alpha_cumprod":acp,"noise_level_sqrt_one_minus_alpha":(math.sqrt(max(0,1-acp)) if acp is not None else None),"posterior_variance_clipped":float(postvars[t])})
-    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"motion_families":[motion_family(c) for c in captions],"sampling_seed":SEED_BASE+args.replicate,"checkpoint":str(checkpoint),"checkpoint_update":checkpoint_update,"checkpoint_epoch":int(ck["epoch"]),"checkpoint_offset":int(ck["offset"]),"checkpoint_sha256":checkpoint_hash,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
+    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"motion_families":[motion_family(c) for c in captions],"sampling_seed":SEED_BASE+args.replicate,"checkpoint":str(checkpoint),"checkpoint_update":checkpoint_update,"checkpoint_epoch":checkpoint_epoch,"checkpoint_offset":checkpoint_offset,"checkpoint_sha256":checkpoint_hash,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
     (args.out/f"sources_{args.replicate}.json").write_text(json.dumps(finite_json(source_meta),indent=2)+"\n")
     sanity=verify_math(device,stick_sd)
     (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
@@ -972,6 +973,30 @@ def main():
             d_base,base_step=one_adamw_delta(gs["B"])
             d_full,full_step=one_adamw_delta(gs["C2"])
             d_c2=tuple(a-z for a,z in zip(d_full,d_base))
+            decoded_before_refresh=decoded.detach().cpu()
+            # The disposable optimizer steps advance parameter version counters.
+            # Rebuild the exact same forward graph after restoring the state
+            # before taking grouped target gradients.
+            losses={k:v.detach().cpu() for k,v in losses.items()}
+            recon=pred=decoded=parts=B=N=S=B_noair=C1=C2=C1rho1=preserve=airp=slidep=None
+            blocks=c2_block_records=pts=x=x4=None
+            c1_terms=c1rho1_terms=c2_terms=c2_air_terms=c2_slide_terms=air_terms=slide_terms=None
+            c1_80_terms=c2_80_terms=None
+            fx=fy=bx=by=btau=e=em=quad=c1n=c1r=quad_rho1=c2n=logterm=bx80=e80=em80=q80=c1_80n=c2_80n=None
+            torch.cuda.empty_cache()
+            torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+            recon,pred=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+            decoded=ae.decode(pred.reshape(r*b,pred.shape[2],pred.shape[3]).transpose(1,2)).float()
+            parts=training.physical_nll(decoded,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+            B=recon+sum(parts.values())
+            pts,_,_=support_velocities(decoded,rep_lengths,mean,std,rep_geom)
+            x=selected_velocity(pts,rep_states); x4=x.reshape(r,b,2,frames-1,2)
+            refreshed_blocks=candidate_blocks(x4.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
+            c2_block_records=[(q,amplitude_block(q[4],q[5],float(taus[q[0]]))) for q in refreshed_blocks if q[2] in (0,2,4,6)]
+            blocks=refreshed_blocks
+            c2=amplitude_component(blocks,taus.reshape(-1),float(r*b),1.,lambda st:st in (0,2,4,6))
+            refreshed_decoded_max_abs=float((decoded.detach().cpu()-decoded_before_refresh).abs().max())
+            del decoded_before_refresh
             dbase_norm=tuple_norm_cpu(d_base); dfull_norm=tuple_norm_cpu(d_full); dc2_norm=tuple_norm_cpu(d_c2)
             scale_base=(dbase_norm/dfull_norm) if dfull_norm>0 else 0.0
             pnames=[n for n,p in model.named_parameters() if p.requires_grad]
@@ -1082,7 +1107,7 @@ def main():
             torch.save({"checkpoint_sha256":checkpoint_hash,"replicate":args.replicate,"split":args.split,"parameter_names":pnames,"arms":{name:disp for name,disp in candidates},"projection_subset_indices":subset_indices},displacement_path)
             # Grouped first-order constraints use the native denominator and fixed
             # outside-subspace terms; record solver residuals and motion endpoints.
-            constrained_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"device":torch.cuda.get_device_name(device),"checkpoint_sha256":checkpoint_hash,"constraint_definition":"source x foot x AIR/SLIDE family x frozen error category; sum of existing C2 block losses / (replicas*batch)","projection_subset":"DiffMLPs.net.res_blocks.14,15 + DiffMLPs.net.final_layer","subset_parameter_count":int(sum(params[i].numel() for i in subset_indices)),"trainable_parameter_count":int(sum(p.numel() for p in params)),"constraint_count":len(G),"block_count":len(c2_block_records),"named_motion_9581_t12_single_block_found":named_target_key is not None,"d_base_norm":dbase_norm,"d_full_norm":dfull_norm,"d_C2_increment_norm":dc2_norm,"magnitude_match_scale":scale_base,"base_adamw":base_step,"full_adamw":full_step,"full_projection_solver":info_full,"increment_projection_solver":info_c2,"constraint_gradient_seconds":constraint_gradient_seconds,"dual_solver_seconds":solver_seconds,"total_intervention_seconds":time.perf_counter()-constrained_start,"peak_cuda_allocated_gib":torch.cuda.max_memory_allocated(device)/(1024**3),"process_peak_rss_gib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2),"candidate_updates":candidate_rows,"displacement_artifact":str(displacement_path),"displacement_artifact_sha256":sha(displacement_path),"exact_model_restored":digest_params(model)==original_digest,"optimizer_restored":optimizer_matches_snapshot()})
+            constrained_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"device":torch.cuda.get_device_name(device),"checkpoint_sha256":checkpoint_hash,"constraint_definition":"source x foot x AIR/SLIDE family x frozen error category; sum of existing C2 block losses / (replicas*batch)","projection_subset":"DiffMLPs.net.res_blocks.14,15 + DiffMLPs.net.final_layer","subset_parameter_count":int(sum(params[i].numel() for i in subset_indices)),"trainable_parameter_count":int(sum(p.numel() for p in params)),"constraint_count":len(G),"block_count":len(c2_block_records),"named_motion_9581_t12_single_block_found":named_target_key is not None,"refreshed_decode_max_abs_difference":refreshed_decoded_max_abs,"d_base_norm":dbase_norm,"d_full_norm":dfull_norm,"d_C2_increment_norm":dc2_norm,"magnitude_match_scale":scale_base,"base_adamw":base_step,"full_adamw":full_step,"full_projection_solver":info_full,"increment_projection_solver":info_c2,"constraint_gradient_seconds":constraint_gradient_seconds,"dual_solver_seconds":solver_seconds,"total_intervention_seconds":time.perf_counter()-constrained_start,"peak_cuda_allocated_gib":torch.cuda.max_memory_allocated(device)/(1024**3),"process_peak_rss_gib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2),"candidate_updates":candidate_rows,"displacement_artifact":str(displacement_path),"displacement_artifact_sha256":sha(displacement_path),"exact_model_restored":digest_params(model)==original_digest,"optimizer_restored":optimizer_matches_snapshot()})
         for k in (tuple(losses) if args.stronger_c2_only else ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2")):
             all_gradient_rows.append({"condition":label,"replicate":args.replicate,"objective":k,"objective_value":float(losses[k].detach()),"gradient_norm":float(flat[k].norm()),"relative_norm_vs_B":float(flat[k].norm()/base.norm()) if base.norm()>0 else None,"cosine_reconstruction":cosine(flat[k],flat["R"]),"cosine_STICK":cosine(flat[k],flat["S"]),"cosine_B":cosine(flat[k],base),"rho":.25,"stick_speed_sd_m_s":stick_sd,"parameter_groups":group_rows(model,params,gs[k],gs["B"]),"physical_terms":{z:float(v.detach()) for z,v in parts.items()}})
         if args.population_attribution:
