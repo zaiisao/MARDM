@@ -1,0 +1,14 @@
+{
+  "branch": "research/dual-oracle-foot-velocity-c2",
+  "base_branch": "origin/research/oracle-foot-velocity-c2",
+  "base_commit": "4105ae911d7503058ce4b55372f49155526420a8",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "position": {"total_it": 2000, "epoch": 6, "offset": 5440},
+  "arms": {"A": "dual contact, zero velocity", "B": "dual contact, correct oracle velocity", "C": "dual contact, same frame-wise shuffle in MAR and MLP"},
+  "objective": "existing B + C2, c_PIDM=0.0003890523122530724, C2 precision=1, C2 SD ratio=1",
+  "learning_rates": {"restored_shared": 0.00002, "direct_velocity_projection": 0.0002, "mar_contact_velocity_adapter": 0.001},
+  "updates": 10,
+  "milestones": [2000, 2001, 2005, 2010],
+  "velocity_input": "world m/s; left vx,vz and right vx,vz per frame; four ordered frames/token; same tensor to MAR and MLP"
+}

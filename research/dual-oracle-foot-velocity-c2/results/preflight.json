@@ -1,0 +1,37 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "position": [
+    2000,
+    6,
+    5440
+  ],
+  "device": "NVIDIA RTX A6000",
+  "batch_indices_sha256": "4d1b04f234811849a6d412115da31f5e46c54dbf194476d1840cc13085421700",
+  "batch_sha256": "e484c71c2881d1b6073b363f2929b9d92827d31433ce159056f85762b5aaa99a",
+  "initial_prediction_max_abs_error": 0.0,
+  "initial_objective_max_abs_error": 0.0,
+  "shared_checkpoint_parameters_identical": true,
+  "correct_velocity_hash": "9422a79a4294cd485fa731ff861f95a2c059f11dedd097a1e583564eff094753",
+  "shuffled_velocity_hash": "ff0210263fa9bae68ef32c005ea41f01f96d1da0024bf93b730ed0efa972aaa4",
+  "mar_mlp_alignment_equal": true,
+  "padding_contact_values_keymasked": true,
+  "separate_motions_attention_batch_isolated": true,
+  "initial_gradient_norms": {
+    "direct_mlp_velocity": 431.38165283203125,
+    "mar_residual_output": 30.473108291625977,
+    "mar_velocity_projection_after_reversible_output_probe": 9.940361022949219
+  },
+  "optimizer": {
+    "saved_state_tensors": 160,
+    "shared_params": 462,
+    "velocity_params": 28672,
+    "mar_params": 5688768,
+    "learning_rates": [
+      2e-05,
+      0.0002,
+      0.001
+    ],
+    "new_states_fresh": true
+  },
+  "passed": true
+}

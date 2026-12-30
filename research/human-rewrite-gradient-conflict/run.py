@@ -145,7 +145,9 @@ def oracle_foot_velocity(motion,lens,geometry,states,token_count,temporal_stride
 
 def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=False,diagnose_air_height=False,
               velocity_condition=None,include_c2=False,return_prediction=False,oracle_arm=None,
-              velocity_scale=1.0,return_details=False):
+              velocity_scale=1.0,return_details=False,mar_velocity_arm=None,mlp_velocity_arm=None,
+              mar_velocity_scale=None,mlp_velocity_scale=None,mar_contact_states=None,
+              mlp_contact_states=None,use_mar_conditioning=True):
     captions,motion,lens,_=batch;device=motion.device
     seed(random_seed)
     b,f=motion.shape[:2]
@@ -162,13 +164,25 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=Fals
             lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
         geom=geom.reshape(b,12);states=states.reshape(b,2,f)
         if oracle_arm is not None:
-            velocity_condition=oracle_foot_velocity(motion,lens,geom,states,lat.shape[-1],
-                ae.temporal_stride,oracle_arm,random_seed,mean,std)*float(velocity_scale)
+            if mar_velocity_arm is None:mar_velocity_arm=oracle_arm
+            if mlp_velocity_arm is None:mlp_velocity_arm=oracle_arm
+            if mar_velocity_scale is None:mar_velocity_scale=velocity_scale
+            if mlp_velocity_scale is None:mlp_velocity_scale=velocity_scale
+            mlp_velocity_condition=oracle_foot_velocity(motion,lens,geom,states,lat.shape[-1],
+                ae.temporal_stride,mlp_velocity_arm,random_seed,mean,std)*float(mlp_velocity_scale)
+            mar_velocity_condition=oracle_foot_velocity(motion,lens,geom,states,lat.shape[-1],
+                ae.temporal_stride,mar_velocity_arm,random_seed,mean,std)*float(mar_velocity_scale)
+        else:
+            mlp_velocity_condition=velocity_condition
+            mar_velocity_condition=None
+        if mlp_contact_states is None:mlp_contact_states=states
+        if mar_contact_states is None:mar_contact_states=states
     trace=dict(states_sha256=hashlib.sha256(states.cpu().numpy().tobytes()).hexdigest(),
                geometry_sha256=hashlib.sha256(geom.cpu().numpy().tobytes()).hexdigest(),
                forward_rng_before=rng_digest(device))
-    recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,states,times,
-                                  cond_vector=text,velocity_condition=velocity_condition)
+    recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,mlp_contact_states,times,
+        cond_vector=text,velocity_condition=mlp_velocity_condition,mar_contact_states=mar_contact_states,
+        mar_velocity_condition=mar_velocity_condition,use_mar_conditioning=use_mar_conditioning)
     trace['forward_rng_after']=rng_digest(device)
     r,_,l,d=pred.shape
     decoded=ae.decode(pred.reshape(r*b,l,d).transpose(1,2))
@@ -210,8 +224,11 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=Fals
         c2=c2_air+c2_slide
         trace['C2_AIR']=float(c2_air.detach());trace['C2_SLIDE']=float(c2_slide.detach())
         terms['C2']=c2
-    if velocity_condition is not None:
-        trace['velocity_condition_sha256']=hashlib.sha256(velocity_condition.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    if mlp_velocity_condition is not None:
+        trace['velocity_condition_sha256']=hashlib.sha256(mlp_velocity_condition.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+        trace['mlp_velocity_sha256']=trace['velocity_condition_sha256']
+    if mar_velocity_condition is not None:
+        trace['mar_velocity_sha256']=hashlib.sha256(mar_velocity_condition.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
     if return_details:return recon,terms,times,trace,pred,states,geom
     if return_prediction:return recon,terms,times,trace,pred
     return recon,terms,times,trace
@@ -336,12 +353,15 @@ def main():
     prior.to(device).eval().requires_grad_(False)
     model=MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width,cond_mode='text',
         temporal_stride=ae.temporal_stride,contact_model=post,
-        velocity_conditioning=bool(a.oracle_arm)).to(device)
+        velocity_conditioning=bool(a.oracle_arm),contact_conditioning=bool(a.oracle_arm)).to(device)
     init_info=initialize_from_ema(model,a.init_checkpoint) if a.init_checkpoint else None
     import copy
     ema=copy.deepcopy(model).eval().requires_grad_(False)
     velocity_weight=model.DiffMLPs.net.velocity_embed.weight if a.oracle_arm else None
-    shared_params=[p for p in model.parameters() if p is not velocity_weight]
+    mar_params=list(model.contact_adapter.parameters()) if a.oracle_arm else []
+    added_ids={id(p) for p in mar_params}
+    if velocity_weight is not None:added_ids.add(id(velocity_weight))
+    shared_params=[p for p in model.parameters() if id(p) not in added_ids]
     opt=torch.optim.AdamW(shared_params if a.oracle_arm else model.parameters(),
                           lr=2e-5,betas=(.9,.99),weight_decay=0.)
     sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
@@ -358,7 +378,8 @@ def main():
         prior=PRIOR,device=str(device),steps=a.end_step,checkpoint_steps=milestones,
         include_air_height=bool(a.include_air_height or bool(a.oracle_arm)),
         oracle_arm=a.oracle_arm,velocity_condition_dim=(ae.temporal_stride*4 if a.oracle_arm else None),
-        oracle_velocity_lr=(2e-4 if a.oracle_arm else None),velocity_shuffle_seed=761903,
+        oracle_velocity_lr=(2e-4 if a.oracle_arm else None),mar_physical_lr=(1e-3 if a.oracle_arm else None),
+        mar_contact_conditioning=bool(a.oracle_arm),velocity_shuffle_seed=761903,
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
         source_commit=source_commit)
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
@@ -372,16 +393,20 @@ def main():
         for module,key in ((model,'mardm'),(ema,'ema_mardm')):
             missing,unexpected=module.load_state_dict(ck[key],strict=False)
             allowed_missing=lambda n:(n.startswith('clip_model.') or
-                (a.oracle_arm and n=='DiffMLPs.net.velocity_embed.weight'))
+                (a.oracle_arm and (n=='DiffMLPs.net.velocity_embed.weight' or n.startswith('contact_adapter.'))))
             assert not unexpected and all(allowed_missing(n) for n in missing), (missing,unexpected)
             if a.oracle_arm and not torch.equal(module.DiffMLPs.net.velocity_embed.weight,
                                                 torch.zeros_like(module.DiffMLPs.net.velocity_embed.weight)):
                 raise RuntimeError('new oracle projection must remain zero at update 2000')
+            if a.oracle_arm and (module.contact_adapter.output.weight.abs().max()!=0 or module.contact_adapter.output.bias.abs().max()!=0):
+                raise RuntimeError('new MAR residual output must be zero at update 2000')
         opt.load_state_dict(ck['opt_mardm']);sched.load_state_dict(ck['scheduler'])
         if a.oracle_arm:
             opt.add_param_group(dict(params=[velocity_weight],lr=2e-4,betas=(.9,.99),
                                      weight_decay=0.,oracle_velocity=True))
-            sched.base_lrs.append(2e-4);sched._last_lr.append(2e-4)
+            opt.add_param_group(dict(params=mar_params,lr=1e-3,betas=(.9,.999),
+                                     weight_decay=0.,mar_physical=True))
+            sched.base_lrs.extend([2e-4,1e-3]);sched._last_lr.extend([2e-4,1e-3])
         if 'rng_python' in ck:
             random.setstate(ck['rng_python']);np.random.set_state(ck['rng_numpy'])
             torch.set_rng_state(ck['rng_torch'])
@@ -440,8 +465,10 @@ def main():
         batch=batch_at(train,ix,100000+step,device)
         model.train();model.clip_model.eval()
         for group in opt.param_groups:
-            group['lr']=2e-4 if group.get('oracle_velocity',False) else 2e-5
+            group['lr']=2e-4 if group.get('oracle_velocity',False) else (1e-3 if group.get('mar_physical',False) else 2e-5)
         opt.zero_grad(set_to_none=True)
+        velocity_before=velocity_weight.detach().clone() if velocity_weight is not None else None
+        mar_before=[p.detach().clone() for p in mar_params]
         try:
             recon,terms,times,trace=objective(model,ae,post,batch,mean,std,a.c,200000+step,
                 include_air_height=(a.include_air_height or bool(a.oracle_arm)),diagnose_air_height=True,
@@ -462,6 +489,9 @@ def main():
         loss=recon+phys if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
         loss.backward()
+        group_grad_norm=lambda ps:float(torch.stack([p.grad.detach().float().square().sum() for p in ps if p.grad is not None]).sum().sqrt()) if any(p.grad is not None for p in ps) else 0.
+        velocity_grad_pre=group_grad_norm([velocity_weight]) if velocity_weight is not None else 0.
+        mar_grad_pre=group_grad_norm(mar_params) if mar_params else 0.
         bad_gradients=finite_gradient_summary(model) if step>=470 else []
         if bad_gradients:
             save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset_before,batch,ix,
@@ -470,7 +500,10 @@ def main():
             raise RuntimeError(f'nonfinite gradients before optimizer step {step}')
         preclip_grad_norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)
         clipping_activated=bool(preclip_grad_norm.item()>1.0)
+        clip_multiplier=min(1.,1./float(preclip_grad_norm)) if float(preclip_grad_norm)>0 else 1.
         opt.step()
+        velocity_delta=float((velocity_weight.detach()-velocity_before).norm()) if velocity_weight is not None else 0.
+        mar_delta=float(torch.stack([(p.detach()-q).float().square().sum() for p,q in zip(mar_params,mar_before)]).sum().sqrt()) if mar_params else 0.
         bad_parameters=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())] if step>=470 else []
         if bad_parameters:
             save_failure_state(a.out,step,model,ema,opt,sched,epoch,offset,batch,ix,
@@ -485,6 +518,15 @@ def main():
             timestep_sha256=hashlib.sha256(times.cpu().numpy().tobytes()).hexdigest(),
             **trace,
             air_height=float(terms['air_height'].detach()),include_air_height=bool(a.include_air_height or bool(a.oracle_arm)),
+            velocity_gradient_preclip=velocity_grad_pre,velocity_gradient_postclip=velocity_grad_pre*clip_multiplier,
+            mar_gradient_preclip=mar_grad_pre,mar_gradient_postclip=mar_grad_pre*clip_multiplier,
+            velocity_update_norm=velocity_delta,mar_update_norm=mar_delta,
+            velocity_projection_norm=float(velocity_weight.detach().norm()) if velocity_weight is not None else 0.,
+            physical_projection_norm=float(model.DiffMLPs.net.physical_embed.weight.detach().norm()),
+            mar_output_projection_norm=float(model.contact_adapter.output.weight.detach().norm()) if a.oracle_arm else 0.,
+            mar_velocity_projection_norm=float(model.contact_adapter.velocity_projection.weight.detach().norm()) if a.oracle_arm else 0.,
+            mar_contact_parameter_count=sum(p.numel() for p in mar_params),
+            mar_learning_rate=1e-3 if a.oracle_arm else None,
             elapsed=time.time()-t0))+'\n')
         if step%50==0:print(f'c={a.c} step={step} elapsed={time.time()-t0:.1f}',flush=True)
         if step in milestones:
