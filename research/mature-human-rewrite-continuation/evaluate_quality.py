@@ -28,6 +28,8 @@ def main():
                     help='optional saved [256,2,196] schedules; prior sampling still runs to preserve its RNG consumption')
     ap.add_argument('--weights', choices=('ema', 'raw'), default='ema',
                     help='select the saved EMA generator (default) or raw generator weights')
+    ap.add_argument('--temporal-arm', choices=('A','B','C'),
+                    help='attach the matched temporal adapter for a temporal continuation checkpoint')
     ap.add_argument('--seed', type=int, default=58021)
     ap.add_argument('--device', default='cuda:0')
     a = ap.parse_args()
@@ -84,10 +86,16 @@ def main():
         prior.sample_prior = sample_prior_with_saved_states
     model = MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width, cond_mode='text',
                                           temporal_stride=ae.temporal_stride, contact_model=ContactModel())
+    if a.temporal_arm:
+        sys.path.insert(0, str(ROOT / 'research/temporal-denoiser-c2'))
+        from temporal_adapter import make_adapter
+        model.DiffMLPs.net.temporal_adapter = make_adapter(
+            a.temporal_arm, model.DiffMLPs.net.model_channels)
     ck = torch.load(a.checkpoint, map_location='cpu', weights_only=False)
     weights_key = 'ema_mardm' if a.weights == 'ema' else 'mardm'
     missing, unexpected = model.load_state_dict(ck[weights_key], strict=False)
-    assert not unexpected and all(k.startswith('clip_model.') for k in missing), (missing, unexpected)
+    allowed = ('clip_model.',) + (('DiffMLPs.net.temporal_adapter.',) if int(ck['total_it']) == 2000 else ())
+    assert not unexpected and all(k.startswith(allowed) for k in missing), (missing, unexpected)
     model.to(device).eval()
     evaluator = Evaluators('t2m', device=device)
     motion_batches = []

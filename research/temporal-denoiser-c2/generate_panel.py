@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--weights",choices=("raw","ema"),default="raw")
     ap.add_argument("--device",default="cuda:1")
     ap.add_argument("--plan",choices=tuple(panel.PLANS)); ap.add_argument("--seed",type=int,choices=panel.SEEDS)
+    ap.add_argument("--disable-temporal",action="store_true",help="disable only cross-token mixing in a trained B/C adapter")
     a=ap.parse_args();device=torch.device(a.device)
     if not torch.cuda.is_available(): raise RuntimeError("CUDA generation required")
     torch.cuda.set_device(device);torch.set_num_threads(2)
@@ -48,7 +49,11 @@ def main():
     post.to(device).eval().requires_grad_(False)
     model=MARDM_models["MARDM-DDPM-XL"](ae_dim=ae.output_emb_width,cond_mode="text",
         temporal_stride=ae.temporal_stride,contact_model=post).to(device)
-    if a.arm!="BASE": model.DiffMLPs.net.temporal_adapter=make_adapter(a.arm,model.DiffMLPs.net.model_channels).to(device)
+    if a.arm!="BASE":
+        model.DiffMLPs.net.temporal_adapter=make_adapter(a.arm,model.DiffMLPs.net.model_channels).to(device)
+        if a.disable_temporal:
+            if a.arm=="A":raise ValueError("A has no temporal mechanism to disable")
+            model.DiffMLPs.net.temporal_adapter.disable_temporal=True
     key="mardm" if a.weights=="raw" else "ema_mardm"
     missing,unexpected=model.load_state_dict(ck[key],strict=False)
     if unexpected or any(not n.startswith("clip_model.") for n in missing):
@@ -59,7 +64,7 @@ def main():
     digest=sha256(path)
     for name in names:
         for seed in seeds:
-            dest=OUT/f"step_{a.step:04d}"/f"arm_{a.arm}"/a.weights/name/f"seed_{seed}.npz"
+            dest=(OUT/"temporal_disabled" if a.disable_temporal else OUT)/f"step_{a.step:04d}"/f"arm_{a.arm}"/a.weights/name/f"seed_{seed}.npz"
             dest.parent.mkdir(parents=True,exist_ok=True)
             if dest.exists():
                 with np.load(dest,allow_pickle=False) as prior:
@@ -68,6 +73,7 @@ def main():
             result=panel.generate_one(model,ae,post,name,seed,device,(mean,std))
             result.update({"checkpoint_sha256":np.asarray(digest),"checkpoint_path":np.asarray(str(path)),
                 "arm":np.asarray(a.arm),"weights":np.asarray(a.weights),"step":np.asarray(a.step),
+                "temporal_mixing":np.asarray("disabled" if a.disable_temporal else "enabled"),
                 "caption":np.asarray(panel.PLANS[name][0]),"seed":np.asarray(seed)})
             tmp=dest.with_suffix(".tmp.npz");np.savez_compressed(tmp,**result);tmp.replace(dest)
             print(json.dumps({"arm":a.arm,"weights":a.weights,"step":a.step,"plan":name,

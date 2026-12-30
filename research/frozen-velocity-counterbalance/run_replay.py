@@ -610,7 +610,7 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None);ap.add_argument("--temporal-arm",choices=("A","B","C"))
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
@@ -627,14 +627,27 @@ def main():
     ae=AE_models["AE_Model"](input_width=67);ae.load_state_dict(torch.load(training.AE,map_location="cpu",weights_only=False)["ae"],strict=True);ae.to(device).eval().requires_grad_(False)
     post=ContactModel();post.load_state_dict(torch.load(training.POST,map_location="cpu",weights_only=True)["state_dict"],strict=True);post.to(device).eval().requires_grad_(False)
     model=MARDM_models["MARDM-DDPM-XL"](ae_dim=ae.output_emb_width,cond_mode="text",temporal_stride=ae.temporal_stride,contact_model=post).to(device)
+    if args.temporal_arm:
+        sys.path.insert(0,str(ROOT/"research/temporal-denoiser-c2"))
+        from temporal_adapter import make_adapter
+        model.DiffMLPs.net.temporal_adapter=make_adapter(args.temporal_arm,model.DiffMLPs.net.model_channels).to(device)
     missing,unexpected=model.load_state_dict(ck["mardm"],strict=False)
-    if unexpected or any(not n.startswith("clip_model.") for n in missing): raise RuntimeError(f"raw model restore mismatch: {missing}/{unexpected}")
+    allowed=("clip_model.",)+(("DiffMLPs.net.temporal_adapter.",) if checkpoint_update==2000 else ())
+    if unexpected or any(not n.startswith(allowed) for n in missing): raise RuntimeError(f"raw model restore mismatch: {missing}/{unexpected}")
     model.train();model.clip_model.eval()
     # Match native optimizer groups and moments without ever retaining a parameter update.
-    optimizer=torch.optim.AdamW(model.parameters(),lr=2e-5,betas=(.9,.99),weight_decay=0.)
+    adapter_ids={id(p) for p in model.DiffMLPs.net.temporal_adapter.parameters()} if args.temporal_arm else set()
+    optimizer_params=([p for p in model.parameters() if id(p) not in adapter_ids]+list(model.DiffMLPs.net.temporal_adapter.parameters())
+                      if args.temporal_arm else list(model.parameters()))
+    optimizer=torch.optim.AdamW(optimizer_params,lr=2e-5,betas=(.9,.99),weight_decay=0.)
     optimizer_snapshot=copy.deepcopy(ck["opt_mardm"])
+    if args.temporal_arm and len(optimizer_snapshot["param_groups"][0]["params"])<len(optimizer_params):
+        next_id=max(optimizer_snapshot["param_groups"][0]["params"],default=-1)+1
+        for group in optimizer_snapshot["param_groups"]:
+            missing_params=len(optimizer_params)-len(group["params"])
+            group["params"].extend(range(next_id,next_id+missing_params));next_id+=missing_params
     optimizer.load_state_dict(optimizer_snapshot)
-    all_params=list(model.parameters())
+    all_params=optimizer_params
     original_cpu=[p.detach().cpu().clone() for p in all_params]
     model_digest=digest_params(model)
     saved_optimizer_states=[]

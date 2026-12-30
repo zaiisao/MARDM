@@ -19,3 +19,9 @@ The first direct noisy-token Jacobian measurements are complete for all arms at 
 ## Planned evaluation
 
 Training checkpoints are stored outside Git under `/disk2/janine/mardm_temporal_denoiser_c2/{A,B,C}`. The fixed prescribed contact panel and the existing corrected per-foot evaluator remain the primary behavior check. Results will be added at each requested milestone; raw weights are primary and EMA is reported separately.
+
+## Milestone 3 — primary panel generation in progress
+
+The matched raw baseline panels (update 2,000, both RAW and EMA) and all A/B/C raw panels at +25 and +50 have been generated on NVIDIA RTX A6000 GPUs and evaluated with the corrected prescribed-contact evaluator. The +100 raw A and B panels are also complete and evaluated; +100 C is still generating. Generated arrays, prescribed states, posterior readouts, geometry and checkpoint identities remain on the research server under `/disk2/janine/mardm_temporal_denoiser_c2/generation/`.
+
+Evaluated per-motion, per-foot, event, confusion, plan-identification and compressed per-frame physical measurements are saved under `results/prescribed/`. Paired bootstrap comparisons are still running, so no behavioral conclusion is drawn in this partial milestone. The separate 256-prompt baseline quality panel is complete for RAW and EMA; its trained-arm comparisons are still running.
