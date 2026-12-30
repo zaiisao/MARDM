@@ -113,9 +113,15 @@ def amplitude_block(x, y, tau):
 def amplitude_component(blocks, tau_flat, denominator, precision, state_filter):
     if precision <= 0: return torch.zeros((),device=tau_flat.device,dtype=tau_flat.dtype)
     total=[]; tau_factor=math.sqrt(precision)
-    for block in blocks:
-        if not state_filter(block[2]): continue
-        total.append(amplitude_block(block[4],block[5],tau_flat[block[0]]/tau_factor))
+    for n in range(1,9):
+        items=[block for block in blocks if len(block[3])==n and state_filter(block[2])]
+        if not items:continue
+        bx=torch.stack([q[4] for q in items]);by=torch.stack([q[5] for q in items])
+        btau=torch.stack([tau_flat[q[0]] for q in items])/tau_factor
+        fx=torch.stack((torch.linalg.vector_norm(bx.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(bx-bx.mean(1,keepdim=True),dim=(1,2))),dim=-1)
+        fy=torch.stack((torch.linalg.vector_norm(by.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(by-by.mean(1,keepdim=True),dim=(1,2))),dim=-1)
+        nll=(fx-fy).square().sum(-1)/(2*btau.square())+torch.log(2*math.pi*btau.square())*(.5 if n==1 else 1.)
+        total.append(nll.sum())
     return sum(total,torch.zeros((),device=tau_flat.device,dtype=tau_flat.dtype))/denominator
 
 
@@ -338,45 +344,46 @@ def motion_metrics(world, states, lengths, geometry):
 
 def c2_reference_metrics(world, reference_world, states, lengths, geometry, baseline_world, base_batch_size):
     """Per-source/foot persistent AIR/SLIDE movement metrics for the C2 replay."""
-    pred = selected_velocity_from_world(world, lengths, states, geometry)
-    ref = selected_velocity_from_world(reference_world, lengths, states, geometry)
-    base = selected_velocity_from_world(baseline_world, lengths, states, geometry)
+    pred = selected_velocity_from_world(world, lengths, states, geometry).detach().cpu().numpy()
+    ref = selected_velocity_from_world(reference_world, lengths, states, geometry).detach().cpu().numpy()
+    base = selected_velocity_from_world(baseline_world, lengths, states, geometry).detach().cpu().numpy()
     points = support_points_from_world(world, lengths, geometry)
     support_ids = support_indices(states[..., 1:])
     gather_ids = support_ids[..., None, None].expand(-1, -1, -1, 1, 3)
     support_end = points[:, :, 1:].gather(3, gather_ids).squeeze(3)
     support_start = points[:, :, :-1].gather(3, gather_ids).squeeze(3)
-    support_height = support_end[..., 1]
-    vertical_speed = (support_end[..., 1] - support_start[..., 1]).abs() * 20
+    support_height = support_end[..., 1].detach().cpu().numpy()
+    vertical_speed = ((support_end[..., 1] - support_start[..., 1]).abs() * 20).detach().cpu().numpy()
+    states_np=states.detach().cpu().numpy(); lengths_np=lengths.detach().cpu().numpy()
     rows = []
     bsz = pred.shape[0]
     for bi in range(bsz):
-        edge_n = max(0, int(lengths[bi]) - 1)
+        edge_n = max(0, int(lengths_np[bi]) - 1)
         for fi in range(2):
-            st = states[bi, fi]
+            st = states_np[bi, fi]
             for state in (0, 2, 4, 6, 1, 3, 5):
                 mask = (st[:-1] == state) & (st[1:] == state)
-                ids = torch.nonzero(mask[:edge_n], as_tuple=False).flatten()
-                if ids.numel() == 0:
+                ids = np.flatnonzero(mask[:edge_n])
+                if not len(ids):
                     continue
                 # Preserve the training likelihood's episode/block boundaries.
-                cuts = torch.nonzero(ids[1:] != ids[:-1] + 1, as_tuple=False).flatten() + 1
-                for episode in torch.tensor_split(ids, cuts.tolist()):
+                cuts = np.flatnonzero(ids[1:] != ids[:-1] + 1) + 1
+                for episode in np.split(ids, cuts):
                     for lo in range(0, len(episode), 8):
                         idx = episode[lo:lo + 8]
                         if not len(idx): continue
-                        x = pred[bi, fi].index_select(0, idx)
-                        y = ref[bi, fi].index_select(0, idx)
-                        xb = base[bi, fi].index_select(0, idx)
-                        speed = float(x.norm(dim=-1).mean()); ref_speed = float(y.norm(dim=-1).mean())
-                        base_speed = float(xb.norm(dim=-1).mean())
+                        x = pred[bi, fi, idx]; y = ref[bi, fi, idx]; xb = base[bi, fi, idx]
+                        speed = float(np.linalg.norm(x,axis=-1).mean()); ref_speed = float(np.linalg.norm(y,axis=-1).mean())
+                        base_speed = float(np.linalg.norm(xb,axis=-1).mean())
                         before_err = abs(base_speed-ref_speed); after_err = abs(speed-ref_speed)
                         family = "AIR" if state == 0 else ("SLIDE" if state in (2,4,6) else "STICK")
                         category = ("near_stationary" if ref_speed < .02 else ("underpredicted" if base_speed < ref_speed else "overpredicted")) if family != "STICK" else "not_applicable"
-                        feat_x, feat_y = amplitude_features(x), amplitude_features(y)
+                        feat_x=(np.linalg.norm(x.sum(0)/math.sqrt(len(x))),np.linalg.norm(x-x.mean(0)))
+                        feat_y=(np.linalg.norm(y.sum(0)/math.sqrt(len(y))),np.linalg.norm(y-y.mean(0)))
                         net_x = x.sum(0) / 20; net_y = y.sum(0) / 20
-                        path_x = x.norm(dim=-1).sum() / 20; path_y = y.norm(dim=-1).sum() / 20
-                        acc = (x[1:] - x[:-1]).norm(dim=-1).mean() * 20 if len(x) > 1 else x.new_zeros(())
+                        path_x = np.linalg.norm(x,axis=-1).sum() / 20; path_y = np.linalg.norm(y,axis=-1).sum() / 20
+                        acc = np.linalg.norm(x[1:] - x[:-1],axis=-1).mean() * 20 if len(x) > 1 else 0.0
+                        heights=support_height[bi,fi,idx]; ground=abs(heights)<=.020287618041038513
                         rows.append({
                             "source_batch_item": bi % base_batch_size, "diffusion_replica": bi // base_batch_size,
                             "foot": fi, "state": state, "family": family,
@@ -388,16 +395,16 @@ def c2_reference_metrics(world, reference_world, states, lengths, geometry, base
                             "corrects_overprediction": category == "overpredicted" and speed < ref_speed,
                             "accelerates_further_when_overpredicted": category == "overpredicted" and speed > base_speed,
                             "baseline_speed_error_m_s": before_err,
-                            "net_displacement_error_m": float((net_x-net_y).norm()),
-                            "baseline_net_displacement_error_m": float(((xb.sum(0)-y.sum(0))/20).norm()),
+                            "net_displacement_error_m": float(np.linalg.norm(net_x-net_y)),
+                            "baseline_net_displacement_error_m": float(np.linalg.norm((xb.sum(0)-y.sum(0))/20)),
                             "coherent_amplitude_m_s": float(feat_x[0]), "reference_coherent_amplitude_m_s": float(feat_y[0]),
                             "variation_amplitude_m_s": float(feat_x[1]), "reference_variation_amplitude_m_s": float(feat_y[1]),
                             "path_length_m": float(path_x), "reference_path_length_m": float(path_y),
                             "block_acceleration_m_s2": float(acc),
-                            "vertical_speed_m_s": float(vertical_speed[bi,fi].index_select(0,idx).mean()),
-                            "selected_support_height_m": float(support_height[bi,fi].index_select(0,idx).mean()),
-                            "grounded_fraction_at_existing_tolerance": float((support_height[bi,fi].index_select(0,idx).abs() <= .020287618041038513).float().mean()),
-                            "grounded_speed_m_s": float(x.norm(dim=-1)[support_height[bi,fi].index_select(0,idx).abs() <= .020287618041038513].mean()) if family=="STICK" and bool((support_height[bi,fi].index_select(0,idx).abs() <= .020287618041038513).any()) else None,
+                            "vertical_speed_m_s": float(vertical_speed[bi,fi,idx].mean()),
+                            "selected_support_height_m": float(heights.mean()),
+                            "grounded_fraction_at_existing_tolerance": float(ground.mean()),
+                            "grounded_speed_m_s": float(np.linalg.norm(x,axis=-1)[ground].mean()) if family=="STICK" and ground.any() else None,
                         })
     return rows
 
@@ -775,7 +782,7 @@ def main():
                 after_metrics=motion_metrics(world_after,rep_states,rep_lengths,rep_geom)
                 parts_after=training.physical_nll(dec_after,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
                 x_after=selected_velocity(support_velocities(dec_after,rep_lengths,mean,std,rep_geom)[0],rep_states)
-                blocks_after=candidate_blocks(x_after,y4,rep_state4,rep_lengths)
+                blocks_after=candidate_blocks(x_after,y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
                 tau_flat=taus.reshape(-1)
                 c2air_before_scaled=amplitude_component(blocks,tau_flat,denom,scale,lambda st:st==0)
                 c2slide_before_scaled=amplitude_component(blocks,tau_flat,denom,scale,lambda st:st in (2,4,6))
