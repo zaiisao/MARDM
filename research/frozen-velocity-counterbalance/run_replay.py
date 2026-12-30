@@ -610,9 +610,10 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None);ap.add_argument("--temporal-arm",choices=("A","B","C"))
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--native-c2-only",action="store_true",help="shadow-replay baseline and native 1x C2 only");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None);ap.add_argument("--temporal-arm",choices=("A","B","C"))
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
+    if args.native_c2_only and not args.stronger_c2_only: raise ValueError("native C2 replay requires --stronger-c2-only")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
@@ -660,7 +661,12 @@ def main():
             for p,src in zip(all_params,original_cpu): p.copy_(src.to(device=p.device,dtype=p.dtype))
         optimizer.zero_grad(set_to_none=True)
         for p,saved in zip(all_params,saved_optimizer_states):
-            if not saved: continue
+            if not saved:
+                # AdamW creates state on the first non-None gradient. New
+                # temporal-adapter parameters intentionally start without
+                # moments, so remove state created by each disposable step.
+                optimizer.state.pop(p,None)
+                continue
             live=optimizer.state[p]
             for key,value in saved.items():
                 if torch.is_tensor(value):
@@ -1021,7 +1027,8 @@ def main():
             c2_extra=gradient_difference(gs["C2"],gs["B"],params)
             control_delta=None
             candidates=[("B",1.0,gs["B"])]
-            for ratio in (1.0,0.5,0.25,0.125):
+            ratios=(1.0,) if args.native_c2_only else (1.0,0.5,0.25,0.125)
+            for ratio in ratios:
                 candidates.append(("C2",ratio,scaled_gradient(gs["B"],c2_extra,params,1/(ratio*ratio))))
             for obj,ratio,use in candidates:
                 optimizer.zero_grad(set_to_none=True)
