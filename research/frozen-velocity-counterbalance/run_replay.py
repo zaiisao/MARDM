@@ -110,6 +110,15 @@ def amplitude_block(x, y, tau):
     return nll
 
 
+def amplitude_component(blocks, tau_flat, denominator, precision, state_filter):
+    if precision <= 0: return torch.zeros((),device=tau_flat.device,dtype=tau_flat.dtype)
+    total=[]; tau_factor=math.sqrt(precision)
+    for block in blocks:
+        if not state_filter(block[2]): continue
+        total.append(amplitude_block(block[4],block[5],tau_flat[block[0]]/tau_factor))
+    return sum(total,torch.zeros((),device=tau_flat.device,dtype=tau_flat.dtype))/denominator
+
+
 def block_scalars(x, y, tau, rho):
     # Scale derivatives and optimum scales for movement-direction diagnostics.
     n = len(x); xm = x.mean(0); ym = y.mean(0)
@@ -333,13 +342,19 @@ def c2_reference_metrics(world, reference_world, states, lengths, geometry, base
     ref = selected_velocity_from_world(reference_world, lengths, states, geometry)
     base = selected_velocity_from_world(baseline_world, lengths, states, geometry)
     points = support_points_from_world(world, lengths, geometry)
+    support_ids = support_indices(states[..., 1:])
+    gather_ids = support_ids[..., None, None].expand(-1, -1, -1, 1, 3)
+    support_end = points[:, :, 1:].gather(3, gather_ids).squeeze(3)
+    support_start = points[:, :, :-1].gather(3, gather_ids).squeeze(3)
+    support_height = support_end[..., 1]
+    vertical_speed = (support_end[..., 1] - support_start[..., 1]).abs() * 20
     rows = []
     bsz = pred.shape[0]
     for bi in range(bsz):
         edge_n = max(0, int(lengths[bi]) - 1)
         for fi in range(2):
             st = states[bi, fi]
-            for state in (0, 2, 4, 6):
+            for state in (0, 2, 4, 6, 1, 3, 5):
                 mask = (st[:-1] == state) & (st[1:] == state)
                 ids = torch.nonzero(mask[:edge_n], as_tuple=False).flatten()
                 if ids.numel() == 0:
@@ -356,14 +371,15 @@ def c2_reference_metrics(world, reference_world, states, lengths, geometry, base
                         speed = float(x.norm(dim=-1).mean()); ref_speed = float(y.norm(dim=-1).mean())
                         base_speed = float(xb.norm(dim=-1).mean())
                         before_err = abs(base_speed-ref_speed); after_err = abs(speed-ref_speed)
-                        category = "near_stationary" if ref_speed < .02 else ("underpredicted" if base_speed < ref_speed else "overpredicted")
+                        family = "AIR" if state == 0 else ("SLIDE" if state in (2,4,6) else "STICK")
+                        category = ("near_stationary" if ref_speed < .02 else ("underpredicted" if base_speed < ref_speed else "overpredicted")) if family != "STICK" else "not_applicable"
                         feat_x, feat_y = amplitude_features(x), amplitude_features(y)
                         net_x = x.sum(0) / 20; net_y = y.sum(0) / 20
                         path_x = x.norm(dim=-1).sum() / 20; path_y = y.norm(dim=-1).sum() / 20
                         acc = (x[1:] - x[:-1]).norm(dim=-1).mean() * 20 if len(x) > 1 else x.new_zeros(())
                         rows.append({
                             "source_batch_item": bi % base_batch_size, "diffusion_replica": bi // base_batch_size,
-                            "foot": fi, "state": state, "family": "AIR" if state == 0 else "SLIDE",
+                            "foot": fi, "state": state, "family": family,
                             "category_fixed_from_preupdate": category, "edges": len(idx),
                             "pred_speed_m_s": speed, "reference_speed_m_s": ref_speed,
                             "absolute_speed_error_m_s": after_err,
@@ -378,8 +394,10 @@ def c2_reference_metrics(world, reference_world, states, lengths, geometry, base
                             "variation_amplitude_m_s": float(feat_x[1]), "reference_variation_amplitude_m_s": float(feat_y[1]),
                             "path_length_m": float(path_x), "reference_path_length_m": float(path_y),
                             "block_acceleration_m_s2": float(acc),
-                            "selected_support_height_m": float(points[bi, fi, idx + 1, 1, 1].mean()),
-                            "grounded_fraction_at_2_5cm": float((points[bi, fi, idx + 1, 1, 1] <= .025).float().mean()),
+                            "vertical_speed_m_s": float(vertical_speed[bi,fi].index_select(0,idx).mean()),
+                            "selected_support_height_m": float(support_height[bi,fi].index_select(0,idx).mean()),
+                            "grounded_fraction_at_existing_tolerance": float((support_height[bi,fi].index_select(0,idx).abs() <= .020287618041038513).float().mean()),
+                            "grounded_speed_m_s": float(x.norm(dim=-1)[support_height[bi,fi].index_select(0,idx).abs() <= .020287618041038513].mean()) if family=="STICK" and bool((support_height[bi,fi].index_select(0,idx).abs() <= .020287618041038513).any()) else None,
                         })
     return rows
 
@@ -442,6 +460,24 @@ def group_rows(model, params, gradients, base_gradient):
         b=torch.cat([(torch.zeros(params[i].numel(),dtype=params[i].dtype) if base_gradient[i] is None else base_gradient[i].reshape(-1)) for i in ids]) if ids else torch.zeros(0)
         rows[group]={"grad_norm":float(a.norm()),"relative_norm_vs_B":float(a.norm()/b.norm()) if b.norm()>0 else None,"cosine_with_B":cosine(a,b)}
     return rows
+
+
+def update_group_rows(model, delta, base_delta):
+    names=[n for n,p in model.named_parameters() if p.requires_grad]
+    definitions={"physical_contact_embedding":lambda n:"physical_embed" in n,
+                 "diffusion_mlp":lambda n:n.startswith("DiffMLPs") and "physical_embed" not in n,
+                 "mar_transformer":lambda n:n.startswith("MARTransformer"),
+                 "output_layers":lambda n:any(k in n.lower() for k in ("final_layer","output_layer","out_proj")),
+                 "other_shared":lambda n:not ("physical_embed" in n or n.startswith("DiffMLPs") or n.startswith("MARTransformer"))}
+    out={}; offset=0; chunks={}
+    for name,p in zip(names,(p for p in model.parameters() if p.requires_grad)):
+        n=p.numel();chunks[name]=(delta[offset:offset+n],base_delta[offset:offset+n]);offset+=n
+    for group,fn in definitions.items():
+        pairs=[chunks[n] for n in names if fn(n)]
+        if not pairs:continue
+        x=torch.cat([a for a,_ in pairs]);y=torch.cat([b for _,b in pairs])
+        out[group]={"update_norm":float(x.norm()),"update_difference_norm_vs_B":float((x-y).norm()),"relative_update_difference_vs_B":float((x-y).norm()/y.norm()) if float(y.norm()) else None,"cosine_update_vs_B":cosine(x,y)}
+    return out
 
 
 def main():
@@ -726,20 +762,37 @@ def main():
                      "gradient_norm_preclip":pre,"gradient_clip_scale":clip_scale,"gradient_norm_postclip":postnorm,
                      "adamw_displacement_norm":float(delta_flat.norm()),"relative_displacement_change_vs_B":(float(delta_flat.norm()/control_delta.norm()-1) if control_delta is not None and float(control_delta.norm())>0 else 0.0),
                      "relative_update_vector_difference_vs_B":vector_diff,"cosine_displacement_vs_B":upd_cos,
-                     "gradient_group_summary":group_rows(model,params,use,gs["B"]),"scaled_gradient_max_abs_identity_error":max_scale_error,
+                     "gradient_group_summary":group_rows(model,params,use,gs["B"]),"adamw_group_update_summary":update_group_rows(model,delta_flat,control_delta),
+                     "scaled_gradient_max_abs_identity_error":max_scale_error,
                      "reconstruction_loss_first_order_change":float(torch.dot(flat["R"].double(),delta_flat.double())),
                      "STICK_loss_first_order_change":float(torch.dot(flat["S"].double(),delta_flat.double())),
-                     "AIR_preservation_first_order_change":float(torch.dot(flat["C2_AIR"].double(),delta_flat.double())),
-                     "SLIDE_preservation_first_order_change":float(torch.dot(flat["C2_SLIDE"].double(),delta_flat.double()))}
+                     "AIR_preservation_first_order_change":scale*float(torch.dot(flat["C2_AIR"].double(),delta_flat.double())),
+                     "SLIDE_preservation_first_order_change":scale*float(torch.dot(flat["C2_SLIDE"].double(),delta_flat.double()))}
                 torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
                 with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
                 dec_after=ae.decode(pred_after.reshape(r*b,pred_after.shape[2],pred_after.shape[3]).transpose(1,2)).float()
                 world_after=build_world_motion(dec_after,rep_lengths,mean,std)
                 after_metrics=motion_metrics(world_after,rep_states,rep_lengths,rep_geom)
+                parts_after=training.physical_nll(dec_after,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+                x_after=selected_velocity(support_velocities(dec_after,rep_lengths,mean,std,rep_geom)[0],rep_states)
+                blocks_after=candidate_blocks(x_after,y4,rep_state4,rep_lengths)
+                tau_flat=taus.reshape(-1)
+                c2air_before_scaled=amplitude_component(blocks,tau_flat,denom,scale,lambda st:st==0)
+                c2slide_before_scaled=amplitude_component(blocks,tau_flat,denom,scale,lambda st:st in (2,4,6))
+                c2air_after=amplitude_component(blocks_after,tau_flat,denom,scale,lambda st:st==0)
+                c2slide_after=amplitude_component(blocks_after,tau_flat,denom,scale,lambda st:st in (2,4,6))
+                c2_after=c2air_after+c2slide_after
+                base_after=recon_after+sum(parts_after.values())
                 row["motion_metrics_before"]=baseline_metrics;row["motion_metrics_after"]=after_metrics
                 row["motion_metrics_delta"]={k:(None if baseline_metrics.get(k) is None or after_metrics.get(k) is None else after_metrics[k]-baseline_metrics[k]) for k in baseline_metrics}
                 row["source_movement_rows"]=c2_reference_metrics(world_after,reference_rep,rep_states,rep_lengths,rep_geom,baseline_world,b)
-                row["finite_forward"] = all(v is None or math.isfinite(float(v)) for v in after_metrics.values())
+                row["actual_reconstruction_change"]=float(recon_after-recon)
+                row["actual_STICK_loss_change"]=float(parts_after["velocity"]-parts["velocity"])
+                row["actual_B_objective_change"]=float(base_after-B)
+                row["actual_C2_AIR_change"]=float(c2air_after-c2air_before_scaled)
+                row["actual_C2_SLIDE_change"]=float(c2slide_after-c2slide_before_scaled)
+                row["actual_combined_objective_change"]=float(base_after+c2_after-(B+c2air_before_scaled+c2slide_before_scaled)) if obj=="C2" else float(base_after-B)
+                row["finite_forward"] = all(v is None or math.isfinite(float(v)) for v in after_metrics.values()) and math.isfinite(float(recon_after)) and math.isfinite(float(parts_after["velocity"])) and math.isfinite(float(c2_after))
                 target_rows.append(row)
                 restore_frozen_state()
                 if any(not torch.equal(p.detach().cpu(),old) for p,old in zip(all_params,original_cpu)): raise RuntimeError("raw model restore mismatch after stronger C2 replay")
@@ -802,7 +855,9 @@ def main():
         # Restore before next time point and validate no gradient/optimizer residue.
         restore_frozen_state()
         if digest_params(model)!=model_digest: raise RuntimeError("original model weights changed across frozen diagnostic")
-        print(json.dumps({"replicate":args.replicate,"condition":label,"device":torch.cuda.get_device_name(device),"blocks":len(blocks),"B":float(B.detach()),"C1":float(C1.detach()),"C2":float(C2.detach())}),flush=True)
+        logrow={"replicate":args.replicate,"condition":label,"device":torch.cuda.get_device_name(device),"blocks":len(blocks),"B":float(B.detach()),"C2":float(C2.detach())}
+        if not args.stronger_c2_only: logrow["C1"]=float(C1.detach())
+        print(json.dumps(logrow),flush=True)
         del recon,pred,decoded,pts,parts,gs,flat,blocks
         torch.cuda.empty_cache()
     # Write per-worker compact CSVs; nested JSON kept as compact strings.
