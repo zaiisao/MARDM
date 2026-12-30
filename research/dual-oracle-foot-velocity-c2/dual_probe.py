@@ -1,24 +1,17 @@
-"""Matched decoded-motion and MAR/MLP pathway interventions at +0/+1/+5/+10."""
-import csv,gzip,json,sys
+"""Shared checkpoint loader and fixed-draw prediction helper for compact probes."""
+import sys
 from pathlib import Path
-import numpy as np
 import torch
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'research/human-rewrite-gradient-conflict'))
 sys.path.insert(0,str(ROOT/'research/frozen-velocity-counterbalance'))
 import run as training
 import run_replay as replay
-from models.AE import AE_models
 from models.MARDM import MARDM_models
-from models.foot_contact import ContactModel
 CKPT=Path('/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt')
 DUAL=Path('/disk2/janine/mardm_dual_oracle_foot_velocity_c2')
 DIRECT=Path('/disk2/janine/mardm_oracle_foot_velocity_c2')
 C=0.0003890523122530724
-VARIANTS=[('V0_neither','A','A',1.),('V1_mar_only','B','A',1.),('V2_mlp_only','A','B',1.),
- ('V3_both_correct','B','B',1.),('V4_both_shuffled','C','C',1.),('V5_both_half','B','B',.5),
- ('V6_both_1p5x','B','B',1.5),('V7_mar_shuffled','C','B',1.),('V8_mlp_shuffled','B','C',1.)]
-
 def load_model(ae,post,path,dual,device):
     ck=torch.load(str(path),map_location='cpu',weights_only=False,mmap=True)
     model=MARDM_models['MARDM-DDPM-XL'](ae_dim=ae.output_emb_width,cond_mode='text',
