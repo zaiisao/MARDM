@@ -1,0 +1,48 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "split": "train",
+  "replicate": 0,
+  "condition": "native mixed timestep",
+  "batch_size": 64,
+  "gpu": "NVIDIA RTX A6000",
+  "model_digest_unchanged": true,
+  "optimizer_state_unchanged": true,
+  "scaling_identity_max_abs_error": 0.0,
+  "finite_candidate_forwards": true,
+  "reproduction_differences_vs_published": {
+    "B": {
+      "adamw_displacement_norm": 0.0,
+      "relative_update_vector_difference_vs_B": 0.0,
+      "cosine_displacement_vs_B": 0.0,
+      "air_horizontal_speed_delta_difference": 0.0
+    },
+    "C2": {
+      "adamw_displacement_norm": 0.0,
+      "relative_update_vector_difference_vs_B": 0.0,
+      "cosine_displacement_vs_B": 0.0,
+      "air_horizontal_speed_delta_difference": 0.0
+    }
+  },
+  "precision_rows": {
+    "1.0": {
+      "precision_multiplier": 1.0,
+      "update_vector_difference_vs_B": 0.00963387917727232,
+      "adamw_cosine_vs_B": 0.9999556188159477
+    },
+    "0.5": {
+      "precision_multiplier": 4.0,
+      "update_vector_difference_vs_B": 0.037613991647958755,
+      "adamw_cosine_vs_B": 0.9993234205644476
+    },
+    "0.25": {
+      "precision_multiplier": 16.0,
+      "update_vector_difference_vs_B": 0.13418304920196533,
+      "adamw_cosine_vs_B": 0.9914630779876765
+    },
+    "0.125": {
+      "precision_multiplier": 64.0,
+      "update_vector_difference_vs_B": 0.38831135630607605,
+      "adamw_cosine_vs_B": 0.9330766207575539
+    }
+  }
+}

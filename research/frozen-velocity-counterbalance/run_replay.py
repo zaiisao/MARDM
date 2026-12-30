@@ -327,6 +327,63 @@ def motion_metrics(world, states, lengths, geometry):
     return finite_json(out)
 
 
+def c2_reference_metrics(world, reference_world, states, lengths, geometry, baseline_world, base_batch_size):
+    """Per-source/foot persistent AIR/SLIDE movement metrics for the C2 replay."""
+    pred = selected_velocity_from_world(world, lengths, states, geometry)
+    ref = selected_velocity_from_world(reference_world, lengths, states, geometry)
+    base = selected_velocity_from_world(baseline_world, lengths, states, geometry)
+    points = support_points_from_world(world, lengths, geometry)
+    rows = []
+    bsz = pred.shape[0]
+    for bi in range(bsz):
+        edge_n = max(0, int(lengths[bi]) - 1)
+        for fi in range(2):
+            st = states[bi, fi]
+            for state in (0, 2, 4, 6):
+                mask = (st[:-1] == state) & (st[1:] == state)
+                ids = torch.nonzero(mask[:edge_n], as_tuple=False).flatten()
+                if ids.numel() == 0:
+                    continue
+                # Preserve the training likelihood's episode/block boundaries.
+                cuts = torch.nonzero(ids[1:] != ids[:-1] + 1, as_tuple=False).flatten() + 1
+                for episode in torch.tensor_split(ids, cuts.tolist()):
+                    for lo in range(0, len(episode), 8):
+                        idx = episode[lo:lo + 8]
+                        if not len(idx): continue
+                        x = pred[bi, fi].index_select(0, idx)
+                        y = ref[bi, fi].index_select(0, idx)
+                        xb = base[bi, fi].index_select(0, idx)
+                        speed = float(x.norm(dim=-1).mean()); ref_speed = float(y.norm(dim=-1).mean())
+                        base_speed = float(xb.norm(dim=-1).mean())
+                        before_err = abs(base_speed-ref_speed); after_err = abs(speed-ref_speed)
+                        category = "near_stationary" if ref_speed < .02 else ("underpredicted" if base_speed < ref_speed else "overpredicted")
+                        feat_x, feat_y = amplitude_features(x), amplitude_features(y)
+                        net_x = x.sum(0) / 20; net_y = y.sum(0) / 20
+                        path_x = x.norm(dim=-1).sum() / 20; path_y = y.norm(dim=-1).sum() / 20
+                        acc = (x[1:] - x[:-1]).norm(dim=-1).mean() * 20 if len(x) > 1 else x.new_zeros(())
+                        rows.append({
+                            "source_batch_item": bi % base_batch_size, "diffusion_replica": bi // base_batch_size,
+                            "foot": fi, "state": state, "family": "AIR" if state == 0 else "SLIDE",
+                            "category_fixed_from_preupdate": category, "edges": len(idx),
+                            "pred_speed_m_s": speed, "reference_speed_m_s": ref_speed,
+                            "absolute_speed_error_m_s": after_err,
+                            "moves_toward_reference": after_err < before_err,
+                            "overshoots_from_underpredicted": category == "underpredicted" and speed > ref_speed,
+                            "corrects_overprediction": category == "overpredicted" and speed < ref_speed,
+                            "accelerates_further_when_overpredicted": category == "overpredicted" and speed > base_speed,
+                            "baseline_speed_error_m_s": before_err,
+                            "net_displacement_error_m": float((net_x-net_y).norm()),
+                            "baseline_net_displacement_error_m": float(((xb.sum(0)-y.sum(0))/20).norm()),
+                            "coherent_amplitude_m_s": float(feat_x[0]), "reference_coherent_amplitude_m_s": float(feat_y[0]),
+                            "variation_amplitude_m_s": float(feat_x[1]), "reference_variation_amplitude_m_s": float(feat_y[1]),
+                            "path_length_m": float(path_x), "reference_path_length_m": float(path_y),
+                            "block_acceleration_m_s2": float(acc),
+                            "selected_support_height_m": float(points[bi, fi, idx + 1, 1, 1].mean()),
+                            "grounded_fraction_at_2_5cm": float((points[bi, fi, idx + 1, 1, 1] <= .025).float().mean()),
+                        })
+    return rows
+
+
 def selected_velocity_from_world(world, lengths, states, geometry):
     return selected_velocity(support_points_from_world(world,lengths,geometry),states)
 
@@ -388,11 +445,11 @@ def group_rows(model, params, gradients, base_gradient):
 
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed")
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true")
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
-    torch.cuda.set_device(device);torch.set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
+    torch.cuda.set_device(device);torch.set_num_threads(1 if args.stronger_c2_only else 2);torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
     if sha(CKPT)!=EXPECTED: raise RuntimeError("update-2000 physics checkpoint hash mismatch")
     ck=torch.load(str(CKPT),map_location="cpu",weights_only=False,mmap=True)
     if (int(ck["total_it"]),int(ck["epoch"]),int(ck["offset"]))!=(2000,6,5440): raise RuntimeError("unexpected checkpoint update/data position")
@@ -506,7 +563,7 @@ def main():
         blocks=candidate_blocks(x4.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
         taus=stick_sd*torch.sqrt(var/CPIDM)
         denom=float(r*b)
-        c1_terms=[];c1rho1_terms=[];c2_terms=[];air_terms=[];slide_terms=[]; c1_80_terms=[];c2_80_terms=[]
+        c1_terms=[];c1rho1_terms=[];c2_terms=[];c2_air_terms=[];c2_slide_terms=[];air_terms=[];slide_terms=[]; c1_80_terms=[];c2_80_terms=[]
         # Eight small vectorized groups avoid thousands of per-block GPU launches.
         by_length={n:[] for n in range(1,9)}
         for block in blocks: by_length[len(block[3])].append(block)
@@ -527,21 +584,30 @@ def main():
             eligible=torch.as_tensor([q[2] in (0,2,4,6) for q in items],device=device,dtype=torch.bool)
             airmask=torch.as_tensor([q[2]==0 for q in items],device=device,dtype=torch.bool)
             slidemask=eligible&~airmask
-            if eligible.any(): c1_terms.append(c1n[eligible]);c1rho1_terms.append(c1r[eligible]);c2_terms.append(c2n[eligible])
-            if airmask.any(): air_terms.append(c1n[airmask])
-            if slidemask.any(): slide_terms.append(c1n[slidemask])
+            if eligible.any():
+                c2_terms.append(c2n[eligible])
+                if not args.stronger_c2_only: c1_terms.append(c1n[eligible]);c1rho1_terms.append(c1r[eligible])
+            if airmask.any():
+                if not args.stronger_c2_only: air_terms.append(c1n[airmask])
+                else: c2_air_terms.append(c2n[airmask])
+            if slidemask.any():
+                if not args.stronger_c2_only: slide_terms.append(c1n[slidemask])
+                else: c2_slide_terms.append(c2n[slidemask])
             bx80=.8*bx; e80=bx80-by; em80=e80.mean(1)
             q80=n*em80.square().sum(-1)+.25*(e80-em80[:,None,:]).square().sum((1,2))
             c1_80n=q80/(2*btau.square())+n*torch.log(2*math.pi*btau.square())-(n-1)*math.log(.25)
             fx80=torch.stack((torch.linalg.vector_norm(bx80.sum(1)/math.sqrt(n),dim=-1),torch.linalg.vector_norm(bx80-bx80.mean(1,keepdim=True),dim=(1,2))),dim=-1)
             c2_80n=(fx80-fy).square().sum(-1)/(2*btau.square())+logterm*(.5 if n==1 else 1.)
-            if eligible.any(): c1_80_terms.append(c1_80n[eligible]);c2_80_terms.append(c2_80n[eligible])
+            if eligible.any() and not args.stronger_c2_only: c1_80_terms.append(c1_80n[eligible]);c2_80_terms.append(c2_80n[eligible])
             # Block-level directional and stress diagnostics are transferred once to CPU.
-            xcpu=bx.detach().cpu().numpy(); ycpu=by.detach().cpu().numpy(); tcpu=btau.detach().cpu().numpy()
-            for j,(bi,fi,state,idx,_,_) in enumerate(items): cpu_blocks.append((bi,fi,state,n,xcpu[j],ycpu[j],float(tcpu[j])))
+            if not args.stronger_c2_only:
+                xcpu=bx.detach().cpu().numpy(); ycpu=by.detach().cpu().numpy(); tcpu=btau.detach().cpu().numpy()
+                for j,(bi,fi,state,idx,_,_) in enumerate(items): cpu_blocks.append((bi,fi,state,n,xcpu[j],ycpu[j],float(tcpu[j])))
         c1=(torch.cat(c1_terms).sum()/denom) if c1_terms else recon.new_zeros(())
         c1rho1=(torch.cat(c1rho1_terms).sum()/denom) if c1rho1_terms else recon.new_zeros(())
         c2=(torch.cat(c2_terms).sum()/denom) if c2_terms else recon.new_zeros(())
+        c2air=(torch.cat(c2_air_terms).sum()/denom) if c2_air_terms else recon.new_zeros(())
+        c2slide=(torch.cat(c2_slide_terms).sum()/denom) if c2_slide_terms else recon.new_zeros(())
         airp=(torch.cat(air_terms).sum()/denom) if air_terms else recon.new_zeros(())
         slidep=(torch.cat(slide_terms).sum()/denom) if slide_terms else recon.new_zeros(())
         counterpart_map={}
@@ -578,103 +644,161 @@ def main():
         preserve=c1
         C1=B+c1; C2=B+c2; C1rho1=B+c1rho1
         # Gradient decomposition through exact native model prediction and frozen AE.
-        losses={"R":recon,"N":N,"S":S,"remaining_physics":N-recon,"AIR_preservation":airp,"SLIDE_preservation":slidep,"preservation_combined":preserve,"B":B,"C1":C1,"C1_rho1":C1rho1,"C2":C2,"B_no_AIR":B_noair}
+        if args.stronger_c2_only:
+            losses={"R":recon,"S":S,"B":B,"C2":C2,"C2_AIR":c2air,"C2_SLIDE":c2slide}
+        else:
+            losses={"R":recon,"N":N,"S":S,"remaining_physics":N-recon,"AIR_preservation":airp,"SLIDE_preservation":slidep,"preservation_combined":preserve,"B":B,"C1":C1,"C1_rho1":C1rho1,"C2":C2,"B_no_AIR":B_noair}
         gs={k:grad_tuple(v,params,True) for k,v in losses.items()}
         flat={k:flatten_grads(g,params) for k,g in gs.items()}
         base=flat["B"]
-        for k in ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2"):
+        for k in (tuple(losses) if args.stronger_c2_only else ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2")):
             all_gradient_rows.append({"condition":label,"replicate":args.replicate,"objective":k,"objective_value":float(losses[k].detach()),"gradient_norm":float(flat[k].norm()),"relative_norm_vs_B":float(flat[k].norm()/base.norm()) if base.norm()>0 else None,"cosine_reconstruction":cosine(flat[k],flat["R"]),"cosine_STICK":cosine(flat[k],flat["S"]),"cosine_B":cosine(flat[k],base),"rho":.25,"stick_speed_sd_m_s":stick_sd,"parameter_groups":group_rows(model,params,gs[k],gs["B"]),"physical_terms":{z:float(v.detach()) for z,v in parts.items()}})
-        # Alignment on all valid persistent edges with recorded clean and AE-reconstruction reference.
-        for ref_name,refworld in (("recorded",reference_world),("AE_reconstruction",ae_reference_world)):
-            refpoints=support_points_from_world(refworld,lengths,geom); yr=selected_velocity(refpoints,states)
-            # first diffusion replica is representative for alignment; every replica retained for optimizer losses.
-            xx=x4[0]; ss=states
-            for st in (0,2,4,6,1,3,5):
-                mask=(ss[...,:-1]==st)&(ss[...,1:]==st)
-                valid=(torch.arange(frames-1,device=device)[None,None,:] < (lengths-1)[:,None,None])
-                mask=mask&valid
-                if not mask.any(): continue
-                xp=xx[mask]; yp=yr[mask]; sp=xp.norm(dim=-1); sr=yp.norm(dim=-1)
-                nondeg=(sp>1e-4)&(sr>1e-4)
-                cosine_dir=((xp[nondeg]*yp[nondeg]).sum(-1)/(sp[nondeg]*sr[nondeg])).mean() if nondeg.any() else None
-                token_i=torch.arange(frames-1,device=device)//token_stride
-                masked_tok=(pred[0].detach()-latent.permute(0,2,1)).abs().amax(-1)>0
-                pred_edge=masked_tok[:,token_i] | masked_tok[:,(torch.arange(frames-1,device=device)+1)//token_stride]
-                edge_masked=pred_edge[:,None,:].expand(-1,2,-1)[mask]
-                pred_start=masked_tok[:,token_i][:,None,:].expand(-1,2,-1)[mask]
-                pred_end=masked_tok[:,(torch.arange(frames-1,device=device)+1)//token_stride][:,None,:].expand(-1,2,-1)[mask]
-                both=pred_start&pred_end; mixedmask=pred_start^pred_end; visible=~(pred_start|pred_end)
-                lag,nlag=best_lag_summary(xx,yr,ss,lengths,st)
-                status={"any_predicted_token_edge_fraction":float(edge_masked.float().mean()) if edge_masked.numel() else None,"both_endpoints_predicted_fraction":float(both.float().mean()) if both.numel() else None,"mixed_predicted_visible_fraction":float(mixedmask.float().mean()) if mixedmask.numel() else None,"fully_visible_context_edge_fraction":float(visible.float().mean()) if visible.numel() else None,"median_best_speed_lag_frames":lag,"timing_episodes":nlag}
-                alignment_rows.append({"condition":label,"reference":ref_name,"replicate":args.replicate,"state":st,"eligible_sources":int(mask.any(dim=(1,2)).sum()),"eligible_edges":int(mask.sum()),"reference_speed_m_s":float(sr.mean()),"predicted_speed_m_s":float(sp.mean()),"velocity_vector_error_m_s":float((xp-yp).norm(dim=-1).mean()),"magnitude_error_m_s":float((sp-sr).abs().mean()),"direction_cosine":(float(cosine_dir) if cosine_dir is not None else None),"nearzero_reference_fraction":float((sr<.01).float().mean()),"nearzero_predicted_fraction":float((sp<.01).float().mean()),**status})
-        # The preferred-scale classification is per block and remains separated by slow/fast reference-relative strata.
-        for row in blockpref_rows:
-            if row["condition"]==label and row["replicate"]==args.replicate:
-                ds=float(row["scale_derivative"]);ds2=float(row["C2_scale_derivative"]);slow=bool(row["amplitude_underprediction"])
-                row.update({"C1_acceleration_incentive":bool(ds<0),"C2_acceleration_incentive":bool(ds2<0),"incorrect_C1_slowing_pressure":bool(slow and ds>0),"incorrect_C2_slowing_pressure":bool(slow and ds2>0)})
-        # Controlled 20% reduction: selectively lower STICK vs lower all horizontal velocities.
-        stickmask=((rep_states[...,:-1]==rep_states[...,1:])&((rep_states[...,1:]==1)|(rep_states[...,1:]==3)|(rep_states[...,1:]==5)))
-        sticktau=taus[:,None,None]
-        stickquad=((x.square().sum(-1)/(2*sticktau.square()))*stickmask).sum()/denom
-        stick_delta=(.8**2-1)*stickquad
-        c1_80_loss=(torch.cat(c1_80_terms).sum()/denom) if c1_80_terms else recon.new_zeros(())
-        c2_80_loss=(torch.cat(c2_80_terms).sum()/denom) if c2_80_terms else recon.new_zeros(())
-        for cand,current,all80 in (("C1",c1,c1_80_loss),("C2",c2,c2_80_loss)):
-            selective_score=B+stick_delta+current; all_score=B+stick_delta+all80
-            selectivity_rows.append({"condition":label,"replicate":args.replicate,"candidate":cand,"stick_reference_relative_change":-20.0,"all_velocity_reference_relative_change":-20.0,"selective_score":float(selective_score.detach()),"all_velocity_score":float(all_score.detach()),"prefers_selective_stick_correction":bool(selective_score<all_score),"selective_minus_all":float((selective_score-all_score).detach())})
-        # Apply B/C1/C2 hypothetical AdamW displacements, restoring exact raw weights/moments each time.
-        original_digest=model_digest
-        target_rows=[]
-        baseline_deltas={}
-        base_metrics=motion_metrics(build_world_motion(decoded,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
-        for obj in ("B","C1","C1_rho1","C2"):
-            gvec=gs[obj]
-            # Convert physical-only candidate gradient to update parameter ordering (clip params stay None).
-            for ratio in (1.,2.,4.,8.):
-                scale=1/(ratio*ratio)
-                if obj=="B": use=gs["B"]
-                elif obj in ("C1","C1_rho1"):
-                    extra=gs["preservation_combined"] if obj=="C1" else gradient_difference(gs["C1_rho1"],gs["B"],params)
-                    use=scaled_gradient(gs["B"],extra,params,scale)
-                else:
-                    # C2's amplitude gradient computed on the same reference/features at tau=stick_sd; rescale exactly.
-                    use=scaled_gradient(gs["B"],gradient_difference(gs["C2"],gs["B"],params),params,scale)
-                # Map gradient tuple to model param order; model params requiring grad are the exact optimizer params in this checkpoint.
+        if not args.stronger_c2_only:
+            # Alignment on all valid persistent edges with recorded clean and AE-reconstruction reference.
+            for ref_name,refworld in (("recorded",reference_world),("AE_reconstruction",ae_reference_world)):
+                refpoints=support_points_from_world(refworld,lengths,geom); yr=selected_velocity(refpoints,states)
+                # first diffusion replica is representative for alignment; every replica retained for optimizer losses.
+                xx=x4[0]; ss=states
+                for st in (0,2,4,6,1,3,5):
+                    mask=(ss[...,:-1]==st)&(ss[...,1:]==st)
+                    valid=(torch.arange(frames-1,device=device)[None,None,:] < (lengths-1)[:,None,None])
+                    mask=mask&valid
+                    if not mask.any(): continue
+                    xp=xx[mask]; yp=yr[mask]; sp=xp.norm(dim=-1); sr=yp.norm(dim=-1)
+                    nondeg=(sp>1e-4)&(sr>1e-4)
+                    cosine_dir=((xp[nondeg]*yp[nondeg]).sum(-1)/(sp[nondeg]*sr[nondeg])).mean() if nondeg.any() else None
+                    token_i=torch.arange(frames-1,device=device)//token_stride
+                    masked_tok=(pred[0].detach()-latent.permute(0,2,1)).abs().amax(-1)>0
+                    pred_edge=masked_tok[:,token_i] | masked_tok[:,(torch.arange(frames-1,device=device)+1)//token_stride]
+                    edge_masked=pred_edge[:,None,:].expand(-1,2,-1)[mask]
+                    pred_start=masked_tok[:,token_i][:,None,:].expand(-1,2,-1)[mask]
+                    pred_end=masked_tok[:,(torch.arange(frames-1,device=device)+1)//token_stride][:,None,:].expand(-1,2,-1)[mask]
+                    both=pred_start&pred_end; mixedmask=pred_start^pred_end; visible=~(pred_start|pred_end)
+                    lag,nlag=best_lag_summary(xx,yr,ss,lengths,st)
+                    status={"any_predicted_token_edge_fraction":float(edge_masked.float().mean()) if edge_masked.numel() else None,"both_endpoints_predicted_fraction":float(both.float().mean()) if both.numel() else None,"mixed_predicted_visible_fraction":float(mixedmask.float().mean()) if mixedmask.numel() else None,"fully_visible_context_edge_fraction":float(visible.float().mean()) if visible.numel() else None,"median_best_speed_lag_frames":lag,"timing_episodes":nlag}
+                    alignment_rows.append({"condition":label,"reference":ref_name,"replicate":args.replicate,"state":st,"eligible_sources":int(mask.any(dim=(1,2)).sum()),"eligible_edges":int(mask.sum()),"reference_speed_m_s":float(sr.mean()),"predicted_speed_m_s":float(sp.mean()),"velocity_vector_error_m_s":float((xp-yp).norm(dim=-1).mean()),"magnitude_error_m_s":float((sp-sr).abs().mean()),"direction_cosine":(float(cosine_dir) if cosine_dir is not None else None),"nearzero_reference_fraction":float((sr<.01).float().mean()),"nearzero_predicted_fraction":float((sp<.01).float().mean()),**status})
+            # The preferred-scale classification is per block and remains separated by slow/fast reference-relative strata.
+            for row in blockpref_rows:
+                if row["condition"]==label and row["replicate"]==args.replicate:
+                    ds=float(row["scale_derivative"]);ds2=float(row["C2_scale_derivative"]);slow=bool(row["amplitude_underprediction"])
+                    row.update({"C1_acceleration_incentive":bool(ds<0),"C2_acceleration_incentive":bool(ds2<0),"incorrect_C1_slowing_pressure":bool(slow and ds>0),"incorrect_C2_slowing_pressure":bool(slow and ds2>0)})
+            # Controlled 20% reduction: selectively lower STICK vs lower all horizontal velocities.
+            stickmask=((rep_states[...,:-1]==rep_states[...,1:])&((rep_states[...,1:]==1)|(rep_states[...,1:]==3)|(rep_states[...,1:]==5)))
+            sticktau=taus[:,None,None]
+            stickquad=((x.square().sum(-1)/(2*sticktau.square()))*stickmask).sum()/denom
+            stick_delta=(.8**2-1)*stickquad
+            c1_80_loss=(torch.cat(c1_80_terms).sum()/denom) if c1_80_terms else recon.new_zeros(())
+            c2_80_loss=(torch.cat(c2_80_terms).sum()/denom) if c2_80_terms else recon.new_zeros(())
+            for cand,current,all80 in (("C1",c1,c1_80_loss),("C2",c2,c2_80_loss)):
+                selective_score=B+stick_delta+current; all_score=B+stick_delta+all80
+                selectivity_rows.append({"condition":label,"replicate":args.replicate,"candidate":cand,"stick_reference_relative_change":-20.0,"all_velocity_reference_relative_change":-20.0,"selective_score":float(selective_score.detach()),"all_velocity_score":float(all_score.detach()),"prefers_selective_stick_correction":bool(selective_score<all_score),"selective_minus_all":float((selective_score-all_score).detach())})
+        if args.stronger_c2_only:
+            original_digest=model_digest
+            target_rows=[]
+            baseline_world=build_world_motion(decoded,rep_lengths,mean,std)
+            baseline_metrics=motion_metrics(baseline_world,rep_states,rep_lengths,rep_geom)
+            reference_rep=reference_world.repeat(r,1,1,1)
+            c2_extra=gradient_difference(gs["C2"],gs["B"],params)
+            control_delta=None
+            candidates=[("B",1.0,gs["B"])]
+            for ratio in (1.0,0.5,0.25,0.125):
+                candidates.append(("C2",ratio,scaled_gradient(gs["B"],c2_extra,params,1/(ratio*ratio))))
+            for obj,ratio,use in candidates:
                 optimizer.zero_grad(set_to_none=True)
                 for p,g in zip(params,use): p.grad=None if g is None else g.to(device=p.device,dtype=p.dtype).clone()
                 pre=float(torch.nn.utils.clip_grad_norm_(model.parameters(),1.0).detach())
+                clip_scale=min(1.,1/pre) if pre>0 else 1.
                 postnorm=min(pre,1.)
-                if pre>0: clip_scale=min(1.,1/pre)
-                else: clip_scale=1.
                 optimizer.step()
                 delta_flat=torch.cat([(p.detach().cpu()-original_cpu[i]).reshape(-1) for i,p in enumerate(all_params) if p.requires_grad])
-                if obj=="B": baseline_deltas[ratio]=delta_flat.clone()
-                base_delta=baseline_deltas.get(ratio)
-                upd_cos=cosine(delta_flat,base_delta) if base_delta is not None else None
-                vector_diff=float((delta_flat-base_delta).norm()/base_delta.norm()) if base_delta is not None and float(base_delta.norm())>0 else None
-                row={"condition":label,"replicate":args.replicate,"candidate":obj,"sd_ratio":ratio,"gradient_norm_preclip":pre,"gradient_clip_scale":clip_scale,"gradient_norm_postclip":postnorm,"adamw_displacement_norm":float(delta_flat.norm()),"relative_displacement_change_vs_B":None,"relative_update_vector_difference_vs_B":vector_diff,"cosine_displacement_vs_B":upd_cos}
-                # Evaluate actual predicted-clean motion at r=1 only; ratio sweeps reuse the exact loss gradients.
-                if ratio==1.:
-                    torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
-                    with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
-                    dec_after=ae.decode(pred_after.reshape(r*b,pred.shape[2],pred.shape[3]).transpose(1,2)).float()
-                    after_metrics=motion_metrics(build_world_motion(dec_after,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
-                    row["motion_metrics_before"]=base_metrics;row["motion_metrics_after"]=after_metrics
-                    row["motion_metrics_delta"]={k:(None if base_metrics.get(k) is None or after_metrics.get(k) is None else after_metrics[k]-base_metrics[k]) for k in base_metrics}
-                    row["reconstruction_loss_first_order_change"]=float(torch.dot(flat["R"].double(),delta_flat.double()))
-                    row["STICK_loss_first_order_change"]=float(torch.dot(flat["S"].double(),delta_flat.double()))
-                    row["AIR_preservation_first_order_change"]=float(torch.dot(flat["AIR_preservation"].double(),delta_flat.double()))
-                    row["SLIDE_preservation_first_order_change"]=float(torch.dot(flat["SLIDE_preservation"].double(),delta_flat.double()))
+                if obj=="B": control_delta=delta_flat.clone()
+                upd_cos=cosine(delta_flat,control_delta) if control_delta is not None else None
+                vector_diff=float((delta_flat-control_delta).norm()/control_delta.norm()) if control_delta is not None and float(control_delta.norm())>0 else 0.0
+                # Verify the requested exact B + precision * (C2-B) construction before clipping.
+                scale=1/(ratio*ratio) if obj=="C2" else 0.0
+                max_scale_error=0.0
+                if obj=="C2":
+                    for bg,eg,ug in zip(gs["B"],c2_extra,use):
+                        if ug is None: continue
+                        expect=(torch.zeros_like(ug) if bg is None else bg)+scale*(torch.zeros_like(ug) if eg is None else eg)
+                        max_scale_error=max(max_scale_error,float((ug-expect).abs().max()))
+                row={"condition":label,"replicate":args.replicate,"candidate":obj,"sd_ratio":ratio,"precision_multiplier":(1/(ratio*ratio) if obj=="C2" else 0.0),
+                     "gradient_norm_preclip":pre,"gradient_clip_scale":clip_scale,"gradient_norm_postclip":postnorm,
+                     "adamw_displacement_norm":float(delta_flat.norm()),"relative_displacement_change_vs_B":(float(delta_flat.norm()/control_delta.norm()-1) if control_delta is not None and float(control_delta.norm())>0 else 0.0),
+                     "relative_update_vector_difference_vs_B":vector_diff,"cosine_displacement_vs_B":upd_cos,
+                     "gradient_group_summary":group_rows(model,params,use,gs["B"]),"scaled_gradient_max_abs_identity_error":max_scale_error,
+                     "reconstruction_loss_first_order_change":float(torch.dot(flat["R"].double(),delta_flat.double())),
+                     "STICK_loss_first_order_change":float(torch.dot(flat["S"].double(),delta_flat.double())),
+                     "AIR_preservation_first_order_change":float(torch.dot(flat["C2_AIR"].double(),delta_flat.double())),
+                     "SLIDE_preservation_first_order_change":float(torch.dot(flat["C2_SLIDE"].double(),delta_flat.double()))}
+                torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                dec_after=ae.decode(pred_after.reshape(r*b,pred_after.shape[2],pred_after.shape[3]).transpose(1,2)).float()
+                world_after=build_world_motion(dec_after,rep_lengths,mean,std)
+                after_metrics=motion_metrics(world_after,rep_states,rep_lengths,rep_geom)
+                row["motion_metrics_before"]=baseline_metrics;row["motion_metrics_after"]=after_metrics
+                row["motion_metrics_delta"]={k:(None if baseline_metrics.get(k) is None or after_metrics.get(k) is None else after_metrics[k]-baseline_metrics[k]) for k in baseline_metrics}
+                row["source_movement_rows"]=c2_reference_metrics(world_after,reference_rep,rep_states,rep_lengths,rep_geom,baseline_world,b)
+                row["finite_forward"] = all(v is None or math.isfinite(float(v)) for v in after_metrics.values())
                 target_rows.append(row)
-                # Restore the exact raw weights and AdamW moments before each independent replay.
                 restore_frozen_state()
-                if any(not torch.equal(p.detach().cpu(),old) for p,old in zip(all_params,original_cpu)): raise RuntimeError("raw model restore mismatch after disposable AdamW replay")
-                if not optimizer_matches_snapshot(): raise RuntimeError("AdamW moment restore mismatch after disposable replay")
-            # record B comparator for relative differences after all candidate updates are available
-        bnorm=next(q["adamw_displacement_norm"] for q in target_rows if q["candidate"]=="B" and q["sd_ratio"]==1.)
-        for q in target_rows:
-            q["relative_displacement_change_vs_B"]=q["adamw_displacement_norm"]/bnorm-1 if bnorm else None
-            all_motion_rows.append(q)
+                if any(not torch.equal(p.detach().cpu(),old) for p,old in zip(all_params,original_cpu)): raise RuntimeError("raw model restore mismatch after stronger C2 replay")
+                if not optimizer_matches_snapshot(): raise RuntimeError("AdamW moment restore mismatch after stronger C2 replay")
+            all_motion_rows.extend(target_rows)
+        else:
+            # Apply B/C1/C2 hypothetical AdamW displacements, restoring exact raw weights/moments each time.
+            original_digest=model_digest
+            target_rows=[]
+            baseline_deltas={}
+            base_metrics=motion_metrics(build_world_motion(decoded,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+            for obj in ("B","C1","C1_rho1","C2"):
+                gvec=gs[obj]
+                # Convert physical-only candidate gradient to update parameter ordering (clip params stay None).
+                for ratio in (1.,2.,4.,8.):
+                    scale=1/(ratio*ratio)
+                    if obj=="B": use=gs["B"]
+                    elif obj in ("C1","C1_rho1"):
+                        extra=gs["preservation_combined"] if obj=="C1" else gradient_difference(gs["C1_rho1"],gs["B"],params)
+                        use=scaled_gradient(gs["B"],extra,params,scale)
+                    else:
+                        # C2's amplitude gradient computed on the same reference/features at tau=stick_sd; rescale exactly.
+                        use=scaled_gradient(gs["B"],gradient_difference(gs["C2"],gs["B"],params),params,scale)
+                    # Map gradient tuple to model param order; model params requiring grad are the exact optimizer params in this checkpoint.
+                    optimizer.zero_grad(set_to_none=True)
+                    for p,g in zip(params,use): p.grad=None if g is None else g.to(device=p.device,dtype=p.dtype).clone()
+                    pre=float(torch.nn.utils.clip_grad_norm_(model.parameters(),1.0).detach())
+                    postnorm=min(pre,1.)
+                    if pre>0: clip_scale=min(1.,1/pre)
+                    else: clip_scale=1.
+                    optimizer.step()
+                    delta_flat=torch.cat([(p.detach().cpu()-original_cpu[i]).reshape(-1) for i,p in enumerate(all_params) if p.requires_grad])
+                    if obj=="B": baseline_deltas[ratio]=delta_flat.clone()
+                    base_delta=baseline_deltas.get(ratio)
+                    upd_cos=cosine(delta_flat,base_delta) if base_delta is not None else None
+                    vector_diff=float((delta_flat-base_delta).norm()/base_delta.norm()) if base_delta is not None and float(base_delta.norm())>0 else None
+                    row={"condition":label,"replicate":args.replicate,"candidate":obj,"sd_ratio":ratio,"gradient_norm_preclip":pre,"gradient_clip_scale":clip_scale,"gradient_norm_postclip":postnorm,"adamw_displacement_norm":float(delta_flat.norm()),"relative_displacement_change_vs_B":None,"relative_update_vector_difference_vs_B":vector_diff,"cosine_displacement_vs_B":upd_cos}
+                    # Evaluate actual predicted-clean motion at r=1 only; ratio sweeps reuse the exact loss gradients.
+                    if ratio==1.:
+                        torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                        with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                        dec_after=ae.decode(pred_after.reshape(r*b,pred.shape[2],pred.shape[3]).transpose(1,2)).float()
+                        after_metrics=motion_metrics(build_world_motion(dec_after,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+                        row["motion_metrics_before"]=base_metrics;row["motion_metrics_after"]=after_metrics
+                        row["motion_metrics_delta"]={k:(None if base_metrics.get(k) is None or after_metrics.get(k) is None else after_metrics[k]-base_metrics[k]) for k in base_metrics}
+                        row["reconstruction_loss_first_order_change"]=float(torch.dot(flat["R"].double(),delta_flat.double()))
+                        row["STICK_loss_first_order_change"]=float(torch.dot(flat["S"].double(),delta_flat.double()))
+                        row["AIR_preservation_first_order_change"]=float(torch.dot(flat["AIR_preservation"].double(),delta_flat.double()))
+                        row["SLIDE_preservation_first_order_change"]=float(torch.dot(flat["SLIDE_preservation"].double(),delta_flat.double()))
+                    target_rows.append(row)
+                    # Restore the exact raw weights and AdamW moments before each independent replay.
+                    restore_frozen_state()
+                    if any(not torch.equal(p.detach().cpu(),old) for p,old in zip(all_params,original_cpu)): raise RuntimeError("raw model restore mismatch after disposable AdamW replay")
+                    if not optimizer_matches_snapshot(): raise RuntimeError("AdamW moment restore mismatch after disposable replay")
+                # record B comparator for relative differences after all candidate updates are available
+            bnorm=next(q["adamw_displacement_norm"] for q in target_rows if q["candidate"]=="B" and q["sd_ratio"]==1.)
+            for q in target_rows:
+                q["relative_displacement_change_vs_B"]=q["adamw_displacement_norm"]/bnorm-1 if bnorm else None
+                all_motion_rows.append(q)
         # Restore before next time point and validate no gradient/optimizer residue.
         restore_frozen_state()
         if digest_params(model)!=model_digest: raise RuntimeError("original model weights changed across frozen diagnostic")
