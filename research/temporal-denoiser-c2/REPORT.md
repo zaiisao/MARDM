@@ -1,27 +1,75 @@
 # Matched temporal denoiser continuation under C2
 
-## Milestone 1 — implementation and preflight
+## Question and scope
 
-This experiment starts from the verified physics-trained `B_physics` update-2,000 checkpoint (`0158048…df0cc0c1`, SHA-256 in `experiment.json`) and continues the existing trainer for exactly 100 updates per arm. The matched objective is the existing reconstruction and physical likelihood sum, including AIR height, plus the existing C2 amplitude component at native precision 1. The saved contact posterior, AE, optimizer and scheduler are resumed; no production training code or checkpoint is modified.
+This is a single-seed, 100-update architecture screen from the matched physics-trained update-2,000 checkpoint. It asks whether local temporal communication inside the noisy-token denoiser improves selective velocity correction or prescribed contact execution under the existing B + C2 objective. It does not test longer training, and an absence of gains over 100 updates is not evidence that temporal mechanisms cannot help in other settings.
 
-The three residual adapters are inserted after the existing denoiser residual blocks and before its final prediction layer. They have 123,681 (A), 121,347 (B) and 124,340 (C) parameters. B and C use the original selected-token coordinates on a per-motion, per-replica, per-CFG grid and only exchange queried tokens within radius two. The zero-initialized output projection makes the checkpoint prediction-preserving at update 2,000.
+A is the pointwise residual MLP, B the radius-two masked temporal convolution, and C the radius-two local self-attention. All use the same matched objective, training stream and 16-plan contact panel. Raw weights are primary; EMA is reported separately. The source checkpoint SHA-256 is `0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1` (update 2000, epoch 6, offset 5440); all resumed from its raw weights, saved AdamW and scheduler states. It is the `B_physics` checkpoint, not another similarly named mature continuation.
 
-GPU preflight ran on an NVIDIA RTX A6000 using the MARDM Python environment. The new B+C2 replay exactly matched the frozen velocity replay on the fixed draw: reconstruction, all five physical components, C2 increment and total had zero absolute error; the predicted latent hash and shared-parameter gradient hash matched. The adapter path checks found zero response beyond radius two and across groups, and nonzero local responses for B/C after a reversible nonzero projection probe.
+## Implementation and training verification
 
-Raw and EMA initial generation matched the unadapted checkpoint exactly for the fixed early left-lift plan and seed, including decoded motion, world motion, prescribed states, geometry and both posterior readouts. All three adapters received all 18 prescribed-contact calls.
+Each adapter is inserted after the existing denoiser residual blocks and before the prediction layer. Counts are A 123,681, B 121,347 and C 124,340 trainable parameters (within 2.5%). B/C preserve original selected-token coordinates and only communicate within the same motion, diffusion replica and CFG branch, for offsets −2…+2; absent queries, padding and unavailable targets are masked. No clean target is injected. The existing MAR context path is unchanged.
 
-The optimizer preflight mapped all 462 saved parameter slots and all 160 populated moment states exactly. Newly added adapter parameter tensors began without optimizer state. A disposable one-clip AdamW step was finite, changed only parameters with gradients, and retained `None`-gradient skip behavior. The original checkpoint SHA remained unchanged.
+All arms completed exactly 100 updates (global 2000→2100) with finite losses. The unchanged existing objective is reconstruction + existing physical likelihood components + native-precision C2 increment, at `c_PIDM=0.0003890523122530724`; no other loss or architecture variable changed. The new objective matched the frozen replay exactly on the fixed draw: reconstruction, each physical component, C2, total, prediction hash and shared-generator gradient hash all had zero observed difference. Initial raw/EMA prediction and generation equivalence passed. Existing optimizer moments and 462 parameter slots mapped exactly, new adapter moments started empty, `None`-gradient skip behavior was retained, and disposable AdamW checks were finite. Global clipping activated on all 100 updates for every arm. Across the three arms and 100 updates, matched data/order, timestep, posterior state/geometry and forward RNG hashes had zero mismatches. Runtime was 573 s (A), 621 s (B), 601 s (C). Details: `experiment.json`, `preflight.json`, `optimizer_preflight.json`, and `training_progress_2000_2100.jsonl`.
 
-Numerical details are in the three machine-readable JSON files under `results/`. All three arms completed exactly 100 updates. Every logged objective was finite and global gradient clipping activated on all 100 updates in every arm. Across all 100 updates and all three arms, batch/data, timestep, posterior geometry/state and forward RNG hashes had zero mismatches. Elapsed times were 573 s (A), 621 s (B) and 601 s (C) under concurrent GPU workloads. The complete 300-row log is in `results/training_progress_2000_2100.jsonl`; update-2100 checkpoint hashes are in `experiment.json`.
+The pointwise A arm remained directly token-wise in isolated denoiser sensitivity. B and C learned tiny but measurable neighboring-token response. Mean neighbor-to-self response ratio across offsets ±1/±2 and tested timesteps was B: 0, 2.77e−6, 3.66e−6, 5.33e−6 at updates 2000/2025/2050/2100; C: 0, 1.43e−6, 1.36e−6, 1.81e−6. At +100 the largest observed ratios were 1.68e−5 (B) and 7.58e−6 (C); beyond-radius response was zero. Thus the communication path was used, but was extremely weak. Sensitivity is not evidence of useful coordination.
 
-The first direct noisy-token Jacobian measurements are complete for all arms at +0/+25/+50/+100, using eight source-motion groups and native timesteps 0, 4, 9, 12, 24, 40 and 49. A remains exactly pointwise. B's mean neighboring-to-self response ratio across offsets ±1/±2 and timesteps is 0 at +0, 2.77e-6 at +25, 3.66e-6 at +50 and 5.33e-6 at +100. C's corresponding values are 0, 1.43e-6, 1.36e-6 and 1.81e-6. Maximum individual ratios at +100 were 1.68e-5 for B and 7.58e-6 for C. Both mechanisms learned a measurable but very weak local path; these measurements do not by themselves show useful coordination. Full rows and means are in the `temporal_sensitivity_*.csv` files.
+## Native prescribed-contact execution
 
-## Planned evaluation
+The existing 16 manual plans, eight seeds, contact tensors, prompts, lengths, geometry and inference protocol were replayed. The corrected per-foot evaluator used prescribed labels; results were never relabeled by posterior states. Fourteen complete 128-motion sets (baseline raw/EMA, all arms raw at +25/+50/+100, all arms EMA at +100) are saved on the research server. Per-motion/per-foot, event, confusion, plan-identification and compressed per-frame measurements are under `results/prescribed/`. Paired comparisons use plan/seed clustered bootstrap intervals (2,000 resamples), not frame-level independent samples. Counts below are matched plan/seed observations; state-specific windows have smaller eligible edge counts as recorded in the per-motion CSVs.
 
-Training checkpoints are stored outside Git under `/disk2/janine/mardm_temporal_denoiser_c2/{A,B,C}`. The fixed prescribed contact panel and the existing corrected per-foot evaluator remain the primary behavior check. Results will be added at each requested milestone; raw weights are primary and EMA is reported separately.
+The table reports baseline update 2000 → +100, with paired difference and 95% CI. Speeds are converted from the stored m/s to cm/s. R/P columns are replaced here by the experimental arms A/B/C against the shared baseline.
 
-## Milestone 3 — primary panel generation in progress
+| Prescribed state / foot / metric | Baseline | A +100 | A−base (95% CI) | B +100 | C +100 | Matched |
+|---|---:|---:|---:|---:|---:|---:|
+| STICK left horizontal speed (cm/s) | 21.8 | 18.5 | −3.3 (−6.1, −0.5) | 18.5 | 18.5 | 128 |
+| STICK right horizontal speed (cm/s) | 25.2 | 20.5 | −4.7 (−7.8, −2.0) | 20.5 | 20.5 | 128 |
+| STICK left grounded horizontal speed (cm/s) | 30.8 | 17.9 | −12.9 (−24.6, −3.5) | 17.9 | 17.9 | 124 |
+| STICK right grounded horizontal speed (cm/s) | 23.3 | 15.7 | −7.6 (−16.7, −2.5) | 15.7 | 15.7 | 124 |
+| STICK left grounded fraction | .815 | .844 | +.028 (−.035, +.097) | .844 | .844 | 128 |
+| STICK right grounded fraction | .736 | .749 | +.012 (−.062, +.078) | .749 | .749 | 128 |
+| STICK left abs vertical speed (cm/s) | 7.2 | 6.7 | −0.5 (−1.2, +0.2) | 6.7 | 6.7 | 128 |
+| STICK right abs vertical speed (cm/s) | 8.1 | 7.3 | −0.8 (−1.5, −0.3) | 7.3 | 7.3 | 128 |
+| SLIDE left horizontal speed (cm/s) | 38.2 | 30.7 | −7.5 (−24.9, +10.0) | 30.7 | 30.7 | 16 |
+| SLIDE right horizontal speed (cm/s) | 38.9 | 26.2 | −12.7 (−22.9, −3.3) | 26.2 | 26.2 | 8 |
+| SLIDE left abs vertical speed (cm/s) | 9.2 | 7.6 | −1.6 (−3.8, +0.5) | 7.6 | 7.6 | 16 |
+| SLIDE right abs vertical speed (cm/s) | 8.3 | 6.4 | −2.0 (−4.7, 0.0) | 6.4 | 6.4 | 8 |
+| AIR left support height (cm) | −0.67 | 0.80 | +1.47 (+0.51, +3.91) | 0.80 | 0.80 | 56 |
+| AIR right support height (cm) | 0.04 | 0.96 | +0.92 (+0.43, +1.47) | 0.96 | 0.96 | 56 |
+| AIR left airborne fraction | .120 | .165 | +.045 (−.018, +.173) | .165 | .165 | 56 |
+| AIR right airborne fraction | .124 | .200 | +.076 (−.022, +.211) | .200 | .200 | 56 |
+| AIR left penetration-frame fraction | .753 | .568 | −.185 (−.377, −.045) | .568 | .568 | 56 |
+| AIR right penetration-frame fraction | .700 | .542 | −.158 (−.295, −.042) | .542 | .542 | 56 |
 
-The matched raw baseline panels (update 2,000, both RAW and EMA) and all A/B/C raw panels at +25 and +50 have been generated on NVIDIA RTX A6000 GPUs and evaluated with the corrected prescribed-contact evaluator. The +100 raw A and B panels are also complete and evaluated; +100 C is still generating. Generated arrays, prescribed states, posterior readouts, geometry and checkpoint identities remain on the research server under `/disk2/janine/mardm_temporal_denoiser_c2/generation/`.
+The +100 physical changes are practically identical across temporal mechanisms. On the paired panel, B−A was about −0.08 cm/s in left grounded STICK speed (CI −0.34 to +0.03); C−A about −0.04 cm/s (CI −0.11 to −0.003). Differences for AIR height, AIR fraction and SLIDE speed were around 0.01–0.03 cm/s or 0–0.2 percentage points. There is no substantial temporal-arm advantage in these observations.
 
-Evaluated per-motion, per-foot, event, confusion, plan-identification and compressed per-frame physical measurements are saved under `results/prescribed/`. Paired bootstrap comparisons are still running, so no behavioral conclusion is drawn in this partial milestone. The separate 256-prompt baseline quality panel is complete for RAW and EMA; its trained-arm comparisons are still running.
+The common continuation did reduce STICK speed, including among genuinely grounded frames, so the reduction is not explained solely by prescribed STICK frames being airborne. It also reduced STICK vertical speed and penetration. However, the walking decomposition shows the failure persists: baseline-to-A prescribed walking STICK grounded fraction rose from .736 to .775 (left) and .719 to .812 (right), while grounded STICK speed fell 1.118→0.464 m/s (left) and 0.676→0.327 m/s (right). These are still sizable slips. For prescribed walking AIR, actual airborne fraction rose only .160→.223 left and .125→.215 right; most prescribed AIR frames therefore remained below the evaluator's clearance threshold. AIR mean height did rise about 1.2 cm left and 0.9 cm right, but this is not reliable completion of lift timing. The observed changes are consistent with partial grounding/clearance improvement plus broad motion reduction, not selective temporal execution.
+
+Across the entire panel, baseline root horizontal speed was 19.28 cm/s and travel 84.14 cm; A +100 was 17.00 cm/s and 73.95 cm (travel Δ −10.18 cm, 95% CI −23.01 to −0.44; 128 matched). Mean non-foot joint speed fell 31.85→28.63 cm/s, root-relative joint speed 18.81→16.54 cm/s, and root-relative joint range 24.91→22.64 cm. Some motion reduction accompanies the STICK gains. The modest rise in AIR height and reduction in penetration are also measured, so the change is not uniform suppression alone. SLIDE speed was lower, particularly on the right, and broad locomotion/articulation was reduced: this is a material trade-off, not unqualified improvement.
+
+### Contact recovery (secondary evidence)
+
+Equal-motion mean posterior classification over the prescribed panel improved similarly for all three arms from the shared update-2000 baseline. P1 seven-state accuracy rose .373→.427 (A; B .427, C .427); three-state behavior accuracy .534→.578 (A; B .578, C .578); P2 seven-state accuracy .351→.400 (A; B .400, C .400). Ground/air binary accuracy was about .872→.883 for P1 and .879→.888 for P2. These are posterior readouts, not direct proof of physical execution. Foot-specific confusion matrices, P1/P2, shifted and side-swapped controls, and plan identification are saved. The available fixed-panel evidence shows no measurable improvement attributable to temporal architecture. Event timing rows are retained, but event counts are small and should be interpreted at plan/seed level.
+
+### Matched contact interventions
+
+Enabled-vs-disabled local mixing inference was replayed for B and C at +100 on early/late left/right unilateral lifts, left slide and a walking plan with identical seeds. Mean decoded world-coordinate absolute difference was 0.102 mm for B and 0.040 mm for C. Root travel changed by about 0.023 cm (B) and 0.004 cm (C); prescribed STICK horizontal speed changed by about 0.006 cm/s (B) and effectively zero (C). The effect of disabling the learned communication path is negligible on this subset. This suggests the learned cross-token path is too weak to have materially affected these motions, although the subset does not establish zero effect on every plan.
+
+## Ordinary native quality panel
+
+The existing matched 256-prompt panel produced the following values under one compatible evaluator. Raw update-2000 FID was 1.358; raw +100 A/B/C were 1.452/1.466/1.480. EMA baseline FID was 1.693; EMA +100 A/B/C were 1.671/1.669/1.672. Raw R-Precision@1 changed .305→.316/.316/.320; matching distance 4.382→4.394/4.392/4.393. EMA metrics remained close. These are descriptive panel results without independent training seeds; small differences should not be treated as reliable quality gains. CSV: `results/quality_summary.csv`. The prescribed panel and ordinary generation panel are separate.
+
+## Gradient attribution
+
+Saved-state population attribution uses the exact mixed-timestep diagnostic draws and disposable optimizer replay. It separates individual and aggregate C2 gradient directions, full-objective gradient and actual AdamW displacement, while leaving training states untouched. Four replicate/split draws are intended: three train batches and one held-out validation batch. At time of this report, the CPU-bound source-wise attribution replays are still running; numerical and source manifests are saved as they complete under `results/gradient_attribution/`. Therefore this report does not yet claim that temporal adapters reduced gradient interference, corrected too-fast and too-slow feet selectively, or changed the actual AdamW response. The behavior and sensitivity results above stand independently of that pending attribution.
+
+## Answers and limitations
+
+1. **Did B/C learn neighboring-token use?** Yes, measurable direct sensitivity emerged, but it was tiny (mean ratios ≤5.33e−6) and disabled-mixing replay barely changed output.
+2. **Did either improve fast/slow velocity corrections or gradient interference?** Not established yet; the required actual saved-state population attribution is still running. The native prescribed panel does not show a meaningful B/C advantage over A.
+3. **Did they improve prescribed STICK/AIR/SLIDE?** A/B/C results are effectively tied. The shared continuation reduced STICK speed and penetration and raised AIR height, but grounded slipping remains and most walking AIR frames still failed to clear. SLIDE movement also decreased.
+4. **Did temporal arms preserve locomotion and quality?** No demonstrated advantage. All arms showed similar reductions in root/joint movement; +100 raw quality metrics were slightly worse on the 256-prompt panel, EMA nearly unchanged.
+5. **Did self-attention beat convolution?** No measured practical difference over 100 updates; C's local response was even smaller than B's.
+6. **Does the evidence justify longer continuation?** This short screen does not establish a reason to prefer B or C over A. Any later decision should wait for the completed attribution analysis and weigh the very weak learned communication path against essentially tied behavior. No claim here establishes long-run architectural limits.
+
+All checkpoint, array, configuration, and evaluator provenance is recorded in `experiment.json` and the result manifests. Training checkpoints and world-coordinate motion arrays remain on the research server, not Git.

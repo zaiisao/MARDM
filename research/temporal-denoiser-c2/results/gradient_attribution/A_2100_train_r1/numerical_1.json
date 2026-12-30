@@ -1,0 +1,50 @@
+{
+  "C1_explicit_gaussian_abs_error": 8.881784197001252e-16,
+  "C1_rho1_independent_gaussian_abs_error": 3.552713678800501e-15,
+  "C1_rho1_gradient_max_abs_error": 0.0,
+  "C1_analytical_gradient_max_abs_error": 8.881784197001252e-16,
+  "C1_finite_difference_max_abs_error": 8.781952942626958e-10,
+  "C2_finite_difference_max_abs_error": 1.5721290935744037e-09,
+  "C2_zero_stationary_gradient_norm": 0.0,
+  "C1_reversed_direction_nll": 189.41723631940567,
+  "C2_reversed_direction_nll": -5.00634170999864,
+  "C1_matched_is_residual_minimum": true,
+  "C2_matched_is_residual_minimum": true,
+  "C2_zero_movement_nonzero_reference_gradient_norm": 0.0,
+  "C1_slow_moving_prediction_scale_derivative": -1.5015037811276108,
+  "C2_slow_moving_prediction_scale_derivative": -1.5015037811276113,
+  "C1_stationary_reference_gradient_norm": 0.0,
+  "C2_stationary_reference_gradient_norm": 0.0,
+  "persistent_block_state_edges_respecting_length": [
+    [
+      0,
+      0,
+      [
+        0
+      ]
+    ],
+    [
+      0,
+      2,
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      0,
+      [
+        0
+      ]
+    ],
+    [
+      1,
+      2,
+      [
+        3
+      ]
+    ]
+  ],
+  "left_right_swap_invariant": true,
+  "stationary_reference_C1_scale_derivative": 7.507518375859945e-07
+}

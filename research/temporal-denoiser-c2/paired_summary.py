@@ -54,25 +54,37 @@ def bootstrap_grid(grid,plans,seeds,rng):
     mat=np.asarray([[grid.get((p,s),np.nan) for s in seeds] for p in plans],dtype=np.float64)
     valid=np.isfinite(mat)
     if not valid.any():return None,None
-    samples=[]
-    for _ in range(BOOT):
-        pi=rng.integers(0,len(plans),len(plans));si=rng.integers(0,len(seeds),len(seeds))
-        take=mat[np.ix_(pi,si)];finite=np.isfinite(take)
-        samples.append(float(take[finite].mean()) if finite.any() else np.nan)
+    pi=rng.integers(0,len(plans),(BOOT,len(plans)))
+    si=rng.integers(0,len(seeds),(BOOT,len(seeds)))
+    take=mat[pi[:,:,None],si[:,None,:]]
+    finite=np.isfinite(take);counts=finite.sum(axis=(1,2))
+    samples=np.divide(np.nansum(take,axis=(1,2)),counts,
+                      out=np.full(BOOT,np.nan),where=counts>0)
     return tuple(map(float,np.nanquantile(samples,[.025,.975])))
 
 def compare_table(records,kind,dimension_keys,metric_names,comparisons):
-    out=[];rng=np.random.default_rng(3407)
-    for dims in sorted({tuple(r.get(k) for k in dimension_keys) for r in records},key=str):
-        subset=[r for r in records if tuple(r.get(k) for k in dimension_keys)==dims]
+    out=[];rng=np.random.default_rng(3407);index={}
+    # Build arm/step/weight lookup tables once. Repeatedly scanning all per-foot
+    # rows for each metric made the full panel needlessly quadratic.
+    for r in records:
+        dims=tuple(r.get(k) for k in dimension_keys)
+        arm_key=(r["arm"],int(r["step"]),r["weights"])
+        sample_key=(r.get("source_plan",r.get("plan")),int(r["seed"]))
+        for metric in metric_names:
+            group=index.setdefault(dims,{}).setdefault(arm_key,{}).setdefault(metric,{})
+            group[sample_key]=numeric(r.get(metric))
+    for dims,arms in sorted(index.items(),key=lambda x:str(x[0])):
         for metric in metric_names:
           for ref_arm,ref_step,cmp_arm,cmp_step,weight in comparisons:
-            ref={(r.get("source_plan",r.get("plan")),int(r["seed"])):numeric(r.get(metric)) for r in subset if r["arm"]==ref_arm and int(r["step"])==ref_step and r["weights"]==weight}
-            cmp={(r.get("source_plan",r.get("plan")),int(r["seed"])):numeric(r.get(metric)) for r in subset if r["arm"]==cmp_arm and int(r["step"])==cmp_step and r["weights"]==weight}
+            ref=arms.get((ref_arm,ref_step,weight),{}).get(metric,{})
+            cmp=arms.get((cmp_arm,cmp_step,weight),{}).get(metric,{})
             common=sorted(set(ref)&set(cmp));common=[k for k in common if ref[k] is not None and cmp[k] is not None]
             if not common:continue
             diffs={k:cmp[k]-ref[k] for k in common};plans=sorted({k[0] for k in common});seeds=sorted({k[1] for k in common})
-            ci=bootstrap_grid(diffs,plans,seeds,rng) if len(common)>1 else (None,None)
+            # Per-plan rows are kept for descriptive inspection. Bootstrap only
+            # the family and ALL-plan aggregates, where plans are independent
+            # clusters and the resampling reflects the study design.
+            ci=bootstrap_grid(diffs,plans,seeds,rng) if dims[1]=="ALL" and len(common)>1 else (None,None)
             vals_ref=np.asarray([ref[k] for k in common]);vals_cmp=np.asarray([cmp[k] for k in common]);dd=np.asarray([diffs[k] for k in common])
             rec={"kind":kind,"comparison":f"{cmp_arm}_{cmp_step}-{ref_arm}_{ref_step}","weights":weight,
                 **dict(zip(dimension_keys,dims)),"metric":metric,"matched_plan_seed":len(common),
@@ -94,8 +106,11 @@ def main():
         result=[]
         for r in records:
             base={**r,"source_plan":r.get("plan")}
-            result.append(base);result.append({**base,"plan":"ALL"})
-            result.append({**base,"family":"ALL"});result.append({**base,"family":"ALL","plan":"ALL"})
+            # Per-plan values remain in per_motion.csv. The paired table is
+            # intentionally compact: one row per family aggregate and one for
+            # the complete panel.
+            result.append({**base,"plan":"ALL"})
+            result.append({**base,"family":"ALL","plan":"ALL"})
         return result
     phys=[r for r in rows if r.get("readout")=="physical" and r.get("level") in ("STICK","SLIDE","AIR","ROOT")]
     out+=compare_table(expanded(phys),"physical",("family","plan","readout","level","scope","foot"),PHYSICAL,comparisons)
