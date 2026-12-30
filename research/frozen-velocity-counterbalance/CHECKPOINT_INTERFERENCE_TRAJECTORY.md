@@ -1,4 +1,4 @@
-# Checkpoint interference trajectory — interim results
+# Checkpoint interference trajectory — completed available checkpoints
 
 ## Coverage and checkpoint status
 
@@ -91,6 +91,19 @@ Reconstruction-only update 500 is now complete across the same four batches. Tra
 
 Among source-foot targets that retained their category from update 0 to 500, harmful reversal changed by +12.0 pp for AIR-under (n=172; paired source-bootstrap 95% CI +6.7 to +17.8), −23.3 pp for AIR-over (n=60; −40.7 to −5.8), +14.9 pp for SLIDE-under (n=66; +4.4 to +26.3), and −21.4 pp for SLIDE-over (n=126; −32.3 to −10.4). This again shows opposite longitudinal movement for under- and overpredicted subsets, not a uniform reduction.
 
+## Newly completed reconstruction-only update 1,000
+
+The four update-1,000 replays have now completed and passed identity/restoration checks. Training checkpoint-native results are:
+
+| Family / category | Targets | Own correct | Full correct | Harmful reversal | Mean speed error |
+|---|---:|---:|---:|---:|---:|
+| AIR under | 181 | 167/181 | 174/181 | 7/167 (4.2%) | 14.56 cm/s |
+| AIR over | 75 | 59/75 | 23/75 | 38/59 (64.4%) | 6.25 cm/s |
+| SLIDE under | 65 | 51/65 | 51/65 | 9/51 (17.6%) | 5.47 cm/s |
+| SLIDE over | 143 | 109/143 | 58/143 | 62/109 (56.9%) | 12.44 cm/s |
+
+For stable-category source-foot targets matched from update 0, harmful reversal changed at update 1,000 by +3.8 pp for AIR-under (n=173; paired source-bootstrap 95% CI +1.0 to +7.6), −4.9 pp for AIR-over (n=57; −22.0 to +11.0), +5.8 pp for SLIDE-under (n=59; −3.8 to +15.4), and 0.0 pp for SLIDE-over (n=128; −9.2 to +9.2). These changes remain state- and direction-dependent.
+
 ## Matched update-2,000 comparison: reconstruction-only versus physics
 
 Reconstruction-only update 2,000 is now complete on the same four mixed-timestep batches as mature physics update 2,000. Training split rows below are checkpoint-native and use harmful reversals conditional on own-source C2 being correct. These are two distinct training arms from the same update-0 initialization.
@@ -114,9 +127,35 @@ For update 0→2,000 source-foot targets that retain their under/over category, 
 
 Saved compatible quality-panel metrics show reconstruction-only FID 1.252 at update 0 and 2.491 at update 5,000, while the mature physics update-2,000 panel has FID 1.247 (R-Precision top-1 0.320, matching distance 4.435, CLIP alignment 0.520, diversity 8.517). Saved prompt metrics are also included in `existing_training_evaluation_metrics.csv`. SLIDE speed is unavailable in the saved metric definition. These results are separate evaluation panels and do not establish a causal link between FID and the C2 interference measurements.
 
-## Still running
+## Overall findings
 
-Shared update 0, reconstruction update 100, reconstruction update 2,000, reconstruction update 5,000, and physics updates 100, 500, 1,000 and 2,000 are complete where all four-batch completion manifests are present. Reconstruction update 500 is now complete on all four batches. Reconstruction update 1,000 is running at reduced concurrency after its first parallel attempt exited before writing completion manifests. The physics update-5,000 checkpoint remains unavailable. I am preserving the completed runs and finishing only the missing reconstruction batches.
+### Coverage and provenance
+
+The available reconstruction-only checkpoints are updates 0, 100, 500, 1,000, 2,000 and 5,000. The available mature physics checkpoints are updates 0, 100, 500, 1,000 and 2,000. The physics update-5,000 checkpoint was not found; the recovery log reaches update 4,810 without a saved update-5,000 file. The physics trajectory therefore stops at 2,000. The reconstruction and physics arms are separate runs after their shared update-0 initialization; their checkpoints are not concatenated into one training path.
+
+All 40 completed checkpoint/batch replays matched the original source IDs, crops, captions, lengths and batch hashes. All 40 reported unchanged model and optimizer digests after replay. The diagnostic used raw generator weights, fixed native mixed-timestep draws, the original C2 likelihood and reduction; no optimizer update was made.
+
+### Answers
+
+1. **Does ordinary training reduce cross-example interference?** Not consistently. Reconstruction-only training has no uniform improvement across state and speed-error direction. In stable-category source-foot matches from update 0 to 5,000, harmful reversal changed by −6.9 pp for AIR-over (n=43; 95% CI −27.6 to +13.8), +11.4 pp for SLIDE-over (n=124; +1.6 to +21.2), +0.5 pp for AIR-under (n=176; −2.4 to +3.4), and +1.1 pp for SLIDE-under (n=51; −10.0 to +12.2). The update-5000 native SLIDE-over reversal rate is 84/107 (78.5%).
+
+2. **Does reconstruction-only training reduce it?** No general reduction is supported. Some checkpoints, including update 500, lower the overprediction reversal rates, while underprediction reversal increases; the effect reverses again by later checkpoints, especially for SLIDE-over at update 5,000.
+
+3. **Does physics-supervised training reduce it more than reconstruction-only?** It changes the pattern by error direction, rather than reducing it uniformly. At update 2,000, physics has lower harmful reversal than reconstruction at the same update for AIR-over (1.4% vs 61.5%) and SLIDE-over (13.5% vs 45.2%), but higher rates for AIR-under (47.0% vs 3.0%) and SLIDE-under (62.1% vs 15.0%). This is a frozen gradient-susceptibility contrast, not evidence that either model trained with C2.
+
+4. **Does substantial interference remain at update 5,000?** Yes for reconstruction-only: 68.6% of own-correct AIR-over targets and 78.5% of own-correct SLIDE-over targets are reversed by the full-batch gradient. The physics update-5,000 value is unavailable.
+
+5. **Does beneficial interference compensate for harmful interference?** Sometimes, and asymmetrically. At physics update 2,000, AIR-over and SLIDE-over full-batch directions are correct for 97.3% and 82.6% of targets, respectively; beneficial corrections among own-wrong targets partly explain this alongside their low harmful reversal rates. For underpredicted targets, beneficial corrections are smaller than harmful reversals: AIR has 3/24 beneficial versus 39/83 harmful, and SLIDE has 8/18 versus 18/29. Reconstruction-only update 2,000 likewise shows much more beneficial correction for AIR-under (29/44 own-wrong) than AIR-over (5/14), but AIR-over still has 40/65 harmful reversals.
+
+6. **Can prediction error improve while interference remains high?** Yes, in some strata, and the reverse also occurs. In the physics arm from update 0 to 2,000, stable underpredicted AIR and SLIDE mean absolute speed error fell by 6.62 and 2.63 cm/s while harmful reversals rose by 32.4 and 26.9 pp. Stable overpredicted AIR and SLIDE errors rose by 10.22 and 7.16 cm/s even as harmful reversal fell by 55.7 and 36.8 pp. Gradient alignment is therefore not a proxy for motion accuracy.
+
+7. **Does this support the idea that training was simply stopped too early?** No. Maturation changes C2 susceptibility, but the changes are non-monotonic and leave strong reversal at reconstruction update 5,000. Most importantly, none of these checkpoints was trained with C2, so this retrospective experiment cannot predict the effect of sustained C2 training.
+
+8. **Is there enough evidence to justify ordinary sustained C2 training from this diagnostic?** No, not on its own. It establishes that susceptibility changes with checkpoint and that physics training strongly shifts over- versus underprediction behavior. It does not establish how C2 gradients behave after training with C2 or whether sustained C2 improves generated motion. No continuation was launched.
+
+The existing compatible quality panel is included in `existing_training_evaluation_metrics.csv`. FID varies non-monotonically during reconstruction-only training (1.252 at update 0, 1.145 at 1,000, 1.230 at 2,000, 2.491 at 5,000); mature physics FID is 1.247 at update 2,000. These are saved evaluation results, not newly run sweeps, and do not causally explain the C2 gradient measurements.
+
+
 ## Reproduction
 
 From this branch, use the project environment and the checkpoint entries/hashes in the inventory with `run_replay.py --conditions mixed --stronger-c2-only --population-attribution --checkpoint ... --checkpoint-sha256 ...`. The summarizer’s `--partial` option reproduces the currently completed checkpoint set. Full aggregate tables and plots are generated by `summarize_checkpoint_interference.py` after the remaining available replays finish.
