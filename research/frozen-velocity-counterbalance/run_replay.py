@@ -610,16 +610,18 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"))
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED)
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
     torch.cuda.set_device(device);torch.set_num_threads(1 if args.stronger_c2_only else 2);torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
-    if sha(CKPT)!=EXPECTED: raise RuntimeError("update-2000 physics checkpoint hash mismatch")
-    ck=torch.load(str(CKPT),map_location="cpu",weights_only=False,mmap=True)
-    if (int(ck["total_it"]),int(ck["epoch"]),int(ck["offset"]))!=(2000,6,5440): raise RuntimeError("unexpected checkpoint update/data position")
+    checkpoint=args.checkpoint.resolve(); checkpoint_hash=sha(checkpoint)
+    if checkpoint_hash!=args.checkpoint_sha256: raise RuntimeError(f"checkpoint hash mismatch for {checkpoint}: {checkpoint_hash}")
+    ck=torch.load(str(checkpoint),map_location="cpu",weights_only=False,mmap=True)
+    checkpoint_update=int(ck["total_it"])
+    if checkpoint==CKPT.resolve() and (int(ck["total_it"]),int(ck["epoch"]),int(ck["offset"]))!=(2000,6,5440): raise RuntimeError("unexpected original update-2000 checkpoint data position")
     mean_np=np.load(training.NORMALIZER/"Mean.npy").astype("float32"); std_np=np.load(training.NORMALIZER/"Std.npy").astype("float32")
     mean=torch.as_tensor(mean_np,device=device); std=torch.as_tensor(std_np,device=device)
     ae=AE_models["AE_Model"](input_width=67);ae.load_state_dict(torch.load(training.AE,map_location="cpu",weights_only=False)["ae"],strict=True);ae.to(device).eval().requires_grad_(False)
@@ -698,7 +700,7 @@ def main():
     for t in (0,1,12,24,40,49):
         acp=float(alpha[t]) if alpha is not None else None
         schedule.append({"training_index":t,"diffusion_timestep":t,"alpha_cumprod":acp,"noise_level_sqrt_one_minus_alpha":(math.sqrt(max(0,1-acp)) if acp is not None else None),"posterior_variance_clipped":float(postvars[t])})
-    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"motion_families":[motion_family(c) for c in captions],"sampling_seed":SEED_BASE+args.replicate,"checkpoint_sha256":EXPECTED,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
+    source_meta={"replicate":args.replicate,"split":args.split,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"lengths":lengths.detach().cpu().tolist(),"captions":captions,"motion_families":[motion_family(c) for c in captions],"sampling_seed":SEED_BASE+args.replicate,"checkpoint":str(checkpoint),"checkpoint_update":checkpoint_update,"checkpoint_sha256":checkpoint_hash,"device":torch.cuda.get_device_name(device),"batch_size":args.batch_size}
     (args.out/f"sources_{args.replicate}.json").write_text(json.dumps(finite_json(source_meta),indent=2)+"\n")
     sanity=verify_math(device,stick_sd)
     (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
@@ -1142,7 +1144,7 @@ def main():
             for row in rows: w.writerow({k:(json.dumps(finite_json(v),separators=(",",":")) if isinstance(v,(dict,list,tuple)) else v) for k,v in row.items()})
     schedule_meta={"timesteps":schedule,"num_timesteps":int(diffusion.num_timesteps),"posterior_variance_clipped":postvars.detach().cpu().tolist(),"stick_speed_sd_m_s":stick_sd,"air_height_mean_m":float(obs.scales()["air_height_mean"].detach()),"air_height_sd_m":float(obs.scales()["air_height_sd"].detach()),"c_pidm":CPIDM,"model_digest_initial":model_digest,"model_digest_final":digest_params(model),"optimizer_group_config":[{k:v for k,v in g.items() if k!="params"} for g in optimizer.param_groups]}
     (args.out/f"schedule_{args.replicate}.json").write_text(json.dumps(finite_json(schedule_meta),indent=2,default=str)+"\n")
-    (args.out/f"complete_{args.replicate}.json").write_text(json.dumps({"replicate":args.replicate,"device":torch.cuda.get_device_name(device),"model_digest_unchanged":model_digest==digest_params(model),"optimizer_state_unchanged":optimizer_matches_snapshot(),"checkpoint":str(CKPT),"checkpoint_sha256":EXPECTED},indent=2)+"\n")
+    (args.out/f"complete_{args.replicate}.json").write_text(json.dumps({"replicate":args.replicate,"device":torch.cuda.get_device_name(device),"model_digest_unchanged":model_digest==digest_params(model),"optimizer_state_unchanged":optimizer_matches_snapshot(),"checkpoint":str(checkpoint),"checkpoint_update":checkpoint_update,"checkpoint_sha256":checkpoint_hash},indent=2)+"\n")
 
 
 if __name__=="__main__": main()
