@@ -66,7 +66,7 @@ def summarize_targets(rows, output):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--server-dir",type=Path,required=True);ap.add_argument("--out",type=Path,required=True);a=ap.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
-    paths=list(a.server_dir.glob("constrained_targets_*.csv"))+list(a.server_dir.glob("heldout_targets_*.csv"))
+    paths=list(a.server_dir.rglob("constrained_targets_*.csv"))+list(a.server_dir.rglob("heldout_targets_*.csv"))
     summarize_targets(read_rows(paths),a.out/"source_clustered_target_summary.csv")
 
 
