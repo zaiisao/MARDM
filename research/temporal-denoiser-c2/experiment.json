@@ -21,5 +21,10 @@
     "objective_replay": "research/temporal-denoiser-c2/results/preflight.json",
     "initial_generation": "research/temporal-denoiser-c2/results/generation_preflight.json",
     "optimizer_mapping": "research/temporal-denoiser-c2/results/optimizer_preflight.json"
+  },
+  "update_2025_raw_checkpoint_sha256": {
+    "A": "a69dea363e48c23c7a82c3b3be23007432fdd41eba9f08e9974e59b144f79c77",
+    "B": "14608c89a3be7ae03f2cad2a39ad3f595225bad84422f0cf44cbdcfc78249ef9",
+    "C": "7f0011654f44e77a85c86c80f5619e15320b493c2f679d22cc153d3bdd063cb7"
   }
 }

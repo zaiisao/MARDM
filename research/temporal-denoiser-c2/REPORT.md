@@ -10,9 +10,9 @@ GPU preflight ran on an NVIDIA RTX A6000 using the MARDM Python environment. The
 
 Raw and EMA initial generation matched the unadapted checkpoint exactly for the fixed early left-lift plan and seed, including decoded motion, world motion, prescribed states, geometry and both posterior readouts. All three adapters received all 18 prescribed-contact calls.
 
-The optimizer preflight mapped all 462 saved parameter slots and all 160 populated moment states exactly. Six newly added adapter parameter tensors began without optimizer state. A disposable one-clip AdamW step was finite, changed only parameters with gradients, and retained `None`-gradient skip behavior. The original checkpoint SHA remained unchanged.
+The optimizer preflight mapped all 462 saved parameter slots and all 160 populated moment states exactly. Newly added adapter parameter tensors began without optimizer state. A disposable one-clip AdamW step was finite, changed only parameters with gradients, and retained `None`-gradient skip behavior. The original checkpoint SHA remained unchanged.
 
-Numerical details are in the three machine-readable JSON files under `results/`. Training has not started yet at this milestone.
+Numerical details are in the three machine-readable JSON files under `results/`. At +25, all three arms have saved complete raw/EMA/optimizer checkpoints outside Git. Checkpoint SHA-256 values are recorded in `experiment.json`; JSONL training curves through +25 are in `results/training_progress_2000_2025.jsonl`. Across all 25 shared updates, batch indices/data, sampled diffusion timesteps, states and geometry, and forward RNG before/after hashes match exactly between A, B and C. The arms are continuing toward +50 and +100.
 
 ## Planned evaluation
 
