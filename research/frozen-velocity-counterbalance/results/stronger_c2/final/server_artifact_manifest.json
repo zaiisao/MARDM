@@ -1,0 +1,212 @@
+{
+  "checkpoint": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+    "bytes": 4696233174,
+    "sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1"
+  },
+  "code_branch": "research/frozen-velocity-counterbalance",
+  "code_commit_at_replay": "379fec936329beef96528d98895c10bd1ed2e536",
+  "raw_server_outputs": [
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/adamw_motion_0.csv",
+      "bytes": 58565656,
+      "sha256": "4cbe4fdd64cca003ef2320af8d14f02e01e4f7062f431c8b398c8f9d20acc8bc"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/adamw_motion_1.csv",
+      "bytes": 59307165,
+      "sha256": "1da7d2e238a3c7b998a32732bb579fc886e3418978e1d80ff5b0aaf1c584c80e"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/adamw_motion_2.csv",
+      "bytes": 58793379,
+      "sha256": "3d452f7892280d4b7c3cffb59b7b12554f26a4719d8d78b53ad52414f8e5b3b0"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/adamw_motion_3.csv",
+      "bytes": 59716712,
+      "sha256": "e1cce5086b7c6be3d373e24d3bb93f4f4cd8872fd7bd87227b5f9c7d763b9219"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/sources_0.json",
+      "bytes": 7124,
+      "sha256": "03829c6f318ad0457d990685a2ea366b0a5631dca14f68a4c092161d38a333cd"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/sources_1.json",
+      "bytes": 6792,
+      "sha256": "09f3daf121a43900220a6c51ff4a61ecae09d4f52bc453809fd3a7bb6dd2ceb4"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/sources_2.json",
+      "bytes": 7258,
+      "sha256": "94014a6c63158582c6d9f22076fa21745b18d66a46925b44673a7f9d4e3d8008"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/sources_3.json",
+      "bytes": 7295,
+      "sha256": "53e3daf02dbf816a47d25220389329af7941885fbd765f3c014474fff2e5b476"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/complete_0.json",
+      "bytes": 310,
+      "sha256": "825790b23f9b15a7d81d2e3d43c10ed291ab5dc6d4a584fde0cd2356b89a099a"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/complete_1.json",
+      "bytes": 310,
+      "sha256": "93645d623b141696d2e9ad586a6d28409c522ff3c5db4237eea884e07861d725"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/complete_2.json",
+      "bytes": 310,
+      "sha256": "3fcd649ea16cd629c645f5fb77587941c3e29475a68d84de0ba25b1bbe91c66a"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/complete_3.json",
+      "bytes": 310,
+      "sha256": "6a5e35f021664803d2dcda5bdda070e94113b75c071e1c944d0fa39585be9347"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/schedule_0.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/schedule_1.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/schedule_2.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/schedule_3.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/gradients_0.csv",
+      "bytes": 6034,
+      "sha256": "a37a0782e009ddd1bcba352a412be40dc4e91c555f0b3b5a4458aa7c8bcfbcf6"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/gradients_1.csv",
+      "bytes": 5994,
+      "sha256": "a4a59b7f299404e2928a740404764cf5d7dde0d6f5da4fdf93d336845ab43f00"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/gradients_2.csv",
+      "bytes": 5995,
+      "sha256": "64d87c9a3a4f773f9bcd8908a80e7c62e394e5fad791000f0b949ba0bae48338"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed/gradients_3.csv",
+      "bytes": 5987,
+      "sha256": "fab54e185ff43f916a81c33a99d6a198ccab9137d613da52b5cdd14c991b2c68"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/adamw_motion_0.csv",
+      "bytes": 351484374,
+      "sha256": "0dbee7c0edc48cb975eb8582eba90e7386b39e9417aefa4a09d3bf1e520357b4"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/adamw_motion_1.csv",
+      "bytes": 355936535,
+      "sha256": "48b97a80bd82edd6da78054c3cf4301382d8b68cbfe33cd9e2c63b487bcd0247"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/adamw_motion_2.csv",
+      "bytes": 352866427,
+      "sha256": "944eef30cba0a96ea9a90ee737e07558fbbd6473f2f60152f3d0b345d8c50e70"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/adamw_motion_3.csv",
+      "bytes": 358399609,
+      "sha256": "0357ab912be690d34a045011aabb03f22d8c71c01b739ce813128962dc25edfd"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/sources_0.json",
+      "bytes": 7124,
+      "sha256": "03829c6f318ad0457d990685a2ea366b0a5631dca14f68a4c092161d38a333cd"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/sources_1.json",
+      "bytes": 6792,
+      "sha256": "09f3daf121a43900220a6c51ff4a61ecae09d4f52bc453809fd3a7bb6dd2ceb4"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/sources_2.json",
+      "bytes": 7258,
+      "sha256": "94014a6c63158582c6d9f22076fa21745b18d66a46925b44673a7f9d4e3d8008"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/sources_3.json",
+      "bytes": 7295,
+      "sha256": "53e3daf02dbf816a47d25220389329af7941885fbd765f3c014474fff2e5b476"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/complete_0.json",
+      "bytes": 310,
+      "sha256": "825790b23f9b15a7d81d2e3d43c10ed291ab5dc6d4a584fde0cd2356b89a099a"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/complete_1.json",
+      "bytes": 310,
+      "sha256": "93645d623b141696d2e9ad586a6d28409c522ff3c5db4237eea884e07861d725"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/complete_2.json",
+      "bytes": 310,
+      "sha256": "3fcd649ea16cd629c645f5fb77587941c3e29475a68d84de0ba25b1bbe91c66a"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/complete_3.json",
+      "bytes": 310,
+      "sha256": "6a5e35f021664803d2dcda5bdda070e94113b75c071e1c944d0fa39585be9347"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/schedule_0.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/schedule_1.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/schedule_2.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/schedule_3.json",
+      "bytes": 3444,
+      "sha256": "9d8116cc8c48c4f6e804b729a319e5f05929b9576343c40de6e3bfb1b5546be5"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/gradients_0.csv",
+      "bytes": 34868,
+      "sha256": "1a7f76bb5eb5eb963064ade277a3a9d5e40b9a5e84b79436eb32b05d0ceae16e"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/gradients_1.csv",
+      "bytes": 34816,
+      "sha256": "0b1fd2d0d65769aa1b51af2fd78aebed5eab26d2a7a6baab173ac93ec7097bd1"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/gradients_2.csv",
+      "bytes": 34847,
+      "sha256": "e1ce4de0a111cf1177cbbb00855d82d4eea0c717184fd10c077364e0da4a2a86"
+    },
+    {
+      "path": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_fixed/gradients_3.csv",
+      "bytes": 34864,
+      "sha256": "0075d2f106319db854515f4567fef8593baca5dc01e9c9314a744b514760f75d"
+    }
+  ],
+  "note": "Hashes cover compressed? adamw_motion CSVs are raw, large replay metrics; source, completion, schedule, and gradient metadata. No model checkpoint is in Git."
+}

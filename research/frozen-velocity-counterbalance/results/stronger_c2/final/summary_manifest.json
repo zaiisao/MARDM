@@ -1,0 +1,26 @@
+{
+  "source_server": "/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "n_train_batches": 3,
+  "n_validation_batches": 1,
+  "saved_model_and_optimizer_restoration_checked": true,
+  "precision_multipliers": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "conditions": [
+    "mixed",
+    "t00",
+    "t01",
+    "t12",
+    "t24",
+    "t40",
+    "t49"
+  ],
+  "source_movement_block_rows": 1468880,
+  "source_level_rows": 30965,
+  "training_source_ids_disjoint": true,
+  "note": "CIs on optimizer/motion summaries use batch-level t intervals (n=3 train); movement summaries bootstrap source-level rows and do not imply independent optimizer replicates."
+}
