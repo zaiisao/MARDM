@@ -1,0 +1,56 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "total_it": 2000,
+  "epoch": 6,
+  "offset": 5440,
+  "optimizer_parameter_count": 462,
+  "optimizer_state_count": 160,
+  "replay_objective_errors": {
+    "reconstruction": 0.0,
+    "height": 0.0,
+    "pitch": 0.0,
+    "velocity": 0.0,
+    "penetration": 0.0,
+    "air_height": 0.0,
+    "C2_increment": 0.0,
+    "total": 0.0,
+    "prediction_hash_equal": true,
+    "shared_gradient_hash_equal": true,
+    "shared_gradient_norm_abs_difference": 0.0,
+    "mixed_timestep_sha256": "f6291b04f16591ecb95e120c6824c5b30b4fb91d17d2a21d57a2631742bbc916",
+    "objective_timestep_sha256": "f6291b04f16591ecb95e120c6824c5b30b4fb91d17d2a21d57a2631742bbc916"
+  },
+  "adapter_checks": {
+    "A": {
+      "parameters": 123681,
+      "zero_residual_max_abs": 0.0,
+      "local_neighbor_response_l2": 0.0,
+      "outside_radius_response_l2": 0.0,
+      "other_group_response_l2": 0.0,
+      "self_response_l2": 0.0001591775071574375,
+      "self_only_finite": true
+    },
+    "B": {
+      "parameters": 121347,
+      "zero_residual_max_abs": 0.0,
+      "local_neighbor_response_l2": 3.2524578273296356e-05,
+      "outside_radius_response_l2": 0.0,
+      "other_group_response_l2": 0.0,
+      "self_response_l2": 2.217748260591179e-05,
+      "self_only_finite": true
+    },
+    "C": {
+      "parameters": 124340,
+      "zero_residual_max_abs": 0.0,
+      "local_neighbor_response_l2": 1.375377360091079e-05,
+      "outside_radius_response_l2": 0.0,
+      "other_group_response_l2": 0.0,
+      "self_response_l2": 2.7285148462397046e-05,
+      "self_only_finite": true
+    }
+  },
+  "elapsed_s": 35.66386556625366,
+  "peak_vram_gib": 10.767126083374023
+}

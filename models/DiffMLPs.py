@@ -30,25 +30,29 @@ class DiffMLPs_DDPM(nn.Module):
             learn_sigma=learn_sigma
         )
 
-    def forward(self, target, z, physical_condition, t=None):
+    def forward(self, target, z, physical_condition, t=None, temporal_coords=None, temporal_length=None):
         if t is None:
             t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
-        model_kwargs = dict(c=z, physical_condition=physical_condition)
+        model_kwargs = dict(c=z, physical_condition=physical_condition,
+                            temporal_coords=temporal_coords, temporal_length=temporal_length)
         terms = self.train_diffusion.training_losses(self.net, target, t, model_kwargs=model_kwargs)
         loss = terms["loss"] * math.log(2.0) * target.shape[-1]
         prediction = terms["pred_xstart"]
         return loss, prediction
 
-    def sample(self, z, temperature=1.0, cfg=1.0, physical_condition=None):
+    def sample(self, z, temperature=1.0, cfg=1.0, physical_condition=None,
+               temporal_coords=None, temporal_length=None):
         device = z.device
         if not cfg == 1.0:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
             noise = torch.cat([noise, noise], dim=0)
-            model_kwargs = dict(c=z, physical_condition=physical_condition, cfg_scale=cfg)
+            model_kwargs = dict(c=z, physical_condition=physical_condition, cfg_scale=cfg,
+                                temporal_coords=temporal_coords, temporal_length=temporal_length)
             sample_fn = self.net.forward_with_cfg
         else:
             noise = torch.randn(z.shape[0], self.in_channels).to(device)
-            model_kwargs = dict(c=z, physical_condition=physical_condition)
+            model_kwargs = dict(c=z, physical_condition=physical_condition,
+                                temporal_coords=temporal_coords, temporal_length=temporal_length)
             sample_fn = self.net.forward
 
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
@@ -251,6 +255,7 @@ class SimpleMLPAdaLN(nn.Module):
 
         self.res_blocks = nn.ModuleList(res_blocks)
         self.final_layer = FinalLayer(model_channels, out_channels)
+        self.temporal_adapter = None
 
         self.initialize_weights()
 
@@ -277,7 +282,7 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.constant_(self.final_layer.linear.weight, 0)
         nn.init.constant_(self.final_layer.linear.bias, 0)
 
-    def forward(self, x, t, c, physical_condition=None):
+    def forward(self, x, t, c, physical_condition=None, temporal_coords=None, temporal_length=None):
         """
         Apply the model to an input batch.
         :param x: an [N x C x ...] Tensor of inputs.
@@ -300,12 +305,17 @@ class SimpleMLPAdaLN(nn.Module):
             for block in self.res_blocks:
                 x = block(x, y)
 
+        if self.temporal_adapter is not None:
+            x = x + self.temporal_adapter(x, temporal_coords, temporal_length)
+
         return self.final_layer(x, y)
 
-    def forward_with_cfg(self, x, t, c, cfg_scale, physical_condition=None):
+    def forward_with_cfg(self, x, t, c, cfg_scale, physical_condition=None,
+                         temporal_coords=None, temporal_length=None):
         half = x[: len(x) // 2]
         combined = torch.cat([half, half], dim=0)
-        model_out = self.forward(combined, t, c, physical_condition)
+        model_out = self.forward(combined, t, c, physical_condition,
+                                 temporal_coords, temporal_length)
         eps, rest = model_out[:, :self.in_channels], model_out[:, self.in_channels:]
         cond_eps, uncond_eps = torch.split(eps, len(eps) // 2, dim=0)
         half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)

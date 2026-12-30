@@ -1,0 +1,13 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "device": "NVIDIA RTX A6000",
+  "saved_parameter_count": 462,
+  "optimizer_parameter_count": 468,
+  "saved_moment_state_count": 160,
+  "old_state_exactly_mapped": true,
+  "adapter_moments_fresh": true,
+  "one_clip_then_shadow_step_finite": true,
+  "old_and_new_parameters_changed": true,
+  "preclip_norm": 47.999996185302734,
+  "none_gradient_semantics": true
+}

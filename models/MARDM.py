@@ -182,11 +182,23 @@ class MARDM(nn.Module):
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         physical_condition = physical_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
+        temporal_coords = None
+        if self.DiffMLPs.net.temporal_adapter is not None:
+            selected = torch.nonzero(mask[:b * l], as_tuple=False).squeeze(1)
+            motion = torch.div(selected, l, rounding_mode="floor")
+            position = selected.remainder(l)
+            base = torch.stack((motion, position), dim=-1)
+            temporal_coords = torch.cat([
+                torch.stack((base[:, 0] + replica * b, base[:, 1]), dim=-1)
+                for replica in range(self.diffmlps_batch_mul)
+            ], dim=0)
         diffusion_timesteps = diffusion_timesteps[mask]
         target = target[mask]
         z = z[mask]
         physical_condition = physical_condition[mask]
-        token_loss, predictions = self.DiffMLPs(target, z, physical_condition, diffusion_timesteps)
+        token_loss, predictions = self.DiffMLPs(
+            target, z, physical_condition, diffusion_timesteps,
+            temporal_coords=temporal_coords, temporal_length=l)
         recon_loss = token_loss.sum() / (b * self.diffmlps_batch_mul)
 
         prediction = latents.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)
@@ -221,12 +233,22 @@ class MARDM(nn.Module):
             mixed_logits = mixed_logits.reshape(b * l, d)
         physical_condition = self.contact_condition(geometry, contact_states, l)
         physical_condition = physical_condition.reshape(latents.shape[0] * l, -1)
+        temporal_coords = None
         if mask is not None:
             physical_condition = physical_condition[mask.reshape(-1)]
+            if self.DiffMLPs.net.temporal_adapter is not None:
+                selected = torch.nonzero(mask.reshape(-1), as_tuple=False).squeeze(1)
+                motion = torch.div(selected, l, rounding_mode="floor")
+                position = selected.remainder(l)
+                temporal_coords = torch.stack((motion, position), dim=-1)
         if do_cfg:
             physical_condition = torch.cat((physical_condition, physical_condition), dim=0)
+            if temporal_coords is not None:
+                temporal_coords = torch.cat((temporal_coords,
+                    torch.stack((temporal_coords[:, 0] + latents.shape[0], temporal_coords[:, 1]), dim=-1)), dim=0)
         output = self.DiffMLPs.sample(
-            mixed_logits, physical_condition=physical_condition, temperature=temperature, cfg=cfg if do_cfg else 1
+            mixed_logits, physical_condition=physical_condition, temperature=temperature,
+            cfg=cfg if do_cfg else 1, temporal_coords=temporal_coords, temporal_length=l
         )
         if do_cfg:
             scaled_logits, _ = output.chunk(2, dim=0)

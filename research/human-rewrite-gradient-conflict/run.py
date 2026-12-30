@@ -1,9 +1,11 @@
 """Matched native PhysMARD training, with isolated RNG streams and milestone audits."""
 import argparse, csv, hashlib, json, os, random, signal, subprocess, time
 from pathlib import Path
+import sys
 import numpy as np
 import torch
 from torch.utils.data._utils.collate import default_collate
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.foot_contact import ContactModel
@@ -12,6 +14,7 @@ from utils.datasets import Text2MotionDataset
 from utils.motion_process import recover_from_ric
 from utils.train_utils import update_ema
 
+ROOT=Path(__file__).resolve().parents[2]
 DATA=Path('/disk4/jaehoon/HumanML3D')
 NORMALIZER=DATA
 AE='/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar'
@@ -114,27 +117,35 @@ def batch_at(ds,indices,random_seed,device):
     h.update(lengths.numpy().tobytes());h.update(json.dumps(captions).encode())
     return captions,motion.float().to(device),lengths.long().to(device),h.hexdigest()
 
-def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=False,diagnose_air_height=False):
+def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=False,diagnose_air_height=False,include_c2=False,fixed_draw=None):
     captions,motion,lens,_=batch;device=motion.device
     seed(random_seed)
     b,f=motion.shape[:2]
     diff=model.DiffMLPs.train_diffusion
-    times=torch.randint(diff.num_timesteps,(model.diffmlps_batch_mul,b),device=device)
+    times=(fixed_draw['times'].to(device) if fixed_draw is not None else
+           torch.randint(diff.num_timesteps,(model.diffmlps_batch_mul,b),device=device))
     with torch.no_grad():
         lat=ae.encode(motion)
         joints=recover_from_ric(motion*std+mean,22)
         sides=torch.arange(2,device=device).repeat(b)
         text=model.encode_text(captions)
-        geom,states=post.sample_posterior(
-            joints[:,:,[7,8]].transpose(1,2).reshape(2*b,f,3),
-            joints[:,:,[10,11]].transpose(1,2).reshape(2*b,f,3),
-            lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
-        geom=geom.reshape(b,12);states=states.reshape(b,2,f)
+        if fixed_draw is None:
+            geom,states=post.sample_posterior(
+                joints[:,:,[7,8]].transpose(1,2).reshape(2*b,f,3),
+                joints[:,:,[10,11]].transpose(1,2).reshape(2*b,f,3),
+                lens.repeat_interleave(2),sides,text.repeat_interleave(2,0))
+            geom=geom.reshape(b,12);states=states.reshape(b,2,f)
+        else:
+            geom=fixed_draw['geometry'].to(device);states=fixed_draw['states'].to(device)
+    if fixed_draw is not None and 'forward_seed' in fixed_draw:
+        seed(int(fixed_draw['forward_seed']))
     trace=dict(states_sha256=hashlib.sha256(states.cpu().numpy().tobytes()).hexdigest(),
                geometry_sha256=hashlib.sha256(geom.cpu().numpy().tobytes()).hexdigest(),
                forward_rng_before=rng_digest(device))
     recon,pred=model.forward_loss(lat,captions,lens//ae.temporal_stride,geom,states,times,cond_vector=text)
     trace['forward_rng_after']=rng_digest(device)
+    if fixed_draw is not None:
+        trace['prediction_sha256']=hashlib.sha256(pred.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
     r,_,l,d=pred.shape
     decoded=ae.decode(pred.reshape(r*b,l,d).transpose(1,2))
     variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,device=device,dtype=torch.float32))
@@ -150,17 +161,40 @@ def objective(model,ae,post,batch,mean,std,c,random_seed,include_air_height=Fals
                 lengths=lens.detach().cpu(),geometry=geom.detach().cpu(),states=states.detach().cpu()),
                 FAILURE_CAPTURE_DIR/'failure_forward_tensors.pt')
         raise
+    if include_c2:
+        sys.path.insert(0,str(ROOT/'research/frozen-velocity-counterbalance'))
+        import run_replay as replay
+        rep_states=states.repeat(r,1,1);rep_geom=geom.repeat(r,1);rep_lengths=lens.repeat(r)
+        pred_points=replay.support_points_from_world(
+            replay.build_world_motion(decoded,rep_lengths,mean,std),rep_lengths,rep_geom)
+        pred_velocity=replay.selected_velocity(pred_points,rep_states)
+        reference_world=replay.build_world_motion(motion,lens,mean,std)
+        reference_points=replay.support_points_from_world(reference_world,lens,geom)
+        reference_velocity=replay.selected_velocity(reference_points,states)
+        frames=states.shape[-1]
+        x=pred_velocity.reshape(r,b,2,frames-1,2)
+        y=reference_velocity[None].expand(r,-1,-1,-1,-1)
+        blocks=replay.candidate_blocks(
+            x.reshape(r*b,2,frames-1,2),y.reshape(r*b,2,frames-1,2),
+            rep_states.reshape(r*b,2,frames),rep_lengths)
+        variance=torch.exp(torch.as_tensor(diff.posterior_log_variance_clipped,
+            device=device,dtype=torch.float32))
+        tau=float(post.observation_likelihood.scales()['stick_speed_sd'].detach()) * \
+            torch.sqrt(variance[times.reshape(-1)]/c)
+        terms['C2']=replay.amplitude_component(
+            blocks,tau,float(r*b),1.0,lambda state:state==0 or state in (2,4,6))
     return recon,terms,times,trace
 
-def grad_audit(model,ae,post,ds,mean,std,c,step,device):
+def grad_audit(model,ae,post,ds,mean,std,c,step,device,include_c2=False):
     params=[p for p in model.parameters() if p.requires_grad]
     rows=[]
     # Four fixed validation batches, mixed native timesteps and matched noise across runs.
     for j in range(4):
         ix=np.random.default_rng(8500+j).choice(len(ds),8,replace=False)
         batch=batch_at(ds,ix,9000+j,device)
-        recon,terms,times,_=objective(model,ae,post,batch,mean,std,c,19000+j)
-        phys=sum(terms.values())
+        recon,terms,times,_=objective(model,ae,post,batch,mean,std,c,19000+j,
+                                     include_air_height=True,include_c2=include_c2)
+        phys=sum(v for k,v in terms.items() if k!='C2') + terms.get('C2',recon.new_zeros(()))
         rg=torch.autograd.grad(recon,params,retain_graph=True,allow_unused=True)
         pg=torch.autograd.grad(phys,params,allow_unused=True)
         rr=pp=dot=0.
@@ -245,11 +279,17 @@ def main():
     ap.add_argument('--end-step',type=int,default=2100)
     ap.add_argument('--include-air-height',action='store_true')
     ap.add_argument('--skip-resume-eval',action='store_true')
+    ap.add_argument('--temporal-adapter',choices=('A','B','C'))
+    ap.add_argument('--include-c2',action='store_true')
+    ap.add_argument('--skip-milestone-evaluation',action='store_true')
     a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     if not a.resume or a.init_checkpoint:
         raise ValueError('this controlled continuation requires --resume and forbids --init-checkpoint')
     if a.c!=0.0003890523122530724 or a.batch_size!=64 or a.end_step!=2100:
         raise ValueError('the matched experiment requires c_PIDM=0.0003890523122530724, batch_size=64, and end_step=2100')
+    if bool(a.temporal_adapter)!=bool(a.include_c2) or (a.temporal_adapter and not a.include_air_height):
+        raise ValueError('temporal-denoiser runs require the native C2 increment and AIR-height term')
+    checkpoint_steps=(2010,2025,2050,2100) if a.temporal_adapter else STEPS
     global FAILURE_CAPTURE_DIR
     FAILURE_CAPTURE_DIR=a.out
     if a.init_checkpoint and a.resume:raise ValueError('--init-checkpoint and --resume are mutually exclusive')
@@ -272,8 +312,24 @@ def main():
         temporal_stride=ae.temporal_stride,contact_model=post).to(device)
     init_info=initialize_from_ema(model,a.init_checkpoint) if a.init_checkpoint else None
     import copy
+    if a.temporal_adapter:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'temporal-denoiser-c2'))
+        from temporal_adapter import make_adapter
+        cpu_rng=torch.get_rng_state()
+        try:
+            torch.manual_seed(791903)
+            model.DiffMLPs.net.temporal_adapter=make_adapter(
+                a.temporal_adapter,model.DiffMLPs.net.model_channels).to(device)
+        finally:
+            torch.set_rng_state(cpu_rng)
     ema=copy.deepcopy(model).eval().requires_grad_(False)
-    opt=torch.optim.AdamW(model.parameters(),lr=2e-5,betas=(.9,.99),weight_decay=0.)
+    if a.temporal_adapter:
+        adapter_ids={id(p) for p in model.DiffMLPs.net.temporal_adapter.parameters()}
+        optimizer_params=[p for p in model.parameters() if id(p) not in adapter_ids]
+        optimizer_params.extend(model.DiffMLPs.net.temporal_adapter.parameters())
+    else:
+        optimizer_params=list(model.parameters())
+    opt=torch.optim.AdamW(optimizer_params,lr=2e-5,betas=(.9,.99),weight_decay=0.)
     sched=torch.optim.lr_scheduler.MultiStepLR(opt,milestones=[50000],gamma=.1)
     init_hash=digest_state(model)
     source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=Path(__file__).resolve().parents[2],text=True).strip()
@@ -284,8 +340,12 @@ def main():
         ae_sha256=sha256_file(AE),posterior_sha256=sha256_file(POST),prior_sha256=sha256_file(PRIOR),
         normalizer=str(NORMALIZER),mean_sha256=sha256_file(NORMALIZER/'Mean.npy'),
         std_sha256=sha256_file(NORMALIZER/'Std.npy'),initialization=init_info,
-        prior=PRIOR,device=str(device),steps=a.end_step,checkpoint_steps=STEPS,
+        prior=PRIOR,device=str(device),steps=a.end_step,checkpoint_steps=checkpoint_steps,
         include_air_height=bool(a.include_air_height),
+        include_c2=bool(a.include_c2),temporal_adapter=a.temporal_adapter,
+        train_split_sha256=sha256_file(DATA/'train.txt'),val_split_sha256=sha256_file(DATA/'val.txt'),
+        adapter_parameters=(sum(p.numel() for p in model.DiffMLPs.net.temporal_adapter.parameters())
+                            if a.temporal_adapter else 0),
         control_diagnostic_c=.0001,training_rng='per-step data and forward seeds; native losses',
         source_commit=source_commit)
     if not (a.resume and (a.out/'config.json').exists()):write_json(a.out/'config.json',config)
@@ -293,19 +353,48 @@ def main():
     if a.resume:
         if sha256_file(a.resume)!='0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1':
             raise RuntimeError('resume checkpoint SHA-256 does not match the prescribed update-2000 P checkpoint')
-        ck=torch.load(a.resume,map_location='cpu',weights_only=False)
+        ck=torch.load(str(a.resume),map_location='cpu',weights_only=False,mmap=True)
         if int(ck['total_it'])!=2000 or int(ck['epoch'])!=6 or int(ck['offset'])!=5440:
             raise RuntimeError(f'unexpected resume position: {ck["total_it"]}/{ck["epoch"]}/{ck["offset"]}')
         for module,key in ((model,'mardm'),(ema,'ema_mardm')):
             missing,unexpected=module.load_state_dict(ck[key],strict=False)
-            assert not unexpected and all(n.startswith('clip_model.') for n in missing)
-        opt.load_state_dict(ck['opt_mardm']);sched.load_state_dict(ck['scheduler'])
+            allowed_missing=('clip_model.','DiffMLPs.net.temporal_adapter.') if a.temporal_adapter else ('clip_model.',)
+            assert not unexpected and all(n.startswith(allowed_missing) for n in missing)
+        if a.temporal_adapter:
+            saved_opt=copy.deepcopy(ck['opt_mardm'])
+            current=optimizer_params
+            saved_ids=saved_opt['param_groups'][0]['params']
+            if len(current)<len(saved_ids) or any(len(g['params'])!=len(saved_ids) for g in saved_opt['param_groups']):
+                raise RuntimeError('saved optimizer/model parameter ordering mismatch')
+            next_id=max(saved_ids,default=-1)+1
+            cursor=len(saved_ids)
+            for group in saved_opt['param_groups']:
+                extra=len(current)-len(group['params'])
+                group['params'].extend(range(next_id,next_id+extra));next_id+=extra
+            opt.load_state_dict(saved_opt)
+            if any(p in opt.state for p in current[cursor:]):
+                raise RuntimeError('new adapter parameters unexpectedly received old optimizer moments')
+            config['optimizer_old_parameter_count']=cursor
+            config['optimizer_new_parameter_count']=len(current)-cursor
+            config['optimizer_moment_state_count']=len(ck['opt_mardm']['state'])
+        else:
+            opt.load_state_dict(ck['opt_mardm'])
+        sched.load_state_dict(ck['scheduler'])
         if 'rng_python' in ck:
             random.setstate(ck['rng_python']);np.random.set_state(ck['rng_numpy'])
             torch.set_rng_state(ck['rng_torch']);torch.cuda.set_rng_state_all(ck['rng_cuda'])
         start=ck['total_it'];epoch=ck['epoch'];offset=ck['offset']
         order=np.random.default_rng(3407+epoch-1).permutation(len(train))
         del ck
+        if a.temporal_adapter:
+            init_path=a.out/'initialization.json'
+            write_json(init_path,dict(arm=a.temporal_adapter,checkpoint_sha256=sha256_file(a.resume),
+                total_it=start,epoch=epoch,offset=offset,adapter_parameters=sum(
+                    p.numel() for p in model.DiffMLPs.net.temporal_adapter.parameters()),
+                adapter_state_sha256=digest_state(model.DiffMLPs.net.temporal_adapter),
+                optimizer_parameter_count=sum(len(g['params']) for g in opt.param_groups),
+                optimizer_new_state_empty=all(p not in opt.state for p in model.DiffMLPs.net.temporal_adapter.parameters())))
+        write_json(a.out/'config.json',config)
         model.eval()
         if not a.skip_resume_eval and not (a.out/f'metrics_{start:04d}.json').exists():
             samples=generate(model,ae,prior,mean,std,start,device,a.out)
@@ -350,7 +439,7 @@ def main():
         opt.zero_grad(set_to_none=True)
         try:
             recon,terms,times,trace=objective(model,ae,post,batch,mean,std,a.c,200000+step,
-                include_air_height=a.include_air_height,diagnose_air_height=True)
+                include_air_height=a.include_air_height,diagnose_air_height=True,include_c2=a.include_c2)
         except Exception as exc:
             finite=[n for n,p in model.named_parameters() if not bool(torch.isfinite(p).all())]
             fail_ckpt=a.out/f'failure_before_update_{step:04d}.pt'
@@ -363,8 +452,10 @@ def main():
                 timestep_values_if_available='captured in failure_forward_tensors.pt',
                 nonfinite_parameter_names=finite,recovery_checkpoint=str(fail_ckpt)))
             raise
-        phys=sum(v for k,v in terms.items() if k!='air_height' or a.include_air_height)
-        loss=recon+phys if a.c else recon
+        phys_base=sum(v for k,v in terms.items() if k!='C2' and (k!='air_height' or a.include_air_height))
+        c2_increment=terms.get('C2',recon.new_zeros(()))
+        phys=phys_base+c2_increment
+        loss=(recon+phys_base)+c2_increment if a.c else recon
         if not torch.isfinite(loss):raise RuntimeError(f'nonfinite loss at {step}')
         loss.backward()
         bad_gradients=finite_gradient_summary(model) if step>=470 else []
@@ -392,15 +483,16 @@ def main():
             air_height=float(terms['air_height'].detach()),include_air_height=bool(a.include_air_height),
             elapsed=time.time()-t0))+'\n')
         if step%50==0:print(f'c={a.c} step={step} elapsed={time.time()-t0:.1f}',flush=True)
-        if step in STEPS:
+        if step in checkpoint_steps:
             torch.save(dict(mardm=compact_state(model),ema_mardm=compact_state(ema),
                 opt_mardm=opt.state_dict(),scheduler=sched.state_dict(),total_it=step,
                 epoch=epoch,offset=offset,rng_python=random.getstate(),rng_numpy=np.random.get_state(),
                 rng_torch=torch.get_rng_state(),rng_cuda=torch.cuda.get_rng_state_all()),a.out/f'step_{step:04d}.pt')
-            model.eval()
-            audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device)
-            write_json(a.out/f'grad_{step:04d}.json',audits)
-            samples=generate(model,ae,prior,mean,std,step,device,a.out)
-            write_json(a.out/f'metrics_{step:04d}.json',samples)
-            print(f'completed checkpoint and evaluation {step}',flush=True)
+            if not a.skip_milestone_evaluation:
+                model.eval()
+                audits=grad_audit(model,ae,post,val,mean,std,a.c,step,device,a.include_c2)
+                write_json(a.out/f'grad_{step:04d}.json',audits)
+                samples=generate(model,ae,prior,mean,std,step,device,a.out)
+                write_json(a.out/f'metrics_{step:04d}.json',samples)
+            print(f'completed checkpoint {step}',flush=True)
 if __name__=='__main__':main()

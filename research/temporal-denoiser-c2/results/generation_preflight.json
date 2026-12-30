@@ -1,0 +1,194 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "plan": "02_lift_left_early",
+  "seed": 2026122901,
+  "initial_generation_exact": true,
+  "results": {
+    "raw": {
+      "A": {
+        "comparisons": {
+          "native": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "world": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "states": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "geometry": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_learned": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_uniform": {
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "prescribed_contact_calls": 18,
+        "adapter_parameters": 123681
+      },
+      "B": {
+        "comparisons": {
+          "native": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "world": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "states": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "geometry": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_learned": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_uniform": {
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "prescribed_contact_calls": 18,
+        "adapter_parameters": 121347
+      },
+      "C": {
+        "comparisons": {
+          "native": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "world": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "states": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "geometry": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_learned": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_uniform": {
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "prescribed_contact_calls": 18,
+        "adapter_parameters": 124340
+      }
+    },
+    "ema": {
+      "A": {
+        "comparisons": {
+          "native": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "world": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "states": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "geometry": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_learned": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_uniform": {
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "prescribed_contact_calls": 18,
+        "adapter_parameters": 123681
+      },
+      "B": {
+        "comparisons": {
+          "native": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "world": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "states": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "geometry": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_learned": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_uniform": {
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "prescribed_contact_calls": 18,
+        "adapter_parameters": 121347
+      },
+      "C": {
+        "comparisons": {
+          "native": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "world": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "states": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "geometry": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_learned": {
+            "max_abs": 0.0,
+            "equal": true
+          },
+          "posterior_uniform": {
+            "max_abs": 0.0,
+            "equal": true
+          }
+        },
+        "prescribed_contact_calls": 18,
+        "adapter_parameters": 124340
+      }
+    }
+  },
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "evaluation_protocol": "18 MAR passes, CFG 1, temperature 1, prescribed states"
+}

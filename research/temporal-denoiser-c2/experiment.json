@@ -1,0 +1,25 @@
+{
+  "name": "matched-temporal-denoiser-c2",
+  "branch": "research/temporal-denoiser-c2",
+  "base_commit": "032fc007cb25a6adaf7332b2cddc42ec1d3d8305",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "start": {"total_it": 2000, "epoch": 6, "offset": 5440},
+  "end_total_it": 2100,
+  "c_pidm": 0.0003890523122530724,
+  "c2_precision": 1.0,
+  "objective": "existing reconstruction + physical NLL components (including AIR height) + existing C2 amplitude increment",
+  "arms": {
+    "A": {"mechanism": "pointwise residual MLP", "adapter_parameters": 123681},
+    "B": {"mechanism": "masked temporal convolution, offsets -2..+2", "adapter_parameters": 121347},
+    "C": {"mechanism": "masked local self-attention, offsets -2..+2, learned relative bias", "adapter_parameters": 124340}
+  },
+  "milestones": [2000, 2010, 2025, 2050, 2100],
+  "gpu_environment": "4 x NVIDIA RTX A6000, PyTorch 2.2.0, CUDA available",
+  "training_output_root": "/disk2/janine/mardm_temporal_denoiser_c2",
+  "preflight": {
+    "objective_replay": "research/temporal-denoiser-c2/results/preflight.json",
+    "initial_generation": "research/temporal-denoiser-c2/results/generation_preflight.json",
+    "optimizer_mapping": "research/temporal-denoiser-c2/results/optimizer_preflight.json"
+  }
+}
