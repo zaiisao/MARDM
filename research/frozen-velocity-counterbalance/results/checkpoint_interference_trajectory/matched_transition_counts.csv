@@ -1,0 +1,5 @@
+arm,from_update,to_update,split,family,matched_targets,underpredicted->underpredicted,error_higher,overpredicted->overpredicted,error_lower,overpredicted->underpredicted,underpredicted->overpredicted
+mature_reconstruction,0,5000,train,AIR,256,176,176,43,80,22,15
+mature_reconstruction,0,5000,train,SLIDE,208,51,125,124,83,10,23
+mature_reconstruction,0,5000,val,AIR,73,49,50,12,23,5,7
+mature_reconstruction,0,5000,val,SLIDE,66,21,37,29,29,5,11
