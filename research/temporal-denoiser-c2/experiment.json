@@ -26,5 +26,17 @@
     "A": "a69dea363e48c23c7a82c3b3be23007432fdd41eba9f08e9974e59b144f79c77",
     "B": "14608c89a3be7ae03f2cad2a39ad3f595225bad84422f0cf44cbdcfc78249ef9",
     "C": "7f0011654f44e77a85c86c80f5619e15320b493c2f679d22cc153d3bdd063cb7"
+  },
+  "update_2100_raw_checkpoint_sha256": {
+    "A": "cb3a46ba787e8f88ef8e369e735a8a940565768380ac016d678dfa85853adec7",
+    "B": "fd032c4fd05d6beed1abfe0ff2267b3cad5d4b873d038c4a3d09919fbdbfaee1",
+    "C": "65d363675ac61c755989071bfae7d34fdadaa6f70977738a4a6b9d71656c2005"
+  },
+  "training_completion": {
+    "updates_per_arm": 100,
+    "all_objectives_finite": true,
+    "matched_stochastic_stream_hash_mismatches": 0,
+    "global_clip_activated_updates": {"A": 100, "B": 100, "C": 100},
+    "elapsed_s": {"A": 573.249, "B": 621.361, "C": 601.134}
   }
 }
