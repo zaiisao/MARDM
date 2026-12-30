@@ -1,0 +1,89 @@
+{
+  "checkpoint": {
+    "path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+    "sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+    "total_it": 2000,
+    "epoch": 6,
+    "offset": 5440
+  },
+  "device": "NVIDIA RTX A6000",
+  "batch_sha256": "5a8e2cec7af6aec9a82456c1559debf8d08079584b9044d2f9dbd157e600ecb5",
+  "batch_size": 64,
+  "temporal_stride": 4,
+  "velocity_dim": 16,
+  "velocity_scale_m_s": 1.0,
+  "edge_to_frame": "C2 edge (t-1,t) is stored at destination frame t; frame 0 and padding are zero; destination-state support point is used on transitions.",
+  "support_alignment_max_abs_error_m_s": 0.0,
+  "padding_zero": true,
+  "first_frame_zero": true,
+  "base_prediction_sha256": "db1ad945e9318c6aa721ca81139401c2da1374bd6c3fa032e72bec8e643c18d7",
+  "arms": {
+    "A": {
+      "reconstruction": -20343.67578125,
+      "components": {
+        "height": -112.57107543945312,
+        "pitch": 201.98739624023438,
+        "velocity": 9.51205825805664,
+        "penetration": -141.40689086914062,
+        "air_height": 41.37953567504883,
+        "C2": 14.727279663085938
+      },
+      "prediction_sha256": "db1ad945e9318c6aa721ca81139401c2da1374bd6c3fa032e72bec8e643c18d7",
+      "states_sha256": "4654d20295688872339ed80741f14cc1333e55a6ccf1f988df2c8f489b9ba47d",
+      "geometry_sha256": "051bc4efb5997acfe1ae0d4aa688383bdbe2e798abb127d187aef39be4dc3582",
+      "velocity_condition_sha256": "ba0ee4b797b99449ebc7396d09562a0f64ec8795eabf62376fe36e289fb0f3c8"
+    },
+    "B": {
+      "reconstruction": -20343.67578125,
+      "components": {
+        "height": -112.57107543945312,
+        "pitch": 201.98739624023438,
+        "velocity": 9.51205825805664,
+        "penetration": -141.40689086914062,
+        "air_height": 41.37953567504883,
+        "C2": 14.727279663085938
+      },
+      "prediction_sha256": "db1ad945e9318c6aa721ca81139401c2da1374bd6c3fa032e72bec8e643c18d7",
+      "states_sha256": "4654d20295688872339ed80741f14cc1333e55a6ccf1f988df2c8f489b9ba47d",
+      "geometry_sha256": "051bc4efb5997acfe1ae0d4aa688383bdbe2e798abb127d187aef39be4dc3582",
+      "velocity_condition_sha256": "c7e976186fed3d540d8e88e75f004a6eefbf25573f6d7782ab578d058f7d7c12"
+    },
+    "C": {
+      "reconstruction": -20343.67578125,
+      "components": {
+        "height": -112.57107543945312,
+        "pitch": 201.98739624023438,
+        "velocity": 9.51205825805664,
+        "penetration": -141.40689086914062,
+        "air_height": 41.37953567504883,
+        "C2": 14.727279663085938
+      },
+      "prediction_sha256": "db1ad945e9318c6aa721ca81139401c2da1374bd6c3fa032e72bec8e643c18d7",
+      "states_sha256": "4654d20295688872339ed80741f14cc1333e55a6ccf1f988df2c8f489b9ba47d",
+      "geometry_sha256": "051bc4efb5997acfe1ae0d4aa688383bdbe2e798abb127d187aef39be4dc3582",
+      "velocity_condition_sha256": "febe692e56862d52d1ff6ebf03aaffcf7d44ba4b3868a31c4015fc3684a98103"
+    }
+  },
+  "gradient_checks": {
+    "A": {
+      "finite": true,
+      "norm": 0.0,
+      "max_abs": 0.0
+    },
+    "B": {
+      "finite": true,
+      "norm": 348.2822265625,
+      "max_abs": 32.925167083740234,
+      "physical_generator_gradient_norm": 105.045654296875
+    },
+    "C": {
+      "finite": true,
+      "norm": 327.2535095214844,
+      "max_abs": 37.53526306152344
+    }
+  },
+  "optimizer_shared_parameter_count": 462,
+  "restored_optimizer_state_tensors": 160,
+  "new_projection_state": "fresh/empty",
+  "passed": true
+}

@@ -19,7 +19,7 @@ class MARDM(nn.Module):
                  latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, cond_drop_prob=0.1,
-                 clip_version='ViT-B/32', **kargs):
+                 clip_version='ViT-B/32', velocity_conditioning=False, **kargs):
         super(MARDM, self).__init__()
 
         self.ae_dim = ae_dim
@@ -73,7 +73,8 @@ class MARDM(nn.Module):
         # DiffMLPs
         print('Loading DiffMLPs...')
         self.DiffMLPs = DiffMLPs_models['DDPM-XL'](
-            target_channels=self.ae_dim, z_channels=self.latent_dim, physical_dim=self.physical_dim
+            target_channels=self.ae_dim, z_channels=self.latent_dim, physical_dim=self.physical_dim,
+            velocity_dim=self.temporal_stride * 4 if velocity_conditioning else None
         )
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
@@ -132,7 +133,8 @@ class MARDM(nn.Module):
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
 
-    def forward_loss(self, latents, y, m_lens, geometry, contact_states, diffusion_timesteps, cond_vector=None):
+    def forward_loss(self, latents, y, m_lens, geometry, contact_states, diffusion_timesteps,
+                     cond_vector=None, velocity_condition=None):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -175,18 +177,29 @@ class MARDM(nn.Module):
 
         z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
         physical_condition = self.contact_condition(geometry, contact_states, l)
+        if velocity_condition is not None:
+            expected = self.DiffMLPs.net.velocity_embed.in_features
+            if velocity_condition.shape != (b, l, expected):
+                raise ValueError(f"velocity condition must have shape {(b, l, expected)}")
+            velocity_condition = torch.where(non_pad_mask.unsqueeze(-1), velocity_condition,
+                                             torch.zeros_like(velocity_condition)).detach()
         diffusion_timesteps = diffusion_timesteps.unsqueeze(-1).expand(-1, -1, l).reshape(-1)
         if not mask.any():
             raise ValueError("each training batch must contain a valid masked token")
         target = target.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         physical_condition = physical_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
+        if velocity_condition is not None:
+            velocity_condition = velocity_condition.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
         diffusion_timesteps = diffusion_timesteps[mask]
         target = target[mask]
         z = z[mask]
         physical_condition = physical_condition[mask]
-        token_loss, predictions = self.DiffMLPs(target, z, physical_condition, diffusion_timesteps)
+        if velocity_condition is not None:
+            velocity_condition = velocity_condition[mask]
+        token_loss, predictions = self.DiffMLPs(target, z, physical_condition, diffusion_timesteps,
+                                                velocity_condition=velocity_condition)
         recon_loss = token_loss.sum() / (b * self.diffmlps_batch_mul)
 
         prediction = latents.reshape(b * l, d).repeat(self.diffmlps_batch_mul, 1)

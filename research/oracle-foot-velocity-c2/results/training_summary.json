@@ -1,0 +1,50 @@
+{
+  "A": {
+    "updates": 10,
+    "global_first": 2001,
+    "global_last": 2010,
+    "final_elapsed_s": 56.82641267776489,
+    "final_preclip_grad_norm": 35312.26953125,
+    "final_clip_multiplier": 2.8318768894619997e-05,
+    "final_total_objective": -12608.837890625,
+    "final_C2": 9.54845142364502,
+    "final_AIR_height": 71.48724365234375,
+    "step2010_checkpoint": "/disk2/janine/mardm_oracle_foot_velocity_c2/A/step_2010.pt",
+    "checkpoint_sha256": "1fbd4beec3a06552d08baa9fdf814c2ee965f90d303dfab61fdb80b2d12cd93d",
+    "velocity_projection_parameter_count": 28672,
+    "raw_projection_norm": 0.0,
+    "ema_projection_norm": 0.0
+  },
+  "B": {
+    "updates": 10,
+    "global_first": 2001,
+    "global_last": 2010,
+    "final_elapsed_s": 58.63172769546509,
+    "final_preclip_grad_norm": 35348.70703125,
+    "final_clip_multiplier": 2.828957786535023e-05,
+    "final_total_objective": -12608.6513671875,
+    "final_C2": 9.546708106994629,
+    "final_AIR_height": 71.48837280273438,
+    "step2010_checkpoint": "/disk2/janine/mardm_oracle_foot_velocity_c2/B/step_2010.pt",
+    "checkpoint_sha256": "28054fb33c637c88e3ab9a743d23a2ad9d1754662f638ab7890df3c95f254b3d",
+    "velocity_projection_parameter_count": 28672,
+    "raw_projection_norm": 0.12763237953186035,
+    "ema_projection_norm": 0.0008622958557680249
+  },
+  "C": {
+    "updates": 10,
+    "global_first": 2001,
+    "global_last": 2010,
+    "final_elapsed_s": 58.88918852806091,
+    "final_preclip_grad_norm": 35316.171875,
+    "final_clip_multiplier": 2.83156397454247e-05,
+    "final_total_objective": -12608.197265625,
+    "final_C2": 9.55141544342041,
+    "final_AIR_height": 71.4869613647461,
+    "step2010_checkpoint": "/disk2/janine/mardm_oracle_foot_velocity_c2/C/step_2010.pt",
+    "checkpoint_sha256": "ef7b689eacdd26933a3a2f1d53ec7da8271e99a2d02f95e13ad7f1a173668fd1",
+    "velocity_projection_parameter_count": 28672,
+    "raw_projection_norm": 0.1262662708759308,
+    "ema_projection_norm": 0.0008585405885241926
+  }
+}

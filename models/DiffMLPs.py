@@ -9,7 +9,7 @@ from diffusions.transport import create_transport, Sampler
 #                                     DiffMLPs                                  #
 #################################################################################
 class DiffMLPs_DDPM(nn.Module):
-    def __init__(self, target_channels, z_channels, physical_dim, depth, width, num_sampling_steps, learn_sigma=False):
+    def __init__(self, target_channels, z_channels, physical_dim, depth, width, num_sampling_steps, learn_sigma=False, velocity_dim=None):
         super(DiffMLPs_DDPM, self).__init__()
         self.in_channels = target_channels
         self.net = SimpleMLPAdaLN(
@@ -19,6 +19,7 @@ class DiffMLPs_DDPM(nn.Module):
             z_channels=z_channels,
             num_res_blocks=depth,
             physical_dim=physical_dim,
+            velocity_dim=velocity_dim,
         )
 
         self.train_diffusion = create_diffusion(
@@ -30,10 +31,11 @@ class DiffMLPs_DDPM(nn.Module):
             learn_sigma=learn_sigma
         )
 
-    def forward(self, target, z, physical_condition, t=None):
+    def forward(self, target, z, physical_condition, t=None, velocity_condition=None):
         if t is None:
             t = torch.randint(0, self.train_diffusion.num_timesteps, (target.shape[0],), device=target.device)
-        model_kwargs = dict(c=z, physical_condition=physical_condition)
+        model_kwargs = dict(c=z, physical_condition=physical_condition,
+                            velocity_condition=velocity_condition)
         terms = self.train_diffusion.training_losses(self.net, target, t, model_kwargs=model_kwargs)
         loss = terms["loss"] * math.log(2.0) * target.shape[-1]
         prediction = terms["pred_xstart"]
@@ -225,6 +227,7 @@ class SimpleMLPAdaLN(nn.Module):
         z_channels,
         num_res_blocks,
         physical_dim=None,
+        velocity_dim=None,
         grad_checkpointing=False
     ):
         super().__init__()
@@ -240,6 +243,9 @@ class SimpleMLPAdaLN(nn.Module):
         self.physical_embed = (
             nn.Linear(physical_dim, model_channels, bias=False) if physical_dim is not None else None
         )
+        self.velocity_embed = (
+            nn.Linear(velocity_dim, model_channels, bias=False) if velocity_dim is not None else None
+        )
 
         self.input_proj = nn.Linear(in_channels, model_channels)
 
@@ -253,6 +259,8 @@ class SimpleMLPAdaLN(nn.Module):
         self.final_layer = FinalLayer(model_channels, out_channels)
 
         self.initialize_weights()
+        if self.velocity_embed is not None:
+            nn.init.zeros_(self.velocity_embed.weight)
 
     def initialize_weights(self):
         def _basic_init(module):
@@ -277,7 +285,7 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.constant_(self.final_layer.linear.weight, 0)
         nn.init.constant_(self.final_layer.linear.bias, 0)
 
-    def forward(self, x, t, c, physical_condition=None):
+    def forward(self, x, t, c, physical_condition=None, velocity_condition=None):
         """
         Apply the model to an input batch.
         :param x: an [N x C x ...] Tensor of inputs.
@@ -290,6 +298,10 @@ class SimpleMLPAdaLN(nn.Module):
         c = self.cond_embed(c)
         if physical_condition is not None:
             c = c + self.physical_embed(physical_condition)
+        if velocity_condition is not None:
+            if self.velocity_embed is None or velocity_condition.shape[-1] != self.velocity_embed.in_features:
+                raise ValueError("velocity condition dimension does not match the initialized projection")
+            c = c + self.velocity_embed(velocity_condition)
 
         y = t + c
 

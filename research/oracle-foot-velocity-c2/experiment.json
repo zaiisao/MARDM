@@ -1,0 +1,14 @@
+{
+  "branch": "research/oracle-foot-velocity-c2",
+  "base_commit": "e383b8871c1f802fe90d231dc9b823d38b661bad",
+  "checkpoint": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "position": {"total_it": 2000, "epoch": 6, "offset": 5440},
+  "arms": {"A": "zero oracle velocity", "B": "correct aligned recorded support velocity", "C": "frame-wise shuffled velocity, shared per-frame permutation across features"},
+  "velocity_features": ["left_vx", "left_vz", "right_vx", "right_vz"],
+  "velocity_scale_m_s": 1.0,
+  "frames_per_token": 4,
+  "objective": "existing B + native C2; c_PIDM=0.0003890523122530724; nominal C2 precision 1x",
+  "continuation": {"updates": 10, "global_range": [2000, 2010], "shared_lr": 0.00002, "new_projection_lr": 0.0002, "betas": [0.9, 0.99], "weight_decay": 0.0, "clip_norm": 1.0, "ema_decay": 0.999},
+  "matched_streams": "same update-indexed seeds, training examples/order, posterior sampling, diffusion draws, masks, timesteps, and geometry across arms; shuffle uses isolated CPU generator"
+}
