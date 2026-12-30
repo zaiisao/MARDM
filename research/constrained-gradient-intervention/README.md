@@ -26,8 +26,8 @@ training-built bundle to the independent validation draw with:
   --out /disk2/janine/mardm_constrained_gradient_intervention/heldout_r0
 ```
 
-The projected subset is explicitly restricted to the last two DiffMLP residual
-blocks and output layer. Per-target grouped constraints include the fixed
+The projected subset is explicitly restricted to the DiffMLP final output
+layer. Per-target grouped constraints include the fixed
 gradient contribution from all other parameters. The native velocity blocks
 remain the finite-motion evaluation units. The subset and grouping do not
 constitute a full-generator, individual-block projection.

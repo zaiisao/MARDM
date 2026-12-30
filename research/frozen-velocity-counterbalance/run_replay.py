@@ -1000,7 +1000,7 @@ def main():
             dbase_norm=tuple_norm_cpu(d_base); dfull_norm=tuple_norm_cpu(d_full); dc2_norm=tuple_norm_cpu(d_c2)
             scale_base=(dbase_norm/dfull_norm) if dfull_norm>0 else 0.0
             pnames=[n for n,p in model.named_parameters() if p.requires_grad]
-            subset_indices=[i for i,n in enumerate(pnames) if n.startswith("DiffMLPs.net.res_blocks.14.") or n.startswith("DiffMLPs.net.res_blocks.15.") or n.startswith("DiffMLPs.net.final_layer.")]
+            subset_indices=[i for i,n in enumerate(pnames) if n.startswith("DiffMLPs.net.final_layer.")]
             if not subset_indices: raise RuntimeError("declared projection subset did not match model parameters")
             d_full_s=selected_flat(d_full,subset_indices); d_c2_s=selected_flat(d_c2,subset_indices)
 
@@ -1045,6 +1045,13 @@ def main():
             G=np.stack(constraint_rows) if constraint_rows else np.zeros((0,len(d_full_s)))
             constraint_rows.clear()
             if not len(G): raise RuntimeError("no eligible C2 block constraints in mixed replay")
+            selected_row_norms=np.linalg.norm(G,axis=1)
+            for ix,meta in enumerate(group_meta):
+                meta["selected_gradient_row_norm_before_normalization"]=float(selected_row_norms[ix])
+            nz=selected_row_norms>np.finfo(np.float64).tiny
+            G[nz]/=selected_row_norms[nz,None]
+            fixed_full=np.asarray(fixed_full,dtype=np.float64); fixed_full[nz]/=selected_row_norms[nz]
+            fixed_c2=np.asarray(fixed_c2,dtype=np.float64); fixed_c2[nz]/=selected_row_norms[nz]
             constraint_gradient_seconds=time.perf_counter()-gradient_start
             solver_start=time.perf_counter()
             proj_full_s,dual_full,info_full=project_halfspaces(G,d_full_s,fixed_full)
@@ -1107,7 +1114,7 @@ def main():
             torch.save({"checkpoint_sha256":checkpoint_hash,"replicate":args.replicate,"split":args.split,"parameter_names":pnames,"arms":{name:disp for name,disp in candidates},"projection_subset_indices":subset_indices},displacement_path)
             # Grouped first-order constraints use the native denominator and fixed
             # outside-subspace terms; record solver residuals and motion endpoints.
-            constrained_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"device":torch.cuda.get_device_name(device),"checkpoint_sha256":checkpoint_hash,"constraint_definition":"source x foot x AIR/SLIDE family x frozen error category; sum of existing C2 block losses / (replicas*batch)","projection_subset":"DiffMLPs.net.res_blocks.14,15 + DiffMLPs.net.final_layer","subset_parameter_count":int(sum(params[i].numel() for i in subset_indices)),"trainable_parameter_count":int(sum(p.numel() for p in params)),"constraint_count":len(G),"block_count":len(c2_block_records),"named_motion_9581_t12_single_block_found":named_target_key is not None,"refreshed_decode_max_abs_difference":refreshed_decoded_max_abs,"d_base_norm":dbase_norm,"d_full_norm":dfull_norm,"d_C2_increment_norm":dc2_norm,"magnitude_match_scale":scale_base,"base_adamw":base_step,"full_adamw":full_step,"full_projection_solver":info_full,"increment_projection_solver":info_c2,"constraint_gradient_seconds":constraint_gradient_seconds,"dual_solver_seconds":solver_seconds,"total_intervention_seconds":time.perf_counter()-constrained_start,"peak_cuda_allocated_gib":torch.cuda.max_memory_allocated(device)/(1024**3),"process_peak_rss_gib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2),"candidate_updates":candidate_rows,"displacement_artifact":str(displacement_path),"displacement_artifact_sha256":sha(displacement_path),"exact_model_restored":digest_params(model)==original_digest,"optimizer_restored":optimizer_matches_snapshot()})
+            constrained_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"device":torch.cuda.get_device_name(device),"checkpoint_sha256":checkpoint_hash,"constraint_definition":"source x foot x AIR/SLIDE family x frozen error category; sum of existing C2 block losses / (replicas*batch)","projection_subset":"DiffMLPs.net.final_layer only; all outside-subset dot products held fixed","subset_parameter_count":int(sum(params[i].numel() for i in subset_indices)),"trainable_parameter_count":int(sum(p.numel() for p in params)),"constraint_count":len(G),"zero_subset_gradient_constraints":int((~nz).sum()),"block_count":len(c2_block_records),"named_motion_9581_t12_single_block_found":named_target_key is not None,"refreshed_decode_max_abs_difference":refreshed_decoded_max_abs,"d_base_norm":dbase_norm,"d_full_norm":dfull_norm,"d_C2_increment_norm":dc2_norm,"magnitude_match_scale":scale_base,"base_adamw":base_step,"full_adamw":full_step,"full_projection_solver":info_full,"increment_projection_solver":info_c2,"constraint_gradient_seconds":constraint_gradient_seconds,"dual_solver_seconds":solver_seconds,"total_intervention_seconds":time.perf_counter()-constrained_start,"peak_cuda_allocated_gib":torch.cuda.max_memory_allocated(device)/(1024**3),"process_peak_rss_gib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2),"candidate_updates":candidate_rows,"displacement_artifact":str(displacement_path),"displacement_artifact_sha256":sha(displacement_path),"exact_model_restored":digest_params(model)==original_digest,"optimizer_restored":optimizer_matches_snapshot()})
         for k in (tuple(losses) if args.stronger_c2_only else ("R","N","S","remaining_physics","AIR_preservation","SLIDE_preservation","preservation_combined","B_no_AIR","B","C1","C1_rho1","C2")):
             all_gradient_rows.append({"condition":label,"replicate":args.replicate,"objective":k,"objective_value":float(losses[k].detach()),"gradient_norm":float(flat[k].norm()),"relative_norm_vs_B":float(flat[k].norm()/base.norm()) if base.norm()>0 else None,"cosine_reconstruction":cosine(flat[k],flat["R"]),"cosine_STICK":cosine(flat[k],flat["S"]),"cosine_B":cosine(flat[k],base),"rho":.25,"stick_speed_sd_m_s":stick_sd,"parameter_groups":group_rows(model,params,gs[k],gs["B"]),"physical_terms":{z:float(v.detach()) for z,v in parts.items()}})
         if args.population_attribution:

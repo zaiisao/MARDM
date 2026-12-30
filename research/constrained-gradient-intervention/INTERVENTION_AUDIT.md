@@ -67,8 +67,11 @@ projection failure will be reported as such; it will not be called full-space
 infeasibility.
 
 The replay mode in `research/frozen-velocity-counterbalance/run_replay.py`
-uses `DiffMLPs.net.res_blocks.14`, `.15`, and `final_layer` as its explicitly
-limited projected subset. It calculates each grouped target's full gradient
+initially used `DiffMLPs.net.res_blocks.14`, `.15`, and `final_layer` as its
+projected subset. After a 20-minute grouped-gradient pilot accumulated about
+68 GiB in one process while shared host availability fell below 50 GiB, that
+subset was narrowed to `DiffMLPs.net.final_layer` only. This is the measured
+resource-driven reduction. It calculates each grouped target's full gradient
 projection onto the ordinary proposal and its selected coordinates; their
 difference supplies the fixed outside-subset contribution. The
 `constrained_full` arm projects the ordinary proposal in that subset.
@@ -93,3 +96,12 @@ between the two forwards. The first retry without releasing the old graph
 reached CUDA OOM when the second forward was allocated. The corrected process
 has remained within available device memory so far; the pre-existing jobs
 remain active.
+
+The larger first subset had a high host-memory cost from retaining one
+double-precision selected-coordinate row per grouped target. One training
+batch has roughly 400 source/foot/family/error-category groups; the two-block
+plus output subset requires on the order of 100 GiB for those rows. The
+final-layer-only subset is roughly 7.3 million parameters, reducing row
+storage to about 23 GiB for 400 constraints. Rows and fixed outside-subset
+contributions are normalized together before the dual solve. This remains a
+reduced-subspace, grouped-target diagnostic.

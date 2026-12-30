@@ -40,8 +40,15 @@ def project_halfspaces(rows, proposal, fixed_dot=None, tolerance=1e-8, maxiter=2
         }
 
     # Normalize constraint rows, including the fixed-coordinate right-hand side.
-    gn = g[keep] / norms[keep, None]
-    rhs = outside[keep] / norms[keep]
+    # If the caller already normalized in place, reuse the matrix to avoid a
+    # second parameter-by-constraint allocation.
+    pre_normalized = bool(not np.any(zero) and np.max(np.abs(norms - 1.0), initial=0.0) <= 1e-10)
+    if pre_normalized:
+        gn = g
+        rhs = outside
+    else:
+        gn = g[keep] / norms[keep, None]
+        rhs = outside[keep] / norms[keep]
     gram = gn @ gn.T
     b = gn @ d0 + rhs
     gram = (gram + gram.T) * 0.5
