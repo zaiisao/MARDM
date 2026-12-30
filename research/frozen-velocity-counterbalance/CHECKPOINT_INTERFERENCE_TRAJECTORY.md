@@ -4,7 +4,7 @@
 
 The mature continuation is distinct from the historical-optimizer run used by the earlier update-2,000 population study. Its raw update-0 generator tensors are identical across reconstruction and physics arms, so that initialization was replayed once. All four mixed-timestep batches (three training batches and the independent validation replay; 64 sources each) completed at update 0 and reconstruction-only update 5,000. Physics update 2,000 completed on all three training batches and validation. The physics update-5,000 checkpoint is absent: the recovery log ends at update 4,810 and no `step_5000.pt` is present. The recovery directory’s surviving checkpoint files match the original mature physics checkpoint hashes, and are not a separate later endpoint.
 
-All completed replays matched the original four batch/source/caption/length hashes and verified exact model and optimizer restoration. They use raw weights, mixed timesteps, the original C2 implementation and native precision. No optimizer step was taken. See `results/checkpoint_interference_trajectory/checkpoint_inventory.csv`, `input_identity_checks.csv`, and `completion_checks.csv`.
+All completed replays matched the original four batch/source/caption/length hashes and verified exact model and optimizer restoration. They use raw weights, mixed timesteps, the original C2 implementation and native precision. No optimizer step was taken. The latest completed set includes shared update 0, reconstruction update 5,000, and physics updates 100, 500, 1,000 and 2,000, each on all three training batches plus validation. See `results/checkpoint_interference_trajectory/checkpoint_inventory.csv`, `input_identity_checks.csv`, and `completion_checks.csv`.
 
 ## Earliest-to-latest comparison currently available: reconstruction-only, update 0 to 5,000
 
@@ -61,14 +61,30 @@ The physics update-100 replay is now complete on all four batches. The checkpoin
 
 For stable-category training targets matched from update 0 to physics update 100, harmful reversal changed by +1.4 percentage points for AIR-underpredicted (n=189; 95% CI 0.0 to +3.6), +3.5 pp for AIR-overpredicted (n=61; −5.8 to +12.8), +5.6 pp for SLIDE-underpredicted (n=73; −1.6 to +13.5), and −2.0 pp for SLIDE-overpredicted (n=130; −7.7 to +3.6). The corresponding absolute speed-error changes were +0.64 cm/s for AIR-underpredicted (CI +0.30 to +0.97), −0.09 cm/s for AIR-overpredicted (−0.49 to +0.29), +0.36 cm/s for SLIDE-underpredicted (+0.13 to +0.62), and −0.38 cm/s for SLIDE-overpredicted (−0.60 to −0.15). At update 100, therefore, the matched changes are small and mixed; the much larger category shifts observed by update 2,000 do not appear at this early point.
 
+## Newly completed physics updates 500 and 1,000
+
+Both checkpoints are now complete on all four matched replay batches. The following checkpoint-native training rows use all three 64-source training batches; errors are mean absolute speed error. Harmful reversal is conditional on the own-source direction being correct.
+
+| Update | Family / category | Targets | Own correct | Full correct | Harmful reversal | Mean speed error |
+|---:|---|---:|---:|---:|---:|---:|
+| 500 | AIR under | 192 | 150/192 (78.1%) | 164/192 (85.4%) | 11/150 (7.3%) | 15.66 cm/s |
+| 500 | AIR over | 64 | 59/64 (92.2%) | 39/64 (60.9%) | 22/59 (37.3%) | 6.11 cm/s |
+| 500 | SLIDE under | 75 | 60/75 (80.0%) | 47/75 (62.7%) | 17/60 (28.3%) | 6.23 cm/s |
+| 500 | SLIDE over | 133 | 109/133 (82.0%) | 75/133 (56.4%) | 41/109 (37.6%) | 10.43 cm/s |
+| 1,000 | AIR under | 192 | 176/192 (91.7%) | 185/192 (96.4%) | 7/176 (4.0%) | 15.92 cm/s |
+| 1,000 | AIR over | 64 | 54/64 (84.4%) | 18/64 (28.1%) | 38/54 (70.4%) | 6.40 cm/s |
+| 1,000 | SLIDE under | 69 | 56/69 (81.2%) | 55/69 (79.7%) | 10/56 (17.9%) | 5.78 cm/s |
+| 1,000 | SLIDE over | 139 | 108/139 (77.7%) | 50/139 (36.0%) | 68/108 (63.0%) | 11.51 cm/s |
+
+These are not a monotone trajectory: from 500 to 1,000, full-batch direction worsens sharply for overpredicted AIR and SLIDE, while underpredicted AIR improves and underpredicted SLIDE improves modestly. In source-foot targets whose error category stayed stable from update 0, the paired change in harmful AIR-over reversal was −24.4 percentage points at update 500 (n=58; source-bootstrap 95% CI −40.2 to −7.3), then +1.3 pp at update 1,000 (n=55; −15.4 to +16.7), relative to update 0. For SLIDE-over, the change was −16.8 pp at update 500 (n=125; −27.9 to −5.8) and +3.6 pp at update 1,000 (n=126; −6.3 to +12.5). Stable underpredicted targets show increased harmful reversal at 500: AIR +5.6 pp (n=185; +2.3 to +9.7), SLIDE +12.3 pp (n=66; +1.8 to +23.7). At 1,000 those changes are AIR +3.7 pp (n=182; +0.9 to +7.5) and SLIDE +6.7 pp (n=61; −1.9 to +17.3). The trajectory therefore depends on state and error direction, and does not support a general claim that maturation steadily removes interference.
+
 ## Existing evaluation context
 
 Saved compatible quality-panel metrics show reconstruction-only FID 1.252 at update 0 and 2.491 at update 5,000, while the mature physics update-2,000 panel has FID 1.247 (R-Precision top-1 0.320, matching distance 4.435, CLIP alignment 0.520, diversity 8.517). Saved prompt metrics are also included in `existing_training_evaluation_metrics.csv`. SLIDE speed is unavailable in the saved metric definition. These results are separate evaluation panels and do not establish a causal link between FID and the C2 interference measurements.
 
 ## Still running
 
-Physics update 2,000 is complete across all four batches. Physics update-100 is complete on all four batches; physics update-500 replicates 0–2 and update-1,000 replicates 0–1 are complete; reconstruction update-100 replicates 0–1 are complete. Other intermediate batches are running in detached tmux sessions. Next I will finish the remaining intermediate checkpoints without rerunning update 0 or completed endpoints. The missing physics update-5,000 result will remain explicitly missing; no interrupted training will be resumed.
-
+Physics updates 100, 500, 1,000 and 2,000 are complete on all four batches. Reconstruction update 5,000 and shared update 0 are complete. Remaining detached jobs are reconstruction-only intermediate batches (updates 100, 500, 1,000 and 2,000); the physics update-5,000 checkpoint remains unavailable. I am completing the reconstruction trajectory without rerunning finished batches.
 ## Reproduction
 
 From this branch, use the project environment and the checkpoint entries/hashes in the inventory with `run_replay.py --conditions mixed --stronger-c2-only --population-attribution --checkpoint ... --checkpoint-sha256 ...`. The summarizer’s `--partial` option reproduces the currently completed checkpoint set. Full aggregate tables and plots are generated by `summarize_checkpoint_interference.py` after the remaining available replays finish.
