@@ -89,7 +89,7 @@ FIVE_OBJECTIVE_NAMES = ("STICK_speed", "AIR_over", "AIR_under", "SLIDE_over", "S
 def five_objective_masks(x4, y4, state4, lengths, r, b):
     """Detached edge membership for the five observable speed objectives."""
     states0, states1 = state4[..., :-1], state4[..., 1:]
-    edge_n = lengths.repeat(r).reshape(r, b) - 1
+    edge_n = lengths.reshape(r, b) - 1
     valid = torch.arange(x4.shape[-2], device=x4.device)[None, None, None, :] < edge_n[:, :, None, None]
     persistent = (states0 == states1) & valid
     state = states1
