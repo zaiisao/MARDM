@@ -48,17 +48,17 @@ ankle/foot joints on edges labeled in contact at both endpoints.
 The run is active on GPU 0 (NVIDIA RTX A6000; approximately 29 GiB allocated,
 90-94% utilization during recorded checks). Dataset and AE input hashes are in
 `results/mdm_geometric_losses/input_hashes.sha256`. The full vanilla schedule
-is 191,500 optimizer updates (500 epochs, 383 batches/epoch). At update 4,450,
-the latest 50-update means were native diffusion loss 0.2211, joint-position
-loss 0.1308, joint-velocity loss 0.0021, foot-contact loss 0.0031, and total
-loss 0.3571. These are training values only; no final quality or physical
+is 191,500 optimizer updates (500 epochs, 383 batches/epoch). At update 7,950,
+the latest 50-update means were native diffusion loss 0.1852, joint-position
+loss 0.1009, joint-velocity loss 0.0021, foot-contact loss 0.0032, and total
+loss 0.2914. These are training values only; no final quality or physical
 metrics are available yet. Compact early logs are in
 `results/mdm_geometric_losses/initial_training_metrics.csv`; full logs and
 checkpoints remain on the server under `/disk2/janine/mardm_geometric_losses/`.
 
 The first epoch completed and wrote the resumable `latest.tar` checkpoint on
 the server (4.69 GB). The latest progress check reached update
-4,450/191,500 (about 23.5 hours remain at the observed throughput). The first full validation pass (23 batches) averaged native loss
+7,950/191,500 (about 23 hours remain at the observed throughput). The first full validation pass (23 batches) averaged native loss
 0.40776, joint-position loss 0.16570, joint-velocity loss 0.001862, and
 foot-contact loss 0.002741; their sum is the reported total validation loss
 0.57806. Early training and first-epoch validation tables are committed under
@@ -68,3 +68,5 @@ throughput is about one day, before final evaluation.
 Validation totals over the first two completed epochs were 0.5781 and 0.5023. The per-component validation means for both passes are in `results/mdm_geometric_losses/validation_by_epoch.csv`.
 
 At the latest completed validation pass, total loss was 0.3509. The saved `latest.tar` was refreshed at 2026-12-31 19:53; the process remains active.
+
+At the latest full validation pass, total loss was 0.2959. The latest resumable checkpoint was refreshed at 2026-12-31 20:19, and GPU 0 remained above 90% utilization.
