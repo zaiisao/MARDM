@@ -167,8 +167,7 @@ def main(args):
     epoch = 0
     it = 0
     if args.is_continue:
-        model_dir = pjoin(model_dir, 'latest.tar')
-        checkpoint = torch.load(model_dir, map_location=device)
+        checkpoint = torch.load(pjoin(model_dir, 'latest.tar'), map_location=device)
         missing_keys, unexpected_keys = mardm.load_state_dict(checkpoint['mardm'], strict=False)
         missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
         assert len(unexpected_keys) == 0
