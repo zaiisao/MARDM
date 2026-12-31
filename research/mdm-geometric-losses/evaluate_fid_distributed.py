@@ -117,7 +117,20 @@ def worker(rank, args_dict):
                          map_location='cpu', weights_only=False)
     ae = AE_models['AE_Model'](input_width=67)
     ae.load_state_dict(ae_ckpt['ae'])
-    model = MARDM_models[args.model_name](ae_dim=ae.output_emb_width, cond_mode='text')
+    deployment_prior = None
+    if args.contact_prior_checkpoint:
+        from models.foot_contact import ContactModel
+        contact_shape = ContactModel()
+        model = MARDM_models[args.model_name](ae_dim=ae.output_emb_width,
+                                              cond_mode='text',
+                                              temporal_stride=ae.temporal_stride,
+                                              contact_model=contact_shape)
+        deployment_prior = ContactModel()
+        prior_ckpt = torch.load(args.contact_prior_checkpoint, map_location='cpu', weights_only=False)
+        deployment_prior.load_state_dict(prior_ckpt['state_dict'], strict=True)
+        deployment_prior = deployment_prior.to(device).eval()
+    else:
+        model = MARDM_models[args.model_name](ae_dim=ae.output_emb_width, cond_mode='text')
     ckpt = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
     missing, unexpected = model.load_state_dict(ckpt[args.weights_key], strict=False)
     if unexpected or any(not k.startswith('clip_model.') for k in missing):
@@ -183,8 +196,19 @@ def worker(rank, args_dict):
         torch.cuda.synchronize(device)
         t0 = time.perf_counter()
         try:
-            pred_latents = model.generate(captions, lengths // 4, args.timesteps,
-                                          args.cfg, temperature=args.temperature)
+            if deployment_prior is None:
+                pred_latents = model.generate(captions, lengths // 4, args.timesteps,
+                                              args.cfg, temperature=args.temperature)
+            else:
+                text_condition = model.encode_text(captions)
+                prior_generator = torch.Generator(device=device)
+                prior_generator.manual_seed(local_seed + 7000001)
+                geometry, contact_states = deployment_prior.sample_prior(
+                    text_condition, lengths, pose.shape[1], generator=prior_generator)
+                pred_latents = model.generate(captions, lengths // ae.temporal_stride,
+                                              args.timesteps, args.cfg,
+                                              geometry=geometry, contact_states=contact_states,
+                                              temperature=args.temperature)
         except torch.cuda.OutOfMemoryError as exc:
             torch.cuda.empty_cache()
             if len(group_data) > 1:
@@ -340,6 +364,9 @@ def aggregate(args, checkpoint):
         'checkpoint_total_it': int(torch.load(checkpoint, map_location='cpu', weights_only=False)['total_it']),
         'model_name': args.model_name, 'weights_key': args.weights_key,
         'inference_source_root': str(source_root),
+        'deployment_contact_prior': args.contact_prior_checkpoint,
+        'deployment_contact_prior_sha256': (sha256(args.contact_prior_checkpoint)
+                                             if args.contact_prior_checkpoint else None),
         'dataset': 'HumanML3D test split', 'sample_count': n, 'unique_index_count': int(len(np.unique(ids))),
         'retrieval_group_size': 32, 'groups': int(np.ceil(n / 32)),
         'distributed_devices': args.world_size, 'inference_batch_groups_requested': args.groups_per_inference,
@@ -377,6 +404,8 @@ def main():
     p.add_argument('--output_dir', required=True)
     p.add_argument('--model-name', default='MARDM-SiT-XL')
     p.add_argument('--weights-key', default='ema_mardm', choices=('ema_mardm', 'mardm'))
+    p.add_argument('--contact-prior-checkpoint', default=None,
+                   help='optional deployment prior for contact-conditioned PhysMARD checkpoints')
     p.add_argument('--seed', type=int, default=3407)
     p.add_argument('--timesteps', type=int, default=18)
     p.add_argument('--cfg', type=float, default=4.5)

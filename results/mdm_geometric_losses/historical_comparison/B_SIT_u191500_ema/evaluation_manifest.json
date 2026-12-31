@@ -8,9 +8,9 @@
   "evaluation": {"dataset": "HumanML3D test split, caption-expanded entries", "entries": 4648, "test_motion_ids": 4384, "seed": 3407, "mar_iterations": 18, "cfg": 4.5, "temperature": 1.0, "sampler": "native SiT transport sampler", "weights": "EMA", "retrieval_group_size": 32},
   "status": "in progress; full-test FID pending; completed motion chunks are CPU-scored incrementally",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/B_SIT_u191500_ema/run",
-  "generated_chunk_rows_seen": 768,
-  "scored_rows": 384,
+  "generated_chunk_rows_seen": 1920,
+  "scored_rows": 1152,
   "total_entries": 4648,
-  "coverage_percent": 8.261617900172118,
+  "coverage_percent": 24.78485370051635,
   "ongoing_training_gpu0_touched": false
 }
