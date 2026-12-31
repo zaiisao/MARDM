@@ -1,5 +1,5 @@
 """Matched 100-update continuation for the frozen five-objective correction."""
-import argparse, copy, csv, hashlib, json, math, random, sys, time
+import argparse, copy, csv, hashlib, json, math, os, random, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -108,7 +108,15 @@ def load_components(device):
     sched.load_state_dict(ck["scheduler"])
     if "rng_python" in ck:
         random.setstate(ck["rng_python"]); np.random.set_state(ck["rng_numpy"])
-        torch.set_rng_state(ck["rng_torch"]); torch.cuda.set_rng_state_all(ck["rng_cuda"])
+        torch.set_rng_state(ck["rng_torch"])
+        saved_cuda = ck["rng_cuda"]
+        visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+        physical = int(visible.split(",")[0]) if visible else 0
+        if len(saved_cuda) == torch.cuda.device_count():
+            torch.cuda.set_rng_state_all(saved_cuda)
+        else:
+            if physical >= len(saved_cuda): raise RuntimeError("checkpoint has no RNG state for assigned physical GPU")
+            torch.cuda.set_rng_state(saved_cuda[physical], device=device)
     names = [n for n, p in model.named_parameters() if p.requires_grad]
     params = [p for p in model.parameters() if p.requires_grad]
     name_to_index = {n: i for i, n in enumerate(n for n, p in model.named_parameters() if p.requires_grad)}
