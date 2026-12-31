@@ -46,17 +46,17 @@ ankle/foot joints on edges labeled in contact at both endpoints.
 The run is active on GPU 0 (NVIDIA RTX A6000; approximately 29 GiB allocated,
 94% utilization at the recorded check). Dataset and AE input hashes are in
 `results/mdm_geometric_losses/input_hashes.sha256`. The full vanilla schedule
-is 191,500 optimizer updates (500 epochs, 383 batches/epoch). At update 250,
-the latest 50-update means were native diffusion loss 0.8707, joint-position
-loss 0.1621, joint-velocity loss 0.0012, foot-contact loss 0.0017, and total
-loss 1.0356. These are training values only; no final quality or physical
+is 191,500 optimizer updates (500 epochs, 383 batches/epoch). At update 550,
+the latest 50-update means were native diffusion loss 0.3600, joint-position
+loss 0.1671, joint-velocity loss 0.0019, foot-contact loss 0.0028, and total
+loss 0.5318. These are training values only; no final quality or physical
 metrics are available yet. Compact early logs are in
 `results/mdm_geometric_losses/initial_training_metrics.csv`; full logs and
 checkpoints remain on the server under `/disk2/janine/mardm_geometric_losses/`.
 
 The first epoch completed and wrote the resumable `latest.tar` checkpoint on
-the server (4.69 GB). At the next progress check the run had reached update
-450/191,500. The first full validation pass (23 batches) averaged native loss
+the server (4.69 GB). The latest progress check reached update
+550/191,500. The first full validation pass (23 batches) averaged native loss
 0.40776, joint-position loss 0.16570, joint-velocity loss 0.001862, and
 foot-contact loss 0.002741; their sum is the reported total validation loss
 0.57806. Early training and first-epoch validation tables are committed under
