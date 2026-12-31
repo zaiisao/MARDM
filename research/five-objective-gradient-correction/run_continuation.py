@@ -267,7 +267,7 @@ def edge_rows(x4, y4, state4, lengths, source_indices, fixed_categories=None):
          else: cat = "within_tolerance"
          basecat = None; base_speed = None
          if fixed_categories is not None:
-            baseline = fixed_categories.get((int(source_indices[bi]),fi,state,ei),None)
+            baseline = fixed_categories.get((int(source_indices[bi]),ri,fi,state,ei),None)
             if isinstance(baseline,dict): basecat=baseline.get("category",cat); base_speed=baseline.get("speed")
             elif baseline is not None: basecat=baseline
          if basecat is None: basecat=cat
@@ -368,12 +368,12 @@ def main():
         "unseen_validation_ids":unseen_ids.tolist(),"unseen_panel_seed":20261231,"unseen_ids_sha256":tensor_sha(unseen_ids.tolist())})
     valbatch,valctx=build_panel(val,"val",val_ids,731907,732907,736907,model,ae,post,device,mean,std)
     baseline=eval_panel(model,ae,post,valbatch,valctx,mean,std,val_ids)
-    baseline_categories={(r["source_id"],r["foot_index"],r["state"],r["edge"]):
+    baseline_categories={(r["source_id"],r["replica"],r["foot_index"],r["state"],r["edge"]):
         {"category":r["dynamic_category"],"speed":r["predicted_speed_m_s"]} for r in baseline["edge_rows"]}
     save_eval(args.out,"validation_2000",baseline)
     unseenbatch,unseectx=build_panel(val,"val",unseen_ids,821131,821132,821133,model,ae,post,device,mean,std)
     unseenbaseline=eval_panel(model,ae,post,unseenbatch,unseectx,mean,std,unseen_ids)
-    unseen_categories={(r["source_id"],r["foot_index"],r["state"],r["edge"]):
+    unseen_categories={(r["source_id"],r["replica"],r["foot_index"],r["state"],r["edge"]):
         {"category":r["dynamic_category"],"speed":r["predicted_speed_m_s"]} for r in unseenbaseline["edge_rows"]}
     save_eval(args.out,"validation_unseen_2000",unseenbaseline)
     t0=time.time(); fallback_count=0
@@ -490,13 +490,19 @@ def verify_update1(arm, diag):
     rows=list(csv.DictReader(base.open()))
     match=next(r for r in rows if r["arm"]==desired and r["condition"]=="mixed")
     old_before=json.loads(match["objective_before"]);old_after=json.loads(match["objective_after"])
+    old_motion=json.loads(match["motion_metrics_after"])
     before_err=max(abs(diag["objective_before"][n]-old_before[n]) for n in NAMES)
     after_err=max(abs(diag["objective_after_fixed_preupdate_cohort"][n]-old_after[n]) for n in NAMES)
     old_r=float(match["selected_displacement_norm"]);new_r=float(diag["selected_native_R"])
+    motion_keys=("root_speed_m_s","stick_horizontal_speed_m_s","air_horizontal_speed_m_s",
+                 "slide_horizontal_speed_m_s","whole_body_speed_m_s")
+    motion_diff={k:abs(float(diag["motion_metrics_after"][k])-float(old_motion[k]))
+                 for k in motion_keys if diag["motion_metrics_after"].get(k) is not None and old_motion.get(k) is not None}
     record={"arm":arm,"published_arm":desired,"max_objective_before_abs_diff":before_err,
         "max_objective_after_abs_diff":after_err,"selected_adamw_norm_published":old_r,
         "selected_adamw_norm_current":new_r,"selected_norm_abs_diff":abs(old_r-new_r),
-        "tolerance":0.0002,"matched":max(before_err,after_err,abs(old_r-new_r))<0.0002}
+        "motion_metric_abs_differences":motion_diff,"tolerance":0.0002,
+        "matched":max([before_err,after_err,abs(old_r-new_r),*motion_diff.values()])<0.0002}
     check_dir=Path(__file__).resolve().parent/"results"/"continuation";check_dir.mkdir(parents=True,exist_ok=True)
     write_json(check_dir/f"update1_check_{arm}.json",record)
     if not record["matched"]: raise RuntimeError(f"update 1 differs from frozen replay: {record}")
