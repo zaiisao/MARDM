@@ -103,13 +103,15 @@ def main():
         'rank_archive': str(rank_path), 'rank_archive_sha256': sha256(rank_path),
         'generated_tensor_archive': str(run_dir / 'generated_motion_tensors.npz'),
         'generated_tensor_archive_sha256': sha256(run_dir / 'generated_motion_tensors.npz'),
+        'embedding_archive': str(run_dir / 'embeddings.npz'),
+        'embedding_archive_sha256': sha256(run_dir / 'embeddings.npz'),
         'fid_summary': summary['metrics'],
         'physical_metric_definitions': {
             'root_speed_path_joint_velocity_acceleration_jitter': 'existing evaluate_physical_panel.summarize_motion at 20 Hz',
             'foot_slide_and_geometric_contact': 'distal joints 10/11, y<0.08m and |vertical speed|<0.10m/s; geometric proxy, not contact labels',
             'penetration': 'fraction of ankle/distal foot joint centers 7,8,10,11 with y<0m'},
         'metrics': metrics,
-        'per_motion_csv': str(rows_path),
+        'per_motion_csv': str(rows_path), 'per_motion_csv_sha256': sha256(rows_path),
         'sample_identity': 'dataset indices; duplicate indices rejected and rows merged idempotently'}
     (out_dir / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: result[k] for k in ('created_at_local', 'checkpoint_total_it',
