@@ -136,10 +136,9 @@ class Transport:
 
         terms = {}
         terms['pred'] = model_output
-        # The MARDM geometric-loss experiment consumes the predicted clean
-        # latent. Keep this optional so the native diffusion objective and
-        # every existing caller retain their original behavior.
-        terms['pred_clean'] = xt - path.expand_t_like_x(t, xt) * model_output
+        # For the linear x0-noise, x1-clean path, recover the clean endpoint
+        # from the predicted velocity with the matching transport convention.
+        terms['pred_clean'] = xt + (1 - path.expand_t_like_x(t, xt)) * model_output
         if self.model_type == ModelType.VELOCITY:
             terms['loss'] = mean_flat(((model_output - ut) ** 2))
         else: 
