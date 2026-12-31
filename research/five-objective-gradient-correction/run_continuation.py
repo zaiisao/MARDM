@@ -446,9 +446,9 @@ def main():
             fixed_after_values={n:None if v is None else float(v) for n,v in zip(NAMES,fixed_values)}
             train_diag={"arm":args.arm,"continuation_update":step,"global_update":2000+step,
                 "source_indices":ids.tolist(),"batch_sha256":batch[3],"timesteps_sha256":tensor_sha(times),
-                "objective_before":before_values,"objective_after_fixed_preupdate_cohort":after_values,
+                "objective_before":before_values,"objective_after_dynamic_postupdate_cohort":after_values,
                 "objective_after_preupdate_masks":fixed_after_values,
-                "objective_change":{n:(None if before_values[n] is None or after_values[n] is None else after_values[n]-before_values[n]) for n in NAMES},
+                "objective_change":{n:(None if before_values[n] is None or fixed_after_values[n] is None else fixed_after_values[n]-before_values[n]) for n in NAMES},
                 "native_total_before":float(total.detach()),"native_total_after":float(atotal),
                 "native_total_change":float(atotal)-float(total.detach()),"reconstruction_after":float(arecon),
                 "physical_after":{k:float(v) for k,v in aterms.items()},"c2_after":float(ac2),
@@ -492,7 +492,9 @@ def verify_update1(arm, diag):
     old_before=json.loads(match["objective_before"]);old_after=json.loads(match["objective_after"])
     old_motion=json.loads(match["motion_metrics_after"])
     before_err=max(abs(diag["objective_before"][n]-old_before[n]) for n in NAMES)
-    after_err=max(abs(diag["objective_after_fixed_preupdate_cohort"][n]-old_after[n]) for n in NAMES)
+    # The published frozen replay keeps the pre-update masks fixed for its
+    # finite objective comparison; dynamic post-update cohorts are logged too.
+    after_err=max(abs(diag["objective_after_preupdate_masks"][n]-old_after[n]) for n in NAMES)
     old_r=float(match["selected_displacement_norm"]);new_r=float(diag["selected_native_R"])
     motion_keys=("root_speed_m_s","stick_horizontal_speed_m_s","air_horizontal_speed_m_s",
                  "slide_horizontal_speed_m_s","whole_body_speed_m_s")
