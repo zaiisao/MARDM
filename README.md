@@ -283,7 +283,9 @@ predicted latent.
 The intended command keeps upstream defaults (MARDM-SiT-XL, batch 64,
 500 epochs, 2,000-step warmup, learning rate `2e-4`, milestone 50,000,
 AdamW betas `(0.9, 0.99)`, weight decay `1e-5`, four diffusion replicas,
-seed 3407, maximum motion length 196, unit length 4):
+seed 3407, maximum motion length 196, unit length 4). Upstream MDM exposes
+the three lambdas with zero defaults; its documented command that enables all
+three sets each to 1. This run explicitly uses that enabled setting:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \

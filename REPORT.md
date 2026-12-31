@@ -5,7 +5,9 @@
 The implementation uses the vanilla MARDM training configuration and the
 official MDM auxiliary-loss form: decoded/recovered joint-position MSE,
 finite-difference joint-velocity MSE, and predicted foot displacement on
-ground-truth contact edges. Each coefficient is 1.0. Contact labels are read
+ground-truth contact edges. The upstream MDM parser defaults these lambdas to
+zero; its documented command enabling all three sets them to 1. This run uses
+that enabled setting, with each coefficient 1.0. Contact labels are read
 from the original HumanML3D 263-channel files (columns 259:263), aligned to
 the same random crop, and are not model inputs.
 
