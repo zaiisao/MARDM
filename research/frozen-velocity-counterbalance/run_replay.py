@@ -1003,7 +1003,7 @@ def main():
             else:
                 five_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"arm":"heldout_metadata","device":torch.cuda.get_device_name(device),"training_replicate":payload["replicate"],"checkpoint_sha256":checkpoint_hash,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"selected_parameter_names":list(required_names),"model_restored":digest_params(model)==model_digest,"optimizer_restored":optimizer_matches_snapshot()})
             restore_frozen_state()
-            print(json.dumps({"replicate":args.replicate,"condition":label,"five_objective":True,"arms":len(arm_specs),"R":R,"device":torch.cuda.get_device_name(device)},flush=True))
+            print(json.dumps({"replicate":args.replicate,"condition":label,"five_objective":True,"arms":len(arm_specs),"R":R,"device":torch.cuda.get_device_name(device)}),flush=True)
             del recon,pred,decoded,pts,parts,blocks,x,x4
             torch.cuda.empty_cache()
             continue
