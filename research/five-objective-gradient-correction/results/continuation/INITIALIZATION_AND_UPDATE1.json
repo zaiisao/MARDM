@@ -1,0 +1,94 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "global_update_start": 2000,
+  "initial_raw_model_sha256": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+  "selected_parameters": [
+    "DiffMLPs.net.final_layer.linear.weight",
+    "DiffMLPs.net.final_layer.linear.bias"
+  ],
+  "selected_parameter_count": 918016,
+  "panel_file_sha256": "21740d858cc7e27d76bb45dcd96d711ed01238fd404073e93dcb97d9d31bef06",
+  "fixed_validation_batch_sha256": "0b0c195c09fd4c8b6a6246db229fdbf1533942b67de216634ca4317e8db413be",
+  "unseen_validation_batch_sha256": "d95d5bb3b5543ca55df6f24d8dca644251d2b1db66301713ed86a1b8e7d58db5",
+  "arm_initialization_identity_fields": {
+    "raw_model_sha256": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+    "validation_ids_sha256": "25f782ee2d7f0421d5df2ed7dedb132d7ca647a7a83cdd3395a408e0f58c6727",
+    "validation_batch_sha256": "0b0c195c09fd4c8b6a6246db229fdbf1533942b67de216634ca4317e8db413be",
+    "validation_states_sha256": "bca89444ce211eaad856678d9e9727592d12dfa7b4bef8bbbfdaeaf2fa4f911a",
+    "validation_geometry_sha256": "051bc4efb5997acfe1ae0d4aa688383bdbe2e798abb127d187aef39be4dc3582",
+    "validation_timesteps_sha256": "cca8d9c5ca648bc0dba2852a37e9f721a23021dbcb8a239c6337a63b24a2a820",
+    "unseen_ids_sha256": "30dec647229b73eaed512a5b928acfe3bcd118f679951f71d235f5bb20296d5f",
+    "unseen_batch_sha256": "d95d5bb3b5543ca55df6f24d8dca644251d2b1db66301713ed86a1b8e7d58db5",
+    "panel_file_sha256": "21740d858cc7e27d76bb45dcd96d711ed01238fd404073e93dcb97d9d31bef06"
+  },
+  "update1_equivalence": {
+    "A": {
+      "arm": "A",
+      "published_arm": "A_adamw",
+      "max_objective_before_abs_diff": 0.0,
+      "max_objective_after_abs_diff": 0.0,
+      "selected_adamw_norm_published": 0.004166606498865856,
+      "selected_adamw_norm_current": 0.004166606498865856,
+      "selected_norm_abs_diff": 0.0,
+      "motion_metric_abs_differences": {
+        "root_speed_m_s": 0.0,
+        "stick_horizontal_speed_m_s": 0.0,
+        "air_horizontal_speed_m_s": 0.0,
+        "slide_horizontal_speed_m_s": 0.0,
+        "whole_body_speed_m_s": 0.0
+      },
+      "tolerance": 0.0002,
+      "matched": true
+    },
+    "C": {
+      "arm": "C",
+      "published_arm": "C_arithmetic",
+      "max_objective_before_abs_diff": 0.0,
+      "max_objective_after_abs_diff": 7.098913192749023e-05,
+      "selected_adamw_norm_published": 0.004166606500126069,
+      "selected_adamw_norm_current": 0.004166606498865856,
+      "selected_norm_abs_diff": 1.2602124205285392e-12,
+      "motion_metric_abs_differences": {
+        "root_speed_m_s": 1.2814998626708984e-05,
+        "stick_horizontal_speed_m_s": 1.7136335372924805e-07,
+        "air_horizontal_speed_m_s": 2.9802322387695312e-05,
+        "slide_horizontal_speed_m_s": 2.1219253540039062e-05,
+        "whole_body_speed_m_s": 6.973743438720703e-06
+      },
+      "tolerance": 0.0002,
+      "matched": true
+    },
+    "D": {
+      "arm": "D",
+      "published_arm": "D_joint",
+      "max_objective_before_abs_diff": 0.0,
+      "max_objective_after_abs_diff": 0.00013169646263122559,
+      "selected_adamw_norm_published": 0.00416660649855243,
+      "selected_adamw_norm_current": 0.004166606498865856,
+      "selected_norm_abs_diff": 3.1342636819253755e-13,
+      "motion_metric_abs_differences": {
+        "root_speed_m_s": 1.0818243026733398e-05,
+        "stick_horizontal_speed_m_s": 1.5497207641601562e-06,
+        "air_horizontal_speed_m_s": 2.658367156982422e-05,
+        "slide_horizontal_speed_m_s": 6.780028343200684e-05,
+        "whole_body_speed_m_s": 3.3974647521972656e-06
+      },
+      "tolerance": 0.0002,
+      "matched": true
+    }
+  },
+  "matched_training_draw_update1": {
+    "source_indices_sha256": "f7c036ba985e702f2e8e3adbcf67972228bf61ee04c564a1794e741e03d5d897",
+    "batch_sha256": "77a721293e740788ca7d3d8acc87d483e5846433a70c8fcd83c7dedc44fc4310",
+    "states_sha256": "ed2988d898870a081d7d1601d2112b7bbf90e006ce9d49dea801f8bdb112bc7f",
+    "geometry_sha256": "051bc4efb5997acfe1ae0d4aa688383bdbe2e798abb127d187aef39be4dc3582",
+    "timesteps_sha256": "f6291b04f16591ecb95e120c6824c5b30b4fb91d17d2a21d57a2631742bbc916",
+    "forward_rng_before": "33a79c103af82c91ff58d266daa3b4a51825133f9896fe4c7a1954b43310be1a",
+    "forward_rng_after": "0ad16085f5a0998b822803946961dc8ef9a45121b7bea705db1a729ad4b44caa"
+  },
+  "updates_logged_at_snapshot": {
+    "A": 4,
+    "C": 3,
+    "D": 3
+  }
+}

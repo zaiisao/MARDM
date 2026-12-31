@@ -1,0 +1,18 @@
+{
+  "arm": "C",
+  "published_arm": "C_arithmetic",
+  "max_objective_before_abs_diff": 0.0,
+  "max_objective_after_abs_diff": 7.098913192749023e-05,
+  "selected_adamw_norm_published": 0.004166606500126069,
+  "selected_adamw_norm_current": 0.004166606498865856,
+  "selected_norm_abs_diff": 1.2602124205285392e-12,
+  "motion_metric_abs_differences": {
+    "root_speed_m_s": 1.2814998626708984e-05,
+    "stick_horizontal_speed_m_s": 1.7136335372924805e-07,
+    "air_horizontal_speed_m_s": 2.9802322387695312e-05,
+    "slide_horizontal_speed_m_s": 2.1219253540039062e-05,
+    "whole_body_speed_m_s": 6.973743438720703e-06
+  },
+  "tolerance": 0.0002,
+  "matched": true
+}
