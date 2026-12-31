@@ -1,26 +1,26 @@
 # Frozen five-objective gradient correction
 
-This research-only mode uses the frozen update-2,000 physics checkpoint and the existing mixed-timestep replay. It computes five observable edge-speed gradients on exactly the final linear weight and bias of `DiffMLPs.net.final_layer`, forms the regularized joint direction, and evaluates disposable finite parameter displacements. No optimizer, EMA, scheduler, or model state is retained.
+This research-only mode compares the existing frozen B+C2 AdamW proposal with five observable edge-speed objectives. It performs disposable one-step replays; it does not train or save model checkpoints.
 
-Project runtime: `/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python`.
+## Reproduction
 
-Train one matched replicate:
+Use the existing `MARDM` environment and the exact checkpoint in the report. Each training batch is replayed independently:
 
 ```bash
-/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python research/frozen-velocity-counterbalance/run_replay.py \
+python research/frozen-velocity-counterbalance/run_replay.py \
   --stronger-c2-only --five-objective-correction --conditions mixed \
-  --split train --replicate 0 --device cuda:0 \
+  --split train --replicate 0 --device cuda:0 --cpu-threads 2 \
   --out /disk2/janine/mardm_five_objective_gradient_correction/train_r0
 ```
 
-Repeat for training replicates 1 and 2, using separate GPUs and output directories. Apply a training-derived displacement to the same fixed validation replay without recomputing its coefficients:
+Repeat with `--replicate 1/2`, distinct output directories and available GPUs. Apply a training-derived displacement to the fixed validation replay with:
 
 ```bash
-/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python research/frozen-velocity-counterbalance/run_replay.py \
+python research/frozen-velocity-counterbalance/run_replay.py \
   --stronger-c2-only --five-objective-correction --conditions mixed \
   --apply-displacement /disk2/janine/mardm_five_objective_gradient_correction/train_r0/five_displacements_0.pt \
-  --split val --replicate 3 --device cuda:0 \
+  --split val --replicate 3 --device cuda:0 --cpu-threads 2 \
   --out /disk2/janine/mardm_five_objective_gradient_correction/heldout_r0
 ```
 
-The server output contains a one-proposal displacement payload and compact CSV/JSON measurements. Candidate updates are reconstructed from the AdamW proposal plus saved selected-layer directions. Do not commit the displacement payload.
+Large displacement payloads and edge tables remain on the research server. Compact results are under `results/`.
