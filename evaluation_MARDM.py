@@ -107,7 +107,7 @@ def main(args):
                 best_div=best_div, best_top1=best_top1, best_top2=best_top2, best_top3=best_top3,
                 best_matching=best_matching, eval_wrapper=eval_wrapper, device=device, train_mean=mean, train_std=std,
                 time_steps=args.time_steps, cond_scale=args.cfg, temperature=args.temperature, cal_mm=args.cal_mm,
-                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder, deployment_prior=deployment_prior)
+                draw=False, hard_pseudo_reorder=args.hard_pseudo_reorder, deployment_prior=deployment_prior, physical_log=f)
         fid.append(best_fid)
         div.append(best_div)
         top1.append(best_top1)
