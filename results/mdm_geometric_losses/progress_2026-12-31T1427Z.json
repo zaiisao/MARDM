@@ -1,0 +1,27 @@
+{
+  "as_of_utc": "2026-12-31T14:27:34Z",
+  "training": {
+    "active_tmux_session": "mdm_geom_train",
+    "gpu": 0,
+    "latest_log_update": 29100,
+    "latest_saved_checkpoint_update": 28725,
+    "latest_saved_checkpoint_epoch": 74,
+    "resume_checkpoint_update": 24512,
+    "resume_checkpoint_epoch_label": 63,
+    "resume_state": ["raw model", "EMA", "AdamW", "scheduler"],
+    "rng_and_sampler_state_was_not_in_historical_checkpoint": true
+  },
+  "fid": {
+    "checkpoint_update": 8809,
+    "repeat_count": 20,
+    "seed_rule": "3407 + repeat_index",
+    "multimodality": false,
+    "shards": [
+      {"tmux_session": "mdm_fid_00_07", "gpu": 1, "repeat_indices": [0, 6], "latest_repeat_batch": "8/145; prior repeat complete"},
+      {"tmux_session": "mdm_fid_07_14", "gpu": 2, "repeat_indices": [7, 13], "latest_repeat_batch": "15/145"},
+      {"tmux_session": "mdm_fid_14_20", "gpu": 3, "repeat_indices": [14, 19], "latest_repeat_batch": "18/145"}
+    ],
+    "aggregate_ready": false
+  },
+  "exact_b_sit_physical_panel": {"status": "pending", "reason": "waiting for FID GPU slot"}
+}

@@ -121,3 +121,10 @@ The per-shard JSON and logs are under
 `/disk2/janine/mardm_geometric_losses/eval_step_8809/`. The exact B_SIT
 physical panel remains pending until an FID GPU frees. Full checkpoints and
 large logs remain on the server and are not committed.
+
+At 2026-12-31 14:27 UTC, resumed training was at update 29,100; the latest
+saved checkpoint was update 28,725 / epoch index 74. The FID shards had no
+aggregate output yet (repeat 0–6: repeat 0 complete, repeat 1 at 8/145;
+repeat 7–13: 15/145; repeat 14–19: 18/145). The compact progress snapshot is
+`results/mdm_geometric_losses/progress_2026-12-31T1427Z.json`, and the 50-step
+training loss CSV now includes all logged updates through 29,100.
