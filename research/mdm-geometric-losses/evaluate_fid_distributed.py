@@ -157,6 +157,8 @@ def worker(rank, args_dict):
 
     def run_chunk(chunk, chunk_no):
         nonlocal data
+        chunk_indices = []
+        chunk_motions = {}
         group_data = []
         t0 = time.perf_counter()
         for gid, indices in chunk:
@@ -234,6 +236,8 @@ def worker(rank, args_dict):
             for j, idx in enumerate(ids):
                 length = int(sub_lens[j].item())
                 data['motions'][f'motion_{idx:06d}'] = features[j, :length]
+                chunk_indices.append(int(idx))
+                chunk_motions[f'motion_{idx:06d}'] = features[j, :length]
             data['retrieval_group_ids'][-size:] = [gid] * size
             r_real = calculate_R_precision(et_np, er_np, top_k=3, sum_all=True)
             r_pred = calculate_R_precision(et_np, ep_np, top_k=3, sum_all=True)
@@ -250,6 +254,18 @@ def worker(rank, args_dict):
             timing['group_metric_sec'] += time.perf_counter() - t0
             offset += size
         batch_sizes.append(len(captions))
+
+        # Keep completed generated batches recoverable if a later chunk fails.
+        # The aggregate worker archive is still written at worker completion.
+        partial_dir = Path(args.output_dir)
+        partial_dir.mkdir(parents=True, exist_ok=True)
+        partial_path = partial_dir / f'rank_{rank:02d}_chunk_{chunk_no:05d}.npz'
+        partial_tmp = partial_path.with_suffix('.tmp')
+        with partial_tmp.open('wb') as handle:
+            np.savez_compressed(handle,
+                                dataset_indices=np.asarray(chunk_indices, dtype=np.int64),
+                                **chunk_motions)
+        os.replace(partial_tmp, partial_path)
 
     for local_chunk, start in enumerate(range(0, len(assigned), args.groups_per_inference)):
         chunk = assigned[start:start + args.groups_per_inference]
