@@ -1,27 +1,55 @@
-# C_DDPM_Z0 update-191,500 evaluation (in progress)
+# Vanilla MARDM-DDPM-XL C_DDPM_Z0 full-test evaluation
+
+## Checkpoint and protocol
 
 Checkpoint: `/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/latest.tar`  
 SHA-256: `87b62d513b83410b7562be2526dab6ab9af049d272ca0bf194ba97284419f0ca`  
-Update 191,500; raw and EMA states present; EMA evaluated. Trained from scratch with seed 3407 and the same initial-state identity as B_SIT. This is a mature MARDM-DDPM-XL reference, not stage matched to the update-24,895 SiT checkpoint. Direct clean-latent prediction is enabled as required by the checkpoint configuration.
+EMA (`ema_mardm`) at update 191,500; trained from scratch with seed 3407 and the same initial-state identity as B_SIT. Direct clean-latent prediction was enabled to match its checkpoint configuration. This is a mature different-architecture reference, not stage matched to the update-24,895 MARDM-SiT checkpoint.
 
-Protocol: same 4,648 caption-expanded HumanML3D test entries, deterministic seed 3407, MAR=18, CFG=4.5, temperature=1, native DDPM 50-token-step sampler, retrieval groups of 32. Evaluation runs on GPUs 1–3; GPU 0 training is untouched. Generated motions are CPU-scored from saved chunks.
+Evaluation used the same 4,648 caption-expanded HumanML3D test entries, deterministic seed 3407, MAR=18, CFG=4.5, temperature=1, retrieval groups of 32, and native DDPM 50-token-step sampler. Generation ran on GPUs 1–3; GPU 0 training was untouched. Physical scoring used saved motion tensors on CPU. Evaluator wall time was 922.2 s (15 min 22 s); FID calculation was aggregated globally from all embeddings.
 
-As of 2027-01-01 08:53 KST, **3,584/4,648 entries (77.11%)** have been physically scored. FID and embedding metrics are pending.
+## Motion quality
 
-| Metric | Generated | Ground truth, same 3,584 entries |
+| Metric | C_DDPM EMA |
+|---|---:|
+| FID (one full-panel calculation) | 0.55750 |
+| R-Precision top-1 / top-2 / top-3 | 0.47311 / 0.66114 / 0.76076 |
+| Matching distance | 3.43197 |
+| Diversity | 10.39984 |
+| CLIP alignment | 0.61731 |
+
+## Physical metrics and same-panel ground truth
+
+Means across all 4,648 caption entries. Foot sliding and contact coverage/duration are **geometric proxies**, not actual HumanML3D contact labels.
+
+| Metric | Generated | Ground truth | Generated − GT |
+|---|---:|---:|---:|
+| Root horizontal speed (m/s) | 0.3602 | 0.3250 | +0.0352 |
+| Root path length (m) | 2.3804 | 2.1591 | +0.2213 |
+| Mean joint velocity (m/s) | 0.5182 | 0.4397 | +0.0785 |
+| Mean joint acceleration (m/s²) | 3.8884 | 2.7637 | +1.1247 |
+| Joint jerk RMS (m/s³) | 123.7335 | 82.2640 | +41.4695 |
+| Foot sliding proxy speed (m/s) | 0.2500 | 0.1250 | +0.1250 |
+| Geometric contact proxy fraction | 0.6607 | 0.7401 | −0.0794 |
+| Geometric contact proxy episode duration (s) | 1.0714 | 2.1549 | −1.0835 |
+| Joint-center penetration fraction | 0.0329 | 0.0000 | +0.0329 |
+
+## Matched-panel comparisons
+
+All paired intervals below use the same dataset indices and source-clustered bootstrap. C_DDPM and B_SIT are both at update 191,500 with the same seed and shared initialization, but use different diffusion architecture/sampler. Differences remain descriptive rather than an isolated objective effect.
+
+| Metric | C_DDPM − B_SIT | 95% source CI |
 |---|---:|---:|
-| Root horizontal speed (m/s) | 0.3604 | 0.3282 |
-| Root path length (m) | 2.3781 | 2.1810 |
-| Mean joint velocity (m/s) | 0.5195 | 0.4425 |
-| Mean joint acceleration (m/s²) | 3.9043 | 2.7683 |
-| Joint jerk RMS (m/s³) | 124.6961 | 82.5417 |
-| Foot sliding proxy speed (m/s) | 0.2503 | 0.1234 |
-| Geometric contact proxy fraction | 0.6581 | 0.7381 |
-| Geometric contact proxy episode duration (s) | 1.0369 | 2.1099 |
-| Joint-center penetration fraction | 0.0328 | 0.0000 |
+| Root horizontal speed (m/s) | −0.0111 | [−0.0171, −0.0051] |
+| Root path length (m) | −0.0765 | [−0.1164, −0.0365] |
+| Joint velocity mean (m/s) | −0.0120 | [−0.0183, −0.0057] |
+| Joint acceleration mean (m/s²) | −0.0109 | [−0.0743, +0.0545] |
+| Joint jerk RMS (m/s³) | +2.48 | [−0.24, +5.32] |
+| Foot sliding proxy speed (m/s) | −0.0007 | [−0.0072, +0.0059] |
+| Geometric contact proxy fraction | +0.0057 | [+0.0011, +0.0103] |
+| Proxy episode duration (s) | −0.0367 | [−0.0794, +0.0043] |
+| Joint-center penetration fraction | +0.0029 | [+0.0012, +0.0046] |
 
-On the 3,584 matching indices, C_DDPM minus the corrected geometric-loss checkpoint was +0.1009 m/s root speed (95% source-clustered CI +0.0927 to +0.1094), +0.6777 m root path (+0.6219 to +0.7332), +0.0772 m/s joint velocity (+0.0682 to +0.0867), −2.0820 m/s² joint acceleration (−2.1765 to −1.9825), −91.40 m/s³ jerk RMS (−95.51 to −86.94), −0.1904 m/s foot sliding proxy (−0.1967 to −0.1841), +0.2072 geometric contact proxy fraction (+0.2007 to +0.2136), +0.9364 s proxy episode duration (+0.8824 to +0.9919), and −0.0296 penetration fraction (−0.0315 to −0.0277). These are interim, non-stage-matched checkpoint differences, not causal estimates.
+Compared with the corrected geometric-loss SiT checkpoint at update 24,895, C_DDPM had higher root speed (+0.1009 m/s, 95% CI [+0.0939, +0.1081]), root path (+0.6781 m [+0.6302, +0.7282]), and joint velocity (+0.0775 m/s [+0.0696, +0.0856]); lower acceleration (−2.0786 m/s² [−2.1618, −1.9892]), jerk (−91.70 m/s³ [−95.21, −87.91]), sliding proxy (−0.1908 m/s [−0.1966, −0.1851]), and penetration (−0.0298 [−0.0314, −0.0281]); and higher geometric contact proxy fraction (+0.2080 [+0.2023, +0.2137]) and duration (+0.9705 s [+0.9214, +1.0222]). This is not stage matched and is not causal.
 
-On those same entries, C_DDPM minus B_SIT (both update 191,500, same from-scratch seed and common initialization; different diffusion architecture/sampler) was −0.0151 m/s root speed (95% CI −0.0218 to −0.0083), −0.0983 m root path (−0.1430 to −0.0525), −0.0151 m/s joint velocity (−0.0222 to −0.0080), −0.0144 m/s² joint acceleration (−0.0883 to +0.0632), +2.52 m/s³ jerk RMS (−0.75 to +5.93), −0.0002 m/s sliding proxy (−0.0080 to +0.0069), +0.0068 geometric contact proxy fraction (+0.0016 to +0.0121), −0.0364 s proxy episode duration (−0.0843 to +0.0094), and +0.0034 penetration fraction (+0.0016 to +0.0053). Descriptive matched-panel comparison only; objective and architecture differ.
-
-Foot sliding and contact are geometric proxies from the existing metric implementation, not contact-label agreement. Per-motion rows and the machine-readable incremental summary are in `C_DDPM_Z0_u191500_ema/`.
+Files: `C_DDPM_Z0_u191500_ema/per_motion.csv`, `summary.json`, `paired_to_B_SIT_partial.csv`, and `paired_to_geom_update24895_partial.csv`. Generated motion tensors and embeddings are retained on the research server under `/disk2/janine/mardm_geometric_losses/historical_comparison/C_DDPM_Z0_u191500_ema/run/`.
