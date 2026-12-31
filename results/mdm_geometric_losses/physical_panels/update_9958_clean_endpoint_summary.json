@@ -1,0 +1,82 @@
+{
+  "checkpoint": "/disk2/janine/mardm_geometric_losses_clean_endpoint_20270101/latest_snapshot.tar",
+  "checkpoint_sha256": "f33a794cc560932423c14cb9c1a9d324a952749375c423cf651f83190ce1cfca",
+  "checkpoint_total_it": 9958,
+  "panel": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+  "panel_count": 256,
+  "motion_tensors": "/disk2/janine/mardm_geometric_losses_clean_endpoint_20270101/physical_latest_saved/generated_motion_tensors.npz",
+  "sampling": {
+    "steps": 18,
+    "cfg": 4.5,
+    "temperature": 1.0
+  },
+  "contact_duration_definition": "contiguous distal foot joint (10/11) intervals with y<0.08m and absolute vertical speed<0.10m/s; geometric proxy only",
+  "metrics": {
+    "root_horizontal_speed_m_s": {
+      "mean": 0.35088236909359694,
+      "median": 0.3412640392780304
+    },
+    "root_horizontal_path_m": {
+      "mean": 2.4525492761749774,
+      "median": 2.6110429763793945
+    },
+    "joint_velocity_mean_m_s": {
+      "mean": 0.6949741505086422,
+      "median": 0.684955894947052
+    },
+    "joint_acceleration_mean_m_s2": {
+      "mean": 13.185065537691116,
+      "median": 13.110360622406006
+    },
+    "motion_jitter_jerk_rms_m_s3": {
+      "mean": 507.3122272491455,
+      "median": 503.88201904296875
+    },
+    "foot_sliding_proxy_speed_m_s": {
+      "mean": 0.8109879703260958,
+      "median": 0.7999780476093292
+    },
+    "foot_sliding_proxy_edges": {
+      "mean": 50.390625,
+      "median": 54.0
+    },
+    "geometric_contact_proxy_fraction": {
+      "mean": 0.1747424495342072,
+      "median": 0.17774210194369588
+    },
+    "geometric_contact_proxy_duration_s_mean": {
+      "mean": 0.06333325956676357,
+      "median": 0.06326530612244899
+    },
+    "geometric_contact_proxy_episode_count": {
+      "mean": 39.5,
+      "median": 43.0
+    },
+    "joint_center_penetration_fraction": {
+      "mean": 0.04611157004051729,
+      "median": 0.044642857142857144
+    },
+    "ankle_height_m_mean": {
+      "mean": 0.10035945544950664,
+      "median": 0.09913229197263718
+    },
+    "distal_foot_height_m_mean": {
+      "mean": 0.0440359948479454,
+      "median": 0.04286487400531769
+    }
+  },
+  "motion_tensors_sha256": "c776250197c589f73b17ea95aecabbd71c9720f6bbad168396ea1d7821723e7a",
+  "comparison_panel_rows": 256,
+  "unique_motion_ids": 247,
+  "source_cluster_bootstrap_seed": 20270101,
+  "comparison_references": {
+    "prior_incorrect_8809": {
+      "checkpoint_total_it": 8809,
+      "checkpoint_sha256": "de5f6905e24d46d32e90e4bec5123e61e520b3bb0b148b9c3927def50b21ff6f"
+    },
+    "vanilla_191500": {
+      "checkpoint_total_it": 191500,
+      "checkpoint_sha256": "194733240a9b41eda2e9fcbdbafda98b7fc03274e0138160428cec7a16f9f600"
+    }
+  }
+}
