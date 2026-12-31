@@ -6,22 +6,22 @@ Update 191,500; raw and EMA states present; EMA evaluated. Trained from scratch 
 
 Protocol: same 4,648 caption-expanded HumanML3D test entries, deterministic seed 3407, MAR=18, CFG=4.5, temperature=1, native DDPM 50-token-step sampler, retrieval groups of 32. Evaluation runs on GPUs 1–3; GPU 0 training is untouched. Generated motions are CPU-scored from saved chunks.
 
-As of 2027-01-01 08:50 KST, **2,816/4,648 entries (60.59%)** have been physically scored. FID and embedding metrics are pending.
+As of 2027-01-01 08:53 KST, **3,584/4,648 entries (77.11%)** have been physically scored. FID and embedding metrics are pending.
 
-| Metric | Generated | Ground truth, same 384 entries |
+| Metric | Generated | Ground truth, same 3,584 entries |
 |---|---:|---:|
-| Root horizontal speed (m/s) | 0.3585 | 0.3281 |
-| Root path length (m) | 2.3550 | 2.1737 |
-| Mean joint velocity (m/s) | 0.5179 | 0.4430 |
-| Mean joint acceleration (m/s²) | 3.9170 | 2.7979 |
-| Joint jerk RMS (m/s³) | 125.2668 | 84.1663 |
-| Foot sliding proxy speed (m/s) | 0.2503 | 0.1241 |
-| Geometric contact proxy fraction | 0.6620 | 0.7405 |
-| Geometric contact proxy episode duration (s) | 1.0234 | 2.1114 |
-| Joint-center penetration fraction | 0.0326 | 0.0000 |
+| Root horizontal speed (m/s) | 0.3604 | 0.3282 |
+| Root path length (m) | 2.3781 | 2.1810 |
+| Mean joint velocity (m/s) | 0.5195 | 0.4425 |
+| Mean joint acceleration (m/s²) | 3.9043 | 2.7683 |
+| Joint jerk RMS (m/s³) | 124.6961 | 82.5417 |
+| Foot sliding proxy speed (m/s) | 0.2503 | 0.1234 |
+| Geometric contact proxy fraction | 0.6581 | 0.7381 |
+| Geometric contact proxy episode duration (s) | 1.0369 | 2.1099 |
+| Joint-center penetration fraction | 0.0328 | 0.0000 |
 
-On the 2,816 matching indices, C_DDPM minus the corrected geometric-loss checkpoint was +0.1029 m/s root speed (95% source-clustered CI +0.0934 to +0.1125), +0.6850 m root path (+0.6214 to +0.7486), +0.0790 m/s joint velocity (+0.0683 to +0.0896), −2.0683 m/s² joint acceleration (−2.1810 to −1.9497), −90.65 m/s³ jerk RMS (−95.42 to −85.51), −0.1865 m/s foot sliding proxy (−0.1936 to −0.1794), +0.2082 geometric contact proxy fraction (+0.2010 to +0.2156), +0.9223 s proxy episode duration (+0.8634 to +0.9849), and −0.0307 penetration fraction (−0.0328 to −0.0285). These are interim, non-stage-matched checkpoint differences, not causal estimates.
+On the 3,584 matching indices, C_DDPM minus the corrected geometric-loss checkpoint was +0.1009 m/s root speed (95% source-clustered CI +0.0927 to +0.1094), +0.6777 m root path (+0.6219 to +0.7332), +0.0772 m/s joint velocity (+0.0682 to +0.0867), −2.0820 m/s² joint acceleration (−2.1765 to −1.9825), −91.40 m/s³ jerk RMS (−95.51 to −86.94), −0.1904 m/s foot sliding proxy (−0.1967 to −0.1841), +0.2072 geometric contact proxy fraction (+0.2007 to +0.2136), +0.9364 s proxy episode duration (+0.8824 to +0.9919), and −0.0296 penetration fraction (−0.0315 to −0.0277). These are interim, non-stage-matched checkpoint differences, not causal estimates.
 
-On those same entries, C_DDPM minus B_SIT (both update 191,500, same from-scratch seed and common initialization; different diffusion architecture/sampler) was −0.0150 m/s root speed (95% CI −0.0229 to −0.0072), −0.0981 m root path (−0.1490 to −0.0463), −0.0149 m/s joint velocity (−0.0235 to −0.0062), −0.0225 m/s² joint acceleration (−0.1077 to +0.0656), +2.12 m/s³ jerk RMS (−1.50 to +5.89), −0.0003 m/s sliding proxy (−0.0090 to +0.0080), +0.0074 geometric contact proxy fraction (+0.0013 to +0.0132), −0.0295 s proxy episode duration (−0.0807 to +0.0204), and +0.0030 penetration fraction (+0.0011 to +0.0050). Descriptive matched-panel comparison only; objective and architecture differ.
+On those same entries, C_DDPM minus B_SIT (both update 191,500, same from-scratch seed and common initialization; different diffusion architecture/sampler) was −0.0151 m/s root speed (95% CI −0.0218 to −0.0083), −0.0983 m root path (−0.1430 to −0.0525), −0.0151 m/s joint velocity (−0.0222 to −0.0080), −0.0144 m/s² joint acceleration (−0.0883 to +0.0632), +2.52 m/s³ jerk RMS (−0.75 to +5.93), −0.0002 m/s sliding proxy (−0.0080 to +0.0069), +0.0068 geometric contact proxy fraction (+0.0016 to +0.0121), −0.0364 s proxy episode duration (−0.0843 to +0.0094), and +0.0034 penetration fraction (+0.0016 to +0.0053). Descriptive matched-panel comparison only; objective and architecture differ.
 
 Foot sliding and contact are geometric proxies from the existing metric implementation, not contact-label agreement. Per-motion rows and the machine-readable incremental summary are in `C_DDPM_Z0_u191500_ema/`.
