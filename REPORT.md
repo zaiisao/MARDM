@@ -40,3 +40,16 @@ HumanML3D foot-contact helper is marked incomplete in the upstream source, so
 this run uses the original HumanML3D four contact-label channels as explicitly
 requested. The labels gate zero-displacement loss for the corresponding
 ankle/foot joints on edges labeled in contact at both endpoints.
+
+## Launch progress (2026-12-31)
+
+The run is active on GPU 0 (NVIDIA RTX A6000; approximately 29 GiB allocated,
+94% utilization at the recorded check). Dataset and AE input hashes are in
+`results/mdm_geometric_losses/input_hashes.sha256`. The full vanilla schedule
+is 191,500 optimizer updates (500 epochs, 383 batches/epoch). At update 250,
+the latest 50-update means were native diffusion loss 0.8707, joint-position
+loss 0.1621, joint-velocity loss 0.0012, foot-contact loss 0.0017, and total
+loss 1.0356. These are training values only; no final quality or physical
+metrics are available yet. Compact early logs are in
+`results/mdm_geometric_losses/initial_training_metrics.csv`; full logs and
+checkpoints remain on the server under `/disk2/janine/mardm_geometric_losses/`.
