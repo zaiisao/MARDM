@@ -89,7 +89,7 @@ Raw quality metrics improved versus the shared initial panel for all three arms,
 
 The three corrected 100-update commands and exact panel/checkpoint configuration are documented in `run_continuation.py`, `panel_manifest.json`, `matched_training_stream.csv`, and `continuation_checkpoint_manifest.json`. Large raw/EMA checkpoints and generated arrays remain on the server under `/disk2/janine/mardm_five_objective_continuation/`; compact tables and panel summaries are committed under `results/continuation/`. The prescribed generation file hashes are in `generation_files_manifest.csv`.
 
-The implementation changes are confined to `run_continuation.py` and continuation result/report files in this research branch. No production model, likelihood, trainer, inference path or previous branch was modified. The original corrected training run remains exactly 100 updates per arm; no training continued beyond update 2100.
+Relative to starting commit `06474621d34597b56929eda264f7c9599eaafe8d`, six research-only Python files add 849 lines: `run_continuation.py` +529, `summarize_continuation.py` +142, `summarize_prescribed_generation.py` +68, `generate_continuation_contact_panel.py` +41, `write_common_baseline_cohorts.py` +31, and `prepare_continuation_panels.py` +38; there are no deletions in these Python files. The complete branch diff is 39 files, +131,872 lines, mostly compact per-motion and per-source CSV evidence. No production model, likelihood, trainer, inference path or previous branch was modified. The original corrected training run remains exactly 100 updates per arm; no training continued beyond update 2100.
 
 Example exact launch commands (one process per GPU; outputs stayed outside Git):
 
