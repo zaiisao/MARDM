@@ -105,10 +105,19 @@ the FID shard sharing GPU 2. The 20-epoch
 `DDPM_MSE_finetune_control` is excluded from primary comparison because it
 uses the DDPM-XL preset and starts from a pretrained checkpoint.
 
-The first serial FID job remains on GPU 1. To shorten the wait, the same
-20-repeat evaluation was also sharded into repeat indices 0–9 and 10–19 across
-GPUs 2 and 3. The sharded run uses deterministic per-repeat seeds
-`3407 + repeat_index`; its two result files are recorded on the server under
-`/disk2/janine/mardm_geometric_losses/eval_step_8809/`. The training job
-continues on GPU 0. Full checkpoint files and evaluation logs remain on the
-server and are not committed.
+The first tool-managed training/FID sessions exited before completing. The
+latest training checkpoint was intact at update 24,512 / checkpoint epoch 63;
+138 later unsaved updates were lost. Resume now starts at epoch 64 and restores
+the saved model, EMA, AdamW, and scheduler state. The historical trainer
+checkpoint does not store RNG or sampler state, so the post-resume data order
+and stochastic draws are not bitwise continuous with the interrupted process.
+This limitation is recorded rather than treating the lost updates as complete.
+
+The interim FID evaluation has been relaunched in persistent tmux sessions as
+three disjoint shards, repeat indices 0–6, 7–13, and 14–19, across GPUs 1–3.
+Each repeat uses deterministic seed `3407 + repeat_index`; the 20-repeat
+evaluation definitions and panel are unchanged. Training resumes on GPU 0.
+The per-shard JSON and logs are under
+`/disk2/janine/mardm_geometric_losses/eval_step_8809/`. The exact B_SIT
+physical panel remains pending until an FID GPU frees. Full checkpoints and
+large logs remain on the server and are not committed.
