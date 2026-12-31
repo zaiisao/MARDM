@@ -346,6 +346,7 @@ def main():
     ap.add_argument("--arm",choices=("A","C","D"),required=True)
     ap.add_argument("--device",default="cuda:0")
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--panel-file",type=Path,default=Path("/disk2/janine/mardm_five_objective_continuation/panels.pt"))
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA is required")
@@ -353,25 +354,33 @@ def main():
     torch.backends.cuda.matmul.allow_tf32=True; torch.backends.cudnn.allow_tf32=True
     (ck,ae,post,model,ema,opt,sched,mean,std,mean_np,std_np,params,selected,selected_indices,initial_digest)=load_components(device)
     model.train(); model.clip_model.eval()
-    train=training.dataset("train",mean_np,std_np); val=training.dataset("val",mean_np,std_np)
+    train=training.dataset("train",mean_np,std_np)
     order=train_order(len(train)); epoch=6; offset=5440
-    val_ids=np.random.default_rng(902413).choice(len(val),64,replace=False)
-    val_set=set(map(int,val_ids.tolist()))
-    unseen_rng=np.random.default_rng(20261231); candidates=np.asarray([i for i in range(len(val)) if i not in val_set])
-    unseen_ids=unseen_rng.choice(candidates,64,replace=False)
+    panel_payload=torch.load(args.panel_file,map_location="cpu",weights_only=False)
+    if panel_payload.get("checkpoint_sha256")!=CKPT_SHA: raise RuntimeError("validation panel checkpoint provenance mismatch")
+    def panel(name):
+        p=panel_payload["panels"][name]
+        batch=(p["captions"],p["motion"].to(device),p["lengths"].to(device),p["batch_sha256"])
+        context=(p["latent"].to(device),p["text"].to(device),p["geometry"].to(device),p["states"].to(device),p["times"].to(device),p["lengths"].to(device))
+        return batch,context,np.asarray(p["source_indices"],dtype=np.int64)
+    valbatch,valctx,val_ids=panel("fixed")
+    unseenbatch,unseectx,unseen_ids=panel("unseen")
+    manifest=panel_payload["manifest"]
+    if valbatch[3]!=manifest["fixed_expected_batch_sha256"]: raise RuntimeError("frozen validation batch hash mismatch")
     write_json(args.out/"initialization.json",{"arm":args.arm,"checkpoint":str(CKPT),"checkpoint_sha256":sha(CKPT),
         "update":2000,"epoch":6,"offset":5440,"raw_model_sha256":initial_digest,"selected_parameter_names":list(SELECTED),
         "selected_parameter_count":sum(p.numel() for p in selected),"device":torch.cuda.get_device_name(device),
         "optimizer_groups":opt.state_dict()["param_groups"],"learning_rates":[g["lr"] for g in opt.param_groups],
         "scheduler":sched.state_dict(),"c_pidm":CPIDM,"data_order_seed":3412,
         "validation_ids":val_ids.tolist(),"validation_ids_sha256":tensor_sha(val_ids.tolist()),
-        "unseen_validation_ids":unseen_ids.tolist(),"unseen_panel_seed":20261231,"unseen_ids_sha256":tensor_sha(unseen_ids.tolist())})
-    valbatch,valctx=build_panel(val,"val",val_ids,731907,732907,736907,model,ae,post,device,mean,std)
+        "validation_batch_sha256":valbatch[3],"validation_states_sha256":tensor_sha(valctx[3]),
+        "validation_geometry_sha256":tensor_sha(valctx[2]),"validation_timesteps_sha256":tensor_sha(valctx[4]),
+        "unseen_validation_ids":unseen_ids.tolist(),"unseen_panel_seed":20261231,"unseen_ids_sha256":tensor_sha(unseen_ids.tolist()),
+        "unseen_batch_sha256":unseenbatch[3],"panel_file_sha256":sha(args.panel_file)})
     baseline=eval_panel(model,ae,post,valbatch,valctx,mean,std,val_ids)
     baseline_categories={(r["source_id"],r["replica"],r["foot_index"],r["state"],r["edge"]):
         {"category":r["dynamic_category"],"speed":r["predicted_speed_m_s"]} for r in baseline["edge_rows"]}
     save_eval(args.out,"validation_2000",baseline)
-    unseenbatch,unseectx=build_panel(val,"val",unseen_ids,821131,821132,821133,model,ae,post,device,mean,std)
     unseenbaseline=eval_panel(model,ae,post,unseenbatch,unseectx,mean,std,unseen_ids)
     unseen_categories={(r["source_id"],r["replica"],r["foot_index"],r["state"],r["edge"]):
         {"category":r["dynamic_category"],"speed":r["predicted_speed_m_s"]} for r in unseenbaseline["edge_rows"]}
