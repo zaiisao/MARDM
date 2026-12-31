@@ -16,7 +16,9 @@ import numpy as np
 import torch
 import torch.multiprocessing as mp
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+source_root = Path(os.environ.get('MARDM_EVAL_SOURCE_ROOT',
+                                 str(Path(__file__).resolve().parents[2]))).resolve()
+sys.path.insert(0, str(source_root))
 
 from models.AE import AE_models
 from models.MARDM import MARDM_models
@@ -115,9 +117,9 @@ def worker(rank, args_dict):
                          map_location='cpu', weights_only=False)
     ae = AE_models['AE_Model'](input_width=67)
     ae.load_state_dict(ae_ckpt['ae'])
-    model = MARDM_models['MARDM-SiT-XL'](ae_dim=ae.output_emb_width, cond_mode='text')
+    model = MARDM_models[args.model_name](ae_dim=ae.output_emb_width, cond_mode='text')
     ckpt = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
-    missing, unexpected = model.load_state_dict(ckpt['ema_mardm'], strict=False)
+    missing, unexpected = model.load_state_dict(ckpt[args.weights_key], strict=False)
     if unexpected or any(not k.startswith('clip_model.') for k in missing):
         raise RuntimeError(f'checkpoint mismatch: missing={missing}, unexpected={unexpected}')
     model = model.to(device).eval()
@@ -336,6 +338,8 @@ def aggregate(args, checkpoint):
     summary = {
         'checkpoint': str(checkpoint), 'checkpoint_sha256': sha256(checkpoint),
         'checkpoint_total_it': int(torch.load(checkpoint, map_location='cpu', weights_only=False)['total_it']),
+        'model_name': args.model_name, 'weights_key': args.weights_key,
+        'inference_source_root': str(source_root),
         'dataset': 'HumanML3D test split', 'sample_count': n, 'unique_index_count': int(len(np.unique(ids))),
         'retrieval_group_size': 32, 'groups': int(np.ceil(n / 32)),
         'distributed_devices': args.world_size, 'inference_batch_groups_requested': args.groups_per_inference,
@@ -371,6 +375,8 @@ def main():
     p.add_argument('--checkpoints_dir', required=True)
     p.add_argument('--dataset_dir', required=True)
     p.add_argument('--output_dir', required=True)
+    p.add_argument('--model-name', default='MARDM-SiT-XL')
+    p.add_argument('--weights-key', default='ema_mardm', choices=('ema_mardm', 'mardm'))
     p.add_argument('--seed', type=int, default=3407)
     p.add_argument('--timesteps', type=int, default=18)
     p.add_argument('--cfg', type=float, default=4.5)

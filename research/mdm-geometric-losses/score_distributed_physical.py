@@ -29,17 +29,26 @@ def main():
     p.add_argument('--dataset-dir', required=True)
     p.add_argument('--out-dir', required=True)
     p.add_argument('--seed', type=int, default=3407)
-    p.add_argument('--rank', type=int, required=True,
+    p.add_argument('--rank', type=int,
                    help='Score one finished rank archive; repeat for incremental, idempotent aggregation.')
+    p.add_argument('--archive', help='Score a completed rank/chunk archive before global aggregation.')
+    p.add_argument('--checkpoint', help='Checkpoint path used before evaluator summary exists.')
+    p.add_argument('--checkpoint-sha256', help='Checkpoint digest used before evaluator summary exists.')
     a = p.parse_args()
     torch.set_num_threads(1)
     np.seterr(all='ignore')
 
     run_dir, out_dir = Path(a.run_dir), Path(a.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    summary = json.loads((run_dir / 'summary.json').read_text())
+    summary_path = run_dir / 'summary.json'
+    summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
     ds, eval_mean, eval_std = build_dataset(argparse.Namespace(dataset_dir=a.dataset_dir), a.seed)
-    rank_path = run_dir / f'rank_{a.rank:02d}.npz'
+    if a.archive:
+        rank_path = Path(a.archive)
+    elif a.rank is not None:
+        rank_path = run_dir / f'rank_{a.rank:02d}.npz'
+    else:
+        raise ValueError('provide --archive or --rank')
     shard = np.load(rank_path, allow_pickle=False)
     ids = shard['dataset_indices'].astype(np.int64)
     if len(np.unique(ids)) != len(ids):
@@ -91,21 +100,28 @@ def main():
     metrics = {k: {'mean': float(np.mean([float(r[k]) for r in ordered])),
                    'median': float(np.median([float(r[k]) for r in ordered]))}
                for k in metric_keys}
-    total = int(summary['sample_count'])
+    total = int(summary.get('sample_count', len(ds)))
+    checkpoint_path = summary.get('checkpoint', a.checkpoint)
+    checkpoint_digest = summary.get('checkpoint_sha256', a.checkpoint_sha256)
+    checkpoint_step = summary.get('checkpoint_total_it')
+    if checkpoint_path and Path(checkpoint_path).is_file() and not checkpoint_digest:
+        checkpoint_digest = sha256(checkpoint_path)
+    if checkpoint_path and Path(checkpoint_path).is_file() and checkpoint_step is None:
+        checkpoint_step = int(torch.load(checkpoint_path, map_location='cpu', weights_only=False)['total_it'])
     result = {
         'created_at_local': dt.datetime.now().astimezone().isoformat(timespec='seconds'),
-        'checkpoint': summary['checkpoint'],
-        'checkpoint_sha256': summary['checkpoint_sha256'],
-        'checkpoint_total_it': summary['checkpoint_total_it'],
-        'dataset': summary['dataset'], 'evaluated_motion_count': len(ordered),
+        'checkpoint': checkpoint_path,
+        'checkpoint_sha256': checkpoint_digest,
+        'checkpoint_total_it': checkpoint_step,
+        'dataset': summary.get('dataset', 'HumanML3D test split'), 'evaluated_motion_count': len(ordered),
         'full_dataset_count': total, 'coverage_percent': 100.0 * len(ordered) / total,
         'newly_scored_rank': a.rank, 'newly_scored_count': len(fresh),
         'rank_archive': str(rank_path), 'rank_archive_sha256': sha256(rank_path),
         'generated_tensor_archive': str(run_dir / 'generated_motion_tensors.npz'),
-        'generated_tensor_archive_sha256': sha256(run_dir / 'generated_motion_tensors.npz'),
+        'generated_tensor_archive_sha256': sha256(run_dir / 'generated_motion_tensors.npz') if (run_dir / 'generated_motion_tensors.npz').is_file() else None,
         'embedding_archive': str(run_dir / 'embeddings.npz'),
-        'embedding_archive_sha256': sha256(run_dir / 'embeddings.npz'),
-        'fid_summary': summary['metrics'],
+        'embedding_archive_sha256': sha256(run_dir / 'embeddings.npz') if (run_dir / 'embeddings.npz').is_file() else None,
+        'fid_summary': summary.get('metrics'),
         'physical_metric_definitions': {
             'root_speed_path_joint_velocity_acceleration_jitter': 'existing evaluate_physical_panel.summarize_motion at 20 Hz',
             'foot_slide_and_geometric_contact': 'distal joints 10/11, y<0.08m and |vertical speed|<0.10m/s; geometric proxy, not contact labels',

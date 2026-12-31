@@ -1,0 +1,16 @@
+{
+  "model": "vanilla MARDM-SiT-XL (B_SIT)",
+  "checkpoint": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/B_SIT/latest.tar",
+  "checkpoint_sha256": "aeca286c18008372714768935d2bf7e3c32a6830bc10bb47b05cbfa56ae983bc",
+  "total_it": 191500,
+  "weights_key": "ema_mardm",
+  "training": {"initialization": "from scratch; common MARDM initial-state SHA-256 19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44", "seed": 3407, "batch_size": 64},
+  "evaluation": {"dataset": "HumanML3D test split, caption-expanded entries", "entries": 4648, "test_motion_ids": 4384, "seed": 3407, "mar_iterations": 18, "cfg": 4.5, "temperature": 1.0, "sampler": "native SiT transport sampler", "weights": "EMA", "retrieval_group_size": 32},
+  "status": "in progress; full-test FID pending; completed motion chunks are CPU-scored incrementally",
+  "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/B_SIT_u191500_ema/run",
+  "generated_chunk_rows_seen": 768,
+  "scored_rows": 384,
+  "total_entries": 4648,
+  "coverage_percent": 8.261617900172118,
+  "ongoing_training_gpu0_touched": false
+}
