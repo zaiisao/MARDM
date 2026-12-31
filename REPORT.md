@@ -70,3 +70,19 @@ Validation totals over the first two completed epochs were 0.5781 and 0.5023. Th
 At the latest completed validation pass, total loss was 0.3509. The saved `latest.tar` was refreshed at 2026-12-31 19:53; the process remains active.
 
 At the latest full validation pass, total loss was 0.2959. The latest resumable checkpoint was refreshed at 2026-12-31 20:19, and GPU 0 remained above 90% utilization.
+
+## Interim evaluation at update 8,809
+
+The user requested an evaluation before waiting for the full 500 epochs. I
+snapshotted the latest completed-epoch checkpoint (epoch index 22,
+global update 8,809; SHA-256 in
+`results/mdm_geometric_losses/interim_checkpoint_sha256.txt`). Two interim
+checks are running while training continues: the repository's existing
+20-repeat MARDM test evaluator on GPU 1 (multimodality disabled to keep this
+readout focused on FID/retrieval/matching/diversity), and a fixed 256-prompt
+physical panel on GPU 2. Training remains on GPU 0. The physical panel reports
+foot sliding under the existing low-and-slow geometric proxy, root horizontal
+velocity/path length, penetration, and contact-proxy duration; that duration
+is explicitly not ground-truth contact. Results will be appended when both
+jobs finish. Snapshot and full evaluation logs remain outside Git under
+`/disk2/janine/mardm_geometric_losses/eval_step_8809/`.
