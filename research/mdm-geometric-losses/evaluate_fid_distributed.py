@@ -130,7 +130,10 @@ def worker(rank, args_dict):
         deployment_prior.load_state_dict(prior_ckpt['state_dict'], strict=True)
         deployment_prior = deployment_prior.to(device).eval()
     else:
-        model = MARDM_models[args.model_name](ae_dim=ae.output_emb_width, cond_mode='text')
+        model_kwargs = {'ae_dim': ae.output_emb_width, 'cond_mode': 'text'}
+        if args.diffmlps_predict_xstart:
+            model_kwargs['diffmlps_predict_xstart'] = True
+        model = MARDM_models[args.model_name](**model_kwargs)
     ckpt = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
     missing, unexpected = model.load_state_dict(ckpt[args.weights_key], strict=False)
     if unexpected or any(not k.startswith('clip_model.') for k in missing):
@@ -371,6 +374,10 @@ def aggregate(args, checkpoint):
         'retrieval_group_size': 32, 'groups': int(np.ceil(n / 32)),
         'distributed_devices': args.world_size, 'inference_batch_groups_requested': args.groups_per_inference,
         'sampling': {'mar_iterations': args.timesteps, 'cfg': args.cfg, 'temperature': args.temperature,
+                     'latent_sampler': ('native SiT transport ODE' if 'SiT' in args.model_name
+                                        else 'native DDPM ancestral, 50 token steps'),
+                     'direct_x0_prediction': bool(args.diffmlps_predict_xstart or args.contact_prior_checkpoint),
+                     'contact_conditioned': bool(args.contact_prior_checkpoint),
                      'seed': args.seed, 'per_chunk_deterministic_seed': True,
                      'multimodality_enabled': False, 'ground_truth_test_examples_duplicated_or_omitted': False},
         'metrics': {'fid': fid, 'r_precision_real': r_real.tolist(), 'r_precision_pred': r_pred.tolist(),
@@ -406,6 +413,8 @@ def main():
     p.add_argument('--weights-key', default='ema_mardm', choices=('ema_mardm', 'mardm'))
     p.add_argument('--contact-prior-checkpoint', default=None,
                    help='optional deployment prior for contact-conditioned PhysMARD checkpoints')
+    p.add_argument('--diffmlps-predict-xstart', action='store_true',
+                   help='instantiate native DDPM denoiser with direct clean-latent prediction')
     p.add_argument('--seed', type=int, default=3407)
     p.add_argument('--timesteps', type=int, default=18)
     p.add_argument('--cfg', type=float, default=4.5)
