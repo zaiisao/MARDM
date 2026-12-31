@@ -177,7 +177,8 @@ def main(args):
         assert all([k.startswith('clip_model.') for k in missing_keys2])
         optimizer.load_state_dict(checkpoint['opt_mardm'])
         scheduler.load_state_dict(checkpoint['scheduler'])
-        epoch, it = checkpoint['ep'], checkpoint['total_it']
+        # Checkpoints are written after the full epoch, while `ep` is zero-based.
+        epoch, it = checkpoint['ep'] + 1, checkpoint['total_it']
         print("Load model epoch:%d iterations:%d" % (epoch, it))
 
     start_time = time.time()
