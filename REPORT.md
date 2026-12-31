@@ -98,8 +98,10 @@ vanilla SiT-XL run, `B_SIT`, at update 191,500 / epoch 499. Its saved config
 matches this run's model, batch size, seed, LR, warmup, EMA, and update count.
 Its checkpoint SHA-256 is
 `aeca286c18008372714768935d2bf7e3c32a6830bc10bb47b05cbfa56ae983bc`.
-That is the primary baseline; the same-panel evaluation is running now and
-will replace the secondary comparison for conclusions. The 20-epoch
+That is the primary baseline; the same-panel evaluation is queued to resume
+when a FID GPU frees, and will replace the secondary comparison for
+conclusions. A partial run was stopped before writing results after it slowed
+the FID shard sharing GPU 2. The 20-epoch
 `DDPM_MSE_finetune_control` is excluded from primary comparison because it
 uses the DDPM-XL preset and starts from a pretrained checkpoint.
 
