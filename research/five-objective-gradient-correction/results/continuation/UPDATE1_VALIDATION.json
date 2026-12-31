@@ -1,0 +1,69 @@
+{
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "global_update": 2001,
+  "all_update1_gates_passed": true,
+  "checks": {
+    "A": {
+      "arm": "A",
+      "published_arm": "A_adamw",
+      "max_objective_before_abs_diff": 0.0,
+      "max_objective_after_abs_diff": 0.0,
+      "selected_adamw_norm_published": 0.004166606498865856,
+      "selected_adamw_norm_current": 0.004166606498865856,
+      "selected_norm_abs_diff": 0.0,
+      "selected_applied_norm": 0.004166606498865856,
+      "selected_applied_norm_abs_diff": 0.0,
+      "motion_metric_abs_differences": {
+        "root_speed_m_s": 0.0,
+        "stick_horizontal_speed_m_s": 0.0,
+        "air_horizontal_speed_m_s": 0.0,
+        "slide_horizontal_speed_m_s": 0.0,
+        "whole_body_speed_m_s": 0.0
+      },
+      "tolerance": 0.0002,
+      "matched": true
+    },
+    "C": {
+      "arm": "C",
+      "published_arm": "C_arithmetic",
+      "max_objective_before_abs_diff": 0.0,
+      "max_objective_after_abs_diff": 0.0,
+      "selected_adamw_norm_published": 0.004166606500126069,
+      "selected_adamw_norm_current": 0.004166606498865856,
+      "selected_norm_abs_diff": 1.2602124205285392e-12,
+      "selected_applied_norm": 0.004166606572888833,
+      "selected_applied_norm_abs_diff": 7.27627645635831e-11,
+      "motion_metric_abs_differences": {
+        "root_speed_m_s": 0.0,
+        "stick_horizontal_speed_m_s": 0.0,
+        "air_horizontal_speed_m_s": 0.0,
+        "slide_horizontal_speed_m_s": 0.0,
+        "whole_body_speed_m_s": 0.0
+      },
+      "tolerance": 0.0002,
+      "matched": true
+    },
+    "D": {
+      "arm": "D",
+      "published_arm": "D_joint",
+      "max_objective_before_abs_diff": 0.0,
+      "max_objective_after_abs_diff": 0.0,
+      "selected_adamw_norm_published": 0.00416660649855243,
+      "selected_adamw_norm_current": 0.004166606498865856,
+      "selected_norm_abs_diff": 3.1342636819253755e-13,
+      "selected_applied_norm": 0.0041666060250838055,
+      "selected_applied_norm_abs_diff": 4.734686245497222e-10,
+      "motion_metric_abs_differences": {
+        "root_speed_m_s": 0.0,
+        "stick_horizontal_speed_m_s": 0.0,
+        "air_horizontal_speed_m_s": 0.0,
+        "slide_horizontal_speed_m_s": 0.0,
+        "whole_body_speed_m_s": 0.0
+      },
+      "tolerance": 0.0002,
+      "matched": true
+    }
+  },
+  "pilot_outputs_excluded": true,
+  "pilot_server_path": "/disk2/janine/mardm_five_objective_continuation/pilot_invalid_additive_selected_update/"
+}
