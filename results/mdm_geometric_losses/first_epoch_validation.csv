@@ -1,0 +1,6 @@
+metric,mean_over_validation_batches
+native_diffusion_loss,0.4077596781
+joint_position_loss,0.1656997152
+joint_velocity_loss,0.0018624048
+foot_contact_loss,0.0027408127
+total_loss,0.5780626535

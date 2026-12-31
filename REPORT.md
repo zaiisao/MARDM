@@ -53,3 +53,12 @@ loss 1.0356. These are training values only; no final quality or physical
 metrics are available yet. Compact early logs are in
 `results/mdm_geometric_losses/initial_training_metrics.csv`; full logs and
 checkpoints remain on the server under `/disk2/janine/mardm_geometric_losses/`.
+
+The first epoch completed and wrote the resumable `latest.tar` checkpoint on
+the server (4.69 GB). At the next progress check the run had reached update
+450/191,500. The first full validation pass (23 batches) averaged native loss
+0.40776, joint-position loss 0.16570, joint-velocity loss 0.001862, and
+foot-contact loss 0.002741; their sum is the reported total validation loss
+0.57806. Early training and first-epoch validation tables are committed under
+`results/mdm_geometric_losses/`. The estimated full schedule at the observed
+throughput is about one day, before final evaluation.
