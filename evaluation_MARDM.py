@@ -12,6 +12,30 @@ from utils.datasets import Text2MotionDataset, collate_fn
 from utils.eval_utils import evaluation_mardm
 import argparse
 
+
+def write_repeat_results(path, repeat_start, planned_count, seed, seed_each_repeat,
+                         fid, div, top1, top2, top3, matching, mm, clip_scores):
+    if not path:
+        return
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    payload = {
+        'repeat_start': repeat_start,
+        'repeat_count': len(fid),
+        'planned_repeat_count': planned_count,
+        'completed_repetitions': list(range(repeat_start, repeat_start + len(fid))),
+        'seed': seed,
+        'seed_each_repeat': seed_each_repeat,
+        'fid': np.asarray(fid).tolist(), 'diversity': np.asarray(div).tolist(),
+        'top1': np.asarray(top1).tolist(), 'top2': np.asarray(top2).tolist(),
+        'top3': np.asarray(top3).tolist(), 'matching': np.asarray(matching).tolist(),
+        'multimodality': np.asarray(mm).tolist(), 'clip_score': np.asarray(clip_scores).tolist(),
+    }
+    temp_path = path + '.tmp'
+    with open(temp_path, 'w') as repeat_file:
+        json.dump(payload, repeat_file, indent=2)
+    os.replace(temp_path, path)
+
+
 def main(args):
     #################################################################################
     #                                      Seed                                     #
@@ -118,6 +142,11 @@ def main(args):
         matching.append(best_matching)
         mm.append(best_mm)
         clip_scores.append(clip_score)
+        # Make each completed FID repetition available without waiting for
+        # the rest of its shard. Atomic replacement keeps partial JSON valid.
+        write_repeat_results(args.repeat_output, repeat_start, repeat_time, args.seed,
+                             args.seed_each_repeat, fid, div, top1, top2, top3,
+                             matching, mm, clip_scores)
 
     fid = np.array(fid)
     div = np.array(div)
@@ -129,17 +158,9 @@ def main(args):
     clip_scores = np.array(clip_scores)
 
     if args.repeat_output:
-        with open(args.repeat_output, 'w') as repeat_file:
-            json.dump({
-                'repeat_start': repeat_start,
-                'repeat_count': repeat_time,
-                'seed': args.seed,
-                'seed_each_repeat': args.seed_each_repeat,
-                'fid': fid.tolist(), 'diversity': div.tolist(),
-                'top1': top1.tolist(), 'top2': top2.tolist(), 'top3': top3.tolist(),
-                'matching': matching.tolist(), 'multimodality': mm.tolist(),
-                'clip_score': clip_scores.tolist(),
-            }, repeat_file, indent=2)
+        write_repeat_results(args.repeat_output, repeat_start, repeat_time, args.seed,
+                             args.seed_each_repeat, fid, div, top1, top2, top3,
+                             matching, mm, clip_scores)
 
     print(f'final result:')
     print(f'final result:', file=f, flush=True)

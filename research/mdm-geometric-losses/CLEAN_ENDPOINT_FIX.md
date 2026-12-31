@@ -55,4 +55,4 @@ CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u train_MARDM.py \
   --lambda_rcxyz 1 --lambda_vel 1 --lambda_fc 1
 ```
 
-The previous trainer and FID processes received Ctrl-C. Their logs and checkpoints remain untouched. Completed FID repetitions parsed from logs remain in partial JSON files under the old run's `/disk2/janine/mardm_geometric_losses/eval_step_8809/` directory. No FID results from the corrected run have been produced yet; later checkpoint evaluations should report each repetition as it completes.
+The previous trainer and FID processes received Ctrl-C. Their logs and checkpoints remain untouched. Completed FID repetitions parsed from logs remain in partial JSON files under the old run's `/disk2/janine/mardm_geometric_losses/eval_step_8809/` directory. The evaluation entry point now atomically updates its `--repeat_output` JSON after each completed repetition, so corrected-run FID results are available incrementally. No FID results from the corrected run have been produced yet.
