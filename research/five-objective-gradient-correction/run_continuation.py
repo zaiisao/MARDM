@@ -308,9 +308,15 @@ def summarize_edges(rows, cohort_key="fixed_baseline_category"):
     return out
 
 
-def eval_panel(model, ae, post, batch, context, mean, std, source_ids, baseline_categories=None):
+def eval_panel(model, ae, post, batch, context, mean, std, source_ids, baseline_categories=None, forward_seed=None):
     saved = rng_state(batch[1].device); was_training = model.training
     try:
+        # A saved panel includes its intended forward seed.  Restoring the
+        # caller's RNG afterwards is not enough: without this reset, separate
+        # checkpoint processes can evaluate different dropout/noise draws.
+        if forward_seed is not None:
+            torch.manual_seed(int(forward_seed))
+            torch.cuda.manual_seed_all(int(forward_seed))
         model.train(); model.clip_model.eval()
         with torch.no_grad():
             decoded,x4,y4,state4,masks,values,recon,terms,c2,total,times,rb,ra = forward_objectives(model,ae,post,batch,context,mean,std,False)
@@ -379,11 +385,13 @@ def main():
         "validation_geometry_sha256":tensor_sha(valctx[2]),"validation_timesteps_sha256":tensor_sha(valctx[4]),
         "unseen_validation_ids":unseen_ids.tolist(),"unseen_panel_seed":20261231,"unseen_ids_sha256":tensor_sha(unseen_ids.tolist()),
         "unseen_batch_sha256":unseenbatch[3],"panel_file_sha256":sha(args.panel_file)})
-    baseline=eval_panel(model,ae,post,valbatch,valctx,mean,std,val_ids)
+    fixed_forward_seed=int(panel_payload["panels"]["fixed"]["forward_seed"])
+    unseen_forward_seed=int(panel_payload["panels"]["unseen"]["forward_seed"])
+    baseline=eval_panel(model,ae,post,valbatch,valctx,mean,std,val_ids,forward_seed=fixed_forward_seed)
     baseline_categories={(r["source_id"],r["replica"],r["foot_index"],r["state"],r["edge"]):
         {"category":r["dynamic_category"],"speed":r["predicted_speed_m_s"]} for r in baseline["edge_rows"]}
     save_eval(args.out,"validation_2000",baseline)
-    unseenbaseline=eval_panel(model,ae,post,unseenbatch,unseectx,mean,std,unseen_ids)
+    unseenbaseline=eval_panel(model,ae,post,unseenbatch,unseectx,mean,std,unseen_ids,forward_seed=unseen_forward_seed)
     unseen_categories={(r["source_id"],r["replica"],r["foot_index"],r["state"],r["edge"]):
         {"category":r["dynamic_category"],"speed":r["predicted_speed_m_s"]} for r in unseenbaseline["edge_rows"]}
     save_eval(args.out,"validation_unseen_2000",unseenbaseline)
@@ -471,10 +479,10 @@ def main():
             write_json(args.out/f"train_diagnostic_{step:03d}.json",finite(train_diag))
             if step==1: verify_update1(args.arm,train_diag)
             # Validation replay is isolated and restores all stochastic state.
-            v=eval_panel(model,ae,post,valbatch,valctx,mean,std,val_ids,baseline_categories)
+            v=eval_panel(model,ae,post,valbatch,valctx,mean,std,val_ids,baseline_categories,fixed_forward_seed)
             save_eval(args.out,f"validation_{2000+step}",v)
             if step==100:
-                u=eval_panel(model,ae,post,unseenbatch,unseectx,mean,std,unseen_ids,unseen_categories)
+                u=eval_panel(model,ae,post,unseenbatch,unseectx,mean,std,unseen_ids,unseen_categories,unseen_forward_seed)
                 save_eval(args.out,"validation_unseen_2100",u)
             torch.save({"mardm":compact_state(model),"ema_mardm":compact_state(ema),
                 "opt_mardm":opt.state_dict(),"scheduler":sched.state_dict(),"total_it":2000+step,

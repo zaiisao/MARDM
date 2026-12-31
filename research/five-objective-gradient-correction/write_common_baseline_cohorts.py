@@ -17,8 +17,7 @@ def main():
         p=payload['panels'][name]
         batch=(p['captions'],p['motion'].to(device),p['lengths'].to(device),p['batch_sha256'])
         context=(p['latent'].to(device),p['text'].to(device),p['geometry'].to(device),p['states'].to(device),p['times'].to(device),p['lengths'].to(device))
-        torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
-        result=rc.eval_panel(model,ae,post,batch,context,mean,std,p['source_indices'])
+        result=rc.eval_panel(model,ae,post,batch,context,mean,std,p['source_indices'],forward_seed=seed)
         rows=result.pop('edge_rows');result.pop('objective_masks',None);result.pop('prediction_x4',None)
         out=Path('/disk2/janine/mardm_five_objective_continuation')/f'common_baseline_{name}_edges.csv'
         with out.open('w',newline='') as f:

@@ -1,0 +1,14 @@
+{
+  "fixed_forward_seed": 736907,
+  "old_unseeded_repeat_predictions_bitwise_equal": false,
+  "seeded_repeat_predictions_bitwise_equal": true,
+  "seeded_repeat_max_metric_abs_difference": 0.0,
+  "caller_rng_restored": true,
+  "common_baseline_rows_compared": 64372,
+  "max_speed_difference_vs_existing_common_baseline_m_s": 0.0,
+  "checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "model_mode": "train; clip model eval (existing denoising semantics)",
+  "saved_new_baseline_path": "/disk2/janine/mardm_five_objective_continuation/deterministic_validation/BASE/fixed_2000_edges.csv",
+  "unseen_forward_seed": 821133,
+  "unseen_rows": 64380
+}

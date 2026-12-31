@@ -1,5 +1,7 @@
 # Five-objective gradient correction: 100-update continuation
 
+> **Validation correction (2026-12-31):** The fixed/unseen denoising-validation values and conclusions below were produced without applying each saved panel's `forward_seed` inside `eval_panel()`. They are **superseded** by the deterministic rerun and paired source-clustered results in [`DETERMINISTIC_GENERATION_EVALUATION_REPORT.md`](DETERMINISTIC_GENERATION_EVALUATION_REPORT.md). Training results, prescribed-contact generation results, and the matched quality-panel evaluator outputs were not invalidated by this RNG issue. See the new report for the reproducibility test and corrected interpretation.
+
 ## Verdict
 
 Repeated five-objective correction did **not** establish a generalizable advantage over ordinary AdamW in 100 updates. On the matched fixed validation panel, arithmetic correction (C) and joint correction (D) stayed very close to ordinary AdamW (A); paired source-bootstrap intervals for the four baseline-defined AIR/SLIDE speed-error cohorts overlap zero. The five validation objectives did not all improve. Prescribed-contact generation showed a modest increase in target-foot AIR classification for all three arms, but also more opposite-foot lift, and the corrected arms did not outperform A consistently. The synthetic five-update result therefore did not carry over as a reliable PhysMARD-specific benefit in this 100-update test.
