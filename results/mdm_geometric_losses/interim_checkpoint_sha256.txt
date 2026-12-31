@@ -1,1 +1,1 @@
-de5f6905e24d46d32e90e4bec5123e61e520b3bb0b148b9c3927def50b21ff6f  /disk2/janine/mardm_geometric_losses/eval_step_8426/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar
+de5f6905e24d46d32e90e4bec5123e61e520b3bb0b148b9c3927def50b21ff6f  /disk2/janine/mardm_geometric_losses/eval_step_8809/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar

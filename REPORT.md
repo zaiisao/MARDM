@@ -71,18 +71,42 @@ At the latest completed validation pass, total loss was 0.3509. The saved `lates
 
 At the latest full validation pass, total loss was 0.2959. The latest resumable checkpoint was refreshed at 2026-12-31 20:19, and GPU 0 remained above 90% utilization.
 
-## Interim evaluation at update 8,809
+## Preliminary physical panel and FID status (2026-12-31)
 
-The user requested an evaluation before waiting for the full 500 epochs. I
-snapshotted the latest completed-epoch checkpoint (epoch index 22,
-global update 8,809; SHA-256 in
-`results/mdm_geometric_losses/interim_checkpoint_sha256.txt`). Two interim
-checks are running while training continues: the repository's existing
-20-repeat MARDM test evaluator on GPU 1 (multimodality disabled to keep this
-readout focused on FID/retrieval/matching/diversity), and a fixed 256-prompt
-physical panel on GPU 2. Training remains on GPU 0. The physical panel reports
-foot sliding under the existing low-and-slow geometric proxy, root horizontal
-velocity/path length, penetration, and contact-proxy duration; that duration
-is explicitly not ground-truth contact. Results will be appended when both
-jobs finish. Snapshot and full evaluation logs remain outside Git under
-`/disk2/janine/mardm_geometric_losses/eval_step_8809/`.
+The update-8,809 EMA checkpoint (epoch index 22; SHA-256
+`de5f6905e24d46d32e90e4bec5123e61e520b3bb0b148b9c3927def50b21ff6f`) and a
+saved vanilla `MARDM_SiT_XL` EMA checkpoint (update 191,500, epoch 499;
+SHA-256 `194733240a9b41eda2e9fcbdbafda98b7fc03274e0138160428cec7a16f9f600`)
+were evaluated with the same 256-prompt panel, seeds, 18-step sampler, CFG
+4.5, and temperature 1.0. Per-motion rows and the source summaries are in
+`results/mdm_geometric_losses/physical_panels/`.
+
+| Mean metric | Vanilla SiT-XL, update 191,500 | Geometric losses, update 8,809 |
+|---|---:|---:|
+| Root horizontal speed (m/s) | 0.533 | 0.439 |
+| Root horizontal path (m) | 3.491 | 3.137 |
+| Foot sliding proxy speed (m/s) | 0.338 | 1.049 |
+| Proxy contact fraction | 0.500 | 0.107 |
+| Proxy contact duration (s) | 0.497 | 0.061 |
+| Joint-center penetration fraction | 0.0122 | 0.0435 |
+
+Contact duration is a geometric low-and-slow proxy (distal foot height below
+0.08 m and vertical speed below 0.10 m/s), not a ground-truth contact label.
+This older saved SiT checkpoint is a secondary context row, not the primary
+control. The Codex artifact audit found the exact completed from-scratch
+vanilla SiT-XL run, `B_SIT`, at update 191,500 / epoch 499. Its saved config
+matches this run's model, batch size, seed, LR, warmup, EMA, and update count.
+Its checkpoint SHA-256 is
+`aeca286c18008372714768935d2bf7e3c32a6830bc10bb47b05cbfa56ae983bc`.
+That is the primary baseline; the same-panel evaluation is running now and
+will replace the secondary comparison for conclusions. The 20-epoch
+`DDPM_MSE_finetune_control` is excluded from primary comparison because it
+uses the DDPM-XL preset and starts from a pretrained checkpoint.
+
+The first serial FID job remains on GPU 1. To shorten the wait, the same
+20-repeat evaluation was also sharded into repeat indices 0–9 and 10–19 across
+GPUs 2 and 3. The sharded run uses deterministic per-repeat seeds
+`3407 + repeat_index`; its two result files are recorded on the server under
+`/disk2/janine/mardm_geometric_losses/eval_step_8809/`. The training job
+continues on GPU 0. Full checkpoint files and evaluation logs remain on the
+server and are not committed.

@@ -1,0 +1,34 @@
+{
+  "checkpoint_path": "/disk2/janine/mardm_geometric_losses/eval_step_8809/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar",
+  "checkpoint_sha256": "de5f6905e24d46d32e90e4bec5123e61e520b3bb0b148b9c3927def50b21ff6f",
+  "model": "MARDM-SiT-XL",
+  "panel": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+  "sampling": {
+    "steps": 18,
+    "cfg": 4.5,
+    "temperature": 1.0
+  },
+  "repeat_count": 20,
+  "repeat_index_ranges": [
+    [
+      0,
+      10
+    ],
+    [
+      10,
+      20
+    ]
+  ],
+  "repeat_seed": "3407 + repeat_index",
+  "multimodality": false,
+  "gpu_assignment": {
+    "0": "training",
+    "1": "original serial 20-repeat evaluator",
+    "2": "parallel repeats 0-9",
+    "3": "parallel repeats 10-19"
+  },
+  "parallel_result_paths": [
+    "/disk2/janine/mardm_geometric_losses/eval_step_8809/fid_parallel_00_10.json",
+    "/disk2/janine/mardm_geometric_losses/eval_step_8809/fid_parallel_10_20.json"
+  ]
+}

@@ -1,0 +1,3 @@
+checkpoint,checkpoint_total_it,panel_count,root_horizontal_speed_m_s,root_horizontal_path_m,foot_sliding_proxy_speed_m_s,foot_sliding_proxy_edges,geometric_contact_proxy_fraction,geometric_contact_proxy_duration_s_mean,joint_center_penetration_fraction
+vanilla_sit_191500,191500,256,0.532937147647317,3.4908320567337796,0.33792242874915246,146.703125,0.5004393883365416,0.4972209255369808,0.012211689569731773
+geometry_8809,8809,256,0.4386271700495854,3.1365820423234254,1.0493687586858869,30.8359375,0.10740898284640367,0.060588903010092315,0.043465477171222025

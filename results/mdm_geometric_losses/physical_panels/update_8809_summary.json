@@ -1,0 +1,54 @@
+{
+  "checkpoint": "/disk2/janine/mardm_geometric_losses/eval_step_8809/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar",
+  "checkpoint_total_it": 8809,
+  "panel": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+  "panel_count": 256,
+  "sampling": {
+    "steps": 18,
+    "cfg": 4.5,
+    "temperature": 1.0
+  },
+  "contact_duration_definition": "contiguous distal foot joint (10/11) intervals with y<0.08m and absolute vertical speed<0.10m/s; geometric proxy only",
+  "metrics": {
+    "root_horizontal_speed_m_s": {
+      "mean": 0.4386271700495854,
+      "median": 0.4358450174331665
+    },
+    "root_horizontal_path_m": {
+      "mean": 3.1365820423234254,
+      "median": 3.438271403312683
+    },
+    "foot_sliding_proxy_speed_m_s": {
+      "mean": 1.0493687586858869,
+      "median": 1.0376034379005432
+    },
+    "foot_sliding_proxy_edges": {
+      "mean": 30.8359375,
+      "median": 31.0
+    },
+    "geometric_contact_proxy_fraction": {
+      "mean": 0.10740898284640367,
+      "median": 0.10776772247360483
+    },
+    "geometric_contact_proxy_duration_s_mean": {
+      "mean": 0.060588903010092315,
+      "median": 0.06012820512820513
+    },
+    "geometric_contact_proxy_episode_count": {
+      "mean": 25.46484375,
+      "median": 26.5
+    },
+    "joint_center_penetration_fraction": {
+      "mean": 0.043465477171222025,
+      "median": 0.04072066326530612
+    },
+    "ankle_height_m_mean": {
+      "mean": 0.12357667868491262,
+      "median": 0.12381452322006226
+    },
+    "distal_foot_height_m_mean": {
+      "mean": 0.06368809755076654,
+      "median": 0.06343924254179001
+    }
+  }
+}

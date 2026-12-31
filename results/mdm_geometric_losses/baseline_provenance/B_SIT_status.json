@@ -1,0 +1,26 @@
+{
+  "arm": "B_SIT",
+  "step": 191500,
+  "epoch": 499,
+  "latest_checkpoint": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/B_SIT/latest.tar",
+  "gpu": "NVIDIA RTX A6000",
+  "recent_train": [
+    {
+      "step": 191500,
+      "epoch": 499,
+      "train_loss_mean50": 0.05123255029320717,
+      "grad_norm_mean50": 0.050101783126592636,
+      "lr": 1.999000499750125e-05,
+      "updates_per_sec": 3.174709238071872,
+      "gpu_memory_peak_bytes": 16235456512
+    }
+  ],
+  "recent_validation": [
+    {
+      "step": 191500,
+      "epoch": 499,
+      "loss": 0.05416026517100956
+    }
+  ],
+  "storage": "/dev/sdd2       879G  791G   43G  95% /"
+}
