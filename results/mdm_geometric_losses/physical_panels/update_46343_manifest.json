@@ -1,0 +1,68 @@
+{
+  "panel": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+  "panel_count": 256,
+  "inference": {
+    "steps": 18,
+    "cfg": 4.5,
+    "temperature": 1.0,
+    "paired_generation_seeds": "from panel; same for all checkpoints"
+  },
+  "contact_proxy_definition": "contiguous distal foot joints 10/11 with y<0.08 m and |vertical speed|<0.10 m/s; geometric proxy, not ground-truth contact labels",
+  "dynamics_definitions": {
+    "joint_velocity": "mean norm of 20 Hz finite-difference velocity over all 22 recovered joints",
+    "joint_acceleration": "mean norm of 20 Hz finite-difference acceleration over all 22 recovered joints",
+    "motion_jitter": "RMS norm of 20 Hz finite-difference jerk over all 22 recovered joints"
+  },
+  "checkpoints": [
+    {
+      "label": "update_46343",
+      "total_it": 46343,
+      "path": "/disk2/janine/mardm_geometric_losses/eval_snapshot_20270101T0142/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar",
+      "sha256": "ff88e33c6474efa7b93da85ec188ae123e807d195cb8107b12b80d68bab23acc"
+    },
+    {
+      "label": "update_31406",
+      "total_it": 31406,
+      "path": "/disk2/janine/mardm_geometric_losses/eval_latest_31500/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar",
+      "sha256": "abd00046bff4735128c430cea77049b375e7c0368b5e224f5eef9a441024a36a"
+    },
+    {
+      "label": "update_8809",
+      "total_it": 8809,
+      "path": "/disk2/janine/mardm_geometric_losses/eval_step_8809/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar",
+      "sha256": "de5f6905e24d46d32e90e4bec5123e61e520b3bb0b148b9c3927def50b21ff6f"
+    },
+    {
+      "label": "vanilla_191500",
+      "total_it": 191500,
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/MARDM_SiT_XL/model/latest.tar",
+      "sha256": "194733240a9b41eda2e9e7cbdbafda98b7fc03274e0138160428cec7a16f9f600"
+    }
+  ],
+  "motion_tensors": [
+    {
+      "checkpoint": "update_46343",
+      "path": "/disk2/janine/mardm_geometric_losses/eval_step_46343/physical/generated_motion_tensors.npz",
+      "sha256": "18798eafc4858bf60a65e289dd11e1e17292336e95f425b4f9d0b0ff6085b2d9",
+      "bytes": 9227732
+    },
+    {
+      "checkpoint": "update_31406",
+      "path": "/disk2/janine/mardm_geometric_losses/eval_step_31406/physical/generated_motion_tensors.npz",
+      "sha256": "39522768f679739e93f5319f2e6f7c63b2703786f4281035c43b28e157b098c9",
+      "bytes": 9230094
+    },
+    {
+      "checkpoint": "update_8809",
+      "path": "/disk2/janine/mardm_geometric_losses/eval_step_8809/physical_extended/generated_motion_tensors.npz",
+      "sha256": "906c256d0f864c9464af51f612327dd00443d70e8042b09ace5a3d3bb00b1a4e",
+      "bytes": 9231776
+    },
+    {
+      "checkpoint": "vanilla_191500",
+      "path": "/disk2/janine/mardm_geometric_losses/vanilla_sit_baseline/physical_extended/generated_motion_tensors.npz",
+      "sha256": "49be721861332366350d9df24a92bd9d569d8a05a359bc753948c6f63e0c4f0b",
+      "bytes": 9212599
+    }
+  ]
+}
