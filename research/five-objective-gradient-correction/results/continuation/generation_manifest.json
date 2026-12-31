@@ -1,0 +1,18 @@
+{
+  "baseline_checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "plan_manifest_sha256": "6b2f626332bcf7fae32d0c6c56426c63e193fb1cbdd7160604c688166d88bf99",
+  "plans": 16,
+  "matched_seeds": 8,
+  "files_per_arm": 128,
+  "baseline_path": "/disk2/janine/mardm_prescribed_contact_physics_comparison/raw/step_2000/arm_P",
+  "continuation_root": "/disk2/janine/mardm_five_objective_continuation/generation/step_2100",
+  "inference": {
+    "cfg": 1.0,
+    "mar_iterations": 18,
+    "ddpm_steps": 50,
+    "temperature": 1.0,
+    "contact_states": "prescribed directly"
+  },
+  "baseline_files_verified_states": 128,
+  "total_file_records": 512
+}

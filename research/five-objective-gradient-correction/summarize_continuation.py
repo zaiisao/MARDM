@@ -59,7 +59,8 @@ def summary_rows(base,cur,arm,update,split):
    'fraction_overshot_reference':float(np.mean([(p1-ref)*(1 if cat=='overpredicted' else -1)<0 for _,_,_,p0,p1,ref in vals])) if cat in ('overpredicted','underpredicted') else None})
  return out,source_out
 def main():
- all_validation=[]; all_source=[]; all_motion=[]; dynamic=[]
+ all_validation=[]; all_source=[]; all_motion=[]; dynamic=[]; five=[]; five_src=[]
+ common=json.load(open(SERVER/'common_baseline.json'))
  for split,basekey in (('fixed','fixed'),('unseen','unseen')):
   base=loadbase(basekey)
   wanted=UPDATES if split=='fixed' else (2000,2100)
@@ -67,9 +68,34 @@ def main():
    for u in wanted:
     nm=f'validation_{u}' if split=='fixed' else f'validation_unseen_{u}'
     p=SERVER/arm/f'{nm}_edges.csv'; js=SERVER/arm/f'{nm}.json'
-    if not p.exists():continue
-    rr=readcsv(p); sm,src=summary_rows(base,rr,arm,u,split);all_validation.extend(sm);all_source.extend(src)
-    d=json.load(open(js))
+    if u==2000:
+     d=common[split]['summary'];rr=list(base.values())
+    else:
+     if not p.exists():continue
+     rr=readcsv(p);d=json.load(open(js))
+    sm,src=summary_rows(base,rr,arm,u,split);all_validation.extend(sm);all_source.extend(src)
+    og=defaultdict(list)
+    for r in rr:
+     b=base.get(key(r))
+     if b is None:continue
+     fam,cat=b['family'],b['fixed_baseline_category']
+     if fam=='STICK': obj='STICK_speed'; val=float(r['predicted_speed_m_s']); initial=float(b['predicted_speed_m_s'])
+     elif fam=='AIR' and cat=='overpredicted':obj='AIR_over';val=float(r['absolute_error_m_s']);initial=float(b['absolute_error_m_s'])
+     elif fam=='AIR' and cat=='underpredicted':obj='AIR_under';val=float(r['absolute_error_m_s']);initial=float(b['absolute_error_m_s'])
+     elif fam=='SLIDE' and cat=='overpredicted':obj='SLIDE_over';val=float(r['absolute_error_m_s']);initial=float(b['absolute_error_m_s'])
+     elif fam=='SLIDE' and cat=='underpredicted':obj='SLIDE_under';val=float(r['absolute_error_m_s']);initial=float(b['absolute_error_m_s'])
+     else:continue
+     for ft in (r['foot'],'both'):
+      og[obj,ft].append((int(r['source_id']),initial,val))
+    for (obj,ft),vals in og.items():
+     per0=defaultdict(list);per1=defaultdict(list)
+     for src,x,y in vals:per0[src].append(x);per1[src].append(y)
+     ds=np.asarray([100*(np.mean(per1[s])-np.mean(per0[s])) for s in per0])
+     ci=boot(ds,2031000+u+ord(arm)+len(obj)+(0 if ft=='both' else 1))
+     five.append({'split':split,'arm':arm,'global_update':u,'objective':obj,'foot':ft,'edges':len(vals),'sources':len(per0),
+       'initial_edge_objective_cm_s':float(100*np.mean([v[1] for v in vals])),'current_edge_objective_cm_s':float(100*np.mean([v[2] for v in vals])),
+       'edge_change_cm_s':float(100*np.mean([v[2]-v[1] for v in vals])),'source_balanced_change_cm_s':float(ds.mean()),'source_ci_low_cm_s':ci[0],'source_ci_high_cm_s':ci[1]})
+     for s in per0:five_src.append({'split':split,'arm':arm,'global_update':u,'objective':obj,'foot':ft,'source_id':s,'initial_mean':float(np.mean(per0[s])),'current_mean':float(np.mean(per1[s])),'change_cm_s':float(100*(np.mean(per1[s])-np.mean(per0[s])))})
     for k,v in d['motion_metrics'].items():
      if isinstance(v,(int,float)) and v is not None:all_motion.append({'split':split,'arm':arm,'global_update':u,'metric':k,'value':v})
     for group,metrics in d['objective_values'].items():dynamic.append({'split':split,'arm':arm,'global_update':u,'metric':'dynamic_'+group,'value':metrics})
@@ -79,6 +105,8 @@ def main():
  save(OUT/'validation_per_source.csv',all_source)
  save(OUT/'validation_motion_metrics.csv',all_motion)
  save(OUT/'validation_objectives_dynamic.csv',dynamic)
+ save(OUT/'validation_five_objectives_fixed_cohort.csv',five)
+ save(OUT/'validation_five_objectives_per_source.csv',five_src)
  # Same-source arm contrasts for fixed baseline-defined cohorts.
  lookup={(r['split'],int(r['global_update']),r['arm'],r['family'],r['baseline_category'],r['foot']):r for r in all_validation}
  sl={(r['split'],int(r['global_update']),r['arm'],r['family'],r['baseline_category'],r['foot'],int(r['source_id'])):float(r['mae_change_cm_s']) for r in all_source}
