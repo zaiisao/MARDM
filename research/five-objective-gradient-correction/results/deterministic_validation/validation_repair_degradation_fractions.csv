@@ -1,0 +1,865 @@
+split,arm,global_update,family,baseline_category,measure,source_balanced_fraction,ci_low,ci_high,sources,edges
+fixed,A,2000,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2000,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2000,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2000,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2000,AIR,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,2109
+fixed,A,2000,AIR,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,2109
+fixed,A,2000,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2000,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2000,AIR,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3790
+fixed,A,2000,AIR,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3790
+fixed,A,2000,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2000,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2000,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2000,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2000,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,40,3453
+fixed,A,2000,AIR,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,40,3453
+fixed,A,2000,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2000,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2000,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2000,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2000,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,32,594
+fixed,A,2000,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,32,594
+fixed,A,2000,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2000,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2000,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,32,626
+fixed,A,2000,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,32,626
+fixed,A,2000,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2000,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2000,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2000,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2000,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,784
+fixed,A,2000,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,784
+fixed,A,2001,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2001,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2001,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2001,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2001,AIR,overpredicted,initially incorrect edges with lower absolute error,0.42286323459882863,0.33811285708338773,0.5086090374344334,37,2109
+fixed,A,2001,AIR,overpredicted,initially incorrect edges moving toward reference,0.42286323459882863,0.3402929581870196,0.5075081921004166,37,2109
+fixed,A,2001,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2001,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2001,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6526985614365818,0.5800646566339743,0.7212885056375431,41,3790
+fixed,A,2001,AIR,underpredicted,initially incorrect edges moving toward reference,0.6526985614365818,0.5799789699850444,0.7192932644372928,41,3790
+fixed,A,2001,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2001,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2001,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2001,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2001,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.011093561628728573,0.006399389479320616,0.01620342194255982,40,3453
+fixed,A,2001,AIR,within_tolerance,initially within-tolerance edges with increased error,0.48077456458912093,0.4240257171960508,0.5351044889151152,40,3453
+fixed,A,2001,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2001,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2001,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2001,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2001,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.509159177690181,0.4211396992651566,0.5928689146531981,32,594
+fixed,A,2001,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.509159177690181,0.42121890441790144,0.5958667609320001,32,594
+fixed,A,2001,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2001,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2001,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5877195665310622,0.5160865196429996,0.6617080997405902,32,626
+fixed,A,2001,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5877195665310622,0.5162689309845524,0.6598444125982503,32,626
+fixed,A,2001,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2001,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2001,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2001,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2001,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0037170037170037172,0.0,0.009513009513009513,37,784
+fixed,A,2001,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5107272571106565,0.4529014497258075,0.5673373864389181,37,784
+fixed,A,2005,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2005,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2005,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2005,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2005,AIR,overpredicted,initially incorrect edges with lower absolute error,0.515237435427669,0.42862798448495937,0.6073778268133476,37,2109
+fixed,A,2005,AIR,overpredicted,initially incorrect edges moving toward reference,0.515237435427669,0.42616261344686057,0.605229288497093,37,2109
+fixed,A,2005,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2005,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2005,AIR,underpredicted,initially incorrect edges with lower absolute error,0.48804336410950705,0.40854024173300246,0.5693743463445662,41,3790
+fixed,A,2005,AIR,underpredicted,initially incorrect edges moving toward reference,0.48804336410950705,0.4022872837367731,0.5727058972816771,41,3790
+fixed,A,2005,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2005,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2005,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2005,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2005,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.10611247224327305,0.04577154418824806,0.18107357338730717,40,3453
+fixed,A,2005,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5491370381951262,0.48494523837773457,0.6142703969612102,40,3453
+fixed,A,2005,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2005,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2005,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2005,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2005,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.618639287076794,0.5152431794157358,0.7141791261732489,32,594
+fixed,A,2005,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.618639287076794,0.5164741457473736,0.715203190295827,32,594
+fixed,A,2005,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2005,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2005,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4864839362847825,0.39222459266049997,0.5769877840400989,32,626
+fixed,A,2005,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4864839362847825,0.3927810083269494,0.5813295149487726,32,626
+fixed,A,2005,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2005,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2005,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2005,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2005,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.026686683415932427,0.013019682148140647,0.04254068770891893,37,784
+fixed,A,2005,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.4874992420249337,0.42551603215758355,0.5447322344002186,37,784
+fixed,A,2010,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2010,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2010,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2010,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2010,AIR,overpredicted,initially incorrect edges with lower absolute error,0.40849648258063576,0.3071889983731803,0.516519608183057,37,2109
+fixed,A,2010,AIR,overpredicted,initially incorrect edges moving toward reference,0.40849648258063576,0.3082782547149649,0.5178424582530762,37,2109
+fixed,A,2010,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2010,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2010,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6934680305008707,0.6220668345786843,0.7631640872444906,41,3790
+fixed,A,2010,AIR,underpredicted,initially incorrect edges moving toward reference,0.6934680305008707,0.6228980300673926,0.7638950003116155,41,3790
+fixed,A,2010,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2010,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2010,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2010,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2010,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0898061834158175,0.05136412376159477,0.14606776102867763,40,3453
+fixed,A,2010,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5138895680880102,0.45653745513140886,0.5719648458812655,40,3453
+fixed,A,2010,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2010,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2010,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2010,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2010,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5219146888499138,0.41525402112387483,0.6249795805101935,32,594
+fixed,A,2010,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5219146888499138,0.4204684527527176,0.6261630195998555,32,594
+fixed,A,2010,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2010,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2010,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4673125944749984,0.3889548433888361,0.5436688616480134,32,626
+fixed,A,2010,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4673125944749984,0.3870410016523553,0.5472897177800395,32,626
+fixed,A,2010,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2010,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2010,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2010,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2010,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0348874527530654,0.019338133046136997,0.05303281160494599,37,784
+fixed,A,2010,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.4719240245920087,0.4046163461356149,0.5406647709686245,37,784
+fixed,A,2025,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2025,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2025,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2025,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2025,AIR,overpredicted,initially incorrect edges with lower absolute error,0.4728325297711126,0.3844065346556017,0.5620918614796045,37,2109
+fixed,A,2025,AIR,overpredicted,initially incorrect edges moving toward reference,0.4737043693526296,0.3854760361817292,0.5620208518355098,37,2109
+fixed,A,2025,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2025,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2025,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5014030079162295,0.4350899228586636,0.5625524268708333,41,3790
+fixed,A,2025,AIR,underpredicted,initially incorrect edges moving toward reference,0.5014030079162295,0.4351858469621056,0.565912421687161,41,3790
+fixed,A,2025,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2025,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2025,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2025,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2025,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.16954124297070988,0.10061267374818161,0.25088822848513576,40,3453
+fixed,A,2025,AIR,within_tolerance,initially within-tolerance edges with increased error,0.585317127007141,0.5284895004837066,0.6430216918958203,40,3453
+fixed,A,2025,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2025,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2025,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2025,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2025,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.59776752804491,0.4961116338938095,0.6953590537215083,32,594
+fixed,A,2025,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.59776752804491,0.49870190076072257,0.6950272317952285,32,594
+fixed,A,2025,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2025,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2025,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4831474805427596,0.4000476177969371,0.5644783592937772,32,626
+fixed,A,2025,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4831474805427596,0.3965273849960509,0.5659018139335708,32,626
+fixed,A,2025,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2025,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2025,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2025,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2025,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.08699072212906206,0.04528098554136103,0.14827328886839752,37,784
+fixed,A,2025,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.48449146371083124,0.4202170605295605,0.5466338309156984,37,784
+fixed,A,2050,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2050,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2050,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2050,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2050,AIR,overpredicted,initially incorrect edges with lower absolute error,0.4465017498858783,0.35961951635719874,0.5340096100397816,37,2109
+fixed,A,2050,AIR,overpredicted,initially incorrect edges moving toward reference,0.4465017498858783,0.3616220045936847,0.5356119539096841,37,2109
+fixed,A,2050,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2050,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2050,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5736946768144113,0.5060148888240041,0.641686232214196,41,3790
+fixed,A,2050,AIR,underpredicted,initially incorrect edges moving toward reference,0.5738540901732507,0.5079669589903376,0.6407168416284069,41,3790
+fixed,A,2050,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2050,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2050,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2050,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2050,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.1963024510208036,0.1297582296000949,0.2736134250269716,40,3453
+fixed,A,2050,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5931419999038954,0.5376294865619955,0.6493990612311592,40,3453
+fixed,A,2050,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2050,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2050,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2050,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2050,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5414369232953392,0.4466427596248141,0.6376276772220286,32,594
+fixed,A,2050,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5414369232953392,0.44514069976809545,0.6367373749107242,32,594
+fixed,A,2050,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2050,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2050,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5192250857068219,0.44060392800183995,0.601717723695905,32,626
+fixed,A,2050,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5192250857068219,0.43855005717372064,0.6001178120141104,32,626
+fixed,A,2050,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2050,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2050,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2050,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2050,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.10302361821136526,0.05250644783722847,0.16719214435815222,37,784
+fixed,A,2050,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5017383567185939,0.4367504581733831,0.5648803441644349,37,784
+fixed,A,2100,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,A,2100,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,A,2100,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,A,2100,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,A,2100,AIR,overpredicted,initially incorrect edges with lower absolute error,0.43483611035856584,0.34344355013389066,0.5291188731144436,37,2109
+fixed,A,2100,AIR,overpredicted,initially incorrect edges moving toward reference,0.43483611035856584,0.34528683955361106,0.5294106235230643,37,2109
+fixed,A,2100,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,A,2100,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,A,2100,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6250007984654469,0.5473733116933835,0.698323031146364,41,3790
+fixed,A,2100,AIR,underpredicted,initially incorrect edges moving toward reference,0.6250805051448665,0.5448822784547956,0.6986704134066091,41,3790
+fixed,A,2100,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,A,2100,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,A,2100,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,A,2100,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,A,2100,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.18307150231014124,0.11879973855869042,0.258642833268338,40,3453
+fixed,A,2100,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5418167119914495,0.4703920564819897,0.6109083710105381,40,3453
+fixed,A,2100,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,A,2100,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,A,2100,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,A,2100,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,A,2100,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.4381656034602309,0.3432296417721685,0.5346261467470986,32,594
+fixed,A,2100,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.4381656034602309,0.34285907061711257,0.531391674458873,32,594
+fixed,A,2100,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,A,2100,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,A,2100,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5007050493090051,0.42270225207816325,0.5708145441008242,32,626
+fixed,A,2100,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5007050493090051,0.4267936142104651,0.5757002990046813,32,626
+fixed,A,2100,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,A,2100,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,A,2100,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,A,2100,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,A,2100,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.11992286565409095,0.06779032759961613,0.18575679319256394,37,784
+fixed,A,2100,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5718430204200955,0.5075279668654176,0.6376535992850221,37,784
+fixed,C,2000,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2000,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2000,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2000,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2000,AIR,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,2109
+fixed,C,2000,AIR,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,2109
+fixed,C,2000,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2000,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2000,AIR,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3790
+fixed,C,2000,AIR,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3790
+fixed,C,2000,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2000,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2000,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2000,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2000,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,40,3453
+fixed,C,2000,AIR,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,40,3453
+fixed,C,2000,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2000,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2000,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2000,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2000,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,32,594
+fixed,C,2000,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,32,594
+fixed,C,2000,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2000,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2000,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,32,626
+fixed,C,2000,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,32,626
+fixed,C,2000,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2000,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2000,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2000,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2000,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,784
+fixed,C,2000,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,784
+fixed,C,2001,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2001,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2001,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2001,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2001,AIR,overpredicted,initially incorrect edges with lower absolute error,0.475216798375773,0.3942803790508502,0.5561653753103872,37,2109
+fixed,C,2001,AIR,overpredicted,initially incorrect edges moving toward reference,0.475216798375773,0.39149415712034363,0.5572361342122488,37,2109
+fixed,C,2001,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2001,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2001,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6178720030468539,0.5432712115354407,0.6855992091908907,41,3790
+fixed,C,2001,AIR,underpredicted,initially incorrect edges moving toward reference,0.6178720030468539,0.5475505385731485,0.6843311918526696,41,3790
+fixed,C,2001,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2001,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2001,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2001,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2001,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.017595205145516966,0.008770160484523611,0.02957895317372614,40,3453
+fixed,C,2001,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5567123866767181,0.4989422231347472,0.6175770283844972,40,3453
+fixed,C,2001,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2001,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2001,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2001,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2001,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5304903537011403,0.4473612956608066,0.6147855410189509,32,594
+fixed,C,2001,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5304903537011403,0.4451332904142086,0.6159570329342451,32,594
+fixed,C,2001,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2001,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2001,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5693724046086797,0.4888241629791165,0.6451216527054285,32,626
+fixed,C,2001,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5693724046086797,0.49418644380395693,0.6500994712211623,32,626
+fixed,C,2001,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2001,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2001,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2001,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2001,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.017680108589199498,0.0006700915791824883,0.04717337330973682,37,784
+fixed,C,2001,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5245318116464361,0.4630667543451635,0.5822078766510584,37,784
+fixed,C,2005,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2005,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2005,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2005,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2005,AIR,overpredicted,initially incorrect edges with lower absolute error,0.5473944182698522,0.44981080814423713,0.6456701732484921,37,2109
+fixed,C,2005,AIR,overpredicted,initially incorrect edges moving toward reference,0.5473944182698522,0.44846731725666183,0.6442972593467599,37,2109
+fixed,C,2005,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2005,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2005,AIR,underpredicted,initially incorrect edges with lower absolute error,0.4767787253602676,0.3985632955887972,0.5532860480665504,41,3790
+fixed,C,2005,AIR,underpredicted,initially incorrect edges moving toward reference,0.4767787253602676,0.3994072027167465,0.5531315672127828,41,3790
+fixed,C,2005,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2005,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2005,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2005,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2005,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.11491828604697145,0.051338594906368606,0.1956218261115992,40,3453
+fixed,C,2005,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5357531348625464,0.4710308364449161,0.5990461190844484,40,3453
+fixed,C,2005,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2005,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2005,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2005,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2005,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5837250749291741,0.4729786822949103,0.690680248874397,32,594
+fixed,C,2005,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5837250749291741,0.47041546493251046,0.6880377293839955,32,594
+fixed,C,2005,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2005,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2005,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4721751341678212,0.3895922239082015,0.5533351159726798,32,626
+fixed,C,2005,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4721751341678212,0.3911308215276743,0.556059399456258,32,626
+fixed,C,2005,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2005,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2005,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2005,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2005,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.03463543000104265,0.018130988085286504,0.053201150503522025,37,784
+fixed,C,2005,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5181940908620749,0.4561190521516609,0.5758837974954576,37,784
+fixed,C,2010,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2010,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2010,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2010,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2010,AIR,overpredicted,initially incorrect edges with lower absolute error,0.40749475464248747,0.31165054054563146,0.5078681394542496,37,2109
+fixed,C,2010,AIR,overpredicted,initially incorrect edges moving toward reference,0.40749475464248747,0.3117931628891821,0.5096967424697555,37,2109
+fixed,C,2010,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2010,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2010,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6346146765512474,0.5462666091234296,0.7188454437223382,41,3790
+fixed,C,2010,AIR,underpredicted,initially incorrect edges moving toward reference,0.6346146765512474,0.5487742170237164,0.7219119624880675,41,3790
+fixed,C,2010,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2010,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2010,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2010,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2010,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0893936941596328,0.05040463018869518,0.14875979740274764,40,3453
+fixed,C,2010,AIR,within_tolerance,initially within-tolerance edges with increased error,0.54678509722512,0.47888101390839083,0.6091310155597245,40,3453
+fixed,C,2010,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2010,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2010,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2010,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2010,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5653977685725828,0.4696355312393123,0.6606895573439449,32,594
+fixed,C,2010,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5653977685725828,0.4675948851143543,0.663476601617545,32,594
+fixed,C,2010,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2010,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2010,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5170300310310041,0.4306539042968192,0.6017384321917045,32,626
+fixed,C,2010,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5170300310310041,0.4327831896046924,0.6020279785554382,32,626
+fixed,C,2010,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2010,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2010,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2010,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2010,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.04633557670118935,0.02455653348316392,0.07494320864256633,37,784
+fixed,C,2010,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.4859791877874881,0.4210766739514269,0.5493478415234838,37,784
+fixed,C,2025,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2025,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2025,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2025,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2025,AIR,overpredicted,initially incorrect edges with lower absolute error,0.522584011686008,0.4359445924497863,0.6090832207030372,37,2109
+fixed,C,2025,AIR,overpredicted,initially incorrect edges moving toward reference,0.5234558512675249,0.4357355907295573,0.6112072181654729,37,2109
+fixed,C,2025,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2025,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2025,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5050788616293036,0.4447054583772658,0.5664628954292663,41,3790
+fixed,C,2025,AIR,underpredicted,initially incorrect edges moving toward reference,0.5050788616293036,0.4426992249776494,0.5668482594676301,41,3790
+fixed,C,2025,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2025,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2025,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2025,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2025,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.16532104439675963,0.09608626495249142,0.24599142793438872,40,3453
+fixed,C,2025,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5940086376528841,0.5338742561726173,0.6570565845536975,40,3453
+fixed,C,2025,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2025,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2025,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2025,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2025,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.6146796241545627,0.5129030792292871,0.712935722154789,32,594
+fixed,C,2025,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.6146796241545627,0.5119324888724637,0.7162735874756929,32,594
+fixed,C,2025,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2025,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2025,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.46350923388437837,0.37342780332145403,0.5504077220359355,32,626
+fixed,C,2025,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.46350923388437837,0.3773272426571444,0.5491107477894298,32,626
+fixed,C,2025,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2025,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2025,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2025,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2025,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.097070652525198,0.053749920636284275,0.16074714699714696,37,784
+fixed,C,2025,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5625772961148454,0.5086575194959583,0.6186546696502231,37,784
+fixed,C,2050,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2050,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2050,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2050,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2050,AIR,overpredicted,initially incorrect edges with lower absolute error,0.47606161685761966,0.38758445289166227,0.5688512802458017,37,2109
+fixed,C,2050,AIR,overpredicted,initially incorrect edges moving toward reference,0.47606161685761966,0.38461286079834345,0.5678156290842016,37,2109
+fixed,C,2050,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2050,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2050,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5250478409820477,0.4508692660104972,0.5928669343387123,41,3790
+fixed,C,2050,AIR,underpredicted,initially incorrect edges moving toward reference,0.5252072543408871,0.45311284234705085,0.5932450920465515,41,3790
+fixed,C,2050,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2050,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2050,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2050,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2050,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.20082170061923632,0.1337010089106228,0.2778810754201868,40,3453
+fixed,C,2050,AIR,within_tolerance,initially within-tolerance edges with increased error,0.588026388779894,0.5239256175988565,0.6511955242140265,40,3453
+fixed,C,2050,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2050,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2050,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2050,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2050,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5797829936870595,0.4824083790836303,0.67803333923304,32,594
+fixed,C,2050,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5797829936870595,0.4815021557015295,0.676934310803083,32,594
+fixed,C,2050,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2050,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2050,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5359550912638119,0.4429320480586856,0.6263942662615755,32,626
+fixed,C,2050,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5359550912638119,0.43926323921856314,0.6289109962793837,32,626
+fixed,C,2050,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2050,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2050,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2050,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2050,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.12319773565820996,0.06933687415431486,0.19108649789035162,37,784
+fixed,C,2050,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5797492911425717,0.5193732026350603,0.6406836608269414,37,784
+fixed,C,2100,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,C,2100,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,C,2100,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,C,2100,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,C,2100,AIR,overpredicted,initially incorrect edges with lower absolute error,0.42294746976246955,0.33661237499447855,0.516341138886473,37,2109
+fixed,C,2100,AIR,overpredicted,initially incorrect edges moving toward reference,0.42294746976246955,0.33579833744796156,0.513263393117383,37,2109
+fixed,C,2100,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,C,2100,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,C,2100,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5866739157368079,0.5013775684709517,0.6643191975975109,41,3790
+fixed,C,2100,AIR,underpredicted,initially incorrect edges moving toward reference,0.5867536224162276,0.5032056343146787,0.6661046743849164,41,3790
+fixed,C,2100,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,C,2100,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,C,2100,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,C,2100,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,C,2100,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.1914393714031732,0.1306024634227274,0.26629267799539674,40,3453
+fixed,C,2100,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5878828693295178,0.5153839113301145,0.6570618007415604,40,3453
+fixed,C,2100,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,C,2100,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,C,2100,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,C,2100,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,C,2100,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5619637942787374,0.4498808718572469,0.671695347864311,32,594
+fixed,C,2100,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5619637942787374,0.4509145375193107,0.6723967552253484,32,594
+fixed,C,2100,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,C,2100,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,C,2100,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5313873260670934,0.4500941051802537,0.611168641334739,32,626
+fixed,C,2100,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5313873260670934,0.4504677814319681,0.608150418218111,32,626
+fixed,C,2100,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,C,2100,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,C,2100,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,C,2100,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,C,2100,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.14813844614239868,0.09130475899621157,0.21785933216269188,37,784
+fixed,C,2100,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.6264826188838046,0.5647479192059232,0.6907804392465954,37,784
+fixed,D,2000,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2000,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2000,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2000,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2000,AIR,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,2109
+fixed,D,2000,AIR,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,2109
+fixed,D,2000,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2000,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2000,AIR,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3790
+fixed,D,2000,AIR,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3790
+fixed,D,2000,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2000,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2000,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2000,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2000,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,40,3453
+fixed,D,2000,AIR,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,40,3453
+fixed,D,2000,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2000,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2000,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2000,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2000,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,32,594
+fixed,D,2000,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,32,594
+fixed,D,2000,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2000,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2000,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,32,626
+fixed,D,2000,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,32,626
+fixed,D,2000,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2000,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2000,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2000,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2000,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,784
+fixed,D,2000,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,784
+fixed,D,2001,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2001,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2001,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2001,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2001,AIR,overpredicted,initially incorrect edges with lower absolute error,0.4252075613847079,0.3444933846332732,0.509974533165125,37,2109
+fixed,D,2001,AIR,overpredicted,initially incorrect edges moving toward reference,0.4252075613847079,0.34210213387592975,0.5098640898143652,37,2109
+fixed,D,2001,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2001,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2001,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6165668273405632,0.5392813783726845,0.6908900590574313,41,3790
+fixed,D,2001,AIR,underpredicted,initially incorrect edges moving toward reference,0.6165668273405632,0.5397854097177555,0.6900603851101684,41,3790
+fixed,D,2001,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2001,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2001,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2001,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2001,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.04060701491031802,0.00916773249585257,0.09548479419415275,40,3453
+fixed,D,2001,AIR,within_tolerance,initially within-tolerance edges with increased error,0.49858022715225997,0.4440175382584804,0.5535871402967724,40,3453
+fixed,D,2001,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2001,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2001,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2001,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2001,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5531452657156808,0.4662776668303603,0.6389728918044855,32,594
+fixed,D,2001,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5531452657156808,0.4629355449448195,0.6404404506136963,32,594
+fixed,D,2001,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2001,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2001,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5675369731653364,0.49024578945288666,0.6455830672209371,32,626
+fixed,D,2001,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5675369731653364,0.4897527213614563,0.6478210731828586,32,626
+fixed,D,2001,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2001,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2001,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2001,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2001,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.008571215843943117,0.00044672771945499217,0.02109828009828009,37,784
+fixed,D,2001,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5337540493666975,0.48147071604581476,0.5883138413622604,37,784
+fixed,D,2005,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2005,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2005,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2005,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2005,AIR,overpredicted,initially incorrect edges with lower absolute error,0.5330793350277692,0.4364911190075395,0.627734016771654,37,2109
+fixed,D,2005,AIR,overpredicted,initially incorrect edges moving toward reference,0.5330793350277692,0.4376979536016526,0.6288556737970681,37,2109
+fixed,D,2005,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2005,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2005,AIR,underpredicted,initially incorrect edges with lower absolute error,0.47093489934570804,0.38875939434297924,0.5498321595724811,41,3790
+fixed,D,2005,AIR,underpredicted,initially incorrect edges moving toward reference,0.47093489934570804,0.3876549480353273,0.5515281832977967,41,3790
+fixed,D,2005,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2005,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2005,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2005,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2005,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.13014164178614168,0.06764775514056373,0.20814205721620432,40,3453
+fixed,D,2005,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5729138039270466,0.5122056264642081,0.6405975622222823,40,3453
+fixed,D,2005,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2005,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2005,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2005,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2005,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.6136222934075961,0.5006704502153251,0.720699789940971,32,594
+fixed,D,2005,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.6136222934075961,0.5004421227583465,0.7207728453290205,32,594
+fixed,D,2005,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2005,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2005,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4849570238284576,0.4126022820798285,0.55759667025905,32,626
+fixed,D,2005,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4849570238284576,0.4135151102767065,0.5561069544848979,32,626
+fixed,D,2005,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2005,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2005,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2005,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2005,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.03285383330837876,0.012363679318224774,0.05977526353662708,37,784
+fixed,D,2005,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5019204416338804,0.4264950047496985,0.5689138598577828,37,784
+fixed,D,2010,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2010,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2010,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2010,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2010,AIR,overpredicted,initially incorrect edges with lower absolute error,0.3880867785507252,0.295413601730762,0.48735943399752224,37,2109
+fixed,D,2010,AIR,overpredicted,initially incorrect edges moving toward reference,0.3880867785507252,0.2940946426724309,0.48623487663431625,37,2109
+fixed,D,2010,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2010,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2010,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6292284696717038,0.5492740764589319,0.7072147959344609,41,3790
+fixed,D,2010,AIR,underpredicted,initially incorrect edges moving toward reference,0.6292284696717038,0.5496159080304157,0.7057240181435201,41,3790
+fixed,D,2010,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2010,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2010,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2010,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2010,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.1194563105639705,0.05934567874689546,0.1935710665761293,40,3453
+fixed,D,2010,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5166566493694627,0.4573780433135722,0.5769338716318081,40,3453
+fixed,D,2010,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2010,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2010,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2010,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2010,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.6058433595780157,0.5016558940852334,0.7054890518191171,32,594
+fixed,D,2010,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.6058433595780157,0.5031070991746415,0.7058924126876919,32,594
+fixed,D,2010,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2010,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2010,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.48879192438393904,0.41611073869051374,0.5601792624328141,32,626
+fixed,D,2010,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.48879192438393904,0.4173644311294328,0.5595945742184484,32,626
+fixed,D,2010,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2010,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2010,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2010,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2010,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.04801663929134285,0.024462066716266318,0.07839023063874839,37,784
+fixed,D,2010,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.49046445204547967,0.42156332069943725,0.5537585304855562,37,784
+fixed,D,2025,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2025,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2025,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2025,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2025,AIR,overpredicted,initially incorrect edges with lower absolute error,0.486879813431283,0.39676418550572357,0.5756958020290626,37,2109
+fixed,D,2025,AIR,overpredicted,initially incorrect edges moving toward reference,0.4877516530128,0.3970028731276433,0.5777022531964043,37,2109
+fixed,D,2025,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2025,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2025,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5038708965680878,0.4372075871343313,0.5679597396791235,41,3790
+fixed,D,2025,AIR,underpredicted,initially incorrect edges moving toward reference,0.5038708965680878,0.435039720741745,0.5695226550883536,41,3790
+fixed,D,2025,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2025,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2025,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2025,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2025,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.18819161862924966,0.10866683486323091,0.28079954369008825,40,3453
+fixed,D,2025,AIR,within_tolerance,initially within-tolerance edges with increased error,0.602771612775166,0.5382138141831794,0.6673186160941641,40,3453
+fixed,D,2025,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2025,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2025,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2025,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2025,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.6765791014146386,0.5805051881896542,0.7639824792458505,32,594
+fixed,D,2025,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.6765791014146386,0.5794586210875263,0.7632694787828859,32,594
+fixed,D,2025,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2025,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2025,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4984508448502622,0.4024209030841956,0.5954497821310796,32,626
+fixed,D,2025,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4984508448502622,0.405143160894531,0.5940777923458879,32,626
+fixed,D,2025,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2025,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2025,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2025,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2025,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.07379334006804363,0.04678989014982098,0.10807855828162148,37,784
+fixed,D,2025,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5221741217096949,0.46233404922387134,0.5790451620807351,37,784
+fixed,D,2050,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2050,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2050,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2050,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2050,AIR,overpredicted,initially incorrect edges with lower absolute error,0.48174640952502495,0.3916807925607736,0.5786666920420048,37,2109
+fixed,D,2050,AIR,overpredicted,initially incorrect edges moving toward reference,0.48174640952502495,0.38778235585577403,0.5740990616909096,37,2109
+fixed,D,2050,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2050,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2050,AIR,underpredicted,initially incorrect edges with lower absolute error,0.5393392690730108,0.46716369687896797,0.6087972758682391,41,3790
+fixed,D,2050,AIR,underpredicted,initially incorrect edges moving toward reference,0.5394986824318504,0.4713792305501079,0.6062632444292205,41,3790
+fixed,D,2050,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2050,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2050,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2050,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2050,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.2045447725664999,0.13424634605640748,0.2856291069669942,40,3453
+fixed,D,2050,AIR,within_tolerance,initially within-tolerance edges with increased error,0.608514507320073,0.5441212935790234,0.6739984707231439,40,3453
+fixed,D,2050,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2050,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2050,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2050,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2050,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5579496194016944,0.4515620953645467,0.658947052950265,32,594
+fixed,D,2050,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5579496194016944,0.4574907695414604,0.6627661261797353,32,594
+fixed,D,2050,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2050,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2050,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5344362953617732,0.44455975785759205,0.6234612642917442,32,626
+fixed,D,2050,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5344362953617732,0.4483636058032274,0.622856547411199,32,626
+fixed,D,2050,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2050,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2050,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2050,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2050,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.10954445200492634,0.06471070589845294,0.16087059177202453,37,784
+fixed,D,2050,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5360162996329004,0.4744974906783207,0.596049695083786,37,784
+fixed,D,2100,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,136
+fixed,D,2100,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,136
+fixed,D,2100,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,136
+fixed,D,2100,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,136
+fixed,D,2100,AIR,overpredicted,initially incorrect edges with lower absolute error,0.41733510575435073,0.3265239278341637,0.5116995075176636,37,2109
+fixed,D,2100,AIR,overpredicted,initially incorrect edges moving toward reference,0.41733510575435073,0.3257643902956506,0.5133411969906506,37,2109
+fixed,D,2100,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2109
+fixed,D,2100,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2109
+fixed,D,2100,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6265814672903534,0.5469703527867965,0.7009292365654495,41,3790
+fixed,D,2100,AIR,underpredicted,initially incorrect edges moving toward reference,0.6269102573429598,0.5458685836262551,0.702770272094445,41,3790
+fixed,D,2100,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3790
+fixed,D,2100,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3790
+fixed,D,2100,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,40,3453
+fixed,D,2100,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,40,3453
+fixed,D,2100,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.15552017765616907,0.10378045032495851,0.21999901239634162,40,3453
+fixed,D,2100,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5634188754223519,0.49360445787120966,0.6314329702162231,40,3453
+fixed,D,2100,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,4,16
+fixed,D,2100,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,4,16
+fixed,D,2100,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,4,16
+fixed,D,2100,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,4,16
+fixed,D,2100,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.568011440412246,0.4691246270200578,0.6615303428975846,32,594
+fixed,D,2100,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5685074721582777,0.4715488850559278,0.6616685637492454,32,594
+fixed,D,2100,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,594
+fixed,D,2100,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,594
+fixed,D,2100,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5011083226948605,0.40840912404622126,0.5928362231580925,32,626
+fixed,D,2100,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5011083226948605,0.409076709669811,0.5884135978555224,32,626
+fixed,D,2100,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,32,626
+fixed,D,2100,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,32,626
+fixed,D,2100,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,784
+fixed,D,2100,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,784
+fixed,D,2100,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.12292334397077478,0.08088223484221507,0.16699184457336633,37,784
+fixed,D,2100,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5577536905106075,0.49970456493307297,0.6146368117736696,37,784
+unseen,A,2000,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,10,1248
+unseen,A,2000,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,10,1248
+unseen,A,2000,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,10,1248
+unseen,A,2000,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,10,1248
+unseen,A,2000,AIR,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,2700
+unseen,A,2000,AIR,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,2700
+unseen,A,2000,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2700
+unseen,A,2000,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2700
+unseen,A,2000,AIR,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,38,3440
+unseen,A,2000,AIR,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,38,3440
+unseen,A,2000,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,38,3440
+unseen,A,2000,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,38,3440
+unseen,A,2000,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3508
+unseen,A,2000,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3508
+unseen,A,2000,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3508
+unseen,A,2000,AIR,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3508
+unseen,A,2000,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,3,12
+unseen,A,2000,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,3,12
+unseen,A,2000,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,3,12
+unseen,A,2000,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,3,12
+unseen,A,2000,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,30,450
+unseen,A,2000,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,30,450
+unseen,A,2000,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,30,450
+unseen,A,2000,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,30,450
+unseen,A,2000,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,28,354
+unseen,A,2000,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,28,354
+unseen,A,2000,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,28,354
+unseen,A,2000,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,28,354
+unseen,A,2000,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,34,452
+unseen,A,2000,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,34,452
+unseen,A,2000,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,34,452
+unseen,A,2000,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,34,452
+unseen,A,2100,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,10,1248
+unseen,A,2100,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,10,1248
+unseen,A,2100,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,10,1248
+unseen,A,2100,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,10,1248
+unseen,A,2100,AIR,overpredicted,initially incorrect edges with lower absolute error,0.4552932775219526,0.3910782489331657,0.5239837819775677,37,2700
+unseen,A,2100,AIR,overpredicted,initially incorrect edges moving toward reference,0.455571906666561,0.3917178785298385,0.5267321071729599,37,2700
+unseen,A,2100,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2700
+unseen,A,2100,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2700
+unseen,A,2100,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6605024881567985,0.6066629611126554,0.7150021563502684,38,3440
+unseen,A,2100,AIR,underpredicted,initially incorrect edges moving toward reference,0.6607794964670477,0.6061366140752624,0.7153031531483252,38,3440
+unseen,A,2100,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,38,3440
+unseen,A,2100,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,38,3440
+unseen,A,2100,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3508
+unseen,A,2100,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3508
+unseen,A,2100,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.1468856921777116,0.10558268994327072,0.19117580508058293,41,3508
+unseen,A,2100,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5962983932753322,0.5474096431471139,0.6438152596841132,41,3508
+unseen,A,2100,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,3,12
+unseen,A,2100,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,3,12
+unseen,A,2100,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,3,12
+unseen,A,2100,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,3,12
+unseen,A,2100,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5361928659497414,0.4131653633085088,0.6557757175688601,30,450
+unseen,A,2100,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5361928659497414,0.4118699339297301,0.6576436708269148,30,450
+unseen,A,2100,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,30,450
+unseen,A,2100,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,30,450
+unseen,A,2100,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.5722100182239501,0.4639594382333353,0.6753640506165659,28,354
+unseen,A,2100,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.5722100182239501,0.46485280645352234,0.6739085555934433,28,354
+unseen,A,2100,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,28,354
+unseen,A,2100,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,28,354
+unseen,A,2100,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,34,452
+unseen,A,2100,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,34,452
+unseen,A,2100,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.08984493485876248,0.054200557875951745,0.12839409545373273,34,452
+unseen,A,2100,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5538637602443993,0.45796438132701356,0.6426845543770259,34,452
+unseen,C,2000,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,10,1248
+unseen,C,2000,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,10,1248
+unseen,C,2000,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,10,1248
+unseen,C,2000,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,10,1248
+unseen,C,2000,AIR,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,2700
+unseen,C,2000,AIR,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,2700
+unseen,C,2000,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2700
+unseen,C,2000,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2700
+unseen,C,2000,AIR,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,38,3440
+unseen,C,2000,AIR,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,38,3440
+unseen,C,2000,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,38,3440
+unseen,C,2000,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,38,3440
+unseen,C,2000,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3508
+unseen,C,2000,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3508
+unseen,C,2000,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3508
+unseen,C,2000,AIR,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3508
+unseen,C,2000,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,3,12
+unseen,C,2000,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,3,12
+unseen,C,2000,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,3,12
+unseen,C,2000,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,3,12
+unseen,C,2000,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,30,450
+unseen,C,2000,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,30,450
+unseen,C,2000,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,30,450
+unseen,C,2000,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,30,450
+unseen,C,2000,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,28,354
+unseen,C,2000,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,28,354
+unseen,C,2000,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,28,354
+unseen,C,2000,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,28,354
+unseen,C,2000,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,34,452
+unseen,C,2000,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,34,452
+unseen,C,2000,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,34,452
+unseen,C,2000,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,34,452
+unseen,C,2100,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,10,1248
+unseen,C,2100,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,10,1248
+unseen,C,2100,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,10,1248
+unseen,C,2100,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,10,1248
+unseen,C,2100,AIR,overpredicted,initially incorrect edges with lower absolute error,0.5008352991869823,0.4315764509661221,0.5742016836131885,37,2700
+unseen,C,2100,AIR,overpredicted,initially incorrect edges moving toward reference,0.5008352991869823,0.43320872072094346,0.5739154819710374,37,2700
+unseen,C,2100,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2700
+unseen,C,2100,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2700
+unseen,C,2100,AIR,underpredicted,initially incorrect edges with lower absolute error,0.6228793406301633,0.5674570052576315,0.677513671446984,38,3440
+unseen,C,2100,AIR,underpredicted,initially incorrect edges moving toward reference,0.6234472668559843,0.566793872277556,0.6802377763266348,38,3440
+unseen,C,2100,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,38,3440
+unseen,C,2100,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,38,3440
+unseen,C,2100,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3508
+unseen,C,2100,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3508
+unseen,C,2100,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.1669114074308234,0.12218125097017865,0.21320075542632794,41,3508
+unseen,C,2100,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5862828039356628,0.5381576845466299,0.6299389936680289,41,3508
+unseen,C,2100,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,3,12
+unseen,C,2100,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,3,12
+unseen,C,2100,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,3,12
+unseen,C,2100,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,3,12
+unseen,C,2100,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5404177073213321,0.4194622168894533,0.659683907842239,30,450
+unseen,C,2100,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5404177073213321,0.42086823598787426,0.6638864040641461,30,450
+unseen,C,2100,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,30,450
+unseen,C,2100,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,30,450
+unseen,C,2100,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.543849500295763,0.4284686178790004,0.6521480301650165,28,354
+unseen,C,2100,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.543849500295763,0.43063510279433825,0.6550357986787527,28,354
+unseen,C,2100,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,28,354
+unseen,C,2100,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,28,354
+unseen,C,2100,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,34,452
+unseen,C,2100,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,34,452
+unseen,C,2100,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.15370263814905635,0.09589486684167094,0.21929121040962482,34,452
+unseen,C,2100,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5387356878752183,0.4445971525405667,0.6311035307890805,34,452
+unseen,D,2000,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,10,1248
+unseen,D,2000,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,10,1248
+unseen,D,2000,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,10,1248
+unseen,D,2000,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,10,1248
+unseen,D,2000,AIR,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,37,2700
+unseen,D,2000,AIR,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,37,2700
+unseen,D,2000,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2700
+unseen,D,2000,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2700
+unseen,D,2000,AIR,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,38,3440
+unseen,D,2000,AIR,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,38,3440
+unseen,D,2000,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,38,3440
+unseen,D,2000,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,38,3440
+unseen,D,2000,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3508
+unseen,D,2000,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3508
+unseen,D,2000,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,41,3508
+unseen,D,2000,AIR,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,41,3508
+unseen,D,2000,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,3,12
+unseen,D,2000,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,3,12
+unseen,D,2000,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,3,12
+unseen,D,2000,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,3,12
+unseen,D,2000,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,30,450
+unseen,D,2000,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,30,450
+unseen,D,2000,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,30,450
+unseen,D,2000,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,30,450
+unseen,D,2000,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.0,0.0,0.0,28,354
+unseen,D,2000,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.0,0.0,0.0,28,354
+unseen,D,2000,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,28,354
+unseen,D,2000,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,28,354
+unseen,D,2000,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,34,452
+unseen,D,2000,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,34,452
+unseen,D,2000,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,34,452
+unseen,D,2000,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.0,0.0,0.0,34,452
+unseen,D,2100,AIR,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,10,1248
+unseen,D,2100,AIR,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,10,1248
+unseen,D,2100,AIR,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,10,1248
+unseen,D,2100,AIR,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,10,1248
+unseen,D,2100,AIR,overpredicted,initially incorrect edges with lower absolute error,0.49425465276610814,0.423046611263085,0.5686826844060815,37,2700
+unseen,D,2100,AIR,overpredicted,initially incorrect edges moving toward reference,0.49453328191071666,0.42514979071915737,0.571699430675598,37,2700
+unseen,D,2100,AIR,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,37,2700
+unseen,D,2100,AIR,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,37,2700
+unseen,D,2100,AIR,underpredicted,initially incorrect edges with lower absolute error,0.649994859138726,0.5944829119307551,0.705862352720978,38,3440
+unseen,D,2100,AIR,underpredicted,initially incorrect edges moving toward reference,0.6518584377092945,0.5949266312135233,0.7055654678442447,38,3440
+unseen,D,2100,AIR,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,38,3440
+unseen,D,2100,AIR,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,38,3440
+unseen,D,2100,AIR,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,41,3508
+unseen,D,2100,AIR,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,41,3508
+unseen,D,2100,AIR,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.1631073642616149,0.12337877238940134,0.20787857227964543,41,3508
+unseen,D,2100,AIR,within_tolerance,initially within-tolerance edges with increased error,0.5813220465112282,0.5288077921526207,0.6258449046640727,41,3508
+unseen,D,2100,SLIDE,near_stationary,initially incorrect edges with lower absolute error,0.0,0.0,0.0,3,12
+unseen,D,2100,SLIDE,near_stationary,initially incorrect edges moving toward reference,0.0,0.0,0.0,3,12
+unseen,D,2100,SLIDE,near_stationary,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,3,12
+unseen,D,2100,SLIDE,near_stationary,initially within-tolerance edges with increased error,0.0,0.0,0.0,3,12
+unseen,D,2100,SLIDE,overpredicted,initially incorrect edges with lower absolute error,0.5433883213497981,0.43267693475898883,0.6521556213249747,30,450
+unseen,D,2100,SLIDE,overpredicted,initially incorrect edges moving toward reference,0.5433883213497981,0.43172246139449305,0.6541862507104894,30,450
+unseen,D,2100,SLIDE,overpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,30,450
+unseen,D,2100,SLIDE,overpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,30,450
+unseen,D,2100,SLIDE,underpredicted,initially incorrect edges with lower absolute error,0.4676918635814036,0.3591994616902705,0.5727682792614653,28,354
+unseen,D,2100,SLIDE,underpredicted,initially incorrect edges moving toward reference,0.4676918635814036,0.35598964985485054,0.5772277083680362,28,354
+unseen,D,2100,SLIDE,underpredicted,initially within-tolerance edges now outside ±5 cm/s,0.0,0.0,0.0,28,354
+unseen,D,2100,SLIDE,underpredicted,initially within-tolerance edges with increased error,0.0,0.0,0.0,28,354
+unseen,D,2100,SLIDE,within_tolerance,initially incorrect edges with lower absolute error,0.0,0.0,0.0,34,452
+unseen,D,2100,SLIDE,within_tolerance,initially incorrect edges moving toward reference,0.0,0.0,0.0,34,452
+unseen,D,2100,SLIDE,within_tolerance,initially within-tolerance edges now outside ±5 cm/s,0.10241017064830665,0.056351306066493786,0.1552232711402915,34,452
+unseen,D,2100,SLIDE,within_tolerance,initially within-tolerance edges with increased error,0.5819854190140465,0.4889528990735703,0.6697726632310744,34,452

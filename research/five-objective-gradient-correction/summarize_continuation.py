@@ -1,11 +1,11 @@
 """Summarize matched continuation outputs with source-clustered paired intervals."""
-import csv, json, hashlib
+import csv, json, hashlib, os
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
-SERVER=Path('/disk2/janine/mardm_five_objective_continuation')
-OUT=ROOT/'research/five-objective-gradient-correction/results/continuation'
+SERVER=Path(os.environ.get('PHYS_CONTINUATION_SERVER','/disk2/janine/mardm_five_objective_continuation'))
+OUT=Path(os.environ.get('PHYS_CONTINUATION_OUT',str(ROOT/'research/five-objective-gradient-correction/results/continuation')))
 UPDATES=(2000,2001,2005,2010,2025,2050,2100)
 ARMS=('A','C','D')
 
@@ -128,15 +128,17 @@ def main():
     'n_candidate_sources':row['sources'],'n_A_sources':a['sources']})
  save(OUT/'validation_arm_contrasts.csv',contrasts)
  # Audit every matched stochastic training draw across arms.
- logs={a:[json.loads(x) for x in (SERVER/a/'training.jsonl').read_text().splitlines() if x] for a in ARMS}
- fields=('source_indices_sha256','batch_sha256','states_sha256','geometry_sha256','timesteps_sha256','forward_rng_before','forward_rng_after')
+ logs_available=all((SERVER/a/'training.jsonl').exists() for a in ARMS)
  stream=[]
- for i in range(100):
-  rec={'continuation_update':i+1}
-  for f in fields:rec[f]=logs['A'][i].get(f)
-  rec['all_arms_match']=all(all(logs[a][i].get(f)==rec[f] for f in fields) for a in ('C','D'))
-  rec['all_fallbacks_false']=all(not logs[a][i].get('fallback') for a in ARMS)
-  stream.append(rec)
- save(OUT/'matched_training_stream.csv',stream)
- print(json.dumps({'fixed_or_unseen_cohort_rows':len(all_validation),'motion_metric_rows':len(all_motion),'objective_rows':len(dynamic),'all_100_training_draws_match':all(r['all_arms_match'] for r in stream),'all_100_no_fallbacks':all(r['all_fallbacks_false'] for r in stream),'contrast_rows':len(contrasts)}))
+ if logs_available:
+  logs={a:[json.loads(x) for x in (SERVER/a/'training.jsonl').read_text().splitlines() if x] for a in ARMS}
+  fields=('source_indices_sha256','batch_sha256','states_sha256','geometry_sha256','timesteps_sha256','forward_rng_before','forward_rng_after')
+  for i in range(100):
+   rec={'continuation_update':i+1}
+   for f in fields:rec[f]=logs['A'][i].get(f)
+   rec['all_arms_match']=all(all(logs[a][i].get(f)==rec[f] for f in fields) for a in ('C','D'))
+   rec['all_fallbacks_false']=all(not logs[a][i].get('fallback') for a in ARMS)
+   stream.append(rec)
+  save(OUT/'matched_training_stream.csv',stream)
+ print(json.dumps({'fixed_or_unseen_cohort_rows':len(all_validation),'motion_metric_rows':len(all_motion),'objective_rows':len(dynamic),'all_100_training_draws_match':all(r['all_arms_match'] for r in stream) if logs_available else None,'all_100_no_fallbacks':all(r['all_fallbacks_false'] for r in stream) if logs_available else None,'contrast_rows':len(contrasts)}))
 if __name__=='__main__':main()
