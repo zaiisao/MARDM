@@ -205,10 +205,12 @@ def forward_objectives(model, ae, post, batch, context, mean, std, include_graph
     return aux
 
 
-def apply_selected_target(selected, direction, radius):
+def apply_selected_target(selected, direction, radius, selected_before):
     with torch.no_grad():
         flat = torch.cat([p.detach().reshape(-1) for p in selected])
-        target = flat + (direction.to(device=flat.device, dtype=flat.dtype) * float(radius))
+        # Replace the native selected-layer proposal with the normalized
+        # correction from S_before; do not add a second displacement.
+        target = selected_before.to(device=flat.device, dtype=flat.dtype) + (direction.to(device=flat.device, dtype=flat.dtype) * float(radius))
         offset = 0
         for p in selected:
             n = p.numel(); p.copy_(target[offset:offset+n].reshape_as(p)); offset += n
@@ -414,7 +416,7 @@ def main():
         radius=float((after_adam-before_selected).double().norm())
         used_fallback=bool(args.arm in ("C","D") and (direction is None or radius<=0))
         if args.arm in ("C","D") and direction is not None and radius>0:
-            apply_selected_target(selected,direction,radius)
+            apply_selected_target(selected,direction,radius,before_selected)
         elif args.arm in ("C","D"):
             fallback_count+=1
         if used_fallback: direction_meta["fallback_applied"]="ordinary_adamw"
@@ -422,6 +424,9 @@ def main():
         selected_after=torch.cat([p.detach().reshape(-1) for p in selected])
         selected_actual=(selected_after-before_selected).double()
         actual_R=float(selected_actual.norm())
+        if args.arm in ("C","D") and direction is not None and not used_fallback:
+            relative_norm_error=abs(actual_R-radius)/max(radius,1e-30)
+            if relative_norm_error>2e-6: raise RuntimeError(f"selected-layer replacement norm mismatch at update {step}: {relative_norm_error}")
         logrow={"arm":args.arm,"continuation_update":step,"global_update":2000+step,"epoch":epoch,
             "offset_before":offset0,"offset_after":offset,"source_indices":ids.tolist(),
             "source_indices_sha256":tensor_sha(ids.tolist()),"batch_sha256":batch[3],
@@ -512,8 +517,10 @@ def verify_update1(arm, diag):
     record={"arm":arm,"published_arm":desired,"max_objective_before_abs_diff":before_err,
         "max_objective_after_abs_diff":after_err,"selected_adamw_norm_published":old_r,
         "selected_adamw_norm_current":new_r,"selected_norm_abs_diff":abs(old_r-new_r),
+        "selected_applied_norm":float(diag["selected_applied_norm"]),
+        "selected_applied_norm_abs_diff":abs(float(diag["selected_applied_norm"])-old_r),
         "motion_metric_abs_differences":motion_diff,"tolerance":0.0002,
-        "matched":max([before_err,after_err,abs(old_r-new_r),*motion_diff.values()])<0.0002}
+        "matched":max([before_err,after_err,abs(old_r-new_r),abs(float(diag["selected_applied_norm"])-old_r),*motion_diff.values()])<0.0002}
     check_dir=Path(__file__).resolve().parent/"results"/"continuation";check_dir.mkdir(parents=True,exist_ok=True)
     write_json(check_dir/f"update1_check_{arm}.json",record)
     if not record["matched"]: raise RuntimeError(f"update 1 differs from frozen replay: {record}")
