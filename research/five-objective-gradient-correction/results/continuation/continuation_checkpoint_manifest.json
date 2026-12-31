@@ -1,0 +1,41 @@
+{
+  "initial_checkpoint_path": "/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt",
+  "initial_checkpoint_sha256": "0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1",
+  "initial_position": {
+    "total_it": 2000,
+    "epoch": 6,
+    "offset": 5440
+  },
+  "arms": {
+    "A": {
+      "final_checkpoint_path": "/disk2/janine/mardm_five_objective_continuation/A/step_2100.pt",
+      "final_checkpoint_sha256": "ff6383427bf8fb882825331dfe97e7c6763611e1202884f6f12a0c80d63de6ba",
+      "total_it": 2100,
+      "updates": 100,
+      "initial_model_digest": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+      "final_model_digest": "11d6903d9c17d9198eff5aeabaac297dc26b971215d528db4643001009e2bcee",
+      "fallback_count": 0,
+      "elapsed_seconds": 596.409975528717
+    },
+    "C": {
+      "final_checkpoint_path": "/disk2/janine/mardm_five_objective_continuation/C/step_2100.pt",
+      "final_checkpoint_sha256": "6947d8ee258a122a8e4cef7c85b342b1493c29d8a5ad89c89f88eec0cf6bdaae",
+      "total_it": 2100,
+      "updates": 100,
+      "initial_model_digest": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+      "final_model_digest": "f44e9877dbfef80c959ae380d5148b980d0f9407f9aa673ff138f06fba064bd9",
+      "fallback_count": 0,
+      "elapsed_seconds": 608.1381149291992
+    },
+    "D": {
+      "final_checkpoint_path": "/disk2/janine/mardm_five_objective_continuation/D/step_2100.pt",
+      "final_checkpoint_sha256": "762a979db3a5c4764716a14a652f4a5a77c9593b50885ac23f206c392a17db71",
+      "total_it": 2100,
+      "updates": 100,
+      "initial_model_digest": "d24bdc5494009b243f9f9cf6fcc6ab0c1031cc78f43fc0c3f2289906b51bca31",
+      "final_model_digest": "c84bf15628978be06fffa0f733c3b1ae9751842bbd0d383f47ed7fba4ff554bb",
+      "fallback_count": 0,
+      "elapsed_seconds": 607.5720880031586
+    }
+  }
+}
