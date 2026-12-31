@@ -83,6 +83,41 @@ def candidate_blocks(x, y, states, lengths, foot_indices=None):
     return blocks
 
 
+FIVE_OBJECTIVE_NAMES = ("STICK_speed", "AIR_over", "AIR_under", "SLIDE_over", "SLIDE_under")
+
+
+def five_objective_masks(x4, y4, state4, lengths, r, b):
+    """Detached edge membership for the five observable speed objectives."""
+    states0, states1 = state4[..., :-1], state4[..., 1:]
+    edge_n = lengths.repeat(r).reshape(r, b) - 1
+    valid = torch.arange(x4.shape[-2], device=x4.device)[None, None, None, :] < edge_n[:, :, None, None]
+    persistent = (states0 == states1) & valid
+    state = states1
+    speed = torch.linalg.vector_norm(x4, dim=-1)
+    ref_speed = torch.linalg.vector_norm(y4, dim=-1)
+    error = (speed - ref_speed).detach()
+    stick = persistent & ((state == 1) | (state == 3) | (state == 5))
+    air = persistent & (state == 0)
+    slide = persistent & ((state == 2) | (state == 4) | (state == 6))
+    masks = (stick, air & (error > .05), air & (error < -.05),
+             slide & (error > .05), slide & (error < -.05))
+    return tuple(m.detach() for m in masks), speed, ref_speed, error
+
+
+def five_objective_values(x4, y4, masks):
+    speed = torch.linalg.vector_norm(x4, dim=-1)
+    ref = torch.linalg.vector_norm(y4, dim=-1)
+    vals = []
+    for i, mask in enumerate(masks):
+        if not bool(mask.any()):
+            vals.append(None)
+        elif i == 0:
+            vals.append(speed[mask].mean())
+        else:
+            vals.append((speed - ref).abs()[mask].mean())
+    return vals
+
+
 def q_inner(x, y, rho):
     n = x.shape[0]
     xm, ym = x.mean(0), y.mean(0)
@@ -645,12 +680,13 @@ def verify_pcgrad_gram():
 
 def main():
     csv.field_size_limit(sys.maxsize)
-    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--constrained-displacement",action="store_true");ap.add_argument("--named-target-only",action="store_true");ap.add_argument("--apply-displacement",type=Path);ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
+    ap=argparse.ArgumentParser(); ap.add_argument("--replicate",type=int,required=True); ap.add_argument("--device",default="cuda:0");ap.add_argument("--out",type=Path,required=True);ap.add_argument("--batch-size",type=int,default=64);ap.add_argument("--split",choices=("train","val"),default="train");ap.add_argument("--conditions",default="0,1,12,24,40,49,mixed");ap.add_argument("--stronger-c2-only",action="store_true");ap.add_argument("--population-attribution",action="store_true");ap.add_argument("--four-arm-c2",action="store_true");ap.add_argument("--constrained-displacement",action="store_true");ap.add_argument("--five-objective-correction",action="store_true");ap.add_argument("--named-target-only",action="store_true");ap.add_argument("--apply-displacement",type=Path);ap.add_argument("--population-results-dir",type=Path,default=Path("/disk2/janine/mardm_frozen_velocity_counterbalance/stronger_c2/final_mixed"));ap.add_argument("--checkpoint",type=Path,default=CKPT);ap.add_argument("--checkpoint-sha256",default=EXPECTED);ap.add_argument("--cpu-threads",type=int,default=None)
     args=ap.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
     if args.population_attribution and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only): raise ValueError("population attribution requires --stronger-c2-only --conditions mixed")
     if args.four_arm_c2 and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.population_attribution): raise ValueError("four-arm replay requires --stronger-c2-only --conditions mixed and excludes population-attribution mode")
     if args.constrained_displacement and (args.conditions.strip().lower() not in ("mixed","12") or not args.stronger_c2_only or args.population_attribution or args.four_arm_c2): raise ValueError("constrained displacement requires --stronger-c2-only and mixed or named t=12 replay mode")
     if args.named_target_only and (not args.constrained_displacement or args.conditions.strip()!="12" or args.split!="train" or args.replicate!=1): raise ValueError("named target projection requires constrained training replicate 1 at t=12")
+    if args.five_objective_correction and (not args.stronger_c2_only or args.conditions.strip().lower()!="mixed" or args.population_attribution or args.four_arm_c2 or args.constrained_displacement): raise ValueError("five-objective correction requires the native mixed-timestep stronger-C2 replay mode")
     if args.apply_displacement and (args.conditions.strip().lower()!="mixed" or not args.stronger_c2_only or args.split!="val" or args.constrained_displacement or args.four_arm_c2): raise ValueError("applying a frozen displacement requires --stronger-c2-only --conditions mixed --split val")
     device=torch.device(args.device)
     if device.type!="cuda" or not torch.cuda.is_available(): raise RuntimeError("CUDA required for this diagnostic")
@@ -745,7 +781,7 @@ def main():
     (args.out/f"numerical_{args.replicate}.json").write_text(json.dumps(sanity,indent=2)+"\n")
     params=[p for p in model.parameters() if p.requires_grad]
     r=model.diffmlps_batch_mul
-    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]; population_rows=[]; four_arm_updates=[]; four_arm_motion=[]; four_arm_target_directions=[]; four_arm_gradient_meta=[]; constrained_summary=[]; constrained_targets=[]; constrained_groups=[]; heldout_summary=[]; heldout_targets=[]
+    all_gradient_rows=[]; all_motion_rows=[]; alignment_rows=[]; blockpref_rows=[]; stress_rows=[]; selectivity_rows=[]; population_rows=[]; four_arm_updates=[]; four_arm_motion=[]; four_arm_target_directions=[]; four_arm_gradient_meta=[]; constrained_summary=[]; constrained_targets=[]; constrained_groups=[]; heldout_summary=[]; heldout_targets=[]; five_summary=[]; five_objectives=[]; five_targets=[]; five_finite_difference=[]
     token_stride=ae.temporal_stride
     times_conditions=[-1 if q.strip().lower()=="mixed" else int(q) for q in args.conditions.split(",")]
     if any(q not in TIMES for q in times_conditions): raise ValueError(f"unknown timestep condition: {times_conditions}")
@@ -776,6 +812,201 @@ def main():
         blocks=candidate_blocks(x4.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
         taus=stick_sd*torch.sqrt(var/CPIDM)
         denom=float(r*b)
+        if args.five_objective_correction:
+            pnames=[n for n,p in model.named_parameters() if p.requires_grad]
+            required_names=("DiffMLPs.net.final_layer.linear.weight","DiffMLPs.net.final_layer.linear.bias")
+            selected_indices=[pnames.index(n) for n in required_names if n in pnames]
+            if len(selected_indices)!=2: raise RuntimeError(f"five-objective subset names not found exactly: {required_names}")
+            trainable_all_indices=[i for i,p in enumerate(all_params) if p.requires_grad]
+            masks,speed0,ref_speed,error0=five_objective_masks(x4,y4,rep_state4,rep_lengths,r,b)
+            objective_values=five_objective_values(x4,y4,masks)
+            counts=[]
+            for name,mask in zip(FIVE_OBJECTIVE_NAMES,masks):
+                nzidx=torch.nonzero(mask,as_tuple=False)
+                sources={int(ids[int(j)].item()) for j in nzidx[:,1].detach().cpu().tolist()} if len(nzidx) else set()
+                counts.append({"objective":name,"eligible_edges":int(mask.sum()),"eligible_sources":len(sources)})
+            d_adam=None; base_info=None; g_rows=[]; full_dots=[]; full_norms=[]; active_names=[]; fd_rows=[]
+            if args.apply_displacement:
+                payload=torch.load(args.apply_displacement,map_location="cpu",weights_only=False)
+                if payload.get("payload_type")!="five_objective" or payload.get("checkpoint_sha256")!=checkpoint_hash: raise RuntimeError("five-objective displacement payload identity mismatch")
+                if payload.get("parameter_names")!=pnames or payload.get("selected_parameter_names")!=list(required_names): raise RuntimeError("five-objective parameter ordering/subset mismatch")
+                R=float(payload["selected_adamw_norm"]); d_adam=payload["delta_adamw"]
+                arithmetic_unit=payload.get("arithmetic_unit");joint_unit=payload.get("joint_unit")
+            else:
+                c2_for_adam=amplitude_component(blocks,taus.reshape(-1),denom,1.,lambda st:st in (0,2,4,6))
+                g_adam=grad_tuple(B+c2_for_adam,params,False)
+                restore_frozen_state()
+                for p,g in zip(params,g_adam): p.grad=None if g is None else g.to(device=p.device,dtype=p.dtype).clone()
+                preclip=float(torch.nn.utils.clip_grad_norm_(model.parameters(),1.0).detach())
+                clip_factor=min(1.,1./preclip) if preclip>0 else 1.
+                optimizer.step()
+                d_adam=tuple((p.detach().cpu()-original_cpu[i]) for i,p in zip(trainable_all_indices,params))
+                base_info={"preclip_gradient_norm":preclip,"clip_factor":clip_factor,"displacement_norm":tuple_norm_cpu(d_adam)}
+                del g_adam,c2_for_adam
+                restore_frozen_state()
+                if digest_params(model)!=model_digest or not optimizer_matches_snapshot(): raise RuntimeError("model/optimizer restoration failed after ordinary AdamW proposal")
+                # Rebuild the identical graph after the disposable AdamW proposal.
+                torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                recon,pred=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                decoded=ae.decode(pred.reshape(r*b,pred.shape[2],pred.shape[3]).transpose(1,2)).float()
+                parts=training.physical_nll(decoded,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+                B=recon+sum(parts.values())
+                pts,_,_=support_velocities(decoded,rep_lengths,mean,std,rep_geom)
+                x=selected_velocity(pts,rep_states);x4=x.reshape(r,b,2,frames-1,2)
+                blocks=candidate_blocks(x4.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
+                masks,speed0,ref_speed,error0=five_objective_masks(x4,y4,rep_state4,rep_lengths,r,b)
+                objective_values=five_objective_values(x4,y4,masks)
+                # Save only the selected-layer gradient rows, while using each
+                # complete objective gradient once for the full AdamW projection.
+                for name,loss,mask in zip(FIVE_OBJECTIVE_NAMES,objective_values,masks):
+                    if loss is None: continue
+                    gfull=grad_tuple(loss,params,True)
+                    row_parts=[]
+                    for pi in selected_indices:
+                        gi=gfull[pi];row_parts.append(torch.zeros(params[pi].shape,dtype=params[pi].dtype,device="cpu").reshape(-1).double() if gi is None else gi.reshape(-1).double())
+                    row=torch.cat(row_parts)
+                    g_rows.append(row);active_names.append(name)
+                    full_dots.append(tuple_dot_grads(gfull,d_adam));full_norms.append(tuple_norm_cpu(gfull))
+                    del gfull,row_parts,row
+                if g_rows:
+                    G=torch.stack(g_rows)
+                    raw_norms=G.norm(dim=1)
+                else:
+                    G=torch.empty((0,0),device=device,dtype=torch.float64);raw_norms=torch.empty(0,device=device,dtype=torch.float64)
+                d_adam_s=torch.as_tensor(selected_flat(d_adam,selected_indices),device="cpu",dtype=torch.float64)
+                R=float(d_adam_s.norm().detach())
+                arithmetic_unit=None;joint_unit=None; gram=None;solver=None; coeff=None; eigenvalues=None; condition=None; effective_rank=None; selected_first_order=[]
+                if len(active_names)==5 and bool((raw_norms>0).all()) and R>0:
+                    A=G/raw_norms[:,None]
+                    gram=A@A.T
+                    eye=torch.eye(5,device=device,dtype=torch.float64)
+                    rhs=1./raw_norms
+                    coeff=torch.linalg.solve(gram+1e-6*eye,rhs)
+                    direction=-(A.T@coeff)
+                    dnorm=float(direction.norm().detach())
+                    if dnorm>0:
+                        joint_unit=direction/dnorm
+                        arithmetic=-G.mean(0)
+                        anorm=float(arithmetic.norm().detach())
+                        if anorm>0: arithmetic_unit=arithmetic/anorm
+                        eig=torch.linalg.eigvalsh(gram).detach().cpu().numpy()
+                        eigenvalues=eig.tolist()
+                        positive=eig[eig>max(1e-14,float(eig.max())*1e-12)]
+                        condition=float((eig.max()+1e-6)/(max(0.,eig.min())+1e-6))
+                        effective_rank=float((eig.sum()**2)/(np.square(eig).sum())) if np.square(eig).sum()>0 else 0.
+                        selected_first_order=(G@(R*joint_unit)).detach().cpu().tolist()
+                        solver={"regularization":1e-6,"residual_norm":float(((gram+1e-6*eye)@coeff-rhs).norm().detach()),"objective_derivatives_unscaled_direction":(G@direction).detach().cpu().tolist(),"predicted_derivatives_at_R":selected_first_order,"all_predicted_negative":bool((G@(R*joint_unit)<0).all()),"active_eigenvalues_gt_1e-12_relative":int(len(positive))}
+                    else: joint_unit=None
+                else:
+                    solver={"status":"incomplete_or_zero_gradient_objective_set","active_objectives":active_names}
+                d_adam_selected_dot=(G@d_adam_s).detach().cpu().numpy().tolist() if len(active_names) else []
+                outside_dot=(np.asarray(full_dots)-np.asarray(d_adam_selected_dot)).tolist() if len(active_names) else []
+                for i,(name,count_row,value) in enumerate(zip(FIVE_OBJECTIVE_NAMES,counts,objective_values)):
+                    ai=active_names.index(name) if name in active_names else None
+                    five_objectives.append({"replicate":args.replicate,"split":args.split,"condition":label,"objective":name,"eligible_edges":count_row["eligible_edges"],"eligible_sources":count_row["eligible_sources"],"value_before":None if value is None else float(value.detach()),"gradient_norm_selected":None if ai is None else float(raw_norms[ai]),"gradient_norm_full":None if ai is None else full_norms[ai],"full_gradient_dot_adamw":None if ai is None else full_dots[ai],"selected_gradient_dot_adamw_selected_part":None if ai is None else d_adam_selected_dot[ai],"outside_gradient_dot_adamw":None if ai is None else outside_dot[ai]})
+                if joint_unit is not None:
+                    # Symmetric finite differences along the selected-layer joint direction.
+                    for eps_fd in (.05,.025):
+                        fd_pair=[]
+                        for sign_fd in (1.,-1.):
+                            disp=replace_selected(tuple(torch.zeros_like(z) for z in d_adam),selected_indices,(sign_fd*eps_fd*R*joint_unit).detach().cpu().numpy())
+                            restore_frozen_state()
+                            with torch.no_grad():
+                                for p,z in zip(params,disp): p.add_(z.to(device=p.device,dtype=p.dtype))
+                            torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                            with torch.no_grad(): _,pfd=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                            df=ae.decode(pfd.reshape(r*b,pfd.shape[2],pfd.shape[3]).transpose(1,2)).float()
+                            vf=selected_velocity(support_velocities(df,rep_lengths,mean,std,rep_geom)[0],rep_states).reshape(r,b,2,frames-1,2)
+                            fd_pair.append([None if z is None else float(z.detach()) for z in five_objective_values(vf,y4,masks)])
+                            restore_frozen_state()
+                        for oi,name in enumerate(FIVE_OBJECTIVE_NAMES):
+                            if fd_pair[0][oi] is None or fd_pair[1][oi] is None: continue
+                            fd=(fd_pair[0][oi]-fd_pair[1][oi])/(2*eps_fd)
+                            pred=float(selected_first_order[oi])
+                            fd_rows.append({"objective":name,"epsilon_fraction_of_R":eps_fd,"predicted_derivative_per_fraction":pred,"symmetric_finite_difference":fd,"absolute_difference":abs(fd-pred),"relative_difference":abs(fd-pred)/max(1e-12,abs(pred))})
+                if digest_params(model)!=model_digest or not optimizer_matches_snapshot(): raise RuntimeError("model/optimizer restoration failed after finite-difference check")
+            # Build matched full-parameter displacements from the exact AdamW
+            # proposal and selected-layer unit vectors; no second AdamW call.
+            zero_full=tuple(torch.zeros_like(z) for z in d_adam)
+            selected_zero=np.zeros_like(selected_flat(d_adam,selected_indices))
+            def compose(outside, selected): return replace_selected(outside,selected_indices,np.asarray(selected,dtype=np.float64))
+            arm_specs=[]
+            arm_specs.append(("0_frozen",zero_full,"zero",None))
+            arm_specs.append(("A_adamw",d_adam,"ordinary",None))
+            arm_specs.append(("B_no_selected_layer",compose(d_adam,selected_zero),"base_outside",selected_zero))
+            if joint_unit is not None and R>0:
+                u_np=(R*arithmetic_unit).detach().cpu().numpy();d_np=(R*joint_unit).detach().cpu().numpy()
+                if arithmetic_unit is not None:
+                    arm_specs.append(("C_arithmetic",compose(d_adam,u_np),"outside_adamw",u_np))
+                arm_specs.extend([
+                    ("D_joint",compose(d_adam,d_np),"outside_adamw",d_np),
+                    ("E_isolated_joint",compose(zero_full,d_np),"isolated",d_np),
+                    ("D_joint_0.25R",compose(d_adam,.25*d_np),"outside_adamw",.25*d_np),
+                    ("D_joint_2R",compose(d_adam,2.*d_np),"outside_adamw",2.*d_np),
+                    ("E_isolated_joint_0.25R",compose(zero_full,.25*d_np),"isolated",.25*d_np),
+                    ("E_isolated_joint_2R",compose(zero_full,2.*d_np),"isolated",2.*d_np),
+                ])
+            state0,state1=rep_state4[...,:-1],rep_state4[...,1:]
+            valid_edges=torch.arange(frames-1,device=device)[None,None,None,:]<(rep_lengths.reshape(r,b)[:,:,None,None]-1)
+            persistent=(state0==state1)&valid_edges
+            edge_union=persistent&(((state1==0)|((state1==1)|(state1==3)|(state1==5))|((state1==2)|(state1==4)|(state1==6))))
+            init_speed=speed0.detach();init_ref=ref_speed.detach();init_err=error0.detach()
+            initial_metrics=motion_metrics(build_world_motion(decoded,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+            baseline_obj=float((B+amplitude_component(blocks,taus.reshape(-1),denom,1.,lambda st:st in (0,2,4,6))).detach())
+            for arm,disp,kind,selected_vec in arm_specs:
+                restore_frozen_state()
+                with torch.no_grad():
+                    for p,z in zip(params,disp): p.add_(z.to(device=p.device,dtype=p.dtype))
+                torch.manual_seed(forward_seed);torch.cuda.manual_seed_all(forward_seed)
+                with torch.no_grad(): recon_after,pred_after=model.forward_loss(latent,captions,lengths//ae.temporal_stride,geom,states,times,cond_vector=text)
+                dec_after=ae.decode(pred_after.reshape(r*b,pred_after.shape[2],pred_after.shape[3]).transpose(1,2)).float()
+                after_parts=training.physical_nll(dec_after,rep_lengths,mean,std,rep_geom,rep_states,obs,var,CPIDM,include_air_height=True)
+                after_pts,_,_=support_velocities(dec_after,rep_lengths,mean,std,rep_geom)
+                after_x=selected_velocity(after_pts,rep_states).reshape(r,b,2,frames-1,2)
+                after_blocks=candidate_blocks(after_x.reshape(r*b,2,frames-1,2),y4.reshape(r*b,2,frames-1,2),rep_state4.reshape(r*b,2,frames),rep_lengths)
+                after_c2=amplitude_component(after_blocks,taus.reshape(-1),denom,1.,lambda st:st in (0,2,4,6))
+                after_b=recon_after+sum(after_parts.values());after_total=after_b+after_c2
+                after_values=five_objective_values(after_x,y4,masks)
+                after_metrics=motion_metrics(build_world_motion(dec_after,rep_lengths,mean,std),rep_states,rep_lengths,rep_geom)
+                dsel=selected_flat(disp,selected_indices)
+                disp_norm=tuple_norm_cpu(disp); dsel_norm=float(np.linalg.norm(dsel)); dadam_norm=tuple_norm_cpu(d_adam)
+                dot_adam=sum(float(torch.sum(a.double()*z.double())) for a,z in zip(disp,d_adam))
+                cosine_adam=dot_adam/max(1e-30,disp_norm*dadam_norm)
+                diff_norm=tuple_norm_cpu(tuple(a-z for a,z in zip(disp,d_adam)))
+                predicted=[]
+                if active_names:
+                    selected_proj=G@torch.as_tensor(dsel,device="cpu",dtype=torch.float64)
+                    if kind=="zero": predicted=np.zeros(len(active_names)).tolist()
+                    elif kind=="ordinary": predicted=list(map(float,full_dots))
+                    elif kind=="isolated": predicted=selected_proj.detach().cpu().tolist()
+                    else: predicted=(np.asarray(outside_dot)+selected_proj.detach().cpu().numpy()).tolist()
+                actual_losses={name:(None if v is None else float(v.detach())) for name,v in zip(FIVE_OBJECTIVE_NAMES,after_values)}
+                physical={k:float(v.detach()) for k,v in after_parts.items()}
+                finite=bool(torch.isfinite(recon_after) and torch.isfinite(pred_after).all() and all(v is None or math.isfinite(float(v)) for v in after_metrics.values()))
+                if not finite: raise RuntimeError(f"nonfinite five-objective update {arm}")
+                five_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"arm":arm,"device":torch.cuda.get_device_name(device),"selected_parameter_names":list(required_names),"selected_parameter_count":int(sum(params[i].numel() for i in selected_indices)),"selected_displacement_norm":dsel_norm,"full_displacement_norm":disp_norm,"cosine_vs_adamw":cosine_adam,"difference_norm_vs_adamw":diff_norm,"predicted_full_objective_changes":{name:predicted[active_names.index(name)] if name in active_names else None for name in FIVE_OBJECTIVE_NAMES},"objective_before":{name:(None if v is None else float(v.detach())) for name,v in zip(FIVE_OBJECTIVE_NAMES,objective_values)},"objective_after":actual_losses,"objective_changes":{name:(None if actual_losses[name] is None or objective_values[i] is None else actual_losses[name]-float(objective_values[i].detach())) for i,name in enumerate(FIVE_OBJECTIVE_NAMES)},"reconstruction_change":float(recon_after-recon),"physical_components_after":physical,"total_B_plus_C2_before":baseline_obj,"total_B_plus_C2_after":float(after_total.detach()),"total_B_plus_C2_change":float(after_total-baseline_obj),"motion_metrics_before":initial_metrics,"motion_metrics_after":after_metrics,"motion_metrics_delta":{k:(None if initial_metrics.get(k) is None or after_metrics.get(k) is None else after_metrics[k]-initial_metrics[k]) for k in initial_metrics},"finite":finite})
+                mcat=(init_err<-.0) if False else None
+                p0=init_speed;pf=torch.linalg.vector_norm(after_x,dim=-1);rf=init_ref
+                for ri,bi,fi,ei in torch.nonzero(edge_union,as_tuple=False).detach().cpu().tolist():
+                    state_id=int(rep_state4[ri,bi,fi,ei+1]);err=float(init_err[ri,bi,fi,ei]);category="overpredicted" if err>0 else ("underpredicted" if err<0 else "equal")
+                    group=("STICK_speed" if state_id in (1,3,5) else (("AIR_over" if err>.05 else "AIR_under" if err<-.05 else "AIR_within_0.05") if state_id==0 else ("SLIDE_over" if err>.05 else "SLIDE_under" if err<-.05 else "SLIDE_within_0.05")))
+                    before=float(p0[ri,bi,fi,ei]);refv=float(rf[ri,bi,fi,ei]);afterv=float(pf[ri,bi,fi,ei]);delta_speed=afterv-before
+                    desired=(-1 if err>0 else 1 if err<0 else 0)
+                    five_targets.append({"replicate":args.replicate,"split":args.split,"arm":arm,"source_id":int(ids[bi]),"source_item":bi,"replica":ri,"foot":fi,"foot_side":"left" if fi==0 else "right","state":state_id,"edge_index":ei,"objective_group":group,"preupdate_category":category,"initial_error_threshold_category":"over_0.05" if err>.05 else "under_0.05" if err<-.05 else "within_0.05","reference_speed_m_s":refv,"predicted_speed_before_m_s":before,"predicted_speed_after_m_s":afterv,"speed_change_m_s":delta_speed,"absolute_error_before_m_s":abs(err),"absolute_error_after_m_s":abs(afterv-refv),"desired_direction":desired,"moved_in_desired_direction":(delta_speed*desired>0 if desired else None),"absolute_error_improved":abs(afterv-refv)<abs(err)})
+                restore_frozen_state()
+                if digest_params(model)!=model_digest or not optimizer_matches_snapshot(): raise RuntimeError("five-objective candidate did not exactly restore model/optimizer")
+            if not args.apply_displacement:
+                payload={"payload_type":"five_objective","checkpoint_sha256":checkpoint_hash,"replicate":args.replicate,"parameter_names":pnames,"selected_parameter_names":list(required_names),"selected_indices":selected_indices,"selected_adamw_norm":R,"delta_adamw":d_adam,"arithmetic_unit":None if arithmetic_unit is None else arithmetic_unit.detach().cpu(),"joint_unit":None if joint_unit is None else joint_unit.detach().cpu(),"objective_names":FIVE_OBJECTIVE_NAMES}
+                displacement_path=args.out/f"five_displacements_{args.replicate}.pt";torch.save(payload,displacement_path)
+                five_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"arm":"metadata","device":torch.cuda.get_device_name(device),"checkpoint_sha256":checkpoint_hash,"batch_sha256":batch_hash,"source_indices":ids.tolist(),"selected_parameter_names":list(required_names),"objective_counts":counts,"objective_gradient_norms_selected":{name:float(raw_norms[i]) for i,name in enumerate(active_names)},"objective_gradient_norms_full":{name:full_norms[i] for i,name in enumerate(active_names)},"cosine_matrix":None if gram is None else (A@A.T).detach().cpu().tolist(),"normalized_gram_eigenvalues":eigenvalues,"condition_number_regularized":condition,"effective_rank":effective_rank,"combination_coefficients":None if coeff is None else coeff.detach().cpu().tolist(),"joint_solver":solver,"adamw_proposal":base_info,"selected_adamw_norm_R":R,"actual_selected_ordinary_projection":d_adam_selected_dot,"outside_selected_objective_projection":outside_dot,"finite_difference":fd_rows,"displacement_artifact":str(displacement_path),"displacement_artifact_sha256":sha(displacement_path),"model_restored":digest_params(model)==model_digest,"optimizer_restored":optimizer_matches_snapshot()})
+                five_finite_difference.extend(fd_rows)
+            else:
+                five_summary.append({"replicate":args.replicate,"split":args.split,"condition":label,"arm":"heldout_metadata","device":torch.cuda.get_device_name(device),"training_replicate":payload["replicate"],"checkpoint_sha256":checkpoint_hash,"source_indices":ids.tolist(),"batch_sha256":batch_hash,"selected_parameter_names":list(required_names),"model_restored":digest_params(model)==model_digest,"optimizer_restored":optimizer_matches_snapshot()})
+            restore_frozen_state()
+            print(json.dumps({"replicate":args.replicate,"condition":label,"five_objective":True,"arms":len(arm_specs),"R":R,"device":torch.cuda.get_device_name(device)},flush=True))
+            del recon,pred,decoded,pts,parts,blocks,x,x4
+            torch.cuda.empty_cache()
+            continue
         c1_terms=[];c1rho1_terms=[];c2_terms=[];c2_air_terms=[];c2_slide_terms=[];air_terms=[];slide_terms=[]; c1_80_terms=[];c2_80_terms=[];c2_block_records=[]
         # Eight small vectorized groups avoid thousands of per-block GPU launches.
         by_length={n:[] for n in range(1,9)}
@@ -1375,6 +1606,8 @@ def main():
         output_rows.extend([(f"constrained_summary_{args.replicate}.csv",constrained_summary),(f"constrained_targets_{args.replicate}.csv",constrained_targets),(f"constrained_groups_{args.replicate}.csv",constrained_groups)])
     if args.apply_displacement:
         output_rows.extend([(f"heldout_summary_{args.replicate}.csv",heldout_summary),(f"heldout_targets_{args.replicate}.csv",heldout_targets)])
+    if args.five_objective_correction:
+        output_rows.extend([(f"five_objective_summary_{args.replicate}.csv",five_summary),(f"five_objective_rows_{args.replicate}.csv",five_objectives),(f"five_target_edges_{args.replicate}.csv",five_targets),(f"five_finite_difference_{args.replicate}.csv",five_finite_difference)])
     if args.population_attribution: output_rows.append((f"population_attribution_{args.replicate}.csv",population_rows))
     for filename,rows in output_rows:
         with (args.out/filename).open("w",newline="") as f:
