@@ -1612,7 +1612,7 @@ def main():
     for filename,rows in output_rows:
         with (args.out/filename).open("w",newline="") as f:
             if not rows: continue
-            fields=list(rows[0].keys()); w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+            fields=list(dict.fromkeys(k for row in rows for k in row)); w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
             for row in rows: w.writerow({k:(json.dumps(finite_json(v),separators=(",",":")) if isinstance(v,(dict,list,tuple)) else v) for k,v in row.items()})
     schedule_meta={"timesteps":schedule,"num_timesteps":int(diffusion.num_timesteps),"posterior_variance_clipped":postvars.detach().cpu().tolist(),"stick_speed_sd_m_s":stick_sd,"air_height_mean_m":float(obs.scales()["air_height_mean"].detach()),"air_height_sd_m":float(obs.scales()["air_height_sd"].detach()),"c_pidm":CPIDM,"model_digest_initial":model_digest,"model_digest_final":digest_params(model),"optimizer_group_config":[{k:v for k,v in g.items() if k!="params"} for g in optimizer.param_groups]}
     (args.out/f"schedule_{args.replicate}.json").write_text(json.dumps(finite_json(schedule_meta),indent=2,default=str)+"\n")
