@@ -1,4 +1,5 @@
 import os
+import json
 from os.path import join as pjoin
 import torch
 import numpy as np
@@ -71,7 +72,11 @@ def main(args):
     #################################################################################
     out_dir = pjoin(args.checkpoints_dir, args.dataset_name, args.name, 'eval')
     os.makedirs(out_dir, exist_ok=True)
-    f = open(pjoin(out_dir, 'eval.log'), 'w')
+    if args.repeat_start == 0 and args.repeat_count == 20:
+        eval_log_name = 'eval.log'
+    else:
+        eval_log_name = f'eval_repeat_{args.repeat_start}_{args.repeat_start + args.repeat_count}.log'
+    f = open(pjoin(out_dir, eval_log_name), 'w')
 
     ae.eval()
     ae.to(device)
@@ -87,8 +92,16 @@ def main(args):
     mm = []
     clip_scores = []
 
-    repeat_time = 20
-    for i in range(repeat_time):
+    repeat_start = args.repeat_start
+    repeat_time = args.repeat_count
+    for i in range(repeat_start, repeat_start + repeat_time):
+        if args.seed_each_repeat:
+            repeat_seed = args.seed + i
+            random.seed(repeat_seed)
+            np.random.seed(repeat_seed)
+            torch.manual_seed(repeat_seed)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(repeat_seed)
         with torch.no_grad():
             best_fid, best_div, best_top1, best_top2, best_top3, best_matching, best_mm, clip_score = 1000, 0, 0, 0, 0, 100, 0, -1
             best_fid, best_div, best_top1, best_top2, best_top3, best_matching, best_mm, clip_score, writer, save_now = evaluation_mardm(
@@ -114,6 +127,19 @@ def main(args):
     matching = np.array(matching)
     mm = np.array(mm)
     clip_scores = np.array(clip_scores)
+
+    if args.repeat_output:
+        with open(args.repeat_output, 'w') as repeat_file:
+            json.dump({
+                'repeat_start': repeat_start,
+                'repeat_count': repeat_time,
+                'seed': args.seed,
+                'seed_each_repeat': args.seed_each_repeat,
+                'fid': fid.tolist(), 'diversity': div.tolist(),
+                'top1': top1.tolist(), 'top2': top2.tolist(), 'top3': top3.tolist(),
+                'matching': matching.tolist(), 'multimodality': mm.tolist(),
+                'clip_score': clip_scores.tolist(),
+            }, repeat_file, indent=2)
 
     print(f'final result:')
     print(f'final result:', file=f, flush=True)
@@ -147,6 +173,10 @@ if __name__ == "__main__":
     parser.add_argument("--temperature", default=1, type=float)
     parser.add_argument('--cal_mm', action="store_false")
     parser.add_argument('--hard_pseudo_reorder', action="store_true")
+    parser.add_argument('--repeat_start', type=int, default=0)
+    parser.add_argument('--repeat_count', type=int, default=20)
+    parser.add_argument('--seed_each_repeat', action='store_true')
+    parser.add_argument('--repeat_output', type=str, default='')
 
     arg = parser.parse_args()
     main(arg)
