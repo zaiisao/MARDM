@@ -15,10 +15,64 @@ import copy
 from collections import OrderedDict, defaultdict
 from utils.train_utils import update_lr_warm_up, def_value, save, print_current_loss, update_ema
 from utils.eval_utils import evaluation_mardm
+from utils.motion_process import recover_from_ric
 import argparse
 
 
+def mdm_geometric_losses(ae, predicted_latents, token_mask, motion, foot_contact, m_lens, mean, std):
+    """MDM-style xyz, finite-difference velocity and labeled foot-contact losses."""
+    replicas, batch, latent_length, latent_dim = predicted_latents.shape
+    frames = motion.shape[1]
+    decoded = ae.decode(predicted_latents.reshape(replicas * batch, latent_length, latent_dim).permute(0, 2, 1))
+    decoded = decoded.reshape(replicas, batch, frames, -1)
+    mean = torch.as_tensor(mean, dtype=decoded.dtype, device=decoded.device).view(1, 1, 1, -1)
+    std = torch.as_tensor(std, dtype=decoded.dtype, device=decoded.device).view(1, 1, 1, -1)
+    predicted_motion = decoded * std + mean
+    target_motion = motion.unsqueeze(0) * std + mean
+    target_motion = target_motion.expand(replicas, -1, -1, -1)
+
+    pred_xyz = recover_from_ric(predicted_motion.reshape(replicas * batch, frames, -1), 22)
+    target_xyz = recover_from_ric(target_motion.reshape(replicas * batch, frames, -1), 22)
+    pred_xyz = pred_xyz.reshape(replicas, batch, frames, 22, 3)
+    target_xyz = target_xyz.reshape(replicas, batch, frames, 22, 3)
+
+    device = decoded.device
+    valid = torch.arange(frames, device=device).view(1, frames) < m_lens.view(-1, 1)
+    predicted_frames = token_mask.repeat_interleave(4, dim=1)[:, :frames]
+    position_mask = (valid & predicted_frames).view(1, batch, frames, 1, 1)
+    position_error = (pred_xyz - target_xyz).square()
+    position_denominator = position_mask.sum().clamp_min(1) * 22 * 3 * replicas
+    joint_position = (position_error * position_mask).sum() / position_denominator
+
+    edge_valid = valid[:, 1:] & valid[:, :-1]
+    edge_predicted = predicted_frames[:, 1:] | predicted_frames[:, :-1]
+    velocity_mask = (edge_valid & edge_predicted).view(1, batch, frames - 1, 1, 1)
+    pred_velocity = pred_xyz[:, :, 1:] - pred_xyz[:, :, :-1]
+    target_velocity = target_xyz[:, :, 1:] - target_xyz[:, :, :-1]
+    velocity_error = (pred_velocity - target_velocity).square()
+    velocity_denominator = velocity_mask.sum().clamp_min(1) * 22 * 3 * replicas
+    joint_velocity = (velocity_error * velocity_mask).sum() / velocity_denominator
+
+    # HumanML3D's final four channels are left ankle/foot then right
+    # ankle/foot contact labels; require contact at both ends of an edge.
+    foot_joints = torch.tensor([7, 10, 8, 11], device=device)
+    labels = foot_contact.to(device=device) > 0.5
+    contact_edges = labels[:, 1:] & labels[:, :-1]
+    contact_mask = contact_edges & (edge_valid & edge_predicted).unsqueeze(-1)
+    pred_feet = pred_xyz.index_select(3, foot_joints)
+    foot_displacement = pred_feet[:, :, 1:] - pred_feet[:, :, :-1]
+    contact_mask = contact_mask.unsqueeze(0).unsqueeze(-1)
+    contact_denominator = contact_mask.sum().clamp_min(1) * 3 * replicas
+    foot_contact_loss = (foot_displacement.square() * contact_mask).sum() / contact_denominator
+
+    return joint_position, joint_velocity, foot_contact_loss
+
+
 def main(args):
+    geometry_enabled = any(weight != 0.0 for weight in
+                           (args.lambda_rcxyz, args.lambda_vel, args.lambda_fc))
+    if geometry_enabled and args.dataset_name != 't2m':
+        raise ValueError('MDM HumanML3D geometric losses require --dataset_name t2m.')
     #################################################################################
     #                                      Seed                                     #
     #################################################################################
@@ -47,9 +101,11 @@ def main(args):
     val_split_file = pjoin(data_root, 'val.txt')
 
     train_dataset = Text2MotionDataset(mean, std, train_split_file, args.dataset_name, motion_dir, text_dir,
-                                          args.unit_length, args.max_motion_length, 20, evaluation=False)
+                                          args.unit_length, args.max_motion_length, 20, evaluation=False,
+                                          return_foot_contact=geometry_enabled)
     val_dataset = Text2MotionDataset(mean, std, val_split_file, args.dataset_name, motion_dir, text_dir,
-                                          args.unit_length, args.max_motion_length, 20, evaluation=False)
+                                        args.unit_length, args.max_motion_length, 20, evaluation=False,
+                                        return_foot_contact=geometry_enabled)
 
     train_loader = DataLoader(train_dataset, batch_size=args.batch_size, drop_last=True, num_workers=args.num_workers,
                               shuffle=True)
@@ -78,6 +134,8 @@ def main(args):
                             'latest.tar' if args.dataset_name == 't2m' else 'net_best_fid.tar'), map_location='cpu')
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
+    for parameter in ae.parameters():
+        parameter.requires_grad_(False)
 
     mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
     ema_mardm = copy.deepcopy(mardm)
@@ -141,16 +199,34 @@ def main(args):
             if it < args.warm_up_iter:
                 update_lr_warm_up(it, args.warm_up_iter, optimizer, args.lr)
 
-            conds, motion, m_lens = batch_data
+            if geometry_enabled:
+                conds, motion, m_lens, foot_contact = batch_data
+                foot_contact = foot_contact.to(device).float()
+            else:
+                conds, motion, m_lens = batch_data
             motion = motion.detach().float().to(device)
             m_lens = m_lens.detach().long().to(device)
 
-            latent = ae.encode(motion)
-            m_lens = m_lens // 4
+            with torch.no_grad():
+                latent = ae.encode(motion)
+            frame_lens = m_lens
+            latent_lens = m_lens // 4
 
             conds = conds.to(device).float() if torch.is_tensor(conds) else conds
 
-            loss = mardm.forward_loss(latent, conds, m_lens)
+            if geometry_enabled:
+                native_loss, predicted_latents, token_mask = mardm.forward_loss(
+                    latent, conds, latent_lens, return_details=True)
+                position_loss, velocity_loss, contact_loss = mdm_geometric_losses(
+                    ae, predicted_latents, token_mask, motion, foot_contact, frame_lens, mean, std)
+                loss = (native_loss + args.lambda_rcxyz * position_loss +
+                        args.lambda_vel * velocity_loss + args.lambda_fc * contact_loss)
+                logs['loss_native'] += native_loss.item()
+                logs['loss_joint_position'] += position_loss.item()
+                logs['loss_joint_velocity'] += velocity_loss.item()
+                logs['loss_foot_contact'] += contact_loss.item()
+            else:
+                loss = mardm.forward_loss(latent, conds, latent_lens)
 
             optimizer.zero_grad()
             loss.backward()
@@ -181,16 +257,33 @@ def main(args):
         val_loss = []
         with torch.no_grad():
             for i, batch_data in enumerate(val_loader):
-                conds, motion, m_lens = batch_data
+                if geometry_enabled:
+                    conds, motion, m_lens, foot_contact = batch_data
+                    foot_contact = foot_contact.to(device).float()
+                else:
+                    conds, motion, m_lens = batch_data
                 motion = motion.detach().float().to(device)
                 m_lens = m_lens.detach().long().to(device)
 
                 latent = ae.encode(motion)
-                m_lens = m_lens // 4
+                frame_lens = m_lens
+                latent_lens = m_lens // 4
 
                 conds = conds.to(device).float() if torch.is_tensor(conds) else conds
 
-                loss = mardm.forward_loss(latent, conds, m_lens)
+                if geometry_enabled:
+                    native_loss, predicted_latents, token_mask = mardm.forward_loss(
+                        latent, conds, latent_lens, return_details=True)
+                    position_loss, velocity_loss, contact_loss = mdm_geometric_losses(
+                        ae, predicted_latents, token_mask, motion, foot_contact, frame_lens, mean, std)
+                    loss = (native_loss + args.lambda_rcxyz * position_loss +
+                            args.lambda_vel * velocity_loss + args.lambda_fc * contact_loss)
+                    logger.add_scalar('Val/loss_native', native_loss.item(), epoch)
+                    logger.add_scalar('Val/loss_joint_position', position_loss.item(), epoch)
+                    logger.add_scalar('Val/loss_joint_velocity', velocity_loss.item(), epoch)
+                    logger.add_scalar('Val/loss_foot_contact', contact_loss.item(), epoch)
+                else:
+                    loss = mardm.forward_loss(latent, conds, latent_lens)
                 val_loss.append(loss.item())
 
         print(f"Validation loss:{np.mean(val_loss):.3f}")
@@ -228,6 +321,9 @@ if __name__ == "__main__":
 
     parser.add_argument('--diffmlps_batch_mul', type=int, default=4)
     parser.add_argument('--need_evaluation', action="store_true" )
+    parser.add_argument('--lambda_rcxyz', default=0.0, type=float)
+    parser.add_argument('--lambda_vel', default=0.0, type=float)
+    parser.add_argument('--lambda_fc', default=0.0, type=float)
 
     parser.add_argument("--seed", type=int, default=3407)
     parser.add_argument("--num_workers", type=int, default=4)

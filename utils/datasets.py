@@ -62,8 +62,9 @@ class AEDataset(data.Dataset):
 
 class Text2MotionDataset(data.Dataset):
     def __init__(self, mean, std, split_file, dataset_name, motion_dir, text_dir, unit_length, max_motion_length,
-                 max_text_length, evaluation=False):
+                 max_text_length, evaluation=False, return_foot_contact=False):
         self.evaluation = evaluation
+        self.return_foot_contact = return_foot_contact
         self.max_length = 20
         self.pointer = 0
         self.max_motion_length = max_motion_length
@@ -200,6 +201,7 @@ class Text2MotionDataset(data.Dataset):
             m_length = (m_length // self.unit_length) * self.unit_length
         idx = random.randint(0, len(motion) - m_length)
         motion = motion[idx:idx+m_length]
+        foot_contact = motion[:, 259:263].copy() if self.return_foot_contact else None
 
         "Z Normalization"
         motion = motion[:, :self.mean.shape[0]]
@@ -209,6 +211,11 @@ class Text2MotionDataset(data.Dataset):
             motion = np.concatenate([motion,
                                      np.zeros((self.max_motion_length - m_length, motion.shape[1]))
                                      ], axis=0)
+            if foot_contact is not None:
+                foot_contact = np.concatenate([
+                    foot_contact,
+                    np.zeros((self.max_motion_length - m_length, 4), dtype=foot_contact.dtype)
+                ], axis=0)
         elif m_length > self.max_motion_length:
             if not self.evaluation:
                 idx = random.randint(0, self.max_motion_length - m_length)
@@ -216,5 +223,7 @@ class Text2MotionDataset(data.Dataset):
 
         if self.evaluation:
             return word_embeddings, pos_one_hots, caption, sent_len, motion, m_length, '_'.join(tokens)
+        if self.return_foot_contact:
+            return caption, motion, m_length, foot_contact
         else:
             return caption, motion, m_length

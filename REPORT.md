@@ -1,0 +1,42 @@
+# Training report
+
+## Status
+
+The implementation uses the vanilla MARDM training configuration and the
+official MDM auxiliary-loss form: decoded/recovered joint-position MSE,
+finite-difference joint-velocity MSE, and predicted foot displacement on
+ground-truth contact edges. Each coefficient is 1.0. Contact labels are read
+from the original HumanML3D 263-channel files (columns 259:263), aligned to
+the same random crop, and are not model inputs.
+
+The MARDM transport loss is unchanged. For the linear velocity-prediction
+path, predicted clean latent is recovered as `x_t - t * v_pred`; it is
+scattered back into the original masked-token layout and decoded by the
+frozen AE. Geometric reductions cover valid frames/edges adjacent to a
+predicted token. The AE parameters are frozen while gradients pass through
+the decoder to the predicted latent.
+
+## Run identity
+
+- Base: vanilla MARDM `origin/main` at `4579ec83a97340f5bffcad71ccbc212c0735028d`
+- Branch: `research/mdm-geometric-losses`
+- Dataset: `/disk4/jaehoon/HumanML3D`
+- AE: `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar`
+- Training output: `/disk2/janine/mardm_geometric_losses/checkpoints/t2m/MARDM_mdm_geometry_3loss/model`
+- Device: NVIDIA A6000, CUDA 12.1 environment (`MARDM`)
+- Loss weights: joint position 1, joint velocity 1, foot contact 1
+
+The vanilla MARDM configuration is unchanged: SiT-XL, batch size 64,
+500 epochs, 2,000 warmup updates, learning rate 2e-4, four diffusion
+replicas, AdamW `(0.9, 0.99)` with weight decay 1e-5, seed 3407, and
+maximum length 196. This report will be updated with the launched run,
+separate loss curves, FID/retrieval metrics, and physical consistency metrics.
+
+## MDM mapping notes
+
+The official MDM source combines `rcxyz_mse`, `vel_mse`, and `fc` with their
+respective `lambda_rcxyz`, `lambda_vel`, and `lambda_fc` coefficients. MDM's
+HumanML3D foot-contact helper is marked incomplete in the upstream source, so
+this run uses the original HumanML3D four contact-label channels as explicitly
+requested. The labels gate zero-displacement loss for the corresponding
+ankle/foot joints on edges labeled in contact at both endpoints.

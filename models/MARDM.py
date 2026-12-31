@@ -124,7 +124,7 @@ class MARDM(nn.Module):
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
 
-    def forward_loss(self, latents, y, m_lens):
+    def forward_loss(self, latents, y, m_lens, return_details=False):
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
         device = latents.device
@@ -160,11 +160,24 @@ class MARDM(nn.Module):
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
         z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
-        target = target.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
+        target_flat = target.reshape(b * l, -1)
+        target = target_flat.repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
-        mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
-        target = target[mask]
-        z = z[mask]
+        token_mask = mask.reshape(b * l)
+        repeated_mask = token_mask.repeat(self.diffmlps_batch_mul)
+        target = target[repeated_mask]
+        z = z[repeated_mask]
+        if return_details:
+            loss, selected_pred_clean = self.DiffMLPs(z=z, target=target, return_details=True)
+            n_selected = int(token_mask.sum().item())
+            pred_replicas = []
+            for replica in range(self.diffmlps_batch_mul):
+                replica_latents = target_flat.clone()
+                replica_latents[token_mask] = selected_pred_clean[
+                    replica * n_selected:(replica + 1) * n_selected
+                ]
+                pred_replicas.append(replica_latents.view(b, l, d))
+            return loss, torch.stack(pred_replicas, dim=0), mask
         loss = self.DiffMLPs(z=z, target=target)
 
         return loss

@@ -264,3 +264,40 @@ If you find this repository useful for your work, please consider citing it as f
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=neu-vi/MARDM&type=Date)](https://star-history.com/#neu-vi/MARDM&Date)
+
+## MDM geometric-loss training run
+
+This research branch adds the MDM joint-position, joint-velocity, and
+foot-contact terms to vanilla MARDM training. The native MARDM
+transport/diffusion loss is retained; the three additional coefficients are
+opt-in and are each set to 1.0 for the requested run. No PhysMARD objectives
+or model changes are used.
+
+The loader carries the original four HumanML3D foot-contact labels (columns
+259:263) through the same sampled crop and padding while retaining the normal
+67-dimensional training pose. The MARDM predicted-clean latent is decoded by
+the frozen AE. Geometric reductions use valid frames/edges touched by
+MAR-predicted tokens, and gradients pass through the frozen decoder to the
+predicted latent.
+
+The intended command keeps upstream defaults (MARDM-SiT-XL, batch 64,
+500 epochs, 2,000-step warmup, learning rate `2e-4`, milestone 50,000,
+AdamW betas `(0.9, 0.99)`, weight decay `1e-5`, four diffusion replicas,
+seed 3407, maximum motion length 196, unit length 4):
+
+```bash
+CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  train_MARDM.py --dataset_name t2m --dataset_dir /disk4/jaehoon \
+  --checkpoints_dir /disk2/janine/mardm_geometric_losses/checkpoints \
+  --name MARDM_mdm_geometry_3loss \
+  --lambda_rcxyz 1 --lambda_vel 1 --lambda_fc 1
+```
+
+Training output is stored outside Git under
+`/disk2/janine/mardm_geometric_losses/`. The repository's MARDM evaluator will
+provide FID and retrieval/matching/diversity; existing physical-motion metrics
+will be used for foot sliding, root motion, path length and contact duration.
+See [REPORT.md](REPORT.md) for this run's configuration and results.
+
+The implementation follows the [official MDM diffusion loss](https://github.com/GuyTevet/motion-diffusion-model/blob/main/diffusion/gaussian_diffusion.py)
+and [MDM training arguments](https://github.com/GuyTevet/motion-diffusion-model/blob/main/utils/parser_util.py).

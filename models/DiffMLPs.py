@@ -66,12 +66,14 @@ class DiffMLPs_SiT(nn.Module):
         self.train_diffusion = create_transport() # default to linear, velocity prediction
         self.gen_diffusion = Sampler(self.train_diffusion)
 
-    def forward(self, target, z, mask=None):
+    def forward(self, target, z, mask=None, return_details=False):
         model_kwargs = dict(c=z)
         loss_dict = self.train_diffusion.training_losses(self.net, target, model_kwargs)
         loss = loss_dict["loss"]
         if mask is not None:
             loss = (loss * mask).sum() / mask.sum()
+        if return_details:
+            return loss.mean(), loss_dict['pred_clean']
         return loss.mean()
 
     def sample(self, z, temperature=1.0, cfg=1.0):
