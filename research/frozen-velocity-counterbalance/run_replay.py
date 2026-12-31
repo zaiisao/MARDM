@@ -879,7 +879,7 @@ def main():
                 if len(active_names)==5 and bool((raw_norms>0).all()) and R>0:
                     A=G/raw_norms[:,None]
                     gram=A@A.T
-                    eye=torch.eye(5,device=device,dtype=torch.float64)
+                    eye=torch.eye(5,device="cpu",dtype=torch.float64)
                     rhs=1./raw_norms
                     coeff=torch.linalg.solve(gram+1e-6*eye,rhs)
                     direction=-(A.T@coeff)
