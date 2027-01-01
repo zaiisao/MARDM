@@ -1,0 +1,81 @@
+{
+  "checkpoint": "/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_050000.tar",
+  "checkpoint_sha256": "403d192fa7d7b67a0da58ca05e270108b0acdeae9c7f8c29844d282f623b2695",
+  "checkpoint_total_it": 50000,
+  "model_name": "MARDM-SiT-XL",
+  "weights_key": "ema_mardm",
+  "inference_source_root": "/home/sogang/jaehoon/MARDM-fix/MARDM",
+  "deployment_contact_prior": null,
+  "deployment_contact_prior_sha256": null,
+  "dataset": "HumanML3D test split",
+  "sample_count": 4648,
+  "unique_index_count": 4648,
+  "retrieval_group_size": 32,
+  "groups": 146,
+  "distributed_devices": 1,
+  "inference_batch_groups_requested": 4,
+  "sampling": {
+    "mar_iterations": 18,
+    "cfg": 4.5,
+    "temperature": 1.0,
+    "latent_sampler": "native SiT transport ODE",
+    "direct_x0_prediction": false,
+    "contact_conditioned": false,
+    "seed": 3407,
+    "per_chunk_deterministic_seed": true,
+    "multimodality_enabled": false,
+    "ground_truth_test_examples_duplicated_or_omitted": false
+  },
+  "metrics": {
+    "fid": 1.2276275810222899,
+    "r_precision_real": [
+      0.5053786574870912,
+      0.6992254733218589,
+      0.7934595524956971
+    ],
+    "r_precision_pred": [
+      0.4563253012048193,
+      0.6551204819277109,
+      0.7530120481927711
+    ],
+    "matching_distance_real": 3.25479854281716,
+    "matching_distance_pred": 3.518713873963348,
+    "diversity_real": 10.36208724975586,
+    "diversity_pred": 10.827249526977539,
+    "clip_score_real": 0.6427824586475983,
+    "clip_score_pred": 0.6105770170175681
+  },
+  "artifacts": {
+    "generated_motion_tensors": "/disk2/janine/mardm_geometric_calibrated_20270101/eval/fid_update_50000/generated_motion_tensors.npz",
+    "embeddings": "/disk2/janine/mardm_geometric_calibrated_20270101/eval/fid_update_50000/embeddings.npz"
+  },
+  "profile": {
+    "elapsed_total_wall_sec": 5937.876422559959,
+    "fid_calculation_sec": 0.16964208299759775,
+    "rank_profiles": [
+      {
+        "data_prepare_sec": 0.5843235310167074,
+        "generation_total_sec": 5909.9921460897895,
+        "ode_sampling_sec": 5900.351258624927,
+        "ae_decode_sec": 0.4444704529014416,
+        "embedding_sec": 5.7528284269501455,
+        "group_metric_sec": 0.15054053405765444,
+        "archive_sec": 5.139445604989305,
+        "motion_generation_overhead_sec": 9.640887464862317,
+        "total_worker_sec": 5929.688688066031,
+        "peak_cuda_memory_bytes": 4210038784,
+        "max_inference_batch": 128,
+        "group_count": 146,
+        "sample_count": 4648
+      }
+    ],
+    "generation_total_sec_sum": 5909.9921460897895,
+    "ode_sampling_sec_sum": 5900.351258624927,
+    "ae_decode_sec_sum": 0.4444704529014416,
+    "embedding_sec_sum": 5.7528284269501455,
+    "data_prepare_sec_sum": 0.5843235310167074,
+    "peak_cuda_memory_bytes_per_rank": [
+      4210038784
+    ]
+  }
+}
