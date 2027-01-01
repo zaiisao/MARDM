@@ -87,3 +87,20 @@ Panel items: 256. Checkpoint SHA-256: `157bc31552987c429dc441582ada534c535a3750d
 The first training process stopped at update 2,681 after the initial FID evaluator exited because its working directory did not expose the repository's GloVe files. Its `latest.tar` contained raw/EMA weights, AdamW and scheduler state. The arm resumed from that checkpoint on GPU 1 in the independent tmux session `mdm_geometric_calibrated_train` (PID 3159984); the resumed log is `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train_resume.log`. RNG and sampler state were not stored, so the resumed data/caption stream is freshly seeded rather than an exact continuation. The architecture, coefficients and optimizer/scheduler state remain fixed.
 
 The update-2k FID run has been relaunched separately on GPU 2 from the correct GloVe working directory. Future physical-panel and full-test evaluations run in an evaluation-only queue, independently of the training tmux session.
+
+### Matched validation physical panel, update 5000
+
+Panel items: 256. Checkpoint SHA-256: `04516e3729a0c6db6452c3fc6bec265d4201f596480280a82f1c95e8c28442c1`.
+- root_horizontal_speed_m_s: mean 0.385504, median 0.381016
+- root_horizontal_path_m: mean 2.73744, median 3.07655
+- joint_velocity_mean_m_s: mean 0.929615, median 0.930054
+- joint_acceleration_mean_m_s2: mean 21.2756, median 21.2239
+- motion_jitter_jerk_rms_m_s3: mean 833.167, median 835.119
+- foot_sliding_proxy_speed_m_s: mean 1.08632, median 1.08157
+- foot_sliding_proxy_edges: mean 27.7305, median 30
+- geometric_contact_proxy_fraction: mean 0.0978023, median 0.0974359
+- geometric_contact_proxy_duration_s_mean: mean 0.0579387, median 0.0571429
+- geometric_contact_proxy_episode_count: mean 23.9609, median 24
+- joint_center_penetration_fraction: mean 0.051487, median 0.0508078
+- ankle_height_m_mean: mean 0.114636, median 0.114536
+- distal_foot_height_m_mean: mean 0.0566226, median 0.056195
