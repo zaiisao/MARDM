@@ -104,3 +104,26 @@ Panel items: 256. Checkpoint SHA-256: `04516e3729a0c6db6452c3fc6bec265d4201f5964
 - joint_center_penetration_fraction: mean 0.051487, median 0.0508078
 - ankle_height_m_mean: mean 0.114636, median 0.114536
 - distal_foot_height_m_mean: mean 0.0566226, median 0.056195
+
+### Full-test evaluation, update 5000
+
+Checkpoint SHA-256: `04516e3729a0c6db6452c3fc6bec265d4201f596480280a82f1c95e8c28442c1`.
+{
+  "fid": 80.75269404757574,
+  "r_precision_real": [
+    0.5053786574870912,
+    0.6992254733218589,
+    0.7934595524956971
+  ],
+  "r_precision_pred": [
+    0.043674698795180725,
+    0.08175559380378658,
+    0.12327882960413081
+  ],
+  "matching_distance_real": 3.25479854281716,
+  "matching_distance_pred": 9.14498419769865,
+  "diversity_real": 10.36208724975586,
+  "diversity_pred": 1.205605149269104,
+  "clip_score_real": 0.6427824586475983,
+  "clip_score_pred": 0.0987134821337877
+}
