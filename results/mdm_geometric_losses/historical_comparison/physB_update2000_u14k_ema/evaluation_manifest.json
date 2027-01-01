@@ -27,7 +27,7 @@
   },
   "status": "running on GPUs 1-3; GPU 0 training untouched",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/physB_update2000_u14k_ema/run",
-  "physical_rows_scored": 1536,
-  "physical_coverage_percent": 33.04754733110908,
+  "physical_rows_scored": 2304,
+  "physical_coverage_percent": 49.5697074010327,
   "fid_status": "pending"
 }
