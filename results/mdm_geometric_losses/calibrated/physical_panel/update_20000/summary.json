@@ -1,0 +1,68 @@
+{
+  "checkpoint": "/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_020000.tar",
+  "checkpoint_sha256": "f716bb9d618b7d8883fa4af5f37765401b3a9519e5d73555f28b1e2b6d829599",
+  "checkpoint_total_it": 20000,
+  "panel": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+  "panel_count": 256,
+  "motion_tensors": "/disk2/janine/mardm_geometric_calibrated_20270101/eval/physical_update_20000/generated_motion_tensors.npz",
+  "sampling": {
+    "steps": 18,
+    "cfg": 4.5,
+    "temperature": 1.0
+  },
+  "contact_duration_definition": "contiguous distal foot joint (10/11) intervals with y<0.08m and absolute vertical speed<0.10m/s; geometric proxy only",
+  "metrics": {
+    "root_horizontal_speed_m_s": {
+      "mean": 0.16466137570387218,
+      "median": 0.10567543655633926
+    },
+    "root_horizontal_path_m": {
+      "mean": 1.0091751984728035,
+      "median": 0.7961433529853821
+    },
+    "joint_velocity_mean_m_s": {
+      "mean": 0.30855385566246696,
+      "median": 0.25665394961833954
+    },
+    "joint_acceleration_mean_m_s2": {
+      "mean": 4.068785049021244,
+      "median": 3.49479341506958
+    },
+    "motion_jitter_jerk_rms_m_s3": {
+      "mean": 140.0044025182724,
+      "median": 127.86297225952148
+    },
+    "foot_sliding_proxy_speed_m_s": {
+      "mean": 0.2535286925849505,
+      "median": 0.20672759413719177
+    },
+    "foot_sliding_proxy_edges": {
+      "mean": 182.42578125,
+      "median": 190.0
+    },
+    "geometric_contact_proxy_fraction": {
+      "mean": 0.6269101962986592,
+      "median": 0.6631297495074584
+    },
+    "geometric_contact_proxy_duration_s_mean": {
+      "mean": 0.1699249702613032,
+      "median": 0.16845140873826053
+    },
+    "geometric_contact_proxy_episode_count": {
+      "mean": 53.3359375,
+      "median": 56.5
+    },
+    "joint_center_penetration_fraction": {
+      "mean": 0.01729969486086775,
+      "median": 0.010310374149659863
+    },
+    "ankle_height_m_mean": {
+      "mean": 0.09580096158606466,
+      "median": 0.08477119728922844
+    },
+    "distal_foot_height_m_mean": {
+      "mean": 0.030476981815809268,
+      "median": 0.019814726896584034
+    }
+  }
+}
