@@ -64,3 +64,20 @@ Full per-batch gradient norms, ratios and cosine values, including all five time
 Launched fresh from the seed-3407 initialization path on GPU 1 (PID 3115534), using the same architecture, frozen autoencoder, HumanML3D stream, masking, optimizer, schedule, EMA and corrected clean-endpoint implementation as the `(1,1,1)` run. Only the three fixed coefficients differ. Checkpoints are written to `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model`; logs are at `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log`.
 
 The trainer skips position-error computation at zero weight, logs unweighted and weighted objective components, and retains inference checkpoints at updates 2k, 5k, 10k, 20k, 24k and every subsequent 10k milestone. Matched-panel and full-test results will be appended as resources permit.
+
+### Matched validation physical panel, update 2000
+
+Panel items: 256. Checkpoint SHA-256: `157bc31552987c429dc441582ada534c535a3750d432ce74df11c81635095eb1`.
+- root_horizontal_speed_m_s: mean 0.591577, median 0.588392
+- root_horizontal_path_m: mean 4.21135, median 4.7672
+- joint_velocity_mean_m_s: mean 1.52318, median 1.52469
+- joint_acceleration_mean_m_s2: mean 36.6313, median 36.6092
+- motion_jitter_jerk_rms_m_s3: mean 1449.03, median 1447.42
+- foot_sliding_proxy_speed_m_s: mean 1.72128, median 1.7105
+- foot_sliding_proxy_edges: mean 11.793, median 11
+- geometric_contact_proxy_fraction: mean 0.0420416, median 0.0410256
+- geometric_contact_proxy_duration_s_mean: mean 0.0549778, median 0.0538462
+- geometric_contact_proxy_episode_count: mean 10.7109, median 10
+- joint_center_penetration_fraction: mean 0.0634591, median 0.0625
+- ankle_height_m_mean: mean 0.155398, median 0.156001
+- distal_foot_height_m_mean: mean 0.090796, median 0.0913847
