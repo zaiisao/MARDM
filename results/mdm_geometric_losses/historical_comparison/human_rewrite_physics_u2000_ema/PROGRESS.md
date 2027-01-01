@@ -1,0 +1,3 @@
+# Human-rewrite physics checkpoint evaluation (running)
+
+Checkpoint SHA-256 `e840c62017b2020bf8b07ba62d844cbbde80178fb02f87cf76f98426c8927fa8`, global update 2,000, EMA. It is a distinct mature-human-rewrite trajectory from the historical-optimizer B_physics model; both report about 14,000 cumulative updates from z0u_A at update 12,000. Evaluation uses the shared full HumanML3D test panel and prior-conditioned native DDPM protocol (MAR18, CFG4.5, temperature1, deployment prior, seed3407). The job runs on GPUs1-3; GPU0 training remains untouched. Physical scoring will use CPU and saved motion chunks. Results will be published as they complete.
