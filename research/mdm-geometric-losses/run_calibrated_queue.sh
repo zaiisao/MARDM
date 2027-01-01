@@ -13,7 +13,7 @@ mkdir -p "$BASE/logs" "$BASE/eval" "$OUT"
 exec >>"$BASE/logs/queue.log" 2>&1
 cd "$ROOT"
 
-log() { printf '[%s] %s\n' "$(date --iso-8601=seconds)" "$*"; }
+log() { printf '[%s] %s\n' "$(date --iso-8601=seconds)" "$*" >&2; }
 
 find_free_gpu() {
   local rows index uuid used util busy candidate stable=0 found
