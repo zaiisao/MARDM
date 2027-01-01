@@ -5,11 +5,14 @@ import csv
 import hashlib
 import json
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from models.AE import AE_models
 from models.MARDM import MARDM_models
