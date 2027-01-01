@@ -26,9 +26,9 @@
   "status": "running; incremental physical scoring",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run",
   "started_at_local": "2027-01-01T10:07:00+09:00",
-  "physical_rows_scored": 2688,
-  "physical_coverage_percent": 57.83132530120482,
-  "last_physical_scoring_timestamp": "2027-01-01T10:19:31+09:00",
+  "physical_rows_scored": 3072,
+  "physical_coverage_percent": 66.09294320137694,
+  "last_physical_scoring_timestamp": "2027-01-01T10:21:01+09:00",
   "scored_chunk_archives": [
     {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_00_chunk_00000.npz",
@@ -63,6 +63,11 @@
     {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_00_chunk_00007.npz",
       "sha256": "8b9b43ba66c1dd0717c050c2c13eb40a81a18bc16f54f6941430e723ada76b3b",
+      "samples": 128
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_00_chunk_00008.npz",
+      "sha256": "829cec11f7396bc22d26c61a11805cd14ca7af43fa3c557d54749350c43b075e",
       "samples": 128
     },
     {
@@ -101,6 +106,11 @@
       "samples": 128
     },
     {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_01_chunk_100008.npz",
+      "sha256": "3b07281e7e1fa88a9fab7c31023867a3c5505695173c8f53819b133c134acc36",
+      "samples": 128
+    },
+    {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_02_chunk_200000.npz",
       "sha256": "cb7a6c97343e949e81ad6a5240e63ce0096ba846d4ea7ffba182ac67c7c7302d",
       "samples": 128
@@ -133,6 +143,11 @@
     {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_02_chunk_200007.npz",
       "sha256": "92e360a4841f5f88132b27fd7b1535269ab8076d4c27b3ee23fb7625ac553260",
+      "samples": 128
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_02_chunk_200008.npz",
+      "sha256": "67f1923e68fed9d27276a3e5dcfe3d8512fc15d33fe20202665deb4b0680b887",
       "samples": 128
     }
   ]
