@@ -1,16 +1,16 @@
 {
-  "created_at_local": "2027-01-01T10:33:30+09:00",
+  "created_at_local": "2027-01-01T10:34:57+09:00",
   "checkpoint": "/disk2/janine/mardm_five_objective_continuation/D/step_2100.pt",
   "checkpoint_sha256": "762a979db3a5c4764716a14a652f4a5a77c9593b50885ac23f206c392a17db71",
   "checkpoint_total_it": 2100,
   "dataset": "HumanML3D test split",
-  "evaluated_motion_count": 1536,
+  "evaluated_motion_count": 1920,
   "full_dataset_count": 4648,
-  "coverage_percent": 33.04647160068847,
+  "coverage_percent": 41.30808950086058,
   "newly_scored_rank": null,
   "newly_scored_count": 128,
-  "rank_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200003.npz",
-  "rank_archive_sha256": "b4b988e791a22577c8153647b19ad665748fd6f134c58c6baf490b71b31299fe",
+  "rank_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200004.npz",
+  "rank_archive_sha256": "08303caf64d230fdf5f92a9a28402cd406e5feb8796c3f7175df1e82ac37e77f",
   "generated_tensor_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/generated_motion_tensors.npz",
   "generated_tensor_archive_sha256": null,
   "embedding_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/embeddings.npz",
@@ -23,95 +23,95 @@
   },
   "metrics": {
     "generated_root_horizontal_speed_m_s": {
-      "mean": 0.3888505104326517,
-      "median": 0.2534918785095215
+      "mean": 0.38806677590085503,
+      "median": 0.2514820843935013
     },
     "generated_root_horizontal_path_m": {
-      "mean": 2.5611929675287683,
-      "median": 1.6683154106140137
+      "mean": 2.5321111385070254,
+      "median": 1.6738571524620056
     },
     "generated_joint_velocity_mean_m_s": {
-      "mean": 0.5558965669224563,
-      "median": 0.45525842905044556
+      "mean": 0.5555957764164001,
+      "median": 0.4558248966932297
     },
     "generated_joint_acceleration_mean_m_s2": {
-      "mean": 4.268214980877626,
-      "median": 3.0872416496276855
+      "mean": 4.265917149512097,
+      "median": 3.124200224876404
     },
     "generated_motion_jitter_jerk_rms_m_s3": {
-      "mean": 139.2071167497585,
-      "median": 93.11738204956055
+      "mean": 139.24267621189355,
+      "median": 94.4927864074707
     },
     "generated_foot_sliding_proxy_speed_m_s": {
-      "mean": 0.28661530067620333,
-      "median": 0.241083063185215
+      "mean": 0.28613718852575404,
+      "median": 0.24296146631240845
     },
     "generated_foot_sliding_proxy_edges": {
-      "mean": 182.35481770833334,
-      "median": 167.0
+      "mean": 182.32239583333333,
+      "median": 166.0
     },
     "generated_geometric_contact_proxy_fraction": {
-      "mean": 0.6415620907015088,
-      "median": 0.6702433691962488
+      "mean": 0.6421759321662476,
+      "median": 0.6686746987951807
     },
     "generated_geometric_contact_proxy_duration_s_mean": {
-      "mean": 0.7606688342621556,
-      "median": 0.32942708333333337
+      "mean": 0.7520819786258794,
+      "median": 0.3254310344827587
     },
     "generated_geometric_contact_proxy_episode_count": {
-      "mean": 23.870442708333332,
-      "median": 19.5
+      "mean": 24.109895833333333,
+      "median": 20.0
     },
     "generated_joint_center_penetration_fraction": {
-      "mean": 0.03413215646125924,
-      "median": 0.011771537162162162
+      "mean": 0.035137414226839005,
+      "median": 0.013020833333333334
     },
     "generated_ankle_height_m_mean": {
-      "mean": 0.11898179855052149,
-      "median": 0.09018845856189728
+      "mean": 0.11854027844383382,
+      "median": 0.09023207798600197
     },
     "generated_distal_foot_height_m_mean": {
-      "mean": 0.05817171713081729,
-      "median": 0.029040089808404446
+      "mean": 0.057741173466152415,
+      "median": 0.029111472889780998
     },
     "ground_truth_root_horizontal_speed_m_s": {
-      "mean": 0.33391550729857045,
-      "median": 0.20504052937030792
+      "mean": 0.33393889606122684,
+      "median": 0.2044220194220543
     },
     "ground_truth_root_horizontal_path_m": {
-      "mean": 2.246119632113429,
-      "median": 1.410965621471405
+      "mean": 2.230179889589878,
+      "median": 1.3720675110816956
     },
     "ground_truth_joint_velocity_mean_m_s": {
-      "mean": 0.4522032255942274,
-      "median": 0.36809512972831726
+      "mean": 0.45126217127011237,
+      "median": 0.36953170597553253
     },
     "ground_truth_joint_acceleration_mean_m_s2": {
-      "mean": 2.833825528888459,
-      "median": 2.0633987188339233
+      "mean": 2.8353915269020944,
+      "median": 2.078078031539917
     },
     "ground_truth_motion_jitter_jerk_rms_m_s3": {
-      "mean": 84.33850300032645,
-      "median": 54.928253173828125
+      "mean": 84.61040776334703,
+      "median": 55.28286170959473
     },
     "ground_truth_foot_sliding_proxy_speed_m_s": {
-      "mean": 0.12810660451971975,
-      "median": 0.08380503952503204
+      "mean": 0.12739126982196466,
+      "median": 0.08353181183338165
     },
     "ground_truth_foot_sliding_proxy_edges": {
-      "mean": 204.94466145833334,
-      "median": 189.0
+      "mean": 205.38177083333332,
+      "median": 190.0
     },
     "ground_truth_geometric_contact_proxy_fraction": {
-      "mean": 0.7287721017902543,
-      "median": 0.7538461538461538
+      "mean": 0.7314580321066216,
+      "median": 0.7590992241216173
     },
     "ground_truth_geometric_contact_proxy_duration_s_mean": {
-      "mean": 1.9974463685280508,
-      "median": 0.677288329519451
+      "mean": 2.01056867425732,
+      "median": 0.6762531328320802
     },
     "ground_truth_geometric_contact_proxy_episode_count": {
-      "mean": 13.896484375,
+      "mean": 13.861979166666666,
       "median": 11.0
     },
     "ground_truth_joint_center_penetration_fraction": {
@@ -119,67 +119,67 @@
       "median": 0.0
     },
     "ground_truth_ankle_height_m_mean": {
-      "mean": 0.10408415056735976,
+      "mean": 0.10385904504607121,
       "median": 0.08509980514645576
     },
     "ground_truth_distal_foot_height_m_mean": {
-      "mean": 0.0464258008194823,
-      "median": 0.027578312903642654
+      "mean": 0.04589099161142561,
+      "median": 0.027410361915826797
     },
     "difference_root_horizontal_speed_m_s": {
-      "mean": 0.05493500313408125,
-      "median": 0.02921529859304428
+      "mean": 0.0541278798396282,
+      "median": 0.028696885332465172
     },
     "difference_root_horizontal_path_m": {
-      "mean": 0.3150733354153393,
-      "median": 0.16802357137203217
+      "mean": 0.30193124891714734,
+      "median": 0.16349800489842892
     },
     "difference_joint_velocity_mean_m_s": {
-      "mean": 0.1036933413282289,
-      "median": 0.07140867412090302
+      "mean": 0.10433360514628778,
+      "median": 0.07379713654518127
     },
     "difference_joint_acceleration_mean_m_s2": {
-      "mean": 1.4343894519891667,
-      "median": 0.9588272571563721
+      "mean": 1.4305256226100027,
+      "median": 0.9924049377441406
     },
     "difference_motion_jitter_jerk_rms_m_s3": {
-      "mean": 54.868613749432065,
-      "median": 33.981279373168945
+      "mean": 54.632268448546526,
+      "median": 34.51947784423828
     },
     "difference_foot_sliding_proxy_speed_m_s": {
-      "mean": 0.15850869615648358,
+      "mean": 0.15874591870378935,
       "median": 0.13286125753074884
     },
     "difference_foot_sliding_proxy_edges": {
-      "mean": -22.58984375,
+      "mean": -23.059375,
       "median": -15.0
     },
     "difference_geometric_contact_proxy_fraction": {
-      "mean": -0.08721001108874549,
-      "median": -0.06147098515519567
+      "mean": -0.08928209994037413,
+      "median": -0.0632245169886742
     },
     "difference_geometric_contact_proxy_duration_s_mean": {
-      "mean": -1.2367775342658953,
-      "median": -0.28952936569461996
+      "mean": -1.2584866956314409,
+      "median": -0.29013013614833155
     },
     "difference_geometric_contact_proxy_episode_count": {
-      "mean": 9.973958333333334,
+      "mean": 10.247916666666667,
       "median": 7.0
     },
     "difference_joint_center_penetration_fraction": {
-      "mean": 0.03413215646125924,
-      "median": 0.011771537162162162
+      "mean": 0.035137414226839005,
+      "median": 0.013020833333333334
     },
     "difference_ankle_height_m_mean": {
-      "mean": 0.014897647983161733,
-      "median": 0.0033592097461223602
+      "mean": 0.0146812333977626,
+      "median": 0.0037445276975631714
     },
     "difference_distal_foot_height_m_mean": {
-      "mean": 0.011745916311335,
-      "median": 0.001740072388201952
+      "mean": 0.011850181854726808,
+      "median": 0.0015908239874988794
     }
   },
   "per_motion_csv": "results/mdm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/per_motion.csv",
-  "per_motion_csv_sha256": "0239b4eebc77744b52664ea9503a1bdeee663411aa63557a8b4b8a1871657b12",
+  "per_motion_csv_sha256": "64bcf6614859fc1583ed26c4c960e3c3119c81009c0da867e9ef0115b8d3eef3",
   "sample_identity": "dataset indices; duplicate indices rejected and rows merged idempotently"
 }
