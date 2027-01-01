@@ -25,9 +25,35 @@
     "multimodality": false,
     "contact_conditioning": "text-conditioned deployment prior, not oracle ground truth"
   },
-  "status": "running on GPUs 1-3; GPU 0 training untouched",
+  "status": "complete",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/physB_update2000_u14k_ema/run",
-  "physical_rows_scored": 2304,
-  "physical_coverage_percent": 49.5697074010327,
-  "fid_status": "pending"
+  "physical_rows_scored": 4648,
+  "physical_coverage_percent": 100.0,
+  "fid_status": "complete single full-test-set evaluation",
+  "last_physical_scoring_timestamp": "2027-01-01T09:18:02+09:00",
+  "fid_summary": {
+    "fid": 0.6387243196427619,
+    "r_precision_real": [
+      0.5053786574870912,
+      0.6992254733218589,
+      0.7934595524956971
+    ],
+    "r_precision_pred": [
+      0.48042168674698793,
+      0.6759896729776248,
+      0.7753872633390706
+    ],
+    "matching_distance_real": 3.25479854281716,
+    "matching_distance_pred": 3.3592358776296067,
+    "diversity_real": 9.960267066955566,
+    "diversity_pred": 10.228590965270996,
+    "clip_score_real": 0.6427824586475983,
+    "clip_score_pred": 0.6315297173550946
+  },
+  "evaluation_summary_sha256": "c055c0efeec9282f04b7532bc5b47ff34a8415f5141a3c650be6767edb3f3f82",
+  "generated_tensor_archive_sha256": "19051c78311dd40709258f70f316487b0fe6ba2cc6915512c22883885a38a589",
+  "embedding_archive_sha256": "9ec792e2a8f2f086355e2080780eff481aafaff3a03cd4404c7f46a6e7a5b415",
+  "elapsed_total_wall_sec": 990.3118469530018,
+  "generated_motion_tensor_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/physB_update2000_u14k_ema/run/generated_motion_tensors.npz",
+  "embedding_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/physB_update2000_u14k_ema/run/embeddings.npz"
 }
