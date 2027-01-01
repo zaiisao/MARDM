@@ -1,0 +1,28 @@
+{
+  "model": "five-objective continuation arm C",
+  "arm": "C",
+  "update_rule": "arithmetic five-objective selected-layer correction",
+  "checkpoint": "/disk2/janine/mardm_five_objective_continuation/C/step_2100.pt",
+  "checkpoint_sha256": "6947d8ee258a122a8e4cef7c85b342b1493c29d8a5ad89c89f88eec0cf6bdaae",
+  "global_update": 2100,
+  "weights_key": "ema_mardm",
+  "architecture": "contact-conditioned MARDM-DDPM-XL, direct clean-latent prediction",
+  "training_provenance": "initialized from historical B_physics update 2,000 (SHA-256 0158048de51d95c9a592909a78b07dfd97ab3cfdffcdbe8778584d75df0cc0c1), then 100 consecutive updates; ~14,100 cumulative exposure from z0u_A update 12,000. Arms A/C/D are distinct one-run trajectories.",
+  "contact_prior": "/disk3/jaehoon/contact_model_20261223/contact_prior_best.pt",
+  "contact_prior_sha256": "6d82e98facc74707e1afa6879b0c85d12c36aa124c64451f2d48f70e979c7918",
+  "evaluation": {
+    "dataset": "HumanML3D test caption-expanded entries",
+    "count": 4648,
+    "seed": 3407,
+    "mar_iterations": 18,
+    "cfg": 4.5,
+    "temperature": 1,
+    "sampler": "native DDPM, 50 token steps",
+    "retrieval_group_size": 32,
+    "multimodality": false,
+    "contact_conditioning": "text-conditioned deployment prior, not oracle ground truth",
+    "weights": "EMA"
+  },
+  "status": "queued after current human-rewrite evaluation; no training is started",
+  "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run"
+}

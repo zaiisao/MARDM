@@ -1,6 +1,6 @@
 # Historical checkpoint inventory and evaluation plan
 
-Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0 and historical PhysMARD B_physics full-panel evaluations are complete. The historical PhysMARD result includes 4,648/4,648 physical rows and pooled global FID; see `comparison_summary.csv` and `PHYSB_PROGRESS.md`. GPUs 1–3 are available for the next native PhysMARD checkpoint evaluations.
+Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0 and historical PhysMARD B_physics full-panel evaluations are complete. The historical PhysMARD result includes 4,648/4,648 physical rows and pooled global FID; see `comparison_summary.csv` and `PHYSB_PROGRESS.md`. Human-rewrite physics update-2,000 EMA evaluation is running on GPUs 1–3. Five-objective A/C/D update-2,100 EMA checkpoints are inventoried and queued after that run; GPU 0 training remains untouched.
 
 ## Current target
 
