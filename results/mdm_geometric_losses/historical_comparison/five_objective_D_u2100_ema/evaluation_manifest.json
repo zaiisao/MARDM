@@ -17,12 +17,13 @@
     "mar_iterations": 18,
     "cfg": 4.5,
     "temperature": 1,
-    "sampler": "native DDPM, 50 token steps",
+    "sampler": "native contact-conditioned DDPM, 50 token steps",
     "retrieval_group_size": 32,
     "multimodality": false,
-    "contact_conditioning": "text-conditioned deployment prior, not oracle ground truth",
-    "weights": "EMA"
+    "weights": "EMA",
+    "devices": "GPU 1,2,3"
   },
-  "status": "queued after current human-rewrite evaluation; no training is started",
-  "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run"
+  "status": "running",
+  "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run",
+  "started_at_local": "2027-01-01T10:25:30+09:00"
 }

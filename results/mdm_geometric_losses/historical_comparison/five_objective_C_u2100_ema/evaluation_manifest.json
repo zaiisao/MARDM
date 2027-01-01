@@ -23,12 +23,12 @@
     "weights": "EMA",
     "devices": "GPU 1,2,3"
   },
-  "status": "running; incremental physical scoring",
+  "status": "complete",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run",
   "started_at_local": "2027-01-01T10:07:00+09:00",
-  "physical_rows_scored": 3584,
-  "physical_coverage_percent": 77.10843373493977,
-  "last_physical_scoring_timestamp": "2027-01-01T10:23:49+09:00",
+  "physical_rows_scored": 4648,
+  "physical_coverage_percent": 100.0,
+  "last_physical_scoring_timestamp": "2027-01-01T10:25:34+09:00",
   "scored_chunk_archives": [
     {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_00_chunk_00000.npz",
@@ -169,6 +169,105 @@
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_02_chunk_200011.npz",
       "sha256": "209199bb20e01009019d1f218f29b7c327ecb4b1c49b5fe85b9ab74deea6e37e",
       "samples": 128
+    }
+  ],
+  "fid_status": "complete; pooled globally across all 4,648 unique test entries",
+  "fid_metrics": {
+    "fid": 0.6321218612895763,
+    "r_precision_real": [
+      0.5053786574870912,
+      0.6992254733218589,
+      0.7934595524956971
+    ],
+    "r_precision_pred": [
+      0.48085197934595525,
+      0.6779259896729777,
+      0.778184165232358
+    ],
+    "matching_distance_real": 3.25479854281716,
+    "matching_distance_pred": 3.354191617998527,
+    "diversity_real": 9.960267066955566,
+    "diversity_pred": 10.235980033874512,
+    "clip_score_real": 0.6427824586475983,
+    "clip_score_pred": 0.6314942564898637
+  },
+  "evaluation_profile": {
+    "elapsed_total_wall_sec": 997.0176829509728,
+    "fid_calculation_sec": 0.15463889500824735,
+    "rank_profiles": [
+      {
+        "data_prepare_sec": 0.2035222559934482,
+        "generation_total_sec": 978.1471745019662,
+        "ode_sampling_sec": 908.7663093627489,
+        "ae_decode_sec": 0.1946167309943121,
+        "embedding_sec": 2.060631440166617,
+        "group_metric_sec": 0.053956510935677215,
+        "archive_sec": 1.7163932639814448,
+        "motion_generation_overhead_sec": 69.38086513921735,
+        "total_worker_sec": 992.1636667480052,
+        "peak_cuda_memory_bytes": 2873283584,
+        "max_inference_batch": 128,
+        "group_count": 49,
+        "sample_count": 1568
+      },
+      {
+        "data_prepare_sec": 0.19904088304610923,
+        "generation_total_sec": 967.8131080600433,
+        "ode_sampling_sec": 898.1826725231949,
+        "ae_decode_sec": 0.19286153395660222,
+        "embedding_sec": 2.0053789719822817,
+        "group_metric_sec": 0.051511816069250926,
+        "archive_sec": 1.7258390949864406,
+        "motion_generation_overhead_sec": 69.63043553684838,
+        "total_worker_sec": 981.7245269980049,
+        "peak_cuda_memory_bytes": 2881317888,
+        "max_inference_batch": 128,
+        "group_count": 49,
+        "sample_count": 1544
+      },
+      {
+        "data_prepare_sec": 0.20332324694027193,
+        "generation_total_sec": 925.78255231597,
+        "ode_sampling_sec": 858.5338483909145,
+        "ae_decode_sec": 0.17178029502974823,
+        "embedding_sec": 1.9368740959034767,
+        "group_metric_sec": 0.049394823028706014,
+        "archive_sec": 1.6870455119933467,
+        "motion_generation_overhead_sec": 67.24870392505545,
+        "total_worker_sec": 939.5283846429957,
+        "peak_cuda_memory_bytes": 2860097024,
+        "max_inference_batch": 128,
+        "group_count": 48,
+        "sample_count": 1536
+      }
+    ],
+    "generation_total_sec_sum": 2871.7428348779795,
+    "ode_sampling_sec_sum": 2665.4828302768583,
+    "ae_decode_sec_sum": 0.5592585599806625,
+    "embedding_sec_sum": 6.002884508052375,
+    "data_prepare_sec_sum": 0.6058863859798294,
+    "peak_cuda_memory_bytes_per_rank": [
+      2873283584,
+      2881317888,
+      2860097024
+    ]
+  },
+  "generated_tensor_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/generated_motion_tensors.npz",
+  "embeddings_archive": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/embeddings.npz",
+  "generated_tensor_archive_sha256": "e9bb258000e77927965dff237929753b58da4832cb23997523ccbf0762c36906",
+  "embeddings_archive_sha256": "9f02267a25bbbee3928ee52b24c98d82d485aac63835d4bbb9918a74974eae63",
+  "rank_archive_hashes": [
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_00.npz",
+      "sha256": "f258c609b13ef475dd9090933cf7efc90e21eb8c287b6dd0eb13fdd77417e09e"
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_01.npz",
+      "sha256": "e70fea5f12b0fdbc6485de1f54eb1e24293737eaf6cd227ba310e047e0f129cb"
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_C_u2100_ema/run/rank_02.npz",
+      "sha256": "8589c543b2acae98687857023f0775e0e7c3c13b2be96d7910d34b6f67512b6f"
     }
   ]
 }
