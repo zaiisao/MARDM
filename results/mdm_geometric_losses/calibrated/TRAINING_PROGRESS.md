@@ -99,3 +99,11 @@ Latest 50-update training log: `ep/it:168- 355 niter: 64700  479m 49s (- 940m 21
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_060000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:209-  52 niter: 80100  598m 14s (- 832m 0s) completed: 41%) loss_native: 0.0557  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0042  loss_weighted_foot_contact: 0.0024  loss: 0.0623  lr: 0.0000 `
+
+## Live status, 2027-01-02 05:04 KST
+
+The calibrated arm is active on GPU 1 at update 80,400. The latest 50-update window reports native loss 0.0565, unweighted velocity and foot losses 0.0000 at the displayed precision, weighted velocity 0.0044, weighted foot 0.0024, total loss 0.0632, and learning rate 0.0000.
+
+Full-test evaluations have now completed through update 50,000. At 40k: FID 1.32442, predicted R-Precision 0.44836 / 0.63941 / 0.75000, matching distance 3.53185, diversity 10.78859, CLIP alignment 0.60604. At 50k: FID 1.22763, predicted R-Precision 0.45633 / 0.65512 / 0.75301, matching distance 3.51871, diversity 10.82725, CLIP alignment 0.61058. Both use 4,648 HumanML3D test samples and EMA checkpoints; detailed summaries are under `fid/update_40000/` and `fid/update_50000/`.
+
+The corrected (1,1,1) reference training log ends at update 191,500 / 100% with validation loss 0.082; its training process is no longer present. A physical-panel evaluation for the calibrated update-60,000 checkpoint is active on GPU 0. GPU 1 is occupied by calibrated training; GPUs 2 and 3 were idle in the host check. No jobs were interrupted or restarted.
