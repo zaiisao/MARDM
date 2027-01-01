@@ -114,8 +114,8 @@ if [[ "$USABLE" != true ]]; then
 # Calibrated MARDM-SiT arm
 
 Gradient calibration completed on the corrected clean-endpoint raw checkpoint. The stability gate in \
-[`calibration.json`](calibration.json) did not pass, so training was held for investigation. Per-batch and \
-five-bin statistics are in [`gradient_statistics.csv`](gradient_statistics.csv). No checkpoint or running job was modified.
+[\`calibration.json\`](calibration.json) did not pass, so training was held for investigation. Per-batch and \
+five-bin statistics are in [\`gradient_statistics.csv\`](gradient_statistics.csv). No checkpoint or running job was modified.
 EOF
   publish "Record calibrated geometric gradient diagnostics"
   exit 2
@@ -127,8 +127,8 @@ cat > "$OUT/EXPERIMENT.md" <<EOF
 # Calibrated MARDM-SiT arm
 
 Gradient calibration used the corrected clean-endpoint raw checkpoint recorded in \
-[`calibration.json`](calibration.json). Selected fixed weights: `lambda_pos=0`, `lambda_vel=$LAMBDA_VEL`, \
-`lambda_foot=$LAMBDA_FOOT`. The target weighted gradient ratio is 0.2; independent verification results and \
+[\`calibration.json\`](calibration.json). Selected fixed weights: \`lambda_pos=0\`, \`lambda_vel=$LAMBDA_VEL\`, \
+\`lambda_foot=$LAMBDA_FOOT\`. The target weighted gradient ratio is 0.2; independent verification results and \
 five timestep-bin distributions are reported in the calibration JSON and CSV.
 
 Training starts from scratch with seed 3407 and the same model initialization path, architecture, frozen AE, \
@@ -184,12 +184,13 @@ if ! kill -0 "$TRAIN_PID" 2>/dev/null; then
   log "Training process exited during startup; inspect $BASE/logs/train.log."
   exit 3
 fi
-cat > "$OUT/training_config.json" <<EOF
-$("$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); d["status"]="running"; d["training_pid"] = int(sys.argv[2]); print(json.dumps(d,indent=2))' "$OUT/training_config.json" "$TRAIN_PID")
-EOF
+config_tmp="$OUT/training_config.json.tmp"
+"$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); d["status"]="running"; d["training_pid"] = int(sys.argv[2]); print(json.dumps(d,indent=2))' \
+  "$OUT/training_config.json" "$TRAIN_PID" > "$config_tmp"
+mv "$config_tmp" "$OUT/training_config.json"
 cat >> "$OUT/EXPERIMENT.md" <<EOF
 
-Launch confirmed: GPU $GPU, PID $TRAIN_PID. Training log: `$BASE/logs/train.log`. The training process uses a \
+Launch confirmed: GPU $GPU, PID $TRAIN_PID. Training log: \`$BASE/logs/train.log\`. The training process uses a \
 separate checkpoint directory and retains raw/EMA weights at updates 2k, 5k, 10k, 20k, 24k and each subsequent \
 10k milestone. Weighted and unweighted geometric terms are logged independently.
 EOF

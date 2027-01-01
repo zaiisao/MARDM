@@ -1,9 +1,66 @@
 # Calibrated MARDM-SiT arm
 
-Gradient calibration used the corrected clean-endpoint raw checkpoint recorded in [](calibration.json). Selected fixed weights: , , . The target weighted gradient ratio is 0.2; independent verification results and five timestep-bin distributions are reported in the calibration JSON and CSV.
+## Calibration result
 
-Training starts from scratch with seed 3407 and the same model initialization path, architecture, frozen AE, HumanML3D data, batch size 64, optimizer, schedule, EMA, masks, and corrected clean-endpoint objective as the corrected (1,1,1) run. No calibration checkpoint weights or optimizer updates are used for initialization.
+Computed from corrected clean-endpoint raw checkpoint update 117198; SHA-256 `80c097a5c3beb132d14ebf830dba59b3135ba963a6d75e76ae1a8c26e90c9c29`. The autoencoder was frozen and no optimizer updates were performed. Calibration used 12 HumanML3D training batches; verification used 8 separate training batches.
 
-Queue status: calibration complete; training launch pending.
+Fixed weights: `lambda_pos=0`, `lambda_vel=87.749601`, `lambda_foot=86.001329`. The 0.2 target is a conservative experimental choice, not a proven optimum.
 
-Launch confirmed: GPU 1, PID 3115534. Training log: . The training process uses a separate checkpoint directory and retains raw/EMA weights at updates 2k, 5k, 10k, 20k, 24k and each subsequent 10k milestone. Weighted and unweighted geometric terms are logged independently.
+### Overall calibration gradient statistics
+
+| Objective | Gradient norm p10 / p50 / p90 | Ratio to native p10 / p50 / p90 | Median cosine | Negative cosine |
+|---|---:|---:|---:|---:|
+| native | 0.0668751 / 0.0829587 / 0.0989155 | 1 / 1 / 1 | 1.0000 | 0.0% |
+| pos | 0.0939741 / 0.178463 / 0.243198 | 0.983299 / 2.22344 / 2.8731 | 0.0332 | 33.3% |
+| vel | 0.000138722 / 0.000193133 / 0.000287605 | 0.00175707 / 0.00227921 / 0.00334667 | 0.1478 | 8.3% |
+| foot | 0.000148771 / 0.000185847 / 0.000204053 | 0.00179202 / 0.00232555 / 0.0028175 | -0.0898 | 91.7% |
+
+### Timestep-bin medians
+
+| Bin | Objective | Gradient norm | Ratio | Cosine |
+|---|---|---:|---:|---:|
+| [0,.2) | native | 0.0460028 | 1 | 1.0000 |
+| [0,.2) | pos | 0.182251 | 3.91316 | 0.0322 |
+| [0,.2) | vel | 0.000236825 | 0.00573407 | 0.3544 |
+| [0,.2) | foot | 0.000344146 | 0.00740199 | 0.1404 |
+| [.2,.4) | native | 0.0417579 | 1 | 1.0000 |
+| [.2,.4) | pos | 0.167648 | 3.51532 | 0.0472 |
+| [.2,.4) | vel | 0.000217602 | 0.00439345 | 0.3630 |
+| [.2,.4) | foot | 0.000274059 | 0.00627412 | 0.1206 |
+| [.4,.6) | native | 0.0423052 | 1 | 1.0000 |
+| [.4,.6) | pos | 0.178717 | 4.27135 | 0.0408 |
+| [.4,.6) | vel | 0.000264116 | 0.00605151 | 0.1945 |
+| [.4,.6) | foot | 0.000207914 | 0.00505482 | 0.0559 |
+| [.6,.8) | native | 0.0565206 | 1 | 1.0000 |
+| [.6,.8) | pos | 0.189929 | 3.34321 | 0.0188 |
+| [.6,.8) | vel | 0.000201705 | 0.00370771 | 0.0917 |
+| [.6,.8) | foot | 0.000160017 | 0.00272492 | 0.0741 |
+| [.8,1] | native | 0.353305 | 1 | 1.0000 |
+| [.8,1] | pos | 0.180132 | 0.574027 | 0.0027 |
+| [.8,1] | vel | 0.000235098 | 0.000627882 | 0.0698 |
+| [.8,1] | foot | 0.000137928 | 0.000429105 | -0.1180 |
+
+### Separate-batch verification
+
+| Objective | Weighted gradient ratio p10 / p50 / p90 |
+|---|---:|
+| pos | 0.0000 / 0.0000 / 0.0000 |
+| vel | 0.1171 / 0.2127 / 0.5061 |
+| foot | 0.1223 / 0.1501 / 0.2061 |
+
+The calibration medians imply weighted ratios of 0.2 by construction. Separate-batch verification medians were 0.2127 for velocity and 0.1501 for foot contact.
+
+### Conflict and stability notes
+
+- Velocity cosine was positive in 91.7% of calibration batches and every verification batch.
+- Foot-contact gradients opposed the native gradient in 91.7% of calibration batches and every verification batch; median cosine was -0.0898. This is a systematic conflict to track during training.
+- Calibration ratio p90/p10 dispersion: position 2.92, velocity 1.90, foot 1.57. No per-batch ratio outliers exceeded 10x the median or fell below 0.1x.
+- Position loss was measured for diagnostics but is disabled in the arm (`lambda_pos=0`).
+
+Full per-batch gradient norms, ratios and cosine values, including all five timestep bins, are in [`gradient_statistics.csv`](gradient_statistics.csv).
+
+## Training arm
+
+Launched fresh from the seed-3407 initialization path on GPU 1 (PID 3115534), using the same architecture, frozen autoencoder, HumanML3D stream, masking, optimizer, schedule, EMA and corrected clean-endpoint implementation as the `(1,1,1)` run. Only the three fixed coefficients differ. Checkpoints are written to `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model`; logs are at `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log`.
+
+The trainer skips position-error computation at zero weight, logs unweighted and weighted objective components, and retains inference checkpoints at updates 2k, 5k, 10k, 20k, 24k and every subsequent 10k milestone. Matched-panel and full-test results will be appended as resources permit.
