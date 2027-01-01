@@ -1,19 +1,19 @@
 # Human-rewrite physics checkpoint evaluation (in progress)
 
-Checkpoint `e840c62017b2020bf8b07ba62d844cbbde80178fb02f87cf6f98426c8927fa8`, update2,000, EMA. Separate mature human-rewrite trajectory (~14,000 cumulative updates from z0u_A update12,000). Full test-panel protocol: 4,648 caption entries; seed3407, MAR18, CFG4.5, temperature1; native DDPM 50 steps; deployment prior; checkpoint-compatible 67-feature normalizer.
+Checkpoint SHA-256 `e840c62017b2020bf8b07ba62d844cbbde80178fb02f87cf6f98426c8927fa8`, update2,000, EMA; distinct human-rewrite trajectory at about14k cumulative exposures. Protocol: test panel4,648, seed3407, MAR18, CFG4.5, temp1, native DDPM50, deployment prior, 67-feature normalizer.
 
-As of 2027-01-01T09:36:43+09:00, physical metrics cover **2,304/4,648 (49.57%)**. FID pending.
+As of 2027-01-01T09:37:38+09:00, physical rows: **2,688/4,648 (57.83%)**. FID pending.
 
-| Metric | Generated | Ground truth |
+| Metric | Generated | GT |
 |---|---:|---:|
-| Root speed (m/s) | 0.3682 | 0.3334 |
-| Root path (m) | 2.4002 | 2.2098 |
-| Joint velocity (m/s) | 0.5285 | 0.4492 |
-| Joint acceleration (m/s²) | 3.8702 | 2.8262 |
-| Jerk RMS (m/s³) | 119.8386 | 84.7549 |
-| Foot sliding proxy (m/s) | 0.2944 | 0.1250 |
-| Geometric contact proxy fraction | 0.6694 | 0.7361 |
-| Geometric contact episode duration (s) | 0.6963 | 2.0692 |
+| Root speed m/s | 0.3648 | 0.3318 |
+| Path m | 2.3935 | 2.2067 |
+| Joint velocity m/s | 0.5237 | 0.4465 |
+| Joint acceleration m/s² | 3.8232 | 2.8058 |
+| Jerk RMS m/s³ | 118.4093 | 83.8454 |
+| Foot slide proxy m/s | 0.2930 | 0.1259 |
+| Contact proxy fraction | 0.6722 | 0.7372 |
+| Proxy episode duration s | 0.7027 | 2.0893 |
 | Joint-center penetration fraction | 0.0293 | 0.0000 |
 
-Contact and sliding are geometric proxies, not contact labels. Paired tables match common dataset indices and cluster caption/crop variants by underlying motion ID.
+Contact and sliding are geometric proxies. Paired intervals cluster caption/crop rows by underlying motion ID.
