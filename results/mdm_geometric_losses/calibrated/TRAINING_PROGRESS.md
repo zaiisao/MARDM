@@ -107,3 +107,9 @@ The calibrated arm is active on GPU 1 at update 80,400. The latest 50-update win
 Full-test evaluations have now completed through update 50,000. At 40k: FID 1.32442, predicted R-Precision 0.44836 / 0.63941 / 0.75000, matching distance 3.53185, diversity 10.78859, CLIP alignment 0.60604. At 50k: FID 1.22763, predicted R-Precision 0.45633 / 0.65512 / 0.75301, matching distance 3.51871, diversity 10.82725, CLIP alignment 0.61058. Both use 4,648 HumanML3D test samples and EMA checkpoints; detailed summaries are under `fid/update_40000/` and `fid/update_50000/`.
 
 The corrected (1,1,1) reference training log ends at update 191,500 / 100% with validation loss 0.082; its training process is no longer present. A physical-panel evaluation for the calibrated update-60,000 checkpoint is active on GPU 0. GPU 1 is occupied by calibrated training; GPUs 2 and 3 were idle in the host check. No jobs were interrupted or restarted.
+
+## Update 70000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_070000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:254- 267 niter: 97550  731m 51s (- 704m 50s) completed: 50%) loss_native: 0.0544  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0040  loss_weighted_foot_contact: 0.0023  loss: 0.0607  lr: 0.0000 `
