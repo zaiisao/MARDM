@@ -31,9 +31,9 @@
   "dataset_root": "/home/sogang/jaehoon/MARDM/datasets",
   "normalizer": "checkpoint-compatible 67-feature HumanML3D normalizer at /home/sogang/jaehoon/MARDM/datasets/HumanML3D/Mean.npy and Std.npy",
   "startup_note": "Initial launch used a 263-feature dataset normalizer and failed before generating samples. The failed log is preserved as startup_wrong_normalizer.log. Relaunch uses the checkpoint-compatible 67-feature normalizer; test loader crops HumanML3D vectors to 67 as intended.",
-  "physical_rows_scored": 1920,
-  "physical_coverage_percent": 41.30808950086058,
-  "last_physical_scoring_timestamp": "2027-01-01T09:35:01+09:00",
+  "physical_rows_scored": 2304,
+  "physical_coverage_percent": 49.5697074010327,
+  "last_physical_scoring_timestamp": "2027-01-01T09:36:43+09:00",
   "fid_status": "pending until evaluator final summary",
   "rank_archive": "/tmp/human_phys_chunks_0.npz",
   "rank_archive_sha256": "806407a0483f3f460d3253de89c3130887af243760236b5dc57f0c793fe988a5"
