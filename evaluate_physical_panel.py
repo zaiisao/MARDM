@@ -76,6 +76,8 @@ def main():
     parser.add_argument('--panel', default='/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json')
     parser.add_argument('--out_dir', required=True)
     parser.add_argument('--device', default='cuda')
+    parser.add_argument('--checkpoint-path', default=None,
+                        help='optional milestone checkpoint containing EMA inference weights')
     args = parser.parse_args()
 
     panel = json.loads(Path(args.panel).read_text())
@@ -89,7 +91,8 @@ def main():
     ae_ckpt = torch.load(Path(args.checkpoints_dir) / 't2m/AE/model/latest.tar', map_location='cpu')
     ae.load_state_dict(ae_ckpt['ae'])
     model = MARDM_models['MARDM-SiT-XL'](ae_dim=ae.output_emb_width, cond_mode='text')
-    model_path = Path(args.checkpoints_dir) / 't2m' / args.name / 'model/latest.tar'
+    model_path = (Path(args.checkpoint_path) if args.checkpoint_path else
+                  Path(args.checkpoints_dir) / 't2m' / args.name / 'model/latest.tar')
     checkpoint = torch.load(model_path, map_location='cpu')
     missing, unexpected = model.load_state_dict(checkpoint['ema_mardm'], strict=False)
     if unexpected or any(not key.startswith('clip_model.') for key in missing):

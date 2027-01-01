@@ -19,7 +19,8 @@ from utils.motion_process import recover_from_ric
 import argparse
 
 
-def mdm_geometric_losses(ae, predicted_latents, token_mask, motion, foot_contact, m_lens, mean, std):
+def mdm_geometric_losses(ae, predicted_latents, token_mask, motion, foot_contact, m_lens, mean, std,
+                        include_position=True):
     """MDM-style xyz, finite-difference velocity and labeled foot-contact losses."""
     replicas, batch, latent_length, latent_dim = predicted_latents.shape
     frames = motion.shape[1]
@@ -40,9 +41,12 @@ def mdm_geometric_losses(ae, predicted_latents, token_mask, motion, foot_contact
     valid = torch.arange(frames, device=device).view(1, frames) < m_lens.view(-1, 1)
     predicted_frames = token_mask.repeat_interleave(4, dim=1)[:, :frames]
     position_mask = (valid & predicted_frames).view(1, batch, frames, 1, 1)
-    position_error = (pred_xyz - target_xyz).square()
-    position_denominator = position_mask.sum().clamp_min(1) * 22 * 3 * replicas
-    joint_position = (position_error * position_mask).sum() / position_denominator
+    if include_position:
+        position_error = (pred_xyz - target_xyz).square()
+        position_denominator = position_mask.sum().clamp_min(1) * 22 * 3 * replicas
+        joint_position = (position_error * position_mask).sum() / position_denominator
+    else:
+        joint_position = decoded.new_zeros(())
 
     edge_valid = valid[:, 1:] & valid[:, :-1]
     edge_predicted = predicted_frames[:, 1:] | predicted_frames[:, :-1]
@@ -66,6 +70,19 @@ def mdm_geometric_losses(ae, predicted_latents, token_mask, motion, foot_contact
     foot_contact_loss = (foot_displacement.square() * contact_mask).sum() / contact_denominator
 
     return joint_position, joint_velocity, foot_contact_loss
+
+
+def save_milestone_checkpoint(path, model, ema_model, update):
+    """Keep inference-ready raw and EMA weights at requested global updates."""
+    state = {}
+    for name, source in (("mardm", model), ("ema_mardm", ema_model)):
+        weights = {key: value.detach().cpu() for key, value in source.state_dict().items()
+                   if not key.startswith("clip_model.")}
+        state[name] = weights
+    state["total_it"] = update
+    temporary_path = path + ".tmp"
+    torch.save(state, temporary_path)
+    os.replace(temporary_path, path)
 
 
 def main(args):
@@ -189,6 +206,7 @@ def main(args):
 
     best_fid, best_div, best_top1, best_top2, best_top3, best_matching, clip_score = 1000, 0, 0, 0, 0, 100, -1
     worst_loss = 100
+    milestone_updates = {2000, 5000, 10000, 20000, 24000} | set(range(30000, total_iters + 1, 10000))
 
     while epoch < args.epoch:
         ae.eval()
@@ -218,13 +236,17 @@ def main(args):
                 native_loss, predicted_latents, token_mask = mardm.forward_loss(
                     latent, conds, latent_lens, return_details=True)
                 position_loss, velocity_loss, contact_loss = mdm_geometric_losses(
-                    ae, predicted_latents, token_mask, motion, foot_contact, frame_lens, mean, std)
+                    ae, predicted_latents, token_mask, motion, foot_contact, frame_lens, mean, std,
+                    include_position=args.lambda_rcxyz != 0.0)
                 loss = (native_loss + args.lambda_rcxyz * position_loss +
                         args.lambda_vel * velocity_loss + args.lambda_fc * contact_loss)
                 logs['loss_native'] += native_loss.item()
                 logs['loss_joint_position'] += position_loss.item()
                 logs['loss_joint_velocity'] += velocity_loss.item()
                 logs['loss_foot_contact'] += contact_loss.item()
+                logs['loss_weighted_joint_position'] += (args.lambda_rcxyz * position_loss).item()
+                logs['loss_weighted_joint_velocity'] += (args.lambda_vel * velocity_loss).item()
+                logs['loss_weighted_foot_contact'] += (args.lambda_fc * contact_loss).item()
             else:
                 loss = mardm.forward_loss(latent, conds, latent_lens)
 
@@ -236,6 +258,11 @@ def main(args):
             logs['loss'] += loss.item()
             logs['lr'] += optimizer.param_groups[0]['lr']
             update_ema(mardm, ema_mardm, 0.9999)
+
+            if it in milestone_updates:
+                milestone_path = pjoin(model_dir, f'update_{it:06d}.tar')
+                save_milestone_checkpoint(milestone_path, mardm, ema_mardm, it)
+                print(f'Saved evaluation checkpoint: {milestone_path}')
 
             if it % args.log_every == 0:
                 mean_loss = OrderedDict()
@@ -275,7 +302,8 @@ def main(args):
                     native_loss, predicted_latents, token_mask = mardm.forward_loss(
                         latent, conds, latent_lens, return_details=True)
                     position_loss, velocity_loss, contact_loss = mdm_geometric_losses(
-                        ae, predicted_latents, token_mask, motion, foot_contact, frame_lens, mean, std)
+                        ae, predicted_latents, token_mask, motion, foot_contact, frame_lens, mean, std,
+                        include_position=args.lambda_rcxyz != 0.0)
                     loss = (native_loss + args.lambda_rcxyz * position_loss +
                             args.lambda_vel * velocity_loss + args.lambda_fc * contact_loss)
                     logger.add_scalar('Val/loss_native', native_loss.item(), epoch)
