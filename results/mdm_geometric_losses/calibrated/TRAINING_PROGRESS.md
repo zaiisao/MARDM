@@ -51,3 +51,9 @@ Latest 50-update training log: `ep/it:13-  20 niter:  5000  17m 59s (- 671m 5s) 
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_010000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:26-  91 niter: 10050  57m 0s (- 1029m 15s) completed:  5%) loss_native: 0.0862  loss_joint_position: 0.0000  loss_joint_velocity: 0.0001  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0093  loss_weighted_foot_contact: 0.0036  loss: 0.0990  lr: 0.0002 `
+
+## Update 20000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_020000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:52- 183 niter: 20100  134m 44s (- 1149m 0s) completed: 10%) loss_native: 0.0732  loss_joint_position: 0.0000  loss_joint_velocity: 0.0001  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0069  loss_weighted_foot_contact: 0.0029  loss: 0.0831  lr: 0.0002 `
