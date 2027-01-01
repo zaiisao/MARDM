@@ -23,132 +23,120 @@
     "weights": "EMA",
     "devices": "GPU 1,2,3"
   },
-  "status": "running",
+  "status": "complete",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run",
   "started_at_local": "2027-01-01T10:25:30+09:00",
-  "physical_rows_scored": 3072,
-  "physical_coverage_percent": 66.09294320137694,
-  "last_physical_scoring_timestamp": "2027-01-01T10:38:33+09:00",
-  "scored_chunk_archives": [
+  "physical_rows_scored": 4648,
+  "physical_coverage_percent": 100.0,
+  "last_physical_scoring_timestamp": "2027-01-01T10:44:08+09:00",
+  "scored_chunk_archives": [],
+  "completed_at_local": "2027-01-01T10:44:08+09:00",
+  "evaluator_elapsed_wall_sec": 999.0479677460098,
+  "pooled_metrics": {
+    "fid": 0.6328404226735245,
+    "r_precision_real": [
+      0.5053786574870912,
+      0.6992254733218589,
+      0.7934595524956971
+    ],
+    "r_precision_pred": [
+      0.48042168674698793,
+      0.6772805507745266,
+      0.7771084337349398
+    ],
+    "matching_distance_real": 3.25479854281716,
+    "matching_distance_pred": 3.354994833366801,
+    "diversity_real": 9.960267066955566,
+    "diversity_pred": 10.236612319946289,
+    "clip_score_real": 0.6427824586475983,
+    "clip_score_pred": 0.6316019623907421
+  },
+  "artifacts": {
+    "generated_motion_tensors": {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/generated_motion_tensors.npz",
+      "sha256": "17ab3538b30ba709ae097119938aae5d118d876590485d8768e07a5273c874ee",
+      "exists": true
+    },
+    "embeddings": {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/embeddings.npz",
+      "sha256": "96b11de59258d8c500995d28db10ad6bd2c485f67a7075c198ee15672afdaa26",
+      "exists": true
+    }
+  },
+  "per_motion_csv_sha256": "6fc4d086c61670a73af3e1fd741885c7f7f6dd11f6a33de54306343454435556",
+  "profile": {
+    "elapsed_total_wall_sec": 999.0479677460098,
+    "fid_calculation_sec": 0.1560432599799242,
+    "rank_profiles": [
+      {
+        "data_prepare_sec": 0.20889343609451316,
+        "generation_total_sec": 980.135959998006,
+        "ode_sampling_sec": 911.4902691750613,
+        "ae_decode_sec": 0.2059992480208166,
+        "embedding_sec": 2.0643743818509392,
+        "group_metric_sec": 0.055370950867654756,
+        "archive_sec": 1.744053847010946,
+        "motion_generation_overhead_sec": 68.64569082294474,
+        "total_worker_sec": 994.1731821059948,
+        "peak_cuda_memory_bytes": 2873283584,
+        "max_inference_batch": 128,
+        "group_count": 49,
+        "sample_count": 1568
+      },
+      {
+        "data_prepare_sec": 0.20231546502327546,
+        "generation_total_sec": 969.4406894060958,
+        "ode_sampling_sec": 899.7105572371802,
+        "ae_decode_sec": 0.19384419897687621,
+        "embedding_sec": 2.0060049290186726,
+        "group_metric_sec": 0.05331394198583439,
+        "archive_sec": 1.7210813569836318,
+        "motion_generation_overhead_sec": 69.73013216891559,
+        "total_worker_sec": 983.3247419410036,
+        "peak_cuda_memory_bytes": 2881317888,
+        "max_inference_batch": 128,
+        "group_count": 49,
+        "sample_count": 1544
+      },
+      {
+        "data_prepare_sec": 0.1985525559866801,
+        "generation_total_sec": 926.7602669390617,
+        "ode_sampling_sec": 859.0981898992904,
+        "ae_decode_sec": 0.17318867504945956,
+        "embedding_sec": 1.9432672599796206,
+        "group_metric_sec": 0.05247982405126095,
+        "archive_sec": 1.7750952650094405,
+        "motion_generation_overhead_sec": 67.66207703977125,
+        "total_worker_sec": 940.5558499399922,
+        "peak_cuda_memory_bytes": 2860097024,
+        "max_inference_batch": 128,
+        "group_count": 48,
+        "sample_count": 1536
+      }
+    ],
+    "generation_total_sec_sum": 2876.3369163431635,
+    "ode_sampling_sec_sum": 2670.299016311532,
+    "ae_decode_sec_sum": 0.5730321220471524,
+    "embedding_sec_sum": 6.013646570849232,
+    "data_prepare_sec_sum": 0.6097614571044687,
+    "peak_cuda_memory_bytes_per_rank": [
+      2873283584,
+      2881317888,
+      2860097024
+    ]
+  },
+  "final_rank_archives": [
     {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00000.npz",
-      "sha256": "35fcaf0a2dcdd1af7d309db23bb3435d66a0025c1578555350994f3b69b4fbfc",
-      "samples": 128
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00.npz",
+      "sha256": "f4a6d708cd4d3d315445599bccdf1b318b18f42e9e4ca7400852c79ddfac460f"
     },
     {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00001.npz",
-      "sha256": "4f17425b1e067257277f7ad38165d1c319e16ccad408a18d7ff61e679fafd3d0",
-      "samples": 128
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01.npz",
+      "sha256": "35e86a68e7b057d88f6dc6d782ff4fc00907e74882248ba85534e35f913037e7"
     },
     {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00002.npz",
-      "sha256": "fb6f74c8a3b56af2ad4f6e3e4a6101f97dd21f1b57e9b3404a7027626876efae",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00003.npz",
-      "sha256": "79c88ce36bc95746147fbd75f199b642c849e2c95cf07963f8796a5d36033b48",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00004.npz",
-      "sha256": "5647d332897714bc4abeceb05fc7f0e1f8ee66696ca680d7ebe856bd3341247c",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00005.npz",
-      "sha256": "928f6cdd6a97443ececac1580532c1ec0c897ca9b92a7ad72e67b22ecc190533",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00006.npz",
-      "sha256": "9bd562cdb3fca6a1a60f3a6d788616aa226200ce6efda14145a5efd61e5718a1",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_00_chunk_00007.npz",
-      "sha256": "f8f2321ede07b64acc0a54d8968d773d423e3539213b3b7d094da21d5d00869d",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100000.npz",
-      "sha256": "e382bff3172218c5b4a3528c9a1d4e789888edefe056031a985f210e5fa7fcfb",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100001.npz",
-      "sha256": "c925a23f1732c12c19d8ffed7897b79d439ce7b7a087e6b648be73493e9d18ac",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100002.npz",
-      "sha256": "585a2c4ee2c7c9424b8923988452281572bca58d093d3351864d742144a7ec92",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100003.npz",
-      "sha256": "6ab4a2c91c992bc0cbc6afde08f08cc46779a049873dc43094ca4ec9528855c0",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100004.npz",
-      "sha256": "315d901c92e0b95059698601d8742acc55311230e8f6a35ffd6bda6aa7d36ea7",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100005.npz",
-      "sha256": "71ad327cd002f8ceedfa0816f3882c56d6cb4737587b2e2ce3b4e308ea020115",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100006.npz",
-      "sha256": "4676fe6a6d5a05fae4bd21d09b7edc6db9554b93adbd09716e05cd2ab44508ca",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_01_chunk_100007.npz",
-      "sha256": "87029c62238f46ec14fb380325f0bc8974785df89c5cc49d7b947a112110a01c",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200000.npz",
-      "sha256": "3052fb8357701fa340a6fab701045e77cea590171783966a555c4072cbea22e2",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200001.npz",
-      "sha256": "9ef8682dcaa9fa1bf25d26a418c3113e0175defc255b775faced09214615b145",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200002.npz",
-      "sha256": "1bc2d861a20816aaa626cd4dffaf374a8e5d9e2436dc50ec7095a2e717ef29c9",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200003.npz",
-      "sha256": "b4b988e791a22577c8153647b19ad665748fd6f134c58c6baf490b71b31299fe",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200004.npz",
-      "sha256": "08303caf64d230fdf5f92a9a28402cd406e5feb8796c3f7175df1e82ac37e77f",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200005.npz",
-      "sha256": "5bc834469330506ebdc9be208dc0d699448f92ac5b1dc27ea3335bf909258df8",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200006.npz",
-      "sha256": "0ecb8dd11c3a62d9b3978938736dfa9e5a0c1c284c000b26fb254452c524b2ef",
-      "samples": 128
-    },
-    {
-      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02_chunk_200007.npz",
-      "sha256": "5a2417bed99ca9ddd3312a2d320878d3af17b20db6779cb3d89b56ea625c850b",
-      "samples": 128
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_D_u2100_ema/run/rank_02.npz",
+      "sha256": "17be84ae8b78393e873f791edce359fb59ba7a231acc8590dcb9fafaadb08d94"
     }
   ]
 }

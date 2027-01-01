@@ -1,6 +1,6 @@
 # Historical checkpoint inventory and evaluation plan
 
-Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0, historical PhysMARD B_physics, and human-rewrite physics full-panel evaluations are complete. Each has 4,648/4,648 unique test entries with global pooled FID; see `comparison_summary.csv`. Five-objective A and C update-2,100 full-panel evaluations are complete (FID 0.63182 and 0.63212). D is currently running on GPUs 1–3. GPU 0 training remains untouched.
+Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0, historical PhysMARD B_physics, and human-rewrite physics full-panel evaluations are complete. Each has 4,648/4,648 unique test entries with global pooled FID; see `comparison_summary.csv`. Five-objective A, C, and D update-2,100 full-panel evaluations are complete (FID 0.63182, 0.63212, and 0.63284). GPU 0 training remains untouched.
 
 ## Current target
 
@@ -41,5 +41,5 @@ For PhysMARD runs, the contact prior at `/disk3/jaehoon/contact_model_20261223/c
 1. B_SIT update 191,500 full-panel evaluation is complete. See `B_SIT_u191500_ema/`.
 2. C_DDPM_Z0 update 191,500 full-panel evaluation is complete. See `C_DDPM_Z0_u191500_ema/`.
 3. Historical B_physics update 2,000 (~14k cumulative) full-panel evaluation is complete. See `physB_update2000_u14k_ema/`.
-4. Mature human-rewrite and five-objective A/C full-panel evaluations are complete. Five-objective D is running with the identical panel and protocol.
-5. Keep stage-matched claims separate from mature-reference rows: B_SIT update 24,000 checkpoint bytes are unavailable, and update-24,000 panel metrics are validation-only. No exact full-panel vanilla stage match exists in the recovered artifacts.
+4. Mature human-rewrite and five-objective A/C/D full-panel evaluations are complete with the identical panel and protocol. Five-objective D FID is 0.63284; full physical scoring covers 4,648/4,648 entries.
+5. Five-objective D update-2,100 full-panel evaluation is complete; see `five_objective_D_u2100_ema/` and its paired source tables. Keep stage-matched claims separate from mature-reference rows: B_SIT update 24,000 checkpoint bytes are unavailable, and update-24,000 panel metrics are validation-only. No exact full-panel vanilla stage match exists in the recovered artifacts.
