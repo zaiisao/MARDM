@@ -14,10 +14,28 @@ Early training is active on GPU 1 (PID 3115534). This 50-update window was logge
 | Foot contact, weighted | 0.0129 |
 | Total | 0.3178 |
 
-The next retained checkpoint is update 2,000. The training log remains at `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log`.
+The update-2,000 checkpoint is retained. The initial training log is `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log`.
 
 ## Update 2000
 
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_002000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it: 5- 184 niter:  2100  16m 1s (- 1445m 57s) completed:  1%) loss_native: 0.1392  loss_joint_position: 0.0000  loss_joint_velocity: 0.0002  loss_foot_contact: 0.0001  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0153  loss_weighted_foot_contact: 0.0060  loss: 0.1605  lr: 0.0002 `
+
+## Resume from update 2681; latest log update 2850
+
+The original queue exited after the update-2k FID evaluator failed to locate GloVe, which also ended its child training process. The calibrated arm resumed from its own update-2681 `latest.tar` in independent tmux session `mdm_geometric_calibrated_train` on GPU 1. The checkpoint restored raw and EMA weights, AdamW and scheduler state. RNG and sampler state were absent from that checkpoint, so the data stream after resume is freshly seeded.
+
+At update 2850, the latest 50-update window was:
+
+| Loss | Mean |
+|---|---:|
+| Native diffusion | 0.1215 |
+| Joint position, unweighted and disabled | 0.0000 |
+| Joint velocity, unweighted | 0.0001 |
+| Foot contact, unweighted | 0.0001 |
+| Joint velocity, weighted | 0.0126 |
+| Foot contact, weighted | 0.0050 |
+| Total | 0.1391 |
+
+The resumed training log is `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train_resume.log`.

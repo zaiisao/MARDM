@@ -22,9 +22,12 @@
   "calibration_checkpoint_update": 117198,
   "calibration_checkpoint_sha256": "80c097a5c3beb132d14ebf830dba59b3135ba963a6d75e76ae1a8c26e90c9c29",
   "training_gpu": 1,
-  "training_pid": 3115534,
-  "latest_logged_update": 300,
+  "training_pid": 3159984,
+  "initial_process_pid": 3115534,
+  "resume_checkpoint_update": 2681,
+  "resume_checkpoint_contains": ["raw weights", "EMA weights", "AdamW state", "scheduler state"],
+  "latest_logged_update": 2850,
   "checkpoint_dir": "/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model",
-  "log": "/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log",
+  "log": "/disk2/janine/mardm_geometric_calibrated_20270101/logs/train_resume.log",
   "retained_updates": [2000, 5000, 10000, 20000, 24000, "and each subsequent 10000-update milestone"]
 }

@@ -63,7 +63,7 @@ Full per-batch gradient norms, ratios and cosine values, including all five time
 
 Launched fresh from the seed-3407 initialization path on GPU 1 (PID 3115534), using the same architecture, frozen autoencoder, HumanML3D stream, masking, optimizer, schedule, EMA and corrected clean-endpoint implementation as the `(1,1,1)` run. Only the three fixed coefficients differ. Checkpoints are written to `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model`; logs are at `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log`.
 
-The trainer skips position-error computation at zero weight, logs unweighted and weighted objective components, and retains inference checkpoints at updates 2k, 5k, 10k, 20k, 24k and every subsequent 10k milestone. Matched-panel and full-test results will be appended as resources permit.
+The trainer skips position-error computation at zero weight, logs unweighted and weighted objective components, and retains inference checkpoints at updates 2k, 5k, 10k, 20k, 24k and every subsequent 10k milestone.
 
 ### Matched validation physical panel, update 2000
 
@@ -81,3 +81,9 @@ Panel items: 256. Checkpoint SHA-256: `157bc31552987c429dc441582ada534c535a3750d
 - joint_center_penetration_fraction: mean 0.0634591, median 0.0625
 - ankle_height_m_mean: mean 0.155398, median 0.156001
 - distal_foot_height_m_mean: mean 0.090796, median 0.0913847
+
+### Resume and full-test evaluation
+
+The first training process stopped at update 2,681 after the initial FID evaluator exited because its working directory did not expose the repository's GloVe files. Its `latest.tar` contained raw/EMA weights, AdamW and scheduler state. The arm resumed from that checkpoint on GPU 1 in the independent tmux session `mdm_geometric_calibrated_train` (PID 3159984); the resumed log is `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train_resume.log`. RNG and sampler state were not stored, so the resumed data/caption stream is freshly seeded rather than an exact continuation. The architecture, coefficients and optimizer/scheduler state remain fixed.
+
+The update-2k FID run has been relaunched separately on GPU 2 from the correct GloVe working directory. Future physical-panel and full-test evaluations run in an evaluation-only queue, independently of the training tmux session.
