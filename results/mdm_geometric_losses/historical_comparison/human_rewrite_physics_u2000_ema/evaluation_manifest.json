@@ -21,7 +21,7 @@
     "contact_conditioning": "text-conditioned deployment prior, not oracle ground truth",
     "weights": "EMA"
   },
-  "status": "evaluation running; physical scoring incremental",
+  "status": "complete",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/human_rewrite_physics_u2000_ema/run",
   "physical_metric_definitions": {
     "root_speed_path_joint_velocity_acceleration_jitter": "existing evaluate_physical_panel.summarize_motion at 20 Hz",
@@ -31,10 +31,106 @@
   "dataset_root": "/home/sogang/jaehoon/MARDM/datasets",
   "normalizer": "checkpoint-compatible 67-feature HumanML3D normalizer at /home/sogang/jaehoon/MARDM/datasets/HumanML3D/Mean.npy and Std.npy",
   "startup_note": "Initial launch used a 263-feature dataset normalizer and failed before generating samples. The failed log is preserved as startup_wrong_normalizer.log. Relaunch uses the checkpoint-compatible 67-feature normalizer; test loader crops HumanML3D vectors to 67 as intended.",
-  "physical_rows_scored": 3968,
-  "physical_coverage_percent": 85.37005163511188,
-  "last_physical_scoring_timestamp": "2027-01-01T09:44:06+09:00",
-  "fid_status": "pending until evaluator final summary",
+  "physical_rows_scored": 4648,
+  "physical_coverage_percent": 100.0,
+  "last_physical_scoring_timestamp": "2027-01-01T09:46:12+09:00",
+  "fid_status": "complete; global pooled embeddings across 4,648 unique test entries",
   "rank_archive": "/tmp/human_phys_chunks_0.npz",
-  "rank_archive_sha256": "806407a0483f3f460d3253de89c3130887af243760236b5dc57f0c793fe988a5"
+  "rank_archive_sha256": "806407a0483f3f460d3253de89c3130887af243760236b5dc57f0c793fe988a5",
+  "fid_metrics": {
+    "fid": 0.7457135213695381,
+    "r_precision_real": [
+      0.5053786574870912,
+      0.6992254733218589,
+      0.7934595524956971
+    ],
+    "r_precision_pred": [
+      0.45869191049913943,
+      0.6607142857142857,
+      0.7648450946643718
+    ],
+    "matching_distance_real": 3.254798391805048,
+    "matching_distance_pred": 3.431288372013532,
+    "diversity_real": 9.960267066955566,
+    "diversity_pred": 10.0601224899292,
+    "clip_score_real": 0.6427824586475983,
+    "clip_score_pred": 0.6281591640487185
+  },
+  "profile": {
+    "elapsed_total_wall_sec": 991.2961918030051,
+    "fid_calculation_sec": 0.23318351598572917,
+    "rank_profiles": [
+      {
+        "data_prepare_sec": 0.21047494700178504,
+        "generation_total_sec": 972.1853883440781,
+        "ode_sampling_sec": 902.9079960859381,
+        "ae_decode_sec": 0.19623616404714994,
+        "embedding_sec": 2.0715740691230167,
+        "group_metric_sec": 0.07623950898414478,
+        "archive_sec": 1.7272913280175999,
+        "motion_generation_overhead_sec": 69.27739225814003,
+        "total_worker_sec": 986.3156084090006,
+        "peak_cuda_memory_bytes": 2873283584,
+        "max_inference_batch": 128,
+        "group_count": 49,
+        "sample_count": 1568
+      },
+      {
+        "data_prepare_sec": 0.2044893720303662,
+        "generation_total_sec": 963.4053998269665,
+        "ode_sampling_sec": 892.7081731002254,
+        "ae_decode_sec": 0.19314385199686512,
+        "embedding_sec": 2.0042122800659854,
+        "group_metric_sec": 0.06242605022271164,
+        "archive_sec": 1.7449378760065883,
+        "motion_generation_overhead_sec": 70.69722672674106,
+        "total_worker_sec": 977.324945476983,
+        "peak_cuda_memory_bytes": 2881317888,
+        "max_inference_batch": 128,
+        "group_count": 49,
+        "sample_count": 1544
+      },
+      {
+        "data_prepare_sec": 0.20282367698382586,
+        "generation_total_sec": 926.1113209229952,
+        "ode_sampling_sec": 858.1339231925958,
+        "ae_decode_sec": 0.17711103305919096,
+        "embedding_sec": 1.9544811130326707,
+        "group_metric_sec": 0.07140855077886954,
+        "archive_sec": 1.6876535390038043,
+        "motion_generation_overhead_sec": 67.97739773039939,
+        "total_worker_sec": 940.0557228779944,
+        "peak_cuda_memory_bytes": 2860097024,
+        "max_inference_batch": 128,
+        "group_count": 48,
+        "sample_count": 1536
+      }
+    ],
+    "generation_total_sec_sum": 2861.7021090940398,
+    "ode_sampling_sec_sum": 2653.7500923787593,
+    "ae_decode_sec_sum": 0.566491049103206,
+    "embedding_sec_sum": 6.030267462221673,
+    "data_prepare_sec_sum": 0.6177879960159771,
+    "peak_cuda_memory_bytes_per_rank": [
+      2873283584,
+      2881317888,
+      2860097024
+    ]
+  },
+  "generated_tensor_archive_sha256": "5331ea70e69151c43147d762f1f2b54a4b4d9eebb77e22beaa16f087b6c4c651",
+  "embedding_archive_sha256": "716657a58ace12d87d196fbda344556339b0bb7c811d51dac1745859c9993d2c",
+  "rank_archives": [
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/human_rewrite_physics_u2000_ema/run/rank_00.npz",
+      "sha256": "2bb4fed23350b5c4002f2d381f0d1417932a211a01d15d6645f24c35fe0fdef0"
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/human_rewrite_physics_u2000_ema/run/rank_01.npz",
+      "sha256": "e54cfc31a3645694a1ceba7d8c96be9521dba0b8eb8aaff6ec745d40f85535e6"
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/human_rewrite_physics_u2000_ema/run/rank_02.npz",
+      "sha256": "a1870a99f9903fad1f2afcb6db887aed0befb6312b250eb34d53b11b9b7d4f11"
+    }
+  ]
 }
