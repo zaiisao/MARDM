@@ -87,3 +87,9 @@ Latest 50-update training log: `ep/it:131- 376 niter: 50550  370m 24s (- 1032m 4
 The calibrated run is active on GPU 1 and has reached update 55,250. The latest 50-update window reports native loss 0.0573, unweighted velocity and foot losses both 0.0000 at the displayed precision, weighted velocity 0.0044, weighted foot 0.0024, total loss 0.0641, and learning rate 0.0000 after the 50k schedule milestone.
 
 The full-test FID at update 30,000 completed on 4,648 test samples with EMA weights: FID 2.21877; predicted R-Precision 0.42362 / 0.61360 / 0.71515; matching distance 3.66083; diversity 10.41324; CLIP alignment 0.57367. The matched 256-item physical panel at update 40,000 is also complete (see `EXPERIMENT.md`). At the latest host GPU check, GPU 0 remained occupied by the original geometric-loss run, GPU 1 by calibrated training, GPU 2 was busy, and GPU 3 was idle. No existing job was changed.
+
+## Update 50000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_050000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:168- 355 niter: 64700  479m 49s (- 940m 21s) completed: 33%) loss_native: 0.0571  loss_joint_position: 0.0000  loss_joint_velocity: 0.0001  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0045  loss_weighted_foot_contact: 0.0024  loss: 0.0640  lr: 0.0000 `
