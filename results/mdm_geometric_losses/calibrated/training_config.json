@@ -1,11 +1,7 @@
 {
   "arm": "mdm_geometric_calibrated",
-  "status": "queued_for_idle_gpu",
-  "calibration_status": "queued",
-  "training_status": "waiting_for_calibration",
-  "initialization": "fresh seed-3407 initialization matching corrected (1,1,1) run; calibration checkpoint is not used",
-  "calibration_checkpoint": "/disk2/janine/mardm_geometric_losses_clean_endpoint_20270101/checkpoints/t2m/MARDM_mdm_geometry_3loss/model/latest.tar",
-  "calibration_checkpoint_selection": "latest stable raw corrected-run weights when an idle GPU becomes available",
+  "status": "launching",
+  "initialization": "fresh seed-3407 initialization, matching corrected (1,1,1) run; calibration checkpoint not used",
   "architecture": "MARDM-SiT-XL",
   "dataset": "HumanML3D",
   "seed": 3407,
@@ -20,9 +16,10 @@
   "num_workers": 4,
   "ema_decay": 0.9999,
   "lambda_pos": 0.0,
-  "lambda_vel": null,
-  "lambda_foot": null,
+  "lambda_vel": 87.74960143993705,
+  "lambda_foot": 86.00132940924354,
+  "training_gpu": 1,
   "checkpoint_dir": "/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model",
   "log": "/disk2/janine/mardm_geometric_calibrated_20270101/logs/train.log",
-  "retained_updates": [2000, 5000, 10000, 20000, 24000, "and each subsequent 10000-update milestone"]
+  "retained_updates": [2000, 5000, 10000, 20000, 24000]
 }
