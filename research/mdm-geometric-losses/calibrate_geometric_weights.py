@@ -201,7 +201,7 @@ def summarize(rows):
     for group in sorted({row["group"] for row in rows}, key=lambda x: (x != "all", x)):
         summary[group] = {}
         group_rows = [r for r in rows if r["group"] == group]
-        for objective in ("native", "vel", "foot"):
+        for objective in ("native", "pos", "vel", "foot"):
             values = [r for r in group_rows if r["objective"] == objective]
             entry = {}
             for field in ("gradient_norm", "ratio", "cosine"):
