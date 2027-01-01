@@ -1,6 +1,6 @@
 # Historical checkpoint inventory and evaluation plan
 
-Inventory started 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT update 191,500 evaluation is complete. C_DDPM_Z0 update 191,500 evaluation is now running on GPUs 1–3. Physical metrics are calculated on CPU from saved motion chunks. See `comparison_summary.csv` for the current consolidated numerical table.
+Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0 and historical PhysMARD B_physics full-panel evaluations are complete. The historical PhysMARD result includes 4,648/4,648 physical rows and pooled global FID; see `comparison_summary.csv` and `PHYSB_PROGRESS.md`. GPUs 1–3 are available for the next native PhysMARD checkpoint evaluations.
 
 ## Current target
 
@@ -27,7 +27,7 @@ The 24,000 panel and final B_SIT checkpoint are documented in the original `repr
 
 | Family | Available checkpoint | Exposure distinction | Compatibility status |
 |---|---|---|---|
-| Historical physical-likelihood training | `/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt`, SHA-256 `0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1`; update 2,000, epoch 6, offset 5,440. | Its config points to `/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_A_control/model/latest.tar` at update 12,000, SHA-256 `97dd32760f3ea6a6fc273b973f8f761d627c71112a850b41419b1772760a7503`; about 14,000 cumulative updates, not 2k from scratch. | Contact-conditioned MARDM-DDPM-XL; raw/EMA. EMA evaluation running on GPUs 1–3 using the frozen deployment prior and native DDPM sampler; see `PHYSB_PROGRESS.md` and `physB_update2000_u14k_ema/evaluation_manifest.json`. |
+| Historical physical-likelihood training | `/disk2/janine/mardm_historical_optimizer_recovery_2k/B_physics/step_2000.pt`, SHA-256 `0158048de51d95c9a592909a78b22dfd97ab3cfdffcdbe8778584d75df0cc0c1`; update 2,000, epoch 6, offset 5,440. | Its config points to `/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_A_control/model/latest.tar` at update 12,000, SHA-256 `97dd32760f3ea6a6fc273b973f8f761d627c71112a850b41419b1772760a7503`; about 14,000 cumulative updates, not 2k from scratch. | Contact-conditioned MARDM-DDPM-XL; raw/EMA. EMA evaluation complete on the full 4,648-entry panel using the frozen deployment prior and native DDPM sampler. FID 0.63872; R-Precision 0.48042/0.67599/0.77539; matching distance 3.35924; diversity 10.22859; CLIP 0.63153. Full physical results and paired tables: `PHYSB_PROGRESS.md`, `physB_update2000_u14k_ema/`. |
 | Mature human-rewrite physical likelihood | `/disk2/janine/mardm_mature_human_rewrite_20261225/physics_c_0.0003890523122530724/step_2000.pt`, SHA-256 `e840c62017b2020bf8b07ba62d844cbbde80178fb02f87cf76f98426c8927fa8`. | Separate run identity from historical B; its initialization also traces to the 12,000-update z0u_A checkpoint and adds 2,000 updates, about 14,000 cumulative exposure. | Direct contact-conditioned continuation; raw/EMA; use deployment prior and native DDPM sampler. |
 | AIR-height matched continuation | P0/P1 checkpoints at updates 2,025, 2,050 and 2,100 under `/disk2/janine/mardm_matched_air_height_continuation/` | 25/50/100 continuation updates from the historical physical update-2,000 checkpoint; 2,025/2,050/2,100 cumulative global update position. | Same contact-conditioned family; P0 is historical-objective continuation, P1 adds calibrated AIR-height. |
 | Five-objective continuation | A/C/D checkpoints through update 2,100 under `/disk2/janine/mardm_five_objective_continuation/`; update-2,100 hashes: A `ff6383427bf8fb882825331dfe97e7c6763611e1202884f6f12a0c80d63de6ba`, C `6947d8ee258a122a8e4cef7c85b342b1493c29d8a5ad89c89f88eec0cf6bdaae`, D `762a979db3a5c4764716a14a652f4a5a77c9593b50885ac23f206c392a17db71`. | 100 continuation updates from the same update-2,000 physical checkpoint; about 14,100 cumulative exposure from the 12k z0u base. Contact-conditioned; A/C/D update rules differ from geometric-loss training. |
@@ -38,8 +38,8 @@ For PhysMARD runs, the contact prior at `/disk3/jaehoon/contact_model_20261223/c
 
 ## Evaluation order
 
-1. B_SIT update 191,500 EMA full-test evaluation is complete. See `B_SIT_u191500_ema/` and `B_SIT_U191500_PROGRESS.md`.
-2. Reuse compatible full-test generated motions/embeddings if their manifest, checkpoint digest, test index/caption/crop protocol and sampler match exactly; otherwise generate once and save tensors.
-3. Score physical metrics on CPU with the exact current `evaluate_physical_panel.summarize_motion` definitions. Preserve geometric contact proxies as proxies.
-4. Evaluate C_DDPM_Z0 at update 191,500 (in progress), then the historical physical-likelihood, human-rewrite, and five-objective checkpoints using the native text-conditioned deployment prior and DDPM sampler. Keep their exposure differences explicit and publish each completed model separately.
-5. Keep training-stage comparisons separate from mature-reference rows. In particular, update 191,500 is not a stage-matched estimate for update 24,895; update-24,000 B_SIT panel metrics are validation-only and checkpoint weights are unavailable.
+1. B_SIT update 191,500 full-panel evaluation is complete. See `B_SIT_u191500_ema/`.
+2. C_DDPM_Z0 update 191,500 full-panel evaluation is complete. See `C_DDPM_Z0_u191500_ema/`.
+3. Historical B_physics update 2,000 (~14k cumulative) full-panel evaluation is complete. See `physB_update2000_u14k_ema/`.
+4. Next, evaluate the distinct mature human-rewrite physics update-2,000 checkpoint and A/C/D five-objective update-2,100 checkpoints. Reuse the exact full-test panel, deployment prior, native sampler and saved physical scorer; preserve different run provenance.
+5. Keep stage-matched claims separate from mature-reference rows: B_SIT update 24,000 checkpoint bytes are unavailable, and update-24,000 panel metrics are validation-only. No exact full-panel vanilla stage match exists in the recovered artifacts.
