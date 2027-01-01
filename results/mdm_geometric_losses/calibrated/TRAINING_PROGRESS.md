@@ -39,3 +39,9 @@ At update 2850, the latest 50-update window was:
 | Total | 0.1391 |
 
 The resumed training log is `/disk2/janine/mardm_geometric_calibrated_20270101/logs/train_resume.log`.
+
+## Update 5000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_005000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:13-  20 niter:  5000  17m 59s (- 671m 5s) completed:  2%) loss_native: 0.1009  loss_joint_position: 0.0000  loss_joint_velocity: 0.0001  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0099  loss_weighted_foot_contact: 0.0039  loss: 0.1147  lr: 0.0002 `
