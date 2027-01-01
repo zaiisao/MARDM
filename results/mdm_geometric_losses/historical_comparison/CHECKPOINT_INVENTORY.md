@@ -1,6 +1,6 @@
 # Historical checkpoint inventory and evaluation plan
 
-Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0 and historical PhysMARD B_physics full-panel evaluations are complete. The historical PhysMARD result includes 4,648/4,648 physical rows and pooled global FID; see `comparison_summary.csv` and `PHYSB_PROGRESS.md`. Human-rewrite physics update-2,000 EMA evaluation is running on GPUs 1–3. Five-objective A/C/D update-2,100 EMA checkpoints are inventoried and queued after that run; GPU 0 training remains untouched.
+Inventory updated 2027-01-01 KST. No checkpoint is being retrained. GPU 0 remains occupied by corrected geometric-loss training and has not been interrupted. B_SIT, C_DDPM_Z0, historical PhysMARD B_physics, and human-rewrite physics full-panel evaluations are complete. Each has 4,648/4,648 unique test entries with global pooled FID; see `comparison_summary.csv`. The five-objective A update-2,100 EMA evaluation is now running on GPUs 1–3; C and D are queued. GPU 0 training remains untouched.
 
 ## Current target
 
@@ -41,5 +41,5 @@ For PhysMARD runs, the contact prior at `/disk3/jaehoon/contact_model_20261223/c
 1. B_SIT update 191,500 full-panel evaluation is complete. See `B_SIT_u191500_ema/`.
 2. C_DDPM_Z0 update 191,500 full-panel evaluation is complete. See `C_DDPM_Z0_u191500_ema/`.
 3. Historical B_physics update 2,000 (~14k cumulative) full-panel evaluation is complete. See `physB_update2000_u14k_ema/`.
-4. Next, evaluate the distinct mature human-rewrite physics update-2,000 checkpoint and A/C/D five-objective update-2,100 checkpoints. Reuse the exact full-test panel, deployment prior, native sampler and saved physical scorer; preserve different run provenance.
+4. Mature human-rewrite update-2,000 evaluation is complete. Five-objective A update-2,100 is currently evaluating; then evaluate C and D with the same panel and protocol.
 5. Keep stage-matched claims separate from mature-reference rows: B_SIT update 24,000 checkpoint bytes are unavailable, and update-24,000 panel metrics are validation-only. No exact full-panel vanilla stage match exists in the recovered artifacts.
