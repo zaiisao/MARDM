@@ -93,3 +93,9 @@ The full-test FID at update 30,000 completed on 4,648 test samples with EMA weig
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_050000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:168- 355 niter: 64700  479m 49s (- 940m 21s) completed: 33%) loss_native: 0.0571  loss_joint_position: 0.0000  loss_joint_velocity: 0.0001  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0045  loss_weighted_foot_contact: 0.0024  loss: 0.0640  lr: 0.0000 `
+
+## Update 60000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_060000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:209-  52 niter: 80100  598m 14s (- 832m 0s) completed: 41%) loss_native: 0.0557  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0042  loss_weighted_foot_contact: 0.0024  loss: 0.0623  lr: 0.0000 `
