@@ -24,7 +24,7 @@ Protocol: seed 3407; test caption-expanded set 4,648; MAR18, CFG4.5, temperature
 | Diversity | 10.2286 | 10.3115 | 8.5874 |
 | CLIP alignment | 0.6315 | 0.6348 | 0.4904 |
 
-The full point-value and source-paired physical tables are in `comparison_summary.csv`, `paired_to_B_SIT_partial.csv`, and `paired_to_geom_update24895_partial.csv`. The paired intervals resample dataset-item source clusters on common indices. The checkpoint comparisons are not stage-matched: B_SIT is a from-scratch update-191,500 model while PhysMARD has about 14,000 cumulative exposures; the update-24,895 geometric model is a different architecture/training objective. These are descriptive comparisons only.
+The full point-value and source-paired physical tables are in `comparison_summary.csv`, `paired_to_B_SIT_partial.csv`, and `paired_to_geom_update24895_partial.csv`. Paired tables match the same 4,648 dataset indices and cluster caption/crop variants by underlying HumanML3D motion ID (4,198 source clusters). They report entry-weighted and source-balanced differences with source-cluster bootstrap intervals. The checkpoint comparisons are not stage-matched: B_SIT is a from-scratch update-191,500 model while PhysMARD has about 14,000 cumulative exposures; the update-24,895 geometric model is a different architecture/training objective. These are descriptive comparisons only.
 
 **Metric semantics:** contact fraction/duration and foot sliding are geometric proxies, not ground-truth contact labels. Penetration tests joint-center y below ground; it is not mesh penetration.
 
