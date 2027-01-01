@@ -287,3 +287,20 @@ Checkpoint SHA-256: `60ea557fc6a2be699b39fb0c6e476fae334a33f1f918b30a62ab90a5896
   "clip_score_real": 0.6427824586475983,
   "clip_score_pred": 0.5736709945993866
 }
+
+### Matched validation physical panel, update 40000
+
+Panel items: 256. Checkpoint SHA-256: `03fc0768e7cd9d5150d91ba7777d2bca953a6199f22c939f7ffd6dc300a3d348`.
+- root_horizontal_speed_m_s: mean 0.39163, median 0.251774
+- root_horizontal_path_m: mean 2.44591, median 2.00131
+- joint_velocity_mean_m_s: mean 0.604815, median 0.507349
+- joint_acceleration_mean_m_s2: mean 4.99094, median 4.00504
+- motion_jitter_jerk_rms_m_s3: mean 144.94, median 117.902
+- foot_sliding_proxy_speed_m_s: mean 0.31144, median 0.257564
+- foot_sliding_proxy_edges: mean 172.195, median 154
+- geometric_contact_proxy_fraction: mean 0.586603, median 0.596675
+- geometric_contact_proxy_duration_s_mean: mean 0.565187, median 0.246895
+- geometric_contact_proxy_episode_count: mean 30.5938, median 26
+- joint_center_penetration_fraction: mean 0.0137725, median 0.00702336
+- ankle_height_m_mean: mean 0.126871, median 0.103379
+- distal_foot_height_m_mean: mean 0.0601945, median 0.0360547
