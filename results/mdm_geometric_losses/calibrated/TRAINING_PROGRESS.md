@@ -69,3 +69,9 @@ Latest 50-update training log: `ep/it:76-  41 niter: 29150  204m 55s (- 1141m 17
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_030000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:101-  66 niter: 38750  279m 12s (- 1100m 37s) completed: 20%) loss_native: 0.0655  loss_joint_position: 0.0000  loss_joint_velocity: 0.0001  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0058  loss_weighted_foot_contact: 0.0028  loss: 0.0741  lr: 0.0002 `
+
+## Live status, 2027-01-02 01:07 UTC
+
+The resumed calibrated training process is active on GPU 1 (PID 3159984). Its latest recorded update is 49,500; the last 50-update log reports native loss 0.0646, unweighted velocity 0.0001, unweighted foot 0.0000, weighted velocity 0.0060, weighted foot 0.0028, total loss 0.0734, and learning rate 0.0002. The exact milestone checkpoint at update 40,000 is expected to be retained; 50,000 is the next scheduled milestone.
+
+Host GPU check with `nvidia-smi` succeeded: GPU 0 is occupied by the original corrected geometric-loss training (PID 2554303), GPU 1 by this calibrated arm, GPU 2 by the update-30,000 FID evaluation (PID 3338480), and GPU 3 is idle. No existing job was changed. The update-30,000 FID evaluator has generated all 4,384 evaluation samples and is finishing its remaining metric work; its summary is not present yet. Physical-panel results remain available through update 30,000.
