@@ -82,7 +82,14 @@ publish() {
       research/mdm-geometric-losses/run_calibrated_queue.sh; then
     if git -C "$ROOT" diff --cached --quiet; then return 0; fi
     git -C "$ROOT" commit -m "$message" || return 1
-    git -C "$ROOT" push origin research/mdm-geometric-losses || return 1
+    local attempt
+    for attempt in 1 2 3 4 5; do
+      git -C "$ROOT" fetch origin research/mdm-geometric-losses || return 1
+      git -C "$ROOT" rebase origin/research/mdm-geometric-losses || return 1
+      if git -C "$ROOT" push origin research/mdm-geometric-losses; then return 0; fi
+      sleep 3
+    done
+    return 1
   fi
 }
 
