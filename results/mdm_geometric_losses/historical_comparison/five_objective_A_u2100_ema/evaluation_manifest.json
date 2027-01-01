@@ -26,9 +26,9 @@
   "status": "running; incremental physical scoring",
   "server_run_dir": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run",
   "started_at_local": "2027-01-01T09:48:22+09:00",
-  "physical_rows_scored": 3456,
-  "physical_coverage_percent": 74.35456110154905,
-  "last_physical_scoring_timestamp": "2027-01-01T10:02:49+09:00",
+  "physical_rows_scored": 3840,
+  "physical_coverage_percent": 82.61617900172116,
+  "last_physical_scoring_timestamp": "2027-01-01T10:04:15+09:00",
   "partial_fid": "not computed; global FID waits for all 4,648 samples",
   "scored_chunk_archives": [
     {
@@ -77,6 +77,11 @@
       "samples": 128
     },
     {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run/rank_00_chunk_00009.npz",
+      "sha256": "37cf2ae1ed7bc0ad664e43b70150c4db40116398291bb3bb5ba4453c75ae5a29",
+      "samples": 128
+    },
+    {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run/rank_01_chunk_100000.npz",
       "sha256": "8afc903273f9f4b7b39ae9f665a0f573117db5380edbe0de6d2e82148650e211",
       "samples": 128
@@ -122,6 +127,11 @@
       "samples": 128
     },
     {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run/rank_01_chunk_100009.npz",
+      "sha256": "0159778e87ad0f5ab55cc78c9270d5f5d953947917c5f8ba5492ec6aab9ac49f",
+      "samples": 128
+    },
+    {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run/rank_02_chunk_200000.npz",
       "sha256": "b54be96a0683ce8446babfefcfb3af889fbcea7acb1c2b030a15ec4f338abfc6",
       "samples": 128
@@ -164,6 +174,11 @@
     {
       "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run/rank_02_chunk_200008.npz",
       "sha256": "5e256c38f172f52781fd9e6a36c18f55f0b7594642c291d0210e40032e01996b",
+      "samples": 128
+    },
+    {
+      "path": "/disk2/janine/mardm_geometric_losses/historical_comparison/five_objective_A_u2100_ema/run/rank_02_chunk_200009.npz",
+      "sha256": "c897920cd9b018006194ed7650b50574d78d4fee27749ea4894edde0dbe5c059",
       "samples": 128
     }
   ]
