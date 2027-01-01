@@ -46,6 +46,20 @@ find_free_gpu() {
   done
 }
 
+gpu_idle_now() {
+  local wanted=$1 row index uuid used util busy
+  row=$(nvidia-smi --query-gpu=index,uuid,memory.used,utilization.gpu --format=csv,noheader,nounits \
+        | awk -F, -v wanted="$wanted" '$1+0 == wanted {print; exit}')
+  [[ -n "$row" ]] || return 1
+  IFS=, read -r index uuid used util <<< "$row"
+  uuid=$(echo "$uuid" | xargs); used=$(echo "$used" | xargs); util=$(echo "$util" | xargs)
+  [[ "$used" =~ ^[0-9]+$ && "$util" =~ ^[0-9]+$ ]] || return 1
+  (( used <= 1200 && util <= 5 )) || return 1
+  busy=$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader,nounits 2>/dev/null \
+         | tr -d '[:space:]' | grep -Fxc "$uuid" || true)
+  (( busy == 0 ))
+}
+
 wait_for_checkpoint_stable() {
   local previous= stable=0 current
   while :; do
@@ -73,9 +87,13 @@ publish() {
 }
 
 log "Queue active on research/mdm-geometric-losses; waiting for an idle GPU."
-GPU=$(find_free_gpu)
-log "GPU $GPU is idle across three checks; waiting for stable checkpoint file."
-wait_for_checkpoint_stable
+while :; do
+  GPU=$(find_free_gpu)
+  log "GPU $GPU is idle across three checks; waiting for stable checkpoint file."
+  wait_for_checkpoint_stable
+  if gpu_idle_now "$GPU"; then break; fi
+  log "GPU $GPU became occupied during checkpoint stabilization; selecting another idle GPU."
+done
 log "Starting read-only gradient calibration on GPU $GPU."
 CUDA_VISIBLE_DEVICES="$GPU" OMP_NUM_THREADS=4 "$PY" -u research/mdm-geometric-losses/calibrate_geometric_weights.py \
   --checkpoint "$CALIBRATION_CKPT" --dataset-dir "$DATA" --output-dir "$OUT" \
