@@ -143,3 +143,9 @@ The update-130,000 physical panel is complete and recorded in `EXPERIMENT.md`. I
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_100000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:395- 364 niter:151650  1148m 46s (- 301m 52s) completed: 79%) loss_native: 0.0529  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0038  loss_weighted_foot_contact: 0.0023  loss: 0.0589  lr: 0.0000 `
+
+## Update 110000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_110000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:441- 346 niter:169250  1285m 2s (- 168m 56s) completed: 88%) loss_native: 0.0521  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0038  loss_weighted_foot_contact: 0.0022  loss: 0.0580  lr: 0.0000 `
