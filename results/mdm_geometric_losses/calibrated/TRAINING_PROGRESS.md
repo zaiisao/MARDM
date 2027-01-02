@@ -125,3 +125,7 @@ Latest 50-update training log: `ep/it:302- 283 niter:115950  872m 44s (- 568m 39
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_090000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:349- 382 niter:134050  1011m 28s (- 433m 29s) completed: 70%) loss_native: 0.0532  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0040  loss_weighted_foot_contact: 0.0023  loss: 0.0595  lr: 0.0000 `
+
+## Live status, 2027-01-02 12:21 KST
+
+The calibrated training arm is still active at update 137,300 (71% per the training log). Its latest 50-update window reports native loss 0.0538, weighted velocity 0.0038, weighted foot 0.0023, total loss 0.0599, and learning rate 0.0000. FID summaries are committed through update 80,000. The update-90,000 matched physical panel is complete; its full-test FID evaluation is still running, with sample generation underway. At the host check, GPU 0 was occupied by evaluation, GPU 1 by calibrated training, and GPUs 2 and 3 were idle. The branch has the latest validation-panel commit; the current status is being pushed now. Training and milestone evaluations remain unfinished.
