@@ -155,3 +155,7 @@ Latest 50-update training log: `ep/it:441- 346 niter:169250  1285m 2s (- 168m 56
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_120000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:487- 378 niter:186900  1420m 46s (- 34m 58s) completed: 97%) loss_native: 0.0523  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0037  loss_weighted_foot_contact: 0.0022  loss: 0.0582  lr: 0.0000 `
+
+## Update-130000 full-test evaluation
+
+The full-test evaluation completed on 4,648 HumanML3D test samples with the EMA checkpoint. FID is 0.72882; predicted R-Precision is 0.47784 / 0.67491 / 0.77560; matching distance is 3.35282; diversity is 10.68921; CLIP alignment is 0.63114. The detailed summary and checkpoint hash are recorded under `fid/update_130000/` and in `EXPERIMENT.md`.

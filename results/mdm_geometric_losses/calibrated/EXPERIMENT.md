@@ -624,3 +624,26 @@ Checkpoint SHA-256: `6e91ee19c7599e4bfc5eced1e0839ccccccf031d88f1e5fd6add242f559
   "clip_score_real": 0.6427824586475983,
   "clip_score_pred": 0.6299206500619701
 }
+
+### Full-test evaluation, update 130000
+
+Checkpoint SHA-256: `fc72e697d896b0e50fc4c30691f994c3de1b1e2a4c40e720f3b99d67e73301d9`.
+{
+  "fid": 0.7288223476230087,
+  "r_precision_real": [
+    0.5053786574870912,
+    0.6992254733218589,
+    0.7934595524956971
+  ],
+  "r_precision_pred": [
+    0.4778399311531842,
+    0.6749139414802066,
+    0.7756024096385542
+  ],
+  "matching_distance_real": 3.25479854281716,
+  "matching_distance_pred": 3.3528151885572686,
+  "diversity_real": 10.36208724975586,
+  "diversity_pred": 10.68920612335205,
+  "clip_score_real": 0.6427824586475983,
+  "clip_score_pred": 0.6311415222548782
+}
