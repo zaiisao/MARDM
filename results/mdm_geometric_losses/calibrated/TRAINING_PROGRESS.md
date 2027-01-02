@@ -129,3 +129,7 @@ Latest 50-update training log: `ep/it:349- 382 niter:134050  1011m 28s (- 433m 2
 ## Live status, 2027-01-02 12:21 KST
 
 The calibrated training arm is still active at update 137,300 (71% per the training log). Its latest 50-update window reports native loss 0.0538, weighted velocity 0.0038, weighted foot 0.0023, total loss 0.0599, and learning rate 0.0000. FID summaries are committed through update 80,000. The update-90,000 matched physical panel is complete; its full-test FID evaluation is still running, with sample generation underway. At the host check, GPU 0 was occupied by evaluation, GPU 1 by calibrated training, and GPUs 2 and 3 were idle. The branch has the latest validation-panel commit; the current status is being pushed now. Training and milestone evaluations remain unfinished.
+
+## Additional update-130000 evaluation launched, 2027-01-02 12:23 KST
+
+The update-90,000 FID run was already active, so I left it untouched. To get a current-stage comparison sooner, I launched the existing physical-panel and full-test FID scripts for the latest available milestone checkpoint (update 130,000) in separate sessions, assigned to GPUs 2 and 3. Their logs and outputs are under `/disk2/janine/mardm_geometric_calibrated_20270101/{logs,eval}`. The existing evaluation queue remains active for the intervening 100k–120k milestones and future checkpoints; it will see the 130k summaries after they are published and skip duplicates.
