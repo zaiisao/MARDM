@@ -137,3 +137,9 @@ The update-90,000 FID run was already active, so I left it untouched. To get a c
 ## Evaluation update, 2027-01-02 13:42 KST
 
 The update-130,000 physical panel is complete and recorded in `EXPERIMENT.md`. Its full-test FID remains in progress, as does the previously active update-90,000 FID. Using idle GPU 2, I also started the matched physical panels for updates 100,000, 110,000, and 120,000; those outputs will be published as each completes. Training remains active (latest observed update 147,800, total loss 0.0596). GPU 1 remains assigned to training; GPU 0 and GPU 3 are occupied by the 90k and 130k FID evaluations respectively. Existing jobs were left untouched.
+
+## Update 100000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_100000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:395- 364 niter:151650  1148m 46s (- 301m 52s) completed: 79%) loss_native: 0.0529  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0038  loss_weighted_foot_contact: 0.0023  loss: 0.0589  lr: 0.0000 `
