@@ -163,3 +163,7 @@ The full-test evaluation completed on 4,648 HumanML3D test samples with the EMA 
 ## Live status, 2027-01-02 19:05 KST
 
 Training is still active at update 189,550 (98% per the log); latest total loss is 0.0573 (native 0.0514, weighted velocity 0.0037, weighted foot 0.0022). Full-test FID results are recorded through update 110,000 and at update 130,000. The update-120,000 matched physical panel is complete and pushed. Its full-test FID is now running on GPU 2. The host check showed GPU 1 assigned to training; GPUs 0 and 3 idle. No active training or evaluation job was interrupted.
+
+## Training complete, 2027-01-02 20:24 KST
+
+The calibrated training arm reached update 191,500 (100%) and completed its final validation pass; validation loss was 0.062. The final logged 50-update window reports native loss 0.0541, unweighted velocity and foot losses 0.0000 at displayed precision, weighted velocity 0.0042, weighted foot 0.0023, total loss 0.0606, and learning rate 0.0000. Full-test FID results through update 110,000 and at 130,000 are committed. The update-120,000 FID remains in progress; two evaluations for that checkpoint/output directory are currently active on separate GPUs, and were left untouched. Later milestone evaluations remain in the existing queue.
