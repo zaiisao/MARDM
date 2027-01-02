@@ -159,3 +159,7 @@ Latest 50-update training log: `ep/it:487- 378 niter:186900  1420m 46s (- 34m 58
 ## Update-130000 full-test evaluation
 
 The full-test evaluation completed on 4,648 HumanML3D test samples with the EMA checkpoint. FID is 0.72882; predicted R-Precision is 0.47784 / 0.67491 / 0.77560; matching distance is 3.35282; diversity is 10.68921; CLIP alignment is 0.63114. The detailed summary and checkpoint hash are recorded under `fid/update_130000/` and in `EXPERIMENT.md`.
+
+## Live status, 2027-01-02 19:05 KST
+
+Training is still active at update 189,550 (98% per the log); latest total loss is 0.0573 (native 0.0514, weighted velocity 0.0037, weighted foot 0.0022). Full-test FID results are recorded through update 110,000 and at update 130,000. The update-120,000 matched physical panel is complete and pushed. Its full-test FID is now running on GPU 2. The host check showed GPU 1 assigned to training; GPUs 0 and 3 idle. No active training or evaluation job was interrupted.
