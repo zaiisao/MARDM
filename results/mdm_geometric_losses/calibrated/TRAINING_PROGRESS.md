@@ -113,3 +113,9 @@ The corrected (1,1,1) reference training log ends at update 191,500 / 100% with 
 Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_070000.tar` (stored on the training volume).
 
 Latest 50-update training log: `ep/it:254- 267 niter: 97550  731m 51s (- 704m 50s) completed: 50%) loss_native: 0.0544  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0040  loss_weighted_foot_contact: 0.0023  loss: 0.0607  lr: 0.0000 `
+
+## Update 80000
+
+Checkpoint: `/disk2/janine/mardm_geometric_calibrated_20270101/checkpoints/t2m/mdm_geometric_calibrated/model/update_080000.tar` (stored on the training volume).
+
+Latest 50-update training log: `ep/it:302- 283 niter:115950  872m 44s (- 568m 39s) completed: 60%) loss_native: 0.0532  loss_joint_position: 0.0000  loss_joint_velocity: 0.0000  loss_foot_contact: 0.0000  loss_weighted_joint_position: 0.0000  loss_weighted_joint_velocity: 0.0038  loss_weighted_foot_contact: 0.0022  loss: 0.0592  lr: 0.0000 `
