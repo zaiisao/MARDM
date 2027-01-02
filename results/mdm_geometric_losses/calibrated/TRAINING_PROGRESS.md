@@ -133,3 +133,7 @@ The calibrated training arm is still active at update 137,300 (71% per the train
 ## Additional update-130000 evaluation launched, 2027-01-02 12:23 KST
 
 The update-90,000 FID run was already active, so I left it untouched. To get a current-stage comparison sooner, I launched the existing physical-panel and full-test FID scripts for the latest available milestone checkpoint (update 130,000) in separate sessions, assigned to GPUs 2 and 3. Their logs and outputs are under `/disk2/janine/mardm_geometric_calibrated_20270101/{logs,eval}`. The existing evaluation queue remains active for the intervening 100k–120k milestones and future checkpoints; it will see the 130k summaries after they are published and skip duplicates.
+
+## Evaluation update, 2027-01-02 13:42 KST
+
+The update-130,000 physical panel is complete and recorded in `EXPERIMENT.md`. Its full-test FID remains in progress, as does the previously active update-90,000 FID. Using idle GPU 2, I also started the matched physical panels for updates 100,000, 110,000, and 120,000; those outputs will be published as each completes. Training remains active (latest observed update 147,800, total loss 0.0596). GPU 1 remains assigned to training; GPU 0 and GPU 3 are occupied by the 90k and 130k FID evaluations respectively. Existing jobs were left untouched.
